@@ -1,0 +1,61 @@
+# Proposed .gitignore for the public Roots repository.
+
+# Dependencies
+node_modules/
+
+# Mac app build output (publish the .dmg as a release asset instead)
+desktop/dist/
+desktop/www/
+desktop/build/icon.icns
+desktop/build/icon.iconset/
+*.dmg
+*.app/
+
+# Test output and scratch screenshots (SMOKE_OUT)
+smoke-out/
+*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors and local tool settings
+.vscode/
+.idea/
+*.swp
+.claude/
+CLAUDE.local.md
+
+# Local data and secrets: never commit a real family record or backup
+*.env
+.env*
+family-networth-*.json
+roots-*.json
+Roots data*/
+*.xlsx
+Roots Family Report*.pdf
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+
+# Working files kept out of the public repo (see docs/OPEN-SOURCE-CHECKLIST.md)
+design-inspiration/
+design-preview/
+index.before-redesign.html
+roots-review.html
+E2E-ISSUES.md
+
+# Test files
+*.pdf
+!docs/**/*.pdf
+
+# Leftover phone-app folders (not part of the Mac app)
+android/
+ios/
+
+# Internal publishing notes (they name local paths and accounts)
+docs/OPEN-SOURCE-CHECKLIST.md
+docs/gitignore.proposed

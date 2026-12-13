@@ -1,0 +1,852 @@
+# Roots: low-level design
+
+This document goes one level below [HLD.md](HLD.md). Line numbers refer to `www/index.html` and `desktop/*.js` as of
+December 2026; they move as the file changes, so search for the function name rather than trusting the number.
+
+Contents
+
+1. [Code map of `index.html`](#1-code-map-of-indexhtml)
+2. [State model](#2-state-model)
+3. [Render loop and views](#3-render-loop-and-views)
+4. [Event delegation](#4-event-delegation)
+5. [Storage, record format and encryption](#5-storage-record-format-and-encryption)
+6. [IPC: every channel and every bridge call](#6-ipc-every-channel-and-every-bridge-call)
+7. [Main-process modules](#7-main-process-modules)
+8. [Calculation engine](#8-calculation-engine)
+9. [Statement import](#9-statement-import)
+10. [Excel writer](#10-excel-writer)
+11. [Family Report PDF](#11-family-report-pdf)
+12. [Ask Roots](#12-ask-roots)
+13. [Menus, shortcuts and the command palette](#13-menus-shortcuts-and-the-command-palette)
+14. [Reminders](#14-reminders)
+15. [Appearance](#15-appearance)
+16. [Number formatting](#16-number-formatting)
+17. [Error handling](#17-error-handling)
+18. [Tests](#18-tests)
+
+---
+
+## 1. Code map of `index.html`
+
+| Lines (approx.) | Block | Contents |
+|---|---|---|
+| 1–16 | `<head>` | Meta, manifest, icons. No external scripts, fonts or styles. |
+| 17–1504 | `<style>` | All CSS. Colours live in the **"Roots theme: Clean"** block (line ~370). Later blocks override earlier ones: `Design system v2`, `Audit fixes`, `v4: …`, `Ask Roots panel`, `Roots v3 layout`, then `v5: …` blocks (forms, sign-in, overlays, mac layout, ask chat, voice, ask footer, excel, appearance). |
+| 1505–1523 | `<body>` shell | `<header>` with `#hdrNW` and `#status`, `<main id="main">`, `<nav id="nav">`, `<div id="sheet">`, the password `<dialog id="passDlg">`. |
+| 1524–1600 | constants | `BUCKETS`, `CLASSES`, `CR`, `LAKH`, `DETAILS`, `CLAIM`, `INCOME_TYPES`, `FREQ`, `RELS`, `QGOALS`, `KEY`, `LOAN_TYPES`, `POLICY_TYPES`. |
+| 1595–1630 | state | `uid()`, `defaults()`, `sample()`, `let state, tab`. |
+| 1630–2070 | storage | `seal`, `readRec`, `openRecord`, backup and erase, `persist`, folder sync, `boot`, `applyHash`, `save`. |
+| 2070–2100 | helpers | `esc`, `fmt`, `parseAmt`, `age`, `member`, `dur`. |
+| 2100–2316 | calculations | `totals`, `byBucket`, `budget`, `emergency`, `needs`, `fire`, `monteCarlo`, `simulate`, `protection`, `debtStats`, `healthChecks`, `milestones`. |
+| 2316–2395 | render helpers | `$`, history (`syncHist`), focus restore, `shellAfter`. |
+| 2395–2723 | Ask Roots | `askContext`, `ASK_SYS`, `askSplit`, `askSend`, `askMic`, `askWav`, `askAct`; `/* v5: ask chat */` at ~2494. |
+| 2724–2950 | **Sign-in v2** | `ITER`, `RWORDS`, slots, lock screen `vLock`, `signIn`, `bioOpen`, `lockNow`, setup wizard `vSetup`/`suAct`, Sign-in card `signCard`/`sgAct`. |
+| 2951–3007 | `/* v5: menu commands */` | `shellScopes`, `shellReminders`, `shellSync`, `menuCmd`. |
+| 3008–3090 | `/* v5: palette */` | ⌘K palette, drag-and-drop import. |
+| 3091–3405 | `/* v5: voice */` | Voice list, sentence splitter, `vSpeaker`, `askSay`, `vRecord`, Talk mode (`vm*`), push-to-talk. |
+| 3406–3515 | `/* v5: excel */` | CRC-32, stored zip, sheet XML, `exportExcel`. |
+| 3516–3683 | `/* v5: report */` | `RPT_CSS`, `reportHTML`, `exportReport`. |
+| 3684–3696 | `/* v5: appearance */` | `themeLoad`, `themeSet`, `themeCard`. |
+| 3697–3835 | render | `pageHead`, **`render`**, toasts, `afterRender`. |
+| 3835–3916 | icons | `NAV`, `ICONS` (Lucide paths), `ic()`, `decorate()`. |
+| 3917–4100 | forms | `sub`, `formFields`, `fmNew`, `fmField`, `numCheck`, `sheetHTML`. |
+| 4098–4300 | views | scope bar, `nextSteps`, `insights`, `vDash`, `histCard`, `vSafe`. |
+| 4300–4627 | import | `FIELD_KEYS`, `parseCsv`, `readXlsx`, `impDetect`, `impLoad`, `applyImport`, `importCard`. |
+| 4628–5200 | views | `vNeeds`, `renderFire`, `vGuide`, `vData`, `vProj`, `drawChart`, `target`, `allocCard`, `vSugg`. |
+| 5200–5345 | events | `rerender`, the global `change`, `input` and `click` handlers. |
+| 5346–5347 | start | `boot()`; service worker (browser only); `navigator.storage.persist()`. |
+
+---
+
+## 2. State model
+
+`state` is one object. `defaults()` (line ~1597) creates it; `hydrate(p)` merges a loaded object over fresh defaults
+(levers, `levers.returns` and `guide` are merged one level deep, so new fields get their defaults).
+
+### 2.1 Top-level fields
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `members` | `Member[]` | `[]` | People in the family |
+| `holdings` | `Holding[]` | `[]` | Investments, property, cash, money lent |
+| `loans` | `Loan[]` | `[]` | Loans and dues |
+| `policies` | `Policy[]` | `[]` | Insurance |
+| `contacts` | `{id, role, name, phone}[]` | `[]` | Family file: people to call |
+| `subs` | `{id, name, ref, paid, todo}[]` | `[]` | Family file: bills and auto-payments |
+| `expenses` | `Expense[]` | `[]` | Monthly spending |
+| `goals` | `Goal[]` | `[]` | Future costs |
+| `incomes` | `Income[]` | `[]` | Income other than salary |
+| `history` | `{ym, net, assets?, debt?, manual?}[]` | `[]` | One net-worth point per month (`ym` = `"YYYY-MM"`) |
+| `guide` | object | `{will:'',docs:'',access:'',tax:'',note:''}` | Family file text, plus `willStatus`, `checks{}`, `reviewed` (ms) |
+| `levers` | object | see below | Plan assumptions |
+| `real` | boolean | `false` | Plan shows today's prices instead of future rupees |
+| `sample` | boolean | `false` | `true` for the built-in sample family |
+
+Fields added at runtime (not in `defaults()`):
+
+| Field | Type | Set by |
+|---|---|---|
+| `savedAt` | ms | `save()` |
+| `syncAt`, `lastExport` | ms | backup made or opened |
+| `user` | string ≤ 40 | name on the sign-in screen |
+| `pw` | `{at, how}` | `how` ∈ `set`, `changed`, `removed`, `v2`, … |
+| `recAt` | ms | recovery key made |
+| `lockAfter` | minutes: 0, 1, 5, 15, 60 | Sign-in card (default 5; 0 = only on screen lock or sleep) |
+| `voice` | `{name, rate}` | voice picker (`rate` 0.8–1.4) |
+| `xlsOk`, `pdfOk` | ms / boolean | the "not locked" warning was accepted |
+| `mine` | state | the user's own data, kept while they look at the sample |
+| `opened` | — | first-run bookkeeping |
+
+### 2.2 `levers`
+
+| Key | Default | Meaning |
+|---|---|---|
+| `inflation` | 6 | Price rise, % a year |
+| `hike` | 8 | Salary and SIP rise, % a year |
+| `horizon` | 30 | Years shown on Growth |
+| `retPct` | 80 | Spending after retirement, % of today's |
+| `life` | 90 | Plan to this age |
+| `postRet` | 8 | Growth after retirement, % a year |
+| `swr` | 4 | Safe withdrawal rate, % (FIRE multiple = 100/swr) |
+| `fatPct` | 150 | Fat FIRE spending, % of today's |
+| `swing` | 100 | Scales the Monte Carlo volatility, % |
+| `returns` | `{cls: %}` | Expected growth per asset class, from `CLASSES[cls].ret` |
+
+### 2.3 Item shapes
+
+From `fmNew()` (new items), `formFields()`/`fmField()` (form fields), `DETAILS` (Family file boxes) and the import.
+
+**Member**: `{id, name, rel, birth, retire, risk, income, hike?}`
+
+| Field | Type | Notes |
+|---|---|---|
+| `rel` | `self` \| `spouse` \| `child` \| `parent` \| `other` | `isDep()` = child, parent or other |
+| `birth` | year | `age(m) = YEAR − birth` |
+| `retire` | age, default 60 | |
+| `risk` | `conservative` \| `moderate` \| `aggressive` | shifts the equity target by −15, 0, +10 points |
+| `income` | ₹ a year, take-home | |
+| `hike` | % or `null` | `null` → `levers.hike` |
+
+**Holding**: `{id, owner, cls, name, value, monthly, stepup, ret, …}`
+
+| Field | Type | Notes |
+|---|---|---|
+| `owner` | member id or `''` | `''` = Shared |
+| `cls` | key of `CLASSES` (19 kinds) | decides bucket mix and default return |
+| `value` | ₹ | worth today; editing it sets `asOf` |
+| `invested` | ₹ | optional |
+| `monthly` | ₹ | SIP, RD or PF contribution |
+| `stepup` | % or `null` | yearly rise of `monthly`; `null` → member's `hike` → `levers.hike` |
+| `ret` | % or `null` | `null` → `levers.returns[cls]` |
+| `intRate`, `endsOn` | %, `YYYY-MM-DD` | FDs only |
+| `split` | `{memberId: %}` | share of a Shared item per person |
+| `asOf` | ms | for "stale value" hints (45 days for market assets, 200 otherwise) |
+| `qty`, `isin`, `imp` | | set by import (`imp` = import job tag) |
+| `inst`, `ref`, `mode`, `nomStatus`, `nominee`, `nomChecked`, `docs`, `contact`, `notes` | strings | Family file details (`DETAILS.holdings`) |
+
+**Loan**: `{id, owner, type, name, balance, rate, emi, endsOn?, split?, inst, ref, nominee, docs, contact, notes}`;
+`type` ∈ `LOAN_TYPES` (`home`, `car`, `education`, `personal`, `card`, `secured`, `informal`, `other`).
+
+**Policy**: `{id, owner, type, name, cover, premium, endYear?, employer?, renewOn?, inst, ref, nomStatus, nominee, nomChecked, docs, contact, notes}`;
+`type` ∈ `POLICY_TYPES` (`term`, `endow`, `health`, `accident`, `other`).
+
+**Expense**: `{id, owner, name, amount, kind}`, `kind` ∈ `essential` \| `lifestyle`, `amount` per month.
+
+**Goal**: `{id, owner, name, today, year, infl, kind?}`; `kind` ∈ `education` \| `marriage` \| `medical` for quick goals (`QGOALS`).
+
+**Income**: `{id, owner, type, name, amount, freq, account}`; `freq` ∈ `m`, `q`, `h`, `y` (`FREQ`).
+
+IDs come from `uid()`: `'i' + (counter seeded with Date.now()).toString(36)`.
+
+### 2.4 Module-level UI state
+
+| Variable | Meaning |
+|---|---|
+| `tab` | Current page: `dash`, `data`, `needs`, `proj`, `sugg`, `guide`, `safe` |
+| `sub` | Sub-page per tab, e.g. `{data:'assets', needs:'retire', sugg:'check'}` |
+| `scope` | `''` (whole family), a member id, or `'joint'` |
+| `editing` | `{list, id}` of the item in the edit sheet, or `null` |
+| `draft` | A new item not yet added: `{list, x, t:Set, dirty}` |
+| `locked` | The encrypted record while locked, else `null` |
+| `setupV` | Sign-in setup wizard state, or `null` |
+| `sec` | Crypto session: `{key, salt, raw, v, slots, kid, who}` |
+| `store` | Folder sync: `{dir, perm, last, err, backups}` |
+| `imp` | Import in progress |
+| `ask`, `vx`, `vm`, `pal` | Ask Roots, voice, Talk mode, palette |
+
+---
+
+## 3. Render loop and views
+
+```mermaid
+flowchart TD
+  ev[User event / IPC command / timer] --> mut[Mutate state or UI vars]
+  mut --> save["save(): snapshot, savedAt, persist()"]
+  save --> render
+  render{locked?} -- yes --> lockv["#main = vLock()"]
+  render -- setupV --> setupv["#main = vSetup()"]
+  render -- no --> nav["#nav from NAV"] --> view["#main = banner + view()"]
+  view --> head["pageHead(): title row"]
+  head --> out["renderNeedsOut / renderProjOut (charts)"]
+  out --> deco["decorate(), accordionize(), askDecorate()"]
+  deco --> sheet["#sheet = sheetHTML() if editing"]
+  sheet --> after["labelTables(), afterRender(): focus, scroll, history"]
+  after --> shell["shellSync(): menu people + reminders (debounced 400 ms)"]
+```
+
+`render()` (line ~3704) always rebuilds `#main` with `innerHTML`. It is wrapped twice later in the file: the menu
+block wraps `render` and `save` to call `shellSync()`, and the voice block wraps `askRender`, `askPaint` and `askAct`.
+
+| `tab` | View function | Sub-pages (`sub[tab]`) |
+|---|---|---|
+| `dash` | `vDash()` | — (Home) |
+| `data` | `vData()` | `assets`, `loans`, `cover`, `people` (My money) |
+| `proj` | `vProj()` + `renderProjOut()` | Growth |
+| `needs` | `vNeeds()` + `renderNeedsOut()` | `retire`, `goals`, `budget` (shown under Plan) |
+| `sugg` | `vSugg()` | `check`, `mix` (Check-up) |
+| `guide` | `vGuide()` | — (Family file) |
+| `safe` | `vSafe()` | — (Backup and sharing, Sign-in, Appearance, Net-worth history) |
+
+`renderProjOut()` and `renderNeedsOut()` redraw only the result area when a slider moves, so the slider keeps focus.
+Charts are hand-built SVG strings (`drawChart`, `histCard`).
+
+Deep links via the URL hash are handled by `applyHash()`: `#v=data.loans`, `#v=guide&open=1`,
+`#v=data.assets&edit=holdings:0`, `#v=dash&scope=1`, `#theme=dark`, `#empty=1`, `#imp=1` (loads a sample CSV). They
+are used by tests and screenshots.
+
+---
+
+## 4. Event delegation
+
+There are no per-element listeners on rendered content. Handlers on `document` (or `window`) dispatch on attributes:
+
+| Attribute | Handler | Meaning |
+|---|---|---|
+| `data-tab`, `data-sub` | click | Go to a page |
+| `data-act` | click | A named action (list below) |
+| `data-add="list"` | click | New draft item in the edit sheet |
+| `data-edit="list:id"` | click | Open the edit sheet |
+| `data-del="list:id"` | click | Delete with confirm and 10 s undo |
+| `data-bind="list:id:field"` | change | Write a field; `data-amt` parses rupees, `data-opt` allows blank |
+| `data-lever="key"` / `"returns.cls"` | input | Plan sliders |
+| `data-guide`, `data-check` | change | Family file text and checkboxes |
+| `data-scope` | click | Person filter |
+| `data-whatif`, `data-wirange`, `data-real` | click/change | Plan what-if |
+| `data-risk`, `data-qg`, `data-det`, `data-delh`, `data-go` | click | Risk level, quick goal, details row, delete history month, jump to a class |
+| `data-imp*` | change/click | Import preview controls |
+| `data-vact` | click (voice block) | Voice menu and Talk mode |
+| `data-theme-set` | click (capture) | Appearance |
+| `data-bkshow` | change | Show/hide password fields |
+
+`data-act` values, grouped:
+
+| Group | Values |
+|---|---|
+| Lock screen | `unlock`, `lkWho`, `lkForm`, `lkFp`, `lkBio`, `lkRec` |
+| Setup wizard (`su*`) | `suStart`, `suNext`, `suBack`, `suLater`, `suSkip`, `suBio`, `suPrint`, `suClean`, `suDone` |
+| Sign-in card (`sg*`) | `sgEdit`, `sgCancel`, `sgPass`, `sgMem`, `sgDel`, `sgBio`, `sgBioOff`, `sgRecSave`, `lockNow` |
+| Data safety | `export`, `exportXls`, `import`, `rawCopy`, `eraseAll`, `undoOpen`, `twoPlaces`, `pickFolder`, `reconnect`, `disconnect`, `share`, `install`, `print` |
+| Edit sheet | `closeSheet`, `doneSheet`, `addSheet` |
+| Import | `impStart`, `impPick`, `impGo`, `impOwner`, `impAll`, `impUndo`, `impGoneDel`, `impGoneKeep`, `impCancel` |
+| Sample | `keep`, `clear`, `sample` |
+| Plan, Check-up, Home | `resetLevers`, `ckFix`, `ckHist`, `ckMonthly`, `ckf`, `mkind`, `nextInsight`, `addHist`, `reviewed`, `ffGo` |
+| Ask Roots | `askOpen`, `askClose`, `askSend`, `askQ`, `askStop`, `askClear`, `askMic`, `askSay`, `askFocus`, `askUnfocus`, `askDo`, `askCite`, `askThink`, `askCopy`, `askVote`, `askRetry`, `aiOpen`, `aiCheck` |
+| Legacy v1 lock | `setLock`, `removeLock` (still used by `smoke.js`) |
+
+While `locked`, the click handler returns after the lock-screen, backup and erase actions; everything else is ignored.
+`menuCmd()` also ignores every menu command while locked, during setup, or when a `<dialog>` is open.
+
+---
+
+## 5. Storage, record format and encryption
+
+### 5.1 Where things are written
+
+| Place | Content | Code |
+|---|---|---|
+| `localStorage["family-networth-v1"]` | The record (same text as `roots.json`) | `persist()` |
+| `localStorage["family-networth-v1-before"]` | Safety copy taken before a backup is opened (`stash()`), for "Undo: bring back what was here" | `SAFE` |
+| `localStorage["roots-ai-model"]` | The chosen model name | `ask` |
+| `sessionStorage["suLater"]` | "Not now" on the setup wizard | `suAct` |
+| IndexedDB `family-networth` / `kv` / `dir` | Folder handle for "Save to your own folder" | `idb*` |
+| `<userData>/Roots data/roots.json` | The record | `host.js` |
+| `<userData>/Roots data/daily/roots-YYYY-MM-DD.json` | One copy per day, last 30 kept | `host.js` |
+| `<userData>/Roots data/touchid.json` | Touch ID blobs per slot | `lock.js` |
+| `<userData>/Roots data/reminded.json` | Which reminders were shown today (30 days kept) | `remind.js` |
+| `<userData>/theme.json` | `{theme}` | `main.js` |
+| Chosen folder: `family-networth.json` + `backups/family-networth-YYYY-MM-DD.json` | Optional mirror | `writeFolder()` |
+
+`<userData>` is `~/Library/Application Support/Family Net Worth/` (set in `main.js` so the rename to Roots kept old
+data). Files are written with mode `0600` via a `.tmp` file and `rename`; `Roots data/` and `daily/` are `0700`.
+
+### 5.2 Record format
+
+Plain (sign-in off):
+
+```json
+{ "app": "family-networth", "v": 1, "savedAt": 1765500000000, "state": { … } }
+```
+
+Sealed by `seal()`. Header fields are always in clear text:
+
+```json
+{
+  "about": "Backup of the Roots app. To open it: …",
+  "app": "family-networth",
+  "v": 2,
+  "savedAt": 1765500000000,
+  "who": "Asha",
+  "enc": 2,
+  "kid": "i…",
+  "slots": [
+    { "id": "i…", "k": "pass", "n": "Asha",   "s": "<salt b64>", "i": 600000, "v": "<iv b64>", "w": "<wrapped key b64>", "at": 1765… },
+    { "id": "i…", "k": "rec",                  "s": "…", "i": 600000, "v": "…", "w": "…", "at": … },
+    { "id": "i…", "k": "mem",  "n": "Spouse", "s": "…", "i": 600000, "v": "…", "w": "…", "at": … }
+  ],
+  "iv": "<12-byte IV b64>",
+  "data": "<AES-GCM ciphertext of JSON.stringify(state), b64>"
+}
+```
+
+Legacy v1 lock: `{…head, "v":1, "enc":1, "salt":"…", "iv":"…", "data":"…"}`, key = PBKDF2-SHA256(password, salt,
+310,000) → AES-GCM-256.
+
+### 5.3 Keys
+
+```mermaid
+flowchart LR
+  rnd["crypto.getRandomValues(32)"] --> dk["Data key (raw, 32 bytes)<br/>sec.raw"]
+  dk --> aes["AES-GCM-256, random 12-byte IV per save"] --> data[record.data]
+  subgraph slot["each slot"]
+    sec["secret: passphrase, member passcode,<br/>or 24 recovery words (normalised)"] --> kek["PBKDF2-SHA256<br/>16-byte salt, 600,000 iterations"]
+    kek --> wrap["AES-GCM encrypt(dk), 12-byte IV"] --> w[slot.w]
+  end
+  dk --> slot
+  dk -- "base64, Touch ID on" --> ss["safeStorage.encryptString<br/>→ touchid.json"]
+```
+
+| Function | Purpose |
+|---|---|
+| `kekOf(secret, salt, iter)` | PBKDF2 → non-extractable AES-GCM key |
+| `slotMake(k, secret, raw, extra)` | New slot wrapping `raw` |
+| `slotOpen(slot, secret)` | Unwrap → `Uint8Array(32)`; throws on wrong secret (GCM tag) |
+| `keyUse(raw, slots, kid)` | Import `raw` as the session key, `sec.v = 2` |
+| `keyDrop()` | Zero `sec.raw`, clear the session |
+| `recOpen(rec, raw)` | Decrypt `rec.data` |
+| `normRec(s)` | Recovery words: lower case, letters only, single spaces |
+| `recWords()` | 24 words from `RWORDS` using random bytes |
+
+Slot kinds: `pass` (one; the owner's passphrase, strength checked by `passScore() ≥ 3`), `rec` (one, optional),
+`mem` (one per family member, passcode ≥ 8 characters). Changing the passphrase or recovery key replaces that slot
+only; the data key does not change, so older backup files still open with the old secrets.
+
+### 5.4 Opening and migration
+
+`readRec(rec)` (used for backups and folder files):
+
+1. Not an object → `invalid`. No `app` field but has `holdings` and `members` → a raw old export, accepted.
+2. `app` ≠ `family-networth` → `otherapp`; `v > 2` → `newer`.
+3. `enc` missing → plain.
+4. `enc === 2` → if `kid` matches the open session, reuse the key; else ask for a secret and try every slot.
+5. `enc === 1` → PBKDF2 with the stored salt.
+
+`signIn()` on the lock screen: v2 tries the chosen person's slot; v1 decrypts with the password, then creates a new
+random data key and a `pass` slot with the same password and calls `opened(st, 'migrated')`, which saves (now v2) and
+shows a toast suggesting a recovery key and Touch ID.
+
+### 5.5 Touch ID (`lock.js`)
+
+| Step | Detail |
+|---|---|
+| Enrol | `bio:enroll(slotId, b64(raw))` → Touch ID prompt → `safeStorage.encryptString` → `touchid.json` `{people: {slotId: {enc, passAt, at}}}` |
+| Unlock | Refused with `week` if the passphrase was not typed in 7 days, `restart` if it was typed before the last boot (`Date.now() − os.uptime()`), `off` if not enrolled; else Touch ID prompt → `decryptString` → key |
+| `changed` | `decryptString` failed (Keychain item changed): the page removes the enrolment and asks for the passphrase |
+| `bio:passOk` | Called after every successful passphrase or passcode sign-in: resets `passAt` |
+
+### 5.6 Auto-lock
+
+`lockNow(why)` waits for pending saves, re-reads the stored record, closes Ask Roots and clears its log, drops the
+draft and edit sheet, calls `keyDrop()`, sets `state = null`, `locked = rec`, and renders the lock screen. Triggers:
+
+| Trigger | Source |
+|---|---|
+| Screen locks / Mac sleeps | `powerMonitor` `lock-screen` / `suspend` → `host:lock` |
+| Idle for `lockAfter` minutes | `idleCheck()` on a 15 s page timer, on window focus and visibility change, and on the main-process `host:tick` (every 15 s, because background page timers are throttled) |
+| Hidden longer than `lockAfter` | `visibilitychange` |
+| Menu View › Lock Roots (⌃⌘L), palette, Lock now button | `menuCmd('lock')`, `lockNow('button')` |
+
+Activity = `pointerdown`, `keydown`, `wheel`, `mousemove` (capture). Closing the window quits the app, so the next open
+always starts locked.
+
+---
+
+## 6. IPC: every channel and every bridge call
+
+### 6.1 `window.rootsHost` (preload.js) → channel
+
+| Bridge call | Channel | Kind | Handler | Returns |
+|---|---|---|---|---|
+| `mac` | — | constant `true` | — | — |
+| `theme.get()` | `theme:get` | invoke | main.js | `'system'\|'light'\|'dark'` |
+| `theme.set(t)` | `theme:set` | invoke | main.js (main window only) | new theme |
+| `report.pdf(html)` | `report:pdf` | invoke | report.js (main window only) | `{ok, path}` / `{cancelled}` / `{ok:false, error}` |
+| `report.reveal()` | `report:reveal` | invoke | report.js | boolean |
+| `onCommand(f)` | `host:cmd` | main → page | — | command string |
+| `setMenuPeople(names)` | `menu:people` | send | main.js (main window only) | — |
+| `setReminders(list)` | `remind:set` | send | remind.js (main window only) | — |
+| `load()` | `data:load` | **sendSync** | host.js | record text or `null` |
+| `save(text)` | `data:save` | invoke | host.js | `{ok, at, copies}`; refuses empty or > 50 MB |
+| `erase()` | `data:erase` | invoke | host.js | deletes `Roots data/` |
+| `info()` | `data:info` | invoke | host.js | `{path, at, copies}` |
+| `reveal()` | `data:reveal` | invoke | host.js | shows the file in Finder |
+| `plainCopies()` | `data:plain` | invoke | host.js | number of daily copies without `"enc":` |
+| `dropPlainCopies()` | `data:dropPlain` | invoke | host.js | number removed |
+| `bio.status()` | `bio:status` | invoke | lock.js | `{can, people:{id: 'ready'\|'week'\|'restart'}}` |
+| `bio.enroll(who, keyB64)` | `bio:enroll` | invoke | lock.js | `{ok}` / `{ok:false, why}` |
+| `bio.unlock(who)` | `bio:unlock` | invoke | lock.js | `{ok, key}` / `{ok:false, why}` |
+| `bio.passOk(who)` | `bio:passOk` | invoke | lock.js | `true` |
+| `bio.remove(who)` | `bio:remove` | invoke | lock.js | `'*'` removes all |
+| `onLock(f)` | `host:lock` | main → page | — | `'screen'\|'sleep'` |
+| `onTick(f)` | `host:tick` | main → page | — | system idle seconds |
+| `ai.status()` | `ai:status` | invoke | host.js | `{running, provider, name, whisper, models:[{id,size,audio}]}` or `{running:false, installed}` |
+| `ai.openApp()` | `ai:open` | invoke | host.js | opens Ollama.app or LM Studio.app |
+| `ai.chat(opts, onChunk)` | `ai:chat` | send | host.js | stream id; chunks on `ai:chunk` |
+| — | `ai:chunk` | main → page | — | `{id, text}` … `{id, done, error?}` |
+| `ai.stop(id)` | `ai:stop` | send | host.js | aborts the fetch |
+| `ai.transcribe(wavB64, model)` | `ai:transcribe` | invoke | host.js | `{text}` / `{error}`; refuses > 8 MB base64 |
+| `mic.ask()` | `mic:ask` | invoke | host.js | microphone allowed? |
+| `voice.list()` | `voice:list` | invoke | voice.js | `{voices:[{engine,id,name,lang,quality,recommended}]}` |
+| `voice.speak(text, opts)` | `voice:speak` | invoke | voice.js | `{audio (b64 WAV), mime, engine, voice, ms}` / `{error}` |
+| `voice.better()` | `voice:better` | invoke | voice.js | opens System Settings › Spoken Content |
+
+### 6.2 `host:cmd` command strings (main → page)
+
+`go:dash`, `go:data`, `go:proj`, `go:sugg`, `go:guide`, `go:safe` (and `go:tab.sub` from reminders), `scope:N`,
+`settings`, `import`, `addInvestment`, `backup`, `exportPdf`, `exportXls`, `print`, `ask`, `lock`, `help`,
+`themeChanged`. Handled by `menuCmd()`.
+
+---
+
+## 7. Main-process modules
+
+### 7.1 `main.js`
+
+- Moves `userData` to `~/Library/Application Support/Family Net Worth` unless a test already set it.
+- Registers `app://` as standard, secure, fetch-capable; `serve()` maps `app://family/<path>` to `desktop/www/<path>`
+  and refuses anything that normalises outside `www` (403) or another host (404).
+- Single instance; second launch focuses the window.
+- Window: 1240×860 (min 380×560), `titleBarStyle: 'hiddenInset'`, sidebar vibrancy, transparent background,
+  `contextIsolation`, `sandbox`, `nodeIntegration: false`, `spellcheck: false`, `devTools: !app.isPackaged`,
+  `setContentProtection(true)`.
+- `guard(w)`: deny `window.open`; block navigation away from the current page; `openElsewhere()` opens
+  `app://family/…` in a sandboxed child window (also content-protected) and `http`, `https`, `mailto` with the
+  default app.
+- Network: `ses.webRequest.onBeforeRequest` cancels any URL not matching `^(app|file|blob|data|devtools|chrome):`.
+- Permissions: request handler allows `fileSystem` and `media` when every requested type is `audio`; check handler
+  allows `fileSystem` and non-video `media`.
+- `will-download`: save dialog starting in Downloads (used by backup and Excel downloads).
+- Theme: reads `theme.json`, `theme:get`, `theme:set`, rebuilds the menu, sends `themeChanged`.
+- Menus and Dock (see §13). `menu:people` names are trimmed to 8 × 40 characters.
+- `window-all-closed` → quit.
+
+### 7.2 `host.js`
+
+- `data:*` handlers (above). `writeAtomic()` = write `.tmp` (0600) then `rename`.
+- `SERVERS`: Ollama `127.0.0.1:11434` (`/api/tags`, `/api/show`, `/api/chat`), LM Studio `127.0.0.1:1234`
+  (`/v1/models`, `/v1/chat/completions`). `status()` tries each with a 1.5 s timeout, reads model capabilities from
+  `/api/show` (cached), marks `audio` models, hides embedding models, and checks for Whisper on `127.0.0.1:8178`.
+- `chat()`: Ollama with `stream:true, think:false, temperature 0.3, num_ctx 16384` (retries without `think` on HTTP
+  400); LM Studio with `stream:true, temperature 0.3`. Parses NDJSON (Ollama) or SSE `data:` lines (OpenAI style).
+- `transcribe()`: Whisper server if chosen, else Ollama `/api/chat` with the WAV as `images:[b64]` and a prompt that
+  lists Indian finance words; 90 s timeout; strips `<think>` and quotes.
+
+### 7.3 `lock.js`
+
+See §5.5 and §5.6. `can()` = macOS and `canPromptTouchID()` and `safeStorage.isEncryptionAvailable()`.
+
+### 7.4 `voice.js`
+
+- `normalise(text)`: removes a trailing `GO:` line and Markdown; expands `₹8 L` → "8 lakh rupees", Indian-grouped
+  numbers, and acronyms (SIP, EMI, PPF…) so voices read them properly; `indianWords()` for numbers.
+- Engines in order unless `opts.engine` is set: `ollama` (a model with the `speech` capability via
+  `POST /v1/audio/speech`, Ollama ≥ 0.40.9 per the code comment), `lmstudio` (`/v1/audio/speech` if a server
+  answers), `say` (always available). Ollama input is chunked to 4,096 characters; PCM is wrapped as WAV.
+- `say`: `sayVoices()` lists voices with quality (Premium, Enhanced, Basic); `rankSay()` prefers `en_IN`, then
+  `hi_IN`, `en_GB`, `en_US`, then quality; Devanagari text prefers `hi_IN`. Output is rendered to a temp WAV file and
+  returned as base64.
+- The page passes `{engine:'say', voice}` once the user picks a voice in the panel; before that the automatic order
+  applies.
+
+### 7.5 `remind.js`
+
+See §14.
+
+### 7.6 `report.js`
+
+See §11.
+
+### 7.7 `build.mjs`
+
+1. Delete and re-copy `../www` → `desktop/www` (skips `sw.js` and `.DS_Store`). `--copy-only` stops here.
+2. `sips` + `iconutil`: `build/icon-1024.png` → `build/icon.icns`.
+3. `@electron/packager`: `darwin`, arch from `--arch` or the host, `asar`, `prune`, bundle ID
+   `app.familynetworth.tracker`, `NSMicrophoneUsageDescription`, ignores tests, `build/`, `dist/`, `README.md`.
+4. `codesign --force --deep --sign <identity>` (default `-`, ad hoc) and `codesign --verify --deep --strict`.
+5. `ditto` into a staging folder with an `/Applications` link, `hdiutil create -format UDZO` → `dist/Roots <arch>.dmg`.
+
+---
+
+## 8. Calculation engine
+
+All functions read `state` directly; most accept no arguments.
+
+### 8.1 Totals and buckets
+
+| Function | Result |
+|---|---|
+| `totals(holdings, loans)` | `{assets, debt, net, monthly}` |
+| `byBucket(holdings)` | ₹ per bucket (`equity`, `debt`, `realestate`, `gold`, `cash`, `other`) using `CLASSES[cls].mix` (e.g. hybrid funds 65/35, NPS 50/50) |
+| `portion(x, scope)`, `scoped(list, scope)` | Person view: whole items owned by that person plus their `split` share of Shared items; `'joint'` = unassigned share |
+| `snapshot()` | On each save, writes this month's `{ym, net, assets, debt}` into `history` (not for the sample) |
+
+### 8.2 Budget, emergency fund, protection
+
+| Function | Rule |
+|---|---|
+| `budget()` | Must-pay and optional spending, EMIs, monthly investing (PF/NPS counted as cut from salary), premiums (savings-plan premiums counted once), take-home income, `saveRate = invested / (take-home + payroll cut)`, money left |
+| `emergency()` | Cash, FDs and debt funds of adults; need = 6 × (must-pay + EMIs); deposits in a child's or parent's name are listed but not counted |
+| `protection()` | Life need per earner = 10 × yearly income + own loans + share of joint loans; medical need = max(₹10 L, ₹5 L × people) |
+| `debtStats()` | EMI / income, debt / assets |
+
+### 8.3 Projection: `simulate(o)`
+
+One monthly path shared by Growth, Retirement, FIRE and Ask Roots.
+
+```mermaid
+flowchart TD
+  start["month m = 1..N"] --> post{"m == R+1?<br/>(last earner stops)"}
+  post -- yes --> rate["non-property growth = postRet"]
+  post --> mc{"o.norm and new year?"}
+  mc -- yes --> draw["draw one shock per market:<br/>eq, gold, re, debt, other"]
+  mc --> ret{"m > R?"}
+  ret -- "yes, first month of a year" --> spend["take a year's living costs<br/>(retSpend, inflated)"]
+  ret -- "no, some earners stopped" --> gap["take (costs + EMIs + SIPs − income)"]
+  spend --> grow
+  gap --> grow["each holding: v *= 1+r; add monthly while owner works;<br/>monthly *= 1+stepup each 12 months"]
+  grow --> loans["each loan: b = b·(1+r) − EMI<br/>(held flat if EMI ≤ interest)"]
+  loans --> goals["goals due this month: take cost from investments"]
+  goals --> snap["record nom, real, fin, contrib"]
+```
+
+- `R` = month the last earner stops (`workPlan()`); each holding's contributions stop when its owner stops
+  (`payStop`). Property is never sold; `take()` draws from non-property holdings pro rata; nothing goes below ₹0.
+- Options: `months`, `skipRE` (investments only), `keep` (everyone keeps working), `extra` (what-if SIP), `scope`,
+  `norm` + `pre` (Monte Carlo).
+- Returns `{nom, real, fin, contrib, N, short, R, out, tookG, tookL, flat}`; `out` = the month money ran out.
+
+`monteCarlo(o)` runs `simulate` 300 times with a seeded PRNG (seed `20261211`, so the band is stable between
+renders) and yearly log-normal shocks per market (`VOL`: e.g. equity funds 18 %, stocks 20 %, crypto 60 %, scaled by
+`levers.swing`). Returns p10, p50, p90 per month and `lasted` = share of runs that never ran out.
+
+`milestones(series)` finds the month each crore step (1–10, 15, 20 … 1,000 Cr) is first reached.
+
+### 8.4 Retirement, goals, FIRE
+
+| Function | Rule |
+|---|---|
+| `goalCost(g)` | `today × (1 + infl)^(year − now)` |
+| `sipFactor(months, ret, hike)` | Future value of ₹1 a month rising by `hike` yearly |
+| `goalSip(g)` | Goals under 5 years: FD rate, flat; later: equity-fund rate with step-up |
+| `retSpend()` | Yearly need after retirement = expenses × 12 × `retPct` − rent (100 % if already retired) |
+| `needs()` | Corpus = present value of inflating spending over `life − retirement age` at `postRet`, plus goals after retirement discounted to that date; `proj` from `simulate`; `gap`; `extra` = monthly SIP that closes the gap |
+| `fire()` | Multiple = 100 / `swr`; Traditional, Lean (must-pay only), Fat (`fatPct`), Coast; the month each is reached on the current path, or later if everyone kept working |
+
+### 8.5 Check-up: `healthChecks()`
+
+Each check: `{key, name, why, have, min, ok (true/false/null), st ('ok'|'low'|'none'|'na'), fix, gap, pri, because, now, aim, r}`.
+`ok === null` means "add details first". `pri` orders the "fix first" list.
+
+| key | Check | Pass when | pri |
+|---|---|---|---|
+| `ef` | Emergency fund | quick money ≥ 6 × (must-pay + EMIs) | 3 |
+| `med` | Medical cover | health cover ≥ max(₹10 L, ₹5 L × people) | 2 |
+| `life` (one per earner) | Life cover | term + endowment cover ≥ 10 × income + loans | 1 if others depend on them, else 8 |
+| `acc` | Accident cover | ≥ 5 × yearly take-home of all earners | 9 |
+| `emi` | Loan EMIs | EMIs ≤ 40 % of income | 4 |
+| `save` | Monthly investing | ≥ 20 % of pay (including PF/NPS cut) | 5 |
+| `ret` | Money for retirement | projected ≥ corpus | 7 |
+| `will` | Will and family details | every item has its Family file details and a Will is noted | 6 |
+
+So a one-earner family sees 8 checks; each extra earner adds one life-cover check. Separately, Home shows a
+**9-step getting-started list** (`nextSteps()`): family, investments, take-home pay, monthly SIPs, expenses,
+insurance, nominees and details, sign-in, backup.
+
+Investment mix (`target(age, risk)`): equity = clamp(105 − age + risk shift, 20 %, 75 %), debt = 85 % − equity, gold
+10 %, cash 5 %. `vSugg()` also picks a stage by money outside property (under ₹25 L, ₹25 L–1 Cr, ₹1–5 Cr, above).
+
+### 8.6 Family file completeness
+
+`itemNeeds(list, x)` says which detail boxes a family needs for each kind (e.g. property: where the sale deed is;
+crypto: where the recovery phrase is, never the phrase); `needsNom()` and `nomOK()` handle nominees; `missing()` lists
+what is left; `complete()` feeds the `will` check. `CLAIM[cls]` holds the four-part "whom to contact, what to bring,
+what to ask for, note" text for each kind.
+
+---
+
+## 9. Statement import
+
+| Step | Function | Detail |
+|---|---|---|
+| Sniff | `impLoad(file)` | Empty → `empty`; `%PDF` or `.pdf` → `pdf`; `D0 CF` (OLE, old `.xls` or password-protected) → `xls`; `PK` → xlsx; else text (UTF-8, or UTF-16LE with BOM); HTML/XML text → refused |
+| CSV | `parseCsv(text)` | Chooses `,` `;` or tab by which gives the most consistent column counts in the first 60 lines; handles quotes and `""` |
+| XLSX | `readXlsx(buf)` | Finds the End of Central Directory (`0x06054b50`), walks central-directory entries, inflates with `DecompressionStream('deflate-raw')` (or reads stored entries), parses `sharedStrings.xml`, `workbook.xml` and each `xl/worksheets/sheetN.xml` with `DOMParser`; cell refs (`A1`) give column positions; types `s`, `inlineStr`, `str`, `b`, `e`, numbers |
+| Header | `impDetect(rows)` | Scans the first 80 rows; maps fields (`isin`, `folio`, `sub`, `cat`, `amc`, `src`, `invested`, `avg`, `value`, `ltp`, `qty`, `name`) by exact then partial header match (`FIELD_KEYS`), skipping P&L/return/% columns for numbers; needs `name` and `value` or `qty`; best score wins; every sheet that matches is used |
+| Bank statement | | Date + narration + balance columns → `bank` error |
+| Manual map | | No match → the user maps columns by hand |
+| Rows | `impRows`, `impItems`, `impClass`, `impKind` | Amount parsing via `numRaw` (handles `Rs.`, `INR`, `/-`, `(1,234)` negatives); value from value, or qty × price; kind (share or fund) from headers or row text; class guess (`stocks`, `eqmf`, `hybmf`, `debtmf`, `gold`) |
+| Plan | `impPlan`, `impCalc` | Owner ("In whose name?" must be chosen when there are 2+ people), combine duplicates, rows not in this file from the same layout (`sig` hash of headers) can be removed |
+| Apply | `applyImport()` | Adds or updates holdings, tags them with `imp`, keeps `IMP_KEEP` fields; `impUndo()` restores |
+
+Groww's holdings layout is recognised by name (sets "where it is kept"). Others are handled by the generic matching.
+
+---
+
+## 10. Excel writer (`/* v5: excel */`)
+
+| Function | Detail |
+|---|---|
+| `XL_CRC`, `xlCrc(bytes)` | CRC-32 table (polynomial `0xEDB88320`) |
+| `xlZip(files)` | Writes local headers, stored (method 0, no compression) data, central directory and end record; UTF-8 name flag `0x0800`; returns a `Blob` with the xlsx MIME type |
+| `xlSheet(cols, rows)` | Frozen header row, column widths, cell kinds: `t` text (inline string), `r` rupees, `n` number, `p` percent, `d` date (Excel serial), `y` year |
+| `xlBook(sheets)` | `[Content_Types].xml`, `_rels/.rels`, `docProps/core.xml`, `xl/workbook.xml`, rels, `xl/styles.xml` (number format with Indian grouping `##,##,##0` by magnitude, `d mmm yyyy`), one sheet per list |
+| `xlSheets()` | Summary, Investments, Loans, Insurance, People, Income, Expenses, Goals, People to call, Bills and auto-pay, Net worth history, Family file notes |
+| `exportExcel()` | First time: warning that the file is not locked (`state.xlsOk`); downloads `Roots data <d MMM yyyy>.xlsx` through `will-download` |
+
+---
+
+## 11. Family Report PDF
+
+```mermaid
+sequenceDiagram
+  participant P as Page
+  participant R as report.js
+  participant W as Hidden BrowserWindow
+  P->>P: first time: "This PDF is not locked" (state.pdfOk)
+  P->>P: reportHTML(): one document, inline CSS,<br/>CSP default-src 'none'; style-src 'unsafe-inline'; img-src data:
+  P->>R: report:pdf(html)
+  R->>R: sender is main window? size ≤ 50 MB?
+  R->>W: new window, javascript:false, sandbox, no navigation
+  alt base64 < 1.5 MB
+    R->>W: loadURL(data:text/html;base64,…)
+  else
+    R->>W: loadFile(temp .html, 0600), deleted afterwards
+  end
+  R->>W: printToPDF(A4, margins, footer "Roots Family Report · date · page x of y")
+  R->>P: save dialog (Downloads, "Roots Family Report – d MMM yyyy.pdf")
+  R->>R: write PDF 0600, remember path for "Show in Finder"
+```
+
+Sections: cover (net worth, mix bar), summary, what you own, loans, insurance, Check-up, Plan, Family file, and "first
+steps if one of us passes away". Without the Mac app, `exportReport()` falls back to `window.print()`.
+
+---
+
+## 12. Ask Roots
+
+### 12.1 Model discovery
+
+`aiCheck()` → `ai:status`. If the saved model is missing, it picks the largest model up to 12 GB that is not a
+coder, embedding or vision model, else the smallest. The empty state suggests `ollama pull gemma3`; the speech
+messages suggest `ollama pull gemma4` (a model that can hear). `askEars()` picks the speech model: Whisper if it is
+running, else the chosen model if it has `audio`, else the smallest `audio` model (models of 10B+ parameters are
+skipped as too slow).
+
+### 12.2 Prompt
+
+`messages = [system, …last 8 turns, user]`. The system message is:
+
+1. `ASK_SYS`: role, "use only these numbers", plain Indian English with ₹ L/Cr, short answers, the not-an-adviser
+   line, and the output protocol:
+   - `GO: key | label` — one of `home, investments, loans, insurance, people, growth, retirement, goals, budget, checkup, mix, familyfile, backup`
+   - `DO: whatif AMOUNT` — ₹5,000–50,000 a month, rounded to ₹5,000
+   - `NEXT: q1 | q2 | q3` — always last
+2. `# The family's numbers` from `askContext()`: date and units, sample warning, family, net worth, each holding,
+   loan, policy, expense, goal, assumptions, last 6 months of history, then computed results (all check-up lines,
+   retirement gap, growth path and next crore milestone).
+3. `# The screen` from `askPage()`: page name, scope, chart pick, and the visible text of `#main` (≤ 2,500 chars).
+4. The picked card's label and text (≤ 1,200 chars) when the user clicked a card's sparkle.
+
+### 12.3 Streaming and rendering
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant P as Page
+  participant B as preload
+  participant H as host.js
+  participant O as Model server
+  U->>P: askSend(q)
+  P->>P: push user + empty assistant entry {t0, stage:0}<br/>start "thinking" phrases (askPhrases, every 1.9 s)
+  P->>B: ai.chat(opts, onChunk) → id
+  B->>H: ai:chat {id, provider, model, messages}
+  H->>O: POST (stream)
+  O-->>H: NDJSON / SSE lines
+  H-->>B: ai:chunk {id, text}
+  B-->>P: onChunk → a.text += text, stage 2, askPaint()
+  U-->>P: Esc / Stop → ai:stop(id) → AbortController.abort()
+  H-->>P: ai:chunk {id, done, error?}
+  P->>P: stage 3; askSplit(): strip <think>, pull GO/DO/NEXT;<br/>askMd(); askCite() links ₹ amounts to items
+```
+
+- The "thinking" box shows three steps (reading the page, looking at numbers, writing) and the time taken; any
+  `<think>…</think>` text from the model is shown inside it.
+- Action buttons (`askActOf`) only open a page or set the Plan what-if amount; nothing else can be triggered by
+  model output.
+- Answer tools: copy, read aloud, thumbs up/down (kept in memory only), retry; ↑ in an empty box edits the last
+  question.
+- Locking clears the conversation.
+
+### 12.4 Voice pipeline
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant P as Page
+  participant H as host.js
+  participant V as voice.js
+  participant O as Ollama (audio model)
+  U->>P: mic button, ⌥Space (hold), or Talk mode
+  P->>H: mic:ask (macOS permission)
+  P->>P: getUserMedia(audio) → ScriptProcessor 4096<br/>RMS level, stop after ~1.3–1.6 s quiet or 45 s
+  P->>P: askWav(): downsample to 16 kHz mono 16-bit WAV, base64
+  P->>H: ai:transcribe(wav, model)
+  H->>O: /api/chat {images:[wav], prompt: "Transcribe…"}
+  O-->>H: text
+  H-->>P: {text}
+  P->>P: askSend(text)
+  loop while the answer streams (vFollow, every 150 ms)
+    P->>P: vSplit(): finished sentences only<br/>(skips "Rs.", "e.g.", "1.", "5.5 lakh. and")
+    P->>V: voice:speak(sentence, {engine:'say', voice, speed})
+    V-->>P: WAV (base64)
+    P->>P: vSpeaker plays in order, synthesising one ahead
+  end
+  P->>P: Talk mode: when speech ends, listen again
+```
+
+Talk mode (`vmOpen` … `vmEnd`) is a dock inside the Ask panel with a level orb, the live transcript and the sentence
+being spoken; Stop cuts speech and the stream and listens again; Mute stops the microphone. Without the Mac bridge,
+`vFallbackSay` uses the browser's `speechSynthesis`.
+
+---
+
+## 13. Menus, shortcuts and the command palette
+
+| Menu | Item | Shortcut | Command |
+|---|---|---|---|
+| Roots | Settings… | ⌘, | `settings` (Backup page, Sign-in card) |
+| File | Import Statement… | ⌘I | `import` |
+| File | Add Investment | ⌘N | `addInvestment` |
+| File | Save Backup… | ⌘S | `backup` |
+| File | Export Family Report (PDF)… | ⇧⌘E | `exportPdf` |
+| File | Export to Excel… | ⌥⌘E | `exportXls` |
+| File | Print… | ⌘P | `print` |
+| View | Whole family / each person (up to 8) | ⌥⌘1 … ⌥⌘9 | `scope:N` |
+| View | Ask Roots | ⌘J (handled by the page; shown only) | `ask` |
+| View | Lock Roots | ⌃⌘L | `lock` |
+| View | Appearance › Same as this Mac / Light / Dark | — | `theme:set` |
+| View | Reload (unpackaged only), zoom, full screen | standard | roles |
+| Go | Home, My money, Plan, Check-up, Family file, Backup | ⌘1 … ⌘6 | `go:*` |
+| Window, Edit | standard roles | standard | — |
+| Help | Roots Help | — | `help` (Family file) |
+| Dock | Ask Roots, Add Investment, Save Backup… | — | |
+
+In-page keys: ⌘K palette (↑↓, ↵, Esc), ⌘J Ask Roots, Esc closes the sheet/panel/stops an answer, ⌥Space push-to-talk
+in the Ask panel, ↵ moves to the next field in the edit sheet, Tab is trapped inside the edit sheet.
+
+Before sending a command, `main.js` runs `executeJavaScript('0', true)` so the page has user activation (the file
+picker for Import needs it).
+
+The palette (`palAll`) lists pages, the family's items (with amounts), and actions; with a query it filters by all
+words and always ends with "Ask Roots: “query”". Dropping a file anywhere on the window opens the import.
+
+---
+
+## 14. Reminders
+
+```mermaid
+flowchart LR
+  s[save / render] --> ss["shellSync() (400 ms debounce)"]
+  ss --> sr["shellReminders(): policies renewOn (rolled yearly),<br/>endsOn/endDate/maturesOn; holdings endsOn/maturesOn/dueOn;<br/>loans endsOn/endDate; next 400 days; ≤ 200"]
+  sr -- "remind:set {id, title, body, due, go}" --> rm[remind.js setList]
+  rm --> chk["check(): hourly and on resume"]
+  chk --> n["Notification at 7, 3, 1, 0 days,<br/>once per item per day (reminded.json)"]
+  n -- click --> go["focus window, host:cmd go:tab.sub"]
+  rm --> badge["Dock badge = items due in 0–7 days"]
+```
+
+No amounts: both the page (`nm()`) and `remind.js` (`clean()`) strip `₹`/`Rs`/`INR` amounts from titles. The list is
+kept in memory in the main process and is empty until the page is unlocked; `body` is always "Open Roots to see the
+details."
+
+---
+
+## 15. Appearance
+
+`nativeTheme.themeSource` ∈ `system`, `light`, `dark`, saved in `<userData>/theme.json` outside the encrypted data so
+the lock screen matches. Set from View › Appearance, the palette, or the Appearance card (`themeCard`). CSS follows
+`prefers-color-scheme`, which Electron drives from `themeSource`.
+
+---
+
+## 16. Number formatting
+
+| Function | Behaviour |
+|---|---|
+| `fmt(n)` | ≥ ₹99.95 L → `₹x.xx Cr`; ≥ ₹99,999.5 → `₹x.xx L`; else `₹12,345` with `en-IN` grouping; negative uses `−` (U+2212) |
+| `trim(x)` | 2 decimals under 10, 1 decimal under 99.95, then whole numbers with grouping; trailing zeros removed |
+| `parseAmt(t)` | Accepts `₹`, `Rs`, `INR`, `/-`, `rupees`; suffixes `cr`/`crore`, `l`/`lac`/`lakh`, `k`/`thousand`; commas only in Indian (`1,00,000`) or Western (`100,000`) grouping; returns `null` if unreadable |
+| `amtTxt(v)` | Value shown in an amount field: `en-IN` grouping |
+| Excel | Number format switches grouping at 1 L and 1 Cr |
+| Speech | `voice.js` and `vFallbackSay` read `₹8 L` as "8 lakh rupees" |
+
+Dates use `toLocaleDateString('en-IN', …)`.
+
+---
+
+## 17. Error handling
+
+| Situation | Behaviour |
+|---|---|
+| Save to `localStorage` fails (full) | `saveFailed()` sets `saveErr='full'`, shows the status, retries |
+| Stored copy changed by another window | `twoPlaces()` asks which to keep before writing |
+| `data:save` invalid | Main returns `{ok:false}`; page catches |
+| Wrong passphrase / slot | AES-GCM tag fails → "That is not right" message |
+| Backup from another app, newer version, damaged | `readRec` throws `otherapp`, `newer`, `damaged:…`; shown in plain words |
+| Touch ID cancelled, a week passed, restart, Keychain changed | `why` codes `cancelled`, `week`, `restart`, `changed`, `none`, `off` → passphrase form with a note |
+| Model app not running / no models / stopped mid-answer | Empty states with "Open Ollama" and "Check again"; `ECONNREFUSED` → "Ollama stopped running." |
+| No model can hear | Note suggesting `ollama pull gemma4` or macOS dictation |
+| Microphone refused | Note pointing to System Settings › Privacy and Security › Microphone |
+| Import errors | `IMP_ERR` messages (`empty`, `pdf`, `xls`, `bank`, `none`) |
+| Field errors | `numCheck()` and `FM_RANGE` per field; message under the field, value not saved |
+| Unreadable amount | "Could not read “…”. Type it like 25,00,000 or 25 lakh." |
+| Delete | Confirm when it has an amount or details; toast with Undo (10 s) |
+| PDF / Excel failure | Toast with the error message |
+| Calculations inside Ask context and report | Wrapped in `try`; a failing section is left out |
+
+There is no crash reporter and no logging to disk.
+
+---
+
+## 18. Tests
+
+All three run the real `main.js` in Electron with `userData` set to a new temporary folder, drive the page with
+`webContents.executeJavaScript`, and save screenshots with `capturePage()` (to `SMOKE_OUT` if set, else the temp
+folder).
+
+| Script | Command | Checks |
+|---|---|---|
+| `smoke.js` | `npm run smoke` | Page loads on `app://`, secure context, WebCrypto, `localStorage`; keep the sample; legacy password lock; stored record is encrypted; a `fetch('https://example.com')` from the page is **blocked**; reload shows sign-in; sign in; console errors and failed requests listed |
+| `signin-smoke.js` | `npm run signin-smoke` | Setup refuses a weak passphrase; 24 words shown; wrong check words refused; data locked (v2) on disk with no amounts or holding names; every daily copy locked; file mode 600; family passcode; screen-lock event locks and clears key and state; Ask hidden while locked; "Who's opening" lists both; wrong passcode refused; idle lock after 1 minute; recovery key opens and forces a new passphrase; restart opens locked; old passphrase fails, new one works; a backup made now opens with the new passphrase. Prints `PASS`/`FAIL`; sets exit code 1 on failure |
+| `ask-smoke.js` | `npm run ask-smoke` | Needs Ollama or LM Studio running. Model status; panel on every page; chips; focus a Check-up card and ask; GO button navigates; optional `SPEECH=/path/file.wav` transcription; read-aloud returns audio; panel closes; phone-width sheet screenshot |
+
+There are no unit tests for the calculation engine yet; see [DEVELOPMENT.md](DEVELOPMENT.md).

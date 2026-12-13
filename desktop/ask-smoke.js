@@ -1,0 +1,53 @@
+/* Tries Ask Roots on every page with throwaway data. Run: npm run ask-smoke  (SPEECH=/path/file.wav also tests voice) */
+const { app, BrowserWindow } = require('electron');
+const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'roots-ask-'));
+app.setPath('userData', tmp);
+require('./main.js');
+const out = process.env.SMOKE_OUT || tmp, sleep = ms => new Promise(r => setTimeout(r, ms));
+app.whenReady().then(async () => {
+  await sleep(300);
+  const win = BrowserWindow.getAllWindows()[0], wc = win.webContents, errors = [];
+  win.setSize(1440, 900);
+  wc.on('console-message', e => { if (e.level === 'error' || e.level === 3) errors.push(e.message) });
+  if (wc.isLoading()) await new Promise(r => wc.once('did-finish-load', r));
+  await sleep(800);
+  const js = c => wc.executeJavaScript(`(async()=>{${c}})()`, true);
+  const shot = n => wc.capturePage().then(i => fs.writeFileSync(path.join(out, n), i.toPNG()));
+  const wait = async () => { for (let i = 0; i < 600 && await js(`return ask.busy`); i++) await sleep(500); };
+  console.log('keep', await js(`window.confirm=()=>true; document.querySelector('[data-act=keep]').click(); await new Promise(r=>setTimeout(r,500)); return totals().net`));
+  console.log('file on disk:', fs.existsSync(path.join(tmp, 'Roots data', 'roots.json')));
+  await js(`document.querySelector('.ask-nav').click(); return 1`);
+  for (let i = 0; i < 30 && !(await js(`return !!ask.st`)); i++) await sleep(300);
+  console.log('status', await js(`return JSON.stringify({running:ask.st.running, model:ask.model, ears:(askEars()||{}).id})`));
+  for (const [t, s] of [['dash'], ['data', 'assets'], ['proj'], ['needs', 'retire'], ['sugg', 'check'], ['guide'], ['safe']]) {
+    const r = await js(`tab='${t}'; ${s ? `sub['${t}']='${s}';` : ''} render(); window.scrollTo(0,0); await new Promise(r=>setTimeout(r,400));
+      return JSON.stringify({page:askWhere(), sparkles:document.querySelectorAll('.ask-sp').length, open:!$('#askPanel').hidden, chips:[...document.querySelectorAll('.ask-chips button')].map(b=>b.textContent).join(' | '), mainW:$('#main').getBoundingClientRect().width|0})`);
+    console.log(t, r); await shot(`p-${t}.png`);
+  }
+  // ask about one card on Check-up
+  await js(`tab='sugg'; sub.sugg='check'; render(); await new Promise(r=>setTimeout(r,300)); const c=[...document.querySelectorAll('.ck-first')][0]; c.querySelector('.ask-sp').click(); return 1`);
+  console.log('focus', await js(`return JSON.stringify(ask.focus&&{label:ask.focus.label, text:ask.focus.text.slice(0,80)})`));
+  let t0 = Date.now();
+  await js(`askSend('Why is this first, and is the amount right?'); return 1`); await wait();
+  console.log(`answer (${Math.round((Date.now() - t0) / 1000)}s):`, await js(`const a=ask.log.at(-1); return (a.err?'ERROR '+a.err+' | ':'')+a.text`));
+  console.log('go button', await js(`const b=document.querySelector('.ask-go'); return b?b.textContent:'none'`));
+  await shot('p-focus-answer.png');
+  const go = await js(`const b=document.querySelector('.ask-go'); if(!b) return 'none'; b.click(); await new Promise(r=>setTimeout(r,300)); return tab+'.'+(sub[tab]||'')`);
+  console.log('after Open button, page is', go);
+  if (process.env.SPEECH) {
+    const b64 = fs.readFileSync(process.env.SPEECH).toString('base64');
+    t0 = Date.now();
+    const r = await js(`const bin=atob('${b64}'), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+      const ac=new AudioContext(), buf=await ac.decodeAudioData(u.buffer), ch=buf.getChannelData(0), parts=[]; for(let i=0;i<ch.length;i+=4096) parts.push(ch.slice(i,i+4096));
+      const wav=askWav(parts,buf.sampleRate); const t=await rootsHost.ai.transcribe(wav,askEars().id); return JSON.stringify(t)`);
+    console.log(`voice -> text (${Math.round((Date.now() - t0) / 1000)}s):`, r);
+  }
+  console.log('read aloud', await js(`const t=Date.now(); const r=await rootsHost.voice.speak('You have ₹8 L in your emergency fund. Your SIP and EMI are fine.'); return JSON.stringify({ok:!!r.audio, engine:r.engine, voice:r.voice, kb:Math.round((r.audio||'').length*0.75/1024), ms:Date.now()-t, err:r.error})`));
+  await js(`askAct('askClose'); return 1`);
+  console.log('closed, panel hidden:', await js(`return $('#askPanel').hidden && !document.body.classList.contains('ask-open')`));
+  win.setSize(400, 860); await sleep(500);
+  await js(`tab='dash'; render(); askOpen(); return 1`); await sleep(400); await shot('p-phone-sheet.png');
+  console.log('errors', JSON.stringify(errors));
+  app.exit(0);
+});

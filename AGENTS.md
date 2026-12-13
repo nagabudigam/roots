@@ -1,0 +1,118 @@
+# AGENTS.md
+
+Guidance for AI coding agents and human contributors working on Roots. Read this before changing anything.
+
+## What the app is
+
+Roots is a private family net-worth tracker for Indian families: investments, loans, insurance, goals, a plan, a
+check-up and a Family file (what to do if someone dies). It is a **Mac-only Electron app**. The whole UI is one file,
+`www/index.html` (HTML + CSS + vanilla JS, ~626 KB, no framework). The Mac side is `desktop/*.js`. Ask Roots is an
+assistant that runs on a local model (Ollama or LM Studio on `127.0.0.1`).
+
+Design docs: `docs/HLD.md`, `docs/LLD.md`, `docs/SECURITY.md`, `docs/DEVELOPMENT.md`.
+
+## Hard rules
+
+1. **No server, no network.** The page may load only `app://family/…`. Do not add fetches, CDNs, web fonts, remote
+   images, analytics, telemetry, crash reporting or auto-update. The main process may call only `127.0.0.1`
+   (11434 Ollama, 1234 LM Studio, 8178 Whisper).
+2. **No new libraries or external code** (npm packages in the app, copied minified code, CDN scripts) without the
+   owner agreeing first.
+3. **Data privacy.** Never log, print, send or screenshot real family data. Tests use temporary `userData` folders and
+   the sample family. Files are written mode `0600` via temp file + rename. Notifications never contain amounts.
+4. **Mac only.** Target macOS on Apple silicon. Browser and Capacitor code paths exist but are not supported targets;
+   keep them working only where it is free to do so (`if (window.rootsHost && …)` guards).
+5. **Indian formats.** Money through `fmt()` (₹, L, Cr, `en-IN` grouping); typed amounts through `parseAmt()`;
+   dates with `en-IN`.
+6. **Plain-English UI copy.** Write for someone who has never used a finance app: "you" and "your family", short
+   sentences, explain a finance word the first time, "this Mac" not "the device". No jargon in buttons.
+
+## Where things live
+
+```
+www/index.html        the entire UI (edit this, never desktop/www/)
+desktop/main.js       window, app:// protocol, network block, permissions, menus, Dock, theme
+desktop/preload.js    window.rootsHost bridge (the only API the page has)
+desktop/host.js       data files (roots.json + 30 daily copies), local LLM client, speech-to-text
+desktop/lock.js       Touch ID (safeStorage + promptTouchID), screen-lock/sleep lock, idle tick
+desktop/voice.js      read-aloud: local speech model or macOS say
+desktop/remind.js     reminders as notifications, Dock badge
+desktop/report.js     Family Report PDF (printToPDF in a hidden, script-free window)
+desktop/build.mjs     copy www, icon, package, ad-hoc sign, dmg
+desktop/*smoke.js     end-to-end tests
+```
+
+Block markers inside `www/index.html` (search for them):
+
+| Marker | What |
+|---|---|
+| `/* ================= Roots theme: Clean ================= */` | All colours (CSS variables) |
+| `/* ===== Audit fixes: … */`, `/* ================= v4: … */` | Older CSS layers |
+| `/* v5: <feature> */` | Current work, in CSS and JS: shell, forms, sign-in, overlays, mac layout, ask chat, voice, ask footer, menu commands, palette, excel, report, reminders, appearance |
+| `/* ---------- constants / state / storage / calculations / render / events ---------- */` | Core sections |
+| `/* ================= Sign-in v2 … */` | Encryption, slots, lock screen, setup |
+
+## Editing the 600 KB single file
+
+- **Targeted edits only.** Find the function by name, change the minimum, do not reformat, re-indent or reorder.
+- **CSS:** insert new rules **before the FIRST `</style>`** (around line 1504). There is a second `</style>` inside a
+  JavaScript template string (the Family file print copy, `guideDoc()`) and another in `reportHTML()`; inserting
+  there breaks the app.
+- **JS:** insert new blocks **just before `function pageHead(){`**, with a `/* v5: <feature> */` marker.
+- **No temporal-dead-zone crashes.** Code that runs at load time must never reference a top-level `const`/`let`
+  declared later in the file. A `ReferenceError` at load stops `boot()` and the window stays blank. Function
+  declarations are hoisted; `const f = () => …` is not.
+- **Extend by wrapping**, as existing blocks do (`const r0 = render; render = function(){ … }`), and keep the original
+  behaviour.
+- **Escape data** with `esc()` before it goes into HTML. Use `data-act` + the delegated click handler for new buttons.
+- **Run the parse check after every edit:**
+
+  ```bash
+  node -e "const s=require('fs').readFileSync('www/index.html','utf8');const m=[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)];for(const x of m)new Function(x[1]);console.log('parse ok:',m.length,'script block(s)')"
+  ```
+
+## Run and test
+
+```bash
+cd desktop
+npm install && npx install-electron   # first time
+npm start                             # run the app (copies ../www first)
+npm run smoke                         # boot, legacy lock, network blocked, sign-in
+npm run signin-smoke                  # sign-in v2 end to end: PASS/FAIL lines, exit 1 on failure
+npm run ask-smoke                     # Ask Roots on every page (needs Ollama/LM Studio running)
+npm run build                         # Roots.app + dist/Roots arm64.dmg (ad-hoc signed)
+```
+
+`SMOKE_OUT=/some/folder` keeps the screenshots. Runtime errors at boot show in the smoke test's `errors` line.
+
+## Verify UI in Electron with capturePage
+
+Do not claim a UI change works without looking at it. Write a throwaway script in `desktop/` that sets a temporary
+`userData`, requires `./main.js`, waits for `did-finish-load`, sets `tab`/`sub` and calls `render()` through
+`webContents.executeJavaScript`, then saves `await wc.capturePage()` as PNG (full example in
+`docs/DEVELOPMENT.md` §3). Check light and dark, a narrow window (`win.setSize(400, 860)`) and the locked screen.
+Delete the script afterwards.
+
+## Security invariants (never regress)
+
+- `contextIsolation: true`, `sandbox: true`, `nodeIntegration: false`; `devTools` only when not packaged.
+- `setContentProtection(true)` on every window.
+- `session.webRequest.onBeforeRequest` blocks everything but the app's own schemes; `smoke.js` must still report the
+  internet request as `blocked`.
+- Permissions: only the folder picker and audio-only microphone.
+- The page reaches the Mac only through `window.rootsHost`; new bridge functions coerce their arguments; handlers
+  that change state check `e.sender === win.webContents` and bound sizes.
+- Encryption: random 32-byte data key, AES-256-GCM, slots wrapped with PBKDF2-SHA256 at 600,000 iterations
+  (WebCrypto only). With sign-in on, nothing with amounts reaches disk unencrypted (`signin-smoke.js`).
+- Locking zeroes the key and sets `state = null`; it triggers on screen lock, sleep, idle and window close.
+- Model output is escaped and can only produce `GO:` (open a page) and `DO: whatif` actions.
+- Excel and PDF exports keep their "this file is not locked" warning.
+
+## Release steps
+
+1. Bump `appVersion` in `desktop/build.mjs` and `version` in `desktop/package.json`.
+2. Parse check, `npm run smoke`, `npm run signin-smoke`, `npm run ask-smoke`.
+3. Manual pass of sign-in, Touch ID, import, exports, reminders, Talk mode, appearance, menus.
+4. `npm run build`; install from the `.dmg` on a clean account.
+5. For public builds: Developer ID signing, hardened runtime, notarisation (not automated yet).
+6. Release notes (mention any record-format change), tag, attach the `.dmg`. Never commit `desktop/dist/`.

@@ -1,0 +1,19 @@
+{
+  "name": "roots-desktop",
+  "productName": "Roots",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Roots, the family net worth tracker, as a Mac app. It opens the same web app that is in ../www, with no server and no internet access. It can use a language model running on this Mac (Ollama or LM Studio).",
+  "main": "main.js",
+  "scripts": {
+    "start": "node build.mjs --copy-only && electron .",
+    "build": "node build.mjs",
+    "smoke": "node build.mjs --copy-only && electron smoke.js",
+    "ask-smoke": "node build.mjs --copy-only && electron ask-smoke.js",
+    "signin-smoke": "node build.mjs --copy-only && electron signin-smoke.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.7.0"
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 120 120" fill="none">
+  <title>Roots app icon, full bleed for iOS and Android icon generators</title>
+  <rect width="120" height="120" fill="#04342C"/>
+  <circle cx="60" cy="36" r="17" fill="#EF9F27"/>
+  <circle cx="60" cy="36" r="11" fill="none" stroke="#FAC775" stroke-width="2"/>
+  <path d="M60 53 L60 66" stroke="#5DCAA5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M60 66 C60 78 34 78 30 94" stroke="#5DCAA5" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M60 66 L60 98" stroke="#9FE1CB" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M60 66 C60 78 86 78 90 94" stroke="#5DCAA5" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="30" cy="97" r="5" fill="#F0997B"/>
+  <circle cx="60" cy="101" r="5" fill="#85B7EB"/>
+  <circle cx="90" cy="97" r="5" fill="#AFA9EC"/>
+</svg>
