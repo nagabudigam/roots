@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and security in Roots · Roots</title>
+<meta name="description" content="How Roots protects your family's data: on your Mac only, no network, AES-256-GCM encryption, a recovery key, Touch ID and auto-lock.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="roots-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Roots home">
+      <svg viewBox="18 16 84 92" fill="none" aria-hidden="true"><circle cx="60" cy="36" r="17" fill="#EF9F27"/><circle cx="60" cy="36" r="11" stroke="#FAC775" stroke-width="2"/><path d="M60 53v13" stroke="#0F6E56" stroke-width="4" stroke-linecap="round"/><path d="M60 66c0 12-26 12-30 28M60 66c0 12 26 12 30 28" stroke="#1D9E75" stroke-width="3.5" stroke-linecap="round"/><path d="M60 66v32" stroke="#085041" stroke-width="3.5" stroke-linecap="round"/><circle cx="30" cy="97" r="5" fill="#F0997B"/><circle cx="60" cy="101" r="5" fill="#85B7EB"/><circle cx="90" cy="97" r="5" fill="#AFA9EC"/></svg>
+      Roots
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="sr-only">Menu</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="guide.html">Guide</a></li>
+      <li><a href="install.html">Install</a></li>
+      <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+      <li><a href="https://github.com/nagabudigam/roots">GitHub</a></li>
+    </ul>
+    <a class="btn btn-primary" href="https://github.com/nagabudigam/roots/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download<span class="btn-dl-label"> for Mac</span></span></a>
+  </nav>
+</header>
+
+<main id="main">
+<header class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Privacy and security</span>
+    <h1 class="h-lg">Your family's money stays with your family.</h1>
+    <p class="lead">Roots holds your whole financial picture: account numbers, nominees, where the papers are. Here is how it is protected, in plain English, and where the limits are.</p>
+  </div>
+</header>
+
+<div class="wrap doc">
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#on-your-mac">On your Mac only</a></li>
+      <li><a href="#no-network">No internet</a></li>
+      <li><a href="#encryption">Locked with encryption</a></li>
+      <li><a href="#opening">Ways to open it</a></li>
+      <li><a href="#auto-lock">Auto-lock</a></li>
+      <li><a href="#not-encrypted">What is not locked</a></li>
+      <li><a href="#limits">The honest limits</a></li>
+      <li><a href="#report">Report a problem</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+    <section id="on-your-mac" aria-labelledby="h-mac">
+      <h2 id="h-mac">Everything stays on your Mac</h2>
+      <p>There is no Roots server, no account and no cloud. Your family record is saved in one folder on your Mac:</p>
+<pre><code>~/Library/Application Support/Family Net Worth/Roots data/</code></pre>
+      <p>The files there can be read only by your macOS user. Roots also keeps a daily copy for each of the last 30 days, in the same folder.</p>
+      <p>No ads, no analytics, no tracking, and nothing to sell you. Roots does not recommend funds, policies or brokers.</p>
+    </section>
+
+    <section id="no-network" aria-labelledby="h-net">
+      <h2 id="h-net">The app cannot reach the internet</h2>
+      <p>The Roots window is blocked from making any request except to the app's own files. Nothing is fetched, and nothing is sent.</p>
+      <p>The only network calls Roots makes go to your own Mac (<code>127.0.0.1</code>), and only if you set up Ask Roots: to Ollama or LM Studio, and to a local speech server if you run one. Links you click open in your own web browser.</p>
+      <p>Also, the Roots window is <strong>hidden from screenshots, screen recordings and screen sharing</strong>, so your numbers do not appear on a video call by accident.</p>
+    </section>
+
+    <section id="encryption" aria-labelledby="h-enc">
+      <h2 id="h-enc">Locked with encryption</h2>
+      <p>When you turn on sign-in, Roots locks your record, its daily copies and your backup files with <strong>AES-256-GCM</strong> encryption, using keys made on your Mac.</p>
+      <p>A random key locks your data. Your passphrase, your recovery key and each family passcode can unlock that key. Each one is stretched 600,000 times on your Mac (PBKDF2-SHA256), which makes guessing slow. Roots uses standard, well-tested encryption (WebCrypto) and does not invent its own.</p>
+      <div class="note"><p><strong>Turn sign-in on.</strong> Without sign-in, your record and backups are saved as plain files that anyone with access to your Mac user can read. The guided setup asks you to choose a passphrase first, so your data is locked from the start.</p></div>
+    </section>
+
+    <section id="opening" aria-labelledby="h-open">
+      <h2 id="h-open">Ways to open it</h2>
+      <table>
+        <thead><tr><th scope="col">Key</th><th scope="col">What it is for</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Your passphrase</strong></td><td>A phrase you choose and remember. This is the main key.</td></tr>
+          <tr><td><strong>Recovery key</strong></td><td>24 words that Roots gives you once. Write them down and keep them with your important papers. If you forget your passphrase, type the 24 words and choose a new one.</td></tr>
+          <tr><td><strong>Touch ID</strong></td><td>Open Roots with your fingerprint. For safety, Roots still asks for your passphrase every 7 days and after your Mac restarts.</td></tr>
+          <tr><td><strong>Family passcodes</strong></td><td>A separate passcode for your spouse or another family member, so they can open the record too. Roots shows "Who's opening?" so each person picks their name.</td></tr>
+        </tbody>
+      </table>
+      <div class="note warn"><p><strong>Nobody can reset your passphrase,</strong> not even the people who made Roots. If the passphrase, the recovery key and every family passcode are all lost, the data cannot be opened. Keep the recovery key somewhere safe.</p></div>
+    </section>
+
+    <section id="auto-lock" aria-labelledby="h-lock">
+      <h2 id="h-lock">Auto-lock</h2>
+      <p>Roots locks itself, and clears the key from memory, when:</p>
+      <ul>
+        <li>your Mac's screen locks,</li>
+        <li>your Mac goes to sleep,</li>
+        <li>you have not used Roots for a while (you choose 1 to 60 minutes; 5 by default),</li>
+        <li>you close the window.</li>
+      </ul>
+      <p>You can also lock it yourself with <kbd>⌃⌘L</kbd>. Reminders that Roots shows as Mac notifications never include amounts.</p>
+    </section>
+
+    <section id="not-encrypted" aria-labelledby="h-not">
+      <h2 id="h-not">What is not locked</h2>
+      <p>Some things you create on purpose leave the protection of the app. Roots warns you before the first one.</p>
+      <ul>
+        <li><strong>Excel exports</strong> are not encrypted. Every investment, loan, policy, account number and nominee is in plain text.</li>
+        <li><strong>The Family Report PDF</strong> is not encrypted. Keep the printout with your important papers, and keep the file somewhere safe.</li>
+        <li><strong>A few labels in a locked file are readable,</strong> such as the names on the "Who's opening?" screen and when it was saved. Amounts and holdings are not.</li>
+        <li><strong>Copies made before you turned on sign-in</strong> stay unlocked until removed. Setup offers to delete Roots's own unlocked copies, but not backup files you saved elsewhere.</li>
+      </ul>
+    </section>
+
+    <section id="limits" aria-labelledby="h-lim">
+      <h2 id="h-lim">The honest limits</h2>
+      <p>No app can protect you from everything. Roots cannot protect your data from:</p>
+      <ul>
+        <li><strong>Harmful software already running on your Mac</strong> as your user. Keep macOS up to date.</li>
+        <li><strong>Someone who knows your passphrase,</strong> a family passcode or your recovery words. Those are valid keys.</li>
+        <li><strong>A short family passcode,</strong> if a copy of the locked file is stolen. A passcode can be as short as 8 characters, and an attacker can try guesses against the weakest one. Choose long passcodes.</li>
+        <li><strong>A model app that sends questions to the cloud.</strong> Use a model that runs on your Mac.</li>
+      </ul>
+      <p>Also, this release is not notarised by Apple and does not update itself. Check the download's fingerprint (see <a href="install.html#download">Install</a>), and install new versions to get security fixes.</p>
+      <p>For the full technical picture, read <a href="https://github.com/nagabudigam/roots/blob/main/docs/SECURITY.md">SECURITY.md</a>. And because Roots is open source, anyone can check all of this in <a href="https://github.com/nagabudigam/roots">the code</a>.</p>
+    </section>
+
+    <section id="report" aria-labelledby="h-rep">
+      <h2 id="h-rep">Report a security problem</h2>
+      <p>Please <strong>do not open a public issue</strong> for a security problem. Instead:</p>
+      <ol class="numbered">
+        <li>Open the <a href="https://github.com/nagabudigam/roots/security">Security tab</a> of the Roots repository on GitHub.</li>
+        <li>Choose <strong>Report a vulnerability</strong>.</li>
+        <li>Include the version, your macOS version, the steps to reproduce it, and what an attacker could gain.</li>
+      </ol>
+      <p>We aim to reply within 7 days. There is no bug bounty.</p>
+    </section>
+
+    <section aria-labelledby="h-site">
+      <h2 id="h-site">This website</h2>
+      <p>This website matches the app. It has no cookies, no trackers, no analytics and no fonts or scripts from other sites. It is served by GitHub Pages, which may keep its own server logs.</p>
+    </section>
+  </article>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Roots</h2>
+        <p>A free, private Mac app that helps Indian families keep a clear record of their money, for the people they love.</p>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul><li><a href="guide.html">Using Roots</a></li><li><a href="install.html">Install guide</a></li><li><a href="privacy.html">Privacy and security</a></li><li><a href="index.html#faq">Questions</a></li></ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul><li><a href="https://github.com/nagabudigam/roots">GitHub</a></li><li><a href="https://github.com/nagabudigam/roots/releases/latest">Download</a></li><li><a href="https://github.com/nagabudigam/roots/blob/main/LICENSE">MIT licence</a></li></ul>
+      </div>
+    </div>
+    <p class="disclaimer"><strong>Disclaimer.</strong> Roots is a tool for organising your own records and learning about money. It is not financial, investment, insurance, tax or legal advice, and the people who made it are not SEBI-registered advisers. Projections use simple assumptions and will be wrong in ways that matter. Answers from Ask Roots come from a small language model running on your Mac and can be wrong. Check important decisions with a SEBI-registered investment adviser, a chartered accountant or a lawyer.</p>
+    <div class="footer-bottom">
+      <span>Released under the <a href="https://github.com/nagabudigam/roots/blob/main/LICENSE">MIT licence</a>. This website has no cookies, trackers or analytics.</span>
+      <a href="https://github.com/nagabudigam/roots">github.com/nagabudigam/roots</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

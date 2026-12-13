@@ -1,6 +1,6 @@
 {
   "name": "roots",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Roots, the family net worth tracker, as a Mac app: the page lives in www/ and the Mac app (Electron) in desktop/. Runs fully offline.",
   "scripts": {

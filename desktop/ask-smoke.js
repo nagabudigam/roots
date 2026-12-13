@@ -15,15 +15,15 @@ app.whenReady().then(async () => {
   const js = c => wc.executeJavaScript(`(async()=>{${c}})()`, true);
   const shot = n => wc.capturePage().then(i => fs.writeFileSync(path.join(out, n), i.toPNG()));
   const wait = async () => { for (let i = 0; i < 600 && await js(`return ask.busy`); i++) await sleep(500); };
-  console.log('keep', await js(`window.confirm=()=>true; document.querySelector('[data-act=keep]').click(); await new Promise(r=>setTimeout(r,500)); return totals().net`));
+  console.log('keep', await js(`window.confirm=()=>true; document.querySelector('[data-ob=look]').click(); await new Promise(r=>setTimeout(r,200)); document.querySelector('[data-act=keep]').click(); await new Promise(r=>setTimeout(r,500)); return totals().net`));
   console.log('file on disk:', fs.existsSync(path.join(tmp, 'Roots data', 'roots.json')));
   await js(`document.querySelector('.ask-nav').click(); return 1`);
   for (let i = 0; i < 30 && !(await js(`return !!ask.st`)); i++) await sleep(300);
   console.log('status', await js(`return JSON.stringify({running:ask.st.running, model:ask.model, ears:(askEars()||{}).id})`));
-  for (const [t, s] of [['dash'], ['data', 'assets'], ['proj'], ['needs', 'retire'], ['sugg', 'check'], ['guide'], ['safe']]) {
+  for (const [t, s] of [['dash'], ['data', 'assets'], ['flow', 'sum'], ['flow', 'out'], ['proj'], ['needs', 'retire'], ['needs', 'fire'], ['sugg', 'check'], ['guide', 'people'], ['guide', 'file'], ['guide', 'share']]) {
     const r = await js(`tab='${t}'; ${s ? `sub['${t}']='${s}';` : ''} render(); window.scrollTo(0,0); await new Promise(r=>setTimeout(r,400));
       return JSON.stringify({page:askWhere(), sparkles:document.querySelectorAll('.ask-sp').length, open:!$('#askPanel').hidden, chips:[...document.querySelectorAll('.ask-chips button')].map(b=>b.textContent).join(' | '), mainW:$('#main').getBoundingClientRect().width|0})`);
-    console.log(t, r); await shot(`p-${t}.png`);
+    console.log(t + (s ? "." + s : ""), r); await shot(`p-${t}${s ? "-" + s : ""}.png`);
   }
   // ask about one card on Check-up
   await js(`tab='sugg'; sub.sugg='check'; render(); await new Promise(r=>setTimeout(r,300)); const c=[...document.querySelectorAll('.ck-first')][0]; c.querySelector('.ask-sp').click(); return 1`);

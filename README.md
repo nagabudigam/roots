@@ -5,97 +5,31 @@
 A free, private Mac app that helps Indian families see everything they own, owe and are covered for, plan ahead,
 and leave behind a clear record, so that no one you love is left searching.
 
-> Roots is not financial advice. See the [disclaimer](#disclaimer).
+**[Website](https://nagabudigam.github.io/roots/)** · **[Download for Mac](https://github.com/nagabudigam/roots/releases/latest)** · [How to install](https://nagabudigam.github.io/roots/install.html) · [User guide](https://nagabudigam.github.io/roots/guide.html) · [Privacy](https://nagabudigam.github.io/roots/privacy.html)
 
----
+![Roots home screen with the sample family](site/images/home-light.png)
 
-## Why Roots exists
+## Why
 
-Ask yourself one question:
+If something happened to you tomorrow, would your family know where everything is? In India, about
+**₹1.84 lakh crore** in bank deposits, insurance, mutual funds, shares and provident funds lies unclaimed, much of it
+because no one in the family knew it existed ([Ministry of Finance, October 2025](https://pib.gov.in/PressReleasePage.aspx?PRID=2180477)).
+Roots keeps one clear record of your family's money, with a Family file that tells them what to do and whom to call.
 
-> *If something happened to me tomorrow, would my family know where everything is?*
+The [website](https://nagabudigam.github.io/roots/) has the full story, the numbers with sources, and an honest
+comparison with other apps.
 
-For most of us, the honest answer is no.
+## Private by design
 
-In a typical Indian family, the money is spread across a dozen places. There is a PF account with one employer and an
-old one with the last. A PPF account at the post office. Mutual funds across two or three fund houses. Some shares in a
-demat account. FDs in two banks. Gold in a locker. A flat with a loan against it. A term plan, a family health
-policy, perhaps an old endowment policy from a relative who sells insurance. An NPS account. Money lent to a cousin,
-written down nowhere.
+- Everything stays on your Mac. No account, no server, no analytics. The app window cannot reach the internet.
+- Optional sign-in encrypts everything with AES-256-GCM: a passphrase, a 24-word recovery key, family passcodes and Touch ID.
+- Ask Roots, the assistant, runs on a local model (Ollama or LM Studio) on your Mac.
+- Details: [docs/SECURITY.md](docs/SECURITY.md).
 
-And almost all of it lives in **one person's head**.
-
-When that person is suddenly not there, the family has to grieve and, at the same time, play detective. Which bank?
-Which policy number? Is there a nominee? Where are the papers? Who do we call? Families spend months, sometimes years,
-chasing money that is rightfully theirs. Some of it is never found. So much money in Indian bank accounts, insurance
-policies and investments goes unclaimed that the Reserve Bank of India built a portal, UDGAM, just to help people
-search for it.
-
-It does not have to be this way. The fix is not a better investment. It is a **clear record, kept up to date, that
-your family can open**.
-
-That is what Roots is.
-
-## What Roots does for your family
-
-**1. One honest picture.** Add what you own and owe once, for each person in the family: PF, PPF, NPS, Sukanya
-Samriddhi, mutual funds, shares, FDs, gold, property, chit funds, money lent, loans and insurance. Or import your
-broker and mutual-fund statements. Roots shows your family's net worth in lakh and crore, the way you think about
-it, and how it has changed month by month.
-
-**2. A check-up, like a health check for your money.** Is there enough life cover for each earner? Medical cover for
-everyone? An emergency fund? Are your EMIs too heavy? Is there a Will? Roots checks the
-essentials and tells you, in plain English, what to fix first.
-
-**3. A plan you can see.** When can you stop working? Will there be enough for your children's education and your own
-retirement? What changes if you invest ₹10,000 more a month? Roots draws the path, with the ups and downs
-markets bring.
-
-**4. The Family file.** This is the heart of Roots. For every account: where it is kept, the account number, the
-nominee, where the papers are, and whom to call. Roots shows which accounts still have no nominee. The people to contact. The bills to stop. Where the Will is. And for
-each kind of asset in India, step-by-step guidance on how your family claims it. Print it as a **Family Report PDF**
-and keep it with your important papers.
-
-**5. A helper you can talk to.** *Ask Roots* answers questions about your own numbers, by typing or by voice:
-"Why is life cover for my spouse the first thing to fix?" It runs on a language model on your own Mac. Nothing you
-say leaves it.
-
-## Private by design, not by promise
-
-Most money apps ask you to link your bank accounts, upload statements to their servers, or create an account. Then
-they show you products to buy.
-
-Roots works the other way round:
-
-- **Everything stays on your Mac.** No server, no account, no cloud, no ads, no analytics. The app cannot reach the
-  internet.
-- **Locked with a passphrase you choose**, with Touch ID, a recovery key, and a separate passcode for your spouse.
-- **Nothing to sell you.** Roots does not recommend funds, policies or brokers.
-- **Open source.** You do not have to trust us. Every line of code is here for you, or someone you trust, to read.
-
-## Who it is for
-
-- **Anyone who manages the family's money** and worries about what happens if they cannot.
-- **Couples** who want both partners to know where everything is, not just one.
-- **Children of ageing parents** who want to help them put their affairs in order, gently and early.
-- **Anyone starting out**, who wants to build the habit of knowing their numbers.
-
-You do not need to be good with money to use Roots. It is written in plain English, it explains every term, and it
-starts you off with a sample family so you can see how it works before adding your own.
-
-## Give your family the gift of knowing
-
-Set aside one evening. Add what you have, fill in the Family file, and show it to the person who would need it. It
-may be the most caring thing you do for your family this year.
-
-**[Download Roots for Mac](https://github.com/nagabudigam/roots/releases/latest)** · free and open source
-
----
-
-## Screenshots
-
-_Placeholder: add screenshots of the sample family here before publishing (Home, My money, Plan, Check-up, Family
-file, Ask Roots, sign-in). Use the built-in sample family only, never real data._
+| | | |
+|---|---|---|
+| ![Money](site/images/money.png) | ![Cash flow](site/images/cashflow.png) | ![Plan](site/images/plan.png) |
+| ![Check-up](site/images/checkup.png) | ![Family file](site/images/family-file.png) | ![Ask Roots](site/images/ask.png) |
 
 ---
 
@@ -104,36 +38,25 @@ file, Ask Roots, sign-in). Use the built-in sample family only, never real data.
 | Area | What it does |
 |---|---|
 | **Home** | Family net worth, what you own and owe, a per-person view (View › person, ⌥⌘1–9), insights, and a "next steps" list. |
-| **My money** | Investments (19 kinds, from shares and mutual funds to PPF, Sukanya Samriddhi, chit funds and money lent), loans, insurance, people, other income. Joint items can be split between people by percentage. |
+| **Guided setup** | A welcome screen and an 8-step setup (about 15 minutes) with progress, saved as you go. Skip anything; a "Finish setting up" list keeps track. |
+| **Money** | Investments (19 kinds, from shares and mutual funds to PPF, Sukanya Samriddhi, chit funds and money lent), loans, insurance and insurance. Joint items can be split between people by percentage. |
 | **Import** | Broker and mutual-fund holdings statements as `.csv` or `.xlsx` (read by a small zip/XML reader written for this app). Drop a file on the window, or File › Import Statement (⌘I). Columns are matched automatically; you confirm before anything is added, and you can undo. |
-| **Plan** | Growth path month by month, retirement money needed vs likely, goals (education, marriage and your own), budget, FIRE numbers (Lean, Traditional, Fat, Coast), and a "what if we invested more" slider. A 300-run Monte Carlo band shows the range. |
+| **Cash flow** | Money in (salaries, rent, interest, pension, other income) and money out (expenses, EMIs, premiums), and what is left to invest. |
+| **Plan** | Growth path month by month, retirement money needed vs likely, goals (education, marriage and your own), FIRE numbers (Lean, Traditional, Fat, Coast), and a "what if we invested more" slider. A 300-run Monte Carlo band shows the range. |
 | **Check-up** | Essentials: emergency fund, medical cover, life cover for each earner, accident cover, EMI load, monthly investing, retirement money, and Will plus family details. An investment-mix rule of thumb by age and comfort with risk. |
+| **Family** | The people in the family, the Family file, and sharing with your spouse. |
 | **Family file** | Where each account and paper is kept, nominees, whom to call, bills to stop, the Will, and step-by-step claim guidance for each kind of asset in India. |
 | **Net-worth history** | One point per month, saved automatically; earlier months can be typed in. |
 | **Ask Roots** (⌘J) | Ask about the screen you are on, or about one card. Streaming answers, a "thinking" status, buttons that open the right page, follow-up questions, speech input and read-aloud, and a hands-free Talk mode. All on this Mac. |
 | **Exports** | Backup file (`.json`, locked when sign-in is on), Excel workbook (`.xlsx`, written by the app itself), Family Report PDF (A4). |
 | **Sign-in** | A passphrase, a 24-word recovery key, a passcode for each family member, and Touch ID. AES-256-GCM encryption. Locks on screen lock, sleep or idle. |
+| **Settings** (⌘,) | General, Security, Backup, Ask Roots and Reminders in one place. |
 | **Mac app** | Native menus and shortcuts, ⌘K command palette, Dock menu, reminders as macOS notifications (renewals, maturity, last EMI), Light/Dark/System appearance, window hidden from screenshots and screen sharing. |
 | **Indian formats** | ₹ with lakh and crore everywhere (₹58.9 L, ₹1.2 Cr), Indian digit grouping (12,34,567), amounts typed as `25L`, `1.2cr`, `5,00,000` or `Rs 18 lakh`. |
 
 ---
 
-## Privacy promise
-
-- **Your data stays on your Mac.** It is saved in `~/Library/Application Support/Family Net Worth/Roots data/`
-  (the folder keeps the app's old name so no one loses data), files readable only by you (mode `600`).
-- **The page cannot reach the internet.** Every request from the app window that is not for the app's own files is
-  refused (`desktop/main.js`). The only network calls are made by the Mac side of the app to `127.0.0.1`: the
-  local model app (Ollama on port 11434, LM Studio on port 1234) and, if you run one, a local Whisper server (8178).
-- **No server, no account, no telemetry, no analytics, no ads, no CDN.**
-- **Encryption when you turn on sign-in.** The record, its daily copies and backup files are encrypted with
-  AES-256-GCM using keys derived on your Mac.
-- **What is not encrypted:** Excel exports and the Family Report PDF. The app warns you before the first one. See
-  [docs/SECURITY.md](docs/SECURITY.md) for the full picture.
-
----
-
-## Quick start
+## For developers
 
 ### Requirements
 
@@ -204,6 +127,7 @@ roots/
 │   ├── smoke.js, signin-smoke.js, ask-smoke.js   End-to-end tests
 │   └── build/icon.html, icon-1024.png            Icon source
 ├── branding/                SVG logo and icons
+├── site/                    The website (GitHub Pages): index, install, guide, privacy
 ├── docs/                    Design and project documents
 └── package.json             Root helper scripts
 ```

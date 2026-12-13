@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Roots on your Mac · Roots</title>
+<meta name="description" content="How to download, verify, install, update and remove Roots, and how to set up Ask Roots with Ollama or LM Studio.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="roots-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Roots home">
+      <svg viewBox="18 16 84 92" fill="none" aria-hidden="true"><circle cx="60" cy="36" r="17" fill="#EF9F27"/><circle cx="60" cy="36" r="11" stroke="#FAC775" stroke-width="2"/><path d="M60 53v13" stroke="#0F6E56" stroke-width="4" stroke-linecap="round"/><path d="M60 66c0 12-26 12-30 28M60 66c0 12 26 12 30 28" stroke="#1D9E75" stroke-width="3.5" stroke-linecap="round"/><path d="M60 66v32" stroke="#085041" stroke-width="3.5" stroke-linecap="round"/><circle cx="30" cy="97" r="5" fill="#F0997B"/><circle cx="60" cy="101" r="5" fill="#85B7EB"/><circle cx="90" cy="97" r="5" fill="#AFA9EC"/></svg>
+      Roots
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="sr-only">Menu</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="guide.html">Guide</a></li>
+      <li><a href="install.html" aria-current="page">Install</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="https://github.com/nagabudigam/roots">GitHub</a></li>
+    </ul>
+    <a class="btn btn-primary" href="https://github.com/nagabudigam/roots/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download<span class="btn-dl-label"> for Mac</span></span></a>
+  </nav>
+</header>
+
+<main id="main">
+<header class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Install guide</span>
+    <h1 class="h-lg">Install Roots on your Mac.</h1>
+    <p class="lead">About five minutes, from download to your first look at the sample family. Free, with no account to create.</p>
+    <div class="btn-row center" style="margin-top:32px">
+      <a class="btn btn-primary" href="https://github.com/nagabudigam/roots/releases/latest">Download for Mac</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap doc">
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#requirements">What you need</a></li>
+      <li><a href="#download">Download and check</a></li>
+      <li><a href="#applications">Drag to Applications</a></li>
+      <li><a href="#first-open">Open it the first time</a></li>
+      <li><a href="#ask">Set up Ask Roots</a></li>
+      <li><a href="#update">Update</a></li>
+      <li><a href="#uninstall">Uninstall</a></li>
+      <li><a href="#source">Build from source</a></li>
+    </ol>
+  </nav>
+
+  <article class="prose">
+    <section id="requirements" aria-labelledby="h-req">
+      <h2 id="h-req">What you need</h2>
+      <ul>
+        <li><strong>A Mac with Apple silicon</strong> (M1 or later), running macOS.</li>
+        <li>About 130 MB for the download.</li>
+        <li><strong>Optional, for Ask Roots:</strong> the free Ollama or LM Studio app, and a model downloaded into it. Roots works fully without them.</li>
+      </ul>
+      <p>There is no Windows, iPhone or Android version for now.</p>
+    </section>
+
+    <section id="download" aria-labelledby="h-dl">
+      <h2 id="h-dl">Download and check the file</h2>
+      <ol class="numbered">
+        <li>Open the <a href="https://github.com/nagabudigam/roots/releases/latest">latest release on GitHub</a>.</li>
+        <li>Under <strong>Assets</strong>, download <code>Roots-1.1.0-arm64.dmg</code>. Also download <code>Roots-1.1.0-arm64.dmg.sha256</code>, a tiny file that holds the download's fingerprint.</li>
+        <li>
+          <p><strong>Check the fingerprint (recommended).</strong> This proves the file you have is exactly the one that was published. Open <strong>Terminal</strong> (in Applications › Utilities) and type:</p>
+<pre><code>cd ~/Downloads
+shasum -a 256 -c Roots-1.1.0-arm64.dmg.sha256</code></pre>
+          <p>You should see <code>Roots-1.1.0-arm64.dmg: OK</code>. If it says <code>FAILED</code>, delete the file and download it again.</p>
+        </li>
+      </ol>
+      <div class="note"><p>You can also print the fingerprint with <code>shasum -a 256 ~/Downloads/Roots-1.1.0-arm64.dmg</code> and compare it by eye with the text inside the <code>.sha256</code> file.</p></div>
+    </section>
+
+    <section id="applications" aria-labelledby="h-app">
+      <h2 id="h-app">Drag to Applications</h2>
+      <ol class="numbered">
+        <li>Double-click <code>Roots-1.1.0-arm64.dmg</code> to open it.</li>
+        <li>Drag <strong>Roots</strong> into the <strong>Applications</strong> folder.</li>
+        <li>Eject the disk image (the ⏏ button next to it in Finder). You can then delete the <code>.dmg</code>.</li>
+      </ol>
+    </section>
+
+    <section id="first-open" aria-labelledby="h-first">
+      <h2 id="h-first">Open it the first time</h2>
+      <p>Roots is not yet notarised by Apple, so the first time you open it, macOS will warn that it cannot check the app. This is expected for this release. You only need to do this once.</p>
+      <h3>Option 1: right-click › Open</h3>
+      <ol class="numbered">
+        <li>In Finder, open your Applications folder.</li>
+        <li>Right-click (or Control-click) <strong>Roots</strong> and choose <strong>Open</strong>.</li>
+        <li>In the message that appears, click <strong>Open</strong> again.</li>
+      </ol>
+      <h3>Option 2: Open Anyway</h3>
+      <ol class="numbered">
+        <li>Double-click Roots. When macOS blocks it, click <strong>Done</strong> or <strong>OK</strong>.</li>
+        <li>Open <strong>System Settings › Privacy &amp; Security</strong> and scroll down to the Security section.</li>
+        <li>Next to the message about Roots, click <strong>Open Anyway</strong>, then confirm.</li>
+      </ol>
+      <div class="note"><p><strong>Why the warning?</strong> Apple's notarisation needs a paid developer account. Roots is free and open source, and every line of its code is <a href="https://github.com/nagabudigam/roots">on GitHub</a>. Checking the SHA-256 fingerprint above tells you the download has not been changed.</p></div>
+      <p>Roots opens with a short welcome. From there you can set up your family, open a backup file, or look around with a sample family first. See <a href="guide.html#first-run">the guide</a>.</p>
+    </section>
+
+    <section id="ask" aria-labelledby="h-ask">
+      <h2 id="h-ask">Set up Ask Roots (optional)</h2>
+      <p>Ask Roots answers questions about your own numbers. It uses a language model that runs on your Mac, through a free app you install yourself. Roots never downloads a model on its own, and it only talks to that app on your Mac (<code>127.0.0.1</code>).</p>
+      <h3>With Ollama (recommended)</h3>
+      <ol class="numbered">
+        <li>Install Ollama from <a href="https://ollama.com">ollama.com</a>, and open it.</li>
+        <li>
+          <p>Open Terminal and download a model for chat:</p>
+<pre><code>ollama pull gemma3</code></pre>
+        </li>
+        <li>
+          <p>For speaking your questions and Talk mode, download a model that can also hear:</p>
+<pre><code>ollama pull gemma4</code></pre>
+        </li>
+        <li>Open Roots and press <kbd>⌘J</kbd>. Ask Roots finds the model by itself.</li>
+      </ol>
+      <p>Roots picks the largest model you have installed, up to 12 GB, unless you choose one yourself.</p>
+      <h3>With LM Studio</h3>
+      <ol class="numbered">
+        <li>Install LM Studio and download a model inside it.</li>
+        <li>Load the model and start LM Studio's local server (it runs on port 1234).</li>
+        <li>Open Roots and press <kbd>⌘J</kbd>.</li>
+      </ol>
+      <div class="note warn"><p><strong>Keep it local.</strong> Roots sends your numbers to whatever model app answers on your Mac. Some model apps offer "cloud" models that send your question to the internet. Use a model that runs on your Mac, so nothing leaves it.</p></div>
+      <p>Model licences, such as Gemma's terms of use, apply to your own download.</p>
+    </section>
+
+    <section id="update" aria-labelledby="h-upd">
+      <h2 id="h-upd">Update to a new version</h2>
+      <p>Roots does not update itself, because it never connects to the internet. To update:</p>
+      <ol class="numbered">
+        <li>Save a backup first: <strong>File › Save Backup…</strong> (<kbd>⌘S</kbd>).</li>
+        <li>Quit Roots (<kbd>⌘Q</kbd>).</li>
+        <li>Download the new <code>.dmg</code> from the <a href="https://github.com/nagabudigam/roots/releases">releases page</a>, check it, and drag Roots into Applications. Choose <strong>Replace</strong>.</li>
+        <li>Open Roots. Your data stays where it was.</li>
+      </ol>
+      <p>After an update, Roots may ask for your passphrase once before Touch ID works again. Backups made by a newer version may not open in an older one.</p>
+      <p>Watch the <a href="https://github.com/nagabudigam/roots">GitHub repository</a> to hear about new releases, including security fixes.</p>
+    </section>
+
+    <section id="uninstall" aria-labelledby="h-un">
+      <h2 id="h-un">Uninstall, and where your data lives</h2>
+      <p>Your family record is kept in this folder on your Mac, readable only by you:</p>
+<pre><code>~/Library/Application Support/Family Net Worth/Roots data/</code></pre>
+      <p>The folder keeps the app's old name, so that no one loses their data. Roots also keeps a daily copy there for each of the last 30 days.</p>
+      <h3>To remove the app only</h3>
+      <p>Quit Roots and drag it from Applications to the Bin. Your data stays in the folder above, so you can install Roots again later and carry on.</p>
+      <h3>To remove everything</h3>
+      <ol class="numbered">
+        <li>If you might want your data later, save a backup first, and keep your passphrase or recovery key with it.</li>
+        <li>In Roots, use <strong>Erase everything</strong> in Settings › Security. Or quit Roots and, in Finder, choose <strong>Go › Go to Folder…</strong>, type <code>~/Library/Application Support/Family Net Worth</code>, and move that folder to the Bin.</li>
+        <li>Drag Roots from Applications to the Bin, and empty the Bin.</li>
+      </ol>
+      <div class="note warn"><p><strong>Erasing cannot be undone.</strong> Backup files you saved elsewhere, Excel exports and Family Report PDFs are not touched. Delete those yourself if you need to.</p></div>
+    </section>
+
+    <section id="source" aria-labelledby="h-src">
+      <h2 id="h-src">Build from source</h2>
+      <p>For developers, or anyone who prefers to build the app from the code they have read. You need macOS on Apple silicon, <strong>Node.js 22.12 or newer</strong>, and Xcode command-line tools.</p>
+<pre><code>git clone https://github.com/nagabudigam/roots.git
+cd roots/desktop
+npm install              <span class="c"># first time only</span>
+npx install-electron     <span class="c"># first time only: downloads the Electron runtime</span>
+npm start                <span class="c"># copies ../www into desktop/www and opens the app</span></code></pre>
+      <p>To make the app and disk image:</p>
+<pre><code>cd desktop
+npm run build            <span class="c"># → dist/Roots-darwin-arm64/Roots.app and dist/Roots arm64.dmg</span></code></pre>
+      <p>The build is ad-hoc signed, so it runs on the Mac that built it. On another Mac, use right-click › Open as above. To test, run <code>npm run smoke</code>, <code>npm run signin-smoke</code> and <code>npm run ask-smoke</code> (the last needs Ollama or LM Studio running).</p>
+      <p>See <a href="https://github.com/nagabudigam/roots/blob/main/docs/DEVELOPMENT.md">DEVELOPMENT.md</a> and <a href="https://github.com/nagabudigam/roots/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for more.</p>
+    </section>
+  </article>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Roots</h2>
+        <p>A free, private Mac app that helps Indian families keep a clear record of their money, for the people they love.</p>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul><li><a href="guide.html">Using Roots</a></li><li><a href="install.html">Install guide</a></li><li><a href="privacy.html">Privacy and security</a></li><li><a href="index.html#faq">Questions</a></li></ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul><li><a href="https://github.com/nagabudigam/roots">GitHub</a></li><li><a href="https://github.com/nagabudigam/roots/releases/latest">Download</a></li><li><a href="https://github.com/nagabudigam/roots/blob/main/LICENSE">MIT licence</a></li></ul>
+      </div>
+    </div>
+    <p class="disclaimer"><strong>Disclaimer.</strong> Roots is a tool for organising your own records and learning about money. It is not financial, investment, insurance, tax or legal advice, and the people who made it are not SEBI-registered advisers. Projections use simple assumptions and will be wrong in ways that matter. Answers from Ask Roots come from a small language model running on your Mac and can be wrong. Check important decisions with a SEBI-registered investment adviser, a chartered accountant or a lawyer.</p>
+    <div class="footer-bottom">
+      <span>Released under the <a href="https://github.com/nagabudigam/roots/blob/main/LICENSE">MIT licence</a>. This website has no cookies, trackers or analytics.</span>
+      <a href="https://github.com/nagabudigam/roots">github.com/nagabudigam/roots</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

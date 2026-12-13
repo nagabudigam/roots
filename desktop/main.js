@@ -76,7 +76,7 @@ const cmd = name => () => {
 let people = []; // names for View › person, sent by the page (no amounts)
 let setTheme = () => 'system';
 function menu() {
-  const go = [['Home', 'dash'], ['My money', 'data'], ['Plan', 'proj'], ['Check-up', 'sugg'], ['Family file', 'guide'], ['Backup', 'safe']]
+  const go = [['Home', 'dash'], ['Money', 'data'], ['Cash flow', 'flow'], ['Plan', 'proj'], ['Check-up', 'sugg'], ['Family', 'guide']]
     .map(([label, t], i) => ({ label, accelerator: 'Cmd+' + (i + 1), click: cmd('go:' + t) }));
   const who = [{ label: 'Whole family', accelerator: 'Alt+Cmd+1', click: cmd('scope:0') },
     ...(people.length ? people : ['Person 1', 'Person 2']).slice(0, 8).map((n, i) => ({ label: n, accelerator: 'Alt+Cmd+' + (i + 2), click: cmd('scope:' + (i + 1)) }))];

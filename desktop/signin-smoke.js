@@ -18,7 +18,7 @@ app.whenReady().then(async () => {
   const shot = n => wc.capturePage().then(i => fs.writeFileSync(path.join(out, n), i.toPNG()));
   const dataDir = path.join(tmp, 'Roots data');
 
-  await js(`window.confirm=()=>true; document.querySelector('[data-act=keep]').click(); await W(400); state.user='Asha'; save(); await W(300); return 1`);
+  await js(`window.confirm=()=>true; document.querySelector('[data-ob=look]').click(); await W(200); document.querySelector('[data-act=keep]').click(); await W(400); state.user='Asha'; save(); await W(300); return 1`);
   ok('plain daily copy exists before setup', fs.readdirSync(path.join(dataDir, 'daily')).length > 0);
   wc.reload(); await loaded();
   ok('setup offered when the app opens with your own data', await js(`return !!document.querySelector('.su-card')`));
@@ -43,13 +43,14 @@ app.whenReady().then(async () => {
   const disk = fs.readFileSync(path.join(dataDir, 'roots.json'), 'utf8');
   ok('file on disk is locked (v2) and has no amounts or holdings', /"enc":2/.test(disk) && !/Index fund|holdings/.test(disk));
   ok('file readable only by you (600)', (fs.statSync(path.join(dataDir, 'roots.json')).mode & 0o777) === 0o600);
-  await js(`tab='safe'; render(); await W(200); document.querySelector('.sg-list').scrollIntoView({block:'center'}); return 1`);
+  ok('the old Backup page opens Settings › Security with the sign-in card', await js(`tab='safe'; sub.safe='security'; render(); await W(200); const l=document.querySelector('#setp .sg-list'); if(l) l.scrollIntoView({block:'center'}); return stg.open && stg.tab==='security' && !!l && tab!=='safe'`));
   await shot('s5-signin-card.png');
 
   ok('family passcode added', await js(`sgEdit='mem'; render(); await W(50); $('#sgWho').value='Spouse'; $('#sgC1').value=$('#sgC2').value='spouse-pass-1'; await sgAct('sgMem'); return sec.slots.some(s=>s.k==='mem'&&s.n==='Spouse')`));
 
   wc.send('host:lock', 'screen'); await sleep(800);
   ok('locks when the screen locks, and drops the key and numbers', await js(`return !!locked && state===null && sec.raw===null && sec.key===null`));
+  ok('Settings panel removed while locked', await js(`return !document.getElementById('setp') && !stg.open`));
   ok('ask panel hidden while locked', await js(`const f=document.getElementById('askFab'); return !f || getComputedStyle(f).display==='none'`));
   ok("Who's opening shows both people", await js(`return [...document.querySelectorAll('.lk-p')].map(b=>b.textContent).join('|')`).then(s => /Asha/.test(s) && /Spouse/.test(s)));
   await shot('s6-whos-opening.png');

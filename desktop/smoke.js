@@ -20,7 +20,7 @@ app.whenReady().then(async () => {
   await wc.capturePage().then(i => fs.writeFileSync(path.join(out, 'mac-1-first.png'), i.toPNG()));
   // keep the sample, set a password, check what is stored, reload -> sign-in screen
   // keep the sample, lock it with a passphrase (sign-in v2 setup), check what is stored, reload -> sign-in screen
-  log('keep+lock', await js(`window.confirm=()=>true; document.querySelector('[data-act=keep]').click(); await new Promise(r=>setTimeout(r,300));
+  log('keep+lock', await js(`window.confirm=()=>true; document.querySelector('[data-ob=look]').click(); await new Promise(r=>setTimeout(r,200)); document.querySelector('[data-act=keep]').click(); await new Promise(r=>setTimeout(r,300));
     setupV={step:1}; render(); await new Promise(r=>setTimeout(r,200));
     $('#suP1').value=$('#suP2').value='smoke test pass nine'; await suAct('suNext');
     $('#suW1').value=setupV.words[setupV.ask[0]]; $('#suW2').value=setupV.words[setupV.ask[1]]; await suAct('suNext');

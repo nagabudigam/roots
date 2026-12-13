@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roots: your family's money, in one place. A private Mac app for Indian families</title>
+<meta name="description" content="Roots is a free, open-source Mac app that helps Indian families see everything they own, owe and are covered for, plan ahead, and leave a clear record for the people they love. Everything stays on your Mac.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="roots-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Roots home">
+      <svg viewBox="18 16 84 92" fill="none" aria-hidden="true"><circle cx="60" cy="36" r="17" fill="#EF9F27"/><circle cx="60" cy="36" r="11" stroke="#FAC775" stroke-width="2"/><path d="M60 53v13" stroke="#0F6E56" stroke-width="4" stroke-linecap="round"/><path d="M60 66c0 12-26 12-30 28M60 66c0 12 26 12 30 28" stroke="#1D9E75" stroke-width="3.5" stroke-linecap="round"/><path d="M60 66v32" stroke="#085041" stroke-width="3.5" stroke-linecap="round"/><circle cx="30" cy="97" r="5" fill="#F0997B"/><circle cx="60" cy="101" r="5" fill="#85B7EB"/><circle cx="90" cy="97" r="5" fill="#AFA9EC"/></svg>
+      Roots
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="sr-only">Menu</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="guide.html">Guide</a></li>
+      <li><a href="install.html">Install</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="https://github.com/nagabudigam/roots">GitHub</a></li>
+    </ul>
+    <a class="btn btn-primary" href="https://github.com/nagabudigam/roots/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download<span class="btn-dl-label"> for Mac</span></span></a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ Hero ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <svg class="mark reveal" viewBox="18 16 84 92" fill="none" aria-hidden="true"><circle cx="60" cy="36" r="17" fill="#EF9F27"/><circle cx="60" cy="36" r="11" stroke="#FAC775" stroke-width="2"/><path d="M60 53v13" stroke="#0F6E56" stroke-width="4" stroke-linecap="round"/><path d="M60 66c0 12-26 12-30 28M60 66c0 12 26 12 30 28" stroke="#1D9E75" stroke-width="3.5" stroke-linecap="round"/><path d="M60 66v32" stroke="#085041" stroke-width="3.5" stroke-linecap="round"/><circle cx="30" cy="97" r="5" fill="#F0997B"/><circle cx="60" cy="101" r="5" fill="#85B7EB"/><circle cx="90" cy="97" r="5" fill="#AFA9EC"/></svg>
+    <h1 id="hero-title" class="h-xl reveal d1">Your family's money, in one place, <span class="grad">for the day you are not there to explain it.</span></h1>
+    <p class="lead reveal d2">A free, private Mac app that helps Indian families see everything they own, owe and are covered for, plan ahead, and leave behind a clear record, so that no one you love is left searching.</p>
+    <div class="btn-row center reveal d3">
+      <a class="btn btn-primary" href="https://github.com/nagabudigam/roots/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Mac</a>
+      <a class="btn btn-ghost" href="https://github.com/nagabudigam/roots"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>View on GitHub</a>
+    </div>
+    <ul class="badges reveal d3" aria-label="At a glance">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Stays on your Mac</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6M3 3l18 18"/></svg>No account</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5"/></svg>Free &amp; open source (MIT)</li>
+    </ul>
+  </div>
+  <div class="hero-shot reveal">
+    <figure class="window" style="margin:0">
+      <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Roots</span></div>
+      <div class="shot">
+        <div class="mock" aria-hidden="true">
+          <div class="mock-side"><b class="on"></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+          <div class="mock-main">
+            <div class="mock-hero"><s></s><u></u></div>
+            <div class="mock-chart"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><defs><linearGradient id="mg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".35"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs><path d="M0 100 C40 96 60 90 100 84 S170 70 210 62 S290 40 330 30 S380 18 400 12 V120 H0Z" fill="url(#mg)"/><path d="M0 100 C40 96 60 90 100 84 S170 70 210 62 S290 40 330 30 S380 18 400 12" fill="none" stroke="#6366f1" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
+            <div class="mock-cards"><b></b><b></b><b></b></div>
+          </div>
+        </div>
+        <img src="images/home-light.png" width="2560" height="1600" alt="The Roots Home page: a sample family's net worth in lakh and crore, how it has grown month by month, and what they own, owe and are covered for.">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ Story ============ -->
+<section class="story" id="why" aria-labelledby="story-title">
+  <div class="wrap">
+    <p class="center"><span class="eyebrow">Why Roots exists</span></p>
+    <h2 id="story-title" class="sr-only">Why Roots exists</h2>
+    <blockquote class="reveal">If something happened to me tomorrow, would my family know where everything is?</blockquote>
+    <p class="answer reveal">For most of us, the honest answer is no.</p>
+    <div class="story-body reveal">
+      <p>In a typical Indian family, the money is spread across a dozen places.</p>
+    </div>
+    <ul class="scatter reveal" aria-label="Where a family's money is often kept">
+      <li>PF with this employer</li><li>An old PF with the last</li><li>PPF at the post office</li><li>Mutual funds at 2–3 fund houses</li><li>Shares in a demat account</li><li>FDs in two banks</li><li>Gold in a locker</li><li>A flat, with a loan against it</li><li>A term plan</li><li>A family health policy</li><li>An old endowment policy</li><li>An NPS account</li><li>Money lent to a cousin, written down nowhere</li>
+    </ul>
+    <p class="one-head reveal">And almost all of it lives in <em>one person's head</em>.</p>
+    <div class="story-body after reveal">
+      <p>When that person is suddenly not there, the family has to grieve and, at the same time, play detective. Which bank? Which policy number? Is there a nominee? Where are the papers? Who do we call?</p>
+      <p>Families spend months, sometimes years, chasing money that is rightfully theirs. Some of it is never found. So much money goes unclaimed in India that the Reserve Bank of India built a portal, UDGAM, just to help people search for it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Numbers ============ -->
+<section id="numbers" aria-labelledby="numbers-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The numbers</span>
+      <h2 id="numbers-title" class="h-lg">What is lying unclaimed in India.</h2>
+      <p class="lead">Families lose money not because it is gone, but because no one knew it was there.</p>
+    </div>
+    <div class="stats">
+      <article class="stat big reveal">
+        <p class="num">₹1.84 lakh crore</p>
+        <p class="what">All unclaimed financial assets: bank deposits, insurance, mutual funds, dividends, shares and provident funds.</p>
+        <p class="when">Ministry of Finance, <i>Aapki Poonji, Aapka Adhikar</i> campaign, October 2025<a class="fn" href="#src-1" aria-label="Source 1">1</a></p>
+      </article>
+      <article class="stat half reveal">
+        <p class="num">₹67,003 crore</p>
+        <p class="what">Bank deposits untouched for 10 years, moved to the RBI's DEA Fund.</p>
+        <p class="when">30 June 2025 · Government reply in Parliament<a class="fn" href="#src-2" aria-label="Source 2">2</a></p>
+      </article>
+      <article class="stat half reveal d1">
+        <p class="num">₹80,000–90,000 crore</p>
+        <p class="what">Shares and dividends with the Investor Education and Protection Fund.</p>
+        <p class="when">31 March 2025 · Economic Advisory Council to the PM<a class="fn" href="#src-3" aria-label="Source 3">3</a></p>
+      </article>
+      <article class="stat half reveal">
+        <p class="num">₹20,062 crore</p>
+        <p class="what">Money with life insurers that no one has claimed.</p>
+        <p class="when">31 March 2024 · IRDAI annual report<a class="fn" href="#src-4" aria-label="Source 4">4</a></p>
+      </article>
+      <article class="stat half reveal d1">
+        <p class="num">₹3,811 crore</p>
+        <p class="what">Mutual-fund redemptions and dividends not paid out.</p>
+        <p class="when">31 March 2026 · SEBI annual report<a class="fn" href="#src-5" aria-label="Source 5">5</a></p>
+      </article>
+    </div>
+    <p class="caveat reveal">These figures come from different dates and count different things, and some overlap, so they should not be added together. But the message is the same everywhere.</p>
+
+    <h3 class="center h-md reveal" style="margin-top:88px">And the knowledge gap starts at home.</h3>
+    <div class="people-stats">
+      <article class="stat reveal">
+        <p class="num">8 in 10 spouses</p>
+        <p class="what">did not know the detailed assets and liabilities of their partner.</p>
+        <p class="when">2020 survey of about 900 investors, Mudra Portfolio Managers<a class="fn" href="#src-6" aria-label="Source 6">6</a></p>
+      </article>
+      <article class="stat reveal d1">
+        <p class="num">~15% have a Will</p>
+        <p class="what">Only about 15% of people had a Will.</p>
+        <p class="when">2026 survey of 1,218 people across 20+ Indian cities, 1 Finance<a class="fn" href="#src-7" aria-label="Source 7">7</a></p>
+      </article>
+    </div>
+    <p class="caveat reveal">Small samples, but anyone who has helped a family through a death in India will recognise the picture.</p>
+    <p class="punch reveal">The fix is not a better investment. It is <span>a clear record, kept up to date, that your family can open.</span> That is what Roots is.</p>
+  </div>
+</section>
+
+<!-- ============ What Roots does ============ -->
+<section class="section-alt" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What Roots does</span>
+      <h2 id="features-title" class="h-lg">Five things, for your whole family.</h2>
+      <p class="lead">Set aside one evening. A guided setup takes about 15 minutes, and a rough number is fine to start.</p>
+    </div>
+
+    <div class="features">
+      <article class="feature">
+        <div class="feature-text reveal">
+          <span class="feature-num" aria-hidden="true">1</span>
+          <h3>One honest picture.</h3>
+          <p>Add what you own and owe once, for each person in the family. Or import your broker and mutual-fund statements. Roots shows your family's net worth in lakh and crore, the way you think about it, and how it has changed month by month.</p>
+          <ul>
+            <li>PF, PPF, NPS, Sukanya Samriddhi, mutual funds, shares, FDs, gold, property, chit funds, money lent, loans and insurance</li>
+            <li>Cash flow: money in and money out each month, in one place</li>
+            <li>Type amounts the way you say them: 25L, 1.2cr or Rs 18 lakh</li>
+          </ul>
+        </div>
+        <figure class="window reveal d1" style="margin:0">
+          <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Money</span></div>
+          <div class="shot">
+            <div class="mock" aria-hidden="true"><div class="mock-side"><b></b><b class="on"></b><b></b><b></b><b></b><b></b><b></b></div><div class="mock-main"><div class="mock-cards"><b></b><b></b><b></b></div><div class="mock-rows"><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b></div></div></div>
+            <img src="images/money.png" width="1600" height="1000" loading="lazy" alt="The Money page in Roots, listing a sample family's investments, loans and insurance, person by person.">
+          </div>
+        </figure>
+      </article>
+
+      <article class="feature">
+        <div class="feature-text reveal">
+          <span class="feature-num" aria-hidden="true">2</span>
+          <h3>A plan you can see.</h3>
+          <p>When can you stop working? Will there be enough for your children's education and your own retirement? What changes if you invest ₹10,000 more a month? Roots draws the path, with the ups and downs markets bring.</p>
+          <ul>
+            <li>Retirement money needed, next to what you are likely to have</li>
+            <li>Goals for education, marriage and your own</li>
+            <li>A "what if we invested more" slider, and a band that shows the range</li>
+          </ul>
+        </div>
+        <figure class="window reveal d1" style="margin:0">
+          <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Plan</span></div>
+          <div class="shot">
+            <div class="mock" aria-hidden="true"><div class="mock-side"><b></b><b></b><b></b><b class="on"></b><b></b><b></b><b></b></div><div class="mock-main"><div class="mock-hero"><s></s><u></u></div><div class="mock-chart"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 110 C80 100 160 80 240 55 S360 20 400 8 V40 C360 50 300 70 240 80 S80 108 0 112Z" fill="#6366f1" fill-opacity=".14"/><path d="M0 111 C80 102 160 88 240 68 S360 34 400 24" fill="none" stroke="#6366f1" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div><div class="mock-cards"><b></b><b></b><b></b></div></div></div>
+            <img src="images/plan.png" width="1600" height="1000" loading="lazy" alt="The Plan page in Roots, drawing a sample family's money growing towards retirement, with a shaded band for the ups and downs of markets.">
+          </div>
+        </figure>
+      </article>
+
+      <article class="feature">
+        <div class="feature-text reveal">
+          <span class="feature-num" aria-hidden="true">3</span>
+          <h3>A check-up, like a health check for your money.</h3>
+          <p>Is there enough life cover for each earner? Medical cover for everyone? An emergency fund? Are your EMIs too heavy? Is there a Will? Roots checks the essentials and tells you, in plain English, what to fix first.</p>
+        </div>
+        <figure class="window reveal d1" style="margin:0">
+          <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Check-up</span></div>
+          <div class="shot">
+            <div class="mock" aria-hidden="true"><div class="mock-side"><b></b><b></b><b></b><b></b><b class="on"></b><b></b><b></b></div><div class="mock-main"><div class="mock-hero"><s></s><u></u></div><div class="mock-rows checks"><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b></div></div></div>
+            <img src="images/checkup.png" width="1600" height="1000" loading="lazy" alt="The Check-up page in Roots, showing which money essentials a sample family has covered and what to fix first.">
+          </div>
+        </figure>
+      </article>
+
+      <article class="feature heart">
+        <div class="feature-text reveal">
+          <span class="feature-num" aria-hidden="true">4</span>
+          <h3>The Family file. <span class="tag">The heart of Roots</span></h3>
+          <p>For every account: where it is kept, the account number, the nominee, where the papers are, and whom to call. Roots shows which accounts still have no nominee. The people to contact. The bills to stop. Where the Will is.</p>
+          <ul>
+            <li>Step-by-step guidance on how your family claims each kind of asset in India</li>
+            <li>Print it as a Family Report PDF and keep it with your important papers</li>
+          </ul>
+        </div>
+        <figure class="window reveal d1" style="margin:0">
+          <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Family</span></div>
+          <div class="shot">
+            <div class="mock" aria-hidden="true"><div class="mock-side"><b></b><b></b><b></b><b></b><b></b><b class="on"></b><b></b></div><div class="mock-main"><div class="mock-hero warm"><s></s><u></u></div><div class="mock-rows"><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b><b><i></i></b></div></div></div>
+            <img src="images/family-file.png" width="1600" height="1000" loading="lazy" alt="The Family file in Roots: where each account and paper is kept, nominees, people to call and how to claim each asset.">
+          </div>
+        </figure>
+      </article>
+
+      <article class="feature">
+        <div class="feature-text reveal">
+          <span class="feature-num" aria-hidden="true">5</span>
+          <h3>A helper you can talk to.</h3>
+          <p><b>Ask Roots</b> answers questions about your own numbers, by typing or by voice: "Why is life cover for my spouse the first thing to fix?" It runs on a language model on your own Mac. Nothing you say leaves it.</p>
+        </div>
+        <figure class="window reveal d1" style="margin:0">
+          <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Ask Roots</span></div>
+          <div class="shot">
+            <div class="mock" aria-hidden="true"><div class="mock-side"><b class="on"></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="mock-main"><div class="mock-split"><div><div class="mock-hero"><s></s><u></u></div><div class="mock-chart"></div></div><div class="mock-ask"><i class="q"></i><i class="a"></i><i class="btn2"></i><i class="q" style="width:55%"></i><i class="a s"></i><i class="bar"></i></div></div></div></div>
+            <img src="images/ask.png" width="1600" height="1000" loading="lazy" alt="The Ask Roots panel answering a question about a sample family's life cover, with buttons that open the right page.">
+          </div>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Private by design ============ -->
+<section class="privacy-band" id="private" aria-labelledby="private-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Private by design, not by promise</span>
+      <h2 id="private-title" class="h-lg">Your money is nobody else's business.</h2>
+      <p class="lead">Most money apps ask you to link your bank accounts, upload statements to their servers, or create an account. Then they show you products to buy. Roots works the other way round.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card reveal">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+        <h3>Stays on your Mac</h3>
+        <p>No server, no account, no cloud, no ads, no analytics. The app cannot reach the internet.</p>
+      </div>
+      <div class="card reveal d1">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <h3>Locked with your passphrase</h3>
+        <p>With Touch ID, a recovery key, and a separate passcode for your spouse.</p>
+      </div>
+      <div class="card reveal d2">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span>
+        <h3>Nothing to sell you</h3>
+        <p>Roots does not recommend funds, policies or brokers.</p>
+      </div>
+      <div class="card reveal d3">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
+        <h3>Open source</h3>
+        <p>You do not have to trust us. Every line of code is there for you, or someone you trust, to read.</p>
+      </div>
+    </div>
+    <p class="center" style="margin-top:44px"><a class="btn btn-ghost" href="privacy.html">How your data is protected</a></p>
+  </div>
+</section>
+
+<!-- ============ Ask Roots ============ -->
+<section class="ask" id="ask" aria-labelledby="ask-title">
+  <div class="wrap ask-grid">
+    <div class="reveal">
+      <span class="eyebrow">Ask Roots, a local AI</span>
+      <h2 id="ask-title" class="h-lg">Ask about your money. It never leaves your Mac.</h2>
+      <p class="lead">Ask about the page you are on, or about one card. Type, or just speak. Ask Roots runs on a language model on your own Mac, so your questions and your numbers stay with you.</p>
+      <div class="bubbles" aria-label="An example question">
+        <p class="bubble me">Why is life cover for my spouse the first thing to fix?</p>
+      </div>
+      <ul class="pill-row" aria-label="What Ask Roots can do">
+        <li>Answers that stream in</li><li>Buttons that open the right page</li><li>Follow-up questions</li><li>Speak your question</li><li>Read-aloud</li><li>Hands-free Talk mode</li>
+      </ul>
+      <p class="muted" style="margin-top:22px;font-size:15px">Optional. Needs the free Ollama or LM Studio app. <a href="install.html#ask">How to set it up</a>.</p>
+    </div>
+    <figure class="window reveal d1" style="margin:0">
+      <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Ask Roots</span></div>
+      <div class="shot">
+        <div class="mock" aria-hidden="true"><div class="mock-side"><b class="on"></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="mock-main"><div class="mock-split"><div><div class="mock-hero"><s></s><u></u></div><div class="mock-chart"></div></div><div class="mock-ask"><i class="q"></i><i class="a"></i><i class="btn2"></i><i class="q" style="width:55%"></i><i class="a s"></i><i class="bar"></i></div></div></div></div>
+            <img src="images/ask.png" width="1600" height="1000" loading="lazy" alt="Ask Roots answering a spoken question in the app, running on a language model on the same Mac.">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ Comparison ============ -->
+<section class="section-alt" id="compare" aria-labelledby="compare-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How Roots compares</span>
+      <h2 id="compare-title" class="h-lg">Built to help your family know.</h2>
+      <p class="lead">There are good apps for tracking money in India. Most are built to help you invest. Here is an honest comparison.</p>
+    </div>
+    <div class="table-scroll reveal" tabindex="0" role="region" aria-labelledby="compare-caption">
+      <table class="compare">
+        <caption id="compare-caption" class="sr-only">Roots compared with INDmoney, Kuvera, MProfit, Kubera and a spreadsheet</caption>
+        <thead>
+          <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="roots">Roots</th><th scope="col">INDmoney</th><th scope="col">Kuvera</th><th scope="col">MProfit</th><th scope="col">Kubera</th><th scope="col">A spreadsheet</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Where your data lives</th><td class="roots">Only on your Mac</td><td>Their cloud</td><td>Their cloud</td><td>Desktop or their cloud</td><td>Their cloud</td><td>Your computer</td></tr>
+          <tr><th scope="row">Account or sign-up needed</th><td class="roots">No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">Also sells investments to you</th><td class="roots">No</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><th scope="row">Made for Indian assets<small>PF, PPF, NPS, SSY, gold, chit funds</small></th><td class="roots yes">Yes</td><td>Mostly</td><td>Mutual funds first</td><td>Yes</td><td>No, global</td><td>What you build</td></tr>
+          <tr><th scope="row">Whole-family view</th><td class="roots yes">Yes, one record</td><td>Yes, each member needs an account</td><td>Yes</td><td>Yes</td><td>Yes</td><td>What you build</td></tr>
+          <tr><th scope="row">What-to-do guide for the family<small>Nominees, papers, whom to call, how to claim each asset in India</small></th><td class="roots yes">Yes, the Family file</td><td>No</td><td>No</td><td>No</td><td>Partly: sends your data to a beneficiary if you go quiet</td><td>No</td></tr>
+          <tr><th scope="row">Check-up<small>Life and medical cover, emergency fund, Will</small></th><td class="roots yes">Yes</td><td>—</td><td>—</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><th scope="row">Retirement and goal plan</th><td class="roots yes">Yes</td><td>—</td><td>Yes</td><td>No</td><td>—</td><td>What you build</td></tr>
+          <tr><th scope="row">Assistant that runs on your own computer</th><td class="roots yes">Yes</td><td>No</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><th scope="row">Live prices and automatic sync</th><td class="roots">No (you update, or import a statement)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">Tax and capital-gains reports</th><td class="roots">No</td><td>—</td><td>Yes</td><td>Yes</td><td>No</td><td>What you build</td></tr>
+          <tr><th scope="row">Platforms</th><td class="roots">Mac only</td><td>Phone, web</td><td>Phone, web</td><td>Windows, web, phone</td><td>Web, phone</td><td>Any</td></tr>
+          <tr><th scope="row">Price</th><td class="roots">Free</td><td>Free to use; earns from investing</td><td>Free to use; earns from investing</td><td>Paid plans</td><td>Paid (about $150–250 a year)</td><td>Free</td></tr>
+          <tr><th scope="row">Open source</th><td class="roots yes">Yes, MIT</td><td>No</td><td>No</td><td>No</td><td>No</td><td>n/a</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Based on each product's public pages in December 2026. Check them yourself, as features and prices change. "—" means we could not confirm it from their public pages.<a class="fn" href="#src-8" aria-label="Source 8">8</a></p>
+    <div class="weaker reveal">
+      <span class="icon warm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg></span>
+      <p><strong>Where Roots is weaker, honestly:</strong> it runs only on a Mac, it does not fetch live prices or connect to your bank or broker, and it does not make tax reports. If you want a trading or tax tool, use one of the apps above for that, and use Roots for the family record they do not keep.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Who it's for ============ -->
+<section id="who" aria-labelledby="who-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Who it is for</span>
+      <h2 id="who-title" class="h-lg">You do not need to be good with money.</h2>
+      <p class="lead">Roots is written in plain English and explains every term. It starts you off with a sample family, so you can see how it works before adding your own.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card reveal"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></span><h3>The one who manages it all</h3><p>Anyone who manages the family's money and worries about what happens if they cannot.</p></div>
+      <div class="card reveal d1"><span class="icon warm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.6-3.5 3-5 6-5s5.4 1.5 6 5M14 15c3 0 5.4 1.5 6 5"/></svg></span><h3>Couples</h3><p>Who want both partners to know where everything is, not just one.</p></div>
+      <div class="card reveal d2"><span class="icon green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span><h3>Children of ageing parents</h3><p>Who want to help them put their affairs in order, gently and early.</p></div>
+      <div class="card reveal d3"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M12 10c0-4 3-6 7-6 0 4-3 6-7 6zM12 13c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg></span><h3>Anyone starting out</h3><p>Who wants to build the habit of knowing their numbers.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Install ============ -->
+<section class="section-alt" id="install" aria-labelledby="install-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Install</span>
+      <h2 id="install-title" class="h-lg">Three steps. Then one evening.</h2>
+      <p class="lead">For a Mac with Apple silicon (M1 or later). Free, with no account to create.</p>
+    </div>
+    <ol class="steps">
+      <li class="card reveal"><h3>Download</h3><p>Get <code>Roots-1.1.0-arm64.dmg</code> from the <a href="https://github.com/nagabudigam/roots/releases/latest">latest release</a> on GitHub.</p></li>
+      <li class="card reveal d1"><h3>Drag to Applications</h3><p>Open the disk image and drag Roots into your Applications folder.</p></li>
+      <li class="card reveal d2"><h3>Open it the first time</h3><p>Roots is not yet notarised by Apple. Right-click the app and choose <b>Open</b>, then <b>Open</b> again. Or use System Settings › Privacy &amp; Security › <b>Open Anyway</b>.</p></li>
+    </ol>
+    <div class="btn-row center" style="margin-top:44px">
+      <a class="btn btn-primary" href="https://github.com/nagabudigam/roots/releases/latest">Download for Mac</a>
+      <a class="btn btn-ghost" href="install.html">Full install guide</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Questions</span>
+      <h2 id="faq-title" class="h-lg">Good questions to ask.</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Is my data safe?</summary>
+        <div><p>Your data stays on your Mac, in files only you can read. There is no server and no account, and the app cannot reach the internet. When you turn on sign-in, your record, its daily copies and your backup files are encrypted with AES-256-GCM. Roots locks itself when your screen locks, when your Mac sleeps, or after a few idle minutes.</p><p><a href="privacy.html">Read how your data is protected</a>.</p></div>
+      </details>
+      <details>
+        <summary>What if I forget my passphrase?</summary>
+        <div><p>When you set up sign-in, Roots gives you a recovery key of 24 words. Write it down and keep it with your important papers. If you forget your passphrase, type the 24 words and choose a new one.</p><p>Nobody can reset it for you, not even the people who made Roots. If the passphrase, the recovery key and every family passcode are all lost, the data cannot be opened.</p></div>
+      </details>
+      <details>
+        <summary>Does it need the internet?</summary>
+        <div><p>No. Roots works fully offline. The app window cannot reach the internet at all. Ask Roots, if you use it, talks only to a model app running on the same Mac.</p></div>
+      </details>
+      <details>
+        <summary>Is there a Windows or iPhone version?</summary>
+        <div><p>Not yet. Roots is a Mac app for now, for Macs with Apple silicon.</p></div>
+      </details>
+      <details>
+        <summary>Is it free?</summary>
+        <div><p>Yes. Roots is free and open source under the MIT licence. There are no ads, no paid plans and nothing to sell you.</p></div>
+      </details>
+      <details>
+        <summary>Can my spouse use it?</summary>
+        <div><p>Yes. Give each family member their own passcode, so they can open the record too. To share it, send your backup file (it stays locked), or both choose the same shared iCloud Drive folder so every change is copied there. Just do not both make changes at the same time.</p></div>
+      </details>
+      <details>
+        <summary>Is it financial advice?</summary>
+        <div><p>No. Roots is a tool for organising your own records and learning about money. It gives rules of thumb and says so. Check important decisions with a SEBI-registered investment adviser, a chartered accountant or a lawyer.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Open source ============ -->
+<section class="section-alt oss" id="open-source" aria-labelledby="oss-title">
+  <div class="wrap narrow">
+    <svg class="mark reveal" viewBox="18 16 84 92" fill="none" aria-hidden="true"><circle cx="60" cy="36" r="17" fill="#EF9F27"/><circle cx="60" cy="36" r="11" stroke="#FAC775" stroke-width="2"/><path d="M60 53v13" stroke="#0F6E56" stroke-width="4" stroke-linecap="round"/><path d="M60 66c0 12-26 12-30 28M60 66c0 12 26 12 30 28" stroke="#1D9E75" stroke-width="3.5" stroke-linecap="round"/><path d="M60 66v32" stroke="#085041" stroke-width="3.5" stroke-linecap="round"/><circle cx="30" cy="97" r="5" fill="#F0997B"/><circle cx="60" cy="101" r="5" fill="#85B7EB"/><circle cx="90" cy="97" r="5" fill="#AFA9EC"/></svg>
+    <span class="eyebrow reveal">Open source</span>
+    <h2 id="oss-title" class="h-lg reveal">Read every line. Make it better.</h2>
+    <p class="lead reveal">Roots is MIT licensed. You can read the code, check what it does with your data, report a problem, or help build it. Plain HTML, CSS and JavaScript, with no framework.</p>
+    <div class="btn-row center reveal">
+      <a class="btn btn-primary" href="https://github.com/nagabudigam/roots">View the code on GitHub</a>
+      <a class="btn btn-ghost" href="https://github.com/nagabudigam/roots/blob/main/CONTRIBUTING.md">How to contribute</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap narrow">
+    <h2 id="cta-title" class="h-lg reveal">Give your family the gift of knowing.</h2>
+    <p class="lead reveal">Set aside one evening. Add what you have, fill in the Family file, and show it to the person who would need it. It may be the most caring thing you do for your family this year.</p>
+    <div class="btn-row center reveal"><a class="btn btn-primary" href="https://github.com/nagabudigam/roots/releases/latest">Download Roots for Mac</a></div>
+    <p class="muted reveal" style="margin-top:16px;font-size:15px">Free and open source · macOS on Apple silicon</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li id="src-1">Ministry of Finance, <i>Aapki Poonji, Aapka Adhikar</i> campaign, October 2025: <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2180477">PIB release</a>, <a href="https://www.businesstoday.in/personal-finance/banking/story/finance-minister-launches-rs-1-84-lakh-crore-unclaimed-assets-campaign-496827-2025-10-04">Business Today</a>, <a href="https://www.outlookbusiness.com/news/financial-assets-worth-184-lakh-crore-lying-unclaimed-with-banks-regulators-sitharaman">Outlook Business</a></li>
+      <li id="src-2">Unclaimed bank deposits, government reply in Parliament, July 2025: <a href="https://upstox.com/news/business-news/latest-updates/over-67-000-crore-in-unclaimed-deposits-lying-with-banks-govt-tells-parliament/article-178758/">Upstox News</a>. The RBI's <a href="https://udgam.rbi.org.in">UDGAM</a> portal searches for them.</li>
+      <li id="src-3">Economic Advisory Council to the Prime Minister, <i>Case study on IEPFA</i>, 2026: <a href="https://eacpm.gov.in/wp-content/uploads/2026/05/Case-study-on-IEPFA.pdf">PDF</a></li>
+      <li id="src-4">IRDAI annual report FY24, via <a href="https://www.business-standard.com/amp/finance/personal-finance/over-rs-20k-cr-of-unclaimed-amounts-lie-with-life-insurers-at-end-of-fy24-124122300989_1.html">Business Standard</a></li>
+      <li id="src-5">SEBI annual report FY2025–26, via <a href="https://cafemutual.com/news/industry/38475-unclaimed-mutual-fund-money-rises-153-in-three-years-to-rs-3811-crore">Cafemutual</a> and <a href="https://www.tribuneindia.com/news/business/unclaimed-mutual-fund-dividends-rise-15-7-to-rs-2689-crore-in-fy26-sebi/">The Tribune</a></li>
+      <li id="src-6">Mudra Portfolio Managers survey, December 2020: <a href="https://globalprimenews.com/2020/12/23/80-of-spouses-not-aware-of-the-detailed-assets-and-liabilities-of-their-partners-mudra-portfolio-managers/">Global Prime News</a></li>
+      <li id="src-7">1 Finance survey on Wills, 2026: <a href="https://www.businesstoday.in/personal-finance/retirement-planning/story/expecting-an-inheritance-80-indians-still-dont-have-a-will-study-finds-534568-2026-06-03">Business Today</a></li>
+      <li id="src-8">Comparison: <a href="https://www.indmoney.com/networth/family-accounts">INDmoney family accounts</a>, <a href="https://www.kubera.com/beneficiary-management">Kubera beneficiary</a>, <a href="https://kuvera.in">Kuvera</a>, <a href="https://www.mprofit.in">MProfit</a>. Kubera's price range is from reviews such as <a href="https://www.finder.com/stock-trading/kubera-review">Finder</a>; MProfit's plans vary, so check their site.</li>
+    </ol>
+    <div class="footer-grid">
+      <div>
+        <h2>Roots</h2>
+        <p>A free, private Mac app that helps Indian families keep a clear record of their money, for the people they love.</p>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul><li><a href="guide.html">Using Roots</a></li><li><a href="install.html">Install guide</a></li><li><a href="privacy.html">Privacy and security</a></li></ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul><li><a href="https://github.com/nagabudigam/roots">GitHub</a></li><li><a href="https://github.com/nagabudigam/roots/releases/latest">Download</a></li><li><a href="https://github.com/nagabudigam/roots/blob/main/LICENSE">MIT licence</a></li></ul>
+      </div>
+    </div>
+    <p class="disclaimer" id="disclaimer"><strong>Disclaimer.</strong> Roots is a tool for organising your own records and learning about money. It is not financial, investment, insurance, tax or legal advice, and the people who made it are not SEBI-registered advisers. Projections use simple assumptions (fixed growth rates you can change, a simplified random model for the range) and will be wrong in ways that matter. Answers from Ask Roots come from a small language model running on your Mac and can be wrong. Check important decisions with a SEBI-registered investment adviser, a chartered accountant or a lawyer.</p>
+    <div class="footer-bottom">
+      <span>Released under the <a href="https://github.com/nagabudigam/roots/blob/main/LICENSE">MIT licence</a>. This website has no cookies, trackers or analytics.</span>
+      <a href="https://github.com/nagabudigam/roots">github.com/nagabudigam/roots</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
