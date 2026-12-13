@@ -1,16 +1,94 @@
 # Roots
 
-**A private family net-worth tracker for Indian families, as a Mac app.**
+**Your family's money, in one place, for the day you are not there to explain it.**
 
-Roots keeps one record of everything a family owns, owes and is covered for: investments, PF, PPF, NPS, FDs, gold,
-property, loans, insurance, goals and the monthly budget. It shows the family's net worth in lakh and crore, projects
-it forward, checks the essentials (emergency fund, life cover, medical cover and more), and keeps a **Family file**:
-what the family needs to know and do if one of you dies.
-
-Everything stays on your Mac. There is no server, no account, no cloud sync and no analytics. The optional assistant,
-**Ask Roots**, runs on a language model on your own Mac (Ollama or LM Studio).
+A free, private Mac app that helps Indian families see everything they own, owe and are covered for, plan ahead,
+and leave behind a clear record, so that no one you love is left searching.
 
 > Roots is not financial advice. See the [disclaimer](#disclaimer).
+
+---
+
+## Why Roots exists
+
+Ask yourself one question:
+
+> *If something happened to me tomorrow, would my family know where everything is?*
+
+For most of us, the honest answer is no.
+
+In a typical Indian family, the money is spread across a dozen places. There is a PF account with one employer and an
+old one with the last. A PPF account at the post office. Mutual funds across two or three fund houses. Some shares in a
+demat account. FDs in two banks. Gold in a locker. A flat with a loan against it. A term plan, a family health
+policy, perhaps an old endowment policy from a relative who sells insurance. An NPS account. Money lent to a cousin,
+written down nowhere.
+
+And almost all of it lives in **one person's head**.
+
+When that person is suddenly not there, the family has to grieve and, at the same time, play detective. Which bank?
+Which policy number? Is there a nominee? Where are the papers? Who do we call? Families spend months, sometimes years,
+chasing money that is rightfully theirs. Some of it is never found. So much money in Indian bank accounts, insurance
+policies and investments goes unclaimed that the Reserve Bank of India built a portal, UDGAM, just to help people
+search for it.
+
+It does not have to be this way. The fix is not a better investment. It is a **clear record, kept up to date, that
+your family can open**.
+
+That is what Roots is.
+
+## What Roots does for your family
+
+**1. One honest picture.** Add what you own and owe once, for each person in the family: PF, PPF, NPS, Sukanya
+Samriddhi, mutual funds, shares, FDs, gold, property, chit funds, money lent, loans and insurance. Or import your
+broker and mutual-fund statements. Roots shows your family's net worth in lakh and crore, the way you think about
+it, and how it has changed month by month.
+
+**2. A check-up, like a health check for your money.** Is there enough life cover for each earner? Medical cover for
+everyone? An emergency fund? Are your EMIs too heavy? Is there a Will? Roots checks the
+essentials and tells you, in plain English, what to fix first.
+
+**3. A plan you can see.** When can you stop working? Will there be enough for your children's education and your own
+retirement? What changes if you invest ₹10,000 more a month? Roots draws the path, with the ups and downs
+markets bring.
+
+**4. The Family file.** This is the heart of Roots. For every account: where it is kept, the account number, the
+nominee, where the papers are, and whom to call. Roots shows which accounts still have no nominee. The people to contact. The bills to stop. Where the Will is. And for
+each kind of asset in India, step-by-step guidance on how your family claims it. Print it as a **Family Report PDF**
+and keep it with your important papers.
+
+**5. A helper you can talk to.** *Ask Roots* answers questions about your own numbers, by typing or by voice:
+"Why is life cover for my spouse the first thing to fix?" It runs on a language model on your own Mac. Nothing you
+say leaves it.
+
+## Private by design, not by promise
+
+Most money apps ask you to link your bank accounts, upload statements to their servers, or create an account. Then
+they show you products to buy.
+
+Roots works the other way round:
+
+- **Everything stays on your Mac.** No server, no account, no cloud, no ads, no analytics. The app cannot reach the
+  internet.
+- **Locked with a passphrase you choose**, with Touch ID, a recovery key, and a separate passcode for your spouse.
+- **Nothing to sell you.** Roots does not recommend funds, policies or brokers.
+- **Open source.** You do not have to trust us. Every line of code is here for you, or someone you trust, to read.
+
+## Who it is for
+
+- **Anyone who manages the family's money** and worries about what happens if they cannot.
+- **Couples** who want both partners to know where everything is, not just one.
+- **Children of ageing parents** who want to help them put their affairs in order, gently and early.
+- **Anyone starting out**, who wants to build the habit of knowing their numbers.
+
+You do not need to be good with money to use Roots. It is written in plain English, it explains every term, and it
+starts you off with a sample family so you can see how it works before adding your own.
+
+## Give your family the gift of knowing
+
+Set aside one evening. Add what you have, fill in the Family file, and show it to the person who would need it. It
+may be the most caring thing you do for your family this year.
+
+**[Download Roots for Mac](https://github.com/nagabudigam/roots/releases/latest)** · free and open source
 
 ---
 
