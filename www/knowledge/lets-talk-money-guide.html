@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to Let's Talk Money</title>
+<style>
+/* Fonts already on a Mac: no downloads, works offline. */
+:root{
+  color-scheme: light;
+  --bg:#fbf8f3; --paper:#ffffff; --ink:#1d1b18; --ink2:#5d574e; --ink3:#8a8378; --rule:#e8e1d6; --soft:#f3ede3;
+  --accent:#1b64be; --accent-soft:#e6f0fc; --warm:#b4541a; --warm-soft:#fbeee4; --good:#0a7a33; --good-soft:#e5f4ea;
+  --series-1:#257de0; --series-2:#f47230; --series-3:#00b894; --series-4:#f2a600; --grid:#ece6dc;
+  --serif: "Iowan Old Style","Charter","Palatino","Georgia",serif;
+  --sans: "Avenir Next","Avenir","Helvetica Neue",system-ui,sans-serif;
+  --fs: 19px;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --bg:#161513; --paper:#1e1c1a; --ink:#ece7df; --ink2:#b3ab9f; --ink3:#857d71; --rule:#34302b; --soft:#26231f;
+    --accent:#6aabf1; --accent-soft:#1d2a3a; --warm:#f0965c; --warm-soft:#3a2a20; --good:#4cc478; --good-soft:#1c2e22;
+    --series-1:#338ced; --series-2:#e76624; --series-3:#00a888; --series-4:#d28e05; --grid:#2e2a26;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#161513; --paper:#1e1c1a; --ink:#ece7df; --ink2:#b3ab9f; --ink3:#857d71; --rule:#34302b; --soft:#26231f;
+  --accent:#6aabf1; --accent-soft:#1d2a3a; --warm:#f0965c; --warm-soft:#3a2a20; --good:#4cc478; --good-soft:#1c2e22;
+  --series-1:#338ced; --series-2:#e76624; --series-3:#00a888; --series-4:#d28e05; --grid:#2e2a26;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.65 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent)}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:20;transition:width .1s}
+
+/* layout */
+.shell{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px 40px 26px;border-right:1px solid var(--rule);font-family:var(--sans);font-size:14px;background:var(--bg)}
+.toc .brand{font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li a{display:flex;gap:10px;padding:6px 8px;border-radius:8px;color:var(--ink2);text-decoration:none;line-height:1.35}
+.toc li a .n{min-width:20px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.toc li a:hover{background:var(--soft);color:var(--ink)}
+.toc li a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.toc li a.on .n{color:var(--accent)}
+.tools{display:flex;gap:6px;margin:22px 0 0;flex-wrap:wrap}
+.tools button{font:500 13px var(--sans);border:1px solid var(--rule);background:var(--paper);color:var(--ink2);border-radius:8px;padding:6px 10px;cursor:pointer}
+.tools button:hover{color:var(--ink);border-color:var(--ink3)}
+.tocmeter{margin-top:18px;font-size:12.5px;color:var(--ink3)}
+.tocmeter b{color:var(--good);font-weight:600}
+main{padding:0 32px 120px}
+.col{max-width:720px;margin:0 auto}
+.wide{max-width:920px;margin:0 auto}
+
+/* cover */
+.cover{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:820px;margin:0 auto;padding:60px 0 40px}
+.cover .kicker{font:600 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--warm)}
+.cover h1{font:400 clamp(44px,7vw,78px)/1.02 var(--serif);letter-spacing:-.02em;margin:18px 0 10px}
+.cover h1 em{color:var(--accent);font-style:italic}
+.cover .by{font:400 22px var(--serif);color:var(--ink2);font-style:italic}
+.cover .lede{font-size:21px;color:var(--ink2);max-width:640px;margin:30px 0}
+.disclaim{font:14px/1.55 var(--sans);color:var(--ink3);border-left:3px solid var(--rule);padding:4px 0 4px 14px;max-width:640px}
+.cover .start{display:inline-block;margin-top:34px;font:600 15px var(--sans);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;text-decoration:none;width:max-content}
+
+/* chapters */
+section.ch{padding:90px 0 40px;border-top:1px solid var(--rule)}
+.chhead{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end;margin-bottom:28px}
+.chnum{font:300 96px/0.8 var(--serif);color:var(--accent);opacity:.9;grid-row:span 2}
+.chkick{font:600 12.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.chhead h2{font:400 clamp(32px,4.4vw,46px)/1.08 var(--serif);margin:0;letter-spacing:-.01em}
+.bigidea{font-size:23px;line-height:1.5;color:var(--ink);margin:10px 0 26px;padding-left:20px;border-left:3px solid var(--warm)}
+h3{font:600 20px var(--sans);margin:40px 0 10px;letter-spacing:-.005em}
+h4{font:600 15px var(--sans);margin:22px 0 6px;color:var(--ink2);text-transform:uppercase;letter-spacing:.08em}
+p{margin:0 0 16px}
+ul.tight{margin:0 0 18px;padding-left:22px}
+ul.tight li{margin:4px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0 26px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:16px 18px;font:15.5px/1.5 var(--sans);color:var(--ink2)}
+.card .big{display:block;font:600 30px/1.1 var(--sans);color:var(--ink);margin-bottom:6px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.card .tag{display:block;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:8px}
+.card.hl{border-color:var(--accent);background:var(--accent-soft)}
+.card.warn{border-color:var(--warm);background:var(--warm-soft)}
+.rule{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--rule)}
+.rule:last-child{border-bottom:0}
+.rule .ico{flex:none;width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:700 15px var(--sans)}
+.rule .ico.w{background:var(--warm-soft);color:var(--warm)}
+.rule div{font-size:18px}
+.rule b{font-family:var(--sans);font-size:16.5px}
+.callout{background:var(--soft);border-radius:16px;padding:18px 22px;margin:22px 0;font:16.5px/1.6 var(--sans);color:var(--ink2)}
+.callout b{color:var(--ink)}
+.callout.dated{background:var(--warm-soft)}
+.callout.dated::before{content:"Dated: ";font-weight:700;color:var(--warm)}
+figure{margin:28px 0;background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:20px 22px 16px}
+figcaption{font:600 15px var(--sans);margin-bottom:4px}
+figure .sub{font:14px/1.5 var(--sans);color:var(--ink3);margin-bottom:12px}
+figure svg{display:block;width:100%;height:auto;overflow:visible}
+figure .src{font:12.5px var(--sans);color:var(--ink3);margin-top:10px}
+svg text{font-family:var(--sans)}
+.tbl{width:100%;border-collapse:collapse;font:15px/1.45 var(--sans);margin:16px 0 24px}
+.tbl th{text-align:left;font-weight:600;color:var(--ink3);font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;padding:8px 10px;border-bottom:2px solid var(--rule)}
+.tbl td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl td:first-child{font-weight:600;white-space:nowrap}
+
+/* calculators */
+.calc{background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:20px 22px;margin:26px 0;font-family:var(--sans)}
+.calc .t{font:600 15px var(--sans);display:flex;align-items:center;gap:8px}
+.calc .t::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--good)}
+.calc .row{display:flex;flex-wrap:wrap;gap:14px 22px;margin:14px 0 10px;align-items:end}
+.calc label{font-size:13px;color:var(--ink3);display:flex;flex-direction:column;gap:5px}
+.calc input[type=number],.calc select{font:500 17px var(--sans);padding:8px 10px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);width:170px}
+.calc input[type=range]{width:220px;accent-color:var(--accent)}
+.calc .out{font-size:16px;color:var(--ink2);line-height:1.6}
+.calc .out b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.calc .note{font-size:12.5px;color:var(--ink3);margin-top:6px}
+
+/* checklist */
+.checks{margin:40px 0 0;background:linear-gradient(180deg,var(--good-soft),transparent 140%);border:1px solid var(--rule);border-radius:20px;padding:22px 24px}
+.checks .k{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--good)}
+.checks h4{margin:6px 0 12px;color:var(--ink);text-transform:none;letter-spacing:0;font-size:19px}
+.checks ul{list-style:none;padding:0;margin:0}
+.checks li{margin:0}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;font:16.5px/1.5 var(--sans);cursor:pointer;color:var(--ink2)}
+.checks input{appearance:none;flex:none;width:22px;height:22px;border:2px solid var(--ink3);border-radius:7px;margin:1px 0 0;cursor:pointer;display:grid;place-items:center;background:var(--paper)}
+.checks input:checked{background:var(--good);border-color:var(--good)}
+.checks input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checks input:checked + span{color:var(--ink);text-decoration:line-through;text-decoration-color:var(--good);text-decoration-thickness:1.5px}
+.checks .score{font:13px var(--sans);color:var(--ink3);margin-top:8px}
+
+/* money box */
+.boxgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 6px}
+.cell{border-radius:14px;padding:12px 12px 10px;border:1px solid var(--rule);background:var(--paper);font:13.5px/1.35 var(--sans);color:var(--ink2);text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:92px;transition:transform .12s,border-color .12s}
+.cell:hover{transform:translateY(-2px);border-color:var(--accent)}
+.cell .i{font:700 12px var(--sans);color:var(--ink3)}
+.cell b{color:var(--ink);font-size:15px}
+.cell.p{background:var(--accent-soft)}
+.cell.s{background:var(--warm-soft)}
+.cell.g{background:var(--good-soft)}
+.cell.span2{grid-column:span 2}
+.legendrow{display:flex;gap:16px;flex-wrap:wrap;font:13px var(--sans);color:var(--ink3);margin-top:8px}
+.legendrow span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font:13px/1.4 var(--sans);padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .1s;z-index:30;max-width:260px}
+.hit{cursor:default}
+
+footer{max-width:720px;margin:60px auto 0;padding-top:30px;border-top:1px solid var(--rule);font:14px/1.6 var(--sans);color:var(--ink3)}
+
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr}
+  nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule)}
+  .toc ol{columns:2}
+  main{padding:0 20px 80px}
+  .boxgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+  nav.toc,#progress,.tools{display:none}
+  .shell{display:block}
+  section.ch{break-before:page;padding-top:20px}
+  body{background:#fff;--fs:12pt}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion</div>
+  <h1>Let’s Talk Money, <em>made easy to use</em></h1>
+  <div class="by">Notes, pictures and checklists for Monika Halan’s book</div>
+  <p class="lede">The book teaches one idea above all: stop hunting for the “best” investment and build a simple system instead. This guide walks through that system chapter by chapter, with the rules of thumb drawn as pictures and small calculators you can try with your own numbers.</p>
+  <p class="disclaim">An unofficial companion written for the Roots app, in our own words. It is not the book and does not replace it; read the book for the stories and full reasoning. Figures come from the 2018 edition and some (tax rates especially) have changed since. This is general education, not personal financial advice.</p>
+  <a class="start" href="#money-box">Start with the money box →</a>
+</header>
+
+<!-- ================= MONEY BOX ================= -->
+<section class="ch" id="money-box" data-title="The money box">
+<div class="wide">
+  <div class="chhead"><div class="chnum">◰</div><div class="chkick">The whole book on one page</div><h2>Your money box</h2></div>
+</div>
+<div class="col">
+  <p class="bigidea">Picture your financial life as a box with cells. You fill it in a fixed order, and each cell holds only products that do that cell’s job.</p>
+  <p>Most people start with “What should I invest in?” The book argues that is the wrong first question. Investments come late. First you make money flow in a controlled way, then you put safety nets under the family, and only then do you invest, sorted by <em>when</em> you need the money. Built once (it takes about six months), the box mostly runs itself, and you open it once or twice a year.</p>
+</div>
+<div class="wide">
+  <div class="boxgrid">
+    <a class="cell p" href="#ch2"><span class="i">1 · Flow</span><b>Cash flow</b>Three bank accounts</a>
+    <a class="cell s" href="#ch3"><span class="i">2 · Safety</span><b>Emergency fund</b>6 months of costs</a>
+    <a class="cell s" href="#ch4"><span class="i">3 · Safety</span><b>Health cover</b>Your own floater</a>
+    <a class="cell s" href="#ch5"><span class="i">4 · Safety</span><b>Life cover</b>Term plan only</a>
+    <a class="cell g" href="#ch10"><span class="i">5 · Invest</span><b>Almost There</b>Needed within 3 years</a>
+    <a class="cell g" href="#ch10"><span class="i">6 · Invest</span><b>In Some Time</b>3 to 7 years away</a>
+    <a class="cell g" href="#ch10"><span class="i">7 · Invest</span><b>Far Away</b>7+ years away</a>
+    <a class="cell g" href="#ch11"><span class="i">8 · Invest</span><b>Retirement</b>18–35× yearly spend</a>
+    <a class="cell g" href="#ch7"><span class="i">9 · Small</span><b>Gold</b>5–10% at most</a>
+    <a class="cell g" href="#ch7"><span class="i">10 · Small</span><b>Real estate</b>The home you live in</a>
+    <a class="cell p span2" href="#ch13"><span class="i">11 · Finish</span><b>Will</b>So the box passes on cleanly</a>
+  </div>
+  <div class="legendrow"><span style="--c:var(--accent-soft)">Money flow</span><span style="--c:var(--warm-soft)">Safety nets</span><span style="--c:var(--good-soft)">Investments</span></div>
+</div>
+</section>
+
+<!-- ================= CH 1 ================= -->
+<section class="ch" id="ch1" data-n="1" data-title="The money order">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">Chapter one</div><h2>The money order</h2></div>
+  <p class="bigidea">You don’t need a single clever investment. You need a system, built in the right order.</p>
+  <p>The constant background worry about money (am I doing enough, am I missing out?) usually ends with someone persuasive selling you a product that does worse than a bank FD. The cure is not more product research. It is structure.</p>
+  <h3>Three ideas to carry through the book</h3>
+  <div class="rule"><div class="ico">1</div><div><b>System over products.</b> A good money box streamlines cash flow, protects savings from emergencies, and only then invests.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Insurance protects; it doesn’t grow wealth.</b> Once you know why you need a product, choosing it becomes much easier.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>You are not a “money dummy”.</b> The market is built to confuse. Expecting buyers to judge complex products on their own is a regulatory failure, like being told to inspect a car’s engine for safety before buying it.</div></div>
+  <div class="callout"><b>A direction, not a rigid map.</b> The book gives rules of thumb to adapt to your own life. Engage with them and make them yours.</div>
+</div>
+</section>
+
+<!-- ================= CH 2 ================= -->
+<section class="ch" id="ch2" data-n="2" data-title="Don’t stash that cash!">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Chapter two · Cell 1</div><h2>Don’t stash that cash!</h2></div>
+  <p class="bigidea">Skip the rupee-by-rupee budget. Give your money three homes, one for each job, and let the labels do the discipline.</p>
+  <p>Tracking every coffee gets boring within a week, or makes you anxious about every rupee. The book’s alternative is a <b>cash flow system</b>: money is split by purpose as soon as it arrives. Cash that just sits around gets spent or lent; money with a name on it tends to stay put.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>The three-account system</figcaption>
+  <div class="sub">Everything lands in one account; within a day it is sorted into spending and saving.</div>
+  <svg viewBox="0 0 860 260" role="img" aria-label="Money flows from the Income account to a Spend-it account and an Invest-it account">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink3)"/></marker></defs>
+    <g font-size="13" fill="var(--ink3)">
+      <text x="20" y="40">Salary</text><text x="20" y="80">Bonus, refunds</text><text x="20" y="120">Rent, dividends</text><text x="20" y="160">Gifts, matured policies</text>
+    </g>
+    <g stroke="var(--ink3)" stroke-width="1.5" fill="none" marker-end="url(#ar)"><path d="M170 36 C220 36 220 120 268 124"/><path d="M170 76 C215 76 220 124 268 126"/><path d="M170 116 L268 128"/><path d="M170 156 C215 156 220 132 268 130"/></g>
+    <rect x="272" y="80" width="190" height="100" rx="18" fill="var(--soft)" stroke="var(--rule)"/>
+    <text x="367" y="122" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Income account</text>
+    <text x="367" y="146" text-anchor="middle" font-size="13" fill="var(--ink2)">every inflow lands here</text>
+    <g stroke="var(--series-1)" stroke-width="2.5" fill="none" marker-end="url(#ar)"><path d="M462 110 C540 110 540 60 610 60"/></g>
+    <g stroke="var(--series-3)" stroke-width="2.5" fill="none" marker-end="url(#ar)"><path d="M462 150 C540 150 540 200 610 200"/></g>
+    <text x="530" y="40" text-anchor="middle" font-size="12.5" fill="var(--ink2)">monthly spend +10–15%</text>
+    <text x="530" y="236" text-anchor="middle" font-size="12.5" fill="var(--ink2)">everything left</text>
+    <rect x="614" y="22" width="226" height="80" rx="18" fill="var(--paper)" stroke="var(--series-1)" stroke-width="2"/>
+    <text x="727" y="56" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Spend-it account</text>
+    <text x="727" y="80" text-anchor="middle" font-size="13" fill="var(--ink2)">rent, EMIs, bills, food, fun</text>
+    <rect x="614" y="160" width="226" height="80" rx="18" fill="var(--paper)" stroke="var(--series-3)" stroke-width="2"/>
+    <text x="727" y="194" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Invest-it account</text>
+    <text x="727" y="218" text-anchor="middle" font-size="13" fill="var(--ink2)">never raided for spending</text>
+  </svg>
+</figure>
+</div>
+<div class="col">
+  <h3>How to run it</h3>
+  <div class="rule"><div class="ico">↘</div><div><b>Move money on salary day.</b> Shift the month’s spending to Spend-it, then sweep the rest to Invest-it. Online banking makes it a thirty-second job.</div></div>
+  <div class="rule"><div class="ico">+</div><div><b>Pad the first three months.</b> Move 10–15% more than you think you spend, then watch what really happens. Add extra in months with a big premium due.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>One rule is sacred:</b> if Spend-it runs dry, top it up from Income, never from Invest-it.</div></div>
+  <div class="rule"><div class="ico">♥</div><div><b>For couples:</b> each keeps an own Income and Invest-it account; Spend-it is joint, and both pay in equal amounts.</div></div>
+  <p>Why does the labelling work? It is <b>mental accounting</b>: we dislike using money marked for one job for another. Used unconsciously it hurts. Think of someone paying 36% interest on a credit card while dutifully feeding a 7% recurring deposit. Used deliberately, the same bias protects your savings.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Healthy limits, as a share of take-home pay</figcaption>
+  <div class="sub">The book’s ceilings for living costs and EMIs, and its floor for saving. Hover a segment for details.</div>
+  <svg id="limits" viewBox="0 0 860 120" role="img" aria-label="Living costs up to 50 percent, EMIs up to 30 percent, savings at least 20 percent"></svg>
+</figure>
+</div>
+<div class="col">
+  <div class="calc" id="calc-flow">
+    <div class="t">Check your own split</div>
+    <div class="row">
+      <label>Take-home pay a month (₹)<input type="number" id="cf-in" value="150000" step="5000"></label>
+      <label>Living costs a month (₹)<input type="number" id="cf-live" value="70000" step="1000"></label>
+      <label>EMIs a month (₹)<input type="number" id="cf-emi" value="35000" step="1000"></label>
+    </div>
+    <div class="out" id="cf-out"></div>
+  </div>
+  <div class="checks" data-ch="2"><div class="k">You’re on track if</div><h4>Cash flow checklist</h4><ul>
+    <li>You have three accounts keeping income, spending and saving apart.</li>
+    <li>Living costs stay within 45–50% of take-home pay.</li>
+    <li>All EMIs together stay within 25–30% of take-home pay.</li>
+    <li>You save at least 15–20% of take-home pay (10% bare minimum).</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 3 ================= -->
+<section class="ch" id="ch3" data-n="3" data-title="Emergencies need a fund">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Chapter three · Cell 2</div><h2>Emergencies need a fund</h2></div>
+  <p class="bigidea">An emergency fund is a seat belt. Once it is on, the rest of your money is free to go on a long drive.</p>
+  <p>Ask people why they avoid long-term investing and the answer is nearly always “what if there’s an emergency?” So they leave money idle in savings accounts. The fix is to fence off a defined amount for true emergencies (job loss, illness, disability) and stop worrying about the rest.</p>
+  <p>Planned costs (a car, a down payment, school fees) are <em>not</em> emergencies. They get their own goals in Chapter 10. The emergency fund is the piggy bank you break only for the unplanned, not even for a house deposit.</p>
+  <h3>How big? It depends on your household’s risk</h3>
+  <div class="cards">
+    <div class="card"><span class="tag">Lower risk</span><span class="big">3 months</span>Two incomes, no dependants. Both losing jobs together is unlikely.</div>
+    <div class="card hl"><span class="tag">Typical</span><span class="big">6 months</span>The usual rule: your monthly Spend-it transfer × 6, everything included.</div>
+    <div class="card warn"><span class="tag">Higher risk</span><span class="big">12 months</span>A single earner supporting spouse, children and parents, with an EMI.</div>
+  </div>
+  <p>If one salary goes entirely to an EMI, lean towards more than six months, not less.</p>
+  <div class="calc" id="calc-ef">
+    <div class="t">Size your fund</div>
+    <div class="row">
+      <label>Monthly spending, all in (₹)<input type="number" id="ef-sp" value="80000" step="5000"></label>
+      <label>Your household<select id="ef-h"><option value="3">Two earners, no dependants</option><option value="6" selected>Typical family</option><option value="9">One salary pays the EMI</option><option value="12">Single earner with dependants and an EMI</option></select></label>
+    </div>
+    <div class="out" id="ef-out"></div>
+  </div>
+  <h3>Where to keep it</h3>
+  <table class="tbl"><thead><tr><th>Option</th><th>Why</th><th>Watch out</th></tr></thead><tbody>
+    <tr><td>Savings account</td><td>Instant access</td><td>Lowest interest. The worst place for it.</td></tr>
+    <tr><td>Fixed deposits</td><td>Familiar, safe, easy online. Use a sweep/flexi FD or several small FDs so you break only what you need.</td><td>A small penalty for breaking early, which is still worth it.</td></tr>
+    <tr><td>Ultra-short-term debt fund</td><td>Usually better after-tax return, easy to withdraw</td><td>Learn how funds work first; pick high-quality (AAA) holdings, not the top past return.</td></tr>
+    <tr><td>Conservative hybrid fund</td><td>A little equity for slightly more growth</td><td>Only once you are comfortable with funds, and your partner is too.</td></tr>
+  </tbody></table>
+  <div class="callout">Treat it as your <b>first investment</b>. Set a monthly amount, build up to the target, then stop adding and move on.</div>
+  <div class="checks" data-ch="3"><div class="k">You’re on track if</div><h4>Emergency fund checklist</h4><ul>
+    <li>You have 6 months of living costs set aside (3 if two earners with no dependants).</li>
+    <li>If you are a single earner with dependants, you are working towards 12 months.</li>
+    <li>It sits in FDs or an ultra-short-term / conservative hybrid fund, not a savings account.</li>
+    <li>Everyone knows it is only for true emergencies.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 4 ================= -->
+<section class="ch" id="ch4" data-n="4" data-title="Building your protection">
+<div class="col">
+  <div class="chhead"><div class="chnum">4</div><div class="chkick">Chapter four · Cell 3</div><h2>Building your protection</h2></div>
+  <p class="bigidea">You are far more likely to land in hospital than to die early. Health cover is the safety net you’ll actually use.</p>
+  <p>A medical policy hands the risk of a big hospital bill to an insurer for a yearly premium, so you don’t have to dip into savings. It refunds what you spend, up to the cover. Office cover is not enough: companies trim it (often dropping parents), it ends when you change or lose your job, and it ends at retirement, just when a new policy gets hardest to buy.</p>
+  <h3>How much cover</h3>
+  <div class="cards">
+    <div class="card"><span class="tag">Smaller towns, simpler hospitals</span><span class="big">₹3 L</span>per person, roughly</div>
+    <div class="card hl"><span class="tag">Metros, top hospitals</span><span class="big">₹15 L</span>per person, roughly</div>
+    <div class="card"><span class="tag">Nuclear family</span><span class="big">Floater</span>One shared cover any member can use</div>
+  </div>
+  <h3>Judge every policy on three things</h3>
+  <p><b>Price</b>, <b>benefits</b> and <b>claims</b>. A cheap policy with great benefits is useless if the insurer turns down claims. On price, ask what the same policy will cost at 50, 60 and 70, because health premiums rise with age, unlike term life.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>The eight things to check in the policy wording</figcaption>
+  <div class="sub">Search the policy document for each one before you sign.</div>
+  <div class="cards" style="margin:8px 0 0">
+    <div class="card"><span class="tag">1 · Co-pay</span>Avoid it. A 10% co-pay means you pay ₹20,000 of a ₹2 L bill.</div>
+    <div class="card"><span class="tag">2 · Pre-existing illness</span>Often excluded for years. Shorter is better. Always disclose your history.</div>
+    <div class="card"><span class="tag">3 · Waiting periods</span>An initial cool-off and disease-specific waits (cataract, hernia…). Fewer is better.</div>
+    <div class="card"><span class="tag">4 · Sub-limits</span>Especially room rent. A pricier room can shrink the whole claim.</div>
+    <div class="card"><span class="tag">5 · Exclusions</span>Get the full list of what is never covered.</div>
+    <div class="card"><span class="tag">6 · Before &amp; after</span>How much of the tests, medicines and physio around a stay is paid, and for how long.</div>
+    <div class="card"><span class="tag">7 · Day-care</span>Procedures that need no overnight stay. Check they’re covered.</div>
+    <div class="card"><span class="tag">8 · No-claim bonus</span>Often +10% cover for each claim-free year at the same premium.</div>
+  </div>
+</figure>
+</div>
+<div class="col">
+  <h3>Claims: the moment of truth</h3>
+  <div class="cards">
+    <div class="card hl"><span class="tag">Settlement</span><span class="big">≥ 95 of 100</span>claims paid by the insurer</div>
+    <div class="card hl"><span class="tag">Complaints</span><span class="big">&lt; 30</span>per 10,000 claims made</div>
+  </div>
+  <p>Ask for complaints <em>per claim</em>, not per policy sold, and beware of figures that lump group (office) claims together with individual ones.</p>
+  <h3>Older parents, or an existing illness</h3>
+  <div class="rule"><div class="ico">↑</div><div><b>Top-up plans</b> pay after a threshold (the deductible) is crossed: an affordable way to lift an old ₹1–3 L cover. Prefer one that adds up bills across several stays in a year.</div></div>
+  <div class="rule"><div class="ico">~</div><div><b>A restricted policy beats none.</b> Accept co-pay, sub-limits or a waiting period, and perhaps a higher premium, if that is all you can get.</div></div>
+  <div class="rule"><div class="ico">₹</div><div><b>No cover possible?</b> Start a monthly investment in a balanced fund labelled “medical fund”, aiming for about twice the cover you wanted. Grown-up children can often add parents to their office plan.</div></div>
+  <h3>Two extra layers</h3>
+  <p><b>Critical illness</b> cover pays a lump sum on diagnosis of a listed serious illness (cancer, stroke, kidney failure…), which helps with costs outside hospital and time off work. <b>Personal accident</b> cover pays for death or disability after an accident, including weekly payments during temporary disability. The book prefers a stand-alone accident policy over a cheap rider, because a rider dies with its parent policy.</p>
+  <div class="callout">If a planner or agent never says the words <b>pre-existing, sub-limit, waiting period</b> and <b>claims</b>, keep looking for another one.</div>
+  <div class="checks" data-ch="4"><div class="k">You’re on track if</div><h4>Health cover checklist</h4><ul>
+    <li>You have your own family floater, on top of any office cover.</li>
+    <li>It is sized for where you live: about ₹3–7 L in a small town, ₹15 L or more in a metro.</li>
+    <li>You checked co-pay, sub-limits, waiting periods and the claims record.</li>
+    <li>Parents over 60 have a top-up on their basic cover.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 5 ================= -->
+<section class="ch" id="ch5" data-n="5" data-title="What if you die?">
+<div class="col">
+  <div class="chhead"><div class="chnum">5</div><div class="chkick">Chapter five · Cell 4</div><h2>What if you die?</h2></div>
+  <p class="bigidea">Life insurance has exactly one job: to replace your income for the people who depend on it. A pure term plan does that job, and nothing else should be in this cell.</p>
+  <p>People buy policies for tax, from fear, out of guilt, or because a relative won’t leave the sofa. The real question is simpler: if you died tomorrow, how big a lump sum would your family need to live on, pay off loans and fund the children’s future?</p>
+  <h3>Term plans vs “investment” plans</h3>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Same yearly premium, very different protection</figcaption>
+  <div class="sub">The book’s illustration for a premium of about ₹50,000 a year. Cover from a typical endowment plan versus what the family actually needs.</div>
+  <svg id="coverchart" viewBox="0 0 860 170" role="img" aria-label="An endowment plan gives about 5 lakh of cover; the family needs about 60 lakh"></svg>
+  <div class="src">Book example: a ₹50,000 premium suggests income of at least ₹6 L, so needed cover is about ₹60 L (10× income). Buying that cover through an endowment plan would cost about ₹6 L a year.</div>
+</figure>
+</div>
+<div class="col">
+  <p>Here is why bundled plans disappoint. The cost of pure life cover depends on your age and life expectancy, so it is the same whatever wrapper it comes in. In a bundled plan, only a small slice of your premium buys cover; the rest is an investment that, by the author’s analysis, has returned roughly 0.5–4% a year. The word “bonus” is just a friendlier name for that return.</p>
+  <div class="cards">
+    <div class="card warn"><span class="tag">First-year agent commission</span><span class="big">up to 42%</span>of a traditional plan’s premium, which explains the hard sell and the “churn” into new policies.</div>
+    <div class="card warn"><span class="tag">Exit in years 1–3</span><span class="big">Lose most</span>Stopping a traditional plan early can forfeit what you paid.</div>
+    <div class="card hl"><span class="tag">Term plan, age ~30–35</span><span class="big">~₹1 Cr</span>of cover for about ₹8,000–10,000 a year (2018 prices).</div>
+  </div>
+  <h3>How much cover you need</h3>
+  <div class="calc" id="calc-term">
+    <div class="t">Your term cover estimate</div>
+    <div class="row">
+      <label>Take-home pay a year (₹)<input type="number" id="tc-inc" value="1800000" step="50000"></label>
+      <label>Spending a year (₹)<input type="number" id="tc-sp" value="1000000" step="50000"></label>
+      <label>All loans left (₹)<input type="number" id="tc-loan" value="3000000" step="100000"></label>
+    </div>
+    <div class="out" id="tc-out"></div>
+    <div class="note">Rule of thumb from the book: 8–10× take-home income, or 15–20× yearly spending, plus your loans. Investments you already hold can reduce it.</div>
+  </div>
+  <h3>Buying it well</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Buy cheap, which usually means online.</b> Without agent commission, online term plans cost about half as much.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Check the claims record.</b> Shortlist three or four low-priced plans, then choose one whose insurer pays at least 95% of claims. Private insurers are regulated and safe.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Buy young, once someone depends on you.</b> The price is locked in for the whole term. Around 30 is a sweet spot. There is no point insuring a child with no income.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Cover big loans separately.</b> For a home loan, buy term cover for the full amount yourself rather than the bank’s shrinking cover bundled into the EMI.</div></div>
+  <div class="rule"><div class="ico w">✕</div><div><b>When you don’t need it:</b> if nobody depends on your income, or once you are debt-free and your investments can carry the family.</div></div>
+  <h3>A tool you’ll reuse: the Rule of 72</h3>
+  <p>Sellers quote big round numbers (“₹1 lakh becomes ₹2 lakh”). Turn them into a yearly return by dividing 72 by the number of years it takes to double, then compare that with an FD.</p>
+  <div class="calc" id="calc-72">
+    <div class="t">Rule of 72</div>
+    <div class="row">
+      <label>Money doubles in (years)<input type="range" id="r72" min="3" max="30" value="15"></label>
+    </div>
+    <div class="out" id="r72-out"></div>
+  </div>
+  <div class="checks" data-ch="5"><div class="k">You’re on track if</div><h4>Life cover checklist</h4><ul>
+    <li>You have a pure term plan, bought online.</li>
+    <li>You hold no ULIP, endowment or money-back plan as “insurance”.</li>
+    <li>Your cover is 8–10× yearly take-home pay (or 15–20× yearly spending), plus loans.</li>
+    <li>Your family knows the policy exists and how to claim it.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 6 ================= -->
+<section class="ch" id="ch6" data-n="6" data-title="Finally, we’re investing">
+<div class="col">
+  <div class="chhead"><div class="chnum">6</div><div class="chkick">Chapter six</div><h2>Finally, we’re investing</h2></div>
+  <p class="bigidea">With the seat belt on, you can take sensible risk. Start now, start small, and sort every goal by when you need the money.</p>
+  <p>Notice that investing arrives in chapter six, not chapter one. The book is candid that the early earning years are tight, and that investing late was its author’s own biggest regret. The message is to begin with whatever your cash flow system shows you can save.</p>
+  <h3>The four reasons we put it off</h3>
+  <div class="cards">
+    <div class="card"><span class="tag">“No money”</span>You don’t need a lump sum. ₹1,000 a month is ₹12,000 more a year than nothing. Most families can find ₹5,000–10,000.</div>
+    <div class="card"><span class="tag">“What if…”</span>The emergency fund and insurance already answer this.</div>
+    <div class="card"><span class="tag">“I’ll get it wrong”</span>Something invested beats nothing. Then move from clunky products to better ones.</div>
+    <div class="card"><span class="tag">“I’m a money dummy”</span>Learning the basics is a one-time cost. The industry profits from your believing otherwise.</div>
+  </div>
+  <div class="callout"><b>Investor, not trader.</b> If you check prices every hour and swear at your phone, that is trading. This book is about investing.</div>
+  <h3>Three investment cells, by time</h3>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Match money to when you need it</figcaption>
+  <div class="sub">A product that is safe over 15 years can be risky over 15 months, and a short-term product drags returns if held for decades.</div>
+  <svg id="timeline" viewBox="0 0 860 150" role="img" aria-label="Almost There under 3 years, In Some Time 3 to 7 years, Far Away more than 7 years"></svg>
+</figure>
+</div>
+<div class="col">
+  <p>Write down each goal with what it costs <em>today</em>, then let a calculator raise it for inflation and work out the monthly saving. The question to ask of any product from now on: <b>over what holding period does this work best?</b></p>
+  <div class="checks" data-ch="6"><div class="k">You’re on track if</div><h4>Getting started checklist</h4><ul>
+    <li>You’re committed to a written investment plan.</li>
+    <li>You have listed your near, medium and long-term goals.</li>
+    <li>Each goal has today’s cost written next to it.</li>
+    <li>You know roughly how much to invest each month for them.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 7 ================= -->
+<section class="ch" id="ch7" data-n="7" data-title="Let’s de-jargon investing">
+<div class="col">
+  <div class="chhead"><div class="chnum">7</div><div class="chkick">Chapter seven · Cells 9 &amp; 10</div><h2>Let’s de-jargon investing</h2></div>
+  <p class="bigidea">There are only three kinds of asset: debt, equity and real assets. Each does a different job, like fruit suited to different diets.</p>
+  <table class="tbl"><thead><tr><th>Asset</th><th>What it is</th><th>Its job in your box</th></tr></thead><tbody>
+    <tr><td>Debt</td><td>You lend money: FDs, PPF, PF, bonds, small savings. You know what you get back and when.</td><td>Stability and money at short notice. PF and PPF are the safe core of retirement savings. Not built for growth.</td></tr>
+    <tr><td>Equity</td><td>Part-ownership of businesses, directly or through funds</td><td>Growth that beats inflation over time</td></tr>
+    <tr><td>Real assets</td><td>Gold and property, things you can see</td><td>A small hedge (gold); a roof over your head (home)</td></tr>
+  </tbody></table>
+  <h3>Debt: the FD is your measuring stick</h3>
+  <p>Interest pays you for waiting, for inflation, and for the risk of not being repaid. That is why government bonds pay least, and why a company deposit offering far more than an FD is warning you about its risk. Compare any “safe” return with the bank FD rate.</p>
+  <h3>Gold: hold a little, never as jewellery</h3>
+  <div class="cards">
+    <div class="card"><span class="tag">Max share</span><span class="big">5–10%</span>of the portfolio</div>
+    <div class="card warn"><span class="tag">Jewellery on purchase</span><span class="big">~30%</span>can go on making charges</div>
+    <div class="card warn"><span class="tag">Jewellery on sale</span><span class="big">−10–30%</span>more, depending on purity</div>
+    <div class="card hl"><span class="tag">Better forms</span><span class="big">Paper gold</span>Gold ETFs, gold funds or government gold bonds</div>
+  </div>
+  <p>Gold pays no interest, dividend or rent; you gain only if the price rises, and over many stretches it hasn’t. Buy jewellery because you love it, not as an investment.</p>
+  <div class="callout dated">In 2018 the book rated government Sovereign Gold Bonds best (market price plus 2.5% a year in interest, no costs). Check whether new issues are still on sale before relying on this.</div>
+  <h3>Real estate: count the costs</h3>
+  <p>“Bought for ₹10 lakh, worth ₹1 crore now” sounds wonderful until you count the 27 years in between, which comes to about 9% a year <em>before</em> loan interest, maintenance, tax, brokerage and stamp duty. Property is lumpy (you can’t sell one room), slow to sell, and can come with disputed titles, stubborn tenants and cash-payment pressure. The book’s advice: own the home you live in, and treat anything more with real caution.</p>
+  <div class="checks" data-ch="7"><div class="k">You’re on track if</div><h4>Asset basics checklist</h4><ul>
+    <li>Gold is no more than 5–10% of your portfolio, held as paper gold.</li>
+    <li>You own one house to live in and aren’t stretching for more.</li>
+    <li>Your debt investments are mainly PF and PPF, not company deposits or chit funds.</li>
+    <li>Your debt share is roughly your age (30% at 30), with the rest in equity.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 8 ================= -->
+<section class="ch" id="ch8" data-n="8" data-title="Equity">
+<div class="col">
+  <div class="chhead"><div class="chnum">8</div><div class="chkick">Chapter eight</div><h2>Equity</h2></div>
+  <p class="bigidea">Equity is slow cooking, not instant noodles. Owned patiently through a broad index, it is the surest way to beat inflation.</p>
+  <p>A share is a slice of a business. When the business grows its profits, the slice is worth more; that rise is capital appreciation. Stock exchanges are rule-bound marketplaces overseen by SEBI, not casinos. An index like the Sensex (30 large companies) or the Nifty 50 is simply a basket that tracks whether more prices went up than down, and it swaps out fading companies for rising ones over time.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>₹1 lakh invested in 1980, roughly 38 years later</figcaption>
+  <div class="sub">The book’s comparison of four familiar choices, left to compound. Hover a bar for the value.</div>
+  <svg id="since1980" viewBox="0 0 860 230" role="img" aria-label="FD 19.35 lakh, gold 16.10 lakh, PPF 32.78 lakh, Sensex 2.3 crore"></svg>
+  <div class="src">Figures as quoted in the book (2018). Past returns don’t guarantee future ones.</div>
+</figure>
+</div>
+<div class="col">
+  <h3>Time in the market, not timing it</h3>
+  <p>The author once tested every possible start date in the Sensex over three decades. Over one year, results ranged from doubling to halving. As the holding period stretched, the range narrowed; somewhere between <b>7 and 10 years</b> even the worst start dates stopped losing money, with average returns around 14–15% a year.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Why holding longer calms the ride</figcaption>
+  <div class="sub">An illustration of the idea, not the book’s data: the spread between best and worst outcomes shrinks as you hold longer.</div>
+  <svg id="funnel" viewBox="0 0 860 220" role="img" aria-label="Illustration: the range of yearly returns narrows as the holding period grows"></svg>
+</figure>
+</div>
+<div class="col">
+  <h3>The rules of equity investing</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Give it property-level patience:</b> about 5 years to show, 10 to be steady, 15–20 to fully cook. Expect roughly 12–15% a year, not overnight doubling.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Your real long-term risk is a poor fund manager,</b> not the market.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Frozen by choice? Buy the index.</b> A Sensex or Nifty index fund or ETF gives market returns at tiny cost: worse than the best funds, better than the worst.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Avoid lock-in to one manager</b> (as with ULIPs). Keep the freedom to move cheaply.</div></div>
+  <div class="rule"><div class="ico">5</div><div><b>If you pick active funds, learn</b> to read fund ratings and research.</div></div>
+  <div class="rule"><div class="ico w">✕</div><div><b>Hot tips belong in a casino.</b> Equity investing means holding a sensible portfolio, not betting everything on a rumour.</div></div>
+  <div class="checks" data-ch="8"><div class="k">You’re on track if</div><h4>Equity checklist</h4><ul>
+    <li>You expect equity to need 7–10 years to reward you.</li>
+    <li>You expect around 12–15% a year over the long run, not quick doubling.</li>
+    <li>You get equity through mutual funds rather than picking stocks.</li>
+    <li>If you can’t choose funds, you use index funds or ETFs.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 9 ================= -->
+<section class="ch" id="ch9" data-n="9" data-title="Mutual funds">
+<div class="col">
+  <div class="chhead"><div class="chnum">9</div><div class="chkick">Chapter nine</div><h2>Mutual funds</h2></div>
+  <p class="bigidea">Mutual funds let small investors pool money and hire professionals, with a product for almost every need. Apart from her home and PF, the author keeps all her money in them.</p>
+  <p>Think of travel. You can drive yourself (pick stocks) or take a train or plane (hand it to experts). A fund pools many investors’ money, giving small savers the scale and expertise that big money enjoys.</p>
+  <h3>Is it safe?</h3>
+  <p>The money is held by a <b>trust</b>, not by the company running the fund, and trustees are personally liable. So no fund house can run off with your money. What funds are <em>not</em> safe from is market movement: they are valued at market prices daily. NAV (net asset value) is the price of one unit after costs; your holding is NAV × units.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>From safest to most adventurous</figcaption>
+  <div class="sub">How much equity each common fund type holds. Hover a bar for what it’s for.</div>
+  <svg id="spectrum" viewBox="0 0 860 300" role="img" aria-label="Equity share by fund type"></svg>
+</figure>
+</div>
+<div class="col">
+  <h3>Debt funds: match the maturity to your need</h3>
+  <p>A debt fund holds many bonds, so one default hurts far less than it would in a single company deposit. A beginner needs just two kinds: <b>liquid funds</b> (bonds maturing in about 3 months on average, for money needed in 3–6 months) and <b>ultra-short-term funds</b> (about 9 months, for money needed within a year). Using a long-term bond fund for short-term money is like flying to the local market. Watch for <b>credit risk</b>: a fund beating its peers by a lot may be holding lower-rated bonds.</p>
+  <h3>Equity funds: taxi or metro?</h3>
+  <div class="cards">
+    <div class="card"><span class="tag">Active fund = taxi</span>A manager picks stocks. You might arrive faster, or the driver might take risks. Costs more.</div>
+    <div class="card hl"><span class="tag">Passive fund = metro</span>Buys the index and sits still. Predictable and cheap. Index funds need no demat account; ETFs do.</div>
+  </div>
+  <p>Large-cap funds are steadier; mid- and small-cap funds grow faster and fall harder. Sector funds (one industry) are riskier than thematic funds (several), which are riskier than diversified funds. Choose the <b>growth option</b> to build wealth; the dividend (payout) option suits those who need income. <b>ELSS</b> is an equity fund with a tax deduction and a 3-year lock-in.</p>
+  <h3>Costs compound too</h3>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>₹1 lakh over 20 years: a 1-point cost gap</figcaption>
+  <div class="sub">Same 15% gross return; one fund costs 0.5% a year, the other 1.5%. Hover the chart to compare.</div>
+  <svg id="costchart" viewBox="0 0 860 280" role="img" aria-label="At 14.5 percent net, 1 lakh grows to about 15 lakh; at 13.5 percent, about 12.6 lakh"></svg>
+</figure>
+</div>
+<div class="col">
+  <p>Market-linked products have three costs: to enter (mutual funds charge none), to hold (the yearly <b>expense ratio</b>) and to leave early (the <b>exit load</b>, often 1% within a year for equity funds). Over 40 years a single percentage point can take away more than a quarter of your final amount. <b>Direct plans</b> leave out the seller’s commission, so they cost less than regular plans.</p>
+  <h3>SIP, STP, SWP</h3>
+  <table class="tbl"><tbody>
+    <tr><td>SIP</td><td>A monthly investment into a fund, like a recurring deposit. It suits a salary, builds the habit and averages your buying price. Treat it as a target, not leftovers.</td></tr>
+    <tr><td>STP</td><td>Got a bonus or inheritance? Park it in a liquid fund and move it into an equity fund month by month.</td></tr>
+    <tr><td>SWP</td><td>A regular withdrawal for income. You control the amount, but taking too much eats the capital.</td></tr>
+  </tbody></table>
+  <div class="checks" data-ch="9"><div class="k">You’re on track if</div><h4>Mutual fund checklist</h4><ul>
+    <li>You know funds can hold debt, equity and gold.</li>
+    <li>You know managed funds cost more and carry manager risk, for a chance of higher returns.</li>
+    <li>You know a Sensex or Nifty index fund or ETF is the cheapest, simplest equity.</li>
+    <li>You choose carefully and stay invested; frequent switching mainly helps the seller.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 10 ================= -->
+<section class="ch" id="ch10" data-n="10" data-title="Putting it all together">
+<div class="col">
+  <div class="chhead"><div class="chnum">10</div><div class="chkick">Chapter ten · Cells 5–7</div><h2>Putting it all together</h2></div>
+  <p class="bigidea">Like dishes on a thali, every product has its place. Each one must earn its spot in your box.</p>
+  <h3>Six questions before you buy anything</h3>
+  <div class="cards">
+    <div class="card"><span class="tag">1 · Cost</span>What does it cost to enter, to hold each year, and to leave?</div>
+    <div class="card"><span class="tag">2 · Return</span>As a yearly % of <em>your</em> money, comparable with an FD. Not “₹1 L becomes ₹5 L”, and not “105% of sum assured”.</div>
+    <div class="card"><span class="tag">3 · Lock-in</span>PPF 15 yrs · tax FD 5 · ULIP 5 · ELSS 3 · NPS till 60</div>
+    <div class="card"><span class="tag">4 · Early exit</span>What do you lose if you leave early? Get it in writing.</div>
+    <div class="card"><span class="tag">5 · Holding period</span>How long must you hold it for it to work?</div>
+    <div class="card"><span class="tag">6 · Tax</span>On the way in, on the returns, and on the way out.</div>
+  </div>
+  <p>For market-linked products, ask for average returns over 3, 5 and 10 years, compared with the benchmark index and the category average. Don’t let the seller pick the best year. If they can’t answer, walk away.</p>
+  <div class="callout dated">The book’s tax numbers are from 2018. Capital gains rules for equity and debt funds have changed several times since (including in 2023 and 2024), and the new tax regime does not allow Section 80C. Check current rules with a CA. The lasting principle: plan tax-saving investments from April, not in a March panic, and judge returns after tax.</div>
+  <h3>How much equity? Start with 100 minus your age</h3>
+  <div class="calc" id="calc-age">
+    <div class="t">Your starting mix</div>
+    <div class="row"><label>Your age: <span id="age-v">35</span><input type="range" id="age" min="20" max="80" value="35"></label></div>
+    <svg id="agebar" viewBox="0 0 640 60" role="img" aria-label="Equity and debt split for your age"></svg>
+    <div class="note">A starting point for long-term money. Each goal gets its own mix: the nearer the goal, the less equity.</div>
+  </div>
+  <h3>A product type for each cell</h3>
+  <table class="tbl"><thead><tr><th>Cell</th><th>When needed</th><th>Product types</th></tr></thead><tbody>
+    <tr><td>Cash flow</td><td>This month</td><td>Three bank accounts; spare spending money can sit in a liquid fund</td></tr>
+    <tr><td>Emergency</td><td>Any day</td><td>FD, or ultra-short-term debt fund (conservative hybrid later)</td></tr>
+    <tr><td>Almost There</td><td>Under 3 years</td><td>FD, ultra-short-term debt or conservative hybrid (≤25% equity). No pure equity.</td></tr>
+    <tr><td>In Some Time</td><td>3–7 years</td><td>Near 3 yrs: mostly ultra-short debt + some conservative hybrid. Near 7 yrs: aggressive hybrid + diversified equity.</td></tr>
+    <tr><td>Far Away</td><td>7+ years</td><td>Up to 100% equity funds: diversified and multi-cap at the core, more mid/small-cap beyond 10 years.</td></tr>
+    <tr><td>Retirement</td><td>Decades</td><td>PF + PPF core, the rest in equity funds; bolder in your 30s, steadier by your 50s.</td></tr>
+    <tr><td>Gold</td><td>Weddings, hedge</td><td>Paper gold only, 5–10% at most</td></tr>
+    <tr><td>Real estate</td><td>To live in</td><td>The home you live in</td></tr>
+  </tbody></table>
+  <div class="callout"><b>Couples:</b> share the household running costs and build assets in both names. A product that makes one partner anxious isn’t worth it.</div>
+  <div class="checks" data-ch="10"><div class="k">You’re on track if</div><h4>Portfolio checklist</h4><ul>
+    <li>You accept that the further away a goal is, the more risk it can take.</li>
+    <li>Goals within 3 years sit in ultra-short-term or conservative hybrid funds.</li>
+    <li>Goals 3–7 years away use aggressive hybrid and diversified equity funds.</li>
+    <li>Goals 7+ years away use diversified, multi-cap, mid-cap and small-cap funds.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 11 ================= -->
+<section class="ch" id="ch11" data-n="11" data-title="My retirement">
+<div class="col">
+  <div class="chhead"><div class="chnum">11</div><div class="chkick">Chapter eleven · Cell 8</div><h2>My retirement</h2></div>
+  <p class="bigidea">Aim to be financially free by 60, meaning you no longer need to work to pay the bills, even if you plan to keep working.</p>
+  <p>Health and the supply of work both fade with age. Freedom money buys choice: what work, when, and how much. Many Indian retirees also want to keep their capital intact for their children, which needs a bigger pot than Western plans that spend down to zero.</p>
+  <h3>Rule one: Save Your Age</h3>
+  <p>If you have <em>nothing</em> saved for retirement yet, save your age as a percentage of take-home pay.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>“Save your age”: share of take-home pay to save, starting from zero</figcaption>
+  <div class="sub">The later you start, the harder it gets. By 50 it is almost too late.</div>
+  <svg id="saveage" viewBox="0 0 860 240" role="img" aria-label="25 percent at 25, 30 at 30, 40 at 40, 80 at 50"></svg>
+  <div class="src">Most people already have something: EPF alone puts away 24% of basic pay (12% from you, 12% from your employer). Count it.</div>
+</figure>
+</div>
+<div class="col">
+  <h3>Rule two: Multiply Your Spend</h3>
+  <p>At 60 you need <b>18 to 35 times</b> your yearly spending at that age. Expect spending in the first year after work to be about 70% of the last working year, then rising with inflation. At 6% it doubles every 12 years.</p>
+  <div class="calc" id="calc-ret">
+    <div class="t">Your retirement target</div>
+    <div class="row">
+      <label>Your age now<input type="number" id="rt-age" value="35" min="18" max="59"></label>
+      <label>Yearly spending today (₹)<input type="number" id="rt-sp" value="900000" step="50000"></label>
+      <label>Inflation % a year<input type="number" id="rt-inf" value="6" step="0.5"></label>
+    </div>
+    <div class="out" id="rt-out"></div>
+    <div class="note">Uses the book’s approach: today’s spending raised for inflation to age 60, then multiplied. 18× if you will use the money up; about 26× to leave half; 35× to leave it all to your heirs.</div>
+  </div>
+  <h3>Am I on track? Milestones</h3>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Retirement savings as a multiple of yearly income</figcaption>
+  <div class="sub">A rough guide (originally from Fidelity, adapted in the book). Enter your income to see the amounts.</div>
+  <div class="calc" style="margin:6px 0 10px;border:0;padding:0"><div class="row" style="margin:0"><label>Yearly income (₹)<input type="number" id="ms-inc" value="2000000" step="100000"></label></div></div>
+  <svg id="milestones" viewBox="0 0 860 220" role="img" aria-label="3 times income by 40, 6 times by 50, 8 times by 60"></svg>
+</figure>
+</div>
+<div class="col">
+  <h3>Making it possible</h3>
+  <div class="rule"><div class="ico">Σ</div><div><b>Count what you have:</b> PF, PPF, FDs, funds, gold, property beyond your home, even old policies. Most people have more than they think.</div></div>
+  <div class="rule"><div class="ico">⇢</div><div><b>Separate savings first.</b> Cash in the bank gets spent; spending shrinks to fit what’s left.</div></div>
+  <div class="rule"><div class="ico">↑</div><div><b>Use your 50s.</b> Peak income, EMIs done, children independent: save half or more.</div></div>
+  <div class="rule"><div class="ico w">✈</div><div><b>Oxygen mask first.</b> Don’t drain retirement savings for children’s degrees and weddings. Values and skills are a better inheritance.</div></div>
+  <div class="checks" data-ch="11"><div class="k">You’re on track if</div><h4>Retirement checklist</h4><ul>
+    <li>You save about 10–15% of take-home pay specifically for retirement.</li>
+    <li>Starting late, you saved your age (30% at 30, 40% at 40, 80% at 50).</li>
+    <li>You target 18–35× your yearly spending at 60.</li>
+    <li>You have about 3× income saved by 40, 6× by 50 and 8× by 60.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 12 ================= -->
+<section class="ch" id="ch12" data-n="12" data-title="Redo the box">
+<div class="col">
+  <div class="chhead"><div class="chnum">12</div><div class="chkick">Chapter twelve</div><h2>Redo the box</h2></div>
+  <p class="bigidea">Fill it, shut it, forget it, but open it once or twice a year, and whenever life changes.</p>
+  <p>Jobs change, cities change, children grow up, parents pass on, products improve. The structure you built is the framework you come back to once the storm passes.</p>
+  <h3>Rebalance against the crowd</h3>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Rebalancing in one picture</figcaption>
+  <div class="sub">A boom pushes a 50:50 mix to 60:40. You sell some equity and buy debt to return to the mix you chose. In a crash you do the opposite.</div>
+  <svg id="rebal" viewBox="0 0 860 200" role="img" aria-label="50 to 50 drifts to 60 to 40, then is brought back to 50 to 50"></svg>
+</figure>
+</div>
+<div class="col">
+  <div class="rule"><div class="ico">📅</div><div><b>Two dates a year,</b> about six months apart; tie them to a festival or birthday. Index investors can get by with one.</div></div>
+  <div class="rule"><div class="ico">⇄</div><div><b>Replace a product only if</b> the new one is clearly cheaper or better, and switching costs little.</div></div>
+  <div class="rule"><div class="ico">↻</div><div><b>Life changes, box changes.</b> A raise means saving more, not just spending more. Finished goals free money for retirement. An inheritance needs a re-plan.</div></div>
+  <div class="rule"><div class="ico">↓</div><div><b>With age,</b> cut equity gradually, and drop life cover once you are debt-free and the family no longer depends on your pay.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Rising markets tempt you</b> to take more risk than you should. Stick to your mix.</div></div>
+  <div class="checks" data-ch="12"><div class="k">You’re on track if</div><h4>Review checklist</h4><ul>
+    <li>You don’t change your plan because of market headlines.</li>
+    <li>You have two review dates in your calendar each year.</li>
+    <li>You rebalance to your chosen mix, even selling equity in a boom.</li>
+    <li>You reshape the box when your life changes.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 13 ================= -->
+<section class="ch" id="ch13" data-n="13" data-title="Will it">
+<div class="col">
+  <div class="chhead"><div class="chnum">13</div><div class="chkick">Chapter thirteen · Cell 11</div><h2>Will it</h2></div>
+  <p class="bigidea">Your money box is only half done without a will. A nomination is not a substitute.</p>
+  <p>Without a will, assets pass under the personal law of your religion, which may not match your wishes, and shared family property can become a long mess. Even loving children who never fight can spend months on paperwork, especially if they live abroad.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Nominee vs legal heir</figcaption>
+  <div class="sub">A nominee is a caretaker who receives the money first. The legal heirs, as set by your will (or by law if there is none), are who finally own it.</div>
+  <svg viewBox="0 0 860 150" role="img" aria-label="Asset goes to nominee as caretaker, then to the legal heir">
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink3)"/></marker></defs>
+    <rect x="20" y="40" width="200" height="70" rx="16" fill="var(--soft)" stroke="var(--rule)"/><text x="120" y="70" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">Your asset</text><text x="120" y="92" text-anchor="middle" font-size="13" fill="var(--ink2)">bank, funds, policy</text>
+    <path d="M222 75 H318" stroke="var(--ink3)" stroke-width="2" marker-end="url(#ar2)"/>
+    <rect x="322" y="40" width="216" height="70" rx="16" fill="var(--paper)" stroke="var(--series-1)" stroke-width="2"/><text x="430" y="70" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">Nominee</text><text x="430" y="92" text-anchor="middle" font-size="13" fill="var(--ink2)">holds it for safekeeping</text>
+    <path d="M540 75 H636" stroke="var(--ink3)" stroke-width="2" marker-end="url(#ar2)"/>
+    <rect x="640" y="40" width="200" height="70" rx="16" fill="var(--paper)" stroke="var(--series-3)" stroke-width="2"/><text x="740" y="70" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">Legal heir</text><text x="740" y="92" text-anchor="middle" font-size="13" fill="var(--ink2)">per your will</text>
+    <text x="588" y="134" text-anchor="middle" font-size="12.5" fill="var(--ink3)">the same person in your head; not always in law</text>
+  </svg>
+</figure>
+</div>
+<div class="col">
+  <h3>Making a will, step by step</h3>
+  <div class="rule"><div class="ico">1</div><div><b>List everything</b>: accounts, deposits, funds, shares, property, gold, jewellery, vehicles, overseas assets, art, digital accounts, and where each one’s papers are.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Say who gets what,</b> specifically: which flat, which piece of jewellery.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>One will each.</b> Couples write separate wills, not a joint one.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Name an executor</b>, ideally not a beneficiary (a friend, lawyer or planner). Name guardians for minor children.</div></div>
+  <div class="rule"><div class="ico">5</div><div><b>Sign properly:</b> date and place, every page numbered and signed, two witnesses who are not beneficiaries.</div></div>
+  <div class="rule"><div class="ico">6</div><div><b>Tell your family</b> it exists and where it is, and leave a plan for using insurance money.</div></div>
+  <div class="callout">Expecting a challenge to unequal shares? A lawyer can add a clause under which anyone who contests the will loses their own share.</div>
+  <h3>The hardest talk: with ageing parents</h3>
+  <p>Raising wills and end-of-life wishes with parents feels as awkward as “the talk” with teenagers, and you may fear looking greedy. Ease in through someone else’s story, or ask a trusted family friend or planner to start it. Cover the will, where documents and keys are, debts, care for the surviving parent, and medical wishes at the end.</p>
+  <div class="callout"><b>Roots tip:</b> the Family file in Roots is built for exactly this: what to do, where things are, and whom to call.</div>
+  <div class="checks" data-ch="13"><div class="k">You’re on track if</div><h4>Estate checklist</h4><ul>
+    <li>You have a valid will, whatever your age.</li>
+    <li>It lists your assets and exactly who gets what.</li>
+    <li>Your family knows it exists and where it is kept.</li>
+    <li>You have left a plan for using insurance payouts and assets.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 14 ================= -->
+<section class="ch" id="ch14" data-n="14" data-title="What kills a money box?">
+<div class="col">
+  <div class="chhead"><div class="chnum">14</div><div class="chkick">Chapter fourteen</div><h2>What kills a money box?</h2></div>
+  <p class="bigidea">No insurance covers the biggest threat: our own spending, borrowing and greed.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>What you earn vs what an unpaid card bill costs</figcaption>
+  <div class="sub">Yearly rates as given in the book. No investment can outrun credit card interest. Hover a bar for details.</div>
+  <svg id="cardchart" viewBox="0 0 860 260" role="img" aria-label="Savings 4 percent, FD 6.5, debt fund 8 to 9, equity fund 12 to 15, credit card 24 to 36"></svg>
+</figure>
+</div>
+<div class="col">
+  <h3>Three box-breakers</h3>
+  <div class="rule"><div class="ico w">1</div><div><b>Spending too much.</b> Cash and cards that aren’t locked away get spent. Start saving something now, even ₹1,000, and ask “do I need it, or do I just not have it?”</div></div>
+  <div class="rule"><div class="ico w">2</div><div><b>Borrowing to spend.</b> A home loan is a “good” loan; personal loans for lifestyle are not. Pay the full card bill every month.</div></div>
+  <div class="rule"><div class="ico w">3</div><div><b>Greed.</b> Schemes promising to double money fast often pay old investors with new money until they collapse. Hyped IPOs and new crypto coins appeal to the same urge.</div></div>
+  <h3>Spot the sales buttons</h3>
+  <div class="cards">
+    <div class="card warn"><span class="tag">The greed button</span>Big gain for little effort: “double your money in a year”.</div>
+    <div class="card warn"><span class="tag">The exclusivity button</span>“Only a few people know; act now.” Ask why they chose you, and why they aren’t borrowing to buy more themselves.</div>
+    <div class="card"><span class="tag">Golden rule</span>Don’t invest in what you don’t understand. If it sounds too good to be true, it is.</div>
+    <div class="card"><span class="tag">If the itch won’t go</span>Keep speculative bets like crypto to 1–2% of a year’s investing.</div>
+  </div>
+  <div class="checks" data-ch="14"><div class="k">You’re on track if</div><h4>Behaviour checklist</h4><ul>
+    <li>Spending is under control and card bills are paid in full every month.</li>
+    <li>Your loans are “good” ones, not personal loans for lifestyle.</li>
+    <li>You stay away from investment manias and get-rich schemes.</li>
+    <li>You keep your SIPs going when markets fall.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= APPENDIX ================= -->
+<section class="ch" id="appx" data-n="A" data-title="The maths behind the rules">
+<div class="col">
+  <div class="chhead"><div class="chnum">A</div><div class="chkick">Appendix</div><h2>The maths behind the rules</h2></div>
+  <p class="bigidea">The rules of thumb rest on a few deliberately cautious assumptions. If yours differ, adjust.</p>
+  <table class="tbl"><thead><tr><th>Assumption</th><th>Book’s value</th><th>Why</th></tr></thead><tbody>
+    <tr><td>Income growth</td><td>10% a year</td><td>Flat years are made up by job-change jumps.</td></tr>
+    <tr><td>Inflation &amp; spending growth</td><td>6% a year</td><td>Above the official target, to stay safe.</td></tr>
+    <tr><td>Return while working</td><td>10% a year</td><td>A blend of ~8% safe products and ~12% equity.</td></tr>
+    <tr><td>First year after work</td><td>70% of last spending</td><td>No commute, office clothes or work lunches.</td></tr>
+    <tr><td>After 60</td><td>70% safe at ~7%, 30% in equity at ~10%</td><td>Unspent income goes back into the equity part; move all to safe products around 80.</td></tr>
+  </tbody></table>
+  <p>Under these assumptions, someone of 30 with ₹6 L take-home who saves 30% (and lets spending grow only with inflation) reaches about ₹10.7 Cr by 60, enough to live on and still leave the capital intact. Working past 60, rent or a pension all lower the target.</p>
+  <div class="callout"><b>The book’s closing thought:</b> chase goals with suitable products, not the highest return. There is no secret; it is a boring system that works, and it gets better the more people use it.</div>
+</div>
+</section>
+
+<footer>
+  <p><b>About this guide.</b> An unofficial reading companion to <i>Let’s Talk Money</i> by Monika Halan (HarperCollins India, 2018), written in our own words for personal use with the Roots app. It summarises ideas and rules of thumb; it does not reproduce the book. Get the book for the stories, examples and full reasoning.</p>
+  <p>Your ticks and reading settings are saved only in this browser on this Mac.</p>
+</footer>
+</main>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const NS = 'http://www.w3.org/2000/svg';
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const store = { get(k, d){ try{ const v = localStorage.getItem('ltm.'+k); return v==null?d:JSON.parse(v) }catch(e){ return d } }, set(k, v){ try{ localStorage.setItem('ltm.'+k, JSON.stringify(v)) }catch(e){} } };
+
+/* Indian money format */
+const inr = n => {
+  if (!isFinite(n)) return '—';
+  const a = Math.abs(n), s = n < 0 ? '−' : '';
+  if (a >= 1e7) return s + '₹' + (a/1e7).toLocaleString('en-IN',{maximumFractionDigits: a>=1e9?0:2}) + ' Cr';
+  if (a >= 1e5) return s + '₹' + (a/1e5).toLocaleString('en-IN',{maximumFractionDigits:1}) + ' L';
+  return s + '₹' + Math.round(a).toLocaleString('en-IN');
+};
+const num = id => Math.max(0, parseFloat($(id).value) || 0);
+
+/* ---------- theme, font size ---------- */
+const root = document.documentElement;
+const applyTheme = t => { if (t) root.setAttribute('data-theme', t); else root.removeAttribute('data-theme'); $('#themebtn').textContent = isDark() ? 'Light' : 'Dark'; drawAll(); };
+const isDark = () => root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+$('#themebtn').onclick = () => { const t = isDark() ? 'light' : 'dark'; store.set('theme', t); applyTheme(t) };
+let fs = store.get('fs', 19);
+const applyFs = () => root.style.setProperty('--fs', fs + 'px');
+$$('[data-fs]').forEach(b => b.onclick = () => { fs = Math.min(24, Math.max(15, fs + +b.dataset.fs)); store.set('fs', fs); applyFs() });
+applyFs();
+
+/* ---------- contents + scrollspy + progress ---------- */
+const secs = $$('section.ch');
+$('#toclist').innerHTML = secs.map(s => `<li><a href="#${s.id}" data-id="${s.id}"><span class="n">${s.dataset.n || '◰'}</span><span>${s.dataset.title}</span></a></li>`).join('');
+const links = $$('#toclist a');
+const spy = () => {
+  const y = scrollY + innerHeight * 0.3; let cur = secs[0].id;
+  for (const s of secs) if (s.offsetTop <= y) cur = s.id;
+  links.forEach(a => a.classList.toggle('on', a.dataset.id === cur));
+  const h = document.documentElement.scrollHeight - innerHeight;
+  $('#progress').style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+};
+addEventListener('scroll', () => { spy(); store.set('pos', scrollY) }, { passive: true });
+const pos = store.get('pos', 0); if (pos > 200 && !location.hash) setTimeout(() => scrollTo(0, pos), 60);
+
+/* ---------- checklists ---------- */
+const meter = () => { const all = $$('.checks input'), on = all.filter(i => i.checked).length; $('#meter').innerHTML = `Checklist: <b>${on}</b> of ${all.length} ticked`; };
+$$('.checks').forEach(box => {
+  const ch = box.dataset.ch;
+  box.querySelectorAll('li').forEach((li, i) => {
+    const key = `c${ch}.${i}`, txt = li.textContent;
+    li.innerHTML = `<label><input type="checkbox"><span></span></label>`;
+    li.querySelector('span').textContent = txt;
+    const cb = li.querySelector('input'); cb.checked = !!store.get(key, false);
+    cb.onchange = () => { store.set(key, cb.checked); score(); meter(); };
+  });
+  const sc = document.createElement('div'); sc.className = 'score'; box.appendChild(sc);
+  const score = () => { const a = box.querySelectorAll('input'), n = [...a].filter(i => i.checked).length; sc.textContent = n === a.length ? 'All done for this chapter.' : `${n} of ${a.length} done`; };
+  score();
+});
+meter();
+
+/* ---------- tooltip ---------- */
+const tip = $('#tip');
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.innerHTML = t.getAttribute('data-tip'); tip.style.opacity = 1;
+  const r = tip.getBoundingClientRect();
+  tip.style.left = Math.min(innerWidth - r.width - 12, e.clientX + 14) + 'px';
+  tip.style.top = Math.max(8, e.clientY - r.height - 12) + 'px';
+});
+
+/* ---------- tiny SVG helpers ---------- */
+const el = (tag, at, parent, text) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (text != null) n.textContent = text; if (parent) parent.appendChild(n); return n; };
+const clear = s => { while (s.firstChild) s.removeChild(s.firstChild); return s; };
+// bar with 4px rounded data-end, square at the baseline (left)
+const hbar = (g, x, y, w, h, fill, r = 4) => { w = Math.max(w, 0.1); r = Math.min(r, w, h/2); el('path', { d: `M${x} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${x}Z`, fill }, g); };
+const vbar = (g, x, y0, w, h, fill, r = 4) => { h = Math.max(h, 0.1); r = Math.min(r, h, w/2); const y = y0 - h; el('path', { d: `M${x} ${y0}V${y+r}Q${x} ${y} ${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y0}Z`, fill }, g); };
+
+/* Ch2: limits stacked bar */
+function drawLimits(){
+  const s = clear($('#limits')), X = 20, W = 820, y = 26, h = 34;
+  const parts = [['Living costs','up to 45–50%',50,'--series-1','Rent, food, bills, school fees, fun: no more than about half of take-home pay.'],['EMIs','up to 25–30%',30,'--series-2','All loan instalments together.'],['Savings','at least 15–20%',20,'--series-3','Moved to the Invest-it account first.']];
+  let x = X;
+  parts.forEach(([n, lab, v, c, d], i) => {
+    const w = W * v / 100 - (i < 2 ? 2 : 0);
+    const g = el('g', { class: 'hit', 'data-tip': `<b>${n}</b> · ${lab}<br>${d}` }, s);
+    el('rect', { x, y, width: w, height: h, rx: i === 0 || i === 2 ? 4 : 0, fill: css(c) }, g);
+    el('text', { x: x + 10, y: y + h + 22, 'font-size': 14, 'font-weight': 600, fill: css('--ink') }, g, n);
+    el('text', { x: x + 10, y: y + h + 40, 'font-size': 13, fill: css('--ink2') }, g, lab);
+    x += W * v / 100;
+  });
+}
+
+/* Ch5: cover comparison */
+function drawCover(){
+  const s = clear($('#coverchart')), X = 200, W = 600, max = 60e5;
+  const rows = [['Endowment plan cover', 5e5, '--ink3', '₹50,000 a year buys about 10× the premium as cover.'], ['Cover the family needs', 60e5, '--series-1', 'About 10× a ₹6 L income. A term plan gives this for a small fraction of ₹50,000.']];
+  rows.forEach(([n, v, c, d], i) => {
+    const y = 20 + i * 66, w = W * v / max;
+    const g = el('g', { class: 'hit', 'data-tip': `<b>${n}</b>: ${inr(v)}<br>${d}` }, s);
+    el('text', { x: X - 14, y: y + 23, 'text-anchor': 'end', 'font-size': 14, fill: css('--ink') }, g, n);
+    hbar(g, X, y, w, 34, css(c));
+    el('text', { x: X + w + 10, y: y + 23, 'font-size': 15, 'font-weight': 600, fill: css('--ink') }, g, inr(v));
+  });
+}
+
+/* Ch6: timeline */
+function drawTimeline(){
+  const s = clear($('#timeline')), X = 20, W = 820, sc = y => X + W * Math.min(y, 15) / 15;
+  const bands = [[0, 3, 'Almost There', 'FD · short-term debt', '--series-1'], [3, 7, 'In Some Time', 'hybrid → diversified equity', '--series-3'], [7, 15, 'Far Away', 'equity funds (retirement has its own cell)', '--series-4']];
+  bands.forEach(([a, b, n, d, c], i) => {
+    const x = sc(a) + (i ? 2 : 0), w = sc(b) - sc(a) - (i < 2 ? 2 : 0);
+    const g = el('g', { class: 'hit', 'data-tip': `<b>${n}</b> · ${a}–${b === 15 ? '7+' : b} years<br>${d}` }, s);
+    el('rect', { x, y: 30, width: w, height: 40, rx: 4, fill: css(c), opacity: .9 }, g);
+    el('text', { x: x + 12, y: 56, 'font-size': 15, 'font-weight': 600, fill: c === '--series-4' ? '#1d1b18' : '#fff' }, g, n);
+    el('text', { x: x + 12, y: 92, 'font-size': 12.5, fill: css('--ink2') }, g, d);
+  });
+  [0, 3, 7, 10, 15].forEach(y => { el('line', { x1: sc(y), x2: sc(y), y1: 104, y2: 110, stroke: css('--ink3') }, s); el('text', { x: sc(y), y: 128, 'text-anchor': y === 0 ? 'start' : y === 15 ? 'end' : 'middle', 'font-size': 12.5, fill: css('--ink3') }, s, y === 15 ? '15+ years' : y + ' yrs'); });
+}
+
+/* Ch8: since 1980 */
+function drawSince(){
+  const s = clear($('#since1980')), X = 120, W = 640, max = 2.3e7;
+  const rows = [['Fixed deposit', 19.35e5], ['Gold', 16.10e5], ['PPF', 32.78e5], ['Sensex', 2.3e7]];
+  rows.forEach(([n, v], i) => {
+    const y = 14 + i * 50, w = W * v / max;
+    const g = el('g', { class: 'hit', 'data-tip': `<b>${n}</b>: ₹1 L became ${inr(v)}` }, s);
+    el('text', { x: X - 14, y: y + 22, 'text-anchor': 'end', 'font-size': 14, fill: css('--ink') }, g, n);
+    hbar(g, X, y, w, 32, css(n === 'Sensex' ? '--series-1' : '--ink3'));
+    el('text', { x: X + w + 10, y: y + 22, 'font-size': 15, 'font-weight': 600, fill: css('--ink') }, g, inr(v));
+  });
+}
+
+/* Ch8: illustrative funnel */
+function drawFunnel(){
+  const s = clear($('#funnel')), X = 70, W = 760, Y0 = 20, H = 150;
+  const yrs = [1, 2, 3, 5, 7, 10, 15], hi = [90, 55, 42, 32, 26, 22, 19], lo = [-45, -30, -18, -8, 1, 4, 7];
+  const sy = v => Y0 + H * (90 - v) / 135, sx = i => X + W * i / (yrs.length - 1);
+  el('line', { x1: X, x2: X + W, y1: sy(0), y2: sy(0), stroke: css('--ink3'), 'stroke-dasharray': '3 4' }, s);
+  el('text', { x: X - 10, y: sy(0) + 4, 'text-anchor': 'end', 'font-size': 12, fill: css('--ink3') }, s, '0%');
+  el('text', { x: X - 10, y: sy(80) + 4, 'text-anchor': 'end', 'font-size': 12, fill: css('--ink3') }, s, 'best');
+  el('text', { x: X - 10, y: sy(-40) + 4, 'text-anchor': 'end', 'font-size': 12, fill: css('--ink3') }, s, 'worst');
+  let d = yrs.map((_, i) => `${i ? 'L' : 'M'}${sx(i)} ${sy(hi[i])}`).join('') + yrs.map((_, i) => `L${sx(yrs.length - 1 - i)} ${sy(lo[yrs.length - 1 - i])}`).join('') + 'Z';
+  el('path', { d, fill: css('--series-1'), opacity: .18 }, s);
+  el('path', { d: yrs.map((_, i) => `${i ? 'L' : 'M'}${sx(i)} ${sy(hi[i])}`).join(''), fill: 'none', stroke: css('--series-1'), 'stroke-width': 2 }, s);
+  el('path', { d: yrs.map((_, i) => `${i ? 'L' : 'M'}${sx(i)} ${sy(lo[i])}`).join(''), fill: 'none', stroke: css('--series-1'), 'stroke-width': 2 }, s);
+  yrs.forEach((y, i) => el('text', { x: sx(i), y: Y0 + H + 26, 'text-anchor': 'middle', 'font-size': 12.5, fill: css('--ink3') }, s, y + (i === yrs.length - 1 ? ' yrs held' : ' yr' + (y > 1 ? 's' : ''))));
+  const zx = sx(4);
+  el('text', { x: zx + 8, y: sy(-20), 'font-size': 12.5, fill: css('--ink2') }, s, '← losses fade out around 7–10 years');
+}
+
+/* Ch9: fund spectrum (range bars) */
+function drawSpectrum(){
+  const s = clear($('#spectrum')), X = 230, W = 580;
+  const rows = [['Liquid / ultra-short debt', 0, 0, 'Money needed within months. Very low risk, not risk-free.'], ['Conservative hybrid', 10, 25, 'Mostly bonds with a little equity. Also called monthly income plans, which are not guaranteed income.'], ['Balanced hybrid', 40, 60, 'Roughly half and half. A gentle first taste of equity.'], ['Aggressive hybrid', 65, 80, 'Mostly equity, cushioned by some bonds. Good for 5–7+ year goals.'], ['Large-cap / index fund', 100, 100, 'Big, established companies. Steadiest equity.'], ['Mid / small-cap fund', 100, 100, 'Smaller, faster-growing firms. Rise and fall harder.'], ['Sector / thematic fund', 100, 100, 'One industry or theme. Highest concentration risk.']];
+  [0, 25, 50, 75, 100].forEach(v => { const x = X + W * v / 100; el('line', { x1: x, x2: x, y1: 8, y2: 256, stroke: css('--grid') }, s); el('text', { x, y: 276, 'text-anchor': 'middle', 'font-size': 12, fill: css('--ink3') }, s, v + '%'); });
+  el('text', { x: X + W, y: 296, 'text-anchor': 'end', 'font-size': 12, fill: css('--ink3') }, s, 'share in equity');
+  rows.forEach(([n, a, b, d], i) => {
+    const y = 14 + i * 35, g = el('g', { class: 'hit', 'data-tip': `<b>${n}</b> · ${a === b ? a + '%' : a + '–' + b + '%'} equity<br>${d}` }, s);
+    el('rect', { x: 0, y: y - 6, width: 860, height: 34, fill: 'transparent' }, g);
+    el('text', { x: X - 14, y: y + 15, 'text-anchor': 'end', 'font-size': 14, fill: css('--ink') }, g, n);
+    if (a === 0 && b === 0) el('circle', { cx: X, cy: y + 10, r: 6, fill: css('--series-1') }, g);
+    else if (a === b) hbar(g, X, y + 2, W, 16, css('--series-1'));
+    else { el('rect', { x: X + W * a / 100, y: y + 2, width: W * (b - a) / 100, height: 16, rx: 4, fill: css('--series-1') }, g); }
+  });
+}
+
+/* Ch9: cost drag line chart with crosshair */
+function drawCost(){
+  const s = clear($('#costchart')), X = 70, W = 690, Y0 = 16, H = 210, N = 20;
+  const a = [...Array(N + 1)].map((_, t) => 1e5 * Math.pow(1.145, t)), b = [...Array(N + 1)].map((_, t) => 1e5 * Math.pow(1.135, t));
+  const max = 16e5, sx = t => X + W * t / N, sy = v => Y0 + H - H * v / max;
+  [0, 4e5, 8e5, 12e5, 16e5].forEach(v => { el('line', { x1: X, x2: X + W, y1: sy(v), y2: sy(v), stroke: css('--grid') }, s); el('text', { x: X - 10, y: sy(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: css('--ink3') }, s, v ? inr(v) : '0'); });
+  [0, 5, 10, 15, 20].forEach(t => el('text', { x: sx(t), y: Y0 + H + 22, 'text-anchor': 'middle', 'font-size': 12, fill: css('--ink3') }, s, t ? 'yr ' + t : 'start'));
+  const path = arr => arr.map((v, t) => `${t ? 'L' : 'M'}${sx(t)} ${sy(v)}`).join('');
+  el('path', { d: path(a), fill: 'none', stroke: css('--series-1'), 'stroke-width': 2 }, s);
+  el('path', { d: path(b), fill: 'none', stroke: css('--series-2'), 'stroke-width': 2 }, s);
+  el('text', { x: sx(N) + 8, y: sy(a[N]) + 4, 'font-size': 13, 'font-weight': 600, fill: css('--ink') }, s, 'Low cost ' + inr(a[N]));
+  el('text', { x: sx(N) + 8, y: sy(b[N]) + 14, 'font-size': 13, 'font-weight': 600, fill: css('--ink') }, s, 'High cost ' + inr(b[N]));
+  el('circle', { cx: sx(N), cy: sy(a[N]), r: 4, fill: css('--series-1') }, s);
+  el('circle', { cx: sx(N), cy: sy(b[N]), r: 4, fill: css('--series-2') }, s);
+  const cross = el('line', { y1: Y0, y2: Y0 + H, stroke: css('--ink3'), 'stroke-dasharray': '3 3', opacity: 0 }, s);
+  const hit = el('rect', { x: X, y: Y0, width: W, height: H, fill: 'transparent', class: 'hit' }, s);
+  hit.addEventListener('mousemove', e => {
+    const r = s.getBoundingClientRect(), px = (e.clientX - r.left) * 860 / r.width, t = Math.max(0, Math.min(N, Math.round((px - X) / W * N)));
+    cross.setAttribute('x1', sx(t)); cross.setAttribute('x2', sx(t)); cross.setAttribute('opacity', 1);
+    hit.setAttribute('data-tip', `<b>Year ${t}</b><br>0.5% cost: ${inr(a[t])}<br>1.5% cost: ${inr(b[t])}<br>Gap: ${inr(a[t] - b[t])}`);
+  });
+  hit.addEventListener('mouseleave', () => cross.setAttribute('opacity', 0));
+}
+
+/* Ch10: 100 minus age */
+function drawAge(){
+  const age = +$('#age').value, eq = Math.max(0, 100 - age), s = clear($('#agebar')), W = 640;
+  $('#age-v').textContent = age;
+  const g1 = el('g', { class: 'hit', 'data-tip': `<b>Equity ${eq}%</b><br>For growth that beats inflation.` }, s);
+  el('rect', { x: 0, y: 6, width: Math.max(0, W * eq / 100 - 2), height: 26, rx: 4, fill: css('--series-1') }, g1);
+  const g2 = el('g', { class: 'hit', 'data-tip': `<b>Debt ${100 - eq}%</b><br>PF, PPF, FDs, debt funds for stability.` }, s);
+  el('rect', { x: W * eq / 100, y: 6, width: W * (100 - eq) / 100, height: 26, rx: 4, fill: css('--series-2') }, g2);
+  el('text', { x: 0, y: 52, 'font-size': 13.5, 'font-weight': 600, fill: css('--ink') }, s, `Equity ${eq}%`);
+  el('text', { x: W, y: 52, 'text-anchor': 'end', 'font-size': 13.5, 'font-weight': 600, fill: css('--ink') }, s, `Debt ${100 - eq}%`);
+}
+
+/* Ch11: save your age */
+function drawSaveAge(){
+  const s = clear($('#saveage')), X = 70, W = 740, Y0 = 14, H = 170, pts = [[25, 25], [30, 30], [40, 40], [50, 80]];
+  const sx = a => X + W * (a - 25) / 25, sy = v => Y0 + H - H * v / 100;
+  [0, 20, 40, 60, 80, 100].forEach(v => { el('line', { x1: X, x2: X + W, y1: sy(v), y2: sy(v), stroke: css('--grid') }, s); el('text', { x: X - 10, y: sy(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: css('--ink3') }, s, v + '%'); });
+  const bw = 54;
+  pts.forEach(([a, v]) => {
+    const g = el('g', { class: 'hit', 'data-tip': `<b>Starting at ${a}</b><br>Save about ${v}% of take-home pay${a === 50 ? '<br>Almost too late with nothing saved.' : ''}` }, s);
+    vbar(g, sx(a) - bw / 2, sy(0), bw, H * v / 100, css(a === 50 ? '--series-2' : '--series-1'));
+    el('text', { x: sx(a), y: sy(v) - 8, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 600, fill: css('--ink') }, g, v + '%');
+    el('text', { x: sx(a), y: sy(0) + 22, 'text-anchor': 'middle', 'font-size': 13, fill: css('--ink2') }, g, 'age ' + a);
+  });
+}
+
+/* Ch11: milestones */
+function drawMilestones(){
+  const inc = num('#ms-inc'), s = clear($('#milestones')), X = 70, W = 740, Y0 = 20, H = 150;
+  const pts = [[30, 0], [40, 3], [50, 6], [60, 8]];
+  const sx = a => X + W * (a - 30) / 30, sy = m => Y0 + H - H * m / 9;
+  [0, 3, 6, 9].forEach(m => { el('line', { x1: X, x2: X + W, y1: sy(m), y2: sy(m), stroke: css('--grid') }, s); el('text', { x: X - 10, y: sy(m) + 4, 'text-anchor': 'end', 'font-size': 12, fill: css('--ink3') }, s, m + '×'); });
+  el('path', { d: pts.map(([a, m], i) => `${i ? 'L' : 'M'}${sx(a)} ${sy(m)}`).join(''), fill: 'none', stroke: css('--series-1'), 'stroke-width': 2 }, s);
+  pts.forEach(([a, m]) => {
+    el('text', { x: sx(a), y: Y0 + H + 22, 'text-anchor': 'middle', 'font-size': 12.5, fill: css('--ink3') }, s, 'age ' + a);
+    if (!m) return;
+    const g = el('g', { class: 'hit', 'data-tip': `<b>By ${a}</b>: ${m}× income${inc ? ' = ' + inr(m * inc) : ''}` }, s);
+    el('circle', { cx: sx(a), cy: sy(m), r: 14, fill: 'transparent' }, g);
+    el('circle', { cx: sx(a), cy: sy(m), r: 6, fill: css('--series-1'), stroke: css('--paper'), 'stroke-width': 2 }, g);
+    el('text', { x: sx(a), y: sy(m) - 14, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 600, fill: css('--ink') }, g, `${m}×${inc ? ' · ' + inr(m * inc) : ''}`);
+  });
+}
+
+/* Ch12: rebalance */
+function drawRebal(){
+  const s = clear($('#rebal')), bw = 150, H = 130, Y = 20;
+  const cols = [[60, 50, 'You choose 50:50'], [355, 60, 'A boom: now 60:40'], [650, 50, 'Rebalanced: 50:50']];
+  cols.forEach(([x, eq, lab], i) => {
+    const he = H * eq / 100, hd = H - he;
+    const g = el('g', { class: 'hit', 'data-tip': `<b>${lab}</b><br>Equity ${eq}% · Debt ${100 - eq}%` }, s);
+    el('rect', { x, y: Y, width: bw, height: he - 1, rx: 4, fill: css('--series-1') }, g);
+    el('rect', { x, y: Y + he + 1, width: bw, height: hd - 1, rx: 4, fill: css('--series-2') }, g);
+    el('text', { x: x + bw / 2, y: Y + he / 2 + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 600, fill: '#fff' }, g, `Equity ${eq}%`);
+    el('text', { x: x + bw / 2, y: Y + he + hd / 2 + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 600, fill: '#fff' }, g, `Debt ${100 - eq}%`);
+    el('text', { x: x + bw / 2, y: Y + H + 26, 'text-anchor': 'middle', 'font-size': 13.5, fill: css('--ink2') }, g, lab);
+  });
+  el('text', { x: 282, y: 90, 'text-anchor': 'middle', 'font-size': 26, fill: css('--ink3') }, s, '→');
+  el('text', { x: 578, y: 82, 'text-anchor': 'middle', 'font-size': 26, fill: css('--ink3') }, s, '→');
+  el('text', { x: 578, y: 106, 'text-anchor': 'middle', 'font-size': 12, fill: css('--ink2') }, s, 'sell some equity,'); el('text', { x: 578, y: 122, 'text-anchor': 'middle', 'font-size': 12, fill: css('--ink2') }, s, 'buy debt');
+}
+
+/* Ch14: rates range chart */
+function drawCard(){
+  const s = clear($('#cardchart')), X = 170, W = 620, max = 40;
+  const rows = [['Savings account', 4, 4, '--ink3', 'What a savings deposit paid.'], ['Fixed deposit', 6.5, 6.5, '--ink3', 'Before tax.'], ['Debt fund', 8, 9, '--ink3', 'Typical range.'], ['Equity fund', 12, 15, '--series-1', 'Long-term average range.'], ['Unpaid card bill', 24, 36, '--series-2', 'Interest charged if you don’t pay in full.']];
+  [0, 10, 20, 30, 40].forEach(v => { const x = X + W * v / max; el('line', { x1: x, x2: x, y1: 6, y2: 212, stroke: css('--grid') }, s); el('text', { x, y: 232, 'text-anchor': 'middle', 'font-size': 12, fill: css('--ink3') }, s, v + '%'); });
+  el('text', { x: X + W, y: 252, 'text-anchor': 'end', 'font-size': 12, fill: css('--ink3') }, s, 'per year');
+  rows.forEach(([n, a, b, c, d], i) => {
+    const y = 12 + i * 40, g = el('g', { class: 'hit', 'data-tip': `<b>${n}</b>: ${a === b ? a : a + '–' + b}% a year<br>${d}` }, s);
+    el('rect', { x: 0, y: y - 4, width: 860, height: 36, fill: 'transparent' }, g);
+    el('text', { x: X - 14, y: y + 19, 'text-anchor': 'end', 'font-size': 14, fill: css('--ink') }, g, n);
+    hbar(g, X, y + 4, W * a / max, 22, css(c));
+    if (b > a) el('rect', { x: X + W * a / max + 2, y: y + 4, width: W * (b - a) / max - 2, height: 22, rx: 4, fill: css(c), opacity: .45 }, g);
+    el('text', { x: X + W * b / max + 10, y: y + 20, 'font-size': 13.5, 'font-weight': 600, fill: css('--ink') }, g, a === b ? a + '%' : a + '–' + b + '%');
+  });
+}
+
+/* ---------- calculators ---------- */
+function calcFlow(){
+  const inc = num('#cf-in'), live = num('#cf-live'), emi = num('#cf-emi');
+  if (!inc) { $('#cf-out').textContent = 'Enter your take-home pay.'; return; }
+  const save = inc - live - emi, p = v => Math.round(v / inc * 100);
+  const mark = (ok) => ok ? '<span style="color:var(--good);font-weight:700">✓</span>' : '<span style="color:var(--warm);font-weight:700">!</span>';
+  $('#cf-out').innerHTML = `${mark(p(live) <= 50)} Living costs <b>${p(live)}%</b> (aim ≤ 50%) &nbsp; ${mark(p(emi) <= 30)} EMIs <b>${p(emi)}%</b> (aim ≤ 30%) &nbsp; ${mark(p(save) >= 15)} Left to save <b>${inr(save)}</b> = <b>${p(save)}%</b> (aim ≥ 15–20%)`;
+}
+function calcEf(){
+  const sp = num('#ef-sp'), m = +$('#ef-h').value;
+  $('#ef-out').innerHTML = `Target: <b>${inr(sp * m)}</b> &nbsp;(${m} months × ${inr(sp)}). Build it a month at a time; at ${inr(sp * m / 12)} a month you’d get there in a year.`;
+}
+function calcTerm(){
+  const inc = num('#tc-inc'), sp = num('#tc-sp'), loan = num('#tc-loan');
+  const a = [8 * inc, 10 * inc], b = [15 * sp, 20 * sp];
+  $('#tc-out').innerHTML = `By income: <b>${inr(a[0])} – ${inr(a[1])}</b> &nbsp;·&nbsp; By spending: <b>${inr(b[0])} – ${inr(b[1])}</b><br>Plus loans of ${inr(loan)} → aim for roughly <b>${inr(Math.max(a[0], b[0]) + loan)} – ${inr(Math.max(a[1], b[1]) + loan)}</b> of term cover.`;
+}
+function calc72(){
+  const y = +$('#r72').value, r = 72 / y;
+  $('#r72-out').innerHTML = `Doubling in <b>${y} years</b> ≈ <b>${r.toFixed(1)}% a year</b>. ${r < 7 ? 'That is no better than a bank FD.' : r < 10 ? 'Around FD-plus territory.' : 'Equity-like. Ask what risk comes with it.'}`;
+}
+function calcRet(){
+  const age = Math.min(59, Math.max(18, num('#rt-age'))), sp = num('#rt-sp'), inf = num('#rt-inf') / 100;
+  const yrs = 60 - age, at60 = sp * Math.pow(1 + inf, yrs);
+  $('#rt-out').innerHTML = `Today’s ${inr(sp)} a year becomes about <b>${inr(at60)}</b> a year at 60 (${yrs} years at ${(inf * 100).toFixed(1)}%).<br>Use it up: <b>${inr(18 * at60)}</b> &nbsp;·&nbsp; Leave half: <b>${inr(26 * at60)}</b> &nbsp;·&nbsp; Leave it all: <b>${inr(35 * at60)}</b>`;
+}
+
+function drawAll(){
+  [drawLimits, drawCover, drawTimeline, drawSince, drawFunnel, drawSpectrum, drawCost, drawAge, drawSaveAge, drawMilestones, drawRebal, drawCard].forEach(f => { try { f() } catch (e) { console.error(f.name, e) } });
+}
+[['#cf-in', calcFlow], ['#cf-live', calcFlow], ['#cf-emi', calcFlow], ['#ef-sp', calcEf], ['#ef-h', calcEf], ['#tc-inc', calcTerm], ['#tc-sp', calcTerm], ['#tc-loan', calcTerm], ['#r72', calc72], ['#rt-age', calcRet], ['#rt-sp', calcRet], ['#rt-inf', calcRet], ['#age', drawAge], ['#ms-inc', drawMilestones]].forEach(([s, f]) => $(s).addEventListener('input', f));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(store.get('theme', null)));
+applyTheme(store.get('theme', null));
+calcFlow(); calcEf(); calcTerm(); calc72(); calcRet(); spy();
+})();
+</script>
+</body>
+</html>

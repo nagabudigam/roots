@@ -37,7 +37,8 @@ function serve(request) {
 function openElsewhere(url) {
   let u; try { u = new URL(url); } catch (e) { return; }
   if (u.protocol === 'app:' && u.host === 'family') {
-    const w = new BrowserWindow({ parent: win, width: 760, height: 820, title: 'Roots', webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true } });
+    const wide = /-guide\.html$/.test(u.pathname); /* the book guide has a contents sidebar */
+    const w = new BrowserWindow({ parent: win, width: wide ? 1180 : 760, height: wide ? 860 : 820, title: 'Roots', webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true } });
     w.setMenuBarVisibility(false); w.setContentProtection(true); guard(w); w.loadURL(url);
   } else if (u.protocol === 'https:' || u.protocol === 'http:' || u.protocol === 'mailto:') shell.openExternal(url);
 }
@@ -76,7 +77,7 @@ const cmd = name => () => {
 let people = []; // names for View › person, sent by the page (no amounts)
 let setTheme = () => 'system';
 function menu() {
-  const go = [['Home', 'dash'], ['Money', 'data'], ['Cash flow', 'flow'], ['Plan', 'proj'], ['Check-up', 'sugg'], ['Family', 'guide']]
+  const go = [['Home', 'dash'], ['Money', 'data'], ['Cash flow', 'flow'], ['Plan', 'proj'], ['Check-up', 'sugg'], ['Family', 'guide'], ['Learn', 'learn']]
     .map(([label, t], i) => ({ label, accelerator: 'Cmd+' + (i + 1), click: cmd('go:' + t) }));
   const who = [{ label: 'Whole family', accelerator: 'Alt+Cmd+1', click: cmd('scope:0') },
     ...(people.length ? people : ['Person 1', 'Person 2']).slice(0, 8).map((n, i) => ({ label: n, accelerator: 'Alt+Cmd+' + (i + 2), click: cmd('scope:' + (i + 1)) }))];

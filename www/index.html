@@ -1855,6 +1855,39 @@ button.nw-a:hover{text-decoration-color:currentColor}
 .nw-chip span{display:flex;flex-direction:column;min-width:0}
 .nw-chip em{font-style:normal;font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nw-chip b{font-size:15px;font-weight:650;margin-top:1px}.nw-chip small{font-size:12px;color:var(--text2);white-space:nowrap}
+/* v5: learn. Notes from books (www/knowledge/*.js) as a reading screen */
+.ln-intro{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.ln-intro .ln-t{flex:1 1 320px}
+.ln-intro h2{margin:0 0 6px}
+.ln-intro p{margin:0 0 8px;color:var(--text2);line-height:1.55}
+.ln-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ln-acts a.btn{text-decoration:none}
+@media (max-width:899px){#nav button{min-width:0} #nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+.ln-q{width:100%;max-width:420px;font:inherit;font-size:15px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);margin:4px 0 0}
+.ln-ch{margin:26px 0 8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
+.ln-ch b{color:var(--text2);font-weight:700}
+details.ln-tp{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin:0 0 10px;overflow:hidden}
+details.ln-tp>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+details.ln-tp>summary::-webkit-details-marker{display:none}
+details.ln-tp>summary .ln-tt{flex:1}
+details.ln-tp>summary b{display:block;font-size:16px;color:var(--text);margin-bottom:3px}
+details.ln-tp>summary span.ln-s{display:block;color:var(--text2);font-size:14px;line-height:1.5}
+details.ln-tp>summary .ln-chev{flex:none;color:var(--text3);transition:transform .15s;margin-top:2px}
+details.ln-tp[open]>summary .ln-chev{transform:rotate(180deg)}
+details.ln-tp[open]>summary span.ln-s{display:none}
+.ln-body{padding:0 18px 18px;font-size:15px;line-height:1.6;color:var(--text)}
+.ln-body>p{margin:0 0 12px;color:var(--text2)}
+.ln-body h4{margin:16px 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.ln-body ul{margin:0;padding-left:20px}
+.ln-body li{margin:5px 0}
+.ln-ok{list-style:none;padding:0!important}
+.ln-ok li{position:relative;padding-left:26px}
+.ln-ok li::before{content:"";position:absolute;left:3px;top:5px;width:6px;height:11px;border:solid var(--good);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.ln-dated{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--tl-amber,#b26a00) 12%,transparent);color:var(--text2);font-size:14px}
+.ln-dated b{color:var(--text)}
+.ln-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.ln-none{color:var(--text3);padding:20px 4px}
+.ln-src{margin:28px 0 0;color:var(--text3);font-size:13px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -1875,6 +1908,7 @@ button.nw-a:hover{text-decoration-color:currentColor}
   <label class="bk-show"><input type="checkbox" data-bkshow="passIn"> Show what I type</label>
   <div class="row" style="margin-top:12px"><button class="btn primary" value="ok">Unlock</button><button class="btn" value="cancel">Cancel</button></div><button class="x ov-x" value="cancel" aria-label="Close" title="Close (Esc)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form></dialog>
 
+<script src="knowledge/lets-talk-money.js"></script>
 <script>
 /* ---------- constants ---------- */
 const BUCKETS={equity:{label:'Shares',c:'--s1'},debt:{label:'Fixed income',c:'--s2'},realestate:{label:'Property',c:'--s3'},gold:{label:'Gold',c:'--s4'},cash:{label:'Cash',c:'--s5'},other:{label:'Other',c:'--s6'}};
@@ -2798,8 +2832,8 @@ let askIconsOK=false; const askIcons=()=>{if(askIconsOK) return; askIconsOK=true
 const ASK_ON=!!(window.rootsHost&&rootsHost.ai);
 const ask={open:false,st:null,log:[],id:null,busy:false,focus:null,mic:null,say:-1,
   model:(()=>{try{return localStorage.getItem('roots-ai-model')||''}catch(e){return ''}})()};
-const ASK_GO={home:['dash',''],investments:['data','assets'],loans:['data','loans'],insurance:['data','cover'],people:['data','people'],growth:['proj',''],retirement:['needs','retire'],goals:['needs','goals'],fire:['needs','fire'],budget:['flow','sum'],cashflow:['flow','sum'],moneyin:['flow','in'],moneyout:['flow','out'],checkup:['sugg','check'],mix:['sugg','mix'],familyfile:['guide','file'],sharing:['guide','share'],backup:['safe','backup'],settings:['safe','security']};
-const ASK_GO_NAME={home:'Home',investments:'Money · What you own',loans:'Money · What you owe',insurance:'Money · Insurance',people:'Family · People',growth:'Plan · Growth',retirement:'Plan · Retirement',goals:'Plan · Goals',fire:'Plan · FIRE',budget:'Cash flow',cashflow:'Cash flow · Summary',moneyin:'Cash flow · Money in',moneyout:'Cash flow · Money out',checkup:'Check-up',mix:'Check-up · Investment mix',familyfile:'Family · Family file',sharing:'Family · Sharing',backup:'Settings · Backup',settings:'Settings · Security'};
+const ASK_GO={learn:['learn',''],home:['dash',''],investments:['data','assets'],loans:['data','loans'],insurance:['data','cover'],people:['data','people'],growth:['proj',''],retirement:['needs','retire'],goals:['needs','goals'],fire:['needs','fire'],budget:['flow','sum'],cashflow:['flow','sum'],moneyin:['flow','in'],moneyout:['flow','out'],checkup:['sugg','check'],mix:['sugg','mix'],familyfile:['guide','file'],sharing:['guide','share'],backup:['safe','backup'],settings:['safe','security']};
+const ASK_GO_NAME={learn:'Learn',home:'Home',investments:'Money · What you own',loans:'Money · What you owe',insurance:'Money · Insurance',people:'Family · People',growth:'Plan · Growth',retirement:'Plan · Retirement',goals:'Plan · Goals',fire:'Plan · FIRE',budget:'Cash flow',cashflow:'Cash flow · Summary',moneyin:'Cash flow · Money in',moneyout:'Cash flow · Money out',checkup:'Check-up',mix:'Check-up · Investment mix',familyfile:'Family · Family file',sharing:'Family · Sharing',backup:'Settings · Backup',settings:'Settings · Security'};
 const ASK_SUGG={
   dash:['What changed since last month?','Are we on track overall?','What should we do next?'],
   data:['Is our mix too risky?','Which investments need attention?','Should we pay off the home loan early?'],
@@ -2808,6 +2842,7 @@ const ASK_SUGG={
   flow:['Where does our money go each month?','Are we saving enough?','Where can we cut spending?'],
   sugg:['What should we fix first?','Is our life cover enough?','Explain our investment mix'],
   guide:['What should my family do first?','What details are still missing?','How do we write a Will?'],
+  learn:['Is our emergency fund big enough?','How much term cover do we need?','How much do we need to retire?'],
   safe:['How should we back up?','Is our data safe?','How do we share with family?']};
 async function aiCheck(){
   if(!ASK_ON) return;
@@ -2859,7 +2894,8 @@ After the answer, add these lines, each on its own line, in this order:
 - "GO: key | short button label", only if one screen of the app is the best place to act; key is one of: ${Object.keys(ASK_GO).join(', ')}.
 - "DO: whatif AMOUNT", only if investing more every month is the point; AMOUNT is whole rupees a month, 5000 to 50000. It opens Plan with that amount filled in.
 - "NEXT: q1 | q2 | q3", ALWAYS, as the very last line: 2 or 3 short follow-up questions the family might ask next, under 8 words each.
-You are not a licensed adviser: give general education and point to the app's own check-up; for specific products, tax or legal questions suggest a SEBI-registered adviser or a CA.`;
+You are not a licensed adviser: give general education and point to the app's own check-up; for specific products, tax or legal questions suggest a SEBI-registered adviser or a CA.
+You may also get "Guidance from books" below: general rules of thumb from a personal finance book. Use them when they fit the question, say they come from that book (for example "Let's Talk Money suggests…"), and apply them to the family's numbers. Never present a guidance figure as the family's own number. If a note is marked as dated, say it may have changed.`;
 function askSplit(t){
   let think=''; t=String(t||'').replace(/<think>([\s\S]*?)(<\/think>|$)/g,(_,x)=>{think+=x; return ''});
   const L=t.replace(/\s+$/,'').split('\n'), acts=[], dir=/^\s*[*_]*\s*(GO|DO|NEXT)\s*[*_]*\s*:\s*[*_]*\s*(.*?)\s*[*_]*\s*$/i; let next=[];
@@ -3026,7 +3062,7 @@ function askSend(q){
   ask.ph=askPhrases(q); ask.phI=0; clearInterval(ask.phT); ask.phT=setInterval(askTick,1900);
   askRender();
   const focus=ask.focus?`\n\nThey picked this item on the screen: "${ask.focus.label}". It shows: ${ask.focus.text}`:'';
-  const messages=[{role:'system',content:ASK_SYS+'\n\n# The family\'s numbers\n'+askContext()+'\n\n# The screen\n'+askPage()+focus},...hist,{role:'user',content:q}];
+  const messages=[{role:'system',content:ASK_SYS+'\n\n# The family\'s numbers\n'+askContext()+'\n\n# The screen\n'+askPage()+focus+kbContext(q)},...hist,{role:'user',content:q}];
   ask.id=rootsHost.ai.chat({provider:ask.st.provider,model:ask.model,messages},m=>{
     if(m.text){a.text+=m.text; a.stage=Math.max(a.stage,2); if(!a.t1&&askSplit(a.text).text) a.t1=Date.now()}
     if(m.done){ask.busy=false; ask.id=null; a.stage=3; a.t2=Date.now(); clearInterval(ask.phT); if(m.error) a.err=m.error; if(!a.text&&!m.error&&!a.stopped) a.text='(Stopped.)'; askRender(); return}
@@ -3411,6 +3447,7 @@ function palAll(q){
   pg('proj','','Plan · Growth','trend'); pg('needs','retire','Plan · Retirement','umbrella'); pg('needs','goals','Plan · Goals','flag'); pg('needs','fire','Plan · FIRE','flame');
   pg('sugg','check','Check-up · Essentials','shieldcheck'); pg('sugg','mix','Check-up · Investment mix','pie');
   pg('guide','people','Family · People','users'); pg('guide','file','Family · Family file','guide'); pg('guide','share','Family · Sharing','share');
+  pg('learn','','Learn · Money basics','guide');
   for(const [k,i,l] of ST_TABS) P.push({g:'Settings',ic:i,l:'Settings · '+l,k:k==='backup'?'backup file, folder, daily copies':k==='security'?'sign-in, passphrase, Touch ID, erase':'',run:()=>stOpen(k)});
   const it=(list,s,x,ic,amt,kind)=>I.push({g:'Items',ic,l:list==='members'?x.name:itemLabel(list,x),k:kind,a:amt,run:()=>{tab='data'; sub.data=s; editing=null; render(); window.scrollTo(0,0); palTap({edit:list+':'+x.id})}});
   if(state){
@@ -4860,6 +4897,32 @@ function fireVsNet(f){
   return `FIRE counts ${parts[0]}, so ${fmt(f.have)}.${P>0?` Your home and other property (${fmt(P)}) are left out, because you cannot live off them${rent?'. The rent you get is taken off your costs instead':''}.`:''} Your net worth, ${fmt(t.net)}, is this${P>0?' plus your property':''}.${f.inv<f.owe?' Your loans are more than your investments, so this is ₹0 for now.':''}`;
 }
 function subKind(h){return !h?'':h.cls==='realestate'&&h.use?(RE_SHORT[h.use]||''):h.cls==='gold'&&h.gtype?(GOLD_SHORT[h.gtype]||''):''}
+/* v5: knowledge. Notes from books (www/knowledge/*.js, window.ROOTS_KB) that Ask Roots can draw on */
+function kbTopics(){const k=window.ROOTS_KB; return k&&Array.isArray(k.books)?k.books.flatMap(b=>(b.topics||[]).map(t=>({...t,book:b}))):[]}
+function kbScreenKey(){for(const k in ASK_GO){const g=ASK_GO[k]; if(g[0]===tab&&(!g[1]||g[1]===sub[tab])) return k} return ''}
+function kbFind(q,n){
+  const t=' '+String(q||'').toLowerCase().replace(/[^a-z0-9'+\- ]+/g,' ').replace(/\s+/g,' ')+' ', here=kbScreenKey(), words=t.trim().split(' ').filter(w=>w.length>3);
+  return kbTopics().map(x=>{
+    let s=0;
+    for(const g of x.tags||[]) if(t.includes(' '+g+' ')||(g.length>5&&t.includes(g))) s+=g.includes(' ')?4:3;
+    for(const w of words) if(x.title.toLowerCase().includes(w)) s+=1;
+    if(s&&x.go&&x.go===here) s+=2;
+    return {x,s};
+  }).filter(o=>o.s>=3).sort((a,b)=>b.s-a.s).slice(0,n||3).map(o=>o.x);
+}
+function kbText(x){
+  const L=[`## ${x.title} (from "${x.book.title}" by ${x.book.author}, ${x.book.year}${x.ch?', chapter '+x.ch:''})`,x.summary];
+  if(x.rules&&x.rules.length) L.push('Rules of thumb:',...x.rules.map(r=>'- '+r));
+  if(x.ok&&x.ok.length) L.push('The book says a family is doing OK if:',...x.ok.map(r=>'- '+r));
+  if(x.dated&&x.dated.length) L.push('Dated:',...x.dated.map(r=>'- '+r));
+  return L.join('\n');
+}
+function kbContext(q){
+  try{const hits=kbFind(q,3); if(!hits.length) return ''; let out='', max=4500;
+    for(const h of hits){const s=kbText(h); if(out.length+s.length>max&&out) break; out+='\n\n'+s}
+    return '\n\n# Guidance from books (general, not the family\'s numbers)'+out;
+  }catch(e){return ''}
+}
 /* v5: put in vs earned. What goes into the investments each month, what they earn, and when the growth overtakes what is put in */
 let flowWin=null, flowMode='each', flowSel=null, flowKey='';
 const FL_MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -5051,6 +5114,54 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-nwk],[data
   const f=document.querySelector(c.dataset.nwk?`.nw [data-nwk="${c.dataset.nwk}"]`:`.nw [data-nwh="${c.dataset.nwh}"]`); if(f) f.focus({preventScroll:true})});
 {let nwT=0; addEventListener('resize',()=>{clearTimeout(nwT); nwT=setTimeout(()=>{try{nwDraw()}catch(e){}},120)})}
 {const nwR0=render; render=function(){const v=nwR0.apply(this,arguments); try{nwDraw()}catch(e){console.error(e)} return v}}
+/* v5: learn. A reading screen over the book notes in www/knowledge/*.js: one card per topic, grouped by chapter.
+   "See it in Roots" opens the screen where the family acts on it; "Ask Roots" asks the model on this Mac. */
+const LN_GUIDES={'lets-talk-money':'knowledge/lets-talk-money-guide.html'};
+const lnQ={q:''};
+function lnMatch(x,q){if(!q) return true; const h=[x.title,x.summary,...(x.tags||[]),...(x.rules||[])].join(' ').toLowerCase(); return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>h.includes(w))}
+function lnTopic(x){
+  const li=a=>a.map(r=>`<li>${esc(r)}</li>`).join('');
+  const go=x.go&&ASK_GO[x.go]?`<button class="btn" data-learn="go" data-k="${esc(x.go)}">${ic('chev')}See it in Roots: ${esc(ASK_GO_NAME[x.go])}</button>`:'';
+  const askB=ASK_ON?`<button class="btn" data-learn="ask" data-t="${esc(x.title)}">${ic('sparkles')}Ask Roots about our family</button>`:'';
+  return `<details class="ln-tp" data-id="${esc(x.id)}"><summary><span class="ln-tt"><b>${esc(x.title)}</b><span class="ln-s">${esc(x.summary)}</span></span><span class="ln-chev">${ic('chevdn')}</span></summary>
+    <div class="ln-body"><p>${esc(x.summary)}</p>
+    ${x.rules&&x.rules.length?`<h4>Rules of thumb</h4><ul>${li(x.rules)}</ul>`:''}
+    ${x.ok&&x.ok.length?`<h4>You are on track if</h4><ul class="ln-ok">${li(x.ok)}</ul>`:''}
+    ${x.dated&&x.dated.length?x.dated.map(d=>`<div class="ln-dated"><b>Out of date:</b> ${esc(d)}</div>`).join(''):''}
+    ${go||askB?`<div class="ln-btns">${go}${askB}</div>`:''}</div></details>`;
+}
+function lnList(){
+  const k=window.ROOTS_KB, books=k&&Array.isArray(k.books)?k.books:[];
+  let out='';
+  for(const b of books){
+    const ts=(b.topics||[]).map(t=>({...t,book:b})).filter(t=>lnMatch(t,lnQ.q)).sort((a,c)=>a.ch-c.ch);
+    let last=-1;
+    for(const t of ts){if(t.ch!==last){out+=`<div class="ln-ch">${t.ch?'Chapter '+t.ch:'The whole book'}${books.length>1?` · <b>${esc(b.title)}</b>`:''}</div>`; last=t.ch} out+=lnTopic(t)}
+  }
+  return out||`<div class="ln-none">Nothing matches “${esc(lnQ.q)}”. Try another word, such as insurance, SIP or retire.</div>`;
+}
+function vLearn(){
+  const k=window.ROOTS_KB, books=k&&Array.isArray(k.books)?k.books:[];
+  if(!books.length) return `<div class="card"><h2>Nothing to read yet</h2><p class="sub">The book notes did not load.</p></div>`;
+  const b=books[0], n=books.reduce((a,x)=>a+(x.topics||[]).length,0), g=LN_GUIDES[b.id];
+  return `<div class="card ln-intro"><div class="ln-t"><h2>${esc(b.title)}</h2>
+      <p>Short notes on the ideas and rules of thumb in <i>${esc(b.title)}</i> by ${esc(b.author)} (${b.year}), written in plain English by Roots. They are not the book itself: read the book for the stories and full reasoning.</p>
+      <p>Ask Roots uses these notes when you ask a question, and applies them to your family's numbers.</p>
+      <div class="ln-acts">${g?`<a class="btn primary" href="${g}" target="_blank">${ic('guide')}Open the illustrated guide</a>`:''}<span class="sub" style="margin:0">${n} topics</span></div></div>
+    <input class="ln-q" type="search" placeholder="Search, e.g. term insurance, emergency, SIP" aria-label="Search the notes" value="${esc(lnQ.q)}" data-learn-q></div>
+    <div id="lnList">${lnList()}</div>
+    <p class="ln-src">General education, not personal advice. Figures are from the book's 2018 edition; tax rules in particular have changed since. For specific products, tax or legal questions, talk to a SEBI-registered adviser or a CA.</p>`;
+}
+document.addEventListener('input',e=>{const i=e.target; if(!i||!i.matches||!i.matches('[data-learn-q]')) return; lnQ.q=i.value.trim(); const l=document.getElementById('lnList'); if(l){l.innerHTML=lnList(); askDecorate()}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-learn]'); if(!b) return; e.preventDefault();
+  if(b.dataset.learn==='go') return askGoTo(b.dataset.k);
+  if(b.dataset.learn==='ask'){
+    const q=`The book suggests rules for "${b.dataset.t}". How does our family measure up, and what should we do next?`;
+    askOpen(null);
+    if(ask.st&&ask.st.running&&ask.model&&!ask.busy) askSend(q); else setTimeout(()=>{const i=$('#askIn'); if(i){i.value=q; i.focus()}},50);
+  }
+});
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'&&hasData()?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':nv?nv[1]:'';
@@ -5072,7 +5183,7 @@ function render(){
   $('#nav').innerHTML=NAV.map(([k,l,ic])=>`<button data-tab="${k}" class="${k===tab||(k==='proj'&&tab==='needs')?'on':''}"${k===tab||(k==='proj'&&tab==='needs')?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[ic]}</svg><span>${l}</span></button>`).join('');
   $('#hdrNW').textContent=fmt(totals().net);
   const banner=state.sample?sampleBar():'';
-  $('#main').innerHTML=banner+({dash:vDash,data:vData,flow:vFlow,needs:vNeeds,proj:vProj,sugg:vSugg,guide:vFamily,safe:vDash,ask:vDash})[tab]();
+  $('#main').innerHTML=banner+({dash:vDash,data:vData,flow:vFlow,needs:vNeeds,proj:vProj,sugg:vSugg,guide:vFamily,learn:vLearn,safe:vDash,ask:vDash})[tab]();
   pageHead();
   if(tab==='needs') renderNeedsOut();
   if(tab==='proj') renderProjOut();
@@ -5190,7 +5301,7 @@ function afterRender(){
   shellAfter(k,was);
 }
 /* ---------- layout helpers: navigation, sub-tabs, collapsible sections, lists, edit sheet ---------- */
-const NAV=[['dash','Home','home'],['data','Money','holdings'],['flow','Cash flow','flow'],['proj','Plan','plan'],['sugg','Check-up','health'],['guide','Family','users']];
+const NAV=[['dash','Home','home'],['data','Money','holdings'],['flow','Cash flow','flow'],['proj','Plan','plan'],['sugg','Check-up','health'],['guide','Family','users'],['learn','Learn','guide']];
 /* Icons: Lucide (lucide.dev), ISC licence. */
 const ICONS={"flow":"<path d=\"M8 3 4 7l4 4\"/><path d=\"M4 7h16\"/><path d=\"m16 21 4-4-4-4\"/><path d=\"M20 17H4\"/>",
  "gear":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
