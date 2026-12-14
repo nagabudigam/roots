@@ -1822,6 +1822,39 @@ body.ob-full{padding-bottom:0}
 .fl-bh{margin:2px 0 0}
 .fl-ro{min-height:40px;font-size:13px;color:var(--text2);border-top:1px solid var(--grid);padding-top:8px;margin-top:8px;line-height:1.5} .fl-ro b{color:var(--text);font-weight:600} .fl-ro b.fl-g{color:var(--good)}
 .fl-t{margin-top:8px;font-size:13px} .fl-t tr.x td{background:color-mix(in srgb,var(--good) 14%,transparent)} .fl-t td.fl-g{color:var(--good)}
+/* v5: net worth card */
+.nw-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px 48px;align-items:start}
+@media (max-width:900px){.nw-top{grid-template-columns:minmax(0,1fr)}}
+.nw-l{font-size:15px;font-weight:600}.nw-def{font-size:13px;color:var(--text2);font-weight:400;margin-left:8px}
+.nw-v{font-size:60px;font-weight:620;letter-spacing:-.035em;line-height:1.04;margin-top:8px;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.nw-v{font-size:44px}}
+.nw-s{font-size:15px;line-height:1.55;color:var(--text2);margin:10px 0 0;max-width:520px}.nw-s b{color:var(--text);font-weight:650}
+.nw-up{display:inline-block;background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good);font-weight:650;border-radius:8px;padding:1px 8px;margin-right:6px}
+.nw-up.dn{background:color-mix(in srgb,var(--crit) 14%,transparent);color:var(--crit)}
+button.nw-a{font:inherit;color:var(--text);font-weight:650;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
+button.nw-a:hover{text-decoration-color:currentColor}
+.nw-wf h3{font-size:14px;font-weight:650;margin:2px 0 10px}
+.nw-wfg{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:8px 14px;align-items:center;font-size:13px}
+.nw-wfg i{display:block;height:14px;border-radius:3px}
+.nw-wfg .nw-n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.nw-wfg .nw-t{border-top:1px solid var(--border);padding-top:8px;font-weight:650;align-self:stretch}
+.nw-wf>.hint{margin:10px 0 0;line-height:1.45}
+.nw-wf .split{margin-top:0;border-top:0;padding-top:0}
+.nw-row{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:26px 0 8px}
+.nw-head{font-size:14px;line-height:1.5;margin:0;flex:1 1 380px}.nw-head b{font-weight:650}
+.nw-lg{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:12px;color:var(--text2);margin:0 0 4px}
+.nw-lg span{display:inline-flex;align-items:center;gap:6px}.nw-lg i{display:inline-block;width:18px;border-top:3px solid var(--text)}
+.nw-lg i.d{border-top:2px dashed var(--text)}.nw-lg i.m{border-top:1px dashed var(--text2)}.nw-lg .r{margin-left:auto}
+.nw-ch{position:relative}.nw-ch svg{display:block;width:100%;height:auto}
+.nw-tip{position:absolute;top:0;pointer-events:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:3px 8px;font-size:12px;white-space:nowrap;transform:translateX(-50%);display:none}
+.nw-tip b{font-weight:650}
+.nw-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:12px}
+.nw-chip{display:flex;gap:8px;align-items:flex-start;text-align:left;border:1px solid var(--border);background:none;color:var(--text);border-radius:12px;padding:8px 10px;font:inherit;cursor:pointer;min-width:0}
+.nw-chip:hover{background:var(--wash)}.nw-chip.on{border-color:var(--text);background:var(--wash)}
+.nw-chip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0}
+.nw-chip span{display:flex;flex-direction:column;min-width:0}
+.nw-chip em{font-style:normal;font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nw-chip b{font-size:15px;font-weight:650;margin-top:1px}.nw-chip small{font-size:12px;color:var(--text2);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2532,17 +2565,18 @@ function simulate(o={}){
   const wt=x=>o.scope?portion(x,o.scope):1, rPost=Math.pow(1+L.postRet/100,1/12)-1, bPost=Math.log(1+L.postRet/100);
   const gs=state.goals.filter(g=>g.year>=YEAR&&g.today>0).map(g=>({m:Math.max(1,(g.year-YEAR)*12),c:goalCost(g)}));
   const hs=state.holdings.map(h=>{const m=member(h.owner);return {w:wt(h),re:h.cls==='realestate',pf:PAYROLL.has(h.cls),v:h.value,c:h.monthly,r:Math.pow(1+classRet(h)/100,1/12)-1,s:(h.stepup??(m&&m.hike!=null?m.hike:L.hike))/100,stop:o.keep?Infinity:payStop(h,W),
-    b:Math.log(1+classRet(h)/100),vol:(VOL[h.cls]?VOL[h.cls][0]:0)/100*L.swing/100,f:VOL[h.cls]?VOL[h.cls][1]:''}});
+    b:Math.log(1+classRet(h)/100),vol:(VOL[h.cls]?VOL[h.cls][0]:0)/100*L.swing/100,f:VOL[h.cls]?VOL[h.cls][1]:'',mix:CLASSES[h.cls].mix}});
   /* "what if you invested more": only while someone still earns */
-  if(o.extra) hs.push({w:1,v:0,c:o.extra,r:Math.pow(1+L.returns.eqmf/100,1/12)-1,s:L.hike/100,stop:R,b:Math.log(1+L.returns.eqmf/100),vol:0,f:''});
+  if(o.extra) hs.push({w:1,v:0,c:o.extra,r:Math.pow(1+L.returns.eqmf/100,1/12)-1,s:L.hike/100,stop:R,b:Math.log(1+L.returns.eqmf/100),vol:0,f:'',mix:{equity:1}});
   /* a loan whose EMI does not cover its interest (or that has no EMI) is held as it is: it must not grow for ever */
   const ls=state.loans.map(l=>{const b=+l.balance||0, r=(+l.rate||0)/1200, e=+l.emi||0; return {x:l,w:wt(l),b,r,e,sec:l.type==='secured',flat:b>0&&e<=b*r}});
   const earn=W.earn.map(m=>({pay:m.income/12,s:(m.hike??L.hike)/100,stop:W.stopOf(m)})), gapYears=!o.keep&&isFinite(R)&&earn.some(e=>e.stop<R);
-  const nom=[],real=[],fin=[],contrib=[],owe=[],pin=[0],earned=[0],taken=[0]; let cum=0,short=0,out=null,tookG=0,tookL=0;
+  const nom=[],real=[],fin=[],contrib=[],owe=[],pin=[0],earned=[0],taken=[0],debt=[], kinds=o.kinds?Object.fromEntries(Object.keys(BUCKETS).map(k=>[k,[]])):null; let cum=0,short=0,out=null,tookG=0,tookL=0;
   const take=x=>{let p=0; for(const h of hs) if(!h.re) p+=h.v; const f=p>x?1-x/p:0; for(const h of hs) if(!h.re) h.v*=f; return Math.min(p,x)};
   const spend=(x,m)=>{if(x<=0) return; const got=take(x); tookL+=got; if(got<x-1&&out===null) out=m};
   const snap=m=>{let f=0,re=0,d=0,ds=0; for(const h of hs){if(h.re)re+=h.v*h.w; else f+=h.v*h.w} for(const l of ls){d+=l.b*l.w; if(l.sec)ds+=l.b*l.w}
-    const fi=Math.max(0,f-ds), n=o.skipRE?fi:Math.max(0,f+re-d); nom.push(n);real.push(n/Math.pow(1+infl,m/12));fin.push(fi);contrib.push(cum);owe.push(Math.max(0,d-ds))};
+    const fi=Math.max(0,f-ds), n=o.skipRE?fi:Math.max(0,f+re-d); nom.push(n);real.push(n/Math.pow(1+infl,m/12));fin.push(fi);contrib.push(cum);owe.push(Math.max(0,d-ds));debt.push(d);
+    if(kinds){const z={}; for(const k in kinds) z[k]=0; for(const h of hs){const mx=h.mix||{other:1}; for(const k in mx) if(k in z) z[k]+=h.v*h.w*mx[k]} for(const k in kinds) kinds[k].push(z[k])}};
   snap(0);
   const fsum=()=>{let s=0; for(const h of hs) if(!h.re) s+=h.v*h.w; return s};
   for(let m=1;m<=N;m++){
@@ -2563,7 +2597,7 @@ function simulate(o={}){
     pin.push(pi); earned.push(ge); taken.push(Math.max(0,f0+ge+pi-fsum()));
     snap(m);
   }
-  return {nom,real,fin,contrib,owe,pin,earned,taken,N,short,R:W.R,out,tookG,tookL,flat:ls.filter(l=>l.flat).map(l=>l.x)};
+  return {nom,real,fin,contrib,owe,pin,earned,taken,debt,kinds,N,short,R:W.R,out,tookG,tookL,flat:ls.filter(l=>l.flat).map(l=>l.x)};
 }
 function protection(){
   const earners=state.members.filter(m=>m.income>0&&age(m)<m.retire), totInc=earners.reduce((s,m)=>s+m.income,0);
@@ -4930,6 +4964,93 @@ function flowCard(){
   paint();
 }
 {const rpo1=renderProjOut; renderProjOut=function(){rpo1(); try{flowCard()}catch(e){console.error('flowCard',e)}}}
+/* v5: net worth card. Home's top card: the number, why it moved, and where it is heading, for the whole net worth or one kind at a time */
+let nwSel='net', nwHor=10, nwData=null;
+const NW_NAME={equity:'Shares and equity funds',debt:'PF, FD and bonds',realestate:'Property',gold:'Gold',cash:'Cash',other:'Other'};
+const nwMonths=(a,b)=>{const [y1,m1]=a.split('-').map(Number),[y2,m2]=b.split('-').map(Number);return (y2-y1)*12+(m2-m1)};
+function nwCard(o){
+  const {t,p,d,crossed,me,HS,fam}=o, sim=simulate({scope,kinds:true}), cur=ymOf(new Date());
+  const ms=milestones(sim.nom).find(m=>!m.done&&!m.miss);
+  const who=me?'You':esc(scopeName()), own=`<button class="nw-a" data-tab="data" data-sub="assets" title="Opens Investments in Money">${fmt(t.assets)}</button>`, owe=`<button class="nw-a" data-tab="data" data-sub="loans" title="Opens Loans in Money">${fmt(t.debt)}</button>`;
+  const ret={},add={}; for(const k in BUCKETS){let v=0,r=0,a=0; for(const h of HS){const w=CLASSES[h.cls].mix[k]||0; v+=h.value*w; r+=h.value*w*classRet(h); a+=(h.monthly||0)*w} ret[k]=v?r/v:0; add[k]=a}
+  nwData={sim,t,me,ret,add,past:scope?[]:state.history.filter(x=>x.ym<cur).map(x=>({...x,m:-nwMonths(x.ym,cur)}))};
+  const lead=crossed?`<span class="nw-up">You crossed ₹${Math.floor(t.net/CR)} Cr</span>since ${mLabel(p.ym)}.`
+    :d!==null?`<span class="nw-up${d<0?' dn':''}">${d>=0?'+':'−'}${fmt(Math.abs(d))}</span>since ${mLabel(p.ym)}.`
+    :scope?`${fam.net>0?pct(Math.max(0,t.net)/fam.net):'—'} of the family's ${fmt(fam.net)}.`:'';
+  const s=`${lead} ${who} ${me?'own':'owns'} ${own}${t.debt?` and ${me?'owe':'owes'} ${owe}`:`, and ${me?'owe':'owes'} nothing`}.${ms&&t.net>0?` At this pace ${me?'you reach':'this reaches'} <b>₹${ms.c} Cr in ${dur(ms.month)}</b>.`:''}`;
+  /* right side: what moved it since the last record */
+  let side;
+  if(d!==null&&p){
+    const n=Math.max(1,nwMonths(p.ym,cur)), put=t.monthly*n, paid=p.debt!=null?p.debt-t.debt:null, rest=d-put-(paid||0);
+    const rows=[['You put in',put,'var(--s1)'],...(paid!==null&&Math.abs(paid)>=1?[[paid>=0?'Loans paid down':'New loans',paid,paid>=0?'var(--s6)':'var(--crit)']]:[]),['Markets and other changes',rest,rest>=0?'var(--good)':'var(--crit)']];
+    const big=Math.max(1,...rows.map(r=>Math.abs(r[1])));
+    side=`<div class="nw-wf"><h3>Why it went ${d>=0?'up':'down'} ${fmt(Math.abs(d))}${n>1?` since ${mLabel(p.ym)}`:' this month'}</h3><div class="nw-wfg" role="list">
+      <span class="hint">${mLabel(p.ym)}</span><span></span><span class="nw-n hint">${fmt(p.net)}</span>
+      ${rows.map(([l,v,c])=>`<span role="listitem">${l}</span><span><i style="width:${Math.max(1,Math.abs(v)/big*100)}%;background:${c}"></i></span><span class="nw-n"${v<0?' style="color:var(--crit)"':''}>${v>=0?'+':'−'}${fmt(Math.abs(v))}</span>`).join('')}
+      <span class="nw-t">Now</span><span class="nw-t"></span><span class="nw-n nw-t">${fmt(t.net)}</span></div>
+      <p class="hint">“You put in” is your monthly SIPs, PF and others${n>1?` for ${n} months`:''}. Market moves, interest and anything you added or changed are in “Markets and other changes”.</p></div>`;
+  }else side=`<div class="nw-wf">${!scope?`<h3>Why it moved</h3><p class="hint" style="margin:0 0 12px">From next month, this shows what changed your net worth: what you put in, loans paid down, and the markets. <a href="#" data-act="ckHist">Add earlier months</a></p>`:''}<div class="split"><button data-tab="data" data-sub="assets" title="Opens Investments in Money">${me?'You own':'Owns'}<b>${fmt(t.assets)}</b></button><button data-tab="data" data-sub="loans" title="Opens Loans in Money">${me?'You owe':'Owes'}<b>${fmt(t.debt)}</b></button><button class="hm-inv" data-act="ckMonthly" title="Shows what makes up this amount">${me?'You invest':'Invests'}<b>${fmt(t.monthly)}<span class="hm-per">/month</span></b></button></div></div>`;
+  return `<div class="hero nw"><div class="nw-top"><div><div class="nw-l">${scope?(scope==='joint'?'Shared net worth':me?'Your net worth':esc(scopeName())+"'s net worth"):'Family net worth'}<span class="nw-def">${me?'what you own minus what you owe':'what is owned minus what is owed'}</span></div>
+    <div class="nw-v">${numEl(t.net,'hero-'+scope)}</div><p class="nw-s">${s}</p></div>${side}</div>
+    <div class="nw-row"><p class="nw-head"></p><div class="seg nw-seg" role="group" aria-label="How far ahead to look"></div></div><div class="nw-lg"></div><div class="nw-ch" id="nwChart"></div><div class="nw-chips"></div></div>`;
+}
+function nwDraw(){
+  const box=$('#nwChart'), card=box&&box.closest('.nw'), D=nwData; if(!box||!D) return;
+  const {sim,t,me}=D, Ny=Math.floor(sim.N/12), hs=[5,10,20].filter(h=>h<=Ny); if(!hs.length) hs.push(Math.max(1,Ny));
+  if(!hs.includes(nwHor)) nwHor=hs.includes(10)?10:hs.at(-1);
+  const M=nwHor*12, yr=YEAR+nwHor, K=sim.kinds, ks=Object.keys(BUCKETS).filter(k=>K[k][0]>0.5||K[k][M]>0.5), hasL=sim.debt.some(v=>v>0.5);
+  if(nwSel!=='net'&&nwSel!=='loan'&&!ks.includes(nwSel)||nwSel==='loan'&&!hasL) nwSel='net';
+  const k=nwSel, ser=k==='net'?sim.nom:k==='loan'?sim.debt:K[k], col=k==='net'?'var(--text)':k==='loan'?'var(--crit)':cssv(BUCKETS[k].c);
+  const pv=x=>k==='net'?x.net:k==='loan'?(x.debt??(x.assets!=null?x.assets-x.net:null)):(x.b?(x.b[k]||0):null);
+  const past=D.past.map(x=>({m:x.m,v:pv(x)})).filter(x=>x.v!=null&&isFinite(x.v));
+  const off=ser.findIndex((v,i)=>i>0&&v<=0.5&&ser[i-1]>0.5), paidYr=k==='loan'&&off>0?YEAR+Math.ceil(off/12):0;
+  /* the sentence over the chart */
+  const ra=x=>Math.round(D.ret[x]*2)/2;
+  card.querySelector('.nw-head').innerHTML=k==='net'?`<b>Net worth</b>: ${fmt(ser[0])} today, about <b>${fmt(ser[M])}</b> in ${yr}.${sim.tookG+sim.tookL>0?' Goals and living costs are taken out along the way.':''}`
+    :k==='loan'?`<b>Loans</b>: ${fmt(ser[0])} today${ser[M]>0.5?`, ${fmt(ser[M])} left in ${yr}`:paidYr?`, <b>all paid off by ${paidYr}</b>`:''}.`
+    :`<b>${NW_NAME[k]}</b>: ${fmt(ser[0])} today, about <b>${fmt(ser[M])}</b> in ${yr}. ${k==='realestate'?'Prices':'It'} ${k==='realestate'?'are':'is'} expected to grow about ${ra(k)}% a year${D.add[k]>0?`, and ${me?'you add':'adds'} ${fmt(D.add[k])} a month`:''}.${k!=='realestate'&&sim.tookG+sim.tookL>0?' Money for goals and living costs comes out along the way.':''}`;
+  card.querySelector('.nw-seg').innerHTML=hs.map(h=>`<button data-nwh="${h}" class="${h===nwHor?'on':''}" aria-pressed="${h===nwHor}">${h} years</button>`).join('');
+  const chip=(id,l,c,a,z,neg)=>`<button class="nw-chip${id===k?' on':''}" data-nwk="${id}" aria-pressed="${id===k}" title="Show ${l} on the chart"><span><em><i style="background:${c}"></i>${l}</em><b${neg?' style="color:var(--crit)"':''}>${neg?'−':''}${fmt(a)}</b><small>→ ${z>0.5?(neg?'−':'')+fmt(z):neg&&paidYrOf(sim.debt)?'paid off '+paidYrOf(sim.debt):'₹0'}</small></span></button>`;
+  card.querySelector('.nw-chips').innerHTML=chip('net','Net worth','var(--text)',sim.nom[0],sim.nom[M])+ks.map(x=>chip(x,x==='debt'?'PF, FDs':BUCKETS[x].label,cssv(BUCKETS[x].c),K[x][0],K[x][M])).join('')+(hasL?chip('loan','Loans','var(--crit)',sim.debt[0],sim.debt[M],1):'');
+  /* the chart */
+  const W=Math.max(300,Math.round(box.clientWidth||600)), narrow=W<520, H=narrow?240:290, fut=[]; for(let m=0;m<=M;m++) fut.push({m,v:ser[m]});
+  const m0=Math.min(-1,...past.map(x=>x.m)), all=[...past,...fut].map(x=>x.v), mx=Math.max(1,...all), st=niceStep(mx*1.1,narrow?3:4), top=Math.ceil(mx*1.1/st)*st;
+  const ticks=[]; for(let v=0;v<=top+st/2;v+=st) ticks.push(v);
+  const L=Math.max(...ticks.map(v=>(v?fmt(v):'₹0').length))*7.2+16, R=W-(narrow?10:20), T=22, B=H-30, X=m=>L+(R-L)*(m-m0)/(M-m0), Y=v=>B-(B-T)*v/top;
+  const halo='paint-order="stroke" stroke="var(--surface)" stroke-width="5" stroke-linejoin="round"';
+  let g=ticks.map(v=>`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'var(--grid)':'var(--axis)'}"/><text x="${L-10}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--text2)">${v?fmt(v):'₹0'}</text>`).join('');
+  const step=nwHor>10?5:nwHor>5?2:1; for(let y=step;y<=nwHor;y+=step) g+=`<text x="${X(y*12)}" y="${H-8}" text-anchor="${y===nwHor?'end':'middle'}" font-size="12" fill="var(--text2)">${YEAR+y}</text>`;
+  if(past.length){g+=`<rect x="${X(m0)}" y="${T}" width="${X(0)-X(m0)}" height="${B-T}" fill="var(--wash)" opacity=".55"/>`; if(X(0)-X(m0)>70||X(12)-X(0)>90) g+=`<text x="${X(m0)}" y="${H-8}" font-size="12" fill="var(--text2)">${mLabel(D.past[0].ym)}</text>`}
+  if(k==='net'){let last=-1e9; for(const c of [1,2,3,4,5,7,10,15,20,25,50,75,100].map(x=>x*CR)){if(c<=ser[0]||c>top) continue; const mi=ser.findIndex(v=>v>=c); if(mi<0||mi>M) continue; const x=X(mi);
+    g+=`<line x1="${L}" x2="${R}" y1="${Y(c)}" y2="${Y(c)}" stroke="var(--text2)" stroke-dasharray="2 4" opacity=".6"/><circle cx="${x}" cy="${Y(c)}" r="4" fill="var(--surface)" stroke="var(--text)" stroke-width="2"/>`;
+    if(x-last>130){const lft=x-8>L+150; g+=`<text x="${lft?x-8:x+10}" y="${Y(c)-10}" text-anchor="${lft?'end':'start'}" font-size="12" font-weight="600" fill="var(--text)" ${halo}>₹${c/CR} Cr · ${(d=>d.toLocaleString('en-IN',{month:'short'}).replace('Sept','Sep')+' '+d.getFullYear())(new Date(NOW.getFullYear(),NOW.getMonth()+mi,1))}</text>`; last=x}}}
+  const path=a=>a.map((q,i)=>(i?'L':'M')+X(q.m).toFixed(1)+' '+Y(q.v).toFixed(1)).join('');
+  g+=`<path d="${path(fut)}L${X(M)} ${B}L${X(0)} ${B}Z" fill="${col}" opacity=".08"/>`;
+  if(past.length) g+=`<path d="${path([...past,fut[0]])}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  g+=`<path d="${path(fut)}" fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round"/>`;
+  g+=`<line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${B}" stroke="var(--text2)" stroke-dasharray="2 3"/>`;
+  const up=k==='loan'||Y(fut[0].v)>B-30?-14:24;
+  g+=`<circle cx="${X(0)}" cy="${Y(fut[0].v)}" r="6" fill="${col}" stroke="var(--surface)" stroke-width="3"/><text x="${X(0)+12}" y="${Y(fut[0].v)+(Y(fut[0].v)>B-30?-14:up)}" font-size="13" font-weight="650" fill="var(--text)" ${halo}>Today ${fmt(fut[0].v)}</text>`;
+  const e=fut[M]; g+=`<circle cx="${X(M)}" cy="${Y(e.v)}" r="5" fill="${col}" stroke="var(--surface)" stroke-width="2"/><text x="${X(M)-10}" y="${Y(e.v)-12}" text-anchor="end" font-size="13" font-weight="650" fill="var(--text)" ${halo}>${e.v>0.5?fmt(e.v):'₹0'} in ${yr}</text>`;
+  g+=`<line class="nw-x" x1="0" x2="0" y1="${T}" y2="${B}" stroke="var(--text2)" style="display:none"/><circle class="nw-xd" r="4.5" fill="${col}" stroke="var(--surface)" stroke-width="2" style="display:none"/>`;
+  const label=k==='net'?'Net worth':k==='loan'?'Loans':NW_NAME[k];
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}: ${fmt(fut[0].v)} today, about ${fmt(e.v)} in ${yr}">${g}</svg><div class="nw-tip"></div>`;
+  card.querySelector('.nw-lg').innerHTML=`${past.length?'<span><i></i>Your records</span>':''}<span><i class="d"></i>Expected, if you keep going as now</span>${k==='net'&&box.querySelector('circle[r="4"]')?'<span><i class="m"></i>Each crore, and when you reach it</span>':''}<span class="r">In that year's rupees</span>`;
+  /* point at the chart to read any month */
+  const svg=box.querySelector('svg'), tip=box.querySelector('.nw-tip'), xl=svg.querySelector('.nw-x'), xd=svg.querySelector('.nw-xd');
+  svg.onmousemove=ev=>{const r=svg.getBoundingClientRect(), x=(ev.clientX-r.left)/r.width*W, m=Math.round(m0+(x-L)/(R-L)*(M-m0));
+    let q=m>=0?fut[Math.min(M,m)]:past.reduce((a,b)=>Math.abs(b.m-m)<Math.abs(a.m-m)?b:a,past[0]||fut[0]); if(!q) return;
+    const px=X(q.m), dt=new Date(NOW.getFullYear(),NOW.getMonth()+q.m,1);
+    xl.setAttribute('x1',px); xl.setAttribute('x2',px); xl.style.display=''; xd.setAttribute('cx',px); xd.setAttribute('cy',Y(q.v)); xd.style.display='';
+    tip.innerHTML=`${dt.toLocaleString('en-IN',{month:'short'}).replace('Sept','Sep')} ${dt.getFullYear()} · <b>${q.v>0.5?fmt(q.v):'₹0'}</b>`; tip.style.display='block'; tip.style.left=Math.min(Math.max(px/W*100,8),92)+'%'};
+  svg.onmouseleave=()=>{xl.style.display='none'; xd.style.display='none'; tip.style.display='none'};
+}
+function paidYrOf(a){const i=a.findIndex((v,j)=>j>0&&v<=0.5&&a[j-1]>0.5); return i>0?YEAR+Math.ceil(i/12):0}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-nwk],[data-nwh]'); if(!c||!c.closest('.nw')) return;
+  if(c.dataset.nwk) nwSel=c.dataset.nwk; else nwHor=+c.dataset.nwh; nwDraw();
+  const f=document.querySelector(c.dataset.nwk?`.nw [data-nwk="${c.dataset.nwk}"]`:`.nw [data-nwh="${c.dataset.nwh}"]`); if(f) f.focus({preventScroll:true})});
+{let nwT=0; addEventListener('resize',()=>{clearTimeout(nwT); nwT=setTimeout(()=>{try{nwDraw()}catch(e){}},120)})}
+{const nwR0=render; render=function(){const v=nwR0.apply(this,arguments); try{nwDraw()}catch(e){console.error(e)} return v}}
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'&&hasData()?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':nv?nv[1]:'';
@@ -5413,7 +5534,7 @@ function vDash(){
   const types=HS.length?acc('cls','What you own, by kind',Object.keys(cls).length+(Object.keys(cls).length===1?' kind':' kinds'),`<p class="sub">${me?'Everything you own':'Everything owned'}, grouped by kind. “Share” is how much of the total each kind makes up.</p><div class="scroll"><table class="data"><tr><th>Kind</th><th class="num">Worth today</th><th class="num">Share</th><th class="num hidem">Added a month</th></tr>${ck.map((k,i)=>`<tr data-go="${k}" role="button" tabindex="0"><td><span class="dot" style="background:${cssv(BUCKETS[Object.keys(CLASSES[k].mix)[0]].c)}"></span>${CLASSES[k].label}</td><td class="num">${fmt(cls[k])}</td><td class="num"><span class="ibar"><i style="width:${cls[k]/tot*100}%"></i></span>${ckP(cp[i])}</td><td class="num hidem">${fmt(HS.filter(h=>h.cls===k).reduce((s,h)=>s+h.monthly,0))}</td></tr>`).join('')}</table></div><p class="hint" style="margin:8px 0 0">Click a kind to see those investments in Money.</p>`):'';
   if(scope){
     const mine=allItems().filter(i=>inScope(i.x,scope)), ok=mine.filter(i=>complete(i.list,i.x)).length, m=member(scope);
-    return bar+hero+`<div class="kpis">${kpi('data','assets',me?'Things you own':'Things owned',HS.length,LS.length?`and ${LS.length} loan${LS.length===1?'':'s'}, in Money`:'click to see them in Money')}${m&&m.income?kpi('data','people','Take-home pay',fmt(m.income/12),`a month · grows ${m.hike??state.levers.hike}% a year`):depV?(dx=>dx?kpi('needs','budget','Costs every month',fmt(dx),'entered for '+esc(m.name)+' in Cash flow'):'')(state.expenses.filter(e=>e.owner===m.id).reduce((s,e)=>s+e.amount,0)):(sm=>kpi('proj','','In '+Math.round(sm.N/12)+' years',fmt(sm.nom.at(-1)),'net worth, if you keep investing like now'))(simulate({scope}))}${kpi('guide','','Family file',mine.length?`${ok} of ${mine.length}`:'—',mine.length?'items have the details your family needs':'nothing added here yet',mine.length?ok/mine.length:null)}${gi&&!gz?kpi('data','assets',gv>=gi?'Profit so far':'Loss so far',`${gv>=gi?'+':'−'}${(Math.abs(gv-gi)/gi*100).toFixed(1)}%`,`${fmt(Math.abs(gv-gi))} ${gv>=gi?'more':'less'} than the amount put in`):depV?'':kpi('proj','','Future growth','Open Plan','for '+esc(scopeName()))}</div>`+alloc+gain+types;
+    return bar+(!depV&&HS.length?nwCard({t,p,d,crossed,me,HS,fam}):hero)+`<div class="kpis">${kpi('data','assets',me?'Things you own':'Things owned',HS.length,LS.length?`and ${LS.length} loan${LS.length===1?'':'s'}, in Money`:'click to see them in Money')}${m&&m.income?kpi('data','people','Take-home pay',fmt(m.income/12),`a month · grows ${m.hike??state.levers.hike}% a year`):depV?(dx=>dx?kpi('needs','budget','Costs every month',fmt(dx),'entered for '+esc(m.name)+' in Cash flow'):'')(state.expenses.filter(e=>e.owner===m.id).reduce((s,e)=>s+e.amount,0)):(sm=>kpi('proj','','In '+Math.round(sm.N/12)+' years',fmt(sm.nom.at(-1)),'net worth, if you keep investing like now'))(simulate({scope}))}${kpi('guide','','Family file',mine.length?`${ok} of ${mine.length}`:'—',mine.length?'items have the details your family needs':'nothing added here yet',mine.length?ok/mine.length:null)}${gi&&!gz?kpi('data','assets',gv>=gi?'Profit so far':'Loss so far',`${gv>=gi?'+':'−'}${(Math.abs(gv-gi)/gi*100).toFixed(1)}%`,`${fmt(Math.abs(gv-gi))} ${gv>=gi?'more':'less'} than the amount put in`):depV?'':kpi('proj','','Future growth','Open Plan','for '+esc(scopeName()))}</div>`+alloc+gain+types;
   }
   const ms=milestones(simulate().nom).find(m=>!m.done), hc=healthChecks().filter(x=>x.ok!==null), n=needs(), items=allItems(), docd=items.filter(i=>complete(i.list,i.x)).length;
   const steps=nextSteps(), todo=steps.find(s=>!s.ok), doneN=steps.filter(s=>s.ok).length;
@@ -5434,8 +5555,8 @@ function vDash(){
   const mixK=Object.keys(BUCKETS).filter(k=>b[k]>0), mixT=mixK.reduce((a,k)=>a+b[k],0)||1, C=2*Math.PI*52;
   let off=0; const arcs=mixK.map(k=>{const L=b[k]/mixT*C, a=`<circle cx="70" cy="70" r="52" fill="none" stroke="${cssv(BUCKETS[k].c)}" stroke-width="18" stroke-dasharray="${Math.max(0,L-2).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}"/>`; off+=L; return a}).join('');
   const mix=mixK.length?`<div class="hm-mix"><svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="What you own, by kind: ${mixK.map(k=>(BL[k]||BUCKETS[k].label)+' '+fmt(b[k])).join(', ')}"><g transform="rotate(-90 70 70)">${arcs}</g><text x="70" y="66" text-anchor="middle" font-size="12" fill="var(--text2)">${me?'You own':'Owned'}</text><text x="70" y="86" text-anchor="middle" font-size="19" font-weight="700" fill="var(--text)">${fmt(t.assets)}</text></svg><div class="hm-lg">${mixK.map(k=>`<button data-tab="data" data-sub="assets"><i style="background:${cssv(BUCKETS[k].c)}"></i><span title="${BL[k]||BUCKETS[k].label}">${BL[k]||BUCKETS[k].label}</span><b>${fmt(b[k])}</b></button>`).join('')}</div></div>`:'';
-  const hero2=mix?hero.replace('<div class="hero">','<div class="hero hm-2">').replace(/<\/div>$/,mix+'</div>'):hero;
-  return bar+`<div class="dash-top">`+hero2+`<div class="kpis">${kpi('proj','',ms?`Reach ₹${ms.c} Cr in`:'Next crore',ms?(ms.miss?state.levers.horizon+'+ years':dur(ms.month)):'—',ms?'if you keep investing like now':'see how your money may grow')}${kpi('sugg','check','Check-up',ckOn?`${hc.filter(x=>x.ok).length} of ${hc.length}`:'—',ckOn?'essentials in place'+(hc.some(x=>!x.ok)?` · ${hc.filter(x=>!x.ok).length} to fix`:''):state.members.length?'add what you own in Money to see this':'add your family in Family, People to see this',ckOn?hc.filter(x=>x.ok).length/hc.length:null,ckSeg)}${kpi('needs','retire','Retirement',n&&n.corpus?(onTrack?'<span class="hm-ok">On track</span>':Math.round(n.proj/n.corpus*100)+'%'):'—',n?(onTrack?'to have the money you need':'of the money you will need'):'add monthly expenses to see this',n&&n.corpus&&!onTrack?n.proj/n.corpus:null)}${kpi('guide','','Family file',items.length?`${docd} of ${items.length}`:'—',items.length?'items have the details your family needs':'add what you own, a loan or a policy to see this',items.length?docd/items.length:null,ffBar)}</div></div>`+next+homeFire()
+  const hero2=t.net>0||t.assets>0?nwCard({t,p,d,crossed,me,HS,fam}):mix?hero.replace('<div class="hero">','<div class="hero hm-2">').replace(/<\/div>$/,mix+'</div>'):hero;
+  return bar+`<div class="dash-top">`+hero2+`<div class="kpis">${t.monthly>0?kpi('data','assets','You invest every month',fmt(t.monthly),'SIPs, PF, NPS and others'):kpi('proj','',ms?`Reach ₹${ms.c} Cr in`:'Next crore',ms?(ms.miss?state.levers.horizon+'+ years':dur(ms.month)):'—',ms?'if you keep investing like now':'see how your money may grow')}${kpi('sugg','check','Check-up',ckOn?`${hc.filter(x=>x.ok).length} of ${hc.length}`:'—',ckOn?'essentials in place'+(hc.some(x=>!x.ok)?` · ${hc.filter(x=>!x.ok).length} to fix`:''):state.members.length?'add what you own in Money to see this':'add your family in Family, People to see this',ckOn?hc.filter(x=>x.ok).length/hc.length:null,ckSeg)}${kpi('needs','retire','Retirement',n&&n.corpus?(onTrack?'<span class="hm-ok">On track</span>':Math.round(n.proj/n.corpus*100)+'%'):'—',n?(onTrack?'to have the money you need':'of the money you will need'):'add monthly expenses to see this',n&&n.corpus&&!onTrack?n.proj/n.corpus:null)}${kpi('guide','','Family file',items.length?`${docd} of ${items.length}`:'—',items.length?'items have the details your family needs':'add what you own, a loan or a policy to see this',items.length?docd/items.length:null,ffBar)}</div></div>`+next+homeFire()
     +(todoCard||insight?`<div class="hm-row">${todoCard}${insight}</div>`:'')+gain
     +(owners.length>1?acc('own','Who owns what',`${np} ${np===1?'person':'people'}${owners.some(o=>!o.id)?' and shared':''}`,`<p class="sub">Each person's net worth: what they own minus what they owe. The bar shows how it compares with the others.</p><div class="rows">${owners.map((o,i)=>`<button class="li" data-scope="${o.id||'joint'}" data-tab="dash"><span class="ib">${o.id?esc(ownerName(o.id).trim().charAt(0).toUpperCase()):ic('users')}</span><span class="a"><b>${esc(ownerName(o.id))}</b><span><span class="bar" style="display:block;margin-top:5px;width:${Math.max(3,Math.abs(o.t.net)/maxO*100)}%;background:${o.t.net<0?'var(--crit)':'var(--s1)'}"></span></span></span><span class="b"><b>${fmt(o.t.net)}</b><span>${o.t.net<0?'owes more than owns':fam.net>0?ckP(op[i])+' of the family total':''}</span></span>${ic('chev','go')}</button>`).join('')}</div><p class="hint" style="margin:8px 0 0">Click a name to see only that person's money.</p>`):'')
     +types
