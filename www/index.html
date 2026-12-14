@@ -1786,6 +1786,7 @@ body.ob-full{padding-bottom:0}
 .ef-why ul{margin:0 0 8px;padding:0;list-style:none;font-size:13px} .ef-why li{display:flex;gap:8px;align-items:baseline;padding:3px 0}
 .ef-d{flex:none;min-width:30px;text-align:center;font-weight:700;font-size:12px;border-radius:6px;padding:1px 5px} .ef-d.up{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)} .ef-d.dn{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
 .ef-set{display:inline-flex;align-items:center;gap:8px;font-size:13px;margin-top:8px} .ef-set select{width:auto;margin:0;padding-right:30px}
+.hm-fire .hf-vs{margin:-4px 0 12px;font-size:13px}
 .ef-list{display:grid;gap:6px} .ef-it{display:flex;align-items:center;gap:10px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 12px;cursor:pointer;text-align:left}
 .ef-it{padding:0;cursor:default;gap:0} .ef-it>button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;display:flex;align-items:center} .ef-tk{padding:8px 4px 8px 12px} .ef-ed{flex:1;min-width:0;gap:10px;padding:8px 10px 8px 8px;border-radius:0 10px 10px 0} .ef-ed:hover{background:var(--wash)} .ef-ed>span{flex:1;min-width:0} .ef-ed .go{width:16px;height:16px;color:var(--text3);flex:none}
 .ef-it small{display:block;font-size:11px;color:var(--text3)} .ef-it.on{border-color:var(--ink)}
@@ -2471,11 +2472,12 @@ function needs(){
   const annual=S.base*Math.pow(1+i,yrs);
   let corpus=annual*(Math.abs(1-g)<1e-9?span:(1-Math.pow(g,span))/(1-g)), goalsAfter=0, goalsBefore=0;
   for(const x of state.goals) if(x.year>=YEAR&&x.today>0){const gm=Math.max(1,(x.year-YEAR)*12); if(gm>R) goalsAfter+=goalCost(x)/Math.pow(1+r,(gm-R)/12); else goalsBefore+=goalCost(x)}
-  corpus+=goalsAfter;
   /* one path for Growth and Retirement: run it to the end of life, read off the year the salary stops */
-  const sim=simulate({months:(yrs+span)*12,skipRE:true}), proj=sim.nom[R], gap=corpus-proj;
+  const sim=simulate({months:(yrs+span)*12,skipRE:true}), loansAtR=sim.owe[R]||0;
+  corpus+=goalsAfter+loansAtR;
+  const proj=sim.nom[R], gap=corpus-proj;
   return {yrs,span,annual,corpus,proj,gap,short:sim.short,extra:gap>0&&yrs>0?sipFor(gap,R):0,today:corpus/Math.pow(1+i,yrs),
-    pct:S.pct,rent:S.rent,base:S.base,goalsAfter,goalsBefore,out:sim.out,flat:sim.flat};
+    pct:S.pct,rent:S.rent,base:S.base,goalsAfter,goalsBefore,loansAtR,out:sim.out,flat:sim.flat};
 }
 function fire(){
   const L=state.levers, b=budget(); if(!b.exp) return null;
@@ -2487,10 +2489,12 @@ function fire(){
   const gl=state.goals.filter(g=>g.today>0&&g.year>=YEAR), gm=g=>Math.max(1,(g.year-YEAR)*12), G=m=>gl.reduce((s,g)=>s+(gm(g)>m?goalCost(g)/Math.pow(1+i,gm(g)/12):0),0);
   /* sim: the plan as it is, up to the year the salary stops. keep: the same, if everyone kept working and investing. */
   const sim=simulate({months:R,skipRE:true}), keep=known&&R>0?simulate({months:600,skipRE:true,keep:true}):null, trad=net(yearly)*mult, coastAt=m=>trad/Math.pow(g,Math.max(0,yrs-m/12));
-  const row=(name,what,spend,at0)=>{const at=m=>at0(m)+G(m); let month=null,late=null; for(let m=0;m<=R;m++) if(sim.real[m]>=at(m)){month=m;break}
-    if(month===null&&keep) for(let m=R+1;m<=600;m++) if(keep.real[m]>=at(m)){late=m;break}
+  /* v5: what could pay for your life = investments minus what is still owed on loans (in today's prices). Net worth = this + property. */
+  const av=(s,m)=>Math.max(0,s.real[m]-s.owe[m]/Math.pow(1+i,m/12));
+  const row=(name,what,spend,at0)=>{const at=m=>at0(m)+G(m); let month=null,late=null; for(let m=0;m<=R;m++) if(av(sim,m)>=at(m)){month=m;break}
+    if(month===null&&keep) for(let m=R+1;m<=600;m++) if(av(keep,m)>=at(m)){late=m;break}
     return {name,what,spend,target:at(0),month,late,then:month===null?0:at(month)*Math.pow(1+i,month/12)}};
-  return {ret,yrs,R,known,mult,rent,goals:gl,goalNow:G(0),have:sim.real[0],rows:[
+  return {ret,yrs,R,known,mult,rent,goals:gl,goalNow:G(0),have:av(sim,0),inv:sim.real[0],owe:sim.owe[0],rows:[
     row('Traditional FIRE','Pays for the life your family lives today, for good.',yearly,()=>trad),
     row('Lean FIRE','Pays only for your must-pay expenses. This is the earliest that work becomes optional.',b.ess*12,()=>net(b.ess*12)*mult),
     row('Fat FIRE',`Pays for a more comfortable life: ${L.fatPct}% of what your family spends today.`,yearly*L.fatPct/100,()=>net(yearly*L.fatPct/100)*mult),
@@ -2523,11 +2527,11 @@ function simulate(o={}){
   /* a loan whose EMI does not cover its interest (or that has no EMI) is held as it is: it must not grow for ever */
   const ls=state.loans.map(l=>{const b=+l.balance||0, r=(+l.rate||0)/1200, e=+l.emi||0; return {x:l,w:wt(l),b,r,e,sec:l.type==='secured',flat:b>0&&e<=b*r}});
   const earn=W.earn.map(m=>({pay:m.income/12,s:(m.hike??L.hike)/100,stop:W.stopOf(m)})), gapYears=!o.keep&&isFinite(R)&&earn.some(e=>e.stop<R);
-  const nom=[],real=[],fin=[],contrib=[]; let cum=0,short=0,out=null,tookG=0,tookL=0;
+  const nom=[],real=[],fin=[],contrib=[],owe=[]; let cum=0,short=0,out=null,tookG=0,tookL=0;
   const take=x=>{let p=0; for(const h of hs) if(!h.re) p+=h.v; const f=p>x?1-x/p:0; for(const h of hs) if(!h.re) h.v*=f; return Math.min(p,x)};
   const spend=(x,m)=>{if(x<=0) return; const got=take(x); tookL+=got; if(got<x-1&&out===null) out=m};
   const snap=m=>{let f=0,re=0,d=0,ds=0; for(const h of hs){if(h.re)re+=h.v*h.w; else f+=h.v*h.w} for(const l of ls){d+=l.b*l.w; if(l.sec)ds+=l.b*l.w}
-    const fi=Math.max(0,f-ds), n=o.skipRE?fi:Math.max(0,f+re-d); nom.push(n);real.push(n/Math.pow(1+infl,m/12));fin.push(fi);contrib.push(cum)};
+    const fi=Math.max(0,f-ds), n=o.skipRE?fi:Math.max(0,f+re-d); nom.push(n);real.push(n/Math.pow(1+infl,m/12));fin.push(fi);contrib.push(cum);owe.push(Math.max(0,d-ds))};
   snap(0);
   for(let m=1;m<=N;m++){
     const y=Math.floor((m-1)/12), up=Math.pow(1+infl,y);
@@ -2540,11 +2544,13 @@ function simulate(o={}){
       if(on<earn.length){let need=(P.exp+P.prem)*up; for(const l of ls) if(l.b>0) need+=l.e; for(const h of hs) if(!h.re&&!h.pf&&m<=h.stop) need+=h.c; spend(need-inc,m)}
     }
     for(const h of hs){h.v*=1+h.r; if(m<=h.stop){h.v+=h.c;cum+=h.c*h.w} if(m%12===0)h.c*=1+h.s}
+    /* after the salary stops, the EMIs still due are paid from the investments */
+    if(m>R){let e=0; for(const l of ls) if(l.b>0&&!l.flat) e+=Math.min(l.e,l.b*(1+l.r)); spend(e,m)}
     for(const l of ls) if(l.b>0&&!l.flat) l.b=Math.max(0,l.b*(1+l.r)-l.e);
     for(const g of gs) if(g.m===m){const got=take(g.c); tookG+=got; if(got<g.c-1) short+=g.c-got}
     snap(m);
   }
-  return {nom,real,fin,contrib,N,short,R:W.R,out,tookG,tookL,flat:ls.filter(l=>l.flat).map(l=>l.x)};
+  return {nom,real,fin,contrib,owe,N,short,R:W.R,out,tookG,tookL,flat:ls.filter(l=>l.flat).map(l=>l.x)};
 }
 function protection(){
   const earners=state.members.filter(m=>m.income>0&&age(m)<m.retire), totInc=earners.reduce((s,m)=>s+m.income,0);
@@ -4746,7 +4752,8 @@ function homeFire(){
   const when=r=>r.month===0?`<span class="tl-green">${ic('okc')}You are there</span>`:r.month!==null?`<b>${dur(r.month)}</b> · ${yearIn(r.month)}<small>${who(r.month)}</small>`:r.late!==null?`<span class="tl-amber">${ic('alert')}${yearIn(r.late)}</span><small>only if you keep working</small>`:`<span class="tl-red">${ic('alertc')}Not on this path</span>`;
   const gl=f.goals||[];
   return `<div class="card hm-fire"><div class="hf-h"><h2>Financial freedom (FIRE)</h2><button class="lnk" data-tab="needs" data-sub="fire">Details${ic('chev')}</button></div>
-    <p class="sub">When your investments could pay for your family's life, so work becomes optional. You have <b>${fmt(f.have)}</b> invested, add <b>${fmt(b.inv)}</b> a month, and expect about <b>${f.ret.toFixed(1)}%</b> growth a year. In today's prices.</p>
+    <p class="sub">When your investments could pay for your family's life, so work becomes optional. You have <b>${fmt(f.have)}</b> to count${f.owe>0?' (investments minus loans)':''}, add <b>${fmt(b.inv)}</b> a month, and expect about <b>${f.ret.toFixed(1)}%</b> growth a year. In today's prices.</p>
+    <p class="hint hf-vs">${fireVsNet(f)}</p>
     <div class="hf-rows">${rows.map(r=>{const p=Math.max(0,Math.min(1,f.have/r.target)); return `<div class="hf-r"><div class="hf-n"><b>${r.name.replace(' FIRE','')}</b><span>${fmt(r.target)}</span></div><div class="hf-p"><div class="prog" data-tl><div style="width:${p*100}%;background:var(--tl-${r.month!==null?'green':r.late!==null?'amber':'red'})"></div></div><span>${pct(p)} there${p<1?` · ${fmt(r.target-f.have)} to go`:''}</span></div><div class="hf-w">${when(r)}</div></div>`}).join('')}</div>
     <p class="hint" style="margin:8px 0 0">${gl.length?`Includes ${fmt(f.goalNow)} for ${fmCnt(gl.length,'future plan','future plans')} (${gl.slice(0,4).map(g=>esc(g.name||'Goal')).join(', ')}${gl.length>4?'…':''}), in today's prices.`:'No future plans added yet: a home, education, a wedding.'} <a href="#" data-tab="needs" data-sub="goals">${gl.length?'Change':'Add them'}</a>${gl.length?'':' so FIRE counts them.'}</p></div>`;
 }
@@ -4799,6 +4806,12 @@ function coverCard(){
     <p style="margin:8px 0 0"><button class="btn" data-tab="sugg" data-sub="check">Open Check-up</button></p></div>`;
 }
 /* v5: kind of property or gold, for exports and the Family file */
+/* v5: how the FIRE amount and net worth fit together, in plain words */
+function fireVsNet(f){
+  const t=totals(), P=state.holdings.filter(h=>h.cls==='realestate').reduce((s,h)=>s+(h.value||0),0), rent=rentIncome()>0;
+  const parts=[`your investments (${fmt(f.inv)})`+(f.owe>0?` minus what you still owe on loans (${fmt(f.owe)})`:'')];
+  return `FIRE counts ${parts[0]}, so ${fmt(f.have)}.${P>0?` Your home and other property (${fmt(P)}) are left out, because you cannot live off them${rent?'. The rent you get is taken off your costs instead':''}.`:''} Your net worth, ${fmt(t.net)}, is this${P>0?' plus your property':''}.${f.inv<f.owe?' Your loans are more than your investments, so this is ₹0 for now.':''}`;
+}
 function subKind(h){return !h?'':h.cls==='realestate'&&h.use?(RE_SHORT[h.use]||''):h.cls==='gold'&&h.gtype?(GOLD_SHORT[h.gtype]||''):''}
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
@@ -5822,7 +5835,7 @@ function renderFire(){
     :stopped?`<span class="tl-red">${ic('alertc')}</span>Not reached. You have stopped working`
     :near(r)?`<span class="tl-amber">${ic('alert')}</span>Not before you plan to stop working in ${stopYr}`
     :`<span class="tl-red">${ic('alertc')}</span>Out of reach on your current path`;
-  const meter=`<div class="stage"><p class="nd-you"><i></i>You have <b>${fmt(f.have)}</b> invested today. The bar shows how far that is from each FIRE level. All amounts here are in today's prices.</p><div role="img" aria-label="You have ${fmt(f.have)} invested today. The levels are ${rows.filter(r=>r.target).map(r=>r.name+' '+fmt(r.target)).join(', ')}."><div class="track"><div class="fill" style="width:${Math.min(1,f.have/top)*100}%"></div>${rows.filter(r=>r.target).map(r=>`<span class="tick tl-${tlOf(r)}" style="left:${r.target/top*100}%"></span>`).join('')}<span class="you" style="left:${Math.min(1,f.have/top)*100}%"></span></div><div class="nd-ends"><span>₹0</span><span>${fmt(top)}</span></div></div>
+  const meter=`<div class="stage"><p class="nd-you"><i></i>You have <b>${fmt(f.have)}</b> today${f.owe>0?': your investments minus your loans':' invested'}. The bar shows how far that is from each FIRE level. All amounts here are in today's prices.</p><div role="img" aria-label="You have ${fmt(f.have)} invested today. The levels are ${rows.filter(r=>r.target).map(r=>r.name+' '+fmt(r.target)).join(', ')}."><div class="track"><div class="fill" style="width:${Math.min(1,f.have/top)*100}%"></div>${rows.filter(r=>r.target).map(r=>`<span class="tick tl-${tlOf(r)}" style="left:${r.target/top*100}%"></span>`).join('')}<span class="you" style="left:${Math.min(1,f.have/top)*100}%"></span></div><div class="nd-ends"><span>₹0</span><span>${fmt(top)}</span></div></div>
     <div class="stage-l">${rows.filter(r=>r.target).map(r=>`<span class="tl-${tlOf(r)}">${ic(tlOf(r)==='green'?'okc':tlOf(r)==='amber'?'alert':'alertc')}${r.name.replace(' FIRE','')} <b>${fmt(r.target)}</b></span>`).join('')}</div>
     <p class="hint" style="margin:6px 0 0">The orange mark is you. The short lines are the levels, in the same order as the names above. <span class="tl-green">${ic('okc')}</span>means you get there ${stopped?'already':'before you plan to stop working'}. ${stopped?'':`<span class="tl-amber">${ic('alert')}</span>means only if you work a few years longer. `}<span class="tl-red">${ic('alertc')}</span>means out of reach on your current path.</p></div>`;
   const gNote=`<p class="callout${f.goals.length?'':' fl-ef'}">${ic(f.goals.length?'flag':'alert')}<span>${f.goals.length?`Each level includes <b>${fmt(f.goalNow)}</b> for your future plans (${f.goals.map(g=>esc(g.name||'Goal')+' '+g.year).join(', ')}), in today's prices. Once a goal is paid for, it drops out.`:'No future plans are added, so these levels leave out a home, education or a wedding. Add them so FIRE counts them.'} <a href="#" data-tab="needs" data-sub="goals">${f.goals.length?'Change goals':'Add goals'}</a></span></p>`;
@@ -5834,7 +5847,7 @@ function renderFire(){
         ${r.month?`<div class="hint">Ages then: ${who(r.month)}. Prices will be higher by then, so you will need ${fmt(r.then)} in ${yearIn(r.month)}, in that year's rupees.</div>`
           :r.target&&r.month===null&&!stopped&&near(r)?`<div class="hint">If you kept working and investing as you do now, you would get there in ${yearIn(r.late)} (ages then: ${who(r.late)}).</div>`
           :r.target&&r.month===null&&!stopped?`<div class="hint">Your investments do not reach this amount before you stop working in ${stopYr}, or in the 10 years after it if you kept working.</div>`:''}</div>`}).join('')}
-    <p class="hint" style="margin:10px 0 0">“You have” counts the ${fmt(f.have)} you have invested today. Your home and other property are not counted. Home, car and other loans are not taken off. Only a loan taken against your investments (a gold loan, or a loan on FDs or shares) is taken off.</p>
+    <p class="hint" style="margin:10px 0 0">${fireVsNet(f)}</p>
     <details class="why pn-why"><summary>How this is worked out</summary><p class="hint" style="margin:8px 0 0">${f.rent?`Rent of ${fmt(f.rent)} a year is taken off your expenses first, because property is not counted in your invested money. `:''}Each amount is your yearly expenses multiplied by ${trim(f.mult)}, in today's prices. Why ${trim(f.mult)}? If you take out ${L.swr}% of the money each year to live on, you need ${trim(f.mult)} times one year's expenses. 4% is the well-known rule of thumb. Many Indian planners use 3–3.5%, because prices rise faster here. “You get there in” assumes you keep investing as set in Plan, Growth till you stop working, and that you pay for your goals on the way. ${f.yrs?`Coast FIRE assumes your present mix of investments keeps growing ${trim(f.ret)}% a year.`:''}</p></details>`;
 }
 /* plain names for the loans the plan holds as they are, for a warning line */
@@ -5861,7 +5874,7 @@ function renderNeedsOut(){
   el.innerHTML=`<p class="pn-lead">${lead}</p>${goneTxt||stops?`<p class="hint pn-note">${goneTxt}${stops}</p>`:''}<div class="tiles" style="margin-bottom:12px">
     <div class="tile"><div class="l">${n.yrs?'You stop working in':'You stop working'}</div><div class="v">${n.yrs?yr:'Now'}</div><div class="n">${n.yrs?`${yrsTxt(n.yrs)} from now · ages then: ${at(R)}`:'You have stopped working, so today\'s figures are used'}</div></div>
     <div class="tile"><div class="l">${n.yrs?'Monthly expenses then':'Monthly expenses now'}</div><div class="v">${fmt(n.annual/12)}</div><div class="n">What your investments must pay each month ${thatYr}. ${n.yrs?`That is ${n.pct}% of today's ${fmt(b.exp)}`:`That is what you spend today, ${fmt(b.exp)}`}${n.rent?`, less ${fmt(n.rent)} rent`:''}${n.yrs?`, after prices rise ${L.inflation}% a year (${fmt(n.base/12)} in today's prices)`:''}.</div></div>
-    <div class="tile"><div class="l">${n.yrs?'Money needed then':'Money needed now'}</div><div class="v">${fmt(n.corpus)}</div><div class="n">${n.yrs?`In ${yr}, in that year's rupees. Same as ${fmt(n.today)} in today's prices. `:''}Enough to last ${yrsTxt(n.span)}, till age ${L.life}.${n.goalsAfter?` Includes ${fmt(n.goalsAfter)} for your goals after ${n.yrs?'that':'today'}.`:''}</div></div>
+    <div class="tile"><div class="l">${n.yrs?'Money needed then':'Money needed now'}</div><div class="v">${fmt(n.corpus)}</div><div class="n">${n.yrs?`In ${yr}, in that year's rupees. Same as ${fmt(n.today)} in today's prices. `:''}Enough to last ${yrsTxt(n.span)}, till age ${L.life}.${n.goalsAfter?` Includes ${fmt(n.goalsAfter)} for your goals after ${n.yrs?'that':'today'}.`:''}${n.loansAtR>0?` Includes ${fmt(n.loansAtR)} still owed on loans${n.yrs?' then':''}.`:''}</div></div>
     <div class="tile"><div class="l">${n.yrs?'Investments by then':'Investments today'}</div><div class="v">${fmt(n.proj)}</div><div class="n">${n.yrs?`What yours may grow to in ${yr}, in that year's rupees. `:''}Property not counted.${n.goalsBefore?(n.short>0?` Your goals before then cost ${fmt(n.goalsBefore)}, which is more than you will have.`:` After paying ${fmt(n.goalsBefore)} for goals before then.`):''}</div></div></div>
     <div class="nd-cap"><span>Of the money needed, you may have</span><b>${p>=1?'All of it':pct(p)}</b></div><div class="prog"><div style="width:${p*100}%"></div></div>
     <p style="margin:0">${ok?`<span style="color:var(--good)">✓ On track.</span> ${n.yrs?`In ${yr} your investments may be ${fmt(-n.gap)} more than the money needed (in that year's rupees).`:`You have ${fmt(-n.gap)} more than the money needed.`}`:`<span style="color:var(--crit)">⚠ Short by ${fmt(n.gap)}${n.yrs?` in ${yr} (in that year's rupees)`:''}.</span>`} ${outTxt} ${ok?'':n.extra?`Investing about <b>${fmt(n.extra)} more a month</b> from now ${sipHow(R)}, would close the gap.${n.extra>Math.max(0,b.left)&&b.income?` That is more than the ${fmt(Math.max(0,b.left))} you have left over each month. Other ways to close the gap: work a few more years, spend less after you stop working (the first slider below), or use the money from a property you do not live in.`:''}`:'You have already stopped working. So the gap has to come from spending less, or from other income such as rent.'}</p>
