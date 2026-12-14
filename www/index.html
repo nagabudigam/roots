@@ -2365,6 +2365,7 @@ async function unlock(){
 }
 function hydrate(p){
   const d=defaults(), s=Object.assign(defaults(),p);
+  try{const o=s.onboard; if(o&&o.hold&&(o.step!=='own'||!o.open)) obPrune(s,o)}catch(e){}
   s.levers=Object.assign(d.levers,p.levers); s.levers.returns=Object.assign(defaults().levers.returns,p.levers?.returns); s.guide=Object.assign(d.guide,p.guide);
   /* Dec 2026: starting growth rates lowered to careful long-run figures. Move only rates still at the old starting value; a rate the family chose stays. */
   if(!(p.retV>=2)){const old={stocks:12,eqmf:12,rsu:12,hybmf:10,nps:10,gold:8,realestate:7}; for(const k in old) if(s.levers.returns[k]===old[k]) s.levers.returns[k]=CLASSES[k].ret; s.retV=2}
@@ -4185,6 +4186,7 @@ function obNew(){state.onboard={open:true,step:OB_K[0],done:[],skip:[],hold:{},l
 function obNorm(o){
   if(!o) return o; o.hold=o.hold||{}; o.pol=o.pol||{}; o.goal=o.goal||{}; o.ans=o.ans||{};
   const fix=(m,list)=>{for(const k of Object.keys(m)){m[k]=obArr(m[k]).filter(id=>list.some(x=>x.id===id)); if(!m[k].length) delete m[k]}};
+  if(o.step!=='own'||!o.open) obPrune(state,o);
   fix(o.hold,state.holdings); fix(o.pol,state.policies); fix(o.goal,state.goals);
   for(const k of Object.keys(o.ans)) if(o.ans[k]==='y'&&!o.pol[k]) delete o.ans[k];
   if(o.efId&&!state.holdings.some(h=>h.id===o.efId)) delete o.efId;
@@ -4193,6 +4195,17 @@ function obNorm(o){
 const obIds=m=>new Set(Object.values(m||{}).flatMap(obArr));
 const obRows=(m,k,list)=>obArr(m[k]).map(id=>state[list].find(x=>x.id===id)).filter(Boolean);
 const obDrop=(m,id)=>{for(const k of Object.keys(m)){m[k]=obArr(m[k]).filter(x=>x!==id); if(!m[k].length) delete m[k]}};
+/* A row setup added when a kind was ticked, still with its starting name and nothing typed in: not a real account.
+   Removed once you leave "What you own", so it does not show up twice next to the real one (Nominees, Money, Family file). */
+function obPrune(st,o){
+  if(!st||!o||!o.hold) return 0; const ids=obIds(o.hold), RE=Object.values(RE_SHORT);
+  const blank=h=>{if(!ids.has(h.id)||h.id===o.efId||h.value>0||h.monthly>0||h.invested>0) return false;
+    if(['inst','ref','nominee','nomStatus','notes','docs','contact','since'].some(f=>h[f]!=null&&String(h[f]).trim()!=='')) return false;
+    const k=OB_KINDS.find(x=>x[0]===h.cls), n=String(h.name||'').trim().replace(/ \d+$/,'');
+    return !n||(k&&n===k[2])||(h.cls==='realestate'&&RE.includes(n))};
+  const gone=st.holdings.filter(blank); if(!gone.length) return 0;
+  for(const h of gone) obDrop(o.hold,h.id); st.holdings=st.holdings.filter(h=>!gone.includes(h)); return gone.length;
+}
 function obAddH(o,c,name1){
   const k=OB_KINDS.find(x=>x[0]===c); if(!k) return null;
   const all=state.holdings.filter(h=>h.cls===c&&h.id!==o.efId), s=obSelf(), sp=state.members.some(m=>m.rel==='spouse');
@@ -4252,11 +4265,12 @@ function obContinue(){
   const o=state.onboard, k=o.step;
   if(k==='family') for(const m of state.members) if(!String(m.name||'').trim()) m.name=m.rel==='self'?(state.user||'You'):OB_REL1[m.rel]||'Person';
   if(k==='pay'){const e=state.expenses.find(x=>x.id===o.hh); if(e&&!e.amount){state.expenses=state.expenses.filter(x=>x!==e); o.hh=''}}
+  if(k==='own') obPrune(state,o);
   if(k==='goals'){obNorm(o); const ids=obIds(o.goal), gone=state.goals.filter(g=>ids.has(g.id)&&!g.today&&!String(g.name||'').trim()); for(const g of gone) obDrop(o.goal,g.id); state.goals=state.goals.filter(g=>!gone.includes(g))}
   obMark(k,'done'); obNext();
 }
 function obClose(home){
-  const o=state.onboard; if(setupV&&setupV.ob) setupV=null; o.open=false; if(home) o.fin=Date.now();
+  const o=state.onboard; if(setupV&&setupV.ob) setupV=null; o.open=false; obPrune(state,o); if(home) o.fin=Date.now();
   tab='dash'; save(); render(); window.scrollTo(0,0);
 }
 
