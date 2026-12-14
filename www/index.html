@@ -1811,6 +1811,17 @@ body.ob-full{padding-bottom:0}
 .hf-p .prog{margin:0 0 4px} .hf-p span{font-size:12px;color:var(--text2)}
 .hf-w{font-size:13px;text-align:right} .hf-w small{display:block;font-size:11px;color:var(--text3)} .hf-w .ic{width:14px;height:14px;vertical-align:-2px;margin-right:3px}
 @media (max-width:640px){.hf-r{grid-template-columns:1fr;gap:4px} .hf-w{text-align:left} .lh-kv{grid-template-columns:1fr} .city-sel{margin-left:0}}
+/* v5: put in vs earned */
+.fl .fl-k{margin:4px 0 12px} .fl .fl-k .tile{background:var(--wash);border-color:transparent} .fl-g{color:var(--good)}
+.fl-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.fl-rng{display:flex;align-items:center;gap:8px;flex-wrap:wrap} .fl-rng b{font-size:14px} .fl-rng .btn{padding:3px 10px;font-size:12px}
+.fl-lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text2);margin:0 0 2px} .fl-lg>span{display:inline-flex;align-items:center;gap:5px}
+.fl-lg i{display:inline-block;width:10px;height:10px;border-radius:3px} .fl-lg i.fl-dash{width:14px;height:0;border-radius:0;border-top:1.5px dashed var(--text2)}
+.fl-ch svg,.fl-br svg{display:block;width:100%;height:auto} .fl-hit{cursor:pointer}
+.fl-br{touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;border-radius:6px;margin-top:2px} .fl-br:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fl-bh{margin:2px 0 0}
+.fl-ro{min-height:40px;font-size:13px;color:var(--text2);border-top:1px solid var(--grid);padding-top:8px;margin-top:8px;line-height:1.5} .fl-ro b{color:var(--text);font-weight:600} .fl-ro b.fl-g{color:var(--good)}
+.fl-t{margin-top:8px;font-size:13px} .fl-t tr.x td{background:color-mix(in srgb,var(--good) 14%,transparent)} .fl-t td.fl-g{color:var(--good)}
 </style>
 </head>
 <body>
@@ -2527,14 +2538,15 @@ function simulate(o={}){
   /* a loan whose EMI does not cover its interest (or that has no EMI) is held as it is: it must not grow for ever */
   const ls=state.loans.map(l=>{const b=+l.balance||0, r=(+l.rate||0)/1200, e=+l.emi||0; return {x:l,w:wt(l),b,r,e,sec:l.type==='secured',flat:b>0&&e<=b*r}});
   const earn=W.earn.map(m=>({pay:m.income/12,s:(m.hike??L.hike)/100,stop:W.stopOf(m)})), gapYears=!o.keep&&isFinite(R)&&earn.some(e=>e.stop<R);
-  const nom=[],real=[],fin=[],contrib=[],owe=[]; let cum=0,short=0,out=null,tookG=0,tookL=0;
+  const nom=[],real=[],fin=[],contrib=[],owe=[],pin=[0],earned=[0],taken=[0]; let cum=0,short=0,out=null,tookG=0,tookL=0;
   const take=x=>{let p=0; for(const h of hs) if(!h.re) p+=h.v; const f=p>x?1-x/p:0; for(const h of hs) if(!h.re) h.v*=f; return Math.min(p,x)};
   const spend=(x,m)=>{if(x<=0) return; const got=take(x); tookL+=got; if(got<x-1&&out===null) out=m};
   const snap=m=>{let f=0,re=0,d=0,ds=0; for(const h of hs){if(h.re)re+=h.v*h.w; else f+=h.v*h.w} for(const l of ls){d+=l.b*l.w; if(l.sec)ds+=l.b*l.w}
     const fi=Math.max(0,f-ds), n=o.skipRE?fi:Math.max(0,f+re-d); nom.push(n);real.push(n/Math.pow(1+infl,m/12));fin.push(fi);contrib.push(cum);owe.push(Math.max(0,d-ds))};
   snap(0);
+  const fsum=()=>{let s=0; for(const h of hs) if(!h.re) s+=h.v*h.w; return s};
   for(let m=1;m<=N;m++){
-    const y=Math.floor((m-1)/12), up=Math.pow(1+infl,y);
+    const y=Math.floor((m-1)/12), up=Math.pow(1+infl,y), f0=fsum(); let ge=0,pi=0;
     if(m===R+1) for(const h of hs) if(!h.re){h.r=rPost;h.b=bPost}
     if(o.norm&&m%12===1){const z={eq:o.norm(),gold:o.norm(),re:o.norm(),debt:o.norm(),other:o.norm()}; for(const h of hs) if(h.vol) h.r=Math.exp((h.b+h.vol*z[h.f])/12)-1}
     if(m>R){if((m-R)%12===1) spend(P.need*up,m)}
@@ -2543,14 +2555,15 @@ function simulate(o={}){
       let inc=P.other*up, on=0; for(const e of earn) if(m<=e.stop){inc+=e.pay*Math.pow(1+e.s,y);on++}
       if(on<earn.length){let need=(P.exp+P.prem)*up; for(const l of ls) if(l.b>0) need+=l.e; for(const h of hs) if(!h.re&&!h.pf&&m<=h.stop) need+=h.c; spend(need-inc,m)}
     }
-    for(const h of hs){h.v*=1+h.r; if(m<=h.stop){h.v+=h.c;cum+=h.c*h.w} if(m%12===0)h.c*=1+h.s}
+    for(const h of hs){if(!h.re) ge+=h.v*h.r*h.w; h.v*=1+h.r; if(m<=h.stop){h.v+=h.c;cum+=h.c*h.w; if(!h.re) pi+=h.c*h.w} if(m%12===0)h.c*=1+h.s}
     /* after the salary stops, the EMIs still due are paid from the investments */
     if(m>R){let e=0; for(const l of ls) if(l.b>0&&!l.flat) e+=Math.min(l.e,l.b*(1+l.r)); spend(e,m)}
     for(const l of ls) if(l.b>0&&!l.flat) l.b=Math.max(0,l.b*(1+l.r)-l.e);
     for(const g of gs) if(g.m===m){const got=take(g.c); tookG+=got; if(got<g.c-1) short+=g.c-got}
+    pin.push(pi); earned.push(ge); taken.push(Math.max(0,f0+ge+pi-fsum()));
     snap(m);
   }
-  return {nom,real,fin,contrib,owe,N,short,R:W.R,out,tookG,tookL,flat:ls.filter(l=>l.flat).map(l=>l.x)};
+  return {nom,real,fin,contrib,owe,pin,earned,taken,N,short,R:W.R,out,tookG,tookL,flat:ls.filter(l=>l.flat).map(l=>l.x)};
 }
 function protection(){
   const earners=state.members.filter(m=>m.income>0&&age(m)<m.retire), totInc=earners.reduce((s,m)=>s+m.income,0);
@@ -4813,6 +4826,110 @@ function fireVsNet(f){
   return `FIRE counts ${parts[0]}, so ${fmt(f.have)}.${P>0?` Your home and other property (${fmt(P)}) are left out, because you cannot live off them${rent?'. The rent you get is taken off your costs instead':''}.`:''} Your net worth, ${fmt(t.net)}, is this${P>0?' plus your property':''}.${f.inv<f.owe?' Your loans are more than your investments, so this is ₹0 for now.':''}`;
 }
 function subKind(h){return !h?'':h.cls==='realestate'&&h.use?(RE_SHORT[h.use]||''):h.cls==='gold'&&h.gtype?(GOLD_SHORT[h.gtype]||''):''}
+/* v5: put in vs earned. What goes into the investments each month, what they earn, and when the growth overtakes what is put in */
+let flowWin=null, flowMode='each', flowSel=null, flowKey='';
+const FL_MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function flowCard(){
+  const old=$('#flowCard'); if(old) old.remove();
+  const host=$('#chart')&&$('#chart').closest('.card'); if(!host) return;
+  const L=state.levers, sim=simulate({scope}), N=sim.N; if(!sim.pin||N<1) return;
+  const k=m=>state.real?Math.pow(1+L.inflation/100,m/12):1, R=sim.R, stopped=R===0, hasR=isFinite(R)&&R>0&&R<N;
+  const M=[null]; let ca=0,cb=0,na=0,nb=0;
+  for(let m=1;m<=N;m++){const d=new Date(NOW.getFullYear(),NOW.getMonth()+m,1), a=sim.pin[m]/k(m), b=sim.earned[m]/k(m); ca+=a; cb+=b; na+=sim.pin[m]; nb+=sim.earned[m];
+    M.push({m,y:d.getFullYear(),mo:d.getMonth(),a,b,t:sim.taken[m]>1?sim.taken[m]/k(m):0,ca,cb,na,nb,v:sim.fin[m]/k(m),p:sim.pin[m],e:sim.earned[m]})}
+  const G=[]; for(let m=1;m<=N;m++){const g=G.at(-1); if(g&&g.y===M[m].y) g.m1=m; else G.push({y:M[m].y,m0:m,m1:m})}
+  const ml=x=>FL_MO[x.mo]+' '+x.y, who=scope?(scopeName().toLowerCase()==='you'?'your':esc(scopeName())+"'s"):'your';
+  const card=document.createElement('div'); card.className='card fl'; card.id='flowCard'; host.after(card);
+  const head=`<h2>What you put in and what your money earns</h2><p class="sub">Each month you add money to ${who} investments (SIPs, PF, NPS and others), and the money already there grows. This shows both, and when the growth becomes bigger than what you add. Property is left out, because it does not pay you each month. ${state.real?"Amounts are in today's prices.":"Amounts are in that year's rupees."}</p>`;
+  if(!M.some(x=>x&&(x.p>0||x.e>0))){card.innerHTML=head+`<p class="hint" style="margin:0">${scope?'There are no investments for this person yet.':'Add your investments in Money to see this.'}</p>`;return}
+  const xM=M.find(x=>x&&x.p>0&&x.e>=x.p), xT=M.find(x=>x&&x.na>0&&x.nb>=x.na), f=M[1], none=!M.some(x=>x&&x.p>0);
+  const stopY=hasR?M[R].y:null;
+  const t3=none?['—','Nothing is put in each month']:xM?(xM.m===1?['Already','Your money already earns more each month than you put in']:[ml(xM),'In '+dur(xM.m)]):['Not yet',hasR?`Not before the salary stops in ${stopY}`:'Not within the years shown'];
+  const t4=none?['—','Nothing is put in each month']:xT?(xT.m===1?['Already','Counted from today']:[ml(xT),'Counted from today: all the growth adds up to more than all you put in']):['Not yet','Not within the years shown'];
+  /* the window of months shown: a < month <= z */
+  const key=[scope,N,R].join('|'); if(key!==flowKey||!flowWin||flowWin.z>N){flowKey=key; let end=stopped||!hasR?N:R; const g=G.find(g=>g.m0<=end&&end<=g.m1); end=g?g.m1:N; flowWin={a:0,z:end<12?N:end}; flowSel=null}
+  const byM=()=>flowWin.z-flowWin.a<=36, each=()=>flowMode==='each', X=()=>each()?xM:xT;
+  const snap=w=>{if(w.z-w.a<=36) return w; const ga=G.find(g=>g.m1>=w.a+1)||G[0], gz=G.find(g=>g.m1>=w.z)||G.at(-1); return {a:ga.m0-1,z:gz.m1}};
+  card.innerHTML=head+`<div class="tiles fl-k">
+      <div class="tile"><div class="l">You put in this month</div><div class="v">${fmt(f.a)}</div><div class="n">${f.p>0?(L.hike?`Rises ${trim(L.hike)}% a year with your pay`:'Stays the same every year'):'Nothing is added each month'}</div></div>
+      <div class="tile"><div class="l">Your money earns this month</div><div class="v fl-g">${fmt(f.b)}</div><div class="n">${f.a>0?`${Math.round(f.b/f.a*100)}% of what you put in`:'Growth on what you already have'}</div></div>
+      <div class="tile"><div class="l">Earns more each month than you put in</div><div class="v">${t3[0]}</div><div class="n">${t3[1]}</div></div>
+      <div class="tile"><div class="l">Total earned passes total put in</div><div class="v">${t4[0]}</div><div class="n">${t4[1]}</div></div></div>
+    <div class="fl-bar"><div class="fl-rng" aria-live="polite"></div><div class="seg" role="group" aria-label="Show"><button data-flm="each">Each month</button><button data-flm="total">Added up</button></div></div>
+    <div class="fl-lg"><span><i style="background:var(--s1)"></i><span class="fl-la"></span></span><span><i style="background:var(--s3)"></i><span class="fl-lb"></span></span>${xM||xT?'<span><i class="fl-dash"></i>Growth takes over</span>':''}</div>
+    <div class="fl-ch"></div>
+    <div class="fl-br" tabindex="0" role="slider" aria-label="Years shown. Arrow keys move the window, Shift with arrow keys shrinks or stretches it" aria-valuemin="0" aria-valuemax="${N}"></div>
+    <p class="hint fl-bh">Drag an edge of the window to shrink or stretch it, or the middle to move it. Under 3 years, the bars show months.</p>
+    <div class="fl-ro"></div><div class="fl-tb scroll"></div>`;
+  const ch=card.querySelector('.fl-ch'), br=card.querySelector('.fl-br'), ro=card.querySelector('.fl-ro'), tb=card.querySelector('.fl-tb'), rng=card.querySelector('.fl-rng');
+  let geo=null;
+  const items=()=>{const w=flowWin; if(byM()) return M.slice(w.a+1,w.z+1).map(x=>({lab:ml(x),x,a:each()?x.a:x.ca,b:each()?x.b:x.cb,t:x.t,v:x.v}));
+    return G.filter(g=>g.m1>w.a&&g.m0<=w.z).map(g=>{const ms=M.slice(g.m0,g.m1+1), l=ms.at(-1), s=key=>ms.reduce((t,x)=>t+x[key],0); return {lab:String(g.y),g,n:ms.length,a:each()?s('a'):l.ca,b:each()?s('b'):l.cb,t:s('t'),v:l.v}})};
+  function read(it){
+    const xs=X();
+    if(!it){ro.innerHTML=byM()?`Point at a month for its numbers.${xs&&xs.m>flowWin.a&&xs.m<=flowWin.z?` <b>${ml(xs)}</b> is the first month ${each()?'your money earns more than you put in that month':'all the growth adds up to more than all you put in'}.`:''}`:'Point at a year for its numbers. <b>Click a year</b>, or shrink the slider under the chart, to see its months.'; return}
+    const d=it.b-it.a, when=each()?(byM()?'In this month':it.n<12?`Over ${it.n} months of this year`:'Over the year'):`Since today, by the end of ${byM()?'this month':'this year'}`;
+    ro.innerHTML=`<b>${it.lab}</b> · ${when}: you put in <b>${fmt(it.a)}</b>, your money earned <b class="fl-g">${fmt(it.b)}</b>. ${it.a>0?(d>=0?`Growth is <b>${fmt(d)} more</b> than what you put in.`:`Growth is ${Math.round(it.b/it.a*100)}% of what you put in.`):'Nothing is put in now, so all of this is growth.'}${it.t>0?` Taken out for goals and living costs: ${fmt(it.t)}.`:''} Investments then: ${fmt(it.v)}.${byM()?'':' Click to see its months.'}`}
+  function table(){
+    if(!byM()||flowWin.z-flowWin.a>24){tb.innerHTML='';return}
+    const its=items(), xs=X(), tk=its.some(i=>i.t>0);
+    tb.innerHTML=`<table class="data fl-t"><tr><th>Month</th><th class="num">${each()?'You put in':'Put in so far'}</th><th class="num">${each()?'Money earned':'Earned so far'}</th><th class="num">Difference</th>${tk?'<th class="num">Taken out</th>':''}<th class="num">Investments</th></tr>${its.map(i=>`<tr${i.x===xs?' class="x"':''}><td>${i.lab}${i.x===xs?' <span class="pill">growth takes over</span>':''}</td><td class="num">${fmt(i.a)}</td><td class="num">${fmt(i.b)}</td><td class="num${i.b>=i.a?' fl-g':''}">${i.b>=i.a?'+':'−'}${fmt(Math.abs(i.b-i.a))}</td>${tk?`<td class="num">${i.t>0?fmt(i.t):''}</td>`:''}<td class="num">${fmt(i.v)}</td></tr>`).join('')}</table>`}
+  function draw(){
+    const its=items(), n=its.length, Wd=Math.max(300,Math.round(ch.clientWidth||640)), narrow=Wd<480, H=narrow?220:260;
+    const top=Math.max(1,...its.map(i=>Math.max(i.a,i.b))), step=niceStep(top,4), y1=Math.ceil(top/step)*step, ticks=[]; for(let v=0;v<=y1+step/2;v+=step) ticks.push(v);
+    const lab=v=>v===0?'₹0':fmt(v), m={l:Math.max(...ticks.map(v=>lab(v).length))*7.2+14,r:8,t:26,b:26}, bw=(Wd-m.l-m.r)/n, w=Math.max(1.5,Math.min(16,bw*.34)), Y=v=>H-m.b-(H-m.t-m.b)*v/y1;
+    geo={l:m.l,r:Wd-m.r,W:Wd};
+    let g=ticks.map(v=>`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===0?'var(--axis)':'var(--grid)'}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--text2)">${lab(v)}</text>`).join('');
+    const every=Math.ceil(n/(narrow?6:12)), xs=X(); let xi=-1, xf=.5;
+    its.forEach((it,i)=>{const cx=m.l+bw*i+bw/2, dim=flowSel!==null&&flowSel!==i?' opacity=".4"':'', rr=w>6?3:1;
+      if(xs&&(it.x?it.x===xs:xs.m>=it.g.m0&&xs.m<=it.g.m1)){xi=i; if(it.g) xf=(xs.m-it.g.m0+.5)/it.n}
+      g+=`<rect x="${(cx-w-.5).toFixed(1)}" y="${Y(it.a).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(0,H-m.b-Y(it.a)).toFixed(1)}" rx="${rr}" fill="var(--s1)"${dim}/><rect x="${(cx+.5).toFixed(1)}" y="${Y(it.b).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(0,H-m.b-Y(it.b)).toFixed(1)}" rx="${rr}" fill="var(--s3)"${dim}/>`;
+      if(i%every===0){const t=it.x?(it.x.mo===0||i===0?FL_MO[it.x.mo]+" '"+String(it.x.y).slice(2):FL_MO[it.x.mo]):it.lab; g+=`<text x="${cx}" y="${H-7}" text-anchor="middle" font-size="12" fill="${flowSel===i?'var(--text)':'var(--text2)'}">${t}</text>`}});
+    if(xi>=0){const cx=m.l+bw*xi+bw*xf, e=cx>Wd*.62; g+=`<line x1="${cx}" x2="${cx}" y1="${m.t-8}" y2="${H-m.b}" stroke="var(--text2)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${cx+(e?-6:6)}" y="${m.t-12}" text-anchor="${e?'end':'start'}" font-size="11.5" font-weight="600" fill="var(--text)">${ml(xs)}: growth takes over</text>`}
+    its.forEach((it,i)=>{g+=`<rect class="fl-hit" data-i="${i}" x="${m.l+bw*i}" y="${m.t}" width="${bw}" height="${H-m.t}" fill="transparent"/>`});
+    ch.innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Bars of what you put in and what your money earned">${g}</svg>`;
+    ch.querySelectorAll('.fl-hit').forEach(el=>{const i=+el.dataset.i;
+      el.addEventListener('pointerenter',()=>read(its[i])); el.addEventListener('pointerleave',()=>read(flowSel!==null?its[flowSel]:null));
+      el.addEventListener('click',()=>{if(!byM()){const gg=its[i].g; flowWin={a:gg.m0-1,z:gg.m1}; flowSel=null; paint()} else {flowSel=flowSel===i?null:i; draw(); table()}})});
+    read(flowSel!==null?its[flowSel]:null)}
+  function brush(){
+    const Wd=geo.W, BL=geo.l, BR=geo.r, BT=6, BB=40, H=60, bx=i=>BL+(BR-BL)*i/N, top=Math.max(1,...M.slice(1).map(x=>Math.max(x.a,x.b))), yv=v=>BB-(BB-BT)*v/top;
+    const line=key=>M.slice(1).map(x=>`${bx(x.m-.5).toFixed(1)},${yv(x[key]).toFixed(1)}`).join(' '), sp=G.length>40?10:G.length>15?5:G.length>6?2:1;
+    let g=`<rect x="${BL}" y="${BT}" width="${BR-BL}" height="${BB-BT}" rx="4" fill="var(--wash)"/><polyline points="${line('a')}" fill="none" stroke="var(--s1)" stroke-width="1.2"/><polyline points="${line('b')}" fill="none" stroke="var(--s3)" stroke-width="1.2"/>`;
+    for(const y of G) if(y.y%sp===0) g+=`<text x="${bx(y.m0-1)}" y="${BB+16}" text-anchor="middle" font-size="11" fill="var(--text2)">${y.y}</text>`;
+    const a=bx(flowWin.a), z=bx(flowWin.z), mid=(BT+BB)/2;
+    g+=`<rect x="${BL}" y="${BT}" width="${Math.max(0,a-BL)}" height="${BB-BT}" fill="var(--surface)" opacity=".7"/><rect x="${z}" y="${BT}" width="${Math.max(0,BR-z)}" height="${BB-BT}" fill="var(--surface)" opacity=".7"/>
+      <rect data-d="mid" x="${a}" y="${BT}" width="${Math.max(1,z-a)}" height="${BB-BT}" rx="3" fill="transparent" stroke="var(--text2)" stroke-width="1.5" style="cursor:grab"/>`;
+    for(const [d,x] of [['a',a],['z',z]]) g+=`<g data-d="${d}" style="cursor:ew-resize"><rect x="${x-10}" y="${BT-3}" width="20" height="${BB-BT+6}" fill="transparent"/><rect x="${x-4.5}" y="${mid-11}" width="9" height="22" rx="3" fill="var(--surface)" stroke="var(--text2)" stroke-width="1.2"/><line x1="${x-1.2}" x2="${x-1.2}" y1="${mid-5}" y2="${mid+5}" stroke="var(--text2)"/><line x1="${x+1.2}" x2="${x+1.2}" y1="${mid-5}" y2="${mid+5}" stroke="var(--text2)"/></g>`;
+    br.innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" aria-hidden="true">${g}</svg>`;
+    br.setAttribute('aria-valuenow',flowWin.a); br.setAttribute('aria-valuetext',rangeTxt())}
+  const rangeTxt=()=>{const A=M[flowWin.a+1], Z=M[flowWin.z], c=flowWin.z-flowWin.a; return byM()?`${ml(A)} to ${ml(Z)}, ${c} months`:`${A.y} to ${Z.y}, ${Z.y-A.y+1} years`};
+  function paint(){
+    const A=M[flowWin.a+1], Z=M[flowWin.z], c=flowWin.z-flowWin.a, full=flowWin.a===0&&flowWin.z===N;
+    rng.innerHTML=`<b>${byM()?ml(A)+' – '+ml(Z):A.y+' – '+Z.y}</b><span class="hint">${byM()?c+' months, by month':(Z.y-A.y+1)+' years, by year'}</span>${full?'':'<button class="btn fl-all">Show all years</button>'}`;
+    const all=rng.querySelector('.fl-all'); if(all) all.onclick=()=>{flowWin={a:0,z:N}; flowSel=null; paint()};
+    for(const b of card.querySelectorAll('[data-flm]')){const on=b.dataset.flm===flowMode; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on)}
+    card.querySelector('.fl-la').textContent=each()?'You put in':'Put in so far'; card.querySelector('.fl-lb').textContent=each()?'Your money earned':'Earned so far';
+    draw(); brush(); table()}
+  for(const b of card.querySelectorAll('[data-flm]')) b.onclick=()=>{flowMode=b.dataset.flm; flowSel=null; paint()};
+  /* the slider: drag an edge to shrink or stretch, the middle to move; a click elsewhere moves the window there */
+  let drag=null;
+  const toI=e=>{const r=br.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*geo.W; return Math.round((x-geo.l)/(geo.r-geo.l)*N)};
+  const set=w=>{w.a=Math.max(0,Math.min(N-6,w.a)); w.z=Math.min(N,Math.max(w.a+6,w.z)); flowWin=snap(w); flowSel=null; paint()};
+  br.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-d]'), i=toI(e); e.preventDefault(); br.focus({preventScroll:true});
+    if(!t){const wd=flowWin.z-flowWin.a, a=Math.max(0,Math.min(N-wd,i-Math.round(wd/2))); set({a,z:a+wd})}
+    drag={d:t?t.dataset.d:'mid',i0:i,a0:flowWin.a,z0:flowWin.z}; br.setPointerCapture(e.pointerId)});
+  br.addEventListener('pointermove',e=>{if(!drag) return; const d=toI(e)-drag.i0;
+    if(drag.d==='mid'){const wd=drag.z0-drag.a0, a=Math.max(0,Math.min(N-wd,drag.a0+d)); set({a,z:a+wd})}
+    else if(drag.d==='a') set({a:Math.min(drag.a0+d,flowWin.z-6),z:flowWin.z}); else set({a:flowWin.a,z:Math.max(drag.z0+d,flowWin.a+6)})});
+  const up=()=>{drag=null}; br.addEventListener('pointerup',up); br.addEventListener('pointercancel',up);
+  br.addEventListener('keydown',e=>{const st=byM()?1:12, wd=flowWin.z-flowWin.a; let w=null;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const s=e.key==='ArrowLeft'?-st:st; w=e.shiftKey?{a:flowWin.a,z:flowWin.z+s}:{a:Math.max(0,Math.min(N-wd,flowWin.a+s)),z:0}; if(!e.shiftKey) w.z=w.a+wd}
+    else if(e.key==='Home') w={a:0,z:wd}; else if(e.key==='End') w={a:N-wd,z:N};
+    if(w){e.preventDefault(); e.stopPropagation(); set(w)}});
+  paint();
+}
+{const rpo1=renderProjOut; renderProjOut=function(){rpo1(); try{flowCard()}catch(e){console.error('flowCard',e)}}}
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'&&hasData()?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':nv?nv[1]:'';
