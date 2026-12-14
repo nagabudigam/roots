@@ -30,7 +30,7 @@ const arch = (arg('arch') || '--arch=' + process.arch).split('=')[1];
 const out = path.join(here, 'dist');
 const [appDir] = await packager({
   dir: here, out, overwrite: true, platform: 'darwin', arch, asar: true, prune: true, quiet: true,
-  name: 'Roots', appBundleId: 'app.familynetworth.tracker', appVersion: '1.1.0',
+  name: 'Roots', appBundleId: 'app.familynetworth.tracker', appVersion: '1.2.0',
   appCategoryType: 'public.app-category.finance', icon: icns, appCopyright: 'Your data stays on this Mac.',
   extendInfo: { NSMicrophoneUsageDescription: 'Roots listens only while you speak a question to Ask Roots. The sound is turned into text by a model on this Mac and is never sent anywhere.' },
   ignore: [/^\/dist($|\/)/, /^\/build($|\/)/, /^\/build\.mjs$/, /^\/smoke\.js$/, /^\/ask-smoke\.js$/, /^\/signin-smoke\.js$/, /^\/\.gitignore$/, /^\/README\.md$/],

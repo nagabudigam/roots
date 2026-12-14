@@ -1746,10 +1746,12 @@ body.ob-full{padding-bottom:0}
 .ob-city+.ob-est{margin-top:8px}
 .ob-ef{margin-top:14px}
 .ob-r5 .ob-row>input[data-obf$=":year"]{text-align:right}
+.ob-use{display:flex;flex-direction:column;gap:2px;min-width:0} .ob-use>select{width:100%;margin:0} .ob-use>small{font-size:11px;color:var(--text3);padding-left:2px;line-height:1.2}
 @media (max-width:899px){
   .ob-r5 .ob-row{grid-template-columns:1.25fr 1fr 1fr 26px} .ob-r5 .ob-row>:first-child{grid-column:1/4} .ob-r5 .ob-row>:nth-child(4){grid-column:3/5} .ob-r5 .ob-row>:nth-child(5){grid-column:4;grid-row:1}
   .ob-r3 .ob-row{grid-template-columns:1.3fr 1fr 26px} .ob-r3 .ob-row>:first-child{grid-column:1/3} .ob-r3 .ob-row>:nth-child(3){grid-column:2/4} .ob-r3 .ob-row>:nth-child(4){grid-column:3;grid-row:1}
   .ob-r3 .ob-row>:nth-child(2){grid-column:1}
+  .ob-r3 .ob-row>select:nth-child(3){grid-column:1/-1;grid-row:3} /* how the accident cover is held: its own line, so the words fit */
   .ob-q>select.ob-job{width:auto;flex:1} .ob-q>.ob-amt{width:auto;flex:1}
   .ob-q>.ob-t{flex-basis:calc(100% - 52px)} .ob-q>.ob-t+*{margin-left:44px} .ob-q>.ob-t+.ob-amt:last-child{flex:0 1 160px}
   .ob-row.ob-more{display:block}
@@ -2589,7 +2591,7 @@ const nomOK=x=>x.nomStatus==='named'||x.nomStatus==='optout'||(!x.nomStatus&&has
 const missing=(list,x)=>[...itemNeeds(list,x).filter(n=>!n[0].some(f=>hasTxt(x,f))).map(n=>n[1]),...(needsNom(list,x)&&!nomOK(x)?[x.nomStatus==='none'?'a nominee (none is added yet)':'whether a nominee is added']:[])];
 const complete=(list,x)=>!missing(list,x).length;
 const hasWill=()=>{const g=state.guide; return g.willStatus==='yes'&&hasTxt(g,'will')};
-const kindOf=(list,x)=>list==='holdings'?CLASSES[x.cls].label:list==='loans'?(LOAN_TYPES[x.type]||'Other'):(POLICY_TYPES[x.type]||'Other insurance');
+const kindOf=(list,x)=>list==='holdings'?CLASSES[x.cls].label+(subKind(x)?' · '+subKind(x):''):list==='loans'?(LOAN_TYPES[x.type]||'Other'):(POLICY_TYPES[x.type]||'Other insurance');
 const itemLabel=(list,x)=>x.name||kindOf(list,x);
 function healthChecks(){
   const p=protection(), ef=emergency(), d=debtStats(), b=budget(), n=needs(), items=allItems(), done=items.filter(i=>complete(i.list,i.x)).length, c=[];
@@ -3816,10 +3818,13 @@ function xlList(list,name,items){
   }
   /* anything else the item holds (kept so nothing is lost), except internal ids */
   const extra=[...new Set(items.flatMap(x=>Object.keys(x)))].filter(k=>!done.has(k)&&items.some(x=>x[k]!=null&&x[k]!==''&&typeof x[k]!=='object'));
+  const XX=list==='holdings'?{use:['Property use',v=>RE_USE[v]||v],gtype:['Gold type',v=>GOLD_T[v]||v],since:['Started on',v=>v],ef:['Kept for emergencies',v=>v===true?'Yes':v===false?'No':v]}:{};
+  let at=fs.findIndex(f=>f[0]==='cls')+1;
   for(const k of extra){
-    const isDate=items.some(x=>typeof x[k]==='number'&&x[k]>1e11);
-    cols.push({h:k==='asOf'?'Value as of':k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase()),k:isDate?'d':items.every(x=>x[k]==null||typeof x[k]==='number')?'n':'t'});
-    getters.push(x=>typeof x[k]==='boolean'?(x[k]?'Yes':'No'):x[k]);
+    const isDate=items.some(x=>typeof x[k]==='number'&&x[k]>1e11), xx=XX[k];
+    const col={h:xx?xx[0]:k==='asOf'?'Value as of':k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase()),k:xx?'t':isDate?'d':items.every(x=>x[k]==null||typeof x[k]==='number')?'n':'t'};
+    const get=xx?x=>x[k]==null||x[k]===''?'':xx[1](x[k]):x=>typeof x[k]==='boolean'?(x[k]?'Yes':'No'):x[k];
+    if((k==='use'||k==='gtype')&&at>0){cols.splice(at,0,col); getters.splice(at,0,get); at++} else {cols.push(col); getters.push(get)}
   }
   return {name,cols,rows:items.map(x=>getters.map(g=>{try{return g(x)}catch(e){return ''}}))};
 }
@@ -3970,7 +3975,7 @@ function reportHTML(){
   const nomTxt=h=>!needsNom('holdings',h)&&!h.nominee?dash:h.nomStatus==='none'?'<span class="todo">Not added</span>':h.nomStatus==='optout'?'None, by choice':h.nominee?esc(h.nominee):h.nomStatus==='named'?'Added':'<span class="todo">Not known</span>';
   const ownT=ids.map(id=>{const a=H.filter(h=>oid(h)===id).sort((x,y)=>y.value-x.value); if(!a.length) return ''; const x=totals(a,[]);
     return `<h2>${esc(id?ownerName(id):'Shared')}<span class="t">${fmt(x.assets)}</span></h2>`+tbl(['Name','Kind','Where it is kept','Nominee','#Worth today','#Added a month'],a.map(h=>{const at=[h.inst,h.ref].filter(v=>String(v||'').trim()).map(esc).join('<span class="s">')+(h.inst&&h.ref?'</span>':'');
-      return `<tr><td>${esc(itemLabel('holdings',h))}${h.split&&Object.keys(h.split).some(k=>member(k))?`<span class="s">${Object.entries(h.split).filter(([k])=>member(k)).map(([k,v])=>esc(member(k).name)+' '+v+'%').join(', ')}</span>`:''}</td><td>${esc(CLASSES[h.cls]?.label||'Other')}</td><td>${at||'<span class="todo">Not written</span>'}</td><td>${nomTxt(h)}</td>${n(fmt(h.value))}${n(h.monthly?fmt(h.monthly):dash)}</tr>`}),
+      return `<tr><td>${esc(itemLabel('holdings',h))}${h.split&&Object.keys(h.split).some(k=>member(k))?`<span class="s">${Object.entries(h.split).filter(([k])=>member(k)).map(([k,v])=>esc(member(k).name)+' '+v+'%').join(', ')}</span>`:''}</td><td>${esc(CLASSES[h.cls]?.label||'Other')}${subKind(h)?`<span class="s">${esc(subKind(h))}</span>`:''}</td><td>${at||'<span class="todo">Not written</span>'}</td><td>${nomTxt(h)}</td>${n(fmt(h.value))}${n(h.monthly?fmt(h.monthly):dash)}</tr>`}),
       `<tr class="tot"><td colspan="4">Total</td>${n(fmt(x.assets))}${n(x.monthly?fmt(x.monthly):dash)}</tr>`,[20,19,23,12,13,13])}).join('');
   const owned=sec('2 · What you own','What you own',`Each investment, account and property, in whose name it is, where it is kept and who the nominee is. Amounts are as last entered in Roots.`,ownT||'<p class="muted">Nothing added yet.</p>');
   /* 3. loans */
@@ -4361,7 +4366,7 @@ function obBody(k){
   if(k==='own'){
     const ef=state.holdings.find(h=>h.id===o.efId), mine=obIds(o.hold), other=state.holdings.filter(h=>!mine.has(h.id)&&h!==ef);
     const wk=new Set(Object.keys(o.hold)), ok=new Set(other.map(h=>h.cls));
-    const useSel=h=>`<select data-obf="holdings:${h.id}:use" aria-label="How it is used" title="${esc(RE_USE[h.use||'home'])}">${Object.keys(RE_SHORT).map(u=>`<option value="${u}" title="${RE_USE[u]}"${(h.use||'home')===u?' selected':''}>${RE_SHORT[u]}</option>`).join('')}</select>`;
+    const useSel=h=>`<span class="ob-use"><select data-obf="holdings:${h.id}:use" aria-label="How it is used" title="${esc(RE_USE[h.use||'home'])}">${Object.keys(RE_SHORT).map(u=>`<option value="${u}" title="${RE_USE[u]}"${(h.use||'home')===u?' selected':''}>${RE_SHORT[u]}</option>`).join('')}</select><small>How it is used</small></span>`;
     const rows=OB_KINDS.filter(x=>wk.has(x[0])||ok.has(x[0])).map(([c,i,l])=>{const hs=obRows(o.hold,c,'holdings'), oth=other.filter(y=>y.cls===c);
       return hs.map(h=>`<div class="ob-row"><span class="ob-k"><span class="ob-ki">${i}</span><input data-obf="holdings:${h.id}:name" value="${esc(h.name)}" placeholder="${esc(l)}" maxlength="60" aria-label="Name"></span>${obWho('holdings',h)}${obAmt(`holdings:${h.id}:value`,h.value,'e.g. 5L',(h.name||l)+' worth today')}${c==='realestate'?useSel(h):OB_NOMONTH.has(c)?'<span class="ob-dash">—</span>':obAmt(`holdings:${h.id}:monthly`,h.monthly,'e.g. 10k',(h.name||l)+' added each month')}<button class="x ob-del" data-ob="delh" data-id="${h.id}" aria-label="Remove ${esc(h.name||l)}" title="Remove">${ic('x')}</button></div>`).join('')
         +(oth.length?`<div class="ob-row ob-ro"><span class="ob-k"><span class="ob-ki">${i}</span>${l}</span><span class="ob-mut">${fmCnt(oth.length,'item','items')} already in Money</span><span>${fmt(oth.reduce((s,y)=>s+y.value,0))}</span><span>${c==='realestate'||OB_NOMONTH.has(c)?'—':fmt(oth.reduce((s,y)=>s+(y.monthly||0),0))||'—'}</span><span></span></div>`:'')
@@ -4779,6 +4784,8 @@ function coverCard(){
     <p class="hint" style="margin:10px 0 0">Cover from work is shown, but your own cover should be enough without it: it stops when the job stops. These are rules of thumb, not advice made for your family.</p>
     <p style="margin:8px 0 0"><button class="btn" data-tab="sugg" data-sub="check">Open Check-up</button></p></div>`;
 }
+/* v5: kind of property or gold, for exports and the Family file */
+function subKind(h){return !h?'':h.cls==='realestate'&&h.use?(RE_SHORT[h.use]||''):h.cls==='gold'&&h.gtype?(GOLD_SHORT[h.gtype]||''):''}
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'&&hasData()?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':nv?nv[1]:'';
@@ -6079,8 +6086,8 @@ function liqOf(h){
 }
 const LQ={now:['Can use within days','--s1'],locked:['Locked for years','--s2'],slow:['Slow or costly to sell','--s6']};
 function liqSum(hs){
-  const o={now:0,locked:0,slow:0,prop:0,tot:0};
-  for(const h of hs){const v=Math.max(0,h.value||0); o[liqOf(h)]+=v; o.tot+=v; if(h.cls==='realestate') o.prop+=v}
+  const o={now:0,locked:0,slow:0,prop:0,home:0,tot:0};
+  for(const h of hs){const v=Math.max(0,h.value||0); o[liqOf(h)]+=v; o.tot+=v; if(h.cls==='realestate'){o.prop+=v; if((h.use||'home')==='home') o.home+=v}}
   return o;
 }
 /* Goals due in the next 3 years, at what they will cost then. */
@@ -6095,9 +6102,11 @@ function liqLines(q,whole){
     else if(E.have<need) line('amber','alert','Enough, but much of it is in shares.',`${fmt(q.now)} can be used within days. You need ${fmt(need)} for an emergency${gt}. But only ${fmt(E.have)} is in savings, FDs and debt funds. Shares and equity funds can be down just when you need the money.`);
     else line('green','okc',`Covers your emergency fund${g3?' and near goals':''}.`,`${fmt(q.now)} can be used within days. You need ${fmt(need)} for an emergency${gt}.`);
   }else L.push(`<p class="hint">Pick “Whole family” above to check this against your emergency fund and goals.</p>`);
-  const pr=q.tot?q.prop/q.tot:0;
-  if(pr>.5) line('amber','alert',`Property is ${pct(pr)} of what you own.`,'That is a lot in one thing that is slow to sell. If most of it is the home you live in, that is common. But it cannot pay the bills in a hurry.');
-  else if(pr>0) line('green','okc',`Property is ${pct(pr)} of what you own.`,'That is not too much in one thing that is slow to sell.');
+  /* the guideline leaves out the home the family lives in: it is not money you would sell */
+  const oth=q.prop-q.home, base=q.tot-q.home, pr=base>0?oth/base:0, hm=q.home>0?` The home you live in (${fmt(q.home)}) is left out of this.`:'';
+  if(oth>0&&pr>.5) line('amber','alert',`Other property is ${pct(pr)} of what you own.`,`That is a lot in things that are slow to sell, and you cannot sell a part of a flat or a plot. It cannot pay the bills in a hurry.${hm}`);
+  else if(oth>0) line('green','okc',`Other property is ${pct(pr)} of what you own.`,`That is not too much in things that are slow to sell.${hm}`);
+  else if(q.home>0) L.push(`<p class="hint">Your only property is the home you live in (${fmt(q.home)}). It is not counted against the property guideline, because you would not sell it to pay bills.</p>`);
   const fin=q.now+q.locked, nf=fin?q.now/fin:0;
   if(fin>0) nf>=.2?line('green','okc',`${pct(nf)} of your investments can be used within days.`,'This counts everything except property and jewellery. The rule of thumb is at least 20%.')
     :line('amber','alert',`Only ${pct(nf)} of your investments can be used within days.`,'This counts everything except property and jewellery. Most of it is locked in things like PF, PPF or NPS. That is good for retirement, but try to keep at least about 20% where you can reach it.');
@@ -6133,9 +6142,9 @@ function liqAfter(h){
   try{if(!['people','loans','cover'].includes(sub.data)){const c=liqCard(); if(c){const at=liqAfter(h); h=at>0?h.slice(0,at)+c+h.slice(at):h+c}}}catch(e){console.error(e)}
   return h}}
 {const i0=insights; insights=function(){const out=i0.apply(this,arguments);
-  try{const q=liqSum(state.holdings), need=emergency().need, pr=q.tot?q.prop/q.tot:0;
+  try{const q=liqSum(state.holdings), need=emergency().need, pr=q.tot-q.home>0?(q.prop-q.home)/(q.tot-q.home):0;
     if(need>0&&q.now<need) out.push(`Only <b>${fmt(q.now)}</b> of what your family owns can be turned into cash within a few days. That is less than six months of must-pay expenses and EMIs (${fmt(need)}). See Money, What you own.`);
-    else if(pr>.75) out.push(`Property is <b>${pct(pr)}</b> of what your family owns. It is slow to sell, so it cannot pay for an emergency. See Money, What you own.`)}catch(e){console.error(e)}
+    else if(pr>.75) out.push(`Property other than the home you live in is <b>${pct(pr)}</b> of what your family owns. It is slow to sell, so it cannot pay for an emergency. See Money, What you own.`)}catch(e){console.error(e)}
   return out}}
 function healthCard(){
   const c=healthChecks(), known=c.filter(x=>x.ok!==null), good=known.filter(x=>x.ok).length, order=c.filter(x=>x.ok===false).sort((a,b)=>(a.pri-b.pri)||(b.amt-a.amt)||(a.r-b.r)), gap=order[0], then=order[1];
