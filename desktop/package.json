@@ -8,9 +8,13 @@
   "scripts": {
     "start": "node build.mjs --copy-only && electron .",
     "build": "node build.mjs",
+    "build:release": "node build.mjs --release",
     "smoke": "node build.mjs --copy-only && electron smoke.js",
     "ask-smoke": "node build.mjs --copy-only && electron ask-smoke.js",
-    "signin-smoke": "node build.mjs --copy-only && electron signin-smoke.js"
+    "signin-smoke": "node build.mjs --copy-only && electron signin-smoke.js",
+    "import-smoke": "node build.mjs --copy-only && electron import-smoke.js",
+    "insurance-smoke": "node build.mjs --copy-only && electron insurance-smoke.js",
+    "install-app": "bash install.sh"
   },
   "devDependencies": {
     "@electron/packager": "^20.3.1",

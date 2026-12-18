@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to Let's Talk Mutual Funds</title>
+<style>
+/* Fonts already on a Mac: no downloads, works offline. */
+:root{
+  color-scheme: light;
+  --bg:#fbf8f3; --paper:#ffffff; --ink:#1d1b18; --ink2:#5d574e; --ink3:#8a8378; --rule:#e8e1d6; --soft:#f3ede3;
+  --accent:#1b64be; --accent-soft:#e6f0fc; --warm:#b4541a; --warm-soft:#fbeee4; --good:#0a7a33; --good-soft:#e5f4ea;
+  --series-1:#257de0; --series-2:#f47230; --series-3:#00b894; --series-4:#f2a600; --series-5:#ee7fac; --series-6:#6a4ce2; --grid:#ece6dc;
+  --serif: "Iowan Old Style","Charter","Palatino","Georgia",serif;
+  --sans: "Avenir Next","Avenir","Helvetica Neue",system-ui,sans-serif;
+  --fs: 19px;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --bg:#161513; --paper:#1e1c1a; --ink:#ece7df; --ink2:#b3ab9f; --ink3:#857d71; --rule:#34302b; --soft:#26231f;
+    --accent:#6aabf1; --accent-soft:#1d2a3a; --warm:#f0965c; --warm-soft:#3a2a20; --good:#4cc478; --good-soft:#1c2e22;
+    --series-1:#338ced; --series-2:#e76624; --series-3:#00a888; --series-4:#d28e05; --series-5:#e24d8b; --series-6:#9887ef; --grid:#2e2a26;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#161513; --paper:#1e1c1a; --ink:#ece7df; --ink2:#b3ab9f; --ink3:#857d71; --rule:#34302b; --soft:#26231f;
+  --accent:#6aabf1; --accent-soft:#1d2a3a; --warm:#f0965c; --warm-soft:#3a2a20; --good:#4cc478; --good-soft:#1c2e22;
+  --series-1:#338ced; --series-2:#e76624; --series-3:#00a888; --series-4:#d28e05; --series-5:#e24d8b; --series-6:#9887ef; --grid:#2e2a26;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.65 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent)}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:20;transition:width .1s}
+
+/* layout */
+.shell{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px 40px 26px;border-right:1px solid var(--rule);font-family:var(--sans);font-size:14px;background:var(--bg)}
+.toc .brand{font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li a{display:flex;gap:10px;padding:6px 8px;border-radius:8px;color:var(--ink2);text-decoration:none;line-height:1.35}
+.toc li a .n{min-width:20px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.toc li a:hover{background:var(--soft);color:var(--ink)}
+.toc li a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.toc li a.on .n{color:var(--accent)}
+.tools{display:flex;gap:6px;margin:22px 0 0;flex-wrap:wrap}
+.tools button{font:500 13px var(--sans);border:1px solid var(--rule);background:var(--paper);color:var(--ink2);border-radius:8px;padding:6px 10px;cursor:pointer}
+.tools button:hover{color:var(--ink);border-color:var(--ink3)}
+.tocmeter{margin-top:18px;font-size:12.5px;color:var(--ink3)}
+.tocmeter b{color:var(--good);font-weight:600}
+main{padding:0 32px 120px}
+.col{max-width:720px;margin:0 auto}
+.wide{max-width:920px;margin:0 auto}
+
+/* cover */
+.cover{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:820px;margin:0 auto;padding:60px 0 40px}
+.cover .kicker{font:600 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--warm)}
+.cover h1{font:400 clamp(44px,7vw,78px)/1.02 var(--serif);letter-spacing:-.02em;margin:18px 0 10px}
+.cover h1 em{color:var(--accent);font-style:italic}
+.cover .by{font:400 22px var(--serif);color:var(--ink2);font-style:italic}
+.cover .lede{font-size:21px;color:var(--ink2);max-width:640px;margin:30px 0}
+.disclaim{font:14px/1.55 var(--sans);color:var(--ink3);border-left:3px solid var(--rule);padding:4px 0 4px 14px;max-width:640px}
+.cover .start{display:inline-block;margin-top:34px;font:600 15px var(--sans);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;text-decoration:none;width:max-content}
+
+/* chapters */
+section.ch{padding:90px 0 40px;border-top:1px solid var(--rule)}
+.chhead{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end;margin-bottom:28px}
+.chnum{font:300 96px/0.8 var(--serif);color:var(--accent);opacity:.9;grid-row:span 2}
+.chkick{font:600 12.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.chhead h2{font:400 clamp(32px,4.4vw,46px)/1.08 var(--serif);margin:0;letter-spacing:-.01em}
+.bigidea{font-size:23px;line-height:1.5;color:var(--ink);margin:10px 0 26px;padding-left:20px;border-left:3px solid var(--warm)}
+h3{font:600 20px var(--sans);margin:40px 0 10px;letter-spacing:-.005em}
+h4{font:600 15px var(--sans);margin:22px 0 6px;color:var(--ink2);text-transform:uppercase;letter-spacing:.08em}
+p{margin:0 0 16px}
+ul.tight{margin:0 0 18px;padding-left:22px}
+ul.tight li{margin:4px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0 26px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:16px 18px;font:15.5px/1.5 var(--sans);color:var(--ink2)}
+.card .big{display:block;font:600 30px/1.1 var(--sans);color:var(--ink);margin-bottom:6px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.card .tag{display:block;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:8px}
+.card.hl{border-color:var(--accent);background:var(--accent-soft)}
+.card.warn{border-color:var(--warm);background:var(--warm-soft)}
+.rule{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--rule)}
+.rule:last-child{border-bottom:0}
+.rule .ico{flex:none;width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:700 15px var(--sans)}
+.rule .ico.w{background:var(--warm-soft);color:var(--warm)}
+.rule div{font-size:18px}
+.rule b{font-family:var(--sans);font-size:16.5px}
+.callout{background:var(--soft);border-radius:16px;padding:18px 22px;margin:22px 0;font:16.5px/1.6 var(--sans);color:var(--ink2)}
+.callout b{color:var(--ink)}
+.callout.dated{background:var(--warm-soft)}
+.callout.dated::before{content:"Dated: ";font-weight:700;color:var(--warm)}
+figure{margin:28px 0;background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:20px 22px 16px}
+figcaption{font:600 15px var(--sans);margin-bottom:4px}
+figure .sub{font:14px/1.5 var(--sans);color:var(--ink3);margin-bottom:12px}
+figure svg{display:block;width:100%;height:auto;overflow:visible}
+figure .src{font:12.5px var(--sans);color:var(--ink3);margin-top:10px}
+svg text{font-family:var(--sans)}
+.tbl{width:100%;border-collapse:collapse;font:15px/1.45 var(--sans);margin:16px 0 24px}
+.tbl th{text-align:left;font-weight:600;color:var(--ink3);font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;padding:8px 10px;border-bottom:2px solid var(--rule)}
+.tbl td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl td:first-child{font-weight:600;white-space:nowrap}
+
+/* calculators */
+.calc{background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:20px 22px;margin:26px 0;font-family:var(--sans)}
+.calc .t{font:600 15px var(--sans);display:flex;align-items:center;gap:8px}
+.calc .t::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--good)}
+.calc .row{display:flex;flex-wrap:wrap;gap:14px 22px;margin:14px 0 10px;align-items:end}
+.calc label{font-size:13px;color:var(--ink3);display:flex;flex-direction:column;gap:5px}
+.calc input[type=number],.calc select{font:500 17px var(--sans);padding:8px 10px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);width:170px}
+.calc input[type=range]{width:220px;accent-color:var(--accent)}
+.calc .out{font-size:16px;color:var(--ink2);line-height:1.6}
+.calc .out b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.calc .note{font-size:12.5px;color:var(--ink3);margin-top:6px}
+
+/* checklist */
+.checks{margin:40px 0 0;background:linear-gradient(180deg,var(--good-soft),transparent 140%);border:1px solid var(--rule);border-radius:20px;padding:22px 24px}
+.checks .k{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--good)}
+.checks h4{margin:6px 0 12px;color:var(--ink);text-transform:none;letter-spacing:0;font-size:19px}
+.checks ul{list-style:none;padding:0;margin:0}
+.checks li{margin:0}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;font:16.5px/1.5 var(--sans);cursor:pointer;color:var(--ink2)}
+.checks input{appearance:none;flex:none;width:22px;height:22px;border:2px solid var(--ink3);border-radius:7px;margin:1px 0 0;cursor:pointer;display:grid;place-items:center;background:var(--paper)}
+.checks input:checked{background:var(--good);border-color:var(--good)}
+.checks input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checks input:checked + span{color:var(--ink);text-decoration:line-through;text-decoration-color:var(--good);text-decoration-thickness:1.5px}
+.checks .score{font:13px var(--sans);color:var(--ink3);margin-top:8px}
+
+/* money box */
+.boxgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 6px}
+.cell{border-radius:14px;padding:12px 12px 10px;border:1px solid var(--rule);background:var(--paper);font:13.5px/1.35 var(--sans);color:var(--ink2);text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:92px;transition:transform .12s,border-color .12s}
+.cell:hover{transform:translateY(-2px);border-color:var(--accent)}
+.cell .i{font:700 12px var(--sans);color:var(--ink3)}
+.cell b{color:var(--ink);font-size:15px}
+.cell.p{background:var(--accent-soft)}
+.cell.s{background:var(--warm-soft)}
+.cell.g{background:var(--good-soft)}
+.cell.span2{grid-column:span 2}
+.boxgrid.three{grid-template-columns:repeat(3,1fr)}
+.boxgrid.three .cell{min-height:118px}
+.boxgrid.three .cell b{font-size:14.5px}
+.legendrow{display:flex;gap:16px;flex-wrap:wrap;font:13px var(--sans);color:var(--ink3);margin-top:8px}
+.legendrow span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font:13px/1.4 var(--sans);padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .1s;z-index:30;max-width:260px}
+.hit{cursor:default}
+
+footer{max-width:720px;margin:60px auto 0;padding-top:30px;border-top:1px solid var(--rule);font:14px/1.6 var(--sans);color:var(--ink3)}
+
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr}
+  nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule)}
+  .toc ol{columns:2}
+  main{padding:0 20px 80px}
+  .boxgrid,.boxgrid.three{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+  nav.toc,#progress,.tools{display:none}
+  .shell{display:block}
+  section.ch{break-before:page;padding-top:20px}
+  body{background:#fff;--fs:12pt}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion</div>
+  <h1>Let’s Talk Mutual Funds, <em>made easy to use</em></h1>
+  <div class="by">Notes, pictures and checklists for Monika Halan’s book</div>
+  <p class="lede">The sequel to Let’s Talk Money takes the money box and fills it with mutual funds. Its message: you don’t need the best fund, you need a short list of sensible categories, a simple way to pick one scheme in each, and the patience to leave them alone. This guide walks through that process with pictures and calculators you can try with your own numbers.</p>
+  <p class="disclaim">An unofficial companion written for the Roots app, in our own words. It is not the book and does not replace it; read the book for the stories and full reasoning. Figures come from the 2023 edition and some (tax rates and cost limits especially) have changed since. This is general education, not personal financial advice, and no fund is named or recommended.</p>
+  <a class="start" href="#map">Start with the fund map →</a>
+</header>
+
+<!-- ================= MAP ================= -->
+<section class="ch" id="map" data-title="The fund map">
+<div class="wide">
+  <div class="chhead"><div class="chnum">◰</div><div class="chkick">The whole book on one page</div><h2>From 1,200 schemes to a handful</h2></div>
+</div>
+<div class="col">
+  <p class="bigidea">Don’t start with fund names. Start with when you need the money, pick a category for that, and only then pick one scheme.</p>
+  <p>India has over 1,200 schemes and, with all their options, more than 10,000 choices. Faced with that, most people either freeze or buy whatever a friend or an advert suggests. The book cuts the choice down in stages: 37 categories, then about 12 that suit a family, then one or two schemes in each.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>The 37 SEBI categories of open-ended funds</figcaption>
+  <div class="sub">Five groups. Hover a block to see what is in it.</div>
+  <svg id="cats" viewBox="0 0 860 110" role="img" aria-label="11 equity, 16 debt, 6 hybrid, 2 solution-oriented and 2 other categories"></svg>
+</figure>
+<div class="boxgrid three">
+  <a class="cell g" href="#ch9"><span class="i">Within 3 years · Almost There</span><b>Liquid · Money market · Banking &amp; PSU</b>or a big-bank FD. Never equity.</a>
+  <a class="cell s" href="#ch9"><span class="i">3 to 7 years · In Some Time</span><b>Banking &amp; PSU · Conservative hybrid</b>a little equity as the goal moves past 5 years</a>
+  <a class="cell p" href="#ch9"><span class="i">7+ years · Far Away</span><b>Index · Large &amp; mid · Multi · Mid · Small · ELSS · Overseas</b>with PF and PPF as the safe core</a>
+</div>
+<div class="legendrow"><span style="--c:var(--good-soft)">Safety first</span><span style="--c:var(--warm-soft)">Some growth</span><span style="--c:var(--accent-soft)">Growth</span></div>
+</div>
+</section>
+
+<!-- ================= CH 1 ================= -->
+<section class="ch" id="ch1" data-n="1" data-title="Money is good">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">Chapter one</div><h2>Money is good</h2></div>
+  <p class="bigidea">Wanting to be well off is not greedy. What matters is how you earn it and what you do with it, and most families are still doing it the old way.</p>
+  <p>Many Indian homes still treat money talk as rude and wealth as a little suspect, a hangover from decades of scarcity. The result: too much in FDs, gold, property and insurance plans, and a habit of treating each investment as a one-off decision. Then the same family that wants a guarantee pours money into the latest get-rich scheme.</p>
+  <h3>Five shifts before you buy a single fund</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Money is a lifelong, recurring decision.</b> Make one plan and judge every product against it, rather than asking “where do I put ₹5 lakh?” each time.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Long-term investing is not step one.</b> First the cash-flow system, emergency fund, health cover and term cover from Let’s Talk Money.</div></div>
+  <div class="rule"><div class="ico w">3</div><div><b>Stop buying insurance-plus-investment plans.</b> Poor cover, poor return, and a penalty if you leave before 15–20 years.</div></div>
+  <div class="rule"><div class="ico w">4</div><div><b>Rethink property as your best investment.</b> You can’t sell one room when you need cash, costs are high, and with rents at 1.5–2% of the price, prices look stretched.</div></div>
+  <div class="rule"><div class="ico">5</div><div><b>Long-term money needs some equity.</b> Not day trading: funds, especially cheap index funds, are the structured way in.</div></div>
+</div>
+</section>
+
+<!-- ================= CH 2 ================= -->
+<section class="ch" id="ch2" data-n="2" data-title="Mutual fund basics">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Chapter two</div><h2>Mutual fund basics</h2></div>
+  <p class="bigidea">A mutual fund is a pipe from your savings to a basket of shares, bonds or gold, run by an expert you could never afford alone.</p>
+  <p>Picking five shares yourself is like picking five beads from a huge box: some will be precious, some will turn to sand, and you only find out later. Pool your money with thousands of others and you can hire a professional who holds 25 to 70 beads at once, under rules set by a regulator. One bad bead then barely matters.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>How the pipe works</figcaption>
+  <div class="sub">Your money goes in as units; the fund buys securities; returns come back through the NAV.</div>
+  <svg viewBox="0 0 860 230" role="img" aria-label="Many investors pool money in a fund, held by a trust, which buys shares, bonds and gold">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink3)"/></marker></defs>
+    <g font-size="13" fill="var(--ink2)"><text x="20" y="50">You</text><text x="20" y="100">Your neighbour</text><text x="20" y="150">Thousands more</text></g>
+    <g stroke="var(--ink3)" stroke-width="1.5" fill="none" marker-end="url(#ar)"><path d="M130 46 C190 46 200 105 258 110"/><path d="M130 96 L258 112"/><path d="M130 146 C190 146 200 118 258 114"/></g>
+    <rect x="262" y="60" width="250" height="110" rx="18" fill="var(--soft)" stroke="var(--rule)"/>
+    <text x="387" y="100" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">The fund</text>
+    <text x="387" y="124" text-anchor="middle" font-size="13" fill="var(--ink2)">money held by a trust,</text>
+    <text x="387" y="142" text-anchor="middle" font-size="13" fill="var(--ink2)">managed by an expert</text>
+    <g stroke-width="2.5" fill="none" marker-end="url(#ar)"><path d="M512 90 C570 90 580 45 640 45" stroke="var(--series-1)"/><path d="M512 115 L640 115" stroke="var(--series-3)"/><path d="M512 140 C570 140 580 185 640 185" stroke="var(--series-4)"/></g>
+    <g font-size="15" font-weight="600" fill="var(--ink)"><text x="650" y="50">Shares</text><text x="650" y="120">Bonds</text><text x="650" y="190">Gold</text></g>
+    <g font-size="12.5" fill="var(--ink3)"><text x="650" y="68">growth</text><text x="650" y="138">stability, liquidity</text><text x="650" y="208">a hedge</text></g>
+  </svg>
+</figure>
+</div>
+<div class="col">
+  <h3>Why the book likes them: more than return</h3>
+  <div class="cards">
+    <div class="card"><span class="tag">Liquidity</span>Money back in 1–4 working days, and you can take out just part. A plot took one family two years and a mafia call to sell.</div>
+    <div class="card"><span class="tag">Ease</span>Set up the pipes once and every SIP, top-up or withdrawal is a few taps.</div>
+    <div class="card"><span class="tag">Comparable</span>Cost, risk and return are disclosed the same way for every fund and are free to compare.</div>
+    <div class="card"><span class="tag">Low, capped cost</span>Costs are defined and have ceilings; an index fund can cost under 0.2% a year.</div>
+    <div class="card"><span class="tag">Diversified</span>A large-cap fund holds 50–70 companies; all falling together is rare.</div>
+    <div class="card"><span class="tag">A thali</span>Equity, debt and gold in proportions that suit your age, all from one product family.</div>
+  </div>
+  <div class="callout"><b>“SIPs give better interest” is a myth.</b> Funds are market-linked and pay no fixed interest, and an SIP is not a product, just a way to pay in.</div>
+  <div class="checks" data-ch="2"><div class="k">You’re on track if</div><h4>Basics checklist</h4><ul>
+    <li>You judge investments on liquidity, cost and ease, not only return.</li>
+    <li>You value diversification and having the money when you need it.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 3 ================= -->
+<section class="ch" id="ch3" data-n="3" data-title="The safety belt of rules">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Chapter three</div><h2>The safety belt of rules</h2></div>
+  <p class="bigidea">Funds can fall with the market, and managers can get it wrong. What they cannot do is run away with your money.</p>
+  <p>India’s fund rules were written after the 1992 stock-market scam, and they use three layers so that no one who touches the money can take it.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Three layers between your money and anyone who might misuse it</figcaption>
+  <svg viewBox="0 0 860 150" role="img" aria-label="Sponsor sets up the business, the AMC manages, the trust holds the money">
+    <g font-family="var(--sans)">
+      <rect x="20" y="20" width="250" height="110" rx="16" fill="var(--paper)" stroke="var(--rule)"/><text x="145" y="58" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Sponsor</text><text x="145" y="82" text-anchor="middle" font-size="13" fill="var(--ink2)">sets up the business</text><text x="145" y="100" text-anchor="middle" font-size="13" fill="var(--ink2)">(often a bank or financial firm)</text>
+      <rect x="305" y="20" width="250" height="110" rx="16" fill="var(--paper)" stroke="var(--rule)"/><text x="430" y="58" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">AMC</text><text x="430" y="82" text-anchor="middle" font-size="13" fill="var(--ink2)">manages the money for a fee</text><text x="430" y="100" text-anchor="middle" font-size="13" fill="var(--ink2)">(the “mutual fund” company)</text>
+      <rect x="590" y="20" width="250" height="110" rx="16" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/><text x="715" y="58" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Trust</text><text x="715" y="82" text-anchor="middle" font-size="13" fill="var(--ink2)">holds the money for investors</text><text x="715" y="100" text-anchor="middle" font-size="13" fill="var(--ink2)">trustees are personally liable</text>
+    </g>
+  </svg>
+</figure>
+<figure>
+  <figcaption>The rules kept tightening, and the industry kept growing</figcaption>
+  <div class="sub">Industry assets (₹ lakh crore) at year end, as given in the book, with the SEBI changes it highlights. Each time, the industry said the change would kill it. Hover a bar.</div>
+  <svg id="sebi" viewBox="0 0 860 280" role="img" aria-label="Industry assets grew from 3.2 lakh crore in 2006 to 26.5 lakh crore in 2019 while SEBI cut costs"></svg>
+</figure>
+</div>
+<div class="col">
+  <div class="callout"><b>Read the rule changes as yours.</b> The next time a headline says a new SEBI rule will ruin fund houses, remember the past rules removed hidden charges from your money and the industry grew anyway.</div>
+  <div class="checks" data-ch="3"><div class="k">You’re on track if</div><h4>Safety checklist</h4><ul>
+    <li>You know funds are free from the risk of someone running off with the money.</li>
+    <li>You know they are not free from market falls or a manager’s wrong calls.</li>
+    <li>You know costs are defined, capped and easy to compare.</li>
+    <li>You know there is no commission taken out when you invest.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 4 ================= -->
+<section class="ch" id="ch4" data-n="4" data-title="The choice set">
+<div class="col">
+  <div class="chhead"><div class="chnum">4</div><div class="chkick">Chapter four</div><h2>The choice set</h2></div>
+  <p class="bigidea">Too much choice makes people buy nothing, or buy badly. Choose the category first, as you’d choose hatchback or SUV before the brand.</p>
+  <p>In a famous study, a stall offering 24 jams drew more tasters than one offering 6, but only 3% of them bought, against 30% at the small stall. Funds are the same, except that a bad jam is thrown away while a bad fund costs years. SEBI helped in 2017-18: every open-ended fund now sits in one of 37 categories with clear rules, and each fund house may run only one scheme per category.</p>
+  <h3>Equity: three sizes of company</h3>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Market-cap buckets, ranked by company size</figcaption>
+  <div class="sub">Bigger is steadier; smaller can grow faster and fall harder. Hover a bucket.</div>
+  <svg id="caps" viewBox="0 0 860 120" role="img" aria-label="Large-cap: top 100 companies, mid-cap: 101 to 250, small-cap: 251 onwards"></svg>
+</figure>
+</div>
+<div class="col">
+  <table class="tbl">
+    <tr><th>Category</th><th>The book’s view</th></tr>
+    <tr><td>Large-cap</td><td>Most no longer beat their benchmark: use a Sensex or Nifty 50 index fund instead.</td></tr>
+    <tr><td>Mid-cap, small-cap</td><td>Useful for growth; small-caps need a decade and steady nerves.</td></tr>
+    <tr><td>Large &amp; mid-cap</td><td>At least 35% each in large and mid: a sensible middle road.</td></tr>
+    <tr><td>Multi-cap</td><td>At least 25% each in large, mid and small. Preferred to flexi-cap, which usually sits in large-caps.</td></tr>
+    <tr><td>ELSS</td><td>Tax-saving under 80C, 3-year lock-in. Term plan + ELSS beats an endowment plan.</td></tr>
+    <tr><td>Skip</td><td>Dividend yield (an index at a higher cost), focused, value/contra, and sector or thematic funds unless you know that sector well.</td></tr>
+  </table>
+  <h3>Debt: match the fund to when you need the money</h3>
+  <p>Debt funds are for stability and liquidity, not big returns, and they are not risk-free. SEBI defines most debt categories by how long their bonds have left to run, so you can line one up with your need.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Debt fund categories by holding period</figcaption>
+  <div class="sub">The bars show the time each category is built for. The book uses only the three marked in green. Hover a bar.</div>
+  <svg id="ladder" viewBox="0 0 860 330" role="img" aria-label="Debt fund categories from overnight to long duration matched to holding periods"></svg>
+</figure>
+</div>
+<div class="col">
+  <div class="callout"><b>Not a place to chase return.</b> Avoid credit-risk funds (bonds rated AA and below) for safe money; some years they are riskier than equity. For long-term debt the book prefers PF and PPF to long bond funds.</div>
+  <h3>Hybrid: equity and debt in one fund</h3>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>How much equity each hybrid category holds</figcaption>
+  <div class="sub">Hover a bar for the book’s view.</div>
+  <svg id="hybrid" viewBox="0 0 860 260" role="img" aria-label="Equity share of hybrid categories"></svg>
+</figure>
+</div>
+<div class="col">
+  <h3>Index funds, ETFs and the rest</h3>
+  <div class="cards">
+    <div class="card hl"><span class="tag">Index fund</span>Copies the Sensex or Nifty 50. No manager risk, costs can be under 0.2%. The book’s favourite starting point.</div>
+    <div class="card"><span class="tag">ETF</span>An index fund that trades on the exchange. Needs a demat account and a buyer when you sell. Prefer the index fund.</div>
+    <div class="card"><span class="tag">Fund of funds</span>A fund holding other funds. You pay both layers of cost: check the total.</div>
+    <div class="card warn"><span class="tag">Overseas</span>Risk level 7, off the top of the Risk-o-Meter. Only for large, experienced portfolios.</div>
+  </div>
+  <div class="checks" data-ch="4"><div class="k">You’re on track if</div><h4>Categories checklist</h4><ul>
+    <li>You know you don’t need all 37 categories.</li>
+    <li>You hold a mix of equity and debt, chosen for short, medium and long-term needs.</li>
+    <li>You choose the category before the scheme.</li>
+    <li>You know active funds carry manager risk and index funds are the cheapest route to market returns.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 5 ================= -->
+<section class="ch" id="ch5" data-n="5" data-title="Entry and exit options">
+<div class="col">
+  <div class="chhead"><div class="chnum">5</div><div class="chkick">Chapter five</div><h2>Entry and exit options</h2></div>
+  <p class="bigidea">Check the exit door before you walk in. Then pick the plain options: open-ended, direct, growth, SIP.</p>
+  <div class="cards">
+    <div class="card warn"><span class="tag">Room one</span>Pay to enter, then you must sit through the whole film. Leave early and lose half the ticket. That is a typical endowment or money-back policy.</div>
+    <div class="card hl"><span class="tag">Room two</span>No entry or exit fee; you pay a little each hour you stay and leave whenever you like. That is an open-ended mutual fund.</div>
+  </div>
+  <h3>Direct or regular?</h3>
+  <p>Every scheme comes in two versions with the same portfolio. The regular plan is sold through an agent, bank or platform and carries their trail commission inside the yearly cost. The direct plan is bought from the fund house and is cheaper by roughly 0.25 to 1 percentage point a year.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>What a cost gap does over decades</figcaption>
+  <div class="sub">The same fund, the same portfolio: one copy grows 1 point a year slower because of commission. Move along the chart to compare.</div>
+  <svg id="direct" viewBox="0 0 860 260" role="img" aria-label="5 lakh at 8 percent grows to about 50 lakh in 30 years; at 7 percent to about 38 lakh"></svg>
+</figure>
+</div>
+<div class="col">
+  <div class="calc" id="calc-direct">
+    <div class="t">Your own direct vs regular gap</div>
+    <div class="row">
+      <label>Amount invested (₹)<input type="number" id="dr-amt" value="500000" step="50000"></label>
+      <label>Years<input type="number" id="dr-yrs" value="30" min="1" max="50"></label>
+      <label>Return in the direct plan (% a year)<input type="number" id="dr-r" value="8" step="0.5"></label>
+      <label>Cost gap (% a year)<input type="number" id="dr-gap" value="1" step="0.25"></label>
+    </div>
+    <div class="out" id="dr-out"></div>
+  </div>
+  <div class="callout"><b>Direct isn’t always right.</b> A good distributor who builds and looks after your portfolio, nominations and tax papers can be worth the regular plan’s cost. Always go direct if you hold only a broad index fund, or if your bank does nothing for you.</div>
+  <h3>Growth or IDCW?</h3>
+  <p>In the <b>growth</b> option gains stay in the fund and the NAV rises. In <b>IDCW</b> (income distribution cum capital withdrawal, called “dividend” until 2021) the fund pays out part of the gains, the NAV drops by that amount, and the payout can even come from your own capital. The name was changed after some sellers promised “1% a month”. Pick growth. For a regular income, use growth plus an SWP.</p>
+  <h3>SIP: a route, not a destination</h3>
+  <p>Saying “I invest in SIPs” is like saying “I eat atta”: the SIP is the route, the fund is the destination. A fixed monthly amount buys more units when prices fall, fewer when they rise, and takes the “is this a good time?” decision out of your hands.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>₹50,000 a month through a bumpy year</figcaption>
+  <div class="sub">The book’s 2020 example: the same amount buys more units when the NAV falls. Bars show units bought; the line shows the NAV.</div>
+  <svg id="sip" viewBox="0 0 860 260" role="img" aria-label="Units bought rise when the NAV falls"></svg>
+</figure>
+</div>
+<div class="col">
+  <h3>Have a lump sum? Use an STP</h3>
+  <p>An uncle who ignores the market for years gets an itch every time it hits a record, throws in a big sum, then sells in panic when it dips. A <b>systematic transfer plan</b> parks the lump sum in a liquid fund and feeds a fixed amount into the equity fund each month.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>₹7 lakh invested just before the March 2020 crash</figcaption>
+  <div class="sub">Where it stood after about a year, by approach (the book’s rounded figures). Hover a bar.</div>
+  <svg id="stp" viewBox="0 0 860 190" role="img" aria-label="Sold in panic 5 lakh, held 7.5 lakh, spread over 12 months 8.3 lakh"></svg>
+</figure>
+</div>
+<div class="col">
+  <div class="rule"><div class="ico">1</div><div><b>Same fund house.</b> Switches only work between schemes of one fund house, so pick the liquid fund (growth, direct, no exit load) from the same house as your equity fund.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Spread it over 6–12 months.</b> Use it for bonuses, sale proceeds, inheritances and refunds.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Each switch is a sale for tax.</b> Keep it simple; skip trigger-based STPs until you are experienced.</div></div>
+  <h3>Getting money out: SWP</h3>
+  <p>A <b>systematic withdrawal plan</b> sells units to pay you a set amount each month, like a pay cheque in retirement. The one rule: withdraw more slowly than the fund grows, or the units run out.</p>
+  <div class="calc" id="calc-swp">
+    <div class="t">How long would an SWP last?</div>
+    <div class="row">
+      <label>Corpus (₹)<input type="number" id="sw-c" value="5000000" step="100000"></label>
+      <label>Monthly withdrawal (₹)<input type="number" id="sw-w" value="30000" step="1000"></label>
+      <label>Fund growth (% a year)<input type="number" id="sw-r" value="8" step="0.5"></label>
+    </div>
+    <div class="out" id="sw-out"></div>
+    <div class="note">A steady-growth sketch only. Real funds rise and fall, and a crash early on shortens the life of an SWP. Ignores tax and exit loads.</div>
+  </div>
+  <div class="checks" data-ch="5"><div class="k">You’re on track if</div><h4>Entry and exit checklist</h4><ul>
+    <li>You use open-ended funds unless a lock-in has a clear purpose.</li>
+    <li>You hold the growth option, not IDCW.</li>
+    <li>You use an SWP rather than IDCW for regular income.</li>
+    <li>You know the direct plan saves the trail commission.</li>
+    <li>You use SIPs to match investing to your saving rhythm, and an STP for lump sums.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 6 ================= -->
+<section class="ch" id="ch6" data-n="6" data-title="Costs, returns and benchmarks">
+<div class="col">
+  <div class="chhead"><div class="chnum">6</div><div class="chkick">Chapter six</div><h2>Costs, returns and benchmarks</h2></div>
+  <p class="bigidea">Inflation, tax and product costs attack your money from three sides. Tax you can see; the other two are silent.</p>
+  <div class="cards">
+    <div class="card hl"><span class="big">0.005%</span>All it costs to get in: a stamp duty. No commission has come out of your money since 2009.</div>
+    <div class="card"><span class="big">~1%</span>Typical exit load if you leave an equity fund within a year. Liquid and ultra-short funds usually have none.</div>
+    <div class="card warn"><span class="big">35–42%</span>What a traditional insurance plan can take from the first year’s premium, for comparison.</div>
+  </div>
+  <h3>The yearly cost: expense ratio</h3>
+  <p>The expense ratio covers the manager, the office, the registrar, the agent’s trail commission and the fund house’s profit. It comes out of the NAV a little every day. SEBI caps it on a sliding scale, because managing ₹50,000 crore doesn’t cost a hundred times more than managing ₹500 crore.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>The cap on equity fund costs falls as a fund grows</figcaption>
+  <div class="sub">Maximum yearly cost charged on each slice of a regular equity plan (debt funds: 0.25 points lower). From the 2019 rules described in the book. Hover a bar.</div>
+  <svg id="ter" viewBox="0 0 860 280" role="img" aria-label="Expense ratio caps by fund size from 2.25 percent down to 1.05 percent"></svg>
+</figure>
+</div>
+<div class="col">
+  <div class="calc" id="calc-ter">
+    <div class="t">Blended cap for a fund of any size</div>
+    <div class="row">
+      <label>Fund size (₹ crore)<input type="number" id="te-aum" value="2000" step="500"></label>
+      <label>Type<select id="te-type"><option value="eq">Equity</option><option value="debt">Debt</option></select></label>
+    </div>
+    <div class="out" id="te-out"></div>
+    <div class="note">Worked from the slab rules. The book’s checks: ₹2,000 crore → 1.91%, ₹60,000 crore → 1.29%.</div>
+  </div>
+  <div class="callout dated">Cost caps are from the 2019 SEBI rules as described in 2023. SEBI has kept reviewing costs and commissions, so check the current limits.</div>
+  <div class="callout"><b>Make active funds earn it.</b> A good index fund costs a fraction of an active fund. If an active fund can’t clearly beat its benchmark after costs, use the index fund.</div>
+  <h3>NAV: why ₹10 is not cheaper</h3>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Two funds holding the same shares, after a 10% rise</figcaption>
+  <div class="sub">A low NAV is not a bargain; the percentage gain is identical.</div>
+  <svg id="nav" viewBox="0 0 860 150" role="img" aria-label="NAV 10 becomes 11 and NAV 450 becomes 495: both gain 10 percent"></svg>
+</figure>
+</div>
+<div class="col">
+  <h3>Returns need a yardstick</h3>
+  <p>“₹1 lakh became ₹5 lakh” hides how long it took. Always turn it into a yearly compounded rate (CAGR).</p>
+  <div class="calc" id="calc-cagr">
+    <div class="t">Turn a “became” story into a yearly rate</div>
+    <div class="row">
+      <label>Started at (₹)<input type="number" id="cg-a" value="3000000" step="100000"></label>
+      <label>Ended at (₹)<input type="number" id="cg-b" value="20000000" step="100000"></label>
+      <label>Years<input type="number" id="cg-y" value="30" min="1"></label>
+    </div>
+    <div class="out" id="cg-out"></div>
+  </div>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>A return looks good until you see the benchmark</figcaption>
+  <div class="sub">The book’s example of an active large-cap fund in April 2023: 3-year yearly returns. It also charged about 2.5% a year.</div>
+  <svg id="bench" viewBox="0 0 860 170" role="img" aria-label="Fund 19 percent, category average 22.3 percent, benchmark 26 percent"></svg>
+</figure>
+</div>
+<div class="col">
+  <ul class="tight">
+    <li><b>Trailing returns</b> (1, 3, 5, 10 years to today) show consistency but hide the bumps in between.</li>
+    <li><b>Rolling returns</b> show the best and worst result for someone who started on any day.</li>
+    <li>Since 2018 benchmarks must include dividends (<b>total return index</b>), and since 2022 SEBI fixes the benchmark for each category.</li>
+    <li>Quick test: compare a fund with the Sensex or Nifty 50, its category benchmark and its category average.</li>
+  </ul>
+  <div class="checks" data-ch="6"><div class="k">You’re on track if</div><h4>Costs and returns checklist</h4><ul>
+    <li>You know the only entry cost is a tiny stamp duty.</li>
+    <li>You know expense ratios are capped and most funds charge below the cap.</li>
+    <li>You know index funds cost very little and equity costs more than debt.</li>
+    <li>You know a NAV of 10 is not cheaper than a NAV of 250.</li>
+    <li>You judge every return against a benchmark.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 7 ================= -->
+<section class="ch" id="ch7" data-n="7" data-title="Risk">
+<div class="col">
+  <div class="chhead"><div class="chnum">7</div><div class="chkick">Chapter seven</div><h2>Risk</h2></div>
+  <p class="bigidea">If it looks too good to be true, it is. You can’t avoid risk, so learn its faces and take the kind that is paid.</p>
+  <p>We fly, eat street food and marry despite the risks; we just do basic checks first. Investing is the same. A “guarantee” also has a price: a return so low it may not beat inflation and tax.</p>
+  <div class="cards">
+    <div class="card"><span class="tag">Inflation</span>Quietly shrinks what money buys. FDs often barely keep up; PF and PPF have stayed ahead.</div>
+    <div class="card"><span class="tag">Market</span>Everything falls together in a crisis. Meet it with an emergency fund and a mix, not by selling.</div>
+    <div class="card"><span class="tag">Interest rate</span>Rates up, bond prices down; longer bonds fall more. Match maturity to your need.</div>
+    <div class="card warn"><span class="tag">Credit</span>A borrower may not repay. Lower-rated bonds pay more for a reason.</div>
+    <div class="card"><span class="tag">Liquidity</span>Small in open-ended funds (the fund must buy back), bigger in ETFs and property.</div>
+    <div class="card hl"><span class="tag">Fraud</span>The one risk the trust structure removes.</div>
+  </div>
+  <h3>Reading the risk numbers</h3>
+  <p>Fund pages publish these; you never calculate them. Use them only to compare funds within the same category.</p>
+  <table class="tbl">
+    <tr><th>Number</th><th>What it says</th><th>You want</th></tr>
+    <tr><td>Standard deviation</td><td>How widely returns swing around their average</td><td>Low</td></tr>
+    <tr><td>Beta</td><td>How much the fund moves when the benchmark moves 1%</td><td>Below 1 (exactly 1 = paying for an index)</td></tr>
+    <tr><td>Sharpe ratio</td><td>Extra return per unit of swing</td><td>High</td></tr>
+    <tr><td>Sortino ratio</td><td>Like Sharpe, but counts only falls</td><td>High</td></tr>
+    <tr><td>Alpha</td><td>Return above the benchmark for the risk taken</td><td>High</td></tr>
+  </table>
+  <h3>The Risk-o-Meter</h3>
+  <p>Since January 2021 every fund shows a SEBI Risk-o-Meter with six levels, plus level 7 for overseas funds. It is based on what the fund actually holds, checked every month, and fund houses must report how often it changed in the year. Debt-fund shocks in 2015 and 2020 showed why it was needed.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Which Risk-o-Meter levels suit your money</figcaption>
+  <div class="sub">Pick when you need the money. Green levels suit that job; grey ones don’t.</div>
+  <div class="calc" style="margin:6px 0 4px;border:0;padding:0"><div class="row" style="margin:0 0 6px"><label>I need the money in<select id="rm-h"><option value="0">less than 3 years</option><option value="1">3 to 7 years</option><option value="2">more than 7 years</option></select></label></div></div>
+  <svg id="gauge" viewBox="0 0 860 250" role="img" aria-label="Risk-o-Meter with six levels and the levels that suit your time frame"></svg>
+</figure>
+</div>
+<div class="col">
+  <div class="callout"><b>Debt is where the meter earns its keep.</b> All equity funds read high or very high. For debt, choose levels 1–2, check the reading about four times a year, and prefer funds whose reading didn’t change.</div>
+  <div class="checks" data-ch="7"><div class="k">You’re on track if</div><h4>Risk checklist</h4><ul>
+    <li>You know debt funds are not risk-free, and longer debt funds carry more risk.</li>
+    <li>You know equity categories differ in risk, and small-caps are much riskier than large-caps.</li>
+    <li>You see a Sensex or Nifty 50 index fund as one of the least risky ways to build long-term wealth.</li>
+    <li>You check the Risk-o-Meter of your debt funds over time.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 8 ================= -->
+<section class="ch" id="ch8" data-n="8" data-title="Taxes">
+<div class="col">
+  <div class="chhead"><div class="chnum">8</div><div class="chkick">Chapter eight</div><h2>Taxes</h2></div>
+  <p class="bigidea">Pay your taxes, using every legal route to pay less. Tax-paid wealth lets you sleep at night.</p>
+  <p>The book’s most useful tax idea is a distinction many people miss: an asset gives you <b>income</b> (interest, rent, dividend) and <b>profit</b> (capital gain when you sell for more than you paid). They are taxed differently.</p>
+  <div class="cards">
+    <div class="card"><span class="tag">Income</span>Interest, rent, dividends, IDCW payouts. Usually added to your salary and taxed at your slab rate.</div>
+    <div class="card hl"><span class="tag">Profit</span>Capital gains. Taxed by asset type and how long you held it: short-term or long-term.</div>
+  </div>
+  <div class="callout dated">The book’s rates are from 2023 (equity funds: 15% short-term, 10% long-term above ₹1 lakh). The July 2024 budget changed them to 20% short-term and 12.5% long-term above ₹1.25 lakh, removed indexation for most assets, and changed rules for gold and some other funds. Gains on debt funds bought from April 2023 are taxed at your slab rate. Check current rules before acting.</div>
+  <h3>What lasts, whatever the rates</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Growth + SWP beats IDCW</b> for most people: gains are usually taxed less than payouts at your slab rate.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>PF and PPF are tax-free three times:</b> going in, while growing and coming out. A strong core for long-term debt.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Rebalancing by selling is a taxable sale.</b> Where you can, steer new money to the side that is short instead.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Don’t take property money in cash.</b> In the book’s family story the fund portfolio earned back the tax paid within two years.</div></div>
+  <div class="calc" id="calc-80c">
+    <div class="t">What an 80C deduction saves (old tax regime)</div>
+    <div class="row">
+      <label>Amount invested under 80C (₹)<input type="number" id="tx-amt" value="150000" step="10000"></label>
+      <label>Your top tax rate<select id="tx-rate"><option value="5.2">5% (+cess)</option><option value="20.8">20% (+cess)</option><option value="31.2" selected>30% (+cess)</option></select></label>
+    </div>
+    <div class="out" id="tx-out"></div>
+    <div class="note">The limit was ₹1.5 lakh in 2023. The new tax regime, now the default, gives no 80C deduction.</div>
+  </div>
+  <div class="checks" data-ch="8"><div class="k">You’re on track if</div><h4>Tax checklist</h4><ul>
+    <li>You know income from an asset is not the same as profit.</li>
+    <li>You know income is usually taxed at your slab rate, and profit rates vary by asset and holding period.</li>
+    <li>You use an SWP rather than IDCW for income.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 9 ================= -->
+<section class="ch" id="ch9" data-n="9" data-title="Reducing choice">
+<div class="col">
+  <div class="chhead"><div class="chnum">9</div><div class="chkick">Chapter nine</div><h2>Reducing choice</h2></div>
+  <p class="bigidea">Make an “I don’t want” list first. Sort your needs by distance, and let distance, not return, pick the category.</p>
+  <p>The closer a need is, the safer and more boring its fund should be, and you should be happy with a lower return. The book trims 37 categories to about a dozen.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>The shortlist, by when you need the money</figcaption>
+  <div class="sub">Hover a block for how the book uses it.</div>
+  <svg id="boxes" viewBox="0 0 860 300" role="img" aria-label="Short-term debt funds within 3 years, banking and PSU and conservative hybrid for 3 to 7 years, equity funds beyond 7"></svg>
+</figure>
+</div>
+<div class="col">
+  <div class="rule"><div class="ico">↘</div><div><b>Keep short-term money simple.</b> Don’t try to match every month to a debt category. Redeem a liquid fund about a week before you need it and a money-market fund about a month before.</div></div>
+  <div class="rule"><div class="ico">◷</div><div><b>Goals with a fixed date</b> can use a target maturity fund whose maturity matches, though its expected yield isn’t published to ordinary investors.</div></div>
+  <div class="rule"><div class="ico">＋</div><div><b>Overestimate what a goal will cost</b> and underestimate how far away it is.</div></div>
+  <div class="checks" data-ch="9"><div class="k">You’re on track if</div><h4>Shortlist checklist</h4><ul>
+    <li>You work from a short, manageable list of categories.</li>
+    <li>Short-term money is in liquid, money-market and banking and PSU funds (or FDs).</li>
+    <li>Medium-term money is in banking and PSU and conservative hybrid funds.</li>
+    <li>Long-term money is mostly in equity, led by an index fund.</li>
+    <li>You haven’t let the perfect list stop you from starting.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 10 ================= -->
+<section class="ch" id="ch10" data-n="10" data-title="Choosing schemes">
+<div class="col">
+  <div class="chhead"><div class="chnum">10</div><div class="chkick">Chapter ten</div><h2>Choosing schemes</h2></div>
+  <p class="bigidea">Choose slowly, once. Reward a fund that stays near the top for 20 years over one that topped the charts last year.</p>
+  <p>The author does hours of work at the start, then reviews once a year with her husband. She almost never holds the top fund, rarely worries, and the money is always there when needed. Here is her process, which works without spreadsheet wizardry.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Narrowing one equity category, step by step</figcaption>
+  <div class="sub">An illustration of how the list shrinks at each step; real counts depend on the category and the year. Hover a step.</div>
+  <svg id="steps" viewBox="0 0 860 270" role="img" aria-label="From about 30 schemes to 12 rated, 7 consistent, 4 strong on risk and cost, then 1 or 2 chosen"></svg>
+</figure>
+<figure>
+  <figcaption>What “consistent” looks like</figcaption>
+  <div class="sub">An illustration, not real funds: each square is a time period, coloured by the fund’s quartile in its category. Keep funds in the top two quartiles in at least 3 of 5 periods.</div>
+  <svg id="quart" viewBox="0 0 860 250" role="img" aria-label="Illustration of fund quartile rankings across time periods"></svg>
+</figure>
+</div>
+<div class="col">
+  <h3>Debt funds: a different test</h3>
+  <p>Among good money-market funds returns differ by a few hundredths of a percent, so don’t choose on return. Look for top-half returns in every period, a low Risk-o-Meter reading that <em>didn’t change</em> in the year, a fund house that actually publishes those changes, and a sensible cost.</p>
+  <div class="callout"><b>“I’m unlucky: I buy and it falls.”</b> Your purchase doesn’t move a fund. A fund with a ten-year record won’t collapse because of one bad year; give it time, and check for a manager change before acting.</div>
+  <div class="checks" data-ch="10"><div class="k">You’re on track if</div><h4>Scheme checklist</h4><ul>
+    <li>You value consistency over last year’s return.</li>
+    <li>Your chosen fund stays in the top quartiles most of the time.</li>
+    <li>It does well on risk and cost compared with the others you shortlisted.</li>
+    <li>You check the Risk-o-Meter of every debt scheme.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 11 ================= -->
+<section class="ch" id="ch11" data-n="11" data-title="Index investing">
+<div class="col">
+  <div class="chhead"><div class="chnum">11</div><div class="chkick">Chapter eleven</div><h2>Index investing</h2></div>
+  <p class="bigidea">The easiest road is still a road. Fill it, shut it, forget it, after one careful choice.</p>
+  <p>An index fund gives you the market’s return, no more, with no manager to watch. The Sensex and Nifty 50 have long histories and returned about 14% a year over 30 years. Even so, there are dozens of index funds, so the book filters them.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Five filters, from 185 passive funds to a handful</figcaption>
+  <div class="sub">The counts in the book’s 2023 example (data from Value Research and AMFI). Hover a bar.</div>
+  <svg id="idx" viewBox="0 0 860 240" role="img" aria-label="185 passive funds, 23 index funds on Sensex or Nifty 50, 10 with at least 500 crore, 6 with tracking error at or below 0.1 percent"></svg>
+</figure>
+</div>
+<div class="col">
+  <div class="rule"><div class="ico">1</div><div><b>Index fund, not ETF.</b> The fund house must buy back your units; an ETF needs a buyer on the exchange.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Sensex or Nifty 50 only.</b> Narrow “smart” indices hide a manager’s style inside a passive wrapper.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Big enough:</b> at least ₹500 crore. Tiny old index funds tend to be neglected.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Low expense ratio.</b> The cheapest isn’t automatically best; check the next step too.</div></div>
+  <div class="rule"><div class="ico">5</div><div><b>Low tracking error</b> (how far it strays from its index, published by AMFI): 0.1% or less.</div></div>
+  <div class="callout"><b>Choose once.</b> Switching index funds later is a sale that can trigger capital gains tax.</div>
+  <div class="checks" data-ch="11"><div class="k">You’re on track if</div><h4>Index fund checklist</h4><ul>
+    <li>Your core equity is a Sensex or Nifty 50 index fund.</li>
+    <li>You expect the market’s average return, nothing more.</li>
+    <li>You stay away from indices you don’t understand.</li>
+    <li>Your index fund is low on cost and on tracking error.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 12 ================= -->
+<section class="ch" id="ch12" data-n="12" data-title="Portfolios">
+<div class="col">
+  <div class="chhead"><div class="chnum">12</div><div class="chkick">Chapter twelve</div><h2>Portfolios</h2></div>
+  <p class="bigidea">The only thing you truly control is your asset allocation. Debt is the life jacket you never take off.</p>
+  <p>“100 minus your age” in equity is one rough guide. The book adds a second way: let the distance to each goal set its equity share.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Equity share by how far away the goal is</figcaption>
+  <div class="sub">The book’s sliding scale. Move along the line to read it.</div>
+  <svg id="glide" viewBox="0 0 860 250" role="img" aria-label="No equity within 3 years, 10 to 50 percent between 3 and 7 years, 50 to 100 percent between 7 and 10 years, all equity beyond 10"></svg>
+</figure>
+<figure>
+  <figcaption>Five model portfolios: the equity part</figcaption>
+  <div class="sub">From the shallow end to the deep end of the pool. Every level keeps PF and PPF as long-term debt; levels 1–2 keep near-term money in FDs. Hover a segment.</div>
+  <svg id="levels" viewBox="0 0 860 300" role="img" aria-label="Equity mix for five portfolio levels"></svg>
+</figure>
+</div>
+<div class="col">
+  <table class="tbl">
+    <tr><th>Level</th><th>Debt side</th></tr>
+    <tr><td>1 · First timer</td><td>PF, PPF, FDs for anything within 5 years.</td></tr>
+    <tr><td>2</td><td>Money-market funds (up to 2 years) and banking and PSU funds (2–7 years) replace some FDs. Emergency fund stays in an FD.</td></tr>
+    <tr><td>3</td><td>As level 2, plus liquid funds for money needed within 6 months.</td></tr>
+    <tr><td>4–5</td><td>As level 3; watch the Risk-o-Meter of every debt fund.</td></tr>
+  </table>
+  <div class="callout">Level 4 has other shapes too: 40% index with 60% in two multi-cap funds, or 25% each in index, large-and-mid, mid and small. Level 5 is for portfolios of about ₹1 crore or more in funds: overseas funds start at 10% of equity.</div>
+  <h3>Hygiene</h3>
+  <div class="rule"><div class="ico">#</div><div><b>Few schemes.</b> One at level 1, no more than 6–10 at level 5. Twenty-five schemes is an expensive index.</div></div>
+  <div class="rule"><div class="ico">⚖</div><div><b>Rebalance</b> when your life changes or markets push you off your mix (say 70:30 drifting to 80:20). If it is only slightly off, steer new money instead of selling.</div></div>
+  <div class="rule"><div class="ico w">✕</div><div><b>There is no “good time” for a category.</b> Small-caps topped 2014, were worst by 2016, topped 2017. Hold all your chosen categories all the time.</div></div>
+  <div class="rule"><div class="ico">?</div><div><b>Know your whole portfolio’s yearly return.</b> It is the answer to anyone boasting about a hot fund.</div></div>
+  <div class="calc" id="calc-bonus">
+    <div class="t">Where does a bonus go?</div>
+    <div class="row">
+      <label>Amount (₹)<input type="number" id="bn-amt" value="600000" step="50000"></label>
+      <label>Your mix<select id="bn-mix"><option value="50,25,25">50 index · 25 mid · 25 small</option><option value="50,25,25,h">50 index · 25 aggressive hybrid · 25 large &amp; mid</option><option value="40,30,30,m">40 index · 30 multi-cap A · 30 multi-cap B</option><option value="100">100 index</option></select></label>
+    </div>
+    <div class="out" id="bn-out"></div>
+    <div class="note">Add to the funds you already have, in your chosen proportions. Don’t buy new schemes.</div>
+  </div>
+  <div class="checks" data-ch="12"><div class="k">You’re on track if</div><h4>Portfolio checklist</h4><ul>
+    <li>You have an overall equity-debt allocation.</li>
+    <li>You picked categories first, then funds.</li>
+    <li>You stay with the portfolio instead of chasing winners.</li>
+    <li>You rebalance when your allocation or your life changes.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 13 ================= -->
+<section class="ch" id="ch13" data-n="13" data-title="How to buy">
+<div class="col">
+  <div class="chhead"><div class="chnum">13</div><div class="chkick">Chapter thirteen</div><h2>How to buy</h2></div>
+  <p class="bigidea">Plan slowly; execute in a minute. Build the pipes once so investing, switching and redeeming take no effort.</p>
+  <p>You need four things: a bank account (your Invest-it account), PAN, Aadhaar and a completed KYC (know your customer) check, which is done once for all fund houses. Then choose a route.</p>
+  <table class="tbl">
+    <tr><th>Route</th><th>How you pay</th><th>Suits</th></tr>
+    <tr><td>Do it yourself</td><td>Direct plans; usually no fee on a platform</td><td>People who will also do the upkeep: reviews, rebalancing, nominations, tax statements</td></tr>
+    <tr><td>Distributor</td><td>Regular plans; trail commission inside the cost</td><td>Busy people who want the portfolio built and looked after</td></tr>
+    <tr><td>Registered adviser</td><td>A fee (prefer flat to a % of assets), direct plans</td><td>Larger portfolios; still few advisers in India</td></tr>
+  </table>
+  <div class="rule"><div class="ico">1</div><div><b>One platform for everything.</b> Pick one that offers every fund house and SIP, STP and SWP, and link your Invest-it account. MF Utility is run by the industry itself.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Look inside ready-made app baskets.</b> The author found a credit-risk fund in one “safe” bundle.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Banks</b> tend to sell regular plans, give little service and leave customers with too many schemes.</div></div>
+  <div class="rule"><div class="ico">♥</div><div><b>Choose a distributor like a dentist:</b> by recommendation, and someone who respects your lifestyle. Don’t take their portfolio and buy it yourself elsewhere; active portfolios need ongoing care.</div></div>
+  <div class="checks" data-ch="13"><div class="k">You’re on track if</div><h4>Setup checklist</h4><ul>
+    <li>Your bank accounts are linked to PAN and Aadhaar and you are comfortable banking online.</li>
+    <li>Your KYC is done.</li>
+    <li>You have chosen one platform and linked your Invest-it account to it.</li>
+    <li>You have decided between doing it yourself, a distributor and an adviser.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= CH 14 ================= -->
+<section class="ch" id="ch14" data-n="14" data-title="Funds in my money box">
+<div class="wide">
+  <div class="chhead"><div class="chnum">14</div><div class="chkick">Chapter fourteen</div><h2>Funds in my money box</h2></div>
+</div>
+<div class="col">
+  <p class="bigidea">A place for everything, and everything in its place. Funds can fill almost every cell, except health cover, life cover and your home.</p>
+</div>
+<div class="wide">
+  <div class="boxgrid">
+    <div class="cell p"><span class="i">1 · Cash flow</span><b>Liquid fund</b>can become your Invest-it “account”: low risk, unchanged meter</div>
+    <div class="cell s"><span class="i">2 · Emergency</span><b>FD + money market + banking &amp; PSU</b>3–6 months in a big-bank FD, the rest in funds</div>
+    <div class="cell s"><span class="i">3 · Health</span><b>A family floater</b>No cover possible? ₹15–25 L in a conservative hybrid</div>
+    <div class="cell s"><span class="i">4 · Life</span><b>Term plan only</b>No cover possible? Build your work-optional corpus fast</div>
+    <div class="cell g"><span class="i">5 · Almost There</span><b>Liquid · money market · banking &amp; PSU</b>by months to go</div>
+    <div class="cell g"><span class="i">6 · In Some Time</span><b>Banking &amp; PSU · conservative hybrid</b>risk rising towards 7 years</div>
+    <div class="cell g"><span class="i">7 · Far Away</span><b>Your level 1–5 equity mix</b>index-led</div>
+    <div class="cell g"><span class="i">8 · Retirement</span><b>EPF + PPF core, then equity</b>safer mix as you near retirement</div>
+    <div class="cell g"><span class="i">9 · Gold</span><b>Gold fund or gold bonds</b>no more than 10%</div>
+    <div class="cell g"><span class="i">10 · Real estate</span><b>One roof</b>REITs only later</div>
+    <div class="cell p span2"><span class="i">11 · Estate</span><b>Nominations, a will, heirs who know</b>on every account, fund and locker</div>
+  </div>
+  <div class="legendrow"><span style="--c:var(--accent-soft)">Flow and finish</span><span style="--c:var(--warm-soft)">Safety nets</span><span style="--c:var(--good-soft)">Investments</span></div>
+</div>
+<div class="col">
+  <div class="cards">
+    <div class="card"><span class="big">6 mo – 2 yrs</span>Emergency fund: 6 months with no dependants, up to 2 years with several dependants or in your 50s.</div>
+    <div class="card"><span class="big">18× · 26× · 35×</span>Retirement corpus as a multiple of yearly spending at 60: use it up, leave some, leave it all.</div>
+    <div class="card"><span class="big">3× · 6× · 8×</span>Or: retirement savings as a multiple of yearly income by 40, 50 and 60.</div>
+  </div>
+  <div class="callout"><b>Plan never to stop working.</b> You can quit a job without quitting work: it keeps you useful and keeps fresh income coming. And don’t retire somewhere far from family and friends; that is when you need them most.</div>
+  <div class="callout dated">New sovereign gold bond issues were stopped in 2024; existing bonds still trade. The book’s point about NPS (40% of the corpus must buy an annuity) reflects 2023 rules; check whether they have changed.</div>
+  <div class="checks" data-ch="14"><div class="k">You’re on track if</div><h4>Money box checklist</h4><ul>
+    <li>Each cell of your box is filled with a product made for that job.</li>
+    <li>No cell holds more than two schemes for each purpose.</li>
+    <li>You re-check every product once a year.</li>
+    <li>One bad year alone doesn’t make you drop a consistent fund.</li>
+    <li>Your box doesn’t churn much; if it does, something needs fixing.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= APPENDIX ================= -->
+<section class="ch" id="appx" data-n="A" data-title="Words and stories">
+<div class="col">
+  <div class="chhead"><div class="chnum">A</div><div class="chkick">Appendices</div><h2>Words and stories</h2></div>
+  <p class="bigidea">Simple is underrated. Keeping it simple takes discipline, knowledge and patience.</p>
+  <h3>Four families</h3>
+  <div class="cards">
+    <div class="card"><span class="tag">The freelancer, 28</span>Irregular income. Add a fourth, business account to the three. Keep 3 months of costs in a liquid fund plus a 2-year emergency fund, then invest. Hire a good tax planner.</div>
+    <div class="card"><span class="tag">The pensioned uncle, 75</span>Leaving it all to a young niece. Age alone needn’t mean no equity: keep a generous medical buffer in a conservative hybrid fund and grow the rest for her. Nominee, will, and tell her.</div>
+    <div class="card"><span class="tag">Going solo, 35</span>Busy running a business. Deciding to get help is half the job. Find a distributor or adviser by recommendation; with an adviser, pay a flat fee and hold direct plans.</div>
+    <div class="card"><span class="tag">The first job, 25</span>Set up three accounts, watch spending for 6 months, build 6 months in a money-market fund, then split savings across short, medium and long-term.</div>
+  </div>
+  <h3>Mutual fund words</h3>
+  <table class="tbl" id="gloss">
+    <tr><td>AMC · AUM</td><td>The fund company, and how much money it manages.</td></tr>
+    <tr><td>NAV</td><td>Price of one unit, after costs. Published every day.</td></tr>
+    <tr><td>Expense ratio</td><td>Yearly cost as a share of your money; capped by SEBI.</td></tr>
+    <tr><td>Load</td><td>A commission taken from your money on entry or exit. India has had no entry load since 2009.</td></tr>
+    <tr><td>Duration</td><td>How much a bond fund’s price moves for a 1% change in interest rates. A duration of 2 means about a 2% move the opposite way.</td></tr>
+    <tr><td>Average maturity</td><td>Weighted average time until a fund’s bonds pay back.</td></tr>
+    <tr><td>Credit risk</td><td>The chance a borrower doesn’t repay; zero for the Indian government.</td></tr>
+    <tr><td>G-secs</td><td>Government of India bonds: no credit risk, but interest-rate risk.</td></tr>
+    <tr><td>Tracking error</td><td>How far an index fund strays from its index.</td></tr>
+    <tr><td>Quartile</td><td>A quarter of a ranked list; top quartile is the best 25%.</td></tr>
+    <tr><td>Real return</td><td>Return after inflation.</td></tr>
+    <tr><td>Registrar</td><td>CAMS or KFintech: keeps the records of your units, bank details and nominees.</td></tr>
+    <tr><td>Trust</td><td>The body that holds investors’ money so no one can run off with it.</td></tr>
+  </table>
+</div>
+</section>
+
+<footer>
+  <p>An unofficial reading companion to <i>Let’s Talk Mutual Funds</i> by Monika Halan (HarperCollins India, 2023), written for the Roots app in our own words. Figures are from the 2023 edition unless marked; tax rates, cost limits and product rules change, so check current rules. Charts marked as illustrations are not real fund data. No fund is named or recommended. This is general education, not personal financial advice; for decisions about your money, talk to a SEBI-registered adviser or a CA.</p>
+</footer>
+</main>
+</div>
+
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const NS = 'http://www.w3.org/2000/svg';
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const store = { get(k, d){ try{ const v = localStorage.getItem('ltmf.'+k); return v==null?d:JSON.parse(v) }catch(e){ return d } }, set(k, v){ try{ localStorage.setItem('ltmf.'+k, JSON.stringify(v)) }catch(e){} } };
+
+/* Indian money format */
+const inr = n => {
+  if (!isFinite(n)) return '—';
+  const a = Math.abs(n), s = n < 0 ? '−' : '';
+  if (a >= 1e7) return s + '₹' + (a/1e7).toLocaleString('en-IN',{maximumFractionDigits: a>=1e9?0:2}) + ' Cr';
+  if (a >= 1e5) return s + '₹' + (a/1e5).toLocaleString('en-IN',{maximumFractionDigits:1}) + ' L';
+  return s + '₹' + Math.round(a).toLocaleString('en-IN');
+};
+const num = id => Math.max(0, parseFloat($(id).value) || 0);
+const pct = (v, d = 2) => (+v).toFixed(d).replace(/\.?0+$/, '') + '%';
+
+/* ---------- theme, font size ---------- */
+const root = document.documentElement;
+const applyTheme = t => { if (t) root.setAttribute('data-theme', t); else root.removeAttribute('data-theme'); $('#themebtn').textContent = isDark() ? 'Light' : 'Dark'; drawAll(); };
+const isDark = () => root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+$('#themebtn').onclick = () => { const t = isDark() ? 'light' : 'dark'; store.set('theme', t); applyTheme(t) };
+let fs = store.get('fs', 19);
+const applyFs = () => root.style.setProperty('--fs', fs + 'px');
+$$('[data-fs]').forEach(b => b.onclick = () => { fs = Math.min(24, Math.max(15, fs + +b.dataset.fs)); store.set('fs', fs); applyFs() });
+applyFs();
+
+/* ---------- contents + scrollspy + progress ---------- */
+const secs = $$('section.ch');
+$('#toclist').innerHTML = secs.map(s => `<li><a href="#${s.id}" data-id="${s.id}"><span class="n">${s.dataset.n || '◰'}</span><span>${s.dataset.title}</span></a></li>`).join('');
+const links = $$('#toclist a');
+const spy = () => {
+  const y = scrollY + innerHeight * 0.3; let cur = secs[0].id;
+  for (const s of secs) if (s.offsetTop <= y) cur = s.id;
+  links.forEach(a => a.classList.toggle('on', a.dataset.id === cur));
+  const h = document.documentElement.scrollHeight - innerHeight;
+  $('#progress').style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+};
+addEventListener('scroll', () => { spy(); store.set('pos', scrollY) }, { passive: true });
+const pos = store.get('pos', 0); if (pos > 200 && !location.hash) setTimeout(() => scrollTo(0, pos), 60);
+
+/* ---------- checklists ---------- */
+const meter = () => { const all = $$('.checks input'), on = all.filter(i => i.checked).length; $('#meter').innerHTML = `Checklist: <b>${on}</b> of ${all.length} ticked`; };
+$$('.checks').forEach(box => {
+  const ch = box.dataset.ch;
+  box.querySelectorAll('li').forEach((li, i) => {
+    const key = `c${ch}.${i}`, txt = li.textContent;
+    li.innerHTML = `<label><input type="checkbox"><span></span></label>`;
+    li.querySelector('span').textContent = txt;
+    const cb = li.querySelector('input'); cb.checked = !!store.get(key, false);
+    cb.onchange = () => { store.set(key, cb.checked); score(); meter(); };
+  });
+  const sc = document.createElement('div'); sc.className = 'score'; box.appendChild(sc);
+  const score = () => { const a = box.querySelectorAll('input'), n = [...a].filter(i => i.checked).length; sc.textContent = n === a.length ? 'All done for this chapter.' : `${n} of ${a.length} done`; };
+  score();
+});
+meter();
+
+/* ---------- tooltip ---------- */
+const tip = $('#tip');
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.innerHTML = t.getAttribute('data-tip'); tip.style.opacity = 1;
+  const r = tip.getBoundingClientRect();
+  tip.style.left = Math.min(innerWidth - r.width - 12, e.clientX + 14) + 'px';
+  tip.style.top = Math.max(8, e.clientY - r.height - 12) + 'px';
+});
+
+/* ---------- tiny SVG helpers ---------- */
+const el = (tag, at, parent, text) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (text != null) n.textContent = text; if (parent) parent.appendChild(n); return n; };
+const clear = s => { while (s.firstChild) s.removeChild(s.firstChild); return s; };
+const hbar = (g, x, y, w, h, fill, r = 4) => { w = Math.max(w, 0.1); r = Math.min(r, w, h/2); el('path', { d: `M${x} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${x}Z`, fill }, g); };
+const vbar = (g, x, y0, w, h, fill, r = 4) => { h = Math.max(h, 0.1); r = Math.min(r, h, w/2); const y = y0 - h; el('path', { d: `M${x} ${y0}V${y+r}Q${x} ${y} ${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y0}Z`, fill }, g); };
+const T = (s, x, y, txt, o = {}) => el('text', Object.assign({ x, y, 'font-size': 13, fill: css('--ink2') }, o), s, txt);
+const darkText = c => c === '--series-4' || c === '--series-3' || c === '--series-5';
+
+/* Map: 37 categories */
+function drawCats(){
+  const s = clear($('#cats')), X = 20, W = 820, y = 14, h = 36;
+  const parts = [['Equity', 11, '--series-1', 'By company size (large, mid, small) or by style; plus ELSS for tax.'], ['Debt', 16, '--series-2', 'Mostly by how long the bonds run, from overnight to 7+ years; plus credit, gilt, banking & PSU.'], ['Hybrid', 6, '--series-3', 'Equity and debt in set proportions.'], ['Solution', 2, '--series-4', 'Retirement and children’s funds, 5-year lock-in.'], ['Other', 2, '--series-5', 'Index funds and ETFs; fund of funds.']];
+  let x = X;
+  parts.forEach(([n, v, c, d], i) => {
+    const w = W * v / 37 - (i < parts.length - 1 ? 2 : 0);
+    const g = el('g', { class: 'hit', 'data-tip': `<b>${n}: ${v} categories</b><br>${d}` }, s);
+    el('rect', { x, y, width: w, height: h, rx: 4, fill: css(c) }, g);
+    el('text', { x: x + w / 2, y: y + 24, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: darkText(c) ? '#1d1b18' : '#fff' }, g, v);
+    el('text', { x: x + (w < 60 ? w / 2 : 6), y: y + h + 22, 'text-anchor': w < 60 ? 'middle' : 'start', 'font-size': 13, 'font-weight': 600, fill: css('--ink') }, g, n);
+    x += W * v / 37;
+  });
+}
+
+/* Ch3: SEBI rules vs industry size */
+function drawSebi(){
+  const s = clear($('#sebi')), X = 60, W = 780, Y0 = 20, H = 170, max = 30;
+  const rows = [['2006', 3.23, 'New-fund-offer charge of 6% ended (fully by 2008)'], ['2008', 4.13, 'Close-ended funds also lose the NFO charge'], ['2009', 6.65, '2.25% entry load removed: India goes no-load'], ['2013', 8.25, 'Direct plans start (January)'], ['2018', 22.86, 'Upfront commissions banned; direct plans made cheaper'], ['2019', 26.54, 'Expense ratio caps cut for big funds']];
+  const sy = v => Y0 + H - H * v / max, bw = 72, gap = (W - bw * rows.length) / rows.length;
+  [0, 10, 20, 30].forEach(v => { el('line', { x1: X, x2: X + W, y1: sy(v), y2: sy(v), stroke: css('--grid') }, s); T(s, X - 10, sy(v) + 4, v, { 'text-anchor': 'end', 'font-size': 12, fill: css('--ink3') }); });
+  rows.forEach(([yr, v, d], i) => {
+    const x = X + gap / 2 + i * (bw + gap), g = el('g', { class: 'hit', 'data-tip': `<b>End ${yr}: ₹${v} lakh crore</b><br>${d}` }, s);
+    el('rect', { x: x - gap / 2, y: Y0, width: bw + gap, height: H, fill: 'transparent' }, g);
+    vbar(g, x, sy(0), bw, H * v / max, css('--series-1'));
+    T(g, x + bw / 2, sy(v) - 8, v.toFixed(1), { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 600, fill: css('--ink') });
+    T(g, x + bw / 2, sy(0) + 22, yr, { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: css('--ink') });
+    const lab = [['6% NFO charge', 'ends'], ['NFO charge ends', 'for all funds'], ['Entry load', 'removed'], ['Direct plans', 'start'], ['Upfront commission', 'banned'], ['Cost caps cut', 'for big funds']][i];
+    lab.forEach((l, k) => T(g, x + bw / 2, sy(0) + 40 + k * 14, l, { 'text-anchor': 'middle', 'font-size': 11.5, fill: css('--ink3') }));
+  });
+  T(s, X, 12, '₹ lakh crore', { 'font-size': 12, fill: css('--ink3') });
+}
+
+/* Ch4: market-cap buckets */
+function drawCaps(){
+  const s = clear($('#caps')), X = 20, W = 820, y = 14, h = 40;
+  const parts = [['Large-cap', 'companies ranked 1–100', 0.3, 'The 100 biggest listed companies. Steadiest equity; best owned through a Sensex or Nifty 50 index fund.'], ['Mid-cap', 'ranked 101–250', 0.3, 'Growing businesses. More ups and downs.'], ['Small-cap', 'ranked 251 onwards', 0.4, 'Thousands of smaller firms. Biggest swings; hold for a decade.']];
+  const ops = [1, .72, .45];
+  let x = X;
+  parts.forEach(([n, d, f, t], i) => {
+    const w = W * f - (i < 2 ? 2 : 0), g = el('g', { class: 'hit', 'data-tip': `<b>${n}</b> · ${d}<br>${t}` }, s);
+    el('rect', { x, y, width: w, height: h, rx: 4, fill: css('--series-1'), opacity: ops[i] }, g);
+    T(g, x + 12, y + 26, n, { 'font-size': 15, 'font-weight': 600, fill: i ? css('--ink') : '#fff' });
+    T(g, x + 12, y + h + 22, d, { 'font-size': 13 });
+    x += W * f;
+  });
+  T(s, X, y + h + 46, 'steadier ←', { 'font-size': 12, fill: css('--ink3') });
+  T(s, X + W, y + h + 46, '→ swings harder, can grow faster', { 'font-size': 12, fill: css('--ink3'), 'text-anchor': 'end' });
+}
+
+/* Ch4: debt ladder (square-root time scale so short periods stay visible) */
+function drawLadder(){
+  const s = clear($('#ladder')), X = 200, W = 620, maxY = 10, sx = y => X + W * Math.sqrt(Math.min(y, maxY) / maxY);
+  const rows = [['Overnight', 0, 1/365, 0, 'Bonds that mature the next day. For companies and the very rich, not families.'], ['Liquid', 0, 0.25, 1, 'Up to about 3 months. Your parking place, and a possible Invest-it account.'], ['Ultra-short', 0.25, 0.5, 0, '3 to 6 months.'], ['Low duration', 0.5, 1, 0, '6 to 12 months.'], ['Money market', 0, 1, 1, 'Up to about a year (the book uses it for money needed within 2 years).'], ['Short duration', 1, 3, 0, '1 to 3 years.'], ['Banking & PSU', 2, 5, 1, 'Lends to banks and public-sector firms: low credit risk. For roughly 2 to 5 years.'], ['Medium duration', 3, 4, 0, '3 to 4 years.'], ['Medium to long', 4, 7, 0, '4 to 7 years.'], ['Long duration', 7, 10, 0, '7 years and more. The book prefers PF and PPF for long-term debt.']];
+  [[1/12, '1 mo'], [0.25, '3 mo'], [0.5, '6 mo'], [1, '1 yr'], [3, '3'], [5, '5'], [7, '7'], [10, '10+ yrs']].forEach(([v, l]) => { el('line', { x1: sx(v), x2: sx(v), y1: 4, y2: 296, stroke: css('--grid') }, s); T(s, sx(v), 314, l, { 'text-anchor': 'middle', 'font-size': 12, fill: css('--ink3') }); });
+  rows.forEach(([n, a, b, use, d], i) => {
+    const y = 8 + i * 29, g = el('g', { class: 'hit', 'data-tip': `<b>${n}</b>${use ? ' · on the book’s shortlist' : ''}<br>${d}` }, s);
+    el('rect', { x: 0, y: y - 4, width: 860, height: 28, fill: 'transparent' }, g);
+    T(g, X - 14, y + 14, n, { 'text-anchor': 'end', 'font-size': 13.5, fill: css('--ink'), 'font-weight': use ? 600 : 400 });
+    const x1 = sx(a), x2 = Math.max(sx(b), x1 + 6);
+    el('rect', { x: x1, y: y + 2, width: x2 - x1, height: 16, rx: 4, fill: css(use ? '--series-3' : '--ink3'), opacity: use ? 1 : .45 }, g);
+  });
+}
+
+/* Ch4: hybrid equity range */
+function drawHybrid(){
+  const s = clear($('#hybrid')), X = 230, W = 580;
+  const rows = [['Conservative hybrid', 10, 25, 'Mostly bonds with a little equity. The book uses it for money 5–7 years away and for drawing an income from a large sum.'], ['Balanced hybrid', 40, 60, 'Neither here nor there, and it misses equity tax treatment.'], ['Aggressive hybrid', 65, 80, 'Close to large-cap returns with a cushion. A gentle first equity fund.'], ['Balanced advantage', 0, 100, 'The manager moves money freely between equity and debt: high manager risk.'], ['Multi-asset', 10, 80, 'At least 10% each in three assets. Depends on the manager’s calls.'], ['Arbitrage', 65, 100, 'Equity on paper but fully hedged: earns roughly liquid-fund returns.']];
+  [0, 25, 50, 75, 100].forEach(v => { const x = X + W * v / 100; el('line', { x1: x, x2: x, y1: 6, y2: 216, stroke: css('--grid') }, s); T(s, x, 236, v + '%', { 'text-anchor': 'middle', 'font-size': 12, fill: css('--ink3') }); });
+  T(s, X + W, 254, 'share in equity', { 'text-anchor': 'end', 'font-size': 12, fill: css('--ink3') });
+  rows.forEach(([n, a, b, d], i) => {
+    const y = 12 + i * 34, g = el('g', { class: 'hit', 'data-tip': `<b>${n}</b> · ${a}–${b}% equity<br>${d}` }, s);
+    el('rect', { x: 0, y: y - 6, width: 860, height: 32, fill: 'transparent' }, g);
+    T(g, X - 14, y + 14, n, { 'text-anchor': 'end', 'font-size': 14, fill: css('--ink') });
+    el('rect', { x: X + W * a / 100, y: y + 2, width: W * (b - a) / 100, height: 16, rx: 4, fill: css('--series-1'), opacity: n === 'Arbitrage' ? .45 : 1 }, g);
+  });
+}
+
+/* line chart with crosshair, shared by direct-vs-regular and glide */
+function crosshair(s, X, W, Y0, H, N, sx, tipFor){
+  const cross = el('line', { y1: Y0, y2: Y0 + H, stroke: css('--ink3'), 'stroke-dasharray': '3 3', opacity: 0 }, s);
+  const hit = el('rect', { x: X, y: Y0, width: W, height: H, fill: 'transparent', class: 'hit' }, s);
+  hit.addEventListener('mousemove', e => {
+    const r = s.getBoundingClientRect(), px = (e.clientX - r.left) * 860 / r.width, t = Math.max(0, Math.min(N, Math.round((px - X) / W * N)));
+    cross.setAttribute('x1', sx(t)); cross.setAttribute('x2', sx(t)); cross.setAttribute('opacity', 1);
+    hit.setAttribute('data-tip', tipFor(t));
+  });
+  hit.addEventListener('mouseleave', () => cross.setAttribute('opacity', 0));
+}
+
+/* Ch5: direct vs regular */
+function drawDirect(){
+  const s = clear($('#direct')), X = 70, W = 640, Y0 = 16, H = 200, N = 30;
+  const a = [...Array(N + 1)].map((_, t) => 5e5 * Math.pow(1.08, t)), b = [...Array(N + 1)].map((_, t) => 5e5 * Math.pow(1.07, t));
+  const max = 60e5, sx = t => X + W * t / N, sy = v => Y0 + H - H * v / max;
+  [0, 20e5, 40e5, 60e5].forEach(v => { el('line', { x1: X, x2: X + W, y1: sy(v), y2: sy(v), stroke: css('--grid') }, s); T(s, X - 10, sy(v) + 4, v ? inr(v) : '0', { 'text-anchor': 'end', 'font-size': 12, fill: css('--ink3') }); });
+  [0, 10, 20, 30].forEach(t => T(s, sx(t), Y0 + H + 22, t ? 'yr ' + t : 'start', { 'text-anchor': 'middle', 'font-size': 12, fill: css('--ink3') }));
+  const path = arr => arr.map((v, t) => `${t ? 'L' : 'M'}${sx(t)} ${sy(v)}`).join('');
+  el('path', { d: path(a), fill: 'none', stroke: css('--series-1'), 'stroke-width': 2 }, s);
+  el('path', { d: path(b), fill: 'none', stroke: css('--series-2'), 'stroke-width': 2 }, s);
+  el('circle', { cx: sx(N), cy: sy(a[N]), r: 4, fill: css('--series-1') }, s);
+  el('circle', { cx: sx(N), cy: sy(b[N]), r: 4, fill: css('--series-2') }, s);
+  T(s, sx(N) + 10, sy(a[N]) + 4, 'Direct, 8%: ' + inr(a[N]), { 'font-size': 13, 'font-weight': 600, fill: css('--ink') });
+  T(s, sx(N) + 10, sy(b[N]) + 4, 'Regular, 7%: ' + inr(b[N]), { 'font-size': 13, 'font-weight': 600, fill: css('--ink') });
+  crosshair(s, X, W, Y0, H, N, sx, t => `<b>Year ${t}</b><br>Direct (8%): ${inr(a[t])}<br>Regular (7%): ${inr(b[t])}<br>Gap: ${inr(a[t] - b[t])}`);
+}
+
+/* Ch5: SIP units */
+function drawSip(){
+  const s = clear($('#sip')), X = 70, W = 740, Y0 = 20, H = 170, max = 700;
+  const rows = [['Jan 2020', 100, 500], ['Feb 2020', 105, 476], ['Apr 2020', 85, 588], ['Dec 2020', 120, 417]];
+  const sy = v => Y0 + H - H * v / max, bw = 90, gap = (W - bw * rows.length) / rows.length;
+  [0, 200, 400, 600].forEach(v => { el('line', { x1: X, x2: X + W, y1: sy(v), y2: sy(v), stroke: css('--grid') }, s); T(s, X - 10, sy(v) + 4, v, { 'text-anchor': 'end', 'font-size': 12, fill: css('--ink3') }); });
+  T(s, X, 12, 'units bought', { 'font-size': 12, fill: css('--ink3') });
+  rows.forEach(([m, nav, u], i) => {
+    const x = X + gap / 2 + i * (bw + gap), g = el('g', { class: 'hit', 'data-tip': `<b>${m}</b><br>NAV ₹${nav} → ₹50,000 buys ${u} units` }, s);
+    vbar(g, x, sy(0), bw, H * u / max, css(nav < 100 ? '--series-3' : '--series-1'));
+    T(g, x + bw / 2, sy(u) - 8, u + ' units', { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 600, fill: css('--ink') });
+    T(g, x + bw / 2, sy(0) + 22, m, { 'text-anchor': 'middle', 'font-size': 13, fill: css('--ink') });
+    T(g, x + bw / 2, sy(0) + 40, 'NAV ₹' + nav, { 'text-anchor': 'middle', 'font-size': 12.5, fill: css('--ink3') });
+  });
+}
+
+/* Ch5: STP outcomes */
+function drawStp(){
+  const s = clear($('#stp')), X = 230, W = 520, max = 9e5;
+  const rows = [['Sold in panic (May 2020)', 5e5, '--series-2', 'Put in at once, sold after the crash: a ₹2 lakh loss.'], ['Put in at once and held', 7.5e5, '--ink3', 'Recovered by year end, about ₹50,000 up.'], ['Spread over 12 months (STP)', 8.3e5, '--series-1', 'About ₹58,000 moved in each month.']];
+  const sx = v => X + W * v / max;
+  rows.forEach(([n, v, c, d], i) => {
+    const y = 10 + i * 46, g = el('g', { class: 'hit', 'data-tip': `<b>${n}</b>: ${inr(v)}<br>${d}` }, s);
+    T(g, X - 14, y + 21, n, { 'text-anchor': 'end', 'font-size': 14, fill: css('--ink') });
+    hbar(g, X, y, sx(v) - X, 30, css(c));
+    T(g, sx(v) + 10, y + 21, inr(v), { 'font-size': 15, 'font-weight': 600, fill: css('--ink') });
+  });
+  el('line', { x1: sx(7e5), x2: sx(7e5), y1: 2, y2: 150, stroke: css('--ink'), 'stroke-dasharray': '4 3' }, s);
+  T(s, sx(7e5), 168, '₹7 L invested', { 'text-anchor': 'middle', 'font-size': 12.5, fill: css('--ink2') });
+}
+
+/* Ch6: expense ratio slabs */
+const TER_SLABS = (() => { const a = [[500, 2.25], [250, 2.00], [1250, 1.75], [3000, 1.60], [5000, 1.50]]; for (let k = 1; k <= 8; k++) a.push([5000, +(1.50 - 0.05 * k).toFixed(2)]); a.push([Infinity, 1.05]); return a; })();
+function blendedTer(aum, debt){
+  let left = aum, cost = 0;
+  for (const [sz, r] of TER_SLABS) { const take = Math.min(left, sz); cost += take * (r - (debt ? 0.25 : 0)); left -= take; if (left <= 0) break; }
+  return aum ? cost / aum : 0;
+}
+function drawTer(){
+  const s = clear($('#ter')), X = 60, W = 780, Y0 = 24, H = 170, max = 2.5;
+  const rows = [['first ₹500 cr', 2.25], ['next ₹250 cr', 2.00], ['next ₹1,250 cr', 1.75], ['next ₹3,000 cr', 1.60], ['next ₹5,000 cr', 1.50], ['next ₹40,000 cr', 1.45, 1.10], ['above ₹50,000 cr', 1.05]];
+  const sy = v => Y0 + H - H * v / max, bw = 80, gap = (W - bw * rows.length) / rows.length;
+  [0, 1, 2].forEach(v => { el('line', { x1: X, x2: X + W, y1: sy(v), y2: sy(v), stroke: css('--grid') }, s); T(s, X - 10, sy(v) + 4, v + '%', { 'text-anchor': 'end', 'font-size': 12, fill: css('--ink3') }); });
+  rows.forEach(([n, r, r2], i) => {
+    const x = X + gap / 2 + i * (bw + gap), g = el('g', { class: 'hit', 'data-tip': `<b>${n}</b><br>${r2 ? `falls 0.05 points every ₹5,000 cr, from ${r}% to ${r2}%` : `capped at ${r}% a year`}` }, s);
+    vbar(g, x, sy(0), bw, H * r / max, css('--series-1'));
+    if (r2) el('rect', { x, y: sy(r2), width: bw, height: H * r2 / max, fill: css('--series-1'), opacity: 0 }, g);
+    T(g, x + bw / 2, sy(r) - 8, r2 ? `${r}→${r2}%` : r.toFixed(2) + '%', { 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 600, fill: css('--ink') });
+    T(g, x + bw / 2, sy(0) + 20, n.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 12, fill: css('--ink3') });
+    T(g, x + bw / 2, sy(0) + 36, n.split(' ').slice(1).join(' '), { 'text-anchor': 'middle', 'font-size': 12.5, fill: css('--ink2') });
+  });
+}
+
+/* Ch6: NAV */
+function drawNav(){
+  const s = clear($('#nav'));
+  const funds = [['Fund A', 10, 60], ['Fund B', 450, 470]];
+  funds.forEach(([n, v, x]) => {
+    const g = el('g', { class: 'hit', 'data-tip': `<b>${n}</b>: NAV ₹${v} → ₹${+(v * 1.1).toFixed(2)}<br>Same 10% gain on every rupee invested.` }, s);
+    el('rect', { x, y: 20, width: 330, height: 110, rx: 16, fill: css('--paper'), stroke: css('--rule') }, g);
+    T(g, x + 20, 50, n, { 'font-size': 14, 'font-weight': 600, fill: css('--ink3') });
+    T(g, x + 20, 92, '₹' + v, { 'font-size': 28, 'font-weight': 600, fill: css('--ink') });
+    T(g, x + 165, 92, '→', { 'font-size': 24, 'text-anchor': 'middle', fill: css('--ink3') });
+    T(g, x + 200, 92, '₹' + +(v * 1.1).toFixed(2), { 'font-size': 28, 'font-weight': 600, fill: css('--ink') });
+    T(g, x + 20, 116, '+10%', { 'font-size': 14, 'font-weight': 700, fill: css('--good') });
+  });
+}
+
+/* Ch6: fund vs benchmark */
+function drawBench(){
+  const s = clear($('#bench')), X = 230, W = 520, max = 30;
+  const rows = [['The active fund', 18.97, '--series-2', 'After charging about 2.5% a year.'], ['Large-cap category average', 22.26, '--ink3', 'What similar funds made on average.'], ['Its benchmark (BSE 100 TRI)', 25.96, '--series-1', 'An index fund on this index would have come close to this, at a fraction of the cost.']];
+  rows.forEach(([n, v, c, d], i) => {
+    const y = 10 + i * 46, g = el('g', { class: 'hit', 'data-tip': `<b>${n}</b>: ${v}% a year<br>${d}` }, s);
+    T(g, X - 14, y + 21, n, { 'text-anchor': 'end', 'font-size': 14, fill: css('--ink') });
+    hbar(g, X, y, W * v / max, 30, css(c));
+    T(g, X + W * v / max + 10, y + 21, v.toFixed(1) + '%', { 'font-size': 15, 'font-weight': 600, fill: css('--ink') });
+  });
+}
+
+/* Ch7: Risk-o-Meter gauge */
+function drawGauge(){
+  const s = clear($('#gauge')), cx = 330, cy = 210, R = 180, r = 110, h = +$('#rm-h').value;
+  const names = ['Low', 'Low to moderate', 'Moderate', 'Moderately high', 'High', 'Very high'];
+  const ok = [[1, 2], [2, 3], [4, 6]][h];
+  const pt = (a, rad) => [cx - rad * Math.cos(a), cy - rad * Math.sin(a)];
+  names.forEach((n, i) => {
+    const a0 = Math.PI * i / 6 + 0.01, a1 = Math.PI * (i + 1) / 6 - 0.01, lvl = i + 1, good = lvl >= ok[0] && lvl <= ok[1];
+    const [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), [x2, y2] = pt(a1, r), [x3, y3] = pt(a0, r);
+    const g = el('g', { class: 'hit', 'data-tip': `<b>Level ${lvl}: ${n}</b><br>${good ? 'Suits money you need in this time frame.' : 'Too risky (or needlessly cautious) for this time frame.'}` }, s);
+    el('path', { d: `M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 0 0 ${x3} ${y3}Z`, fill: css(good ? '--series-3' : '--ink3'), opacity: good ? 1 : .28 }, g);
+    const [lx, ly] = pt((a0 + a1) / 2, (R + r) / 2);
+    T(g, lx, ly + 5, lvl, { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: good ? '#1d1b18' : css('--ink') });
+  });
+  T(s, cx - R, cy + 24, 'Low', { 'font-size': 12.5, fill: css('--ink3') });
+  T(s, cx + R, cy + 24, 'Very high', { 'font-size': 12.5, fill: css('--ink3'), 'text-anchor': 'end' });
+  const lx = 560;
+  T(s, lx, 40, ['Less than 3 years', '3 to 7 years', 'More than 7 years'][h], { 'font-size': 16, 'font-weight': 600, fill: css('--ink') });
+  const txt = [['Low or low-to-moderate only.', 'Liquid, money-market, banking & PSU funds', 'or an FD. Never equity or gold.'], ['Low-to-moderate or moderate.', 'Banking & PSU funds, adding a', 'conservative hybrid fund after 5 years.'], ['Moderately high to very high is fine.', 'Equity funds, led by an index fund,', 'with PF and PPF as the debt core.']][h];
+  txt.forEach((t, i) => T(s, lx, 68 + i * 22, t, { 'font-size': 13.5, fill: i ? css('--ink2') : css('--ink'), 'font-weight': i ? 400 : 600 }));
+  names.forEach((n, i) => T(s, lx, 150 + i * 16, `${i + 1} · ${n}`, { 'font-size': 12, fill: css('--ink3') }));
+  T(s, lx + 140, 150, '7 · overseas funds', { 'font-size': 12, fill: css('--ink3') });
+}
+
+/* Ch9: three boxes */
+function drawBoxes(){
+  const s = clear($('#boxes')), cols = [['Almost There', 'within 3 years', '--series-3', [['Big-bank FD', 'emergency money and certainty'], ['Liquid fund', 'up to ~3 months'], ['Money-market fund', 'up to ~2 years'], ['Banking & PSU fund', '2–3 years']]], ['In Some Time', '3 to 7 years', '--series-4', [['Banking & PSU fund', 'the steady core'], ['Conservative hybrid', 'a little equity after 5 years'], ['Target maturity fund', 'for a goal with a fixed date']]], ['Far Away', '7+ years', '--series-1', [['Sensex / Nifty 50 index fund', 'the core'], ['Large & mid · multi-cap', 'broad active funds'], ['Mid-cap · small-cap', 'more growth, more swings'], ['ELSS', 'only if you need 80C'], ['Overseas', 'large portfolios only'], ['PF and PPF', 'the long-term debt core']]]];
+  cols.forEach(([n, d, c, items], i) => {
+    const x = 10 + i * 284, w = 268;
+    el('rect', { x, y: 6, width: w, height: 48, rx: 12, fill: css(c) }, s);
+    T(s, x + 14, 28, n, { 'font-size': 16, 'font-weight': 700, fill: darkText(c) ? '#1d1b18' : '#fff' });
+    T(s, x + 14, 46, d, { 'font-size': 12.5, fill: darkText(c) ? '#1d1b18' : '#fff', opacity: .9 });
+    items.forEach(([a, b], j) => {
+      const y = 64 + j * 38, g = el('g', { class: 'hit', 'data-tip': `<b>${a}</b><br>${b}` }, s);
+      el('rect', { x, y, width: w, height: 32, rx: 8, fill: css('--soft') }, g);
+      T(g, x + 12, y + 14, a, { 'font-size': 13, 'font-weight': 600, fill: css('--ink') });
+      T(g, x + 12, y + 27, b, { 'font-size': 11, fill: css('--ink3') });
+    });
+  });
+}
+
+/* Ch10: funnel of steps */
+function drawSteps(){
+  const s = clear($('#steps')), X = 260, W = 520, max = 30;
+  const rows = [['All schemes in the category', 30, 'Start from the category you chose.'], ['4–5 stars / top ranks', 12, 'Pool the 4 and 5-star (or rank 1–2) funds across rating firms.'], ['Top half in 3 of 5 periods', 7, 'Keep funds in the top two quartiles over 20, 15, 10, 5 and 3 years in at least three periods.'], ['Better on risk and cost', 4, 'Compare risk ratios and expense ratios within the shortlist.'], ['Chosen', 2, 'One, or two in different fund houses. Hold for about 10 years.']];
+  rows.forEach(([n, v, d], i) => {
+    const y = 10 + i * 50, w = W * v / max, g = el('g', { class: 'hit', 'data-tip': `<b>${n}</b><br>${d}` }, s);
+    T(g, X - 14, y + 21, `${i + 1}. ${n}`, { 'text-anchor': 'end', 'font-size': 14, fill: css('--ink') });
+    hbar(g, X, y, w, 30, css(i === rows.length - 1 ? '--series-3' : '--series-1'));
+    T(g, X + w + 10, y + 21, i === rows.length - 1 ? '1–2' : '~' + v, { 'font-size': 14, 'font-weight': 600, fill: css('--ink') });
+  });
+}
+
+/* Ch10: quartile grid (illustration) */
+function drawQuart(){
+  const s = clear($('#quart')), X = 150, cw = 92, ch = 30, per = ['20 yrs', '15 yrs', '10 yrs', '5 yrs', '3 yrs'];
+  const funds = [['Fund P', [1, 2, 1, 2, 3]], ['Fund Q', [2, 1, 2, 3, 1]], ['Fund R', [4, 3, 3, 1, 1]], ['Fund S', [3, 4, 2, 2, 4]], ['Fund T', [1, 1, 2, 2, 2]]];
+  const fill = q => q === 1 ? [css('--series-1'), 1] : q === 2 ? [css('--series-1'), .5] : q === 3 ? [css('--ink3'), .3] : [css('--ink3'), .55];
+  per.forEach((p, j) => T(s, X + j * cw + cw / 2, 14, p, { 'text-anchor': 'middle', 'font-size': 12, fill: css('--ink3') }));
+  funds.forEach(([n, qs], i) => {
+    const y = 24 + i * (ch + 8), top = qs.filter(q => q <= 2).length, keep = top >= 3;
+    T(s, X - 14, y + 20, n, { 'text-anchor': 'end', 'font-size': 14, fill: css('--ink') });
+    qs.forEach((q, j) => {
+      const [c, o] = fill(q), g = el('g', { class: 'hit', 'data-tip': `<b>${n}, ${per[j]}</b><br>Quartile ${q} of its category` }, s);
+      el('rect', { x: X + j * cw + 1, y, width: cw - 2, height: ch, rx: 4, fill: c, opacity: o }, g);
+      T(g, X + j * cw + cw / 2, y + 20, 'Q' + q, { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: q === 1 ? '#fff' : css('--ink') });
+    });
+    T(s, X + 5 * cw + 16, y + 20, keep ? `keep · top half ${top} of 5` : `drop · top half ${top} of 5`, { 'font-size': 13.5, 'font-weight': 600, fill: keep ? css('--good') : css('--warm') });
+  });
+}
+
+/* Ch11: index fund filters */
+function drawIdx(){
+  const s = clear($('#idx')), X = 280, W = 480, max = 185;
+  const rows = [['All passive funds', 185, 'Index funds and ETFs together.'], ['Index funds on Sensex / Nifty 50', 23, 'ETFs removed; only the two broad indices kept (5 on Sensex, the rest on Nifty 50).'], ['At least ₹500 crore', 10, 'Small, old index funds tend to be neglected.'], ['Tracking error ≤ 0.10%', 6, 'Checked together with expense ratio. Any of these is fine.']];
+  rows.forEach(([n, v, d], i) => {
+    const y = 10 + i * 52, w = Math.max(W * v / max, 6), g = el('g', { class: 'hit', 'data-tip': `<b>${n}: ${v}</b><br>${d}` }, s);
+    T(g, X - 14, y + 21, n, { 'text-anchor': 'end', 'font-size': 14, fill: css('--ink') });
+    hbar(g, X, y, w, 30, css(i === rows.length - 1 ? '--series-3' : '--series-1'));
+    T(g, X + w + 10, y + 21, v, { 'font-size': 15, 'font-weight': 600, fill: css('--ink') });
+  });
+}
+
+/* Ch12: equity by goal distance */
+const glideAt = y => y < 3 ? 0 : y <= 7 ? 10 + (y - 3) * 10 : y <= 10 ? 50 + (y - 7) * 50 / 3 : 100;
+function drawGlide(){
+  const s = clear($('#glide')), X = 70, W = 700, Y0 = 14, H = 180, N = 15;
+  const sx = y => X + W * y / N, sy = v => Y0 + H - H * v / 100;
+  [0, 25, 50, 75, 100].forEach(v => { el('line', { x1: X, x2: X + W, y1: sy(v), y2: sy(v), stroke: css('--grid') }, s); T(s, X - 10, sy(v) + 4, v + '%', { 'text-anchor': 'end', 'font-size': 12, fill: css('--ink3') }); });
+  [0, 3, 7, 10, 15].forEach(y => T(s, sx(y), Y0 + H + 22, y === 15 ? '15+ yrs away' : y + ' yrs', { 'text-anchor': y === 15 ? 'end' : 'middle', 'font-size': 12, fill: css('--ink3') }));
+  [[0, 3, 'All debt', '--series-3'], [3, 7, 'Some equity', '--series-4'], [7, 15, 'Mostly equity', '--series-1']].forEach(([a, b, n, c]) => { el('rect', { x: sx(a) + 1, y: Y0, width: sx(b) - sx(a) - 2, height: H, fill: css(c), opacity: .1 }, s); T(s, (sx(a) + sx(b)) / 2, Y0 + 16, n, { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 600, fill: css('--ink2') }); });
+  const pts = [[0, 0], [3, 0], [3, 10], [7, 50], [10, 100], [15, 100]];
+  el('path', { d: pts.map(([x, v], i) => `${i ? 'L' : 'M'}${sx(x)} ${sy(v)}`).join(''), fill: 'none', stroke: css('--series-1'), 'stroke-width': 2 }, s);
+  crosshair(s, X, W, Y0, H, N, sx, t => `<b>${t === 15 ? '15+' : t} years away</b><br>About ${Math.round(glideAt(t))}% in equity`);
+}
+
+/* Ch12: five levels */
+function drawLevels(){
+  const s = clear($('#levels')), X = 150, W = 640;
+  const C = { 'Index fund': '--series-1', 'Aggressive hybrid': '--series-4', 'Large & mid-cap': '--series-3', 'Mid-cap': '--series-2', 'Small-cap': '--series-5', 'Overseas': '--series-6' };
+  const rows = [['Level 1', [['Index fund', 100]]], ['Level 2', [['Index fund', 100]]], ['Level 3', [['Index fund', 50], ['Aggressive hybrid', 25], ['Large & mid-cap', 25]]], ['Level 4', [['Index fund', 50], ['Mid-cap', 25], ['Small-cap', 25]]], ['Level 5', [['Index fund', 45], ['Mid-cap', 22.5], ['Small-cap', 22.5], ['Overseas', 10]]]];
+  rows.forEach(([n, parts], i) => {
+    const y = 10 + i * 44; let x = X;
+    T(s, X - 14, y + 20, n, { 'text-anchor': 'end', 'font-size': 14, 'font-weight': 600, fill: css('--ink') });
+    parts.forEach(([p, v], j) => {
+      const w = W * v / 100 - (j < parts.length - 1 ? 2 : 0), c = C[p];
+      const g = el('g', { class: 'hit', 'data-tip': `<b>${n}: ${p}</b> ${v}% of equity` }, s);
+      el('rect', { x, y, width: w, height: 30, rx: 4, fill: css(c) }, g);
+      if (w > 44) T(g, x + w / 2, y + 20, v + '%', { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: darkText(c) ? '#1d1b18' : '#fff' });
+      x += W * v / 100;
+    });
+  });
+  let lx = X; const ly = 240;
+  Object.entries(C).forEach(([p, c]) => { el('rect', { x: lx, y: ly, width: 12, height: 12, rx: 3, fill: css(c) }, s); const t = T(s, lx + 18, ly + 11, p, { 'font-size': 12.5, fill: css('--ink2') }); lx += 30 + p.length * 7; });
+  T(s, X, 284, 'Level 5 shows overseas at 10% as an example; level 4 has other shapes too.', { 'font-size': 12, fill: css('--ink3') });
+}
+
+/* ---------- calculators ---------- */
+function calcDirect(){
+  const a = num('#dr-amt'), y = num('#dr-yrs'), r = num('#dr-r') / 100, g = num('#dr-gap') / 100;
+  const d = a * Math.pow(1 + r, y), rg = a * Math.pow(1 + r - g, y);
+  $('#dr-out').innerHTML = `Direct: <b>${inr(d)}</b> &nbsp;·&nbsp; Regular: <b>${inr(rg)}</b><br>The cost gap takes <b>${inr(d - rg)}</b>, ${d ? Math.round((d - rg) / d * 100) : 0}% of what the direct plan would have grown to.`;
+}
+function calcSwp(){
+  const c = num('#sw-c'), w = num('#sw-w'), r = num('#sw-r') / 100, m = Math.pow(1 + r, 1 / 12) - 1;
+  if (!c || !w) { $('#sw-out').textContent = 'Enter a corpus and a withdrawal.'; return; }
+  const rate = w * 12 / c * 100;
+  if (w <= c * m) { $('#sw-out').innerHTML = `Withdrawing <b>${pct(rate, 1)}</b> a year, below the fund’s growth: the money <b>never runs out</b> in this sketch, and still grows by about ${inr(c * m - w)} a month at first.`; return; }
+  let bal = c, n = 0; while (bal > 0 && n < 1200) { bal = bal * (1 + m) - w; n++; }
+  $('#sw-out').innerHTML = `Withdrawing <b>${pct(rate, 1)}</b> a year, faster than the fund grows: the money lasts about <b>${Math.floor(n / 12)} years ${n % 12} months</b>.`;
+}
+function calcTerCalc(){
+  const a = num('#te-aum'), debt = $('#te-type').value === 'debt', r = blendedTer(a, debt);
+  $('#te-out').innerHTML = a ? `Maximum blended cost for a ₹${a.toLocaleString('en-IN')} crore ${debt ? 'debt' : 'equity'} fund: <b>${r.toFixed(2)}%</b> a year, or about <b>₹${Math.round(a * r / 100).toLocaleString('en-IN')} crore</b> of yearly revenue for the fund house.` : 'Enter a fund size.';
+}
+function calcCagr(){
+  const a = num('#cg-a'), b = num('#cg-b'), y = num('#cg-y');
+  if (!a || !b || !y) { $('#cg-out').textContent = 'Enter all three numbers.'; return; }
+  const r = (Math.pow(b / a, 1 / y) - 1) * 100, x = b / a;
+  $('#cg-out').innerHTML = `${inr(a)} → ${inr(b)} is <b>${x.toFixed(1)}×</b> in ${y} years = <b>${r.toFixed(1)}% a year</b>. ${r < 7 ? 'About what a bank FD pays, before tax.' : r < 10 ? 'A little above FD rates.' : 'Equity-like: ask what risk came with it.'}`;
+}
+function calc80c(){
+  const a = Math.min(num('#tx-amt'), 150000), r = +$('#tx-rate').value;
+  $('#tx-out').innerHTML = `Deduction counted: <b>${inr(a)}</b>${num('#tx-amt') > 150000 ? ' (the ₹1.5 lakh limit)' : ''} &nbsp;·&nbsp; Tax saved: about <b>${inr(a * r / 100)}</b> a year.`;
+}
+function calcBonus(){
+  const a = num('#bn-amt'), v = $('#bn-mix').value.split(','), w = v.filter(x => !isNaN(+x)).map(Number), kind = v.find(x => isNaN(+x));
+  const names = w.length === 1 ? ['Index fund'] : kind === 'h' ? ['Index fund', 'Aggressive hybrid', 'Large & mid-cap'] : kind === 'm' ? ['Index fund', 'Multi-cap A', 'Multi-cap B'] : ['Index fund', 'Mid-cap', 'Small-cap'];
+  $('#bn-out').innerHTML = w.map((p, i) => `${names[i]} <b>${inr(a * p / 100)}</b>`).join(' &nbsp;·&nbsp; ') + (a >= 2e5 ? `<br>A large sum: consider an STP over 6–12 months rather than investing it all at once.` : '');
+}
+
+function drawAll(){
+  [drawCats, drawSebi, drawCaps, drawLadder, drawHybrid, drawDirect, drawSip, drawStp, drawTer, drawNav, drawBench, drawGauge, drawBoxes, drawSteps, drawQuart, drawIdx, drawGlide, drawLevels].forEach(f => { try { f() } catch (e) { console.error(f.name, e) } });
+}
+[['#dr-amt', calcDirect], ['#dr-yrs', calcDirect], ['#dr-r', calcDirect], ['#dr-gap', calcDirect], ['#sw-c', calcSwp], ['#sw-w', calcSwp], ['#sw-r', calcSwp], ['#te-aum', calcTerCalc], ['#te-type', calcTerCalc], ['#cg-a', calcCagr], ['#cg-b', calcCagr], ['#cg-y', calcCagr], ['#tx-amt', calc80c], ['#tx-rate', calc80c], ['#bn-amt', calcBonus], ['#bn-mix', calcBonus], ['#rm-h', drawGauge]].forEach(([s, f]) => { $(s).addEventListener('input', f); $(s).addEventListener('change', f); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(store.get('theme', null)));
+applyTheme(store.get('theme', null));
+calcDirect(); calcSwp(); calcTerCalc(); calcCagr(); calc80c(); calcBonus(); spy();
+})();
+</script>
+</body>
+</html>

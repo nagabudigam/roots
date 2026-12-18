@@ -2,6 +2,7 @@
    It opens www/index.html (a copy of ../www) in its own window.
    Nothing is sent anywhere: every request that is not for a file inside the app is refused. */
 const { app, BrowserWindow, Menu, protocol, net, session, shell, nativeTheme, ipcMain } = require('electron');
+const { protect } = require('./privacy');
 const path = require('node:path');
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
@@ -18,7 +19,9 @@ let win = null;
 if (app.getPath('userData') === path.join(app.getPath('appData'), app.getName()))
   app.setPath('userData', path.join(app.getPath('appData'), 'Family Net Worth'));
 
-protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
+protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true } },
+  /* v5: policy files. The PDF viewer window reads the file from memory through this scheme (desktop/docs.js). */
+  { scheme: 'rootsdoc', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 
 /* Two copies of the app writing the same data would overwrite each other, so only one may run. */
 if (!app.requestSingleInstanceLock()) app.quit();
@@ -39,7 +42,7 @@ function openElsewhere(url) {
   if (u.protocol === 'app:' && u.host === 'family') {
     const wide = /-guide\.html$/.test(u.pathname); /* the book guide has a contents sidebar */
     const w = new BrowserWindow({ parent: win, width: wide ? 1180 : 760, height: wide ? 860 : 820, title: 'Roots', webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true } });
-    w.setMenuBarVisibility(false); w.setContentProtection(true); guard(w); w.loadURL(url);
+    w.setMenuBarVisibility(false); protect(w); guard(w); w.loadURL(url);
   } else if (u.protocol === 'https:' || u.protocol === 'http:' || u.protocol === 'mailto:') shell.openExternal(url);
 }
 function guard(w) {
@@ -60,8 +63,8 @@ function createWindow() {
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, devTools: !app.isPackaged, preload: path.join(__dirname, 'preload.js') }
   });
   guard(win);
-  /* Private screen: the window is blank in screenshots, screen recordings and screen sharing. */
-  win.setContentProtection(true);
+  /* Private screen in release builds: blank in screenshots, recordings and screen sharing (see privacy.js). */
+  protect(win);
   win.once('ready-to-show', () => win.show());
   win.on('closed', () => { win = null; });
   win.loadURL(HOME);
@@ -77,8 +80,10 @@ const cmd = name => () => {
 let people = []; // names for View › person, sent by the page (no amounts)
 let setTheme = () => 'system';
 function menu() {
-  const go = [['Home', 'dash'], ['Money', 'data'], ['Cash flow', 'flow'], ['Plan', 'proj'], ['Check-up', 'sugg'], ['Family', 'guide'], ['Learn', 'learn']]
-    .map(([label, t], i) => ({ label, accelerator: 'Cmd+' + (i + 1), click: cmd('go:' + t) }));
+  /* v7: shell: the N1-A sidebar, in its order (⌘1 … ⌘9; Learn has no key: ⌘0 is Actual Size) */
+  const go = [['Home', 'dash'], ['Check-up', 'sugg.check'], ['Income & Spending', 'flow'], ['Investments', 'data.assets'], ['Property', 'data.prop'],
+    ['Loans', 'data.loans'], ['Insurance', 'data.cover'], ['Goals & Retirement', 'needs.goals'], ['Family', 'guide.people'], ['Learn', 'learn']]
+    .map(([label, t], i) => ({ label, ...(i < 9 ? { accelerator: 'Cmd+' + (i + 1) } : {}), click: cmd('go:' + t) }));
   const who = [{ label: 'Whole family', accelerator: 'Alt+Cmd+1', click: cmd('scope:0') },
     ...(people.length ? people : ['Person 1', 'Person 2']).slice(0, 8).map((n, i) => ({ label: n, accelerator: 'Alt+Cmd+' + (i + 2), click: cmd('scope:' + (i + 1)) }))];
   return Menu.buildFromTemplate([
@@ -97,6 +102,8 @@ function menu() {
     { label: 'View', submenu: [...who, { type: 'separator' },
       /* The page already answers ⌘J itself, so the menu only shows the key and does not register it (no double toggle). */
       { label: 'Ask Roots', accelerator: 'Cmd+J', registerAccelerator: false, click: cmd('ask') },
+      /* The page answers ⌘\ itself (wide windows only), so the menu shows the key without registering it. */
+      { label: 'Show or Hide Sidebar', accelerator: 'Cmd+\\', registerAccelerator: false, click: cmd('sidebar') },
       { label: 'Lock Roots', accelerator: 'Ctrl+Cmd+L', click: cmd('lock') },
       { type: 'separator' },
       { label: 'Appearance', submenu: [['system', 'Same as this Mac'], ['light', 'Light'], ['dark', 'Dark']].map(([k, l]) =>
@@ -123,9 +130,12 @@ app.whenReady().then(() => {
   require('./voice').setup(require('electron').ipcMain);
   /* v5: report. File › Export Family Report (PDF): printed in a hidden window, saved where you choose. */
   require('./report').setup(() => win);
+  /* v5: policy files. Encrypted policy PDFs, the viewer window and Save a copy. */
+  require('./docs').setup(() => win);
   const ses = session.defaultSession;
   /* No internet for the page: only the app's own files (and what the page makes itself) may load. */
-  ses.webRequest.onBeforeRequest((d, cb) => cb({ cancel: !/^(app|file|blob|data|devtools|chrome):/i.test(d.url) }));
+  /* v5: policy files. Also the viewer window's PDF (rootsdoc:) and Chromium's own built-in PDF viewer (a fixed extension id). */
+  ses.webRequest.onBeforeRequest((d, cb) => cb({ cancel: !/^(app|file|blob|data|devtools|chrome|rootsdoc):/i.test(d.url) && !d.url.startsWith('chrome-extension://mhjfbmdgcfjbbpaeojofohoefgiehjai/') }));
   /* The page asks for nothing from the Mac (camera, location, notifications…), so refuse it all, except the folder you pick yourself
      and the microphone (sound only), which is used only while you speak a question to Ask Roots. */
   ses.setPermissionRequestHandler((wc, permission, cb, details) => cb(permission === 'fileSystem' ||

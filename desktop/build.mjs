@@ -1,6 +1,7 @@
 // Builds the Mac app: copies ../www in, makes the icon, packages "Roots.app" and a .dmg into dist/.
-// Usage: node build.mjs [--copy-only] [--arch=arm64|x64|universal]
-import { cpSync, rmSync, existsSync, mkdirSync, symlinkSync, readdirSync } from 'node:fs';
+// Usage: node build.mjs [--copy-only] [--release] [--arch=arm64|x64|universal]
+// --release: windows are blank in screenshots and screen sharing (privacy.js). Without it, screenshots work (builds for this Mac).
+import { cpSync, rmSync, existsSync, mkdirSync, symlinkSync, readdirSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -12,6 +13,8 @@ const run = (cmd, args) => execFileSync(cmd, args, { stdio: ['ignore', 'pipe', '
 rmSync(path.join(here, 'www'), { recursive: true, force: true });
 cpSync(path.join(here, '..', 'www'), path.join(here, 'www'), { recursive: true, filter: f => !f.endsWith('sw.js') && !f.endsWith('.DS_Store') });
 console.log('copied ../www');
+writeFileSync(path.join(here, 'build-mode.json'), JSON.stringify({ release: !!arg('release') }) + '\n');
+console.log(arg('release') ? 'release build: screenshots blocked' : 'development build: screenshots allowed');
 if (arg('copy-only')) process.exit(0);
 
 // icon: build/icon-1024.png -> build/icon.icns

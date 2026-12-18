@@ -45,11 +45,22 @@ contextBridge.exposeInMainWorld('rootsHost', {
     chat: (opts, onChunk) => {
       const id = Math.random().toString(36).slice(2);
       listeners.set(id, onChunk);
-      ipcRenderer.send('ai:chat', { id, model: String(opts.model || ''), provider: String(opts.provider || ''), messages: JSON.parse(JSON.stringify(opts.messages || [])) });
+      ipcRenderer.send('ai:chat', { id, model: String(opts.model || ''), provider: String(opts.provider || ''), messages: JSON.parse(JSON.stringify(opts.messages || [])),
+        ...(opts.format && typeof opts.format === 'object' ? { format: JSON.parse(JSON.stringify(opts.format)) } : {}), ...(opts.ctx ? { ctx: Number(opts.ctx) || 0 } : {}), ...(opts.temp != null ? { temp: Number(opts.temp) } : {}) });
       return id;
     },
     stop: id => ipcRenderer.send('ai:stop', String(id)),
     transcribe: (wavBase64, model) => ipcRenderer.invoke('ai:transcribe', String(wavBase64), String(model))
+  },
+  /* v5: policy files. Encrypted policy PDFs on this Mac; view in a locked window; save a copy where you choose. */
+  docs: {
+    put: (id, text) => ipcRenderer.invoke('docs:put', String(id), String(text)),
+    get: id => ipcRenderer.invoke('docs:get', String(id)),
+    del: id => ipcRenderer.invoke('docs:del', String(id)),
+    list: () => ipcRenderer.invoke('docs:list'),
+    view: (b64, name, page) => ipcRenderer.invoke('docs:view', String(b64), String(name || ''), Math.max(0, Math.min(9999, parseInt(page, 10) || 0))),
+    save: (b64, name) => ipcRenderer.invoke('docs:save', String(b64), String(name || '')),
+    reveal: () => ipcRenderer.invoke('docs:reveal')
   },
   /* The microphone, only while you are speaking a question. */
   mic: { ask: () => ipcRenderer.invoke('mic:ask') },

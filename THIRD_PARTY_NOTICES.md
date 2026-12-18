@@ -18,6 +18,13 @@ Portions from Feather icons: MIT License, Copyright (c) 2013-2022 Cole Bemis.
 
 SIL Open Font License 1.1. The full licence text is in [`www/fonts/GEIST-LICENSE.txt`](www/fonts/GEIST-LICENSE.txt).
 
+## pdf.js (`www/vendor/pdfjs/`)
+
+Apache License 2.0. Copyright Mozilla Foundation and pdf.js contributors. Version 6.5.438 (npm `pdfjs-dist`), unmodified
+`build/pdf.min.mjs`, `build/pdf.worker.min.mjs` and `cmaps/`. The full licence text is in
+[`www/vendor/pdfjs/LICENSE`](www/vendor/pdfjs/LICENSE). Used only to read the text of policy files on the Mac; it makes no
+network requests.
+
 ## Electron and build tools (not part of the source, used to run and package it)
 
 - Electron: MIT License, Copyright (c) Electron contributors and GitHub Inc.

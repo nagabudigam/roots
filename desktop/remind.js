@@ -36,12 +36,15 @@ function setList(list) {
   if (!Array.isArray(list)) list = [];
   items = list.slice(0, 500).map(x => x && typeof x === 'object' ? {
     id: String(x.id || '').slice(0, 80), title: clean(x.title), body: clean(x.body), due: Number(x.due),
-    go: /^[a-z]+(\.[a-z]+)?$/.test(String(x.go || '')) ? String(x.go) : ''
+    go: /^[a-z]+(\.[a-z]+)?$/.test(String(x.go || '')) ? String(x.go) : '',
+    days: whenOf(x.days)
   } : null).filter(x => x && x.id && x.title && isFinite(x.due));
   badge(); check();
 }
 
-const dueSoon = (now = Date.now()) => items.filter(x => { const d = daysUntil(x.due, now); return d >= 0 && d <= 7; });
+/* Days before the due day to remind: 7, 3, 1 and on the day, unless the item asks for fewer (a monthly premium: 3 and on the day). */
+function whenOf(v) { const d = Array.isArray(v) ? [...new Set(v.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 30))].slice(0, 5) : []; return d.length ? d : null; }
+const dueSoon = (now = Date.now()) => items.filter(x => { const d = daysUntil(x.due, now); return d >= 0 && d <= Math.max(...(x.days || WHEN)); });
 function badge() { const n = dueSoon().length; if (app.dock) app.dock.setBadge(n ? String(n) : ''); return n; }
 
 function check(now = Date.now()) {
@@ -49,7 +52,7 @@ function check(now = Date.now()) {
   const today = dayKey(now), l = readLog(), out = [];
   for (const x of items) {
     const d = daysUntil(x.due, now);
-    if (!WHEN.includes(d) || l[x.id] === today) continue;
+    if (!(x.days || WHEN).includes(d) || l[x.id] === today) continue;
     l[x.id] = today; out.push(x);
     notify(x, d);
   }

@@ -22,7 +22,7 @@ within 7 days. There is no bug bounty.
 | The family record on disk (`roots.json`, daily copies, `localStorage` copy) | With sign-in on: AES-256-GCM with a random 32-byte data key; each slot wraps that key with a key from PBKDF2-SHA256 (600,000 iterations, 16-byte salt). Files mode `600`, folders `700`. |
 | Backup files (`.json`) | Same encryption and slots as the record, when sign-in is on. |
 | The data in memory | Locking zeroes the raw key bytes, drops the `CryptoKey` and sets `state = null`. Locks on screen lock, sleep, idle (1–60 minutes, default 5) and when the window closes (the app quits). |
-| The screen | `setContentProtection(true)`: the window is blank in screenshots, recordings and screen sharing. |
+| The screen | Release builds: `setContentProtection(true)`, the window is blank in screenshots, recordings and screen sharing. Development builds allow screenshots. |
 | The network | The page cannot make any request except to the app's own files (`main.js`). The main process talks only to `127.0.0.1` (ports 11434, 1234, 8178). |
 | The Mac | The renderer is sandboxed with context isolation; it sees only `window.rootsHost`. Camera, location, notifications from the page and other permissions are refused; the microphone is allowed for audio only. |
 | Touch ID key | Encrypted with `safeStorage` (Keychain); released only after `promptTouchID`, and only if the passphrase was typed in the last 7 days and since the last restart. |
@@ -92,7 +92,8 @@ These are checked in review and, where possible, by the smoke tests:
 - The page loads only from `app://family/`; `onBeforeRequest` blocks everything else (`smoke.js` checks a fetch to
   `https://example.com` is blocked).
 - `contextIsolation: true`, `sandbox: true`, `nodeIntegration: false` on every window; `devTools` only when not packaged.
-- `setContentProtection(true)` on every window, including child windows.
+- `setContentProtection(true)` on every window, including child windows, in release builds (`npm run build:release`).
+  Development builds for this Mac leave it off so screenshots work; see `desktop/privacy.js`.
 - The only network destinations in the main process are `127.0.0.1` ports 11434, 1234 and 8178.
 - No remote script, style, font or image anywhere in `www/`.
 - Every file Roots writes in its data folder is mode `600`; the folders are `700`; writes are atomic.

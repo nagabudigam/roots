@@ -38,6 +38,8 @@ desktop/lock.js       Touch ID (safeStorage + promptTouchID), screen-lock/sleep 
 desktop/voice.js      read-aloud: local speech model or macOS say
 desktop/remind.js     reminders as notifications, Dock badge
 desktop/report.js     Family Report PDF (printToPDF in a hidden, script-free window)
+desktop/docs.js       policy PDFs: encrypted files in Roots data/docs, locked viewer window (rootsdoc://), Save a copy
+www/vendor/pdfjs/     pdf.js 6.5.438 (Apache-2.0, owner-approved), reads policy PDF text; see THIRD_PARTY_NOTICES.md
 desktop/build.mjs     copy www, icon, package, ad-hoc sign, dmg
 desktop/*smoke.js     end-to-end tests
 ```
@@ -79,9 +81,18 @@ npm install && npx install-electron   # first time
 npm start                             # run the app (copies ../www first)
 npm run smoke                         # boot, legacy lock, network blocked, sign-in
 npm run signin-smoke                  # sign-in v2 end to end: PASS/FAIL lines, exit 1 on failure
+npm run import-smoke                  # statement import: made-up broker files + ~30 broken ones, two people, re-imports, undo
+npm run insurance-smoke               # policy PDFs: made-up papers, fields, encrypted store, viewer, Ask passages (AI=1 adds the model step)
 npm run ask-smoke                     # Ask Roots on every page (needs Ollama/LM Studio running)
 npm run build                         # Roots.app + dist/Roots arm64.dmg (ad-hoc signed)
+npm run install-app                   # build, then replace /Applications/Roots.app in place (install.sh)
 ```
+
+**Installing on this Mac: always `npm run install-app`** (or `npm run install-app -- --no-build` after a build).
+It asks a running Roots to quit (never kills it), replaces `/Applications/Roots.app`, checks the signature and that
+the installed UI matches `www/index.html`, then deletes the unpacked build and any stray copy so Spotlight shows one
+Roots. Never copy, rename or move `.app` bundles by hand and never keep backup `.app` copies: the source is in git and
+`dist/Roots arm64.dmg` reinstalls the last build.
 
 `SMOKE_OUT=/some/folder` keeps the screenshots. Runtime errors at boot show in the smoke test's `errors` line.
 
@@ -96,7 +107,9 @@ Delete the script afterwards.
 ## Security invariants (never regress)
 
 - `contextIsolation: true`, `sandbox: true`, `nodeIntegration: false`; `devTools` only when not packaged.
-- `setContentProtection(true)` on every window.
+- Release builds (`npm run build:release`): `setContentProtection(true)` on every window, through `desktop/privacy.js`.
+  Builds for this Mac (`npm start`, `npm run build`, `npm run install-app`) leave it off so the owner can take
+  screenshots while developing (owner's decision, Dec 2026). Never ship a build made without `--release`.
 - `session.webRequest.onBeforeRequest` blocks everything but the app's own schemes; `smoke.js` must still report the
   internet request as `blocked`.
 - Permissions: only the folder picker and audio-only microphone.
@@ -107,12 +120,16 @@ Delete the script afterwards.
 - Locking zeroes the key and sets `state = null`; it triggers on screen lock, sleep, idle and window close.
 - Model output is escaped and can only produce `GO:` (open a page) and `DO: whatif` actions.
 - Excel and PDF exports keep their "this file is not locked" warning.
+- Policy PDFs: encrypted (AES-GCM) with `state.docKey`, which lives inside the record, so they are as locked as the record;
+  the viewer is a sandboxed window fed from memory over `rootsdoc://` (the page itself cannot fetch it); "Save a copy" says
+  the copy is not locked; texts are cleared on lock. `onBeforeRequest` allows only `rootsdoc:` and Chromium's built-in PDF
+  viewer extension id beyond the app's own schemes.
 
 ## Release steps
 
 1. Bump `appVersion` in `desktop/build.mjs` and `version` in `desktop/package.json`.
 2. Parse check, `npm run smoke`, `npm run signin-smoke`, `npm run ask-smoke`.
 3. Manual pass of sign-in, Touch ID, import, exports, reminders, Talk mode, appearance, menus.
-4. `npm run build`; install from the `.dmg` on a clean account.
+4. `npm run build:release` (screenshots blocked); install from the `.dmg` on a clean account and check a screenshot shows the window blank.
 5. For public builds: Developer ID signing, hardened runtime, notarisation (not automated yet).
 6. Release notes (mention any record-format change), tag, attach the `.dmg`. Never commit `desktop/dist/`.

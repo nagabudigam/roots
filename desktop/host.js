@@ -65,7 +65,7 @@ async function status() {
         } catch (e) { caps.set(m.id, []); }
         m.audio = caps.get(m.id).includes('audio');
       }));
-      return { running: true, provider: s.provider, name: s.name, whisper: await whisperUp(), models: models.filter(m => !/embed/i.test(m.id)) };
+      return { running: true, provider: s.provider, name: s.name, mem: require('node:os').totalmem(), whisper: await whisperUp(), models: models.filter(m => !/embed/i.test(m.id)) };
     } catch (e) { /* try the next one */ }
   }
   return { running: false, installed: fs.existsSync('/Applications/Ollama.app') ? 'Ollama' : fs.existsSync('/Applications/LM Studio.app') ? 'LM Studio' : '' };
@@ -102,7 +102,7 @@ async function transcribe(b64, model) {
     return { text };
   } catch (e) { return { error: e.cause && e.cause.code === 'ECONNREFUSED' ? 'Ollama stopped running.' : e.message }; }
 }
-async function chat(send, { id, provider, model, messages }) {
+async function chat(send, { id, provider, model, messages, format, ctx, temp }) {
   const s = serverOf(provider); if (!s) return send({ id, error: 'No model app found on this Mac.', done: true });
   const ctl = new AbortController(); running.set(id, ctl);
   const post = body => fetch(s.base + (provider === 'ollama' ? '/api/chat' : '/v1/chat/completions'), {
@@ -111,9 +111,11 @@ async function chat(send, { id, provider, model, messages }) {
   try {
     let r;
     if (provider === 'ollama') {
-      r = await post({ model, messages, stream: true, think: false, options: { temperature: 0.3, num_ctx: 16384 } });
-      if (!r.ok && r.status === 400) r = await post({ model, messages, stream: true, options: { temperature: 0.3, num_ctx: 16384 } }); // models that cannot switch thinking off
-    } else r = await post({ model, messages, stream: true, temperature: 0.3 });
+      /* v5: policy files. Reading a policy asks for strict JSON (format = a JSON schema), a longer context and no randomness. */
+      const options = { temperature: temp >= 0 && temp <= 1 ? temp : 0.3, num_ctx: ctx >= 4096 && ctx <= 65536 ? ctx : 16384 }, fmt = format && typeof format === 'object' ? { format } : {};
+      r = await post({ model, messages, stream: true, think: false, options, ...fmt });
+      if (!r.ok && r.status === 400) r = await post({ model, messages, stream: true, options, ...fmt }); // models that cannot switch thinking off
+    } else r = await post({ model, messages, stream: true, temperature: temp >= 0 && temp <= 1 ? temp : 0.3, ...(format && typeof format === 'object' ? { response_format: { type: 'json_schema', json_schema: { name: 'policy', schema: format } } } : {}) });
     if (!r.ok) throw new Error(`${s.name} said: ${(await r.text()).slice(0, 300) || r.status}`);
     const dec = new TextDecoder(); let buf = '';
     for await (const part of r.body) {

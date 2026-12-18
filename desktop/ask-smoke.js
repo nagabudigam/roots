@@ -26,7 +26,7 @@ app.whenReady().then(async () => {
     console.log(t + (s ? "." + s : ""), r); await shot(`p-${t}${s ? "-" + s : ""}.png`);
   }
   // ask about one card on Check-up
-  await js(`tab='sugg'; sub.sugg='check'; render(); await new Promise(r=>setTimeout(r,300)); const c=[...document.querySelectorAll('.ck-first')][0]; c.querySelector('.ask-sp').click(); return 1`);
+  await js(`tab='sugg'; sub.sugg='check'; render(); await new Promise(r=>setTimeout(r,300)); const c=document.querySelector('.mb-lad')||document.querySelector('.ck-first'); c.querySelector(':scope>.ask-sp').click(); return 1`);
   console.log('focus', await js(`return JSON.stringify(ask.focus&&{label:ask.focus.label, text:ask.focus.text.slice(0,80)})`));
   let t0 = Date.now();
   await js(`askSend('Why is this first, and is the amount right?'); return 1`); await wait();
