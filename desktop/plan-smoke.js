@@ -595,6 +595,53 @@ app.whenReady().then(async () => {
   }
   /* ---- p3-holdings end ---- */
 
+  /* p3-scen */
+  /* ---- p3-scen (Wave 3): D1 plans side by side, D2 five stress tests, L1 past Indian markets from a file the family drops.
+     Figures on the sample family as built (Dec 2026); the past-years file is desktop/fixtures/past-years-madeup.csv (made up). ---- */
+  {
+    const CSV = JSON.stringify(fs.readFileSync(path.join(__dirname, 'fixtures', 'past-years-madeup.csv'), 'utf8'));
+    await check('p3-scen: scBase replays the plan after the last salary exactly, and leaves the real figures alone', `${S}
+      const before=JSON.stringify(state), B=scBase(), r=scRun(B), off=r.path.map((v,k)=>Math.abs(v-B.V[k])/Math.max(1,B.V[k])).reduce((a,b)=>Math.max(a,b),0);
+      const ok=B.yr0===2053&&off<1e-9&&r.out===null&&Math.abs(B.N[0]-needs().corpus)/needs().corpus<1e-6&&JSON.stringify(state)===before;
+      return JSON.stringify({ok,why:'from '+B.yr0+', '+B.K+' years, largest gap '+off.toExponential(1)+', still needed '+fmt(B.N[0])})`);
+    await check('p3-scen: scFigures gives Today, Both stop at 55 and a 2-year break as on the D1 mock', `${S}
+      const before=JSON.stringify(state), [a,b]=state.members, T=scFigures({}), F=scFigures({members:{[a.id]:{retire:55},[b.id]:{retire:55}}}), G=scFigures({gaps:[{who:b.id,from:(YEAR+1)+'-01',months:24,pay:0}]});
+      const ok=T.lasted===284&&Math.round(T.likelyT/1e5)===551&&Math.round(T.aimT/1e5)===243&&T.lastYr===2053&&!T.outYr&&F.lastYr===2048&&F.lasted===222&&Math.round(F.likelyT/1e5)===392&&Math.round(G.gap.short)===10750&&Math.round(G.gap.catchUp)===92621&&G.lasted===279&&JSON.stringify(state)===before;
+      return JSON.stringify({ok,why:'today '+fmt(T.likelyT)+' vs '+fmt(T.aimT)+', '+T.lasted+'; both 55: '+F.lastYr+', '+F.lasted+'; break short '+fmt(G.gap.short)+', catch-up '+fmt(G.gap.catchUp)})`);
+    await check('p3-scen: scStress gives the five tests their words on the sample family', `${S} ${sane}
+      const before=JSON.stringify(state), X=scStress(), v=k=>X.tests.find(t=>t.k===k).v, ks=X.tests.map(t=>t.k).join(',');
+      const ok=ks==='salary,dies,accident,decade,prices'&&v('salary')==='holds'&&v('dies')==='short'&&v('accident')==='breaks'&&v('decade')==='holds'&&v('prices')==='breaks'&&X.tests.every(t=>t.lines&&t.prot&&t.step)&&!walk(X.tests.map(t=>t.yy))&&JSON.stringify(state)===before;
+      return JSON.stringify({ok,why:X.tests.map(t=>t.k+' '+t.v).join(', ')})`);
+    await check('p3-scen: scPastParse reads the made-up file and refuses broken ones in plain words', `${S}
+      const g=scPastParse(${CSV},'past-years-madeup.csv'), f=s=>scPastParse(s,'x.csv');
+      const e1=f('year,shares\\n2000,1'), e2=f('year,shares,gold,prices\\n2000,1,2,3\\n2002,1,2,3'), e3=f('year,shares,gold,prices\\n'+[...Array(5)].map((_,i)=>(2000+i)+',1,2,3').join('\\n')), e4=f('');
+      const fr=f('year,shares,gold,prices\\n'+[...Array(12)].map((_,i)=>(2000+i)+',0.1,0.02,0.04').join('\\n'));
+      const ok=g.ok&&g.from===2000&&g.to===2025&&g.rows.length===26&&g.rows.find(r=>r[0]===2008)[1]===-51&&!e1.ok&&/Not found: gold, prices/.test(e1.why)&&!e2.ok&&/No row for 2001/.test(e2.why)&&!e3.ok&&!e4.ok&&fr.ok&&fr.rows[0][1]===10;
+      return JSON.stringify({ok,why:'file '+g.from+'–'+g.to+'; '+[e1,e2,e3,e4].map(e=>e.why.split('.')[0]).join(' | ')})`);
+    await check('p3-scen: scPast on the made-up file: 17 of 17 starts hold, 2008 is the hardest, at 30% shares', `${S}
+      const g=scPastParse(${CSV},'past-years-madeup.csv'); state.pastYears={name:g.name,at:'2026-12-19',rows:g.rows}; const before=JSON.stringify(state);
+      const X=scPast({}), Y=scPast({members:{[state.members[0].id]:{retire:55},[state.members[1].id]:{retire:55}}},{lite:true});
+      const ok=X.starts.length===17&&X.held===17&&X.verdict==='holds'&&X.hardest.y===2008&&Math.round(X.e*100)===30&&Math.round(X.hardest.run.low/X.B.d(X.hardest.run.lowK)/1e5)===464&&X.alt&&Math.round(X.alt.e*100)===77&&Y.held===17&&Y.hardest.y===2008&&JSON.stringify(state)===before;
+      return JSON.stringify({ok,why:X.held+' of '+X.starts.length+', hardest '+X.hardest.y+', shares '+Math.round(X.e*100)+'% (as held: '+Math.round(X.alt.e*100)+'%)'})`);
+    await check('p3-scen: an empty family gets no figures, a clear empty page, and no file is read', `
+      state=defaults(); state.sample=false; tab='needs'; sub.needs='plans'; render(); const p=document.querySelector('#main').innerText; sub.needs='stress'; render(); const q=document.querySelector('#main').innerText;
+      const ok=scFigures({})===null&&scStress()===null&&scPast({})===null&&scPastFile()===null&&/Plans side by side/.test(p)&&/Add your family/.test(p)&&/What if something goes wrong/.test(q)&&!/NaN|undefined|Infinity/.test(p+q);
+      return JSON.stringify({ok,why:'plans and stress pages show the empty card'})`);
+    await check('p3-scen: edge case: a retired couple (no salary left) and one earner with long names render without NaN', `${S}
+      const [a,b]=state.members; a.birth=YEAR-66; b.birth=YEAR-63; a.retire=60; b.retire=60; a.name='Venkata Subrahmanyam Ramachandran';
+      const g=scPastParse(${CSV},'f.csv'); state.pastYears={name:g.name,at:'2026-12-19',rows:g.rows};
+      const T=scFigures({}), X=scStress(); tab='needs'; let t=''; for(const v of ['plans','stress']){sub.needs=v; scSeg='tests'; render(); t+=document.querySelector('#main').innerText; scSeg='past'; render(); t+=document.querySelector('#main').innerText}
+      scSeg='tests';
+      const ok=!!T&&!!X&&X.tests.length>=3&&!/NaN|undefined|Infinity|\\[object/.test(t)&&t.includes('Venkata Subrahmanyam Ramachandran');
+      return JSON.stringify({ok,why:'last salary '+T.lastYr+', '+T.lasted+' of 300; tests '+X.tests.map(t=>t.k+' '+t.v).join(', ')})`);
+    await check('p3-scen: the subnav keeps Plans and Stress tests; Today and three example plans are listed, and Today cannot be deleted', `${S}
+      tab='needs'; sub.needs='plans'; shRoute&&shRoute(); render(); const kept=sub.needs==='plans'; const L=scList(); const t=L.find(s=>s.today);
+      const html=document.querySelector('#main').innerHTML, sub2=[...document.querySelectorAll('.subnav [data-sub], [data-sub]')].map(e=>e.dataset.sub).join(',');
+      const ok=kept&&!!t&&L.length===4&&/sc-chip/.test(html)&&/data-act="scShow"/.test(html)&&!html.includes('data-act="scDel" data-id="'+t.id+'"')&&/plans/.test(sub2)&&/stress/.test(sub2);
+      return JSON.stringify({ok,why:L.length+' plans: '+L.map(s=>s.name).join(', ')})`);
+  }
+  /* ---- p3-scen end ---- */
+
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
   app.exit(fails || errors.length ? 1 : 0);

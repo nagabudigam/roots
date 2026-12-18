@@ -5504,6 +5504,104 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 /* Person pills: full first names at desktop widths */
 @media (min-width:600px){.scope .sh-nm{max-width:16em}}
 /* p3-lead-ui css end */
+/* p3-scen css: Goals & retirement › Plans and Stress tests (D1-A, D2-A, L1-A). Scoped with body[data-sec=plan] and sc- classes. */
+body[data-sec=plan] .sc-h{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+body[data-sec=plan] .sc-h h2{margin:0 0 4px} body[data-sec=plan] .sc-h .sub{margin:0;max-width:72ch} body[data-sec=plan] .sc-h>.btn{flex:none}
+body[data-sec=plan] .sc-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 14px}
+body[data-sec=plan] .sc-cl{font-size:13px;color:var(--text2);font-weight:600;margin-right:2px}
+body[data-sec=plan] .sc-chip{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:980px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+body[data-sec=plan] .sc-chip.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+body[data-sec=plan] .sc-chip svg{width:14px;height:14px;flex:none} body[data-sec=plan] .sc-chip:disabled{cursor:default;opacity:1}
+body[data-sec=plan] .sc-chips .sc-add{margin-left:auto;flex:none}
+body[data-sec=plan] .sc-tw{overflow-x:auto;max-width:100%}
+body[data-sec=plan] table.sc-t{table-layout:fixed;min-width:600px;width:100%}
+body[data-sec=plan] table.sc-t th,body[data-sec=plan] table.sc-t td{vertical-align:top;padding:11px 12px;white-space:normal;line-height:1.35}
+body[data-sec=plan] table.sc-t th:first-child,body[data-sec=plan] table.sc-t td:first-child{width:28%;padding-left:0}
+body[data-sec=plan] table.sc-t.sc-n1{min-width:0} body[data-sec=plan] table.sc-t.sc-n1 th:first-child,body[data-sec=plan] table.sc-t.sc-n1 td:first-child{width:45%}
+body[data-sec=plan] table.sc-t th b{display:block;color:var(--text);font-size:14px}
+body[data-sec=plan] table.sc-t small{display:block;color:var(--text2);font-size:12px;font-weight:400;margin-top:3px}
+body[data-sec=plan] table.sc-t td{font-weight:600;font-variant-numeric:tabular-nums}
+body[data-sec=plan] table.sc-t td.sc-l{color:var(--text2);font-weight:600}
+body[data-sec=plan] table.sc-t td.sc-d{background:color-mix(in srgb,var(--warn) 9%,transparent);box-shadow:inset 3px 0 0 var(--warn)}
+body[data-sec=plan] table.sc-t td.sc-w{background:color-mix(in srgb,var(--crit) 8%,transparent);box-shadow:inset 3px 0 0 var(--crit)}
+body[data-sec=plan] table.sc-t td.sc-d,body[data-sec=plan] table.sc-t td.sc-w{padding-left:14px}
+body[data-sec=plan] .sc-wk{color:var(--crit);font-weight:600}
+body[data-sec=plan] .sc-mk svg{width:13px;height:13px;color:var(--warn);vertical-align:-2px;margin-right:5px}
+body[data-sec=plan] td.sc-w .sc-mk svg,body[data-sec=plan] .sc-mk.sc-w svg{color:var(--crit)}
+body[data-sec=plan] .sc-v{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:980px;font-size:13px;font-weight:600;white-space:nowrap;line-height:1.3;flex:none}
+body[data-sec=plan] .sc-v svg{width:14px;height:14px;flex:none}
+body[data-sec=plan] .sc-v-holds{color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+body[data-sec=plan] .sc-v-tight{color:var(--warn);background:color-mix(in srgb,var(--warn) 13%,transparent)}
+body[data-sec=plan] .sc-v-short,body[data-sec=plan] .sc-v-breaks{color:var(--crit);background:color-mix(in srgb,var(--crit) 11%,transparent)}
+body[data-sec=plan] .sc-v-na{color:var(--text2);background:color-mix(in srgb,var(--text) 6%,transparent)}
+body[data-sec=plan] .sc-most{margin:14px 0 6px;line-height:1.5} body[data-sec=plan] .sc-lg,body[data-sec=plan] .sc-hid{margin:8px 0 0;line-height:1.5}
+body[data-sec=plan] .sc-disc{margin:12px 2px 0}
+body[data-sec=plan] .sc-ml{list-style:none;margin:0;padding:0}
+body[data-sec=plan] .sc-ml li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--grid)} body[data-sec=plan] .sc-ml li:first-child{border-top:0}
+body[data-sec=plan] .sc-ml small{display:block;color:var(--text2);font-size:12.5px;margin-top:2px} body[data-sec=plan] .sc-ma{display:flex;gap:14px;flex:none}
+body[data-sec=plan] .sc-del{color:var(--crit)}
+body[data-sec=plan] .sc-new .sub{margin:2px 0 0}
+body[data-sec=plan] .sc-sofar{display:flex;gap:6px;align-items:flex-start;margin:10px 0 0;font-weight:600} body[data-sec=plan] .sc-sofar svg{width:15px;height:15px;color:var(--good);flex:none;margin-top:2px}
+body[data-sec=plan] .sc-err{margin:10px 0 0}
+body[data-sec=plan] .sc-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:14px 0 4px}
+body[data-sec=plan] .sc-opt{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-content:start;text-align:left;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+body[data-sec=plan] .sc-opt:hover{border-color:var(--accent)} body[data-sec=plan] .sc-opt svg{grid-row:span 2;width:18px;height:18px;color:var(--accent);margin-top:1px}
+body[data-sec=plan] .sc-opt small{color:var(--text2);font-size:12.5px}
+body[data-sec=plan] .sc-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px 16px;margin:14px 0 4px}
+body[data-sec=plan] .sc-fg label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}
+body[data-sec=plan] .sc-fg small{font-weight:400;color:var(--text2);font-size:12px}
+body[data-sec=plan] .sc-fb{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+body[data-sec=plan] .sc-sw{margin:0 0 14px}
+body[data-sec=plan] .sc-th{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+body[data-sec=plan] .sc-th h2,body[data-sec=plan] .sc-th h3{margin:0}
+body[data-sec=plan] :is(.sc-test,.sc-hard,.sc-pp,.sc-lim,.sc-pe,.sc-past) h3{font-size:17px;font-weight:600;text-transform:none;letter-spacing:normal;color:var(--text);line-height:1.3}
+body[data-sec=plan] :is(.sc-pp,.sc-lim) h3{margin:0 0 10px}
+body[data-sec=plan] :is(.sc-mc p,.sc-pe p,p.sc-hid,p.sc-lg) .lnk{display:inline;min-height:0;height:auto;padding:0;vertical-align:baseline;line-height:inherit;white-space:normal;text-align:left}
+body[data-sec=plan] :is(.sc-test,.sc-mc,.sc-past,.sc-hard,.sc-lim,.sc-pe) p{max-width:86ch;line-height:1.5}
+body[data-sec=plan] .sc-test p{margin:10px 0 0}
+body[data-sec=plan] .sc-pr{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--text) 4%,transparent);line-height:1.45}
+body[data-sec=plan] .sc-pr dt{font-weight:600;color:var(--text2)} body[data-sec=plan] .sc-pr dd{margin:0}
+body[data-sec=plan] .sc-yy{margin:12px 0 0;padding:0} body[data-sec=plan] .sc-yy:not([open]){margin-bottom:-4px} body[data-sec=plan] .sc-yy>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13.5px}
+body[data-sec=plan] table.sc-yt{margin-top:8px} body[data-sec=plan] table.sc-yt td,body[data-sec=plan] table.sc-yt th{padding:7px 10px;white-space:normal}
+body[data-sec=plan] table.sc-yt th.r,body[data-sec=plan] table.sc-yt td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+body[data-sec=plan] table.sc-yt small{color:var(--text2)} body[data-sec=plan] .sc-yn{margin:6px 0 0}
+body[data-sec=plan] .sc-odds{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+body[data-sec=plan] .sc-tl{margin:12px 0 8px}
+body[data-sec=plan] .sc-lw{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 14px;align-items:center;margin:12px 0}
+body[data-sec=plan] .sc-lw dd{margin:0;line-height:1.45}
+body[data-sec=plan] .sc-file{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+body[data-sec=plan] .sc-file p{display:flex;gap:8px;align-items:flex-start;margin:0;line-height:1.45} body[data-sec=plan] .sc-file p svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--text2)}
+body[data-sec=plan] .sc-fa{display:flex;gap:14px;align-items:center;flex:none}
+body[data-sec=plan] .sc-big{font-size:17px;margin:10px 0 0}
+body[data-sec=plan] .sc-ycs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+body[data-sec=plan] .sc-yc{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:12.5px;font-variant-numeric:tabular-nums;cursor:pointer}
+body[data-sec=plan] .sc-yc.hard{border-color:var(--s2);font-weight:700;box-shadow:inset 0 -2px 0 var(--s2)} body[data-sec=plan] .sc-yc small{font-size:11px;color:var(--text2);font-weight:600;margin-left:2px}
+body[data-sec=plan] .sc-yc.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+body[data-sec=plan] .sc-yc svg{width:12px;height:12px;color:var(--warn)}
+body[data-sec=plan] .sc-ch{font-size:15px;margin:4px 0 2px}
+body[data-sec=plan] .sc-chart{margin:10px 0 6px;min-height:250px;width:100%} body[data-sec=plan] .sc-chart svg{display:block} body[data-sec=plan] .sc-cut{margin:4px 0 0}
+body[data-sec=plan] .sc-cl2{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--text2);margin:4px 0 10px}
+body[data-sec=plan] .sc-li{display:inline-block;width:18px;height:0;border-top:2.5px solid var(--s2);vertical-align:middle;margin-right:6px}
+body[data-sec=plan] .sc-li.oth{border-top:1.5px solid var(--s6)} body[data-sec=plan] .sc-li.base{border-top-color:var(--s1)} body[data-sec=plan] .sc-li.need{border-top:2px dashed var(--text2)}
+body[data-sec=plan] .sc-alt{margin:10px 0 0}
+body[data-sec=plan] table.sc-ppt td{vertical-align:top;white-space:normal} body[data-sec=plan] table.sc-ppt small{display:block;color:var(--text2)} body[data-sec=plan] table.sc-ppt .sc-v{margin-right:6px}
+body[data-sec=plan] .sc-lim .fold-l,body[data-sec=plan] .sc-lim details.fold{margin-top:12px}
+body[data-sec=plan] .sc-drop{display:flex;align-items:center;gap:12px;padding:16px;margin:14px 0;border:1.5px dashed var(--border);border-radius:12px;flex-wrap:wrap}
+body[data-sec=plan] .sc-drop>svg{width:20px;height:20px;color:var(--text2);flex:none} body[data-sec=plan] .sc-drop>span{flex:1 1 220px;line-height:1.45} body[data-sec=plan] .sc-drop .btn{flex:none}
+body[data-sec=plan] .sc-pe h3{font-size:15px;margin:18px 0 6px}
+body[data-sec=plan] .sc-pre{font:12.5px/1.5 ui-monospace,Menlo,monospace;background:color-mix(in srgb,var(--text) 5%,transparent);padding:10px 12px;border-radius:8px;overflow-x:auto;margin:6px 0;max-width:420px}
+body[data-sec=plan] .sc-src{margin:6px 0;padding-left:20px;line-height:1.5} body[data-sec=plan] .sc-src li{margin:4px 0;max-width:86ch}
+body[data-sec=plan] .sc-rl{margin:4px 0 0}
+body[data-sec=plan] #needsOut .sc-rl a{text-decoration:none;font-weight:600;color:var(--accent)}
+@media (max-width:600px){
+  body[data-sec=plan] .sc-chips .sc-add{margin-left:0}
+  body[data-sec=plan] table.sc-t{min-width:520px} body[data-sec=plan] table.sc-t.sc-n1{min-width:0}
+  body[data-sec=plan] table.sc-t th:first-child,body[data-sec=plan] table.sc-t td:first-child{position:sticky;left:0;background:var(--surface);z-index:1;width:132px}
+  body[data-sec=plan] .sc-pr,body[data-sec=plan] .sc-lw{grid-template-columns:minmax(0,1fr)} body[data-sec=plan] .sc-pr dd{margin-bottom:6px}
+  body[data-sec=plan] .sc-ml li{flex-direction:column;align-items:flex-start}
+}
+@media print{body[data-sec=plan] .sc-tw{overflow:visible} body[data-sec=plan] table.sc-t{min-width:0}}
+/* p3-scen css end */
 </style>
 </head>
 <body>
@@ -17302,6 +17400,455 @@ document.addEventListener('change',e=>{const i=e.target; if(i&&i.type==='date') 
 if(typeof OB_KINDS!=='undefined'){const s=OB_KINDS.find(z=>z[0]==='other'); if(s&&s[3]==='Chit fund, crypto, RSUs…') s[3]='Chit fund, crypto, RSUs and more'}
 /* p3-ui-forms js end */
 
+/* p3-scen js start */
+/* Wave 3 · scen: Goals & retirement › Plans (D1-A, saved plans side by side) and › Stress tests (D2-A, five plain tests and the
+   300-run test in plain words; L1-A, the plan replayed through past Indian markets from a past-years file the family drops).
+   Owner functions (every screen calls these; none of them changes the family's figures, all run on a copy via withScenario):
+     scFigures(patch)   one plan's lines: goals a month, last salary, likely against the aim in today's prices, the year the
+                        money runs out, the market test, goals that wait, and the plan's word
+     scStress()         the 300-run test explained and the five tests, each with a verdict word, what protects, one step and
+                        the years that matter
+     scBase(), scRun()  the path after the last salary, year by year, read off simulate(): each year's outflow is what Roots'
+                        own path takes out, so with Roots' usual rates scRun gives back the same path; with other yearly
+                        returns it replays the plan (the bad ten years, past markets)
+     scPastFile()       the past-years file the family chose (state.pastYears), checked; scPastParse(text, name) reads one
+     scPast(patch)      every past start year, the hardest one, the word, the "if nothing moves to safer kinds" line and
+                        "if the past years start today"
+   New state, read as state.x||… so older files load unchanged: state.scenarios[] = {id, name, patch, what[], at, today?, show?}
+   (Wave 0's list; what/at/today/show added) and state.pastYears = {name, at, rows:[[year, shares %, gold %, prices %]]}. */
+SH_SUBS.plan.push(['needs','plans','Plans','clipboard','what if, saved plans, try-outs'],['needs','stress','Stress tests','gauge','what if something goes wrong, past markets']);
+{const o=shRoute; shRoute=function(){const k=tab==='needs'&&(sub.needs==='plans'||sub.needs==='stress')?sub.needs:null; const v=o.apply(this,arguments); if(k&&tab==='needs') sub.needs=k; return v}}
+let scSeg='tests', scNewS=null, scPY=null;
+const SC_V={holds:['Holds','okc','ok'],tight:['Tight','alert','mid'],short:['Short','alertc','bad'],breaks:['Breaks','x','bad'],na:['Does not apply','clock','na']}, SC_RANK={breaks:0,short:1,tight:2,holds:3,na:4};
+const scYou=m=>!!m&&/^you$/i.test(String(m.name||'').trim());
+const scNm=m=>!m?'someone':scYou(m)?'you':esc(m.name), scNmC=m=>!m?'Someone':scYou(m)?'You':esc(m.name), scPos=m=>!m?'their':scYou(m)?'your':esc(m.name)+'’s', scPosC=m=>!m?'Their':scYou(m)?'Your':esc(m.name)+'’s';
+const scTxt=s=>String(s||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+function scVw(k){const v=SC_V[k]||SC_V.na; return `<span class="sc-v sc-v-${k}">${ic(v[1])}${v[0]}</span>`}
+function scIn10(p){const k=p>=1?10:p<=0?0:Math.min(9,Math.max(1,Math.round(p*10))); return p>=1?'10 times in 10':p<=0?'0 times in 10':p>.95?'more than 9 times in 10':p<.05?'less than 1 time in 10':`about ${k} time${k===1?'':'s'} in 10`}
+function scYoung(){const ad=adults(); return ad.slice().sort((a,b)=>b.birth-a.birth)[0]||null}
+function scAges(y){return listAnd(adults().map((m,j)=>j?`${scNm(m)} ${y-m.birth}`:`${scNm(m)} ${scYou(m)?'are':'is'} ${y-m.birth}`))}
+function scGoalsMo(){try{return potPlan().reduce((s,p)=>s+(p.mo||0),0)}catch(e){return 0}}
+function scMonTxt(m){return new Date(YEAR,NOW.getMonth()+m,1).toLocaleDateString('en-IN',{month:'short',year:'numeric'})}
+function scEarners(){const W=workPlan(); return W.earn.filter(working).slice().sort((a,b)=>b.income-a.income)}
+function scSips(W,not){return state.holdings.filter(h=>h.monthly>0&&!PAYROLL.has(h.cls)&&payStop(h,W)>0&&h.owner!==not).reduce((s,h)=>s+h.monthly,0)}
+/* the path after the last salary, year by year (k = 0 is the year it stops), in that year's rupees. C[k]: what Roots' own path takes
+   out in year k (living costs, EMIs still due, goals after that year), read so that growing at the usual rate gives back the path.
+   N[k]: what the years left still need then (the same sum as the aim at k = 0). */
+function scBase(){
+  const n=needs(); if(!n) return null;
+  const L=state.levers, W=workPlan(), R=W.R, K=Math.max(1,Math.round(n.span)), p=L.postRet/100, i=L.inflation/100;
+  const s=simulate({months:(n.yrs+n.span)*12,skipRE:true}), V=[], C=[], N=new Array(K+1).fill(0);
+  for(let k=0;k<=K;k++) V.push(Math.max(0,s.nom[Math.min(s.N,R+12*k)]||0));
+  const need0=retSpend().base;
+  for(let k=0;k<K;k++) C.push(V[k+1]>0?Math.max(0,V[k]-V[k+1]/(1+p)):need0*Math.pow(1+i,n.yrs+k));
+  for(let k=K-1;k>=0;k--) N[k]=C[k]+N[k+1]/(1+p);
+  return {n,R,K,p,i,V,C,N,s,yr0:YEAR+n.yrs,d:k=>Math.pow(1+i,n.yrs+k)};
+}
+/* r(k): the yearly return for year k, or null for Roots' usual rate */
+function scRun(B,r){
+  let v=B.V[0], out=null, lowM=Infinity, lowK=0; const path=[v], below=[];
+  for(let k=0;k<B.K;k++){
+    if(B.N[k]>0){const m=v/B.N[k]; if(m<lowM){lowM=m; lowK=k} if(v<B.N[k]-1) below.push(k)}
+    if(out===null&&v<B.C[k]-1){out=k; v=0} else if(out===null){const g=r?r(k):null; v=(v-B.C[k])*(1+(g==null?B.p:g))}
+    path.push(Math.max(0,v));
+  }
+  return {path,out,outYr:out===null?null:B.yr0+out,lowK,lowM:isFinite(lowM)?lowM:0,low:path[lowK],below};
+}
+/* one plan on a copy of the figures */
+function scFigures(patch){
+  return withScenario(patch||{},S=>{
+    const n=needs(); if(!n) return null;
+    const L=state.levers, i=L.inflation/100, W=workPlan(), R=W.R, b=budget(), d=Math.pow(1+i,n.yrs), yg=scYoung();
+    const mc=monteCarlo({months:(n.yrs+n.span)*12,skipRE:true}), lasted=Math.round(mc.lasted*RUNS);
+    const outYr=n.out?YEAR+Math.floor((n.out-1)/12):null, goalsMo=scGoalsMo(), free=b.left;
+    let gap=null; const G=((S._sim&&S._sim.gaps)||[]).find(g=>g&&+g.months>0);
+    if(G){const m=member(G.who), a=simMonth(G.from), k=Math.max(1,Math.round(+G.months)), end=a+k-1, pay=m&&working(m)?m.income/12:0;
+      const short=b.exp+b.pay+b.prem+scSips(W,G.who)-(b.income-pay), took=simulate({months:Math.max(1,end),skipRE:true}).tookL;
+      const after=state.goals.filter(g=>g.year>=YEAR&&g.today>0).map(goalPlan).filter(p=>p.mo>end&&!p.covered);
+      gap={m,a,k,end,short,took,catchUp:after.reduce((s,p)=>s+sipFor(p.need,p.mo-end),0),wait:after.length,from:scMonTxt(a),to:scMonTxt(end)}}
+    const v=outYr?{k:'bad',t:'Runs out in '+outYr}:n.gap>0?{k:'bad',t:'Short of the aim'}:lasted<RUNS*.8?{k:'mid',t:'Works, less room'}:(gap&&gap.short>0)||goalsMo>Math.max(0,free)?{k:'mid',t:'Works, goals wait'}:{k:'ok',t:'Works, with room'};
+    return {n,lastYr:YEAR+n.yrs,likely:n.proj,aim:n.corpus,likelyT:n.proj/d,aimT:n.today,x:n.corpus>0?n.proj/n.corpus:null,outYr,outAge:outYr&&yg?outYr-yg.birth:null,
+      young:yg,life:L.life,lasted,goalsMo,free,gap,short:n.short,verdict:v,stops:W.earn.map(m=>({m,yr:YEAR+W.stopOf(m)/12}))};
+  });
+}
+/* the past-years file: one row a year, shares (with dividends), gold and prices, each the year's change in % */
+function scPastParse(text,name){
+  const lines=String(text||'').replace(/^\uFEFF/,'').split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!/^#/.test(l));
+  if(lines.length<2) return {ok:false,why:'The file has no rows. It needs a first line with the column names, then one line a year.'};
+  const sep=/\t/.test(lines[0])?'\t':/;/.test(lines[0])?';':',', cells=l=>l.split(sep).map(c=>c.trim().replace(/^"|"$/g,''));
+  const H=cells(lines[0]).map(h=>h.toLowerCase()), col=(re,not)=>H.findIndex((h,j)=>re.test(h)&&!(not||[]).includes(j));
+  const cY=col(/year/), cE=col(/share|equit|stock/), cG=col(/gold/), cP=col(/price|inflation|cpi|consumer/,[cE,cG]);
+  const miss=[cY<0?'year':'',cE<0?'shares':'',cG<0?'gold':'',cP<0?'prices':''].filter(Boolean);
+  if(miss.length) return {ok:false,why:`The first line needs four column names: year, shares, gold, prices. Not found: ${miss.join(', ')}.`};
+  const num=v=>{const t=String(v??'').replace(/[−–]/g,'-').replace(/[%\s]/g,''); return t===''?NaN:+t};
+  const rows=[], errs=[];
+  for(let j=1;j<lines.length;j++){const c=cells(lines[j]), y=num(c[cY]), e=num(c[cE]), g=num(c[cG]), p=num(c[cP]);
+    if(!(Number.isInteger(y)&&y>=1950&&y<=YEAR)){errs.push(`line ${j+1}: “${esc(c[cY]||'')}” is not a year from 1950 to ${YEAR}`); continue}
+    const gone=[[e,'shares'],[g,'gold'],[p,'prices']].filter(x=>!isFinite(x[0])).map(x=>x[1]);
+    if(gone.length){errs.push(`${y}: the ${gone.join(' and ')} figure is missing`); continue}
+    rows.push([y,e,g,p])}
+  if(errs.length) return {ok:false,why:`Some rows could not be read: ${errs.slice(0,3).join('; ')}${errs.length>3?` and ${errs.length-3} more`:''}.`};
+  rows.sort((a,b)=>a[0]-b[0]);
+  for(let j=1;j<rows.length;j++){if(rows[j][0]===rows[j-1][0]) return {ok:false,why:`${rows[j][0]} is in the file twice.`}; if(rows[j][0]!==rows[j-1][0]+1) return {ok:false,why:`No row for ${rows[j-1][0]+1}: every year from ${rows[0][0]} to ${rows.at(-1)[0]} needs one.`}}
+  if(rows.length<10) return {ok:false,why:`The file has ${rows.length} years. Roots needs at least 10, so each start has ten past years.`};
+  /* figures written as fractions (0.12 for 12%) are turned into % */
+  if(rows.every(r=>Math.abs(r[1])<2&&Math.abs(r[2])<2&&Math.abs(r[3])<2)) for(const r of rows){r[1]=Math.round(r[1]*1e4)/100; r[2]=Math.round(r[2]*1e4)/100; r[3]=Math.round(r[3]*1e4)/100}
+  const bad=rows.find(r=>r[1]<=-95||r[1]>400||r[2]<=-95||r[2]>400||r[3]<-20||r[3]>100);
+  if(bad) return {ok:false,why:`${bad[0]} looks wrong (shares ${bad[1]}%, gold ${bad[2]}%, prices ${bad[3]}%). Each figure is the year’s change in %, for example −51 for a 51% fall.`};
+  return {ok:true,name:String(name||'past-years file').slice(0,80),rows,from:rows[0][0],to:rows.at(-1)[0]};
+}
+function scPastFile(){
+  const p=state&&state.pastYears; if(!p||!Array.isArray(p.rows)) return null;
+  const rows=p.rows.filter(r=>Array.isArray(r)&&r.length>=4&&r.slice(0,4).every(v=>typeof v==='number'&&isFinite(v))).slice().sort((a,b)=>a[0]-b[0]);
+  if(rows.length<10) return null;
+  return {name:p.name||'past-years file',at:p.at||null,from:rows[0][0],to:rows.at(-1)[0],n:rows.length,rows,by:new Map(rows.map(r=>[r[0],{y:r[0],eq:r[1],gold:r[2],cpi:r[3]}]))};
+}
+/* every past start year, on a copy (patch = a saved plan's changes). o.lite leaves out "from today" (saved plans' lines) */
+function scPast(patch,o){
+  const F=scPastFile(); if(!F) return null; o=o||{};
+  return withScenario(patch||{},()=>{
+    const B=scBase(); if(!B) return null;
+    const L=state.levers, i=B.i, p=B.p, ad=adults(), A=ad.length?Math.round(ad.reduce((s,m)=>s+age(m),0)/ad.length):40, retAge=A+B.n.yrs, cap=mx7FallCap(), risk=mx7Risk();
+    const eqAt=k=>{const e=mx7RetEq(retAge+k,retAge,risk); return (cap!=null?Math.min(e,cap):e)/100};
+    /* gold kept as it is now among retirement money (at most 10%); the rest is safe money at Roots' usual after-work rate */
+    const ret=state.holdings.filter(h=>h.value>0&&retCounts(h).on), T=ret.reduce((s,h)=>s+h.value,0), gS=Math.min(.1,T?ret.reduce((s,h)=>s+h.value*(mixOf(h).gold||0),0)/T:0);
+    /* the second line: shares as Roots' path keeps them in the year the salary stops (nothing moved to safer kinds) */
+    let e0=null, g0=gS; try{withScenario(c=>{c.holdings=c.holdings.filter(h=>retCounts(h).on)},()=>{const s=simulate({months:Math.max(1,B.R),skipRE:true,kinds:true}), m=Math.min(s.N,B.R); let t=0; for(const k in s.kinds) if(k!=='realestate') t+=s.kinds[k][m]; if(t>0){e0=s.kinds.equity[m]/t; g0=Math.min(.5,(s.kinds.gold[m]||0)/t)}})}catch(e){}
+    const real=(x,f)=>(1+x[f]/100)/(1+x.cpi/100)*(1+i)-1;
+    const rFor=(S,eq)=>k=>{const x=F.by.get(S+k); if(!x) return null; const e=eq==null?eqAt(k):eq, g=Math.min(eq==null?gS:g0,1-e); return e*real(x,'eq')+g*real(x,'gold')+(1-e-g)*p};
+    const last=F.to-9, starts=[];
+    for(let S=F.from;S<=last;S++){const r=scRun(B,rFor(S)); starts.push({y:S,run:r,held:r.out===null,tight:r.out===null&&r.below.length>0,years:Math.min(B.K,F.to-S+1)})}
+    if(!starts.length) return null;
+    const hardest=starts.slice().sort((a,b)=>(a.held===b.held?0:a.held?1:-1)||a.run.lowM-b.run.lowM)[0], held=starts.filter(s=>s.held).length, tight=starts.filter(s=>s.tight).length;
+    const verdict=held<starts.length?'breaks':tight?'tight':'holds';
+    let alt=null; if(e0!=null){const al=starts.map(s=>({y:s.y,run:scRun(B,rFor(s.y,e0))})), h=al.find(x=>x.y===hardest.y); alt={e:e0,held:al.filter(x=>x.run.out===null).length,run:h.run}}
+    const mc=monteCarlo({months:(B.n.yrs+B.n.span)*12,skipRE:true}), lasted=Math.round(mc.lasted*RUNS);
+    /* the worst ten years in the file for shares against prices, a year on average */
+    let worst=null; for(let j=0;j+10<=F.rows.length;j++){let f=1; for(let q=j;q<j+10;q++){const x=F.rows[q]; f*=(1+x[1]/100)/(1+x[3]/100)} const a=Math.pow(f,.1)-1; if(!worst||a<worst.a) worst={a,from:F.rows[j][0],to:F.rows[j+9][0]}}
+    let all=1; for(const x of F.rows) all*=(1+x[1]/100)/(1+x[3]/100); const beat=Math.pow(all,1/F.rows.length)-1, own=(1+L.returns.eqmf/100)/(1+i)-1;
+    /* if the past years start today: the money in the year the salary stops, in today's prices */
+    let today=null; const vol=k=>(VOL[k][0]/100)*L.swing/100;
+    if(!o.lite&&B.R>0&&vol('eqmf')>0&&vol('gold')>0){const vals=[];
+      for(let S=F.from;S<=last;S++){let c=0; const norm=()=>{const y=Math.floor(c/5), slot=c%5; c++; const x=F.by.get(S+y); if(!x||slot>1) return 0;
+          const post=12*y+1>B.R, f=slot===0?'eq':'gold', b=post?Math.log(1+L.postRet/100):Math.log(1+L.returns[slot===0?'eqmf':'gold']/100);
+          return (Math.log(Math.max(.01,1+real(x,f)))-b)/vol(slot===0?'eqmf':'gold')};
+        const s=simulate({months:B.R,skipRE:true,norm}); vals.push({y:S,v:s.nom[B.R]/B.d(0)})}
+      vals.sort((a,b)=>a.v-b.v); today={lo:vals[0],hi:vals.at(-1),base:B.V[0]/B.d(0),above:vals.filter(x=>x.v>=B.V[0]/B.d(0)).length,n:vals.length}}
+    return {F,B,starts,hardest,held,tight,verdict,e:eqAt(0),gS,alt,lasted,ranOut:RUNS-lasted,worst,beat,own,today};
+  });
+}
+/* the five tests and the market test, on copies of the figures */
+function scStress(){
+  const n=needs(); if(!n) return null;
+  const L=state.levers, W=workPlan(), R=W.R, b=budget(), yr=YEAR+n.yrs, M=(n.yrs+n.span)*12, yg=scYoung(), E=scEarners(), P=protection();
+  const mc=monteCarlo({months:M,skipRE:true}), base=simulate({months:M,skipRE:true}), cells=mbCells(), cell=k=>cells.find(c=>c.k===k)||null;
+  const box=k=>{const c=cell(k); return c?`Box ${c.n} · ${esc(c.t)}`:''}, act=k=>{const c=cell(k); return c&&c.st!=='ok'?scTxt(c.act):''};
+  const MC={lasted:Math.round(mc.lasted*RUNS),lo:Math.min(mc.p10[R]??n.proj,n.proj),mid:mc.p50[R]??n.proj,hi:Math.max(mc.p90[R]??n.proj,n.proj),need:n.corpus,yr,likely:n.proj,swing:Math.round(VOL.eqmf[0]*L.swing/100),odds:mc.lasted};
+  const run=patch=>withScenario(patch,()=>{const x=needs(); if(!x) return null; const m=monteCarlo({months:(x.yrs+x.span)*12,skipRE:true}), s=simulate({months:(x.yrs+x.span)*12,skipRE:true});
+    return {n:x,lasted:Math.round(m.lasted*RUNS),out:x.out?YEAR+Math.floor((x.out-1)/12):null,nom:s.nom,real:s.real,N:s.N,goalsMo:scGoalsMo(),aim:x.corpus,likely:x.proj,extra:x.extra,gap:x.gap,ef:emergency()}});
+  const tests=[], outTxt=y=>`the investments run out in <b>${y}</b>${adults().length?`, when ${scAges(y)}`:''}`;
+  /* the years that matter: goals, the last salary, the year it runs out, the end; in today's prices */
+  const yy=cols=>{const ev=new Map(), add=(y,t)=>{if(y<YEAR||y>YEAR+M/12) return; ev.set(y,ev.has(y)?ev.get(y)+'; '+t:t)};
+    for(const g of state.goals.filter(g=>g.year>=YEAR&&g.today>0)) add(g.year,`${esc(g.name||'A goal')} paid for`);
+    if(R>0) add(yr,'Last salary stops'); for(const c of cols) if(c.out) add(c.out,`Runs out (${esc(c.t)})`); add(YEAR+Math.floor(M/12),yg?`${scNmC(yg)} ${yg.birth+L.life===YEAR+Math.floor(M/12)?'is '+L.life:'at '+(YEAR+Math.floor(M/12)-yg.birth)}`:'The end of the plan');
+    const val=(c,y)=>{const m=Math.min(M,(y-YEAR)*12); const v=c.at?c.at(m):c.real[Math.min(c.real.length-1,m)]; return v};
+    const ys=[...ev.keys()].sort((a,b)=>a-b);
+    return `<div class="sc-tw"><table class="data stackm sc-yt"><tr><th>Year</th><th>What happens</th><th class="r">Today’s plan</th>${cols.map(c=>`<th class="r">${esc(c.t)}</th>`).join('')}</tr>${ys.map(y=>`<tr><td>${y}</td><td>${ev.get(y)}</td><td class="r">${fmt(base.real[Math.min(M,(y-YEAR)*12)])}</td>${cols.map(c=>`<td class="r">${fmt(val(c,y))}</td>`).join('')}</tr>`).join('')}</table></div><p class="hint sc-yn">Investments, home not counted, in today’s prices.</p>`};
+  const cmp=(r,lbl)=>`Retirement likely <b>${fmt(r.likely)}</b>${Math.abs(r.likely-n.proj)>n.proj*.005?` instead of ${fmt(n.proj)}`:', the same as now'} (${lbl||yr}). Market test <b>${r.lasted} of ${RUNS}</b>.`;
+  /* 1. a salary stops for 6 months */
+  if(E.length){const e=E[0], pay=e.income/12, keep=b.income-pay, short=b.exp+b.pay+b.prem+scSips(W,e.id)-keep, must=b.ess+b.pay+b.prem-keep, r=run({gaps:[{who:e.id,from:1,months:6,pay:0}]}), ef=emergency();
+    const v=!r?'na':r.out?'breaks':ef.have<6*Math.max(0,short)-1?'short':r.lasted<RUNS*.8?'tight':'holds';
+    tests.push({k:'salary',t:'A salary stops for 6 months',v,lines:[
+      `${scPosC(e)} salary, from ${scMonTxt(1)}. ${short>0?`Spending as now: <b>${fmt(short)} a month</b> comes out of savings, <b>${fmt(6*short)}</b> in six months. ${must>0?`Must-pays only, SIPs paused: ${fmt(must)} a month, ${fmt(6*must)} in all.`:'Must-pays only, SIPs paused: the other pay covers them.'}`:'The pay that still comes in covers spending, EMIs and premiums: nothing comes out of savings.'}`,
+      r?cmp(r):''],prot:`${box('ef')}: ${fmt(ef.have)} today, aim ${fmt(ef.need)}`,step:act('ef')||(ef.have<6*Math.max(0,short)?`Build the emergency money up to ${fmt(6*short)}.`:'Keep it where it is, in an FD or savings you can break any day.'),
+      yy:r?yy([{t:'This test',real:r.real,out:r.out}]):''})}
+  else tests.push({k:'salary',t:'A salary stops for 6 months',v:'na',lines:['No one in the family earns a salary now, so this test does not apply.'],prot:box('ef'),step:''});
+  /* 2. an earner dies */
+  if(E.length){const per=E.map(m=>{const lf=P.life.find(x=>x.m.id===m.id)||{have:0,need:0}, cover=lf.have||0, need=lf.need||0;
+      const ls=state.loans.filter(l=>l.balance>0&&(l.owner===m.id||!member(l.owner))).sort((a,c)=>c.balance-a.balance);
+      const pt=c=>{let left=c; const lp={}, cl=[]; for(const l of ls) if(left>=l.balance){lp[l.id]=null; left-=l.balance; cl.push(l)} return {p:Object.assign({gaps:[{who:m.id,from:1,months:Math.max(1,W.stopOf(m)),pay:0}]},cl.length?{loans:lp}:{},left>0?{events:[{year:YEAR,amt:left}]}:{}),cl,left}};
+      const a=pt(cover), r=run(a.p), up=need>cover?run(pt(need).p):null, emi=b.pay-a.cl.reduce((s,l)=>s+(l.emi||0),0), keep=b.income-m.income/12, short=b.exp+b.prem+emi-keep;
+      const v=!r?'na':r.out?'breaks':cover<need-1?'short':r.lasted<RUNS*.8?'tight':'holds';
+      const others=E.filter(x=>x!==m), on=others.length?listAnd(others.map(scNm)):'';
+      const line=`<b>If ${scNm(m)} ${scYou(m)?'die':'dies'}:</b> ${cover?`the term plan pays ${fmt(cover)}. ${a.cl.length?`Clearing the ${a.cl.map(l=>esc(l.name||'loan')).join(' and ')} (${fmt(a.cl.reduce((s,l)=>s+l.balance,0))}) leaves ${fmt(a.left)}.`:`It is kept and invested.`}`:'there is no term cover.'} ${others.length?(short>0?`${scPosC(others[0])} pay is ${fmt(short)} a month short of spending${emi>0?', EMIs':''} and premiums.`:`${scPosC(others[0])} pay covers spending${emi>0?', EMIs':''} and premiums.`):''} ${r?`${r.out?`${fuCap(outTxt(r.out))}. `:''}Market test <b>${r.lasted} of ${RUNS}</b>.${up?` With ${fmt(need)} of cover: ${up.lasted}.`:''}`:''}`;
+      return {m,v,line,r,cover,need}});
+    const v=per.slice().sort((a,c)=>SC_RANK[a.v]-SC_RANK[c.v])[0].v;
+    tests.push({k:'dies',t:'An earner dies',v,lines:per.map(x=>x.line),prot:`${box('life')}: ${per.map(x=>`${scNm(x.m)} ${fmt(x.cover)} of ${fmt(x.need)}`).join('; ')}`,
+      step:act('life')||'Keep the cover until the loans are paid and the children can manage on their own.',yy:yy(per.filter(x=>x.r).map(x=>({t:`If ${scYou(x.m)?'you die':esc(x.m.name)+' dies'}`,real:x.r.real,out:x.r.out})))})}
+  else tests.push({k:'dies',t:'An earner dies',v:'na',lines:['No one in the family earns a salary now, so this test does not apply.'],prot:box('life'),step:''});
+  /* 3. the main earner cannot work after an accident */
+  if(E.length){const e=E[0], acc=state.policies.filter(p=>p.type==='accident'&&(p.owner===e.id||!p.owner)), dis=acc.filter(accDisOf).reduce((s,p)=>s+(p.cover||0),0), accAll=acc.reduce((s,p)=>s+(p.cover||0),0);
+    const r=run(Object.assign({gaps:[{who:e.id,from:1,months:Math.max(1,W.stopOf(e)),pay:0}]},dis>0?{events:[{year:YEAR,amt:dis}]}:{}));
+    const keep=b.income-e.income/12, short=b.exp+b.pay+b.prem+scSips(W,e.id)-keep, v=!r?'na':r.out?'breaks':dis<=0?'short':r.lasted<RUNS*.8?'tight':'holds';
+    tests.push({k:'accident',t:'An earner cannot work after an accident',v,lines:[
+      `${scNmC(e)}, from now. ${P.life.some(x=>x.m.id===e.id&&x.have>0)?`The term plan pays nothing (${scYou(e)?'you are':scNm(e)+' is'} alive). `:''}${dis>0?`The accident cover pays <b>${fmt(dis)}</b> if ${scNm(e)} can never work again.`:accAll>0?`The accident cover of ${fmt(accAll)} pays <b>on death only</b>.`:'There is no accident cover.'}`,
+      r?`${short>0?`${fmt(short)} a month comes out of savings. `:''}${r.out?`${fuCap(outTxt(r.out))}.`:`The money still lasts till ${yg?scNm(yg)+' is ':'age '}${L.life}.`} Market test <b>${r.lasted} of ${RUNS}</b>.`:''],
+      prot:`${box('life')} and accident cover`,step:dis>0?'Keep the cover that pays if you can never work again, and raise it as pay rises.':accAll>0?'Check whether your accident cover also pays if you can never work again (“permanent total disability”). If not, add cover that does.':'Add accident cover that pays if you can never work again (“permanent total disability”).',
+      yy:r?yy([{t:'This test',real:r.real,out:r.out}]):''})}
+  else tests.push({k:'accident',t:'An earner cannot work after an accident',v:'na',lines:['No one in the family earns a salary now, so this test does not apply.'],prot:box('life'),step:''});
+  /* 4. a bad first ten years after work stops: everything earns 0% while prices rise */
+  {const B=scBase(), ten=Math.min(10,B.K), r=scRun(B,k=>k<ten?0:null), v=r.out!==null?'breaks':r.below.length?'tight':'holds', at=B.yr0+ten, cash=3*retSpend().base;
+    const pAt=m=>m<B.R?base.nom[m]/Math.pow(1+B.i,m/12):r.path[Math.min(B.K,Math.floor((m-B.R)/12))]/Math.pow(1+B.i,m/12);
+    tests.push({k:'decade',t:R>0?'A bad first ten years after work stops':'A bad ten years from now',v,lines:[
+      `Your investments earn nothing from ${B.yr0} to ${at-1} while prices rise ${trim(L.inflation)}% a year. They go from <b>${fmt(B.V[0])}</b> to <b>${fmt(r.path[ten])}</b> by ${at} (in today’s prices, ${fmt(B.V[0]/B.d(0))} to ${fmt(r.path[ten]/B.d(ten))})${r.out===null?` and still last till ${yg?scNm(yg)+' is ':'age '}${L.life}`:`; ${outTxt(r.outYr)}`}.`,
+      r.out===null?(r.below.length?`It lasts, but for ${r.below.length} year${r.below.length===1?'':'s'} it is below what the years left need.`:`It holds because the plan has ${trim(Math.round(B.V[0]/B.N[0]*10)/10)} times the aim. With less room, this is the test that breaks plans.`):''],
+      prot:`${box('ret')}: three years of spending kept in safe money (about ${fmt(cash)} in today’s prices), so nothing has to be cashed in a fall`,step:R>0?`Before ${B.yr0}, move three years of spending into safe money (see Taking money out after you stop, on Retirement).`:'Keep three years of spending in safe money, so nothing has to be cashed in a fall.',
+      yy:yy([{t:'This test',at:pAt,out:r.outYr}])})}
+  /* 5. prices rise 2% faster */
+  {const gp={}; for(const g of state.goals) if(g.infl!=null&&isFinite(+g.infl)) gp[g.id]={infl:+g.infl+2};
+    const r=run(Object.assign({levers:{inflation:L.inflation+2}},Object.keys(gp).length?{goals:gp}:{}));
+    if(r){const g0=scGoalsMo(), short=r.aim-r.likely, v=r.out?'breaks':short>0?'short':r.lasted<RUNS*.8?'tight':'holds';
+      tests.push({k:'prices',t:'Prices rise 2% faster',v,lines:[
+        `${trim(L.inflation+2)}% a year instead of ${trim(L.inflation)}%${Object.keys(gp).length?', and each goal’s own price rise 2% faster too':''}. Goals need <b>${fmt(r.goalsMo)} a month</b> instead of ${fmt(g0)}.`,
+        `Retirement aim <b>${fmt(r.aim)}</b> against ${fmt(r.likely)} likely (${yr} rupees)${short>0?`: <b>${fmt(short)} short</b>`:''}. ${r.out?`${fuCap(outTxt(r.out))}.`:`The money lasts till ${yg?scNm(yg)+' is ':'age '}${L.life}.`} Market test <b>${r.lasted} of ${RUNS}</b>.`],
+        prot:`${box('far')} and ${box('ret').replace(/^Box /,'box ')}: shares are the part that grows faster than prices`,step:r.extra>0?`About ${fmt(r.extra)} a month more from now, raised with pay each year, closes the gap on the likely path.`:'Nothing to add now. Keep long-term money in shares, which grow faster than prices.',
+        yy:yy([{t:'This test',real:r.real,out:r.out}])})}}
+  return {MC,tests,n,yr};
+}
+/* ---------------- Plans (D1-A) ---------------- */
+function scList(){if(!Array.isArray(state.scenarios)) state.scenarios=[]; return state.scenarios}
+function scEnsureToday(){
+  const L=scList(); let ch=false;
+  if(!L.some(s=>s&&s.today)){L.unshift({id:'today',name:'Today',today:true,patch:{},what:[],at:isoOf(Date.now()),show:true}); ch=true}
+  /* the sample family opens with the three try-outs from the mock, so a parent sees what the page does */
+  if(state.sample&&L.length===1){const E=scEarners(), sp=E.find(m=>m.rel==='spouse')||E[1], ed=state.goals.find(g=>g.kind==='education');
+    if(E.length>1) L.push({id:uid(),name:'Both stop at 55',patch:{members:Object.fromEntries(E.map(m=>[m.id,{retire:55}]))},what:[E.map(m=>`${scNm(m)} at 55 (${m.birth+55})`).join(', ')],at:isoOf(Date.now()),show:true});
+    if(sp) L.push({id:uid(),name:`${scYou(sp)?'Your':sp.name+'’s'} 2-year break`,patch:{gaps:[{who:sp.id,from:`${YEAR+1}-01`,months:24,pay:0}]},what:[`no pay or SIPs in ${YEAR+1} and ${YEAR+2}`],at:isoOf(Date.now()),show:true});
+    if(ed) L.push({id:uid(),name:`${ed.name||'Education'} ₹40 L`,patch:{goals:{[ed.id]:{today:40*LAKH}}},what:[`costs ₹40 L in today’s prices`],at:isoOf(Date.now()),show:false});
+    ch=true}
+  return ch;
+}
+function scShown(){const L=scList(); const t=L.find(s=>s.today), o=L.filter(s=>!s.today&&s.show).slice(0,2); return [t,...o].filter(Boolean)}
+function scWhat(s){return s.today?'as your figures stand now':(s.what||[]).map(esc).join(' · ')}
+function scPlansView(){
+  if(!needs()) return scEmpty('Plans side by side');
+  if(scEnsureToday()) save();
+  const L=scList(), shown=scShown(), F=shown.map(s=>({s,f:scFigures(s.patch)})).filter(x=>x.f), T=F[0]&&F[0].f, past=scPastFile();
+  const pastOf=s=>{const r=scPast(s.patch,{lite:true}); return r?{held:r.held,n:r.starts.length,v:r.verdict,h:r.hardest}:null};
+  const PM=past?F.map(x=>pastOf(x.s)):[];
+  const chips=L.map(s=>`<button type="button" class="sc-chip${s.today||shown.includes(s)?' on':''}" ${s.today?'disabled aria-disabled="true" title="Today is always shown"':`data-act="scShow" data-id="${esc(s.id)}"`} aria-pressed="${s.today||shown.includes(s)}">${s.today||shown.includes(s)?ic('check'):''}${esc(s.name)}</button>`).join('');
+  /* each line: [label, value html, compare key, weaker?(f, today)] */
+  const yrS=f=>f.stops.length>1?f.stops.map(x=>`${scNm(x.m)} ${x.yr}`).join(', '):'';
+  const lines=[
+    ['Goals need each month',f=>`${fmt(f.goalsMo)}<small>${f.gap&&f.gap.short>0?`<b class="sc-wk">${fmt(f.gap.short)} short a month</b> from ${f.gap.from} to ${f.gap.to}, then ${fmt(f.gap.catchUp+0)} a month to catch up`:f.goalsMo>Math.max(0,f.free)?`${fmt(f.goalsMo-Math.max(0,f.free))} more than the ${fmt(Math.max(0,f.free))} free`:`of ${fmt(Math.max(0,f.free))} free`}</small>`,f=>Math.round(f.goalsMo)+'|'+(f.gap?Math.round(f.gap.short):''),(f,t)=>f.goalsMo>t.goalsMo+1||!!(f.gap&&f.gap.short>0)],
+    ['Last salary stops',f=>`${f.lastYr<=YEAR?'Already stopped':f.lastYr}${yrS(f)&&f.lastYr>YEAR?`<small>${yrS(f)}</small>`:''}${T&&f!==T&&f.lastYr!==T.lastYr?`<small>${Math.abs(T.lastYr-f.lastYr)} year${Math.abs(T.lastYr-f.lastYr)===1?'':'s'} ${f.lastYr<T.lastYr?'sooner':'later'}</small>`:''}`,f=>f.lastYr+'|'+yrS(f),()=>false],
+    ['Retirement money, likely against the aim<small>in today’s prices</small>',f=>`${fmt(f.likelyT)} against ${fmt(f.aimT)}<small>${f.x==null?'':f.x>=1?`${trim(Math.round(f.x*10)/10)} times the aim`:`${pct(f.x)} of the aim`}</small>`,f=>Math.round(f.likelyT/1e5)+'|'+Math.round(f.aimT/1e5),(f,t)=>(f.x||0)<(t.x||0)-.05],
+    ['Year the money runs out',f=>f.outYr?`${f.outYr}<small>when ${scAges(f.outYr)}</small>`:`Never<small>lasts till ${f.young?scNm(f.young)+' is ':'age '}${f.life}</small>`,f=>String(f.outYr||'never'),(f,t)=>!!f.outYr&&(!t.outYr||f.outYr<t.outYr)],
+    ['Market test<small>of 300 runs, the money lasted in</small>',f=>`${f.lasted} of ${RUNS}<small>${scIn10(f.lasted/RUNS)}</small>`,f=>String(f.lasted),(f,t)=>f.lasted<t.lasted-2],
+    ['Goals that wait',f=>f.gap&&f.gap.wait?`${f.gap.wait===1?'One waits':`All ${f.gap.wait} wait`} ${f.gap.k} months<small>${fmt(f.gap.took)} comes out of savings meanwhile</small>`:f.short>0?`Short by ${fmt(f.short)}<small>the investments are not enough when they fall due</small>`:f.goalsMo>Math.max(0,f.free)?'Some wait<small>until there is money free each month</small>':'None',f=>f.gap&&f.gap.wait?'g'+f.gap.wait:f.short>0?'s':f.goalsMo>Math.max(0,f.free)?'w':'n',(f,t)=>(f.gap&&f.gap.wait>0)||f.short>t.short+1||(f.goalsMo>Math.max(0,f.free)&&!(t.goalsMo>Math.max(0,t.free)))]];
+  if(past) lines.push([`Past markets<small>starts that held, ${past.from}–${past.to-9}</small>`,(f,j)=>{const p=PM[j]; return p?`${p.held} of ${p.n}<small>${SC_V[p.v][0]}${p.v!=='holds'?`, hardest start ${p.h.y}`:''}</small>`:'–'},(f,j)=>{const p=PM[j]; return p?p.held+'|'+p.v:''},(f,t,j)=>{const p=PM[j], q=PM[0]; return !!(p&&q)&&(p.held<q.held||SC_RANK[p.v]<SC_RANK[q.v])}]);
+  const cell=(ln,x,j)=>{const v=ln[1](x.f,j); if(!j||!T) return `<td>${v}</td>`; const d=ln[2](x.f,j)!==ln[2](T,0), w=d&&ln[3](x.f,T,j);
+    return `<td class="${d?'sc-d':''}${w?' sc-w':''}">${w?`<span class="sc-mk" title="Changed and weaker than Today">${ic('alertc')}</span>`:d?`<span class="sc-mk" title="Changed from Today">${ic('alert')}</span>`:''}${v}</td>`};
+  const tbl=`<div class="sc-tw"><table class="data sc-t sc-n${F.length}"><tr><th><span class="sr">Line</span></th>${F.map(x=>`<th><b>${esc(x.s.name)}</b><small>${scWhat(x.s)}</small></th>`).join('')}</tr>
+    ${lines.map(ln=>`<tr><td class="sc-l">${ln[0]}</td>${F.map((x,j)=>cell(ln,x,j)).join('')}</tr>`).join('')}
+    <tr class="sc-vr"><td class="sc-l">In a word</td>${F.map(x=>`<td><span class="sc-v sc-v-${x.f.verdict.k==='ok'?'holds':x.f.verdict.k==='mid'?'tight':'breaks'}">${ic(x.f.verdict.k==='ok'?'okc':x.f.verdict.k==='mid'?'alert':'alertc')}${x.f.verdict.t}</span></td>`).join('')}</tr></table></div>`;
+  /* what differs most, in one or two sentences */
+  let most=''; if(T&&F.length>1){const bits=F.slice(1).map(x=>{const f=x.f, nm=`“${esc(x.s.name)}”`;
+      if(f.gap) return `${nm} ${Math.abs(f.lasted-T.lasted)<=3?'hardly touches retirement':`moves the market test from ${T.lasted} to ${f.lasted}`}, but ${fmt(f.gap.took)} comes out of savings${f.gap.catchUp>0?` and the goals then need ${fmt(f.gap.catchUp)} a month`:''}`;
+      if(f.lastYr!==T.lastYr||Math.abs(f.lasted-T.lasted)>3) return `${nm} ${f.lasted===T.lasted?'keeps':`${f.lasted<T.lasted?'cuts':'raises'}`} the market test ${f.lasted===T.lasted?`at ${f.lasted}`:`from ${T.lasted} to ${f.lasted}`} runs in ${RUNS}`;
+      if(Math.abs(f.goalsMo-T.goalsMo)>1) return `${nm} changes goals to ${fmt(f.goalsMo)} a month (${f.goalsMo>T.goalsMo?'+':'−'}${fmt(Math.abs(f.goalsMo-T.goalsMo))})`;
+      return `${nm} changes little`});
+    most=`<p class="sc-most"><b>What differs most:</b> ${bits.join('. ')}.</p>`}
+  const hid=L.filter(s=>!s.today&&!shown.includes(s)).slice(0,3).map(s=>{const f=scFigures(s.patch); if(!f) return '';
+    return `<b>${esc(s.name)}</b>: goals ${fmt(f.goalsMo)} a month; retirement ${fmt(f.likelyT)} against ${fmt(f.aimT)}; market test ${f.lasted} of ${RUNS}. <button type="button" class="lnk" data-act="scShow" data-id="${esc(s.id)}">Show it instead</button>`}).filter(Boolean);
+  const form=scNewS?scNewForm():'';
+  const card=`<div class="card sc-pl"><div class="sc-h"><div><h2>Plans side by side</h2><p class="sub">Try a what-if on a copy of your figures and see it next to Today, line by line. Your real figures stay as they are.</p></div><button type="button" class="btn noprint" data-act="scPrint">${ic('file')}Print or save as PDF</button></div>
+    <div class="sc-chips noprint" role="group" aria-label="Saved plans to compare"><span class="sc-cl">Saved plans:</span>${chips}${scNewS?'':`<button type="button" class="btn primary sc-add" data-act="scNew">${ic('plus')}Try a new plan</button>`}</div>
+    ${tbl}${most}
+    <p class="hint sc-lg">${F.length>1?`<span class="sc-mk">${ic('alert')}</span>Changed from Today · <span class="sc-mk sc-w">${ic('alertc')}</span>changed and weaker. `:''}Retirement money is in today’s prices (that year’s rupees ÷ ${trim(1+state.levers.inflation/100)} for each year), so plans that stop in different years compare fairly; Retirement shows the same figure in that year’s rupees.${L.length>3?' Three plans at most side by side, so it fits a window and one printed page.':''}</p>
+    ${hid.length?`<p class="hint sc-hid">Also saved, not shown: ${hid.join(' ')}</p>`:''}</div>`;
+  const mgr=L.filter(s=>!s.today).length?foldList(fuF('scsaved','Your saved plans',`${L.length-1} saved · Today is always kept`,'',`<ul class="sc-ml">${L.filter(s=>!s.today).map(s=>`<li><span><b>${esc(s.name)}</b><small>${scWhat(s)} · saved ${esc(s.at?new Date(s.at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'')}</small></span><span class="sc-ma"><button type="button" class="lnk" data-act="scShow" data-id="${esc(s.id)}"${shown.includes(s)?' disabled':''}>${shown.includes(s)?'Shown':'Show'}</button><button type="button" class="lnk sc-del" data-act="scDel" data-id="${esc(s.id)}">Delete</button></span></li>`).join('')}</ul><p class="hint">A saved plan becomes the real one only when you change the real figures in Family or Goals. This page never does it for you.</p>`,'clipboard')):'';
+  return form+card+mgr+`<p class="hint sc-disc">These plans are try-outs on a copy. Your real figures stay as they are. Roots works from the figures you entered and common rules of thumb; it is not a SEBI-registered investment adviser.</p>`;
+}
+function scEmpty(t){
+  const has=state.members.length;
+  return `<div class="card sc-empty"><h2>${t}</h2><p class="sub">${has?'Add your monthly spending in Income &amp; spending first. Then Roots can try plans and tests on a copy of your figures.':'Add your family under Family › People and your monthly spending first. Then Roots can try plans and tests on a copy of your figures.'}</p>
+    <p class="row"><button type="button" class="btn primary" data-tab="${has?'flow':'guide'}" data-sub="${has?'out':'people'}">${ic('plus')}${has?'Add monthly spending':'Add your family'}</button></p></div>`;
+}
+/* "Try a new plan" asks one thing at a time: who stops work and when, a break, a goal's amount or year */
+function scNewForm(){
+  const S=scNewS, E=scEarners(), gl=state.goals.filter(g=>g.year>=YEAR&&g.today>0).sort((a,b)=>a.year-b.year), sofar=S.what.length?`<p class="sc-sofar">${ic('check')}So far: ${S.what.map(esc).join(' · ')}</p>`:'';
+  const head=`<div class="card sc-new"><h2>Try a new plan</h2><p class="sub">One thing at a time, on a copy. Your real figures stay as they are.</p>${sofar}${S.err?`<p class="callout sc-err">${ic('alert')}<span>${esc(S.err)}</span></p>`:''}`;
+  const foot=(main,mainT)=>`<div class="sc-fb">${main?`<button type="button" class="btn primary" data-act="${main}">${mainT}</button>`:''}${S.step!=='pick'?`<button type="button" class="btn" data-act="scBack">Back</button>`:''}<button type="button" class="btn" data-act="scCancel">Cancel</button></div></div>`;
+  if(S.step==='pick') return head+`<div class="sc-opts">
+      ${E.length?`<button type="button" class="sc-opt" data-act="scStep" data-s="stop">${ic('umbrella')}<b>Someone stops work at another age</b><small>${E.map(m=>`${scNm(m)} at ${m.retire||60}`).join(', ')} now</small></button>`:''}
+      ${E.length?`<button type="button" class="sc-opt" data-act="scStep" data-s="break">${ic('clock')}<b>A break from work</b><small>no pay and no SIPs for some months</small></button>`:''}
+      ${gl.length?`<button type="button" class="sc-opt" data-act="scStep" data-s="goal">${ic('flag')}<b>A goal costs more, or moves</b><small>${gl.length} goal${gl.length===1?'':'s'}</small></button>`:''}
+      ${!E.length&&!gl.length?'<p class="hint">Add an earner or a goal to try a plan.</p>':''}</div>`+foot(S.what.length?'scName':'',S.what.length?'Next':'');
+  if(S.step==='stop') return head+`<div class="sc-fg">${E.map(m=>`<label>${scNmC(m)} ${scYou(m)?'stop':'stops'} work at<input type="number" inputmode="numeric" data-scf="age" data-id="${esc(m.id)}" min="${age(m)+1}" max="80" value="${esc(m.retire||60)}"><small>${age(m)} now · planned ${m.retire||60} (${m.birth+(m.retire||60)})</small></label>`).join('')}</div>`+foot('scAdd','Add this change');
+  if(S.step==='break') return head+`<div class="sc-fg"><label>Who<select data-scf="who">${E.map(m=>`<option value="${esc(m.id)}">${scNmC(m)}</option>`).join('')}</select></label>
+      <label>From<input type="month" data-scf="from" min="${YEAR}-${String(NOW.getMonth()+1).padStart(2,'0')}" value="${YEAR+1}-01"></label>
+      <label>How long, in months<input type="number" inputmode="numeric" data-scf="months" min="1" max="120" value="24"><small>no pay, no SIPs, and anything short comes out of savings</small></label></div>`+foot('scAdd','Add this change');
+  if(S.step==='goal') return head+`<div class="sc-fg"><label>Which goal<select data-scf="goal">${gl.map(g=>`<option value="${esc(g.id)}">${esc(g.name||'A goal')} · ${g.year} · ${fmt(g.today)} today</option>`).join('')}</select></label>
+      <label>Cost in today’s prices<input type="text" inputmode="decimal" data-scf="cost" placeholder="e.g. 40 L" value="${esc(gl[0]?fmt(gl[0].today).replace('₹',''):'')}"></label>
+      <label>Year<input type="number" inputmode="numeric" data-scf="year" min="${YEAR}" max="${YEAR+60}" value="${esc(gl[0]?gl[0].year:YEAR+5)}"></label></div>`+foot('scAdd','Add this change');
+  return head+`<div class="sc-fg"><label>Name of this plan<input type="text" data-scf="name" maxlength="40" value="${esc(S.name||S.auto.join(' + ')||'My plan')}"></label></div>
+    <p class="hint">Saved on this Mac with your record. It never changes your real figures.</p><div class="sc-fb"><button type="button" class="btn primary" data-act="scSave">Save this plan</button><button type="button" class="btn" data-act="scMore">Change something else too</button><button type="button" class="btn" data-act="scCancel">Cancel</button></div></div>`;
+}
+function scMerge(p,q){for(const k of Object.keys(q)){if(k==='gaps'||k==='events') p[k]=(p[k]||[]).concat(q[k]); else if(q[k]&&typeof q[k]==='object'&&!Array.isArray(q[k])){p[k]=p[k]||{}; for(const id of Object.keys(q[k])) p[k][id]=Object.assign({},p[k][id],q[k][id])} else p[k]=q[k]} return p}
+function scAddStep(){
+  const S=scNewS, v=f=>{const e=document.querySelector(`.sc-new [data-scf="${f}"]`); return e?e.value:''};
+  S.err='';
+  if(S.step==='stop'){const E=scEarners(), mem={}, w=[], ages=[];
+    for(const m of E){const el=document.querySelector(`.sc-new [data-scf="age"][data-id="${m.id}"]`), a=Math.round(+(el&&el.value)); if(!(a>age(m)&&a<=80)){S.err=`${scNmC(m)}: choose an age from ${age(m)+1} to 80.`; return}
+      if(a!==(m.retire||60)){mem[m.id]={retire:a}; w.push(`${scNm(m)} at ${a} (${m.birth+a})`); ages.push(a)}}
+    if(!w.length){S.err='Change at least one age.'; return}
+    scMerge(S.patch,{members:mem}); S.what.push(w.join(', ')); S.auto.push(ages.length>1&&ages.every(a=>a===ages[0])&&ages.length===E.length?`${E.length===2?'Both':'All'} stop at ${ages[0]}`:w.length===1?`${scNmC(member(Object.keys(mem)[0]))} ${scYou(member(Object.keys(mem)[0]))?'stop':'stops'} at ${ages[0]}`:'Other stop ages')}
+  else if(S.step==='break'){const m=member(v('who')), f=v('from'), k=Math.round(+v('months')), a=simMonth(f);
+    if(!m||!/^\d{4}-\d\d$/.test(f)){S.err='Choose who and the month the break starts.'; return} if(!(k>=1&&k<=120)){S.err='Choose a break of 1 to 120 months.'; return}
+    scMerge(S.patch,{gaps:[{who:m.id,from:f,months:k,pay:0}]}); S.what.push(`${scNmC(m)}: no pay or SIPs, ${scMonTxt(a)} to ${scMonTxt(a+k-1)}`); S.auto.push(`${scPosC(m)} ${k%12===0?(k/12)+'-year':k+'-month'} break`)}
+  else if(S.step==='goal'){const g=state.goals.find(x=>x.id===v('goal')), c=parseAmt(v('cost')), y=Math.round(+v('year'));
+    if(!g){S.err='Choose a goal.'; return} if(!(c>0)){S.err='Type the cost in today’s prices, for example 40 L.'; return} if(!(y>=YEAR&&y<=YEAR+60)){S.err=`Choose a year from ${YEAR} to ${YEAR+60}.`; return}
+    const ch={}; if(Math.abs(c-g.today)>=1) ch.today=c; if(y!==g.year) ch.year=y; if(!Object.keys(ch).length){S.err='Change the cost or the year.'; return}
+    scMerge(S.patch,{goals:{[g.id]:ch}}); S.what.push(`${esc(g.name||'A goal')}${ch.today?` costs ${fmt(c)} today`:''}${ch.year?` in ${y}`:''}`); S.auto.push(`${g.name||'Goal'}${ch.today?' '+fmt(c):''}${ch.year?' in '+y:''}`)}
+  S.step='name';
+}
+function scSaveNew(){
+  const S=scNewS, el=document.querySelector('.sc-new [data-scf="name"]'), name=String(el&&el.value||'').trim().slice(0,40)||S.auto.join(' + ')||'My plan', L=scList();
+  const p={id:uid(),name,patch:S.patch,what:S.what.slice(),at:isoOf(Date.now()),show:true};
+  const on=L.filter(s=>!s.today&&s.show); if(on.length>=2) on[0].show=false;
+  L.push(p); scNewS=null; save(); render(); toast(`Saved “${esc(name)}”. Your real figures stay as they are.`);
+}
+function scPrint(){window.print()}
+/* ---------------- Stress tests (D2-A) and Past markets (L1-A) ---------------- */
+function scStressView(){
+  if(!needs()) return scEmpty('What if something goes wrong?');
+  const seg=`<div class="sc-sw noprint"><div class="seg sc-seg" role="radiogroup" aria-label="Show"><button type="button" role="radio" data-act="scSeg" data-s="tests" class="${scSeg==='past'?'':'on'}" aria-checked="${scSeg!=='past'}">Five tests</button><button type="button" role="radio" data-act="scSeg" data-s="past" class="${scSeg==='past'?'on':''}" aria-checked="${scSeg==='past'}">Past markets</button></div></div>`;
+  return seg+(scSeg==='past'?scPastView():scTestsView());
+}
+function scTestsView(){
+  const X=scStress(); if(!X) return scEmpty('What if something goes wrong?');
+  const M=X.MC, L=state.levers, yg=scYoung();
+  const mcCard=`<div class="card sc-mc"><h2>The market test Roots already runs</h2>
+    <p>Shares do not rise in a straight line. So Roots plays your plan out <b>${RUNS} times</b>, each with a different run of good and bad years, as big as shares usually swing (about ${M.swing}% either way in a year). Then it counts how often your money paid every year’s costs till ${yg?scNm(yg)+' is ':'age '}${L.life}.</p>
+    <p class="sc-odds">${scVw(M.lasted>=RUNS*.8?'holds':'tight')}<span>Lasted in <b>${M.lasted} of ${RUNS}</b> runs. Roots says “${scIn10(M.odds)}”.</span></p>
+    ${X.n.yrs?`<div class="tiles sc-tl"><div class="tile"><div class="l">Bad markets in ${M.yr}</div><div class="v">${fmt(M.lo)}</div><div class="n">only 1 run in 10 did worse</div></div><div class="tile"><div class="l">The middle run</div><div class="v">${fmt(M.mid)}</div><div class="n">half did better, half worse</div></div><div class="tile"><div class="l">Good markets</div><div class="v">${fmt(M.hi)}</div><div class="n">only 1 run in 10 did better</div></div></div>
+    <p class="hint">You need ${fmt(M.need)} in ${M.yr}. All in that year’s rupees, as on Retirement.</p>`:''}
+    <p class="hint"><b>What this test does not cover:</b> a lost salary, a death, an accident, prices rising faster. Those are the five tests below. <button type="button" class="lnk" data-act="scSeg" data-s="past">How the plan would have done in past Indian markets ›</button></p></div>`;
+  const tc=t=>`<div class="card sc-test" id="sc-${t.k}"><div class="sc-th"><h3>${t.t}</h3>${scVw(t.v)}</div>${t.lines.filter(Boolean).map(l=>`<p>${l}</p>`).join('')}
+    ${t.prot||t.step?`<dl class="sc-pr">${t.prot?`<dt>Protects</dt><dd>${t.prot}</dd>`:''}${t.step?`<dt>One step</dt><dd>${esc(t.step)}</dd>`:''}</dl>`:''}
+    ${t.yy?`<details class="why sc-yy" data-acc="scyy-${t.k}"${openAcc.has('scyy-'+t.k)?' open':''}><summary>See year by year</summary>${t.yy}</details>`:''}</div>`;
+  const leg=`<div class="card sc-leg"><h2>How to read the words</h2><dl class="sc-lw">
+    <dt>${scVw('holds')}</dt><dd>Money lasts; goals paid on time.</dd>
+    <dt>${scVw('tight')}</dt><dd>Lasts on the likely path, only just: the market test drops below 8 in 10. In past markets, also a start that dips below what the years left need, then recovers.</dd>
+    <dt>${scVw('short')}</dt><dd>A cover or money gap you can close now.</dd>
+    <dt>${scVw('breaks')}</dt><dd>The money runs out before ${yg?scNm(yg)+' is ':'age '}${L.life}.</dd></dl>
+    <p class="hint">Tests change one thing at a time, on a copy. Your real figures stay as they are. Spending is kept as it is in every test, which is cautious; “salary stops” and “cannot work” use the larger pay. Roots works from the figures you entered and common rules of thumb; it is not a SEBI-registered investment adviser.</p></div>`;
+  return mcCard+X.tests.map(tc).join('')+leg;
+}
+function scPastView(){
+  const F=scPastFile(), fileLine=F?`<div class="card sc-file"><p>${ic('file')}<span>Past years: <b>${esc(F.name)}</b> on this Mac · ${F.from} to ${F.to} · shares (with dividends), gold, prices${F.at?` · read ${new Date(F.at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}`:''}</span></p><span class="sc-fa"><button type="button" class="btn" data-act="scFile">${ic('upload')}Change file</button><button type="button" class="lnk" data-act="scFileOff">Remove</button></span></div>`:'';
+  if(!F) return scPastEmpty();
+  const X=scPast(); if(!X) return fileLine+`<div class="card"><p class="hint">Add your family and spending first.</p></div>`;
+  const B=X.B, h=X.hardest, yg=scYoung(), L=state.levers, d=B.d, N=X.starts.length, tod=k=>fmt(h.run.path[k]/d(k));
+  const yr=B.yr0, lowK=h.run.lowK, fallK=Math.max(1,lowK), mlt=trim(Math.round((B.N[fallK]>0?h.run.path[fallK]/B.N[fallK]:h.run.lowM)*10)/10), x0=X.F.by.get(h.y);
+  const pctTxt=v=>(v>=0?'+':'−')+Math.abs(Math.round(v))+'%';
+  const chipsY=X.starts.map(s=>`<button type="button" class="sc-yc${s===h?' hard':''}${scPY===s.y?' on':''}" data-act="scPY" data-y="${s.y}" aria-pressed="${scPY===s.y}" title="${s.held?(s.tight?'Lasted, but dipped below what the years left need':'Lasted'):'Ran out'}">${s.held?(s.tight?ic('alert'):''):ic('x')}${s.y}${s===h?'<small>hardest</small>':''}</button>`).join('');
+  const others=X.starts.filter(s=>s!==h).map(s=>s.y), next=X.starts.filter(s=>s!==h).sort((a,b)=>a.run.lowM-b.run.lowM).slice(0,3);
+  const main=`<div class="card sc-past"><div class="sc-th"><h2>Your plan in India’s past markets</h2>${scVw(X.verdict)}</div>
+    <p>What if the years after <b>${yr}</b>${B.n.yrs?', when the last salary stops,':''} went the way India’s markets went after ${X.starts[0].y}? Or after ${X.starts[1]?X.starts[1].y:X.starts[0].y}, … or after ${X.starts.at(-1).y}? Roots tried all ${N}. After ${X.F.to} it uses its usual rates.</p>
+    <p class="sc-big"><b>${X.held} of ${N}</b> lasted till ${yg?scNm(yg)+' is ':'age '}${L.life}${X.tight?`; ${X.tight} dipped below what the years left need, then recovered`:''}.</p>
+    <div class="sc-ycs" role="group" aria-label="Past start years">${chipsY}</div>
+    <h3 class="sc-ch">Your investments after work stops, one line per past start</h3>
+    <p class="hint">${d(0)>1.05?`In today’s prices (₹1 today is about ₹${trim(Math.round(d(0)*100)/100)} in ${yr}). All start at <b>${fmt(B.V[0]/d(0))}</b>: ${fmt(B.V[0])} in ${yr} rupees, as on Retirement. Still needed in ${yr}: <b>${fmt(B.N[0]/d(0))}</b>, the ${fmt(B.N[0])} aim.`:`In today’s prices. All start at <b>${fmt(B.V[0]/d(0))}</b>, as on Retirement. Still needed: <b>${fmt(B.N[0]/d(0))}</b>.`} Home not counted.</p>
+    <div class="sc-chart" id="scChart" role="img" aria-label="${esc(`${N} past starts from ${yr}. The hardest, like ${h.y}, falls to ${tod(lowK)} at its lowest; your plan on Roots' usual rates ends at ${fmt(B.V[B.K]/d(B.K))}.`)}"></div>
+    <div class="sc-cl2"><span><i class="sc-li hard"></i>Starting like ${h.y}</span><span><i class="sc-li oth"></i>The other ${N-1} starts</span><span><i class="sc-li base"></i>Your plan on Roots’ usual rates</span><span><i class="sc-li need"></i>Still needed for the years left</span></div>
+    <p class="hint">Shares are taken at ${pct(X.e)} of the money after work stops${X.gS>0?` and gold at ${pct(X.gS)}`:''}, as Roots’ mix rule keeps it (none from age 80); the rest is safe money growing ${trim(L.postRet)}% a year. Each past year’s change is put on Roots’ ${trim(L.inflation)}% price rise.</p></div>`;
+  const hard=`<div class="card sc-hard"><div class="sc-th"><h3>The hardest start: ${h.y}</h3>${scVw(!h.held?'breaks':h.tight?'tight':'holds')}</div>
+    <p>In today’s prices. ${x0?`The first year without salary plays like ${h.y}: shares ${pctTxt(x0.eq)}, prices ${pctTxt(x0.cpi)}. `:''}${h.held?`Your investments go from ${fmt(B.V[0]/d(0))} to <b>${tod(fallK)}</b> ${fallK<=1?'after that first year, a year’s costs taken out':`by the end of ${yr+fallK-1}, their lowest against what is still needed`}. That is still <b>${mlt} times</b> what the years left need (${fmt(B.N[fallK]/d(fallK))}).`:`The money runs out in <b>${h.run.outYr}</b>, when ${scAges(h.run.outYr)}.`}${h.held?` When ${yg?scNm(yg)+' is ':'age '}${L.life}: ${fmt(h.run.path[B.K]/d(B.K))} left.`:''}</p>
+    ${X.alt?`<p class="hint sc-alt"><b>If nothing moves to safer kinds:</b> Roots’ path keeps each holding as it is, so ${pct(X.alt.e)} would still be in shares in ${yr}. Then the ${h.y} start ${X.alt.run.out!==null?`runs out in ${X.alt.run.outYr}`:`goes to ${fmt(X.alt.run.low/d(X.alt.run.lowK))} at its lowest (${trim(Math.round(X.alt.run.lowM*10)/10)} times what is still needed)`}; ${X.alt.held} of ${N} starts last.</p>`:''}
+    <p class="hint">Hardest means the lowest point against what is still needed then.${next.length?` Next: ${next.map(s=>`${s.y} (${s.run.out!==null?`runs out in ${s.run.outYr}`:`${trim(Math.round(s.run.lowM*10)/10)} times`})`).join(', ')}.`:''}</p>
+    <dl class="sc-pr"><dt>Protects</dt><dd>Box 8 · Retirement: three years of spending in safe money, so a fall does not force you to cash in shares in the first years. Boxes 2–4 come first: see Five tests.</dd><dt>One step</dt><dd>The same as the “bad first ten years” test in Five tests: ${yr>YEAR?`before ${yr}`:'now'}, three years of spending in safe money (about ${fmt(3*retSpend().base)} in today’s prices).</dd></dl>
+    ${scYearTable(X,h)}</div>`;
+  /* the saved plans, each with a past markets line */
+  const plans=scList().filter(s=>s&&(s.today||s.show)).slice(0,3), rows=plans.map(s=>({s,r:s.today?X:scPast(s.patch,{lite:true})})).filter(x=>x.r);
+  const plansC=rows.length>1?`<div class="card sc-pp"><h3>Your saved plans in past markets</h3><div class="sc-tw"><table class="data stackm sc-ppt"><tr><th>Plan</th><th>Starts that held</th><th>Hardest start</th></tr>${rows.map(x=>{const r=x.r, hh=r.hardest; return `<tr><td><b>${esc(x.s.name)}</b><small>last salary ${r.B.yr0} · market test ${r.lasted} of ${RUNS}${r.lasted<RUNS*.8?', already Tight in Five tests':''}</small></td><td>${scVw(r.verdict)} ${r.held} of ${r.starts.length}${r.tight?`, ${r.tight} tight`:''}</td><td>${hh.y}: ${hh.run.out!==null?`runs out in ${hh.run.outYr}`:`${fmt(hh.run.low/r.B.d(hh.run.lowK))} ${hh.run.lowK<=1?'after its first year':`by the end of ${r.B.yr0+hh.run.lowK-1}`}, ${trim(Math.round(hh.run.lowM*10)/10)} times what is still needed`}</td></tr>`}).join('')}</table></div>
+    <p class="hint">Saved plans come from Plans. A plan whose market test is below 8 in 10 is already “Tight” in Five tests, whatever the past years say.</p></div>`:'';
+  const lim=`<div class="card sc-lim"><h3>What the past cannot tell you</h3><p>The file holds ${X.F.n} years. Roots’ ${RUNS} made-up runs include worse luck: ${X.ranOut} ran out. ${X.worst?`The worst ten years in the file (${X.worst.from} to ${X.worst.to}) left shares about ${trim(Math.abs(Math.round(X.worst.a*1000)/10))}% a year ${X.worst.a<0?'behind':'ahead of'} prices; the “bad first ten years” test in Five tests is ${trim(Math.round((1-1/(1+B.i))*1000)/10)}% behind. `:''}Yearly figures also hide a fall that came back within the year. Keep both tests.</p>
+    ${X.today?fuF('sctoday','If the past years start today instead',`${X.today.above===X.today.n?'every start leaves more':X.today.above?`${X.today.above} of ${X.today.n} starts leave more`:'every start leaves less'} in ${yr} than Roots’ ${fmt(X.today.base)}`,'',`<p>From ${fmt(X.today.lo.v)} (like ${X.today.lo.y}) to ${fmt(X.today.hi.v)} (like ${X.today.hi.y}), in today’s prices, against Roots’ ${fmt(X.today.base)}. In these ${X.F.n} years shares beat prices by about ${trim(Math.round(X.beat*1000)/10)}% a year; Roots’ own rates assume ${trim(Math.round(X.own*1000)/10)}%. Roots keeps its own, more careful rates.</p>`,'calendar'):''}</div>`;
+  return fileLine+main+hard+plansC+lim+`<p class="hint sc-disc">The words are the ones in Five tests. Try-outs on a copy; your real figures stay as they are. Roots works from the figures you entered and the file you chose; it is not a SEBI-registered investment adviser, so talk to one before a big decision.</p>`;
+}
+/* one start year by year (L1-B's view, opened from a year chip or the hardest card) */
+function scYearTable(X,h){
+  const s=scPY?X.starts.find(x=>x.y===scPY)||h:h, B=X.B, d=B.d, rows=[], pt=v=>(v>=0?'+':'−')+Math.abs(Math.round(v))+'%';
+  for(let k=0;k<B.K;k++){const x=X.F.by.get(s.y+k), left=s.run.out!==null&&k>=s.run.out?'₹0':fmt(s.run.path[k+1]/d(k+1));
+    if(!x){rows.push(`<tr><td>${B.yr0+k}${k<B.K-1?` to ${B.yr0+B.K-1}`:''}</td><td>Roots’ usual rates</td><td class="r">${trim(B.p*100)}% a year</td><td class="r">${trim(B.i*100)}%</td><td class="r">${s.run.out!==null?'₹0':fmt(s.run.path[B.K]/d(B.K))} at the end</td></tr>`); break}
+    rows.push(`<tr><td>${B.yr0+k}${k===0&&B.n.yrs?'<small> last salary stops</small>':''}</td><td>${x.y}</td><td class="r">${pt(x.eq)}</td><td class="r">${pt(x.cpi)}</td><td class="r">${left}</td></tr>`)}
+  return `<details class="why sc-yy" data-acc="scpy"${openAcc.has('scpy')||scPY?' open':''}><summary>See ${s.y} year by year</summary><div class="sc-tw"><table class="data stackm sc-yt"><tr><th>Year</th><th>Plays like</th><th class="r">Shares</th><th class="r">Prices</th><th class="r">Left at year end</th></tr>${rows.join('')}</table></div><p class="hint sc-yn">In today’s prices. Shares and prices are the file’s figures for that year; ${pct(X.e)} of the money is in shares.</p></details>`;
+}
+function scPastEmpty(){
+  return `<div class="card sc-pe"><h2>How your plan would have done in past Indian markets</h2>
+    <p>Roots can replay your plan through India’s real past years, from a file you choose on this Mac. Nothing is fetched from the internet and nothing leaves this Mac.</p>
+    <div class="sc-drop" data-scdrop="1">${ic('upload')}<span><b>Drop a past-years file here</b>, or choose one. A .csv with one row a year.</span><button type="button" class="btn primary" data-act="scFile">Choose a file</button></div>
+    <h3>What the file holds</h3>
+    <p>Four columns, one row for each year (at least ten years in a row), each figure the change over that year in %:</p>
+    <pre class="sc-pre">year,shares,gold,prices
+2008,-51,30,8
+2009,77,21,11
+…</pre>
+    <p class="hint">The figures above show the layout only. <button type="button" class="lnk" data-act="scTpl">Save a blank file to fill in</button></p>
+    <h3>Where to find the figures</h3>
+    <ul class="sc-src"><li><b>Shares:</b> the stock exchange’s index pages publish a “total returns” index for the 50 largest companies (it counts dividends). Take the value at the end of each year and work out the change.</li>
+    <li><b>Gold:</b> the central bank’s yearly handbook of statistics on the Indian economy lists the gold price in rupees.</li>
+    <li><b>Prices:</b> the government’s statistics ministry publishes the consumer price index; use the change over each year.</li></ul>
+    <p class="hint">A spreadsheet can save the file as .csv. Until there is a file this part stays empty; the five tests do not need it.</p></div>`;
+}
+function scTpl(){
+  const t='# Past years for Roots: the change over each year, in %\nyear,shares,gold,prices\n'+Array.from({length:26},(_,j)=>`${2000+j},,,`).join('\n')+'\n';
+  try{const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'})); a.download='past-years-blank.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000)}catch(e){}
+}
+function scTakeFile(f){
+  if(!f) return; if(f.size>200000){toast('That file is too big for a past-years file.'); return}
+  f.text().then(t=>{const r=scPastParse(t,f.name); if(!r.ok){toast(esc(r.why),null,9000); return}
+    const was=state.pastYears||null; state.pastYears={name:r.name,at:isoOf(Date.now()),rows:r.rows}; scSeg='past'; scPY=null; save(); render();
+    toast(`Read ${r.rows.length} years, ${r.from} to ${r.to}.`,()=>{state.pastYears=was; save(); render()})}).catch(()=>toast('Roots could not read that file.'));
+}
+function scChooseFile(){let i=document.getElementById('scFileIn'); if(!i){i=document.createElement('input'); i.type='file'; i.id='scFileIn'; i.accept='.csv,.txt,text/csv,text/plain'; i.hidden=true; document.body.appendChild(i); i.addEventListener('change',()=>{const f=i.files&&i.files[0]; i.value=''; scTakeFile(f)})} i.click()}
+/* the chart: one line per past start, in today's prices; drawn after render at the box's own width */
+function scDraw(){
+  const box=document.getElementById('scChart'); if(!box||!state) return; const X=scPast(); if(!X) return;
+  const B=X.B, K=B.K, d=B.d, Wd=Math.max(300,Math.round(box.clientWidth||600)), narrow=Wd<520, H=narrow?250:310;
+  const real=a=>a.map((v,k)=>v/d(k)), base=real(B.V), need=real(B.N), lines=X.starts.map(s=>({s,v:real(s.run.path)})), h=lines.find(l=>l.s===X.hardest);
+  const mx=lines.map(l=>Math.max(...l.v)).sort((a,b)=>a-b), top0=Math.max(...base,...need,...h.v,mx[Math.floor(mx.length*.75)]||0)*1.08, step=niceStep(top0,narrow?3:4), y1=Math.ceil(top0/step)*step, cut=lines.some(l=>l.v.some(v=>v>y1));
+  const m={l:62,r:narrow?12:20,t:16,b:30}, X_=k=>m.l+(Wd-m.l-m.r)*k/K, Y=v=>H-m.b-(H-m.t-m.b)*Math.min(v,y1*1.02)/y1;
+  const P=a=>a.map((v,k)=>`${k?'L':'M'}${X_(k).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
+  let g=''; for(let v=0;v<=y1+step/2;v+=step) g+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'var(--grid)':'var(--axis)'}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--text2)">${v?fmt(v):'₹0'}</text>`;
+  const xs=narrow?(K>=24?10:K>12?5:K>6?2:1):(K>40?10:K>20?5:K>8?2:1); for(let k=0;k<=K;k+=xs) if(K-k>=xs*.6||k===K) g+=`<text x="${X_(k)}" y="${H-9}" text-anchor="${k===0?'start':k===K?'end':'middle'}" font-size="12" fill="var(--text2)">${B.yr0+k}</text>`;
+  const oth=lines.filter(l=>l!==h).map(l=>`<path d="${P(l.v)}" fill="none" stroke="var(--s6)" stroke-opacity=".55" stroke-width="1.2"/>`).join('');
+  const lk=X.hardest.run.lowK, lx=X_(lk), ly=Y(h.v[lk]), lbl=`${X.hardest.y}: ${fmt(h.v[lk])}`, anc=lx>Wd*.7?'end':'start';
+  box.innerHTML=`<svg width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" aria-hidden="true"><defs><clipPath id="scClip"><rect x="${m.l}" y="${m.t-6}" width="${Wd-m.l-m.r+2}" height="${H-m.t-m.b+6}"/></clipPath></defs>${g}<g clip-path="url(#scClip)">${oth}
+    <path d="${P(need)}" fill="none" stroke="var(--text2)" stroke-width="1.6" stroke-dasharray="5 4"/><path d="${P(base)}" fill="none" stroke="var(--s1)" stroke-width="2.2"/><path d="${P(h.v)}" fill="none" stroke="var(--s2)" stroke-width="2.6"/></g>
+    <circle cx="${lx}" cy="${ly}" r="5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/><text x="${lx+(anc==='end'?-9:9)}" y="${ly+18>H-m.b-4?ly-10:ly+18}" text-anchor="${anc}" font-size="12" font-weight="600" fill="var(--text)" paint-order="stroke" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round">${esc(lbl)}</text></svg>${cut?`<p class="hint sc-cut">Lines that leave the top went above ${fmt(y1)}.</p>`:''}`;
+}
+/* the page: route, draw, Retirement's link to what the market test does not cover */
+{const v0=vNeeds; vNeeds=function(){if(state&&tab==='needs'&&sub.needs==='plans') return planNav()+scPlansView(); if(state&&tab==='needs'&&sub.needs==='stress') return planNav()+scStressView(); return v0.apply(this,arguments)}}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{if(state&&!locked&&tab==='needs'&&sub.needs==='stress'&&scSeg==='past') scDraw()}catch(e){console.error(e)} return v}}
+{const n0=renderNeedsOut; renderNeedsOut=function(){const v=n0.apply(this,arguments); try{const el=document.querySelector('#needsOut .nd-odds'); if(el&&!document.querySelector('#needsOut .sc-rl')){const nx=el.nextElementSibling&&el.nextElementSibling.matches('p.hint')?el.nextElementSibling:el;
+  nx.insertAdjacentHTML('afterend',`<p class="hint sc-rl">What this test does not cover: a lost salary, a death, an accident, prices rising faster. <a href="#" data-tab="needs" data-sub="stress">See the stress tests ›</a></p>`)}}catch(e){console.error(e)} return v}}
+{let scRW=0; addEventListener('resize',()=>{clearTimeout(scRW); scRW=setTimeout(()=>{try{if(state&&!locked&&tab==='needs'&&sub.needs==='stress'&&scSeg==='past') scDraw()}catch(e){}},150)})}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act]'); if(!t||!state||locked) return; const a=t.dataset.act; if(!/^sc[A-Z]/.test(a)) return; e.preventDefault();
+  const L=scList(), id=t.dataset.id;
+  if(a==='scSeg'){scSeg=t.dataset.s==='past'?'past':'tests'; render(); return}
+  if(a==='scShow'){const s=L.find(x=>x.id===id); if(!s||s.today) return; if(s.show){s.show=false} else {const on=L.filter(x=>!x.today&&x.show); if(on.length>=2) on[on.length-1].show=false; s.show=true} save(); render(); return}
+  if(a==='scDel'){const j=L.findIndex(x=>x.id===id); if(j<0||L[j].today) return; const s=L[j]; L.splice(j,1); save(); render(); toast(`Deleted “${esc(s.name)}”.`,()=>{scList().splice(Math.min(j,scList().length),0,s); save(); render()}); return}
+  if(a==='scNew'){scNewS={step:'pick',patch:{},what:[],auto:[],err:''}; render(); const c=document.querySelector('.sc-new'); if(c) c.scrollIntoView({block:'nearest'}); return}
+  if(a==='scStep'){if(scNewS){scNewS.step=t.dataset.s; scNewS.err=''} render(); return}
+  if(a==='scBack'){if(scNewS){scNewS.step='pick'; scNewS.err=''} render(); return}
+  if(a==='scMore'){if(scNewS){scNewS.step='pick'; scNewS.err=''} render(); return}
+  if(a==='scName'){if(scNewS) scNewS.step='name'; render(); return}
+  if(a==='scCancel'){scNewS=null; render(); return}
+  if(a==='scAdd'){if(scNewS) scAddStep(); render(); return}
+  if(a==='scSave'){if(scNewS) scSaveNew(); return}
+  if(a==='scPrint'){scPrint(); return}
+  if(a==='scPY'){const y=+t.dataset.y; scPY=scPY===y?null:y; if(scPY) openAcc.add('scpy'); render(); return}
+  if(a==='scFile'){scChooseFile(); return}
+  if(a==='scFileOff'){const was=state.pastYears; state.pastYears=null; scPY=null; save(); render(); toast('The past-years file is no longer used.',()=>{state.pastYears=was; save(); render()}); return}
+  if(a==='scTpl'){scTpl(); return}
+});
+/* a past-years file dropped while Past markets is open is read here, not sent to the statement import */
+addEventListener('drop',e=>{try{if(!state||locked||!e.dataTransfer||tab!=='needs'||sub.needs!=='stress'||scSeg!=='past') return; const f=(e.dataTransfer.files||[])[0]; if(!f||!/\.(csv|txt)$/i.test(f.name||'')) return;
+  e.preventDefault(); e.stopImmediatePropagation(); try{dropN=0; dropShow(false)}catch(x){} scTakeFile(f)}catch(err){}},true);
+/* p3-scen js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
