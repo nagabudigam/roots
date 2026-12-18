@@ -13,7 +13,7 @@ const MAX_URL = 1.5e6; // Chromium refuses URLs over 2 MB; a bigger report goes 
 
 let last = null; // the last PDF saved, for "Show in Finder"
 
-async function makePdf(html, date) {
+async function makePdf(html, date, foot) {
   const pw = new BrowserWindow({
     show: false, width: 820, height: 1160,
     webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false, javascript: false, spellcheck: false, webgl: false }
@@ -34,7 +34,7 @@ async function makePdf(html, date) {
       pageSize: 'A4', printBackground: true, landscape: false,
       margins: { top: 0.55, bottom: 0.7, left: 0.6, right: 0.6 },
       displayHeaderFooter: true, headerTemplate: '<span></span>',
-      footerTemplate: `<div style="width:100%;font-size:7.5px;font-family:-apple-system,'Helvetica Neue',Helvetica,sans-serif;color:#8e8e93;text-align:center;padding:0 0.6in">Roots Family Report · ${esc(longDate(date))} · page <span class="pageNumber"></span> of <span class="totalPages"></span></div>`
+      footerTemplate: `<div style="width:100%;font-size:7.5px;font-family:-apple-system,'Helvetica Neue',Helvetica,sans-serif;color:#8e8e93;text-align:center;padding:0 0.6in">${esc(foot || 'Roots Family Report · ' + longDate(date))} · page <span class="pageNumber"></span> of <span class="totalPages"></span></div>`
     });
   } finally {
     if (!pw.isDestroyed()) pw.destroy();
@@ -43,16 +43,19 @@ async function makePdf(html, date) {
 }
 
 function setup(getWin) {
-  ipcMain.handle('report:pdf', async (e, html) => {
+  ipcMain.handle('report:pdf', async (e, html, o) => {
     const win = getWin();
     if (!win || e.sender !== win.webContents) return { ok: false, error: 'Not allowed' };
     html = String(html || '');
     if (!html || html.length > 50e6) return { ok: false, error: 'The report is empty' };
     try {
-      const date = new Date(), pdf = await makePdf(html, date);
+      /* p3-handoffs: a brief or the family pack gives its own footer and file name (plain words, bounded, no path) */
+      const foot = o && typeof o === 'object' ? String(o.foot || '').replace(/[\u0000-\u001f]/g, ' ').slice(0, 160) : '';
+      const nm = o && typeof o === 'object' ? String(o.name || '').replace(/[\/\\:*?"<>|\u0000-\u001f]/g, ' ').trim().slice(0, 120) : '';
+      const date = new Date(), pdf = await makePdf(html, date, foot);
       const r = await dialog.showSaveDialog(win, {
-        title: 'Save the Family Report',
-        defaultPath: path.join(app.getPath('downloads'), `Roots Family Report – ${shortDate(date)}.pdf`),
+        title: nm ? 'Save the PDF' : 'Save the Family Report',
+        defaultPath: path.join(app.getPath('downloads'), nm ? `${nm} – ${shortDate(date)}.pdf` : `Roots Family Report – ${shortDate(date)}.pdf`),
         filters: [{ name: 'PDF', extensions: ['pdf'] }]
       });
       if (r.canceled || !r.filePath) return { cancelled: true };
