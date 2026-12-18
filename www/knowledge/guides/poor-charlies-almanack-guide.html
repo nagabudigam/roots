@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to Poor Charlie's Almanack</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Investing shelf</div>
+  <h1>Poor Charlie's Almanack, <em>thinking clearly with money</em></h1>
+  <div class="by">Charles T. Munger (compiled by Peter Kaufman) · 2005</div>
+  <p class="lede">A collection of talks by Warren Buffett's long-time partner about clear thinking, many mental models and avoiding folly. Useful for any family member who makes money decisions.</p>
+  <figure style="margin:6px 0 10px">
+    <figcaption>A short list of habits of mind</figcaption>
+    <div class="sub">Four ideas from the talks, each a section below.</div>
+    <svg viewBox="0 0 860 160" role="img" aria-label="Four linked ideas: look through many lenses, check who gains, use a checklist and a margin of safety, then allocate and wait">
+      <g font-size="14" font-weight="600" text-anchor="middle" fill="var(--ink)">
+        <rect x="20" y="30" width="190" height="70" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="115" y="60">Many lenses,</text><text x="115" y="80">fewer blunders</text>
+        <rect x="235" y="30" width="190" height="70" rx="14" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.5"/><text x="330" y="60">Who gains</text><text x="330" y="80">from this?</text>
+        <rect x="450" y="30" width="190" height="70" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="545" y="60">Checklist and</text><text x="545" y="80">safety margin</text>
+        <rect x="665" y="30" width="175" height="70" rx="14" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/><text x="752" y="60">Allocate, then</text><text x="752" y="80">be patient</text>
+      </g>
+      <g stroke="var(--ink3)" stroke-width="2"><path d="M212 65 H233"/><path d="M427 65 H448"/><path d="M642 65 H663"/></g>
+      <text x="430" y="140" font-size="12.5" fill="var(--ink3)" text-anchor="middle">The aim is to avoid big errors more than to find brilliant ideas.</text>
+    </svg>
+  </figure>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#pca-mental-models">Start with many ways of seeing →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="pca-mental-models" data-title="Many lenses, fewer blunders">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">Think from many fields</div><h2>Use many mental models and avoid stupidity</h2></div>
+  <p class="bigidea">Good decisions draw on ideas from many subjects, not one narrow view. Avoiding obvious mistakes matters more than chasing brilliance, and the easiest person to fool is yourself.</p>
+  <p>A person who knows only one tool treats every problem as if it fits that tool. The talks ask you to borrow from psychology, maths, history and business, and to look at a decision through several lenses before you act. If a story looks good through only one lens, be careful.</p>
+  <p>Equally important is honesty about your own biases. We tend to do what we are paid or trained to do, to ignore doubt once we have decided, and to stick with old beliefs long after they stop fitting. Listening to someone who disagrees is uncomfortable and useful: if you cannot state their argument fairly, you do not yet understand the question.</p>
+  <p>So before a big decision, ask how it could go wrong. Write the list. Stay within what you understand, and keep learning every day by reading and asking why. A year of avoiding big errors beats a year of clever ideas.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Look at one decision through many lenses</figcaption>
+  <div class="sub">A purchase or investment seen from different angles. An illustration.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="A central decision with six lenses around it: money, people, incentives, history, risk and your own feelings">
+    <g stroke="var(--rule)" stroke-width="2"><path d="M210 125 L210 40"/><path d="M210 125 L120 62"/><path d="M210 125 L300 62"/><path d="M210 125 L110 190"/><path d="M210 125 L310 190"/><path d="M210 125 L210 215"/></g>
+    <circle cx="210" cy="125" r="36" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="210" y="129" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Decision</text>
+    <g font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="middle">
+      <rect x="170" y="16" width="80" height="26" rx="13" fill="var(--soft)" stroke="var(--ink3)"/><text x="210" y="33">Money</text>
+      <rect x="60" y="42" width="80" height="26" rx="13" fill="var(--soft)" stroke="var(--ink3)"/><text x="100" y="59">People</text>
+      <rect x="280" y="42" width="100" height="26" rx="13" fill="var(--soft)" stroke="var(--ink3)"/><text x="330" y="59">Incentives</text>
+      <rect x="60" y="176" width="80" height="26" rx="13" fill="var(--soft)" stroke="var(--ink3)"/><text x="100" y="193">History</text>
+      <rect x="290" y="176" width="80" height="26" rx="13" fill="var(--soft)" stroke="var(--ink3)"/><text x="330" y="193">Risk</text>
+      <rect x="150" y="214" width="120" height="26" rx="13" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="210" y="231">My own mood</text>
+    </g>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Write how it could go wrong</figcaption>
+  <div class="sub">A before-the-fact list of failure paths.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="A card titled how could this fail, with four example lines: I could be wrong about the numbers, the seller could gain from my yes, the price could fall when I need money, I could panic">
+    <rect x="30" y="20" width="360" height="200" rx="14" fill="var(--paper)" stroke="var(--rule)" stroke-width="2"/>
+    <text x="50" y="52" font-size="14.5" font-weight="600" fill="var(--ink)">How could this go wrong?</text>
+    <line x1="50" y1="62" x2="370" y2="62" stroke="var(--rule)"/>
+    <g font-size="13" fill="var(--ink2)"><text x="50" y="92">1  The numbers may be wrong.</text><text x="50" y="122">2  The seller gains if I say yes.</text><text x="50" y="152">3  I may need the money soon.</text><text x="50" y="182">4  I may panic and sell low.</text></g>
+    <g fill="var(--warm)"><circle cx="360" cy="86" r="5"/><circle cx="360" cy="116" r="5"/><circle cx="360" cy="146" r="5"/><circle cx="360" cy="176" r="5"/></g>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Before a big decision, list how it could go wrong.</b></div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Seek someone who disagrees</b> and listen to the reasons.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Stay within what you understand.</b></div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Keep learning every day</b> by reading and asking why.</div></div>
+  <div class="rule"><div class="ico">5</div><div><b>Aim to avoid big errors</b> instead of finding perfect ideas.</div></div>
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Decision-thinking checklist</h4><ul>
+    <li>You have a short written list of questions you ask before any investment.</li>
+    <li>You can state the best argument against your last big decision.</li>
+    <li>You read or learned something about money this month.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="pca-incentives-temperament" data-title="Incentives and temperament">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Who gains, and how calm are you?</div><h2>Beware of incentives, and keep your temperament</h2></div>
+  <p class="bigidea">Look at who benefits from the advice you are given. And remember that a calm, patient temperament matters more for investing than a high IQ.</p>
+  <p>People respond to rewards more than they admit. An adviser paid per product tends to find reasons for products. A seller paid on volume talks about volume. This does not make everyone dishonest; it means you should ask, calmly, how the person is paid, before weighing the advice.</p>
+  <p>The talks also stress temperament. Waiting for sound chances, doing nothing when nothing is attractive, and not copying a crowd that has become excited are skills of character, not intelligence. Envy of a neighbour's quick gains is one of the most expensive feelings an investor can have.</p>
+  <p>Hold a few good holdings that you understand instead of dozens you cannot follow. And keep clear of people of doubtful character, however attractive their offer: a good deal with a bad partner is rarely a good deal.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Follow the money behind the advice</figcaption>
+  <div class="sub">Where the adviser's income comes from changes what the advice may lean towards. An illustration.</div>
+  <svg viewBox="0 0 860 220" role="img" aria-label="Two paths: a product commission paid by the seller pushes advice toward the product; a fee paid by you pushes advice toward your needs">
+    <g font-size="14" font-weight="600" text-anchor="middle" fill="var(--ink)">
+      <rect x="20" y="20" width="200" height="50" rx="12" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="120" y="50">Product commission</text>
+      <rect x="320" y="20" width="200" height="50" rx="12" fill="var(--soft)" stroke="var(--ink3)"/><text x="420" y="50">Adviser</text>
+      <rect x="620" y="20" width="220" height="50" rx="12" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="730" y="50">Leans to the product</text>
+      <rect x="20" y="130" width="200" height="50" rx="12" fill="var(--good-soft)" stroke="var(--good)"/><text x="120" y="160">Fee paid by you</text>
+      <rect x="320" y="130" width="200" height="50" rx="12" fill="var(--soft)" stroke="var(--ink3)"/><text x="420" y="160">Adviser</text>
+      <rect x="620" y="130" width="220" height="50" rx="12" fill="var(--good-soft)" stroke="var(--good)"/><text x="730" y="160">Leans to your needs</text>
+    </g>
+    <g stroke="var(--ink3)" stroke-width="2"><path d="M222 45 H318"/><path d="M522 45 H618"/><path d="M222 155 H318"/><path d="M522 155 H618"/></g>
+    <g fill="var(--ink3)"><path d="M318 39 l8 6 l-8 6z"/><path d="M618 39 l8 6 l-8 6z"/><path d="M318 149 l8 6 l-8 6z"/><path d="M618 149 l8 6 l-8 6z"/></g>
+    <text x="430" y="208" font-size="12.5" fill="var(--ink3)" text-anchor="middle">Ask how you are paying for the advice, in rupees and in what is sold to you.</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>A few good holdings, understood</figcaption>
+  <div class="sub">Better to know ten things well than forty badly.</div>
+  <svg viewBox="0 0 860 190" role="img" aria-label="Left, five large well-understood circles; right, forty small circles that are hard to follow">
+    <g fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"><circle cx="90" cy="95" r="40"/><circle cx="190" cy="85" r="36"/><circle cx="280" cy="105" r="38"/><circle cx="160" cy="145" r="22"/><circle cx="235" cy="150" r="20"/></g>
+    <text x="190" y="30" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Few, understood</text>
+    <g fill="var(--series-2)" fill-opacity=".25" stroke="var(--series-2)">
+      <circle cx="510" cy="70" r="9"/><circle cx="545" cy="62" r="9"/><circle cx="580" cy="72" r="9"/><circle cx="615" cy="64" r="9"/><circle cx="650" cy="74" r="9"/><circle cx="685" cy="64" r="9"/><circle cx="720" cy="72" r="9"/><circle cx="755" cy="64" r="9"/>
+      <circle cx="528" cy="102" r="9"/><circle cx="563" cy="98" r="9"/><circle cx="598" cy="106" r="9"/><circle cx="633" cy="98" r="9"/><circle cx="668" cy="106" r="9"/><circle cx="703" cy="98" r="9"/><circle cx="738" cy="106" r="9"/>
+      <circle cx="510" cy="134" r="9"/><circle cx="545" cy="130" r="9"/><circle cx="580" cy="138" r="9"/><circle cx="615" cy="130" r="9"/><circle cx="650" cy="138" r="9"/><circle cx="685" cy="130" r="9"/><circle cx="720" cy="138" r="9"/><circle cx="755" cy="130" r="9"/>
+    </g>
+    <text x="630" y="30" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Dozens, hard to follow</text>
+    <text x="630" y="176" font-size="12.5" fill="var(--ink3)" text-anchor="middle">more names do not mean more safety if you cannot tell what they do</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Ask how the person advising you gets paid.</b></div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Be patient and wait for sound opportunities;</b> doing nothing is fine.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Do not let envy or the crowd move you.</b></div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Hold a few good, understandable holdings,</b> not dozens.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Avoid people of questionable character,</b> however good the offer sounds.</div></div>
+  <div class="callout india"><b class="k">In India</b>In India, commissions on insurance and on regular mutual fund plans are a clear example. A SEBI-registered investment adviser charges a fee from you instead of a product commission.</div>
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Advice checklist</h4><ul>
+    <li>You know how each adviser or agent you use is paid.</li>
+    <li>You can name why you hold each of your investments.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="pca-checklist-margin-of-safety" data-title="A checklist and a safety margin">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Risk first</div><h2>Use a checklist and a margin of safety</h2></div>
+  <p class="bigidea">Write a checklist that starts with risk, and make sure there is a margin of safety. A checklist takes mood out of the decision.</p>
+  <p>The talks recommend a written list of questions, to be answered before you invest. The first ones are about what can go wrong: who is selling, how does it make money, what is the total cost, can I lose everything, and do I trust these people?</p>
+  <p>A <dfn data-tip="A gap between what you pay and what you honestly think the thing is worth, so you are still fine if you are somewhat wrong.">margin of safety</dfn> means buying with room for error. If you think something is worth ₹100, paying ₹100 leaves no cushion for a bad guess. Paying much less gives you one.</p>
+  <p>Higher risk must come with higher pay; if there is no extra return for extra risk, pass. Think about inflation and interest rates over the whole holding period. And skip anything you cannot explain simply: if the pitch needs jargon to sound clever, that is a warning in itself.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Pay less than you think it is worth</figcaption>
+  <div class="sub">A cushion between price and value protects you when your estimate is wrong. An illustration.</div>
+  <svg viewBox="0 0 420 240" role="img" aria-label="A bar at 100 for estimated value, a bar at 70 for the price paid, with the gap marked as the margin of safety">
+    <line x1="30" y1="190" x2="400" y2="190" stroke="var(--grid)"/>
+    <rect x="70" y="50" width="100" height="140" rx="6" fill="var(--soft)" stroke="var(--ink3)" stroke-width="1.5"/>
+    <rect x="240" y="92" width="100" height="98" rx="6" fill="var(--series-1)"/>
+    <rect x="240" y="50" width="100" height="42" rx="6" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2" stroke-dasharray="5 4"/>
+    <g font-size="13.5" font-weight="600" text-anchor="middle" fill="var(--ink)"><text x="120" y="42">Worth: ₹100</text><text x="290" y="42">Price: ₹70</text></g>
+    <text x="290" y="76" font-size="12.5" fill="var(--good)" text-anchor="middle" font-weight="600">margin of safety</text>
+    <g font-size="12.5" fill="var(--ink3)" text-anchor="middle"><text x="120" y="210">your honest estimate</text><text x="290" y="210">what you pay</text></g>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Five questions, every time</figcaption>
+  <div class="sub">The same card for every offer, including one from family.</div>
+  <svg viewBox="0 0 420 240" role="img" aria-label="A checklist card with five questions: who is selling, how it makes money, what is the cost, what can I lose, can I explain it simply">
+    <rect x="30" y="14" width="360" height="212" rx="14" fill="var(--paper)" stroke="var(--rule)" stroke-width="2"/>
+    <g font-size="13.5" fill="var(--ink)"><text x="56" y="50">Who is selling, and how are they paid?</text><text x="56" y="86">How does it actually make money?</text><text x="56" y="122">What is the total cost?</text><text x="56" y="158">Can I lose everything?</text><text x="56" y="194">Can I explain it in two lines?</text></g>
+    <g fill="var(--accent)"><circle cx="44" cy="44" r="4"/><circle cx="44" cy="80" r="4"/><circle cx="44" cy="116" r="4"/><circle cx="44" cy="152" r="4"/><circle cx="44" cy="188" r="4"/></g>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Write a checklist:</b> who is selling, how it makes money, what can go wrong, what it costs, can I lose everything.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Skip anything you cannot explain simply.</b></div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Demand extra return for extra risk;</b> if there is none, pass.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Think about inflation and interest rates</b> over the holding period.</div></div>
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Investment checklist</h4><ul>
+    <li>You apply the same checklist to every new investment, including family recommendations.</li>
+    <li>You have written the checklist and kept it where you can see it.</li>
+    <li>You have said no to at least one offer because of an unanswered question.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="ch" id="pca-allocation-patience" data-title="Allocate, then be patient">
+<div class="col">
+  <div class="chhead"><div class="chnum">4</div><div class="chkick">Where the capital goes</div><h2>Allocation, rare opportunities, patience and compounding</h2></div>
+  <p class="bigidea">Deciding where to put your capital is the most important job. Good ideas are rare, trading often costs money and interrupts compounding, so be patient.</p>
+  <p>Start with the big split: how much in shares, in safe holdings, in cash, in the family's own business or property. That choice matters more than which single investment you pick inside each part. Settle it first, then choose.</p>
+  <p>Real opportunities, where the odds are clearly in your favour and you understand the idea, are rare. When one comes, it is reasonable to allocate meaningfully to it, but never fall in love with an investment. Compare every use of money with the next best one: is this clearly better than simply adding to what you already own?</p>
+  <p>Between chances, the best action is often no action. Every sale can bring tax and charges, and every break in holding interrupts the slow growth you are waiting for. Do not dip into long-term money for small reasons.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Choose the split first, then the pieces</figcaption>
+  <div class="sub">The order of decisions.</div>
+  <svg viewBox="0 0 420 240" role="img" aria-label="A three-step stack: first the split between shares, safe money and cash, then the choice of pieces inside each, then patient holding">
+    <g font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">
+      <rect x="60" y="20" width="300" height="52" rx="12" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/><text x="210" y="43">1 Split: shares, safe, cash</text><text x="210" y="62" font-weight="400" font-size="12.5" fill="var(--ink2)">the biggest decision</text>
+      <rect x="90" y="88" width="240" height="52" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="210" y="111">2 Pick pieces inside each</text><text x="210" y="130" font-weight="400" font-size="12.5" fill="var(--ink2)">fewer, understood</text>
+      <rect x="120" y="156" width="180" height="52" rx="12" fill="var(--soft)" stroke="var(--ink3)"/><text x="210" y="179">3 Wait and hold</text><text x="210" y="198" font-weight="400" font-size="12.5" fill="var(--ink2)">compounding at work</text>
+    </g>
+    <path d="M210 74 V86 M210 142 V154" stroke="var(--ink3)" stroke-width="2"/>
+    <text x="210" y="232" font-size="12.5" fill="var(--ink3)" text-anchor="middle">Bigger decisions first; smaller ones fit inside.</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Each break costs more than it seems</figcaption>
+  <div class="sub">₹1 lakh at 12% a year; the orange path loses about 12% to tax and charges at years 7 and 14. An illustration.</div>
+  <svg id="pca-churn" viewBox="0 0 420 240" role="img" aria-label="Two growth lines over 20 years: left alone ends higher than a path broken by two sales that each lose some to tax and charges"></svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Decide your allocation first,</b> then pick investments.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Compare every option with the next-best use</b> of the same money.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Avoid frequent trading;</b> every sale costs tax and charges.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not interrupt compounding</b> by dipping into long-term money.</div></div>
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Allocation checklist</h4><ul>
+    <li>You made fewer than a handful of changes to your long-term portfolio last year.</li>
+    <li>You made only a handful of changes to your long-term portfolio last year.</li>
+    <li>You can say your split of shares, safe money and cash in one line.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ ACT ============ -->
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">These ideas are free to use and hard to follow. Five steps to start this week.</p>
+  <ol class="steps">
+    <li><b>Write your five-question card</b> and put it where you decide: in Roots notes or on the fridge.</li>
+    <li><b>List how each adviser or agent is paid.</b> Note any whose pay depends on what you buy.</li>
+    <li><b>Take your last big decision</b> and write three ways it could have gone wrong.</li>
+    <li><b>Write your split</b> in one line: shares, safe money, cash. Compare it with your plan.</li>
+    <li><b>Count your changes</b> last year. If it is many, set a rule that you review only twice a year.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>My checklist is written down.</li>
+    <li>I know how my advisers are paid.</li>
+    <li>My split is written in one line.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer>
+  <p>An unofficial reading companion to <i>Poor Charlie's Almanack</i> by Charles T. Munger (compiled by Peter Kaufman) (2005), written for the Roots app in our own words; it contains no text from the book. The talks are by an American investor; Indian examples are ours. Charts and drawings are illustrations, not real data. No fund, company or product is named or recommended. This is general education, not personal financial advice; for specific decisions talk to a SEBI-registered investment adviser.</p>
+</footer>
+</main>
+</div>
+
+<script src="guide-kit.js"></script>
+<script>
+(() => {
+const { inr, el, clear, T, path, gridY, crosshair } = GK;
+GK.onDraw(() => {
+  const s = clear('#pca-churn'), X = 60, W = 330, Y0 = 20, H = 170, N = 20, r = .12, tax = .15, cost = .02, max = 1.1e6;
+  const stay = [], sell = []; let v = 1e5, w = 1e5;
+  for (let t = 0; t <= N; t++) {
+    stay.push(1e5 * Math.pow(1 + r, t));
+    if (t > 0) { w *= 1 + r; if (t === 7 || t === 14) w *= .88; }
+    sell.push(w);
+  }
+  const sx = t => X + W * t / N, sy = v2 => Y0 + H - H * v2 / max;
+  gridY(s, X, W, [0, 2.5e5, 5e5, 7.5e5, 1e6], sy, v2 => v2 ? inr(v2) : '0');
+  [0, 5, 10, 15, 20].forEach(t => T(s, sx(t), Y0 + H + 20, t ? 'yr ' + t : 'start', { 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--ink3)' }));
+  el('path', { d: path(sell, sx, sy), fill: 'none', stroke: 'var(--series-2)', 'stroke-width': 2.5 }, s);
+  el('path', { d: path(stay, sx, sy), fill: 'none', stroke: 'var(--series-1)', 'stroke-width': 2.5 }, s);
+  T(s, sx(N) - 6, sy(stay[N]) - 8, 'Left alone: ' + inr(stay[N]), { 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 600, fill: 'var(--ink)' });
+  T(s, sx(N) - 6, sy(sell[N]) + 18, 'Sold twice: ' + inr(sell[N]), { 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 600, fill: 'var(--ink)' });
+  [7, 14].forEach(t => el('circle', { cx: sx(t), cy: sy(sell[t]), r: 4.5, fill: 'var(--warm)' }, s));
+  crosshair(s, X, W, Y0, H, N, sx, t => '<b>Year ' + t + '</b><br>Left alone: ' + inr(stay[t]) + '<br>Sold twice: ' + inr(sell[t]));
+});
+})();
+</script>
+</body>
+</html>

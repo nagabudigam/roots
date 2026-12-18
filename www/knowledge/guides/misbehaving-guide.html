@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to Misbehaving</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Mind shelf</div>
+  <h1>Misbehaving, <em>why we do odd things with money</em></h1>
+  <div class="by">Richard H. Thaler · 2015</div>
+  <p class="lede">A Nobel winner's account of how real people differ from the calm, logical person economists assume. Useful for spotting your own money habits.</p>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#misb-mental-accounts">Start with mental boxes →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="misb-mental-accounts" data-title="Mental boxes">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">One rupee, many boxes</div><h2>We put money in mental boxes and treat them unequally</h2></div>
+  <p class="bigidea">We file money into boxes in our heads and treat each box differently. A rupee is a rupee, but a bonus does not feel like one.</p>
+  <p>A family gets a bonus and spends it on a holiday it would never have paid for from salary. The same money, the same family, a different mood. The book calls this mental accounting: we sort money by where it came from or what it is for, and then follow different rules for each box.</p>
+  <p>Boxes can be useful. A labelled account for school fees helps you save for it. They cause trouble when they hide a plain sum: holding a deposit that earns little while a credit card bill costs several times as much. The two sit in different boxes, so no one subtracts them.</p>
+  <p>The cure is a rule made in advance, not a mood in the moment. Decide how any windfall splits between goals, debt and fun before it arrives.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Boxes in the mind, one pool in fact</figcaption>
+  <div class="sub">Money has no memory of where it came from.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="The mind keeps salary, bonus, fixed deposit and card loan in separate boxes, though it is all one pool of the same rupees"><text x="20" y="18" font-size="14" fill="var(--ink)" font-weight="600">In the mind: separate boxes</text><rect x="20" y="32" width="176" height="42" rx="10" fill="var(--soft)" stroke="var(--rule)"/><text x="108" y="58" font-size="12.5" fill="var(--ink)" text-anchor="middle">Salary: for bills</text><rect x="210" y="32" width="176" height="42" rx="10" fill="var(--warm-soft)" stroke="var(--rule)"/><text x="298" y="58" font-size="12.5" fill="var(--ink)" text-anchor="middle">Bonus: “free” money</text><rect x="20" y="84" width="176" height="42" rx="10" fill="var(--accent-soft)" stroke="var(--rule)"/><text x="108" y="110" font-size="12.5" fill="var(--ink)" text-anchor="middle">Deposit: “safe”</text><rect x="210" y="84" width="176" height="42" rx="10" fill="var(--soft)" stroke="var(--rule)"/><text x="298" y="110" font-size="12.5" fill="var(--ink)" text-anchor="middle">Card dues: “later”</text><line x1="210" y1="142" x2="210" y2="160" stroke="var(--ink3)" stroke-width="2"/><path d="M213.5 152.8 L210 160 L206.5 152.8" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round"/><text x="20" y="186" font-size="14" fill="var(--ink)" font-weight="600">In reality: one pool</text><rect x="20" y="196" width="380" height="40" rx="12" fill="var(--good-soft)" stroke="var(--good)"/><text x="210" y="221" font-size="13" fill="var(--ink)" text-anchor="middle">A rupee is a rupee, wherever it came from</text></svg>
+</figure>
+<figure>
+  <figcaption>Savings and a dear loan together</figcaption>
+  <div class="sub">Rates are for illustration; your papers show yours.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="A deposit earning about 7 percent while a card balance costs about 36 percent a year loses money on the gap"><text x="20" y="18" font-size="14" fill="var(--ink)" font-weight="600">Yearly rate, an illustration</text><line x1="20" y1="200" x2="400" y2="200" stroke="var(--grid)" stroke-width="1.5"/><rect x="80" y="169" width="90" height="31" rx="6" fill="var(--good)"/><rect x="250" y="42" width="90" height="158" rx="6" fill="var(--warm)"/><text x="125" y="163" font-size="14" fill="var(--ink)" font-weight="600" text-anchor="middle">about 7%</text><text x="295" y="36" font-size="14" fill="var(--ink)" font-weight="600" text-anchor="middle">about 36%</text><text x="125" y="220" font-size="12.5" fill="var(--ink2)" text-anchor="middle">Savings kept</text><text x="295" y="220" font-size="12.5" fill="var(--ink2)" text-anchor="middle">Card balance carried</text><text x="210" y="242" font-size="12" fill="var(--ink3)" text-anchor="middle">Pay the dearer one first, unless it is your emergency money.</text></svg>
+</figure>
+</div></div>
+<div class="col">
+<div class="calc" id="calc-box">
+    <div class="t">What does keeping savings next to a dear loan cost you?</div>
+    <div class="row">
+      <label>Savings in low-earning deposits (₹)<input type="number" id="mb-sav" value="300000" step="10000" data-money><span class="hint"></span></label>
+      <label>Deposit earns (% a year)<input type="number" id="mb-sr" value="6.5" step="0.5"></label>
+    </div>
+    <div class="row">
+      <label>Loan or card balance (₹)<input type="number" id="mb-loan" value="200000" step="10000" data-money><span class="hint"></span></label>
+      <label>Loan costs (% a year)<input type="number" id="mb-lr" value="36" step="0.5"></label>
+    </div>
+    <div class="out" id="mb-out"></div>
+    <div class="note">A sketch: before interest tax. If the savings are your emergency fund, keep them and repay the loan from income.</div>
+  </div>
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Treat windfalls like regular money.</b> Decide in advance how a bonus splits between goals, debt and fun.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Do not hold low-earning savings while carrying an expensive loan;</b> repay the loan first, unless it is your emergency money.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Give each goal its own labelled account</b> so saving is automatic.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not let a loss in one pot</b> become an excuse for risky bets elsewhere.</div></div>
+  <div class="callout india"><b class="k">In India</b>A common Indian version is keeping a fixed deposit while paying a credit card or personal loan at a much higher rate. Compare the rates before deciding.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Windfall checklist</h4><ul>
+    <li>Your bonus or gift money goes to goals before it reaches your wallet.</li>
+    <li>You have a written split for the next bonus or gift.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="misb-loss-sunk-self-control" data-title="Loss and sunk cost">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Pain, then the planner</div><h2>Losses hurt more than gains; sunk costs mislead</h2></div>
+  <p class="bigidea">A loss hurts about twice as much as the same gain pleases. That makes us hold losers, sell winners early and refuse a fair bet, so build rules before the feeling arrives.</p>
+  <p>Most people refuse a coin toss that wins ₹10,000 or loses ₹10,000, though the odds are fair. The fear of the loss is larger than the joy of the win. The book calls this loss aversion, and it explains a lot: why we hold a share we would never buy today, and why we sell the winner early to feel the gain.</p>
+  <p>A second trap is the sunk cost. The money already spent on a course, a car or a share is gone whichever way you decide. Only the future should count. Ask: if I did not own this, would I buy it today at this price?</p>
+  <p>The book also pictures two people in each of us. A planner wants to save; a doer wants a treat now, and the doer is usually in the room. So rely on automation and written rules, not willpower, and look at your portfolio less often, since frequent checking turns small dips into frequent small pains.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Losses weigh more</figcaption>
+  <div class="sub">The loss side of the curve is steeper. An illustration of the finding.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Losses hurt about twice as much as gains of the same size feel good: the curve is steeper on the loss side"><line x1="30" y1="130" x2="400" y2="130" stroke="var(--grid)" stroke-width="1.5"/><line x1="215" y1="30" x2="215" y2="235" stroke="var(--grid)" stroke-width="1.5"/><path d="M215 130 C 255 100, 320 90, 395 85" fill="none" stroke="var(--good)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M215 130 C 190 175, 120 205, 35 222" fill="none" stroke="var(--warm)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="395" y="76" font-size="12.5" fill="var(--good)" font-weight="600" text-anchor="end">gain</text><text x="40" y="244" font-size="12.5" fill="var(--warm)" font-weight="600">loss</text><text x="222" y="26" font-size="12" fill="var(--ink3)">how it feels</text><text x="396" y="150" font-size="12" fill="var(--ink3)" text-anchor="end">rupees →</text><line x1="305" y1="130" x2="305" y2="93" stroke="var(--good)" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="125" y1="130" x2="125" y2="200" stroke="var(--warm)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="305" y="150" font-size="12" fill="var(--ink2)" text-anchor="middle">+₹10,000</text><text x="125" y="118" font-size="12" fill="var(--ink2)" text-anchor="middle">−₹10,000</text></svg>
+</figure>
+<figure>
+  <figcaption>The sunk-cost question</figcaption>
+  <div class="sub">Only the road ahead matters.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Ask whether you would buy this today at today's price; if not, ask why you hold it. Money already spent does not count."><rect x="110" y="12" width="200" height="44" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="210" y="40" font-size="13.5" fill="var(--ink)" font-weight="600" text-anchor="middle">I already own this</text><line x1="210" y1="58" x2="210" y2="80" stroke="var(--ink3)" stroke-width="2"/><path d="M213.5 72.8 L210 80 L206.5 72.8" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round"/><rect x="60" y="82" width="300" height="50" rx="12" fill="var(--soft)" stroke="var(--rule)"/><text x="210" y="103" font-size="13" fill="var(--ink)" text-anchor="middle">If I did not own it, would I buy it</text><text x="210" y="122" font-size="13" fill="var(--ink)" text-anchor="middle">today, at today's price, for my goal?</text><line x1="130" y1="134" x2="90" y2="170" stroke="var(--ink3)" stroke-width="2"/><path d="M97.7 167.8 L90 170 L93.0 162.6" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round"/><line x1="290" y1="134" x2="330" y2="170" stroke="var(--ink3)" stroke-width="2"/><path d="M327.0 162.6 L330 170 L322.3 167.8" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round"/><text x="84" y="156" font-size="13" fill="var(--warm)" font-weight="600" text-anchor="end">No</text><text x="336" y="156" font-size="13" fill="var(--good)" font-weight="600">Yes</text><rect x="10" y="172" width="200" height="62" rx="12" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="110" y="196" font-size="13" fill="var(--ink)" font-weight="600" text-anchor="middle">Why am I holding it?</text><text x="110" y="216" font-size="12" fill="var(--ink2)" text-anchor="middle">Past cost is gone. Look ahead.</text><rect x="220" y="172" width="190" height="62" rx="12" fill="var(--good-soft)" stroke="var(--good)"/><text x="315" y="196" font-size="13" fill="var(--ink)" font-weight="600" text-anchor="middle">Keep it</text><text x="315" y="216" font-size="12" fill="var(--ink2)" text-anchor="middle">It still earns its place.</text></svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Ask: if I did not own this already, would I buy it today at this price?</b> If not, ask why you are holding.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Past money spent is gone.</b> Decide using the future only.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Look at your whole portfolio less often.</b> Frequent checking makes small dips feel like big losses.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Set up automatic saving</b> so you do not rely on willpower every month.</div></div>
+  <div class="rule"><div class="ico">5</div><div><b>Write your buy and sell rules down</b> when you are calm.</div></div>
+  <div class="callout dated">Loss aversion of roughly two to one is the approximate finding of research from the 1970s onward.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Clear-head checklist</h4><ul>
+    <li>You check your portfolio on a schedule, not each day.</li>
+    <li>You have written your buy and sell rules.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="misb-endowment-fairness" data-title="Owning and fairness">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Mine, and fair</div><h2>We overvalue what we own and judge prices by fairness</h2></div>
+  <p class="bigidea">We value what we own more than we would pay for it, and we judge prices by what feels fair, not by what the number says.</p>
+  <p>Offer a family its old flat and a stranger's identical flat, and the family will say theirs is worth much more. This is the endowment effect: ownership adds a glow, and selling feels like a loss. It explains why heirloom jewellery and ancestral land stay unsold long after they stop fitting the plan.</p>
+  <p>Fairness works in a related way. A shop that raises prices only because demand jumped feels unfair, even if the price is still reasonable; a big discount feels like a win, even on something we did not need. How a price feels can outweigh what it is.</p>
+  <p>The remedy is to look from outside: what would I pay to buy this today? Take a neutral valuation, fix a price range before a negotiation and do not buy only because it is a deal.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Owner and buyer see two prices</figcaption>
+  <div class="sub">Illustration of the usual gap, not exact figures.</div>
+  <svg viewBox="0 0 420 240" role="img" aria-label="Owners tend to ask for much more than non-owners would pay for the same thing"><text x="20" y="18" font-size="14" fill="var(--ink)" font-weight="600">Same item, same day (an illustration)</text><line x1="20" y1="200" x2="400" y2="200" stroke="var(--grid)" stroke-width="1.5"/><rect x="80" y="110" width="90" height="90" rx="6" fill="var(--series-1)"/><rect x="250" y="50" width="90" height="150" rx="6" fill="var(--warm)"/><text x="125" y="102" font-size="14" fill="var(--ink)" font-weight="600" text-anchor="middle">₹90,000</text><text x="295" y="42" font-size="14" fill="var(--ink)" font-weight="600" text-anchor="middle">₹1.5 lakh</text><text x="125" y="220" font-size="12.5" fill="var(--ink2)" text-anchor="middle">Would pay to buy</text><text x="295" y="220" font-size="12.5" fill="var(--ink2)" text-anchor="middle">Would ask to sell</text></svg>
+</figure>
+<figure>
+  <figcaption>A range fixed in advance</figcaption>
+  <div class="sub">Know both ends before you sit down.</div>
+  <svg viewBox="0 0 420 240" role="img" aria-label="A price range set in advance: the buyer's highest price and the seller's lowest price, with a deal possible where they overlap"><text x="20" y="18" font-size="14" fill="var(--ink)" font-weight="600">Set a range before you talk</text><rect x="150" y="34" width="80" height="140" rx="8" fill="var(--good-soft)" stroke="var(--good)"/><rect x="30" y="50" width="200" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="40" y="73" font-size="12.5" fill="var(--ink)" font-weight="600">Buyer pays up to ₹X</text><rect x="150" y="104" width="240" height="36" rx="8" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="398" y="127" font-size="13" fill="var(--ink2)"></text><text x="384" y="127" font-size="12.5" fill="var(--ink)" font-weight="600" text-anchor="end">Seller takes ₹Y or more</text><text x="190" y="194" font-size="12.5" fill="var(--good)" font-weight="600" text-anchor="middle">overlap: a deal is possible</text><text x="20" y="226" font-size="12.5" fill="var(--ink3)">Decide X and Y while calm, before the room warms up.</text></svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Before selling a property, car or gold,</b> ask what price you would pay to buy the same item today.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Get an outside valuation for family property,</b> because attachment inflates what we expect.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Do not buy something only because it feels like a deal;</b> ask if you would buy it at the normal price.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Set a price range in advance</b> before a negotiation.</div></div>
+  <div class="callout india"><b class="k">In India</b>This is common with ancestral property and jewellery in Indian families. A neutral valuer or registered property adviser can help bring the family's expectations to a realistic price.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Fair-price checklist</h4><ul>
+    <li>You have an outside value for any family property you may sell.</li>
+    <li>You set a range before your last big negotiation.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="ch" id="misb-markets-not-rational" data-title="Rules beat moods">
+<div class="col">
+  <div class="chhead"><div class="chnum">4</div><div class="chkick">Markets are human</div><h2>Markets are not always rational, so use rules and SIPs</h2></div>
+  <p class="bigidea">Markets are made of people, so prices swing more than business results justify. Use rules and SIPs rather than trying to out-guess the swings.</p>
+  <p>The textbook picture is of calm, logical investors who quickly correct any mistake in prices. The book describes the real world: bubbles, crashes with no clear news, and experts who are as prone to mood as anyone. Prices wobble far more than the slow growth of company profits would suggest.</p>
+  <p>For an ordinary family, this is good news if you use it properly. You do not need to be the cleverest person in the room. You need a system that does not need cleverness: regular SIPs that fix your timing, a written mix, and a rule to rebalance.</p>
+  <p>Do not take a famous name or a rising price as proof that something is right. And test yourself with one question: can you explain why you hold each investment without mentioning its recent price?</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>Prices wobble round a slower value</figcaption>
+  <div class="sub">The orange line is the price, the blue one is the slow-growing value. An illustration only.</div>
+  <svg viewBox="0 0 860 260" role="img" aria-label="Prices swing far more than slow-growing business value, so a monthly SIP and a fixed mix work better than guessing the swings"><line x1="30" y1="220" x2="410" y2="220" stroke="var(--grid)" stroke-width="1.5"/><path d="M30 170 L43 166.8 L56 163.6 L69 160.4 L82 157.2 L95 154 L108 150.8 L121 147.6 L134 144.4 L147 141.2 L160 138 L173 134.8 L186 131.6 L199 128.4 L212 125.19999999999999 L225 122 L238 118.8 L251 115.6 L264 112.4 L277 109.19999999999999 L290 106 L303 102.8 L316 99.6 L329 96.39999999999999 L342 93.19999999999999 L355 90 L368 86.8 L381 83.6 L394 80.39999999999999" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 170.0 L43 149.5 L56 137.6 L69 135.8 L82 138.4 L95 140.1 L108 141.3 L121 146.6 L134 157.4 L147 168.1 L160 169.9 L173 159.3 L186 141.4 L199 125.1 L212 114.6 L225 107.2 L238 98.8 L251 90.1 L264 87.3 L277 95.0 L290 109.9 L303 122.8 L316 126.0 L329 119.9 L342 110.8 L355 103.1 L368 95.1 L381 82.1 L394 64.2" fill="none" stroke="var(--series-2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="30" y="22" font-size="14" fill="var(--ink)" font-weight="600">Price vs. value (an illustration)</text><text x="30" y="246" font-size="12" fill="var(--ink3)">time →</text><rect x="450" y="30" width="390" height="196" rx="16" fill="var(--soft)" stroke="var(--rule)"/><text x="468" y="58" font-size="14" fill="var(--ink)" font-weight="600">What to do about it</text><text x="468" y="88" font-size="13" fill="var(--ink)">1  Expect swings that the business results</text><text x="486" y="106" font-size="13" fill="var(--ink)">do not explain.</text><text x="468" y="134" font-size="13" fill="var(--ink)">2  A famous name or rising price is not proof.</text><text x="468" y="162" font-size="13" fill="var(--ink)">3  Let a SIP choose your timing, not your mood.</text><text x="468" y="190" font-size="13" fill="var(--ink)">4  Keep a written mix and rebalance by rule.</text><text x="30" y="236" font-size="13" fill="var(--ink2)"></text></svg>
+</figure></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Expect prices to swing</b> more than business results do.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Do not assume a famous expert or a rising price proves something is right.</b> Ask for reasons.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Automate investing through SIPs</b> so that mood does not choose your timing.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Stick to a written plan</b> and rebalance by rule.</div></div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Rules-over-moods checklist</h4><ul>
+    <li>You can explain why you hold each investment without referring to its recent price.</li>
+    <li>You can explain why you hold each investment without referring to its recent price.</li>
+  </ul></div>
+</div>
+</section>
+
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">This week, put your own weak spots on paper. A rule written today saves a mood-driven decision later.</p>
+  <ol class="steps">
+    <li><b>Name your boxes.</b> List money you treat as “free” or “untouchable” and write the true rule for each.</li>
+    <li><b>Compare rates.</b> Put your deposit rates beside your loan and card rates; see whether any pair makes no sense.</li>
+    <li><b>Ask the question.</b> Pick one holding you dislike and ask: would I buy it today for this goal?</li>
+    <li><b>Set the rule.</b> Decide how the next bonus will split, and write it down.</li>
+    <li><b>Slow the checking.</b> Set one day a month for looking at your portfolio, and stay away otherwise.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>I wrote the rule for my next bonus.</li>
+    <li>I compared my deposit and loan rates.</li>
+    <li>I picked my portfolio-check day.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer><p>An unofficial companion to <i>Misbehaving</i> by Richard H. Thaler (2015), written for Roots in our own words with no text from the book. Illustrations are made-up examples, not real data.  No fund, company or product is named or recommended, and nothing here is personal financial advice; for your own decisions talk to a SEBI-registered investment adviser.</p></footer>
+</main>
+</div>
+<script src="guide-kit.js"></script>
+<script>
+(() => {
+
+GK.calc('#calc-box',()=>{const s=GK.num('#mb-sav'),sr=GK.num('#mb-sr'),l=GK.num('#mb-loan'),lr=GK.num('#mb-lr'),o=document.getElementById('mb-out');
+ if(!s||!l){o.textContent='Enter savings and a loan balance to compare.';return;}
+ const m=Math.min(s,l),gain=m*sr/100,cost=m*lr/100,net=cost-gain;
+ o.innerHTML='Using <b>'+GK.inr(m)+'</b> of savings to repay the loan would stop <b>'+GK.inr(cost)+'</b> of yearly interest and give up <b>'+GK.inr(gain)+'</b> of deposit interest: a net saving of about <b>'+GK.inr(net)+'</b> a year.'+(net<=0?' Here the loan is cheaper than the deposit.':'');});
+
+})();
+</script>
+</body>
+</html>

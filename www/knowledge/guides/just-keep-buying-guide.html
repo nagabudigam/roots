@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to Just Keep Buying</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Core shelf</div>
+  <h1>Just Keep Buying, <em>save, invest, repeat</em></h1>
+  <div class="by">Nick Maggiulli · 2022</div>
+  <p class="lede">A data-led book arguing that saving more, earning more and investing regularly matter far more than hunting for the best product or the best moment. Useful for anyone deciding how much to save, whether to wait for a dip and when to retire.</p>
+  <figure style="margin:6px 0 10px">
+    <figcaption>The loop the book keeps coming back to</figcaption>
+    <div class="sub">Money in, money invested, money left alone. Repeat, and let the numbers do the slow work.</div>
+    <svg viewBox="0 0 860 170" role="img" aria-label="A loop of earn more, save regularly, invest on schedule, keep a safe cushion, and repeat">
+      <g font-size="14" font-weight="600" text-anchor="middle" fill="var(--ink)">
+        <rect x="30" y="50" width="150" height="56" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="105" y="84">Earn more</text>
+        <rect x="235" y="50" width="150" height="56" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="310" y="84">Save steadily</text>
+        <rect x="440" y="50" width="150" height="56" rx="14" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/><text x="515" y="84">Invest on time</text>
+        <rect x="645" y="50" width="185" height="56" rx="14" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.5"/><text x="737" y="84">Keep some safe cash</text>
+      </g>
+      <g stroke="var(--ink3)" stroke-width="2" fill="none"><path d="M182 78 H233"/><path d="M387 78 H438"/><path d="M592 78 H643"/><path d="M737 108 V140 H105 V108"/></g>
+      <g fill="var(--ink3)"><path d="M233 72 l8 6 l-8 6z"/><path d="M438 72 l8 6 l-8 6z"/><path d="M643 72 l8 6 l-8 6z"/><path d="M99 114 h12 l-6 -8z"/></g>
+      <text x="420" y="162" font-size="12.5" fill="var(--ink3)" text-anchor="middle">repeat every month, and every raise</text>
+    </svg>
+  </figure>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. The book draws mostly on US market history, so this guide adds notes for Indian families. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#jkb-save-more">Start with saving and earning →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="jkb-save-more" data-title="Earn and save first">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">When the pot is small</div><h2>Earning and saving matter more than returns early on</h2></div>
+  <p class="bigidea">While your portfolio is small, the best way to grow it is to add more to it. A better income and a steady saving rate beat a hunt for an extra point of return.</p>
+  <p>Take a family with ₹2 lakh invested. A 1% better return adds about ₹2,000 in a year. Saving ₹5,000 more each month adds ₹60,000 in the same year. Early on, your own contributions are most of the story. Returns take over only much later, once the pot is large.</p>
+  <p>Cutting costs has a floor: you cannot spend less than nothing, and extreme thrift is hard to keep up. Earning has no such ceiling. A new skill, a better role, a side income, or a small business can lift the amount you save for years.</p>
+  <p>The book also asks for flexibility. Save more in a good year, a little less in a lean one, but never stop. One rigid rate that you keep failing makes you feel guilty and may make you quit. And money you will need within a few years belongs in cash, not in shares.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Who is doing the work?</figcaption>
+  <div class="sub">Share of the balance that is your own deposits versus growth, for ₹20,000 a month at 10% a year. An illustration. Hover a bar.</div>
+  <svg id="jkb-share" viewBox="0 0 420 250" role="img" aria-label="In year 1 almost the whole balance is your own deposits; by year 30 growth is most of it"></svg>
+</figure>
+<figure>
+  <figcaption>Cutting has a floor, earning does not</figcaption>
+  <div class="sub">Why raising pay matters more than extreme thrift once the basics are covered.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Spending cuts run into a floor, while income can keep rising, widening the gap you can save">
+    <line x1="40" y1="210" x2="400" y2="210" stroke="var(--rule)"/>
+    <line x1="40" y1="170" x2="400" y2="170" stroke="var(--warm)" stroke-dasharray="5 4"/>
+    <text x="396" y="190" font-size="12" fill="var(--warm)" text-anchor="end">floor: needs you cannot cut</text>
+    <path d="M40 80 C 120 100, 160 150, 220 168 S 330 169, 390 169" fill="none" stroke="var(--series-2)" stroke-width="3"/>
+    <path d="M40 120 C 120 112, 200 90, 260 62 S 340 30, 390 24" fill="none" stroke="var(--series-1)" stroke-width="3"/>
+    <text x="48" y="146" font-size="13" font-weight="600" fill="var(--series-1)">Income, with effort</text>
+    <text x="52" y="74" font-size="13" font-weight="600" fill="var(--ink)">Spending trimmed</text>
+    <path d="M388 36 V160" stroke="var(--good)" stroke-width="2"/><path d="M382 42 l6 -9 l6 9 M382 154 l6 9 l6 -9" fill="none" stroke="var(--good)" stroke-width="2"/>
+    <text x="376" y="104" font-size="12.5" fill="var(--good)" text-anchor="end" font-weight="600">room to save</text>
+    <text x="40" y="236" font-size="12.5" fill="var(--ink3)">over the years →</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+<div class="calc" id="calc-jk">
+    <div class="t">One more rupee saved, or one more point of return?</div>
+    <div class="row">
+      <label>Invested so far (₹)<input type="number" id="jk-have" value="500000" step="50000" data-money><span class="hint"></span></label>
+      <label>Saved each month (₹)<input type="number" id="jk-sip" value="20000" step="1000" data-money><span class="hint"></span></label>
+      <label>Extra saved each month (₹)<input type="number" id="jk-more" value="5000" step="1000" data-money><span class="hint"></span></label>
+    </div>
+    <div class="row">
+      <label>Return (% a year)<input type="number" id="jk-r" value="10" step="0.5"></label>
+      <label>Look ahead (years)<input type="number" id="jk-y" value="1" min="1" max="40"></label>
+    </div>
+    <div class="out" id="jk-out"></div>
+    <div class="note">A sketch with steady returns, which real markets do not give; tax and costs are ignored.</div>
+  </div>
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Raise income and saving while the pot is small.</b> That is where the biggest lift is.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Put a fixed share of every raise into saving</b> before lifestyle absorbs it.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Stay flexible, never stop.</b> More in good months, less in lean ones.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Track your savings rate,</b> not only your returns.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Money needed soon belongs in cash.</b> Short-term savings should not ride the market.</div></div>
+  <div class="callout india"><b class="k">In India</b>A rule often used in India is to save at least 20% of take-home pay, and more if you start late. Provident fund deductions count as saving, but keep some saving that you can reach in an emergency.</div>
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Saving checklist</h4><ul>
+    <li>You know your savings rate and it has not fallen in the past year.</li>
+    <li>Part of your last raise went into saving.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="jkb-keep-buying" data-title="Keep buying">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Time in, not timing</div><h2>Invest regularly and do not wait for a dip</h2></div>
+  <p class="bigidea">Waiting in cash for a fall usually loses to investing as money arrives. Markets set new highs often, and a high is not a signal to hold back.</p>
+  <p>The author looked at long market histories and asked: what if you had waited for a dip each time? Most of the time the waiting investor ended behind the one who simply put money in on the day it arrived. Markets spend a lot of their lives near their peaks, so a new high is common, not a warning.</p>
+  <p>This does not mean markets never fall; they do, sometimes sharply. It means you cannot reliably know which month is the bottom, and the cost of guessing wrong is a lost chance to grow. An automatic plan removes the temptation to guess.</p>
+  <p>Sell only for a real reason: to rebalance, or because you need the money. Even then, sell slowly. And prefer broad funds to individual shares. A single company can fail; a broad fund spreads that risk across many.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>The dip that did not come</figcaption>
+  <div class="sub">A rising market with ordinary dips; the investor who waits for the big one stays in cash. An illustration.</div>
+  <svg viewBox="0 0 860 250" role="img" aria-label="A rising price line with small dips; a dashed line shows a lower price the waiting investor hoped for that never returns">
+    <line x1="60" y1="215" x2="810" y2="215" stroke="var(--rule)"/>
+    <path d="M60 190 L120 170 L170 178 L240 140 L290 150 L350 118 L400 126 L470 96 L520 110 L590 74 L640 84 L710 52 L760 60 L810 38" fill="none" stroke="var(--series-1)" stroke-width="3"/>
+    <line x1="60" y1="176" x2="810" y2="176" stroke="var(--warm)" stroke-dasharray="6 5" stroke-width="1.8"/>
+    <text x="808" y="196" font-size="13" fill="var(--warm)" text-anchor="end" font-weight="600">The price you hoped to buy at</text>
+    <g fill="var(--good)"><circle cx="240" cy="140" r="5"/><circle cx="350" cy="118" r="5"/><circle cx="470" cy="96" r="5"/><circle cx="590" cy="74" r="5"/><circle cx="710" cy="52" r="5"/><circle cx="810" cy="38" r="5"/></g>
+    <text x="474" y="84" font-size="12.5" fill="var(--good)" font-weight="600">new highs, again and again</text>
+    <text x="60" y="238" font-size="12.5" fill="var(--ink3)">time →</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>A lump sum: all at once or in parts?</figcaption>
+  <div class="sub">Both can be reasonable; pick the one you will stick to.</div>
+  <svg viewBox="0 0 860 150" role="img" aria-label="Two rows: invest all at once, or split into six monthly parts">
+    <text x="20" y="40" font-size="14" font-weight="600" fill="var(--ink)">All at once</text>
+    <rect x="200" y="20" width="630" height="30" rx="8" fill="var(--series-1)"/><text x="515" y="40" font-size="13" font-weight="600" fill="var(--paper)" text-anchor="middle">whole sum invested on day one</text>
+    <text x="20" y="108" font-size="14" font-weight="600" fill="var(--ink)">In six parts</text>
+    <g fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"><rect x="200" y="88" width="100" height="30" rx="6"/><rect x="310" y="88" width="100" height="30" rx="6"/><rect x="420" y="88" width="100" height="30" rx="6"/><rect x="530" y="88" width="100" height="30" rx="6"/><rect x="640" y="88" width="100" height="30" rx="6"/><rect x="750" y="88" width="80" height="30" rx="6"/></g>
+    <g font-size="12.5" fill="var(--ink2)" text-anchor="middle"><text x="250" y="108">month 1</text><text x="360" y="108">2</text><text x="470" y="108">3</text><text x="580" y="108">4</text><text x="690" y="108">5</text><text x="790" y="108">6</text></g>
+    <text x="20" y="144" font-size="12.5" fill="var(--ink3)">Splitting costs a little in a rising market but makes a fall feel easier to bear.</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Invest each month as money arrives.</b> Do not hold back for a fall.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Invest a lump sum rather than wait,</b> unless splitting it helps you stay calm.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Automate it.</b> A standing instruction beats willpower.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Sell only to rebalance or for a real need,</b> and sell gradually.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Keep money needed in three to five years out of shares.</b></div></div>
+  <div class="callout india"><b class="k">In India</b>Indian market history is shorter and more volatile, so swings can be bigger. A monthly SIP helps you stay the course through them.</div>
+  <div class="callout dated">The market data in the book is mostly US history up to about 2021.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Regular-investing checklist</h4><ul>
+    <li>Your investing runs automatically each month.</li>
+    <li>You did not stop your SIP in the last fall.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="jkb-diversify-bonds" data-title="A simple mix, safe cash">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Spread it, keep it plain</div><h2>Keep a simple mix, and hold some safe money</h2></div>
+  <p class="bigidea">A broad, low-cost mix of shares and safer assets is enough for most families. Keep some cash so you are never forced to sell at a low price.</p>
+  <p>Individual shares are volatile and hard to predict, and a few that disappoint can hurt a small portfolio. A broad fund owns many companies, so no single failure matters much. Complex choices rarely add enough to justify the effort and stress they bring.</p>
+  <p>Pick a share and safe-asset split you can live with when markets fall. If a 30% drop would make you sell, you hold too much in shares. A calm family with the same goal but a smaller share in equities will beat an anxious one that sells low.</p>
+  <p>Then keep a cash cushion. Its value is not return; it is that when a bill arrives during a fall, you pay from cash instead of selling shares at a bad price. And watch concentration: one asset, including your home, should not become most of your net worth.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Three mixes, one idea</figcaption>
+  <div class="sub">Examples only. Your own split depends on your goal, time and nerves.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Three stacked bars: a cautious mix with more safe assets, a balanced mix, and a growth mix with mostly shares">
+    <g font-size="12.5" fill="var(--ink3)" text-anchor="middle"><text x="95" y="236">Cautious</text><text x="210" y="236">Balanced</text><text x="325" y="236">Growth</text></g>
+    <g><rect x="60" y="30" width="70" height="56" fill="var(--series-1)"/><rect x="60" y="86" width="70" height="100" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="60" y="186" width="70" height="30" fill="var(--warm-soft)" stroke="var(--warm)"/>
+    <rect x="175" y="30" width="70" height="110" fill="var(--series-1)"/><rect x="175" y="140" width="70" height="56" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="175" y="196" width="70" height="20" fill="var(--warm-soft)" stroke="var(--warm)"/>
+    <rect x="290" y="30" width="70" height="150" fill="var(--series-1)"/><rect x="290" y="180" width="70" height="22" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="290" y="202" width="70" height="14" fill="var(--warm-soft)" stroke="var(--warm)"/></g>
+    <g font-size="12.5" font-weight="600" fill="var(--paper)" text-anchor="middle"><text x="95" y="62">30%</text><text x="210" y="90">60%</text><text x="325" y="110">80%</text></g>
+    <g font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="95" y="140">55%</text><text x="210" y="172">30%</text></g>
+    <g font-size="12" fill="var(--ink3)"><rect x="20" y="8" width="10" height="10" fill="var(--series-1)"/><text x="35" y="17">shares</text><rect x="100" y="8" width="10" height="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="115" y="17">safe: deposits, EPF, bonds</text><rect x="272" y="8" width="10" height="10" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="287" y="17">cash</text></g>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Why the cash cushion matters</figcaption>
+  <div class="sub">A bill arrives in the middle of a market fall.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Two paths: with a cash cushion the bill is paid from cash and shares are untouched; without it shares are sold at a low price">
+    <rect x="130" y="14" width="160" height="40" rx="10" fill="var(--soft)" stroke="var(--rule)"/><text x="210" y="39" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Bill arrives, prices down</text>
+    <path d="M170 56 L100 100 M250 56 L320 100" stroke="var(--ink3)" stroke-width="2" fill="none"/>
+    <rect x="20" y="102" width="160" height="50" rx="10" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/><text x="100" y="125" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Pay from cash</text><text x="100" y="142" font-size="12" fill="var(--ink2)" text-anchor="middle">shares stay invested</text>
+    <rect x="240" y="102" width="160" height="50" rx="10" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.5"/><text x="320" y="125" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Sell shares</text><text x="320" y="142" font-size="12" fill="var(--ink2)" text-anchor="middle">locks in a low price</text>
+    <text x="100" y="190" font-size="13" fill="var(--good)" text-anchor="middle" font-weight="600">Recovers with the market</text>
+    <text x="320" y="190" font-size="13" fill="var(--warm)" text-anchor="middle" font-weight="600">Loss becomes permanent</text>
+    <text x="210" y="232" font-size="12.5" fill="var(--ink3)" text-anchor="middle">Same family, same fall; only the cushion differs.</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Pick a mix you can live with in a fall.</b> Your nerves set the limit.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Hold a cash cushion</b> so you never sell shares in a panic.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Prefer broad, low-cost funds</b> to many separate products.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not let any one asset, including a home, take over</b> your net worth.</div></div>
+  <div class="callout india"><b class="k">In India</b>In India the safe part is often EPF, PPF and deposits, and gold can be a small share. Check the mix once a year and rebalance if one part has drifted far.</div>
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Simple-mix checklist</h4><ul>
+    <li>You know what you would do if your shares fell by a third.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="ch" id="jkb-debt-home" data-title="Debt and home buying">
+<div class="col">
+  <div class="chhead"><div class="chnum">4</div><div class="chkick">A tool, used with care</div><h2>Debt can be a tool; buy a home only when conditions are right</h2></div>
+  <p class="bigidea">Debt is not always bad. If what the borrowed money earns is clearly above its cost, it can open doors. But it adds risk, and it is a poor trade when the likely gain is small.</p>
+  <p>Education that raises your pay, a business with solid demand, or a home you will live in for years can justify a loan. The test is simple: is the expected gain clearly higher than the interest, and can you still pay if things go wrong? If the gain is thin, the loan is mostly risk.</p>
+  <p>A home is the largest loan most families take, so the author is careful. Wait until you expect to stay about ten years, your job and life are steady, and you can afford it comfortably. That means a down payment of about a fifth and all debt payments within a limit of roughly 40% of income.</p>
+  <p>Do not stretch to the maximum a bank offers; that figure is what the lender will risk, not what suits you. And compare renting and buying after counting every cost: interest, tax, maintenance, repairs and what the down payment could have earned elsewhere.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Is the loan worth it?</figcaption>
+  <div class="sub">Cost of the loan against what it is expected to earn. An illustration.</div>
+  <svg viewBox="0 0 420 230" role="img" aria-label="Case A: a loan at 9 percent for a course expected to lift pay by far more is worth considering; Case B: expected gain barely above the cost is not worth the risk">
+    <text x="20" y="28" font-size="13.5" font-weight="600" fill="var(--ink)">Case A</text>
+    <rect x="20" y="36" width="120" height="26" rx="6" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="30" y="54" font-size="12.5" fill="var(--ink)">cost 9%</text>
+    <rect x="20" y="68" width="340" height="26" rx="6" fill="var(--good-soft)" stroke="var(--good)"/><text x="30" y="86" font-size="12.5" fill="var(--ink)">expected gain, far higher</text>
+    <text x="20" y="124" font-size="13.5" font-weight="600" fill="var(--ink)">Case B</text>
+    <rect x="20" y="132" width="120" height="26" rx="6" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="30" y="150" font-size="12.5" fill="var(--ink)">cost 9%</text>
+    <rect x="20" y="164" width="140" height="26" rx="6" fill="var(--soft)" stroke="var(--ink3)"/><text x="30" y="182" font-size="12.5" fill="var(--ink)">gain, barely more</text>
+    <text x="20" y="218" font-size="12.5" fill="var(--ink3)">Case A can justify the risk; Case B cannot.</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Keep all debt payments in a band</figcaption>
+  <div class="sub">A guide for the share of take-home going to EMIs.</div>
+  <svg viewBox="0 0 420 230" role="img" aria-label="A bar of take-home pay with the first 40 percent marked as the limit for all debt payments">
+    <rect x="20" y="50" width="152" height="46" rx="10" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+    <rect x="174" y="50" width="226" height="46" rx="10" fill="var(--good-soft)" stroke="var(--good)"/>
+    <g font-size="13.5" font-weight="600" text-anchor="middle" fill="var(--ink)"><text x="96" y="78">EMIs: up to 40%</text><text x="287" y="78">rest: living, saving</text></g>
+    <path d="M172 40 V108" stroke="var(--ink3)" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="172" y="30" font-size="12.5" fill="var(--ink3)" text-anchor="middle">limit, not target</text>
+    <text x="20" y="146" font-size="12.5" fill="var(--ink3)">Less is better. Count every loan: home, car,</text>
+    <text x="20" y="164" font-size="12.5" fill="var(--ink3)">personal, card and buy-now-pay-later.</text>
+    <text x="20" y="200" font-size="12.5" fill="var(--ink3)">Also plan to stay about ten years before buying.</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Borrow only when the likely gain is clearly above the cost</b> and you can manage the repayment.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Plan to stay about ten years</b> before you buy a home.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Put down roughly a fifth and keep all debt payments near 40% of income.</b></div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Do not stretch to the maximum a bank offers.</b></div></div>
+  <div class="rule"><div class="ico">5</div><div><b>Compare renting and buying after including every cost.</b></div></div>
+  <div class="callout india"><b class="k">In India</b>Indian banks often lend 75 to 90% of a home's value, and the usual advice is to keep EMIs under about 40% of take-home pay. Check current loan rules and charges before you decide.</div>
+  <div class="callout dated">The 20% down payment and 43% debt-to-income figures are US mortgage norms.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Borrowing checklist</h4><ul>
+    <li>All your debt payments are within about 40% of take-home pay.</li>
+    <li>You can say how long you expect to live in a home before you buy it.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="ch" id="jkb-retire-when" data-title="When to retire">
+<div class="col">
+  <div class="chhead"><div class="chnum">5</div><div class="chkick">Retire to something</div><h2>Decide when to retire by asking what you will retire to</h2></div>
+  <p class="bigidea">Retirement has a money side and a life side. Work out a first number, then ask the harder question: what will you retire to?</p>
+  <p>A common starting point is the 4% rule: build about 25 times your first year's retirement spending, then draw roughly 4% a year and adjust. If you will spend ₹6 lakh a year, 25 times is ₹1.5 crore. The author notes that many retirees spend less as they age, so the rule can be on the cautious side, but it is a starting point and not a guarantee.</p>
+  <p>The bigger point is how you will spend the days. Work gives structure, company and a sense of use. A retirement with no plan for time, people and purpose can feel empty even with plenty of money. Think about what you will do on an ordinary Tuesday.</p>
+  <p>So keep it flexible. Part-time work, lower spending in a bad market year, or a later date can all make the plan sturdier. Re-check the numbers every few years.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>From spending to a target</figcaption>
+  <div class="sub">Using 25 times as a first guess, and a more cautious 30 times; bars not to scale.</div>
+  <svg viewBox="0 0 420 230" role="img" aria-label="Yearly spending of 6 lakh rupees needs about 1.5 crore at 25 times, or 1.8 crore at 30 times">
+    <line x1="30" y1="190" x2="400" y2="190" stroke="var(--grid)"/>
+    <rect x="50" y="170" width="70" height="20" rx="4" fill="var(--warm)"/>
+    <rect x="165" y="68" width="90" height="122" rx="6" fill="var(--series-1)"/>
+    <rect x="290" y="34" width="90" height="156" rx="6" fill="var(--series-3)"/>
+    <g font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="85" y="160">₹6 L</text><text x="210" y="60">₹1.5 Cr</text><text x="335" y="26">₹1.8 Cr</text></g>
+    <g font-size="12.5" fill="var(--ink3)" text-anchor="middle"><text x="85" y="210">spent a year</text><text x="210" y="210">25 times</text><text x="335" y="210">30 times</text></g>
+  </svg>
+</figure>
+<figure>
+  <figcaption>What are you retiring to?</figcaption>
+  <div class="sub">Five things money cannot buy by itself.</div>
+  <svg viewBox="0 0 420 230" role="img" aria-label="A hub labelled my days with five spokes: purpose, people, health, routine, and money">
+    <g stroke="var(--rule)" stroke-width="2"><path d="M210 115 L210 40"/><path d="M210 115 L100 70"/><path d="M210 115 L320 70"/><path d="M210 115 L120 180"/><path d="M210 115 L300 180"/></g>
+    <circle cx="210" cy="115" r="38" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="210" y="120" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">My days</text>
+    <g font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">
+      <rect x="165" y="14" width="90" height="28" rx="14" fill="var(--good-soft)" stroke="var(--good)"/><text x="210" y="33">Purpose</text>
+      <rect x="30" y="56" width="90" height="28" rx="14" fill="var(--good-soft)" stroke="var(--good)"/><text x="75" y="75">People</text>
+      <rect x="300" y="56" width="90" height="28" rx="14" fill="var(--good-soft)" stroke="var(--good)"/><text x="345" y="75">Health</text>
+      <rect x="75" y="180" width="90" height="28" rx="14" fill="var(--good-soft)" stroke="var(--good)"/><text x="120" y="199">Routine</text>
+      <rect x="255" y="180" width="90" height="28" rx="14" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="300" y="199">Money</text>
+    </g>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Estimate yearly retirement spending and multiply by 25</b> for a first target.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Treat the rule as a starting point</b> and check it every few years.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Decide how you will spend your days</b> and with whom.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Keep some flexibility,</b> such as part-time work or lower spending in bad years.</div></div>
+  <div class="callout india"><b class="k">In India</b>With higher Indian inflation and longer lives, many planners use 3 to 3.5% as the yearly draw, which means a corpus of about 28 to 33 times yearly expenses. Count EPF, NPS and any pension, and check current rules.</div>
+  <div class="callout dated">The 4% rule was based on US data from the 1990s.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Retirement checklist</h4><ul>
+    <li>You have a rough retirement number and a rough picture of how you will spend your days.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ ACT ============ -->
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">The book's message is mostly dull, and that is the point. Five small steps to set the loop running this week.</p>
+  <ol class="steps">
+    <li><b>Find your savings rate.</b> Take last month's saving divided by take-home pay from Roots. Write the percentage down.</li>
+    <li><b>Set the SIP to run itself.</b> Set a standing instruction for the day after salary, and promise not to time it.</li>
+    <li><b>Check the cushion.</b> Is there enough cash for a few months, kept apart from shares? If not, name the amount and the date.</li>
+    <li><b>Add up every EMI.</b> Is the total within about 40% of take-home pay? If not, note which loan to clear first.</li>
+    <li><b>Write a first retirement number:</b> expected yearly spending times 25 to 30, and one line on what you would do with your days.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>I know my savings rate.</li>
+    <li>My SIP is automatic.</li>
+    <li>My EMIs and cash cushion are checked.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer>
+  <p>An unofficial reading companion to <i>Just Keep Buying</i> by Nick Maggiulli (2022), written for the Roots app in our own words; it contains no text from the book. The market data the book uses is mostly American and Indian history is shorter; Indian lending and rule-of-thumb figures are rough ranges. Charts and drawings are illustrations, not real data. No fund, company or product is named or recommended. This is general education, not personal financial advice; for specific decisions talk to a SEBI-registered investment adviser.</p>
+</footer>
+</main>
+</div>
+
+<script src="guide-kit.js"></script>
+<script>
+(() => {
+const { inr, num, fvSip, el, clear, T } = GK;
+GK.onDraw(() => {
+  const s = clear('#jkb-share'), ys = [1, 5, 10, 20, 30], P = 20000, r = .10, Y0 = 190, H = 150;
+  ys.forEach((y, i) => {
+    const tot = fvSip(P, r, y), con = P * 12 * y, gr = tot - con, sh = con / tot, x = 40 + i * 70;
+    const hc = H * sh, hg = H - hc;
+    const g = el('g', { class: 'hit', 'data-tip': '<b>Year ' + y + '</b><br>Your deposits: ' + inr(con) + '<br>Growth: ' + inr(gr) + '<br>Balance: ' + inr(tot) }, s);
+    el('rect', { x, y: Y0 - hc, width: 54, height: hc, fill: 'var(--series-1)', rx: 4 }, g);
+    el('rect', { x, y: Y0 - H, width: 54, height: hg, fill: 'var(--good)', rx: 4 }, g);
+    if (hc > 20) T(s, x + 27, Y0 - hc / 2 + 4, Math.round(sh * 100) + '%', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 600, fill: 'var(--paper)' });
+    if (hg > 20) T(s, x + 27, Y0 - H + hg / 2 + 4, Math.round((1 - sh) * 100) + '%', { 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 600, fill: 'var(--paper)' });
+    T(s, x + 27, Y0 + 18, 'Year ' + y, { 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--ink3)' });
+  });
+  el('rect', { x: 40, y: 222, width: 10, height: 10, fill: 'var(--series-1)' }, s); T(s, 55, 231, 'your deposits', { 'font-size': 12, fill: 'var(--ink3)' });
+  el('rect', { x: 170, y: 222, width: 10, height: 10, fill: 'var(--good)' }, s); T(s, 185, 231, 'growth on top', { 'font-size': 12, fill: 'var(--ink3)' });
+});
+GK.calc('#calc-jk', () => {
+  const have = num('#jk-have'), sip = num('#jk-sip'), more = num('#jk-more'), r = num('#jk-r') / 100, y = num('#jk-y'), out = document.getElementById('jk-out');
+  if (!y || !r) { out.textContent = 'Enter a return and the years to look ahead.'; return; }
+  const base = have * Math.pow(1 + r, y) + fvSip(sip, r, y);
+  const betterR = have * Math.pow(1 + r + .01, y) + fvSip(sip, r + .01, y) - base;
+  const saveMore = fvSip(more, r, y);
+  out.innerHTML = 'After ' + y + ' year' + (y > 1 ? 's' : '') + ' you would have about <b>' + inr(base) + '</b>.<br>One extra point of return adds <b>' + inr(betterR) + '</b>. Saving ' + inr(more) + ' more each month adds <b>' + inr(saveMore) + '</b>.' +
+    (saveMore > betterR ? ' At this size, extra saving wins.' : ' At this size, the extra return is the bigger lever.');
+});
+})();
+</script>
+</body>
+</html>

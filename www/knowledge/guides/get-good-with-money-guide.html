@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to Get Good with Money</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Core shelf</div>
+  <h1>Get Good with Money, <em>ten steps in an order</em></h1>
+  <div class="by">Tiffany Aliche · 2021</div>
+  <p class="lede">A ten-step plan to become 'financially whole': budget, save, clear debt, build credit, earn more, invest, insure, track net worth, get help and plan your estate. Best for anyone who feels behind and wants an order to follow.</p>
+  <figure style="margin:6px 0 10px">
+    <figcaption>Ten areas, one at a time</figcaption>
+    <div class="sub">Being "financially whole" means all ten are in working order. Start at 1 and do not skip ahead.</div>
+    <svg viewBox="0 0 860 200" role="img" aria-label="Ten areas of money, in two rows of five, worked in order from budget to will"><rect x="20" y="18" width="150" height="58" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="34" y="40" font-size="12" font-weight="600" fill="var(--accent)">1</text><text x="34" y="61" font-size="14" font-weight="600" fill="var(--ink)">Budget</text><path d="M176 42 l6 5 l-6 5" fill="none" stroke="var(--ink3)" stroke-width="1.8"/><rect x="188" y="18" width="150" height="58" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="202" y="40" font-size="12" font-weight="600" fill="var(--accent)">2</text><text x="202" y="61" font-size="14" font-weight="600" fill="var(--ink)">Savings cushion</text><path d="M344 42 l6 5 l-6 5" fill="none" stroke="var(--ink3)" stroke-width="1.8"/><rect x="356" y="18" width="150" height="58" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="370" y="40" font-size="12" font-weight="600" fill="var(--accent)">3</text><text x="370" y="61" font-size="14" font-weight="600" fill="var(--ink)">Clear debt</text><path d="M512 42 l6 5 l-6 5" fill="none" stroke="var(--ink3)" stroke-width="1.8"/><rect x="524" y="18" width="150" height="58" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="538" y="40" font-size="12" font-weight="600" fill="var(--accent)">4</text><text x="538" y="61" font-size="14" font-weight="600" fill="var(--ink)">Credit record</text><path d="M680 42 l6 5 l-6 5" fill="none" stroke="var(--ink3)" stroke-width="1.8"/><rect x="692" y="18" width="150" height="58" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="706" y="40" font-size="12" font-weight="600" fill="var(--accent)">5</text><text x="706" y="61" font-size="14" font-weight="600" fill="var(--ink)">Raise income</text><rect x="20" y="98" width="150" height="58" rx="12" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/><text x="34" y="120" font-size="12" font-weight="600" fill="var(--good)">6</text><text x="34" y="141" font-size="14" font-weight="600" fill="var(--ink)">Invest for later</text><path d="M176 122 l6 5 l-6 5" fill="none" stroke="var(--ink3)" stroke-width="1.8"/><rect x="188" y="98" width="150" height="58" rx="12" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/><text x="202" y="120" font-size="12" font-weight="600" fill="var(--good)">7</text><text x="202" y="141" font-size="14" font-weight="600" fill="var(--ink)">Insurance</text><path d="M344 122 l6 5 l-6 5" fill="none" stroke="var(--ink3)" stroke-width="1.8"/><rect x="356" y="98" width="150" height="58" rx="12" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/><text x="370" y="120" font-size="12" font-weight="600" fill="var(--good)">8</text><text x="370" y="141" font-size="14" font-weight="600" fill="var(--ink)">Net worth</text><path d="M512 122 l6 5 l-6 5" fill="none" stroke="var(--ink3)" stroke-width="1.8"/><rect x="524" y="98" width="150" height="58" rx="12" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/><text x="538" y="120" font-size="12" font-weight="600" fill="var(--good)">9</text><text x="538" y="141" font-size="14" font-weight="600" fill="var(--ink)">Advisers</text><path d="M680 122 l6 5 l-6 5" fill="none" stroke="var(--ink3)" stroke-width="1.8"/><rect x="692" y="98" width="150" height="58" rx="12" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/><text x="706" y="120" font-size="12" font-weight="600" fill="var(--good)">10</text><text x="706" y="141" font-size="14" font-weight="600" fill="var(--ink)">Will, nominees</text><path d="M835 78 L835 90 L25 90 L25 98" fill="none" stroke="var(--ink3)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="430" y="188" font-size="13" fill="var(--ink3)" text-anchor="middle">Work through them in order; one area a month is plenty.</text></svg>
+  </figure>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. The book is written for Americans, so this guide adds notes for Indian families. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#ggwm-whole">Start with the big picture →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="ggwm-whole" data-title="Ten areas of money">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">The big picture</div><h2>Financially whole: ten areas, worked in order</h2></div>
+  <p class="bigidea">Being financially whole does not mean being rich. It means ten areas of money are each in working order, so one bad month cannot topple the rest.</p>
+  <p>Most of us fix money problems in a scramble: a loan goes bad, so we chase that, then an insurance bill arrives and we chase that. The book offers a calmer idea. List the areas that make up a money life, then take them in order: budget, savings, debt, credit record, income, investing for retirement, insurance, net worth, advisers and a will.</p>
+  <p>The order matters. Investing before you have a cushion usually ends with selling in a hurry. Buying cover before you know your budget means guessing at premiums. Each step gives the next one something solid to stand on, and you can be at any income and still begin.</p>
+  <p>One number keeps score: <dfn data-tip="Everything you own (savings, investments, property, gold) minus everything you owe (home loan, personal loan, card dues).">net worth</dfn>. Work it out now and again every six to twelve months. If it is rising because assets grow and debts shrink, the plan is working, even in a year when your pay did not change.</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>What moves net worth</figcaption>
+  <div class="sub">An illustration: two things raise it, and you control both.</div>
+  <svg viewBox="0 0 420 240" role="img" aria-label="Net worth doubles in a year when assets rise from 8 lakh to 10 lakh and debts fall from 5 lakh to 4 lakh">
+  <rect x="20" y="8" width="12" height="12" rx="3" fill="var(--series-1)"/><text x="38" y="19" font-size="12.5" fill="var(--ink2)">What you own</text>
+  <rect x="150" y="8" width="12" height="12" rx="3" fill="var(--warm)"/><text x="168" y="19" font-size="12.5" fill="var(--ink2)">What you owe</text>
+  <line x1="20" y1="190" x2="400" y2="190" stroke="var(--grid)"/>
+  <rect x="30" y="78" width="46" height="112" rx="5" fill="var(--series-1)"/><rect x="82" y="120" width="46" height="70" rx="5" fill="var(--warm)"/>
+  <rect x="272" y="50" width="46" height="140" rx="5" fill="var(--series-1)"/><rect x="324" y="134" width="46" height="56" rx="5" fill="var(--warm)"/>
+  <g font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="53" y="70">₹8 L</text><text x="105" y="112">₹5 L</text><text x="295" y="42">₹10 L</text><text x="347" y="126">₹4 L</text></g>
+  <path d="M146 120 L250 120" stroke="var(--good)" stroke-width="3"/><path d="M242 113 L252 120 L242 127" fill="none" stroke="var(--good)" stroke-width="3"/>
+  <g font-size="12" fill="var(--ink3)" text-anchor="middle"><text x="198" y="100">grow assets,</text><text x="198" y="144">cut debts</text></g>
+  <g text-anchor="middle"><text x="79" y="210" font-size="13" fill="var(--ink2)">Today</text><text x="79" y="229" font-size="14" font-weight="600" fill="var(--ink)">Net worth ₹3 L</text>
+  <text x="321" y="210" font-size="13" fill="var(--ink2)">A year later</text><text x="321" y="229" font-size="14" font-weight="600" fill="var(--good)">Net worth ₹6 L</text></g>
+</svg>
+</figure></div>
+<div class="col">
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Take the ten areas in order.</b> A budget and a cushion come before investing.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Check net worth twice a year.</b> Same date, same method, so the numbers compare.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Grow assets, shrink debts.</b> Either one lifts net worth; doing both is faster.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Pick one area a month.</b> Steady progress beats a weekend of panic.</div></div>
+  <div class="callout india"><b class="k">In India</b>The ten areas map neatly onto an Indian family: a budget, an emergency fund, a loan list, a credit report, income growth, EPF, PPF, NPS and SIPs, health and term cover, a net worth sheet, a SEBI-registered adviser if you want help, and a will with nominees. Roots has a checkup screen for the first look.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Ten-areas checklist</h4><ul>
+    <li>You can name which of the ten areas is your weakest right now.</li>
+    <li>You have written your net worth on one date and set a day to redo it.</li>
+    <li>You have picked one area to improve this month.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="ggwm-budget-automate" data-title="Budget and automate">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Step one</div><h2>Make a budget and automate it</h2></div>
+  <p class="bigidea">A budget is not a punishment. It is a plan that pays you first, for the goals you care about, and then lets everything else run on its own.</p>
+  <p>Start by writing down every rupee that comes in and every rupee that goes out for one month, using real figures from your bank and UPI history, not memory. Then sort the costs into two heaps: <b>bills</b> you must pay (rent or EMI, school fees, electricity, insurance) and <b>flexible spending</b> (eating out, shopping, trips).</p>
+  <p>The two heaps tell you what to fix. If bills swallow most of your income, spending less will not be enough and you need to raise income or reduce the fixed commitments. If flexible spending is the big heap, you are overspending on things that do not matter much, and that is the easier fix.</p>
+  <p>Then take willpower out of it. Keep one account for bills and another for daily spending; on salary day, standing instructions send money to savings and to the bill account before you can touch it. What is left in the spending account is yours to spend without guilt.</p>
+</div>
+<div class="col">
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Use real numbers.</b> Make the list from statements, not from guesses.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Split bills from flexible spending.</b> They need different fixes.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Use two accounts.</b> One for bills, one for daily spending, so you can see what is truly left.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Automate on salary day.</b> Bill payments and savings go out before temptation arrives.</div></div>
+  <div class="rule"><div class="ico">5</div><div><b>Look again every few months.</b> A new child, a new job or a loan changes everything.</div></div>
+  <div class="callout india"><b class="k">In India</b>Standing instructions, UPI autopay and a second savings account do all of this for free. Add yearly items such as insurance premiums, school fees and festival costs to the list, since they arrive in lumps and wreck a monthly budget.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Budget checklist</h4><ul>
+    <li>Your bills are paid on time without effort, and flexible spending stays inside its limit.</li>
+    <li>Savings leave your account on the day salary arrives.</li>
+    <li>You know your own split between bills and flexible spending.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="ggwm-save-fund" data-title="Save in layers">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Step two</div><h2>Save in layers: a starter fund, a full cushion, then goal funds</h2></div>
+  <p class="bigidea">Saving works best in layers. A small cushion first so one bad week does not become debt, then a full cushion, then separate pots for the things you are saving toward.</p>
+  <p>A job loss or a hospital bill with an empty account pushes people onto cards and moneylenders. So the first layer is small and quick to build: enough to absorb a surprise bill. Once that exists, keep going until you hold several months of living costs in an <dfn data-tip="Money kept only for real surprises such as a job loss or medical bill; not for holidays or sales.">emergency fund</dfn>.</p>
+  <p>Goals get their own pots. If school fees, a car or a family trip are paid from the emergency fund, the cushion is gone just when you need it. Separate pots, ideally with names, keep the two kinds of money apart.</p>
+  <p>Money you will need within a few years should sit somewhere safe and easy to reach, not in shares that may be down that year. And make the transfer automatic: money you never see in the spending account is money you do not miss.</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>Three layers, filled in order</figcaption>
+  <div class="sub">An illustration of the order; the sizes are for the idea, not exact.</div>
+  <svg viewBox="0 0 860 225" role="img" aria-label="Three layers of saving: a small starter cushion, then a full cushion of three to six months of costs, then separate goal funds">
+  <line x1="20" y1="180" x2="840" y2="180" stroke="var(--grid)"/>
+  <rect x="30" y="120" width="220" height="60" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <rect x="290" y="70" width="240" height="110" rx="10" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
+  <rect x="570" y="20" width="260" height="160" rx="10" fill="var(--soft)" stroke="var(--ink3)" stroke-width="1.5"/>
+  <g font-size="15" font-weight="600" fill="var(--ink)"><text x="46" y="148">1  Starter cushion</text><text x="306" y="98">2  Full cushion</text><text x="586" y="48">3  Goal funds</text></g>
+  <g font-size="12.5" fill="var(--ink2)"><text x="46" y="167">one surprise bill stays off the card</text><text x="306" y="120">three to six months of living costs</text><text x="306" y="138">kept apart from everything else</text><text x="306" y="156">savings account, sweep-in deposit</text></g>
+  <g font-size="12.5" font-weight="600" fill="var(--ink)">
+    <rect x="586" y="62" width="112" height="34" rx="8" fill="var(--paper)" stroke="var(--rule)"/><text x="598" y="84">School fees</text>
+    <rect x="706" y="62" width="110" height="34" rx="8" fill="var(--paper)" stroke="var(--rule)"/><text x="718" y="84">New vehicle</text>
+    <rect x="586" y="104" width="112" height="34" rx="8" fill="var(--paper)" stroke="var(--rule)"/><text x="598" y="126">Family trip</text>
+    <rect x="706" y="104" width="110" height="34" rx="8" fill="var(--paper)" stroke="var(--rule)"/><text x="718" y="126">Home deposit</text></g>
+  <text x="586" y="162" font-size="12" fill="var(--ink3)">one pot per goal; safe if needed soon</text>
+  <g font-size="13" fill="var(--ink3)" text-anchor="middle"><text x="140" y="205">fill first</text><text x="410" y="205">then grow it</text><text x="700" y="205">then these, by date</text></g>
+</svg>
+</figure></div>
+<div class="col">
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Starter cushion first,</b> then grow it to three to six months of living costs.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Keep emergency money apart</b> from money saved for goals.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Automate the transfer</b> on salary day.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Keep near-term money safe and reachable.</b> Shares are for money you will not need for years.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Raise the cushion if income is uneven.</b> Self-employed and commission earners need more.</div></div>
+  <div class="callout india"><b class="k">In India</b>Good homes for emergency money are a savings account, a sweep-in fixed deposit or a liquid fund. Families with uneven income, a single earner or ageing parents may want more than six months. Count monthly EMIs and insurance premiums inside "living costs".</div>
+  <div class="callout dated">The book gives its starter and full cushion targets in US dollars (2021). Use your own monthly costs instead.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Savings checklist</h4><ul>
+    <li>You hold at least a starter cushion in an account you can reach the same day.</li>
+    <li>Emergency money and goal money sit in different places.</li>
+    <li>Your savings transfer is automatic.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="ch" id="ggwm-debt-score" data-title="Debt plan and credit">
+<div class="col">
+  <div class="chhead"><div class="chnum">4</div><div class="chkick">Steps three and four</div><h2>Pay off debt with a plan, and build your credit</h2></div>
+  <p class="bigidea">Write every debt down, pick one method and stay with it. While you do, keep your credit record clean, because it decides what you will pay for loans later.</p>
+  <p>Begin with a single list: each loan or card, its balance, its interest rate and its minimum payment. Seeing it on one page is often the hardest and most useful step. Never miss a minimum; set up autopay for those so late fees and score damage stop.</p>
+  <p>Then choose how to attack the rest. In the <dfn data-tip="Pay the smallest balance first, whatever its rate, then roll that payment onto the next smallest.">snowball</dfn> method you clear the smallest balance first for a quick win. In the <dfn data-tip="Pay the highest interest rate first, then roll that payment onto the next highest.">avalanche</dfn> method you clear the dearest rate first, which saves the most interest. Both work. The best one is the one you will not abandon in month four.</p>
+  <p>Your credit score is a record of whether you pay on time. Pay every due date, keep card use well under about 30% of the limit, keep old accounts open if they carry no fee, and read your credit report once a year for errors that you can get corrected.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Snowball: smallest balance first</figcaption>
+  <div class="sub">Quick wins keep you going. Three sample debts.</div>
+  <svg viewBox="0 0 420 190" role="img" aria-label="Snowball order: store EMI of 20,000 first, then card of 1.2 lakh, then personal loan of 2 lakh">
+  <g font-size="14" font-weight="600" fill="var(--ink)">
+  <rect x="20" y="14" width="380" height="46" rx="10" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/><text x="36" y="42">1  Store EMI</text><text x="384" y="42" text-anchor="end">₹20,000</text>
+  <rect x="20" y="70" width="380" height="46" rx="10" fill="var(--soft)" stroke="var(--rule)"/><text x="36" y="98">2  Card balance</text><text x="384" y="98" text-anchor="end">₹1.2 L</text>
+  <rect x="20" y="126" width="380" height="46" rx="10" fill="var(--soft)" stroke="var(--rule)"/><text x="36" y="154">3  Personal loan</text><text x="384" y="154" text-anchor="end">₹2 L</text></g>
+</svg>
+</figure>
+<figure>
+  <figcaption>Avalanche: dearest rate first</figcaption>
+  <div class="sub">Saves the most interest. The same three debts.</div>
+  <svg viewBox="0 0 420 190" role="img" aria-label="Avalanche order: card at 40 percent first, then personal loan at 15 percent, then store EMI at 12 percent">
+  <g font-size="14" font-weight="600" fill="var(--ink)">
+  <rect x="20" y="14" width="380" height="46" rx="10" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/><text x="36" y="42">1  Card balance</text><text x="384" y="42" text-anchor="end" fill="var(--warm)">40% a year</text>
+  <rect x="20" y="70" width="380" height="46" rx="10" fill="var(--soft)" stroke="var(--rule)"/><text x="36" y="98">2  Personal loan</text><text x="384" y="98" text-anchor="end">15%</text>
+  <rect x="20" y="126" width="380" height="46" rx="10" fill="var(--soft)" stroke="var(--rule)"/><text x="36" y="154">3  Store EMI</text><text x="384" y="154" text-anchor="end">12%</text></g>
+</svg>
+</figure>
+</div></div>
+<div class="col">
+  <div class="calc" id="calc-debt">
+    <div class="t">Snowball or avalanche: how long, and how much interest?</div>
+    <div class="row">
+      <label>Debt 1 balance (₹)<input type="number" id="db-b1" value="20000" step="5000" data-money><span class="hint"></span></label>
+      <label>Rate (% a year)<input type="number" id="db-r1" value="12" step="0.5"></label>
+      <label>Minimum a month (₹)<input type="number" id="db-m1" value="2000" step="500" data-money><span class="hint"></span></label>
+    </div>
+    <div class="row">
+      <label>Debt 2 balance (₹)<input type="number" id="db-b2" value="120000" step="5000" data-money><span class="hint"></span></label>
+      <label>Rate (% a year)<input type="number" id="db-r2" value="40" step="0.5"></label>
+      <label>Minimum a month (₹)<input type="number" id="db-m2" value="6000" step="500" data-money><span class="hint"></span></label>
+    </div>
+    <div class="row">
+      <label>Debt 3 balance (₹)<input type="number" id="db-b3" value="200000" step="5000" data-money><span class="hint"></span></label>
+      <label>Rate (% a year)<input type="number" id="db-r3" value="15" step="0.5"></label>
+      <label>Minimum a month (₹)<input type="number" id="db-m3" value="7000" step="500" data-money><span class="hint"></span></label>
+    </div>
+    <div class="row">
+      <label>Extra you can add each month (₹)<input type="number" id="db-x" value="5000" step="1000" data-money><span class="hint"></span></label>
+    </div>
+    <div class="out" id="db-out"></div>
+    <div class="note">A sketch: fixed rates, no new borrowing, interest added monthly; as a debt clears, its minimum rolls onto the next. Fees and penalties are ignored.</div>
+  </div>
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>One list of all debts,</b> with rate and minimum payment.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Choose snowball or avalanche</b> and stay with it.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Never miss a minimum.</b> Autopay it; one late payment costs more than it saves.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Use under about 30% of a card limit.</b> High use reads as stress to lenders.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Check your credit report yearly,</b> and fix mistakes.</div></div>
+  <div class="callout india"><b class="k">In India</b>Indian credit bureaus issue one free report a year per person; ask for it from each bureau. A score of about 750 or above is generally treated as good by lenders. Home, car and personal loan EMIs, card dues and even "no-cost EMI" offers all count as debt for this list.</div>
+  <div class="callout dated">The 30% rule of thumb comes from US credit scoring; Indian lenders watch something similar, but check what yours says.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Debt and credit checklist</h4><ul>
+    <li>You have one written list of every debt with its rate and minimum.</li>
+    <li>All minimums are on autopay and no card balance is carried forward.</li>
+    <li>You have read your credit report in the last twelve months.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="ch" id="ggwm-income-invest" data-title="Earn more, invest 20%">
+<div class="col">
+  <div class="chhead"><div class="chnum">5</div><div class="chkick">Steps five and six</div><h2>Raise your income on purpose, then invest 20% for retirement</h2></div>
+  <p class="bigidea">Cutting costs has a floor, but earning has no ceiling. Raise income deliberately, then send about a fifth of it to a retirement pot, automatically.</p>
+  <p>Many of us treat pay as fixed, like the weather. The book treats it as a lever. You can ask for a raise with evidence of what you delivered, learn a skill your employer or clients will pay more for, or build a second source. Extra income plus the same budget means a larger gap to invest.</p>
+  <p>For the future, the aim is to invest roughly <b>20% of income</b>, set up to happen on its own. A rough target for the pot is about <b>25 times your yearly spending</b>, from which you draw around 4% a year. If you spend ₹6 lakh a year, that is ₹1.5 crore; the bigger the gap between income and spending, the sooner you get there.</p>
+  <p>You also choose a style. An <i>active</i> investor picks individual shares and must study and watch them. A <i>passive</i> investor holds broad, low-cost funds that follow a market and does little else. The book notes that most people are better served by the passive route, with a mix of shares and bonds that suits how many years remain.</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>How big a pot, at three withdrawal rates</figcaption>
+  <div class="sub">For ₹6 lakh of yearly spending. Lower withdrawal rate, bigger pot, safer for a long life.</div>
+  <svg viewBox="0 0 860 190" role="img" aria-label="At a 4 percent withdrawal rate the pot is 25 times spending, at 3.5 percent about 29 times, at 3 percent about 33 times">
+  <g font-size="14" font-weight="600" fill="var(--ink)"><text x="20" y="45">Draw 4% a year</text><text x="20" y="97">Draw 3.5% a year</text><text x="20" y="149">Draw 3% a year</text></g>
+  <rect x="190" y="22" width="420" height="34" rx="8" fill="var(--series-1)"/><rect x="190" y="74" width="480" height="34" rx="8" fill="var(--series-1)"/><rect x="190" y="126" width="560" height="34" rx="8" fill="var(--series-1)"/>
+  <g font-size="14" font-weight="600" fill="var(--paper)"><text x="204" y="45">25 × spending</text><text x="204" y="97">about 29 ×</text><text x="204" y="149">about 33 ×</text></g>
+  <g font-size="13.5" font-weight="600" fill="var(--ink)"><text x="620" y="45">₹1.5 Cr</text><text x="680" y="97">₹1.7 Cr</text><text x="760" y="149" fill="var(--paper)">₹2 Cr</text></g>
+  <text x="20" y="182" font-size="12" fill="var(--ink3)">US studies favour 4%; Indian planners often use 3 to 3.5% because prices rise faster here.</text>
+</svg>
+</figure></div>
+<div class="col">
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Invest about 20% of income</b> and automate it.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Aim for roughly 25 times yearly spending,</b> withdrawing 4% a year at most, less if you may live very long.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Choose your shares-and-bonds mix</b> by how many years you have.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Work on income as well as costs.</b> Raises, skills and side work all count.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not pick shares unless you will study them.</b> A broad fund is a calm default.</div></div>
+  <div class="callout india"><b class="k">In India</b>With higher Indian inflation, many planners use 3 to 3.5% instead of 4%, which means a bigger pot. Build the retirement pot from EPF, PPF and NPS alongside SIPs, and remember that each has its own rules and tax treatment: check current rules.</div>
+  <div class="callout dated">The 4% rule was worked out on US data from earlier decades and is a starting point, not a promise.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Income and investing checklist</h4><ul>
+    <li>A fixed share of income goes to long-term investing every month.</li>
+    <li>You know your rough retirement number and how far along you are.</li>
+    <li>You have a plan to raise income this year, not just trim costs.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="ch" id="ggwm-protect" data-title="Insurance, advisers, will">
+<div class="col">
+  <div class="chhead"><div class="chnum">6</div><div class="chkick">Steps seven to ten</div><h2>Protect what you build: insurance, advisers and a will</h2></div>
+  <p class="bigidea">Savings can vanish in one illness or one death if nothing protects them. Cover, good help and a clear will keep the plan standing.</p>
+  <p>Insurance exists for the events that savings cannot absorb. Choose cover by who depends on you, not by the tax break: how many people lose income if you die, and how big could a hospital bill be? Your employer's cover helps but ends when the job does, so keep a policy of your own.</p>
+  <p>The book also puts an <b>advisers</b> step in the ten: gather a small team of people you trust (an accountant, an adviser, a lawyer) rather than doing everything alone or relying on a stranger's tip. Ask how each is paid; that tells you whose interest they serve.</p>
+  <p>The last step is the one most families postpone. A will and updated nominees spare your family weeks of paperwork and arguments. Tell someone where the papers are. Review everything after a marriage, a child or a big loan.</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>Match each risk to its protection</figcaption>
+  <div class="sub">An illustration: three different shocks, three different tools.</div>
+  <svg viewBox="0 0 860 170" role="img" aria-label="Illness is covered by health insurance, early death by term cover, and confusion afterwards by a will with nominees">
+  <g font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">
+  <rect x="20" y="20" width="230" height="46" rx="12" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="135" y="48">A hospital stay</text>
+  <rect x="315" y="20" width="230" height="46" rx="12" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="430" y="48">Early death of an earner</text>
+  <rect x="610" y="20" width="230" height="46" rx="12" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="725" y="48">Papers nobody can find</text>
+  <rect x="20" y="104" width="230" height="46" rx="12" fill="var(--good-soft)" stroke="var(--good)"/><text x="135" y="132">Family health policy</text>
+  <rect x="315" y="104" width="230" height="46" rx="12" fill="var(--good-soft)" stroke="var(--good)"/><text x="430" y="132">Pure term plan</text>
+  <rect x="610" y="104" width="230" height="46" rx="12" fill="var(--good-soft)" stroke="var(--good)"/><text x="725" y="132">Will and nominees</text></g>
+  <g stroke="var(--good)" stroke-width="3" fill="var(--good)"><path d="M135 68 V92"/><path d="M127 88 L135 100 L143 88"/><path d="M430 68 V92"/><path d="M422 88 L430 100 L438 88"/><path d="M725 68 V92"/><path d="M717 88 L725 100 L733 88"/></g>
+</svg>
+</figure></div>
+<div class="col">
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Buy cover for who depends on you,</b> not to save tax.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not rely only on employer cover.</b> It ends when the job does.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Write a will and name nominees</b> on every account.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Tell your family where the papers are.</b> A locked folder nobody can open protects nothing.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Review after marriage, a child or a big loan.</b> Needs change with each.</div></div>
+  <div class="callout india"><b class="k">In India</b>The usual choices are a pure term plan and a family health policy. A nominee is not always the legal heir, so a will still matters. If you take advice, choose a SEBI-registered investment adviser and ask how they are paid.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Protection checklist</h4><ul>
+    <li>Every earner has term cover and the family has health cover that does not depend on one job.</li>
+    <li>A will exists and every account has a nominee.</li>
+    <li>Someone you trust knows where the papers and logins are.</li>
+  </ul></div>
+</div>
+</section>
+
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">Ten areas can feel like a mountain. You only need to take a first look at each this week and pick the weakest.</p>
+  <ol class="steps">
+    <li><b>Write your net worth.</b> List what you own and owe in Roots. Put a date in the diary to redo it in six months.</li>
+    <li><b>Score the ten areas.</b> Mark each one done, half-done or not started, and circle the first one that is not done.</li>
+    <li><b>Make your debt list.</b> Every loan and card, with balance, rate and minimum. Pick snowball or avalanche.</li>
+    <li><b>Set one automation.</b> A standing instruction on salary day to savings or to the bill account.</li>
+    <li><b>Check your papers.</b> Do your nominees match your wishes? If there is no will, set a date to write one.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>I know my net worth.</li>
+    <li>My debts are on one list and a method is chosen.</li>
+    <li>One saving transfer is automatic.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer>
+  <p>An unofficial reading companion to <i>Get Good with Money</i> by Tiffany Aliche (2021), written for the Roots app in our own words; it contains no text from the book. US figures are given as the book reports them; Indian notes are general. Illustrations are not real data. No fund, company or product is named or recommended. This is general education, not personal financial advice; for specific decisions talk to a SEBI-registered investment adviser.</p>
+</footer>
+</main>
+</div>
+
+<script src="guide-kit.js"></script>
+<script>
+(() => {
+const { inr, num, pct } = GK;
+/* snowball vs avalanche simulation */
+const sim = (debts, extra, order) => {
+  const d = debts.map(x => ({ b: x.b, i: x.r / 1200, m: x.m, r: x.r })); const budget = d.reduce((s, x) => s + x.m, 0) + extra;
+  let months = 0, interest = 0;
+  while (d.some(x => x.b > .5) && months < 600) {
+    months++;
+    d.forEach(x => { if (x.b > 0) { const k = x.b * x.i; x.b += k; interest += k; } });
+    let left = budget;
+    d.forEach(x => { if (x.b > 0) { const p = Math.min(x.m, x.b); x.b -= p; left -= p; } });
+    for (const x of d.filter(y => y.b > .5).sort(order)) { const p = Math.min(left, x.b); x.b -= p; left -= p; if (left <= 0) break; }
+  }
+  return d.some(x => x.b > .5) ? null : { months, interest };
+};
+GK.calc('#calc-debt', () => {
+  const debts = [1, 2, 3].map(k => ({ b: num('#db-b' + k), r: num('#db-r' + k), m: num('#db-m' + k) })).filter(x => x.b > 0);
+  const extra = num('#db-x'), out = document.getElementById('db-out');
+  if (!debts.length) { out.textContent = 'Enter at least one debt with a balance.'; return; }
+  if (debts.some(x => !x.m)) { out.textContent = 'Enter a monthly minimum for each debt.'; return; }
+  const a = sim(debts, extra, (x, y) => x.b - y.b), b = sim(debts, extra, (x, y) => y.r - x.r);
+  if (!a || !b) { out.textContent = 'At these payments the debts never clear. Raise the minimums or the extra amount.'; return; }
+  const yrs = m => (m / 12).toFixed(1);
+  const diff = a.interest - b.interest;
+  out.innerHTML = `Snowball: debt-free in <b>${a.months}</b> months (${yrs(a.months)} years), interest paid <b>${inr(a.interest)}</b>.<br>Avalanche: debt-free in <b>${b.months}</b> months (${yrs(b.months)} years), interest paid <b>${inr(b.interest)}</b>.<br>` +
+    (diff > 500 ? `Avalanche saves about <b>${inr(diff)}</b>. Snowball clears the first debt sooner; pick the one you will stick with.` : 'The two come out close here, so choose the one that keeps you motivated.');
+});
+})();
+
+</script>
+</body>
+</html>

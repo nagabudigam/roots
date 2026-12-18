@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to The Manual of Ideas</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Investing shelf</div>
+  <h1>The Manual of Ideas, <em>how value investors look for bargains</em></h1>
+  <div class="by">John Mihaljevic · 2010</div>
+  <p class="lede">A guide to how professional value investors find, test and own cheap stocks. Interesting for readers who analyse companies themselves; most families will do better with the broader lessons.</p>
+  <figure style="margin:6px 0 10px">
+    <figcaption>The value investor's one question: price against worth</figcaption>
+    <div class="sub">You estimate what a business is worth as a range, and buy only when the price is well below it. An illustration with made-up numbers.</div>
+    <svg viewBox="0 0 860 200" role="img" aria-label="A price scale: a buy zone far below the estimated value range, a wait zone just below it, the value range itself, and an expensive zone above">
+      <rect x="30" y="60" width="300" height="46" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
+      <rect x="330" y="60" width="190" height="46" fill="var(--soft)" stroke="var(--rule)" stroke-width="2"/>
+      <rect x="520" y="60" width="160" height="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+      <rect x="680" y="60" width="150" height="46" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+      <g font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle"><text x="180" y="88">Buy zone</text><text x="425" y="88">Wait</text><text x="600" y="88">Worth about this</text><text x="755" y="88">Too dear</text></g>
+      <g font-size="12" fill="var(--ink2)" text-anchor="middle"><text x="180" y="130">well below your estimate: a safety gap</text><text x="425" y="130">cheaper, but not by enough</text><text x="600" y="130">your value range</text><text x="755" y="130">price above worth</text></g>
+      <path d="M520 150 H680" stroke="var(--accent)" stroke-width="2"/><path d="M520 144 V156 M680 144 V156" stroke="var(--accent)" stroke-width="2"/>
+      <text x="600" y="172" font-size="12.5" fill="var(--accent)" text-anchor="middle" font-weight="600">e.g. ₹800 to ₹1,000 a share</text>
+      <path d="M30 40 H330" stroke="var(--good)" stroke-width="2"/><text x="180" y="30" font-size="12.5" font-weight="600" fill="var(--good)" text-anchor="middle">price paid here, say ₹600 or less</text>
+      <text x="30" y="190" font-size="12" fill="var(--ink3)">cheaper price</text><text x="830" y="190" font-size="12" fill="var(--ink3)" text-anchor="end">dearer price</text>
+    </svg>
+  </figure>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. The book is a professional's manual; this guide explains the thinking, not any particular share. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#moi-finding-ideas">Start with finding ideas →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="moi-finding-ideas" data-title="Finding ideas">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">A method, not a hunch</div><h2>How value investors look for cheap, sound businesses</h2></div>
+  <p class="bigidea">Search widely, narrow to businesses you can understand, estimate what they are worth, and buy only if the price is well below that. Research and patience matter more than speed.</p>
+  <p>Value investors start with a very wide list and narrow it with simple questions. Do I understand how this business makes money? Is it financially sound? Who runs it? Only then do they ask what it might be worth, and they express that as a range, not a single number.</p>
+  <p>The price is only half the story. A good business at a fair price tends to beat a mediocre one that merely looks cheap, because the good business keeps compounding while the cheap one often stays cheap for a reason. The gap between your estimate and the price is your <dfn data-tip="The difference between what you think a business is worth and the price you pay. A bigger gap leaves more room for error.">margin of safety</dfn>: it protects you when your estimate is wrong, as estimates often are.</p>
+  <p>Good investors write down why they bought and revisit the note each year. That habit separates a decision from a mood. If you do not have the time or taste for the work, you lose nothing by using a broad index fund; it removes the need to pick at all.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Business quality against price</figcaption>
+  <div class="sub">A good business at a fair price usually beats a so-so business that only looks cheap. An illustration of the idea.</div>
+  <svg viewBox="0 0 420 270" role="img" aria-label="A grid of quality against price: good business cheap is best, good business at a fair price is preferred, poor business cheap is a trap, poor business expensive is to be avoided">
+    <rect x="50" y="20" width="170" height="100" rx="12" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
+    <rect x="230" y="20" width="170" height="100" rx="12" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2" opacity=".7"/>
+    <rect x="50" y="130" width="170" height="100" rx="12" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+    <rect x="230" y="130" width="170" height="100" rx="12" fill="var(--soft)" stroke="var(--ink3)" stroke-width="2"/>
+    <g font-size="13.5" font-weight="700" fill="var(--ink)" text-anchor="middle"><text x="135" y="60">Good, cheap</text><text x="315" y="60">Good, fair price</text><text x="135" y="170">So-so, cheap</text><text x="315" y="170">So-so, dear</text></g>
+    <g font-size="12" fill="var(--ink2)" text-anchor="middle"><text x="135" y="82">the prize; rare</text><text x="315" y="82">usually the better buy</text><text x="135" y="192">often cheap for a reason</text><text x="315" y="192">avoid</text></g>
+    <text x="14" y="75" font-size="12" fill="var(--ink3)" transform="rotate(-90 14 75)" text-anchor="middle">better business</text>
+    <text x="14" y="185" font-size="12" fill="var(--ink3)" transform="rotate(-90 14 185)" text-anchor="middle">weaker business</text>
+    <text x="135" y="252" font-size="12" fill="var(--ink3)" text-anchor="middle">cheaper price</text><text x="315" y="252" font-size="12" fill="var(--ink3)" text-anchor="middle">dearer price</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>A funnel of questions</figcaption>
+  <div class="sub">Each question removes names until a few remain. Most of the work is saying no.</div>
+  <svg viewBox="0 0 420 270" role="img" aria-label="A funnel: a wide list, then businesses you understand, then sound finances and honest owners, then worth well above price, leaving a short list to study">
+    <g font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">
+      <rect x="10" y="14" width="400" height="44" rx="10" fill="var(--soft)" stroke="var(--rule)" stroke-width="2"/><text x="210" y="41">A wide list of companies</text>
+      <rect x="50" y="68" width="320" height="44" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="210" y="95">I understand how it earns</text>
+      <rect x="90" y="122" width="240" height="44" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="210" y="149">Low debt, steady profit</text>
+      <rect x="130" y="176" width="160" height="44" rx="10" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/><text x="210" y="203">Price well below worth</text>
+    </g>
+    <text x="210" y="248" font-size="12.5" fill="var(--ink2)" text-anchor="middle">a short list to study, or none: that is fine</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+  <div class="calc" id="calc-gap">
+    <div class="t">Is there a wide enough gap?</div>
+    <div class="row">
+      <label>Your low estimate of worth (₹ a share)<input type="number" id="mg-lo" value="800" step="50" data-money><span class="hint"></span></label>
+      <label>Your high estimate (₹ a share)<input type="number" id="mg-hi" value="1000" step="50" data-money><span class="hint"></span></label>
+      <label>Price today (₹ a share)<input type="number" id="mg-p" value="620" step="10" data-money><span class="hint"></span></label>
+    </div>
+    <div class="row">
+      <label>Gap you want below the low estimate<select id="mg-g"><option value="20">20%</option><option value="30" selected>30%</option><option value="40">40%</option></select></label>
+    </div>
+    <div class="out" id="mg-out"></div>
+    <div class="note">A thinking aid with your own estimates; it names no share and says nothing about any particular one. Your value range is a guess and may be wrong.</div>
+  </div>
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Start with businesses whose products you understand.</b> If you cannot explain how it earns, skip it.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Estimate a reasonable value range</b> and buy only with a clear gap below it.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Look at a company's debt, how steady its profits are and who runs it.</b> Price alone tells you little.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Keep notes on why you bought,</b> and revisit them each year.</div></div>
+  <div class="rule"><div class="ico">5</div><div><b>If you cannot do the work,</b> a broad index fund removes the need for picking.</div></div>
+  <div class="callout india"><b class="k">In India</b>In India, annual reports and exchange filings are public; read them before buying a share and use SEBI-registered research only if you wish to use a professional.</div>
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Idea checklist</h4><ul>
+    <li>You can explain in two sentences how each business you own earns money.</li>
+    <li>You have a written reason for each purchase.</li>
+    <li>You have a value range in mind, not a single hopeful number.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="moi-concentration-risk" data-title="Few holdings, clear rules">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Decide before the money is at stake</div><h2>Few holdings, long holding and clear exit rules</h2></div>
+  <p class="bigidea">Professional value investors often hold few positions they know well, but they cap each one and write down when they would sell. For a family the lesson is to set the rules first.</p>
+  <p>Spreading across dozens of names you do not follow adds work and costs and dulls any result. Concentrating everything in one idea can ruin you if you are wrong. The book describes experts who sit between the two: a limited number of holdings, each studied hard, each capped at a size that would not break the portfolio.</p>
+  <p>They also decide exits in advance. The reason to sell is a changed business, such as weaker competitive position or a dishonest manager, not a falling price alone. A fall can be a reason to look again, not a reason to panic.</p>
+  <p>For most families the sensible picture is a core and a satellite. The core is broad, low-cost, diversified funds that hold the family's main savings. Any direct stocks are a small satellite, sized so that a total loss would hurt but not change your life.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>A core and a small satellite</figcaption>
+  <div class="sub">An example of limits, not a recommendation: set your own. No single stock is allowed to be big.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="A wealth bar: 70 percent core diversified funds, 15 percent safe assets, 15 percent satellite split into three holdings of 5 percent each">
+    <rect x="20" y="40" width="280" height="50" fill="var(--series-1)"/>
+    <rect x="300" y="40" width="60" height="50" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
+    <rect x="360" y="40" width="20" height="50" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+    <text x="160" y="70" font-size="14" font-weight="700" fill="var(--paper)" text-anchor="middle">Core: 70%</text>
+    <text x="330" y="70" font-size="12.5" font-weight="700" fill="var(--ink)" text-anchor="middle">15%</text>
+    <path d="M330 92 V118 M370 92 V152" stroke="var(--ink3)" stroke-width="1.2"/>
+    <text x="330" y="134" font-size="12.5" fill="var(--ink2)" text-anchor="middle">safe assets</text>
+    <text x="400" y="168" font-size="12.5" fill="var(--ink2)" text-anchor="end">satellite: 15% split into</text>
+    <text x="400" y="186" font-size="12.5" fill="var(--ink2)" text-anchor="end">three stocks at 5% each</text>
+    <text x="20" y="110" font-size="12.5" fill="var(--ink2)">broad, low-cost funds</text>
+    <text x="20" y="230" font-size="12.5" fill="var(--ink3)">Max 5% of wealth in any one stock.</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Too few, too many</figcaption>
+  <div class="sub">Risk falls fast at first as you add holdings, then barely at all; effort keeps climbing. An illustration.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="As the number of holdings rises, risk drops steeply then flattens, while effort and cost rise steadily; the sensible zone is in between">
+    <path d="M40 30 V190 H395" stroke="var(--ink3)" fill="none"/>
+    <rect x="127" y="30" width="105" height="160" fill="var(--good-soft)" opacity=".7"/>
+    <path d="M40 30L49 105L57 130L66 143L75 150L84 155L92 159L101 161L110 163L118 165L127 166L136 168L145 168L153 169L162 170L171 171L179 171L188 172L197 172L206 173L214 173L223 173L232 173L241 174L249 174L258 174L267 174L275 175L284 175L293 175L302 175L310 175L319 175L328 176L336 176L345 176L354 176L363 176L371 176L380 176" fill="none" stroke="var(--series-2)" stroke-width="3"/>
+    <path d="M40 186L49 182L57 178L66 174L75 170L84 166L92 162L101 158L110 154L118 150L127 146L136 142L145 138L153 134L162 130L171 126L179 122L188 118L197 114L206 110L214 106L223 102L232 98L241 94L249 90L258 86L267 82L275 78L284 74L293 70L302 66L310 62L319 58L328 54L336 50L345 46L354 42L363 38L371 34L380 30" fill="none" stroke="var(--series-1)" stroke-width="3"/>
+    <g font-size="12.5" font-weight="600"><text x="50" y="104" fill="var(--series-2)">risk of</text><text x="50" y="120" fill="var(--series-2)">one bad pick</text><text x="275" y="68" fill="var(--series-1)" text-anchor="middle">effort, cost</text></g>
+    <text x="179" y="50" font-size="12.5" font-weight="600" fill="var(--good)" text-anchor="middle">sensible zone</text>
+    <text x="215" y="216" font-size="12.5" fill="var(--ink3)" text-anchor="middle">number of holdings, rising to the right</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Decide the maximum share of your wealth any one holding can take.</b> Write it down.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Define in advance what would make you sell:</b> a changed business, not a falling price alone.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not hold dozens of overlapping funds or stocks you do not follow.</b> More names is not more safety.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Hold with a multi-year view</b> and avoid frequent trading.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Keep core savings in diversified, low-cost holdings.</b> </div></div>
+  <div class="callout india"><b class="k">In India</b>For most families, the core of the portfolio should be broad, diversified funds, with any direct stocks being a small satellite.</div>
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Position-size checklist</h4><ul>
+    <li>You have a written cap on the share any one holding can reach.</li>
+    <li>You have written down what would make you sell each holding.</li>
+    <li>The core of your savings is in diversified, low-cost funds.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="moi-nine-approaches" data-title="Nine routes">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Many paths to the same question</div><h2>Nine ways value investors look for bargains</h2></div>
+  <p class="bigidea">The book describes several routes to cheap shares. Each has its own risk. What they share is thinking like an owner of the business.</p>
+  <p>One route is buying companies selling for less than their assets are worth. Another is digging for hidden assets, such as land carried at an old value. A third combines a cheap price with a high return on capital. A fourth backs excellent managers, a fifth learns from what skilled investors hold, a sixth looks at small neglected firms, a seventh at special events such as spin-offs, and an eighth at companies in trouble. The ninth is the thread running through all: think like an owner.</p>
+  <p>Not one of these is easy. Each takes reading, patience and the nerve to be early. Copying a famous investor's buys is not a plan, because you do not know their price, their reasons or when they will sell. Tiny neglected firms can be cheap but hard to sell in a hurry, and troubled firms can give a big gain or a complete loss.</p>
+  <p>The practical advice is modest: pick one route you can actually understand, size each bet for its risk, and always ask what else the same money could buy. If you do not want to do the work, diversified funds let you benefit from the same idea at lower effort.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Eight routes to a bargain, and what ties them together</figcaption>
+  <div class="sub">Blue routes are about finding value; orange ones carry sharper risks, so keep them small. Green is the common thread.</div>
+  <svg viewBox="0 0 860 295" role="img" aria-label="Nine tiles: assets below value, hidden assets, cheap with high return, great managers, following skilled investors, small neglected firms, special events, companies in trouble, and the common thread of thinking like an owner">
+    <rect x="20" y="10" width="265" height="82" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="34" y="37" font-size="14" font-weight="700" fill="var(--ink)">1  Below asset value</text><text x="34" y="59" font-size="12" fill="var(--ink2)">pay less than the assets are worth</text><text x="34" y="77" font-size="12" fill="var(--ink3)">check the assets are really there</text>
+    <rect x="305" y="10" width="265" height="82" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="319" y="37" font-size="14" font-weight="700" fill="var(--ink)">2  Hidden assets</text><text x="319" y="59" font-size="12" fill="var(--ink2)">land or units the books undervalue</text><text x="319" y="77" font-size="12" fill="var(--ink3)">needs careful annual-report reading</text>
+    <rect x="590" y="10" width="265" height="82" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="604" y="37" font-size="14" font-weight="700" fill="var(--ink)">3  Cheap and high return</text><text x="604" y="59" font-size="12" fill="var(--ink2)">low price plus strong profit on capital</text><text x="604" y="77" font-size="12" fill="var(--ink3)">cheap can be cheap for a reason</text>
+    <rect x="20" y="102" width="265" height="82" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="34" y="129" font-size="14" font-weight="700" fill="var(--ink)">4  Great managers</text><text x="34" y="151" font-size="12" fill="var(--ink2)">back owners who use capital well</text><text x="34" y="169" font-size="12" fill="var(--ink3)">hard to screen; humility is a clue</text>
+    <rect x="305" y="102" width="265" height="82" rx="12" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/><text x="319" y="129" font-size="14" font-weight="700" fill="var(--ink)">5  Follow skilled investors</text><text x="319" y="151" font-size="12" fill="var(--ink2)">learn from what they own</text><text x="319" y="169" font-size="12" fill="var(--ink3)">copying is not a plan: do your homework</text>
+    <rect x="590" y="102" width="265" height="82" rx="12" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/><text x="604" y="129" font-size="14" font-weight="700" fill="var(--ink)">6  Small, neglected firms</text><text x="604" y="151" font-size="12" fill="var(--ink2)">few analysts watch them</text><text x="604" y="169" font-size="12" fill="var(--ink3)">hard to sell fast: keep the size small</text>
+    <rect x="20" y="194" width="265" height="82" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="34" y="221" font-size="14" font-weight="700" fill="var(--ink)">7  Special events</text><text x="34" y="243" font-size="12" fill="var(--ink2)">spin-offs and restructurings</text><text x="34" y="261" font-size="12" fill="var(--ink3)">study the documents, not the buzz</text>
+    <rect x="305" y="194" width="265" height="82" rx="12" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/><text x="319" y="221" font-size="14" font-weight="700" fill="var(--ink)">8  Companies in trouble</text><text x="319" y="243" font-size="12" fill="var(--ink2)">bad news may be over-priced in</text><text x="319" y="261" font-size="12" fill="var(--ink3)">big gain or total loss: keep it small</text>
+    <rect x="590" y="194" width="265" height="82" rx="12" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/><text x="604" y="221" font-size="14" font-weight="700" fill="var(--ink)">The common thread</text><text x="604" y="243" font-size="12" fill="var(--ink2)">think like an owner of the business</text><text x="604" y="261" font-size="12" fill="var(--ink3)">ask what else this money could buy</text>
+  </svg>
+</figure>
+</div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Pick one approach you understand</b> instead of mixing several.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Copying a famous investor's buys is not a plan;</b> do your own homework on each.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Neglected small companies can be cheap but are harder to sell in a hurry;</b> size your holding for that.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Highly indebted companies can give large gains or total losses;</b> keep such bets small.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Ask what else you could buy with the same money</b> before you commit.</div></div>
+  <div class="callout india"><b class="k">In India</b>Most of these methods need skills and time; many families will find diversified funds a lower-effort way to benefit from value investing.</div>
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Approach checklist</h4><ul>
+    <li>You can name the one approach you understand, if you pick stocks at all.</li>
+    <li>You have sized risky bets so that a total loss would not hurt your plan.</li>
+    <li>You have compared each idea with a plain diversified fund.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ ACT ============ -->
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">You can use the value mindset without picking stocks. Four tasks this week.</p>
+  <ol class="steps">
+    <li><b>Pick one holding</b> and write two sentences on how it earns money. If you cannot, note that.</li>
+    <li><b>Write the reason and the exit.</b> For each direct stock, write why you hold it and what business change would make you sell.</li>
+    <li><b>Set a cap.</b> Decide the largest share of your wealth any one holding may reach, and compare with today.</li>
+    <li><b>Compare with a broad fund.</b> For each idea, ask what a plain diversified fund would have given for the same money.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>I can explain how one holding earns.</li>
+    <li>Each direct stock has a reason and an exit rule.</li>
+    <li>My size cap is written down.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer>
+  <p>An unofficial reading companion to <i>The Manual of Ideas</i> by John Mihaljevic (2010), written for the Roots app in our own words; it contains no text from the book. The book's examples are from the US and global markets around 2010. Illustrations are not real data. No fund, company or product is named or recommended. This is general education, not personal financial advice; for specific decisions talk to a SEBI-registered investment adviser.</p>
+</footer>
+</main>
+</div>
+
+<script src="guide-kit.js"></script>
+<script>
+(() => {
+
+GK.calc('#calc-gap', () => {
+  const { inr, num, pct } = GK, lo = num('#mg-lo'), hi = num('#mg-hi'), p = num('#mg-p'), g = +document.getElementById('mg-g').value / 100, out = document.getElementById('mg-out');
+  if (!lo || !hi || !p) { out.textContent = 'Enter your low and high estimates and the price.'; return; }
+  if (hi < lo) { out.textContent = 'The high estimate should not be below the low one.'; return; }
+  const gap = (lo - p) / lo, buy = lo * (1 - g);
+  out.innerHTML = 'Price is <b>' + (gap >= 0 ? pct(gap * 100) + ' below' : pct(-gap * 100) + ' above') + '</b> your low estimate of ' + inr(lo) + '.<br>For a ' + pct(g * 100, 0) + ' gap, you would want a price of <b>' + inr(buy) + '</b> or less. ' +
+    (p <= buy ? 'It is in your buy zone, if your estimate is sound.' : p <= lo ? 'It is cheaper than your estimate but not by enough. Wait, or recheck the estimate.' : 'It is above your low estimate; nothing to do.');
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to Market Wizards</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Investing shelf</div>
+  <h1>Market Wizards, <em>what traders teach the rest of us</em></h1>
+  <div class="by">Jack D. Schwager · 1989</div>
+  <p class="lede">Interviews with top traders on how they manage risk and their own minds. It is mostly about professional trading, so family readers mainly take away lessons on limiting losses, discipline and knowing yourself.</p>
+  <figure style="margin:6px 0 10px">
+    <figcaption>Three lessons under every interview</figcaption>
+    <div class="sub">The traders differ widely, but their lessons rhyme.</div>
+    <svg viewBox="0 0 860 150" role="img" aria-label="Three pillars: limit losses, know your own mind, keep it simple, supporting staying in the game">
+      <rect x="30" y="20" width="800" height="26" rx="8" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/><text x="430" y="38" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Stay in the game for many years</text>
+      <g font-size="14" font-weight="600" text-anchor="middle" fill="var(--ink)">
+        <rect x="70" y="56" width="220" height="64" rx="10" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.5"/><text x="180" y="84">Limit each loss</text><text x="180" y="104" font-size="12.5" fill="var(--ink2)" font-weight="400">small bets, early exits</text>
+        <rect x="320" y="56" width="220" height="64" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="430" y="84">Know your own mind</text><text x="430" y="104" font-size="12.5" fill="var(--ink2)" font-weight="400">discipline over ego</text>
+        <rect x="570" y="56" width="220" height="64" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="680" y="84">Keep it simple</text><text x="680" y="104" font-size="12.5" fill="var(--ink2)" font-weight="400">think for yourself</text>
+      </g>
+      <text x="430" y="142" font-size="12.5" fill="var(--ink3)" text-anchor="middle">For most families, a regular SIP in broad funds applies all three with little effort.</text>
+    </svg>
+  </figure>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. The book is about professional trading, so this guide keeps to the lessons a family can use. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#mw-risk-first">Start with protecting against big losses →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="mw-risk-first" data-title="Protect first, gain later">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">The loss is the lesson</div><h2>Protect against big losses before chasing gains</h2></div>
+  <p class="bigidea">The traders use very different styles, yet nearly all say the same thing: limit what you can lose on any one idea, and you stay in the game long enough to win.</p>
+  <p>A loss does more damage than its size suggests. If your money falls 50%, it must rise 100% just to get back to where it was. The deeper the hole, the steeper the climb, so the first rule is to avoid the deep holes.</p>
+  <p>The traders do this by deciding in advance how much they can lose on an idea, and by risking only a small share of their money on any one of them. They accept that losing is part of the work, so they cut a losing position early instead of hoping. They also look for chances where the possible loss is small next to the possible gain.</p>
+  <p>You do not need to trade to use this. A family can apply the same idea by keeping any risky, high-hope money to a small share of the total, and writing down what went wrong each time.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>The bigger the fall, the steeper the climb</figcaption>
+  <div class="sub">Gain needed to get back to where you started. Plain arithmetic.</div>
+  <svg viewBox="0 0 420 240" role="img" aria-label="A 10 percent loss needs an 11 percent gain, 25 percent needs 33, 50 percent needs 100, and 75 percent needs 300">
+    <line x1="60" y1="190" x2="400" y2="190" stroke="var(--grid)"/>
+    <rect x="70" y="182" width="50" height="8" rx="3" fill="var(--series-1)"/><rect x="140" y="170" width="50" height="20" rx="3" fill="var(--series-1)"/><rect x="210" y="130" width="50" height="60" rx="3" fill="var(--series-4)"/><rect x="280" y="62" width="50" height="128" rx="3" fill="var(--warm)"/>
+    <g font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="95" y="174">+11%</text><text x="165" y="162">+33%</text><text x="235" y="122">+100%</text><text x="305" y="54">+300%</text></g>
+    <g font-size="12.5" fill="var(--ink3)" text-anchor="middle"><text x="95" y="210">loss 10%</text><text x="165" y="210">25%</text><text x="235" y="210">50%</text><text x="305" y="210">75%</text></g>
+    <text x="360" y="120" font-size="12" fill="var(--ink3)" text-anchor="middle">last bar</text><text x="360" y="136" font-size="12" fill="var(--ink3)" text-anchor="middle">shortened</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Five bad ideas in a row</figcaption>
+  <div class="sub">Money left after five straight losses, by share risked each time.</div>
+  <svg viewBox="0 0 420 240" role="img" aria-label="Risking 1 percent leaves 95 percent after five losses; 5 percent leaves 77; 10 percent leaves 59; 25 percent leaves 24">
+    <line x1="40" y1="190" x2="400" y2="190" stroke="var(--grid)"/>
+    <rect x="60" y="38" width="62" height="152" rx="4" fill="var(--series-3)" opacity=".5"/><rect x="60" y="45" width="62" height="145" rx="4" fill="var(--series-3)"/>
+    <rect x="140" y="38" width="62" height="152" rx="4" fill="var(--soft)" stroke="var(--rule)"/><rect x="140" y="72" width="62" height="118" rx="4" fill="var(--series-1)"/>
+    <rect x="220" y="38" width="62" height="152" rx="4" fill="var(--soft)" stroke="var(--rule)"/><rect x="220" y="100" width="62" height="90" rx="4" fill="var(--series-4)"/>
+    <rect x="300" y="38" width="62" height="152" rx="4" fill="var(--soft)" stroke="var(--rule)"/><rect x="300" y="154" width="62" height="36" rx="4" fill="var(--warm)"/>
+    <g font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="91" y="30">95%</text><text x="171" y="30">77%</text><text x="251" y="30">59%</text><text x="331" y="30">24%</text></g>
+    <g font-size="12.5" fill="var(--ink3)" text-anchor="middle"><text x="91" y="210">risk 1%</text><text x="171" y="210">5%</text><text x="251" y="210">10%</text><text x="331" y="210">25%</text></g>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+<div class="calc" id="calc-mw">
+    <div class="t">If several ideas fail in a row, what is left?</div>
+    <div class="row">
+      <label>Money in play (₹)<input type="number" id="mw-cap" value="500000" step="50000" data-money><span class="hint"></span></label>
+      <label>Share risked on each idea (%)<input type="number" id="mw-risk" value="2" step="0.5" min="0.1" max="100"></label>
+      <label>Losses in a row<input type="number" id="mw-n" value="8" min="1" max="50"></label>
+    </div>
+    <div class="out" id="mw-out"></div>
+    <div class="note">A sketch: assumes each loss takes the full share risked. Not a forecast, and not a trading tip.</div>
+  </div>
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Decide the most you can lose before you start,</b> and never go past it.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Risk only a small share of your money on any one idea.</b></div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Cut losses early</b> instead of hoping.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Keep a written record</b> of each decision and what you learned.</div></div>
+  <div class="callout india"><b class="k">In India</b>Regulator studies have found that most individual futures and options traders in India lose money. Treat trading as high risk, not as an investment plan.</div>
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Loss-limit checklist</h4><ul>
+    <li>Any speculative money is a small, fixed share of your total.</li>
+    <li>You can say the most you would lose on your riskiest holding.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="mw-mind-discipline" data-title="The mind is the hard part">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Ego, fear and quick fixes</div><h2>Your own mind is the hardest part: discipline and self-knowledge</h2></div>
+  <p class="bigidea">The traders say they win through discipline and self-knowledge, not secret formulas. Their worst losses came from ego, overconfidence, or rushing to win back a loss.</p>
+  <p>Each interviewee found a method that matched his or her own nature and then stayed with it. A patient person did not force fast trades; a restless person did not pretend to be calm. A method you cannot follow on a bad day is a bad method for you.</p>
+  <p>They also take ownership. When they are wrong they say so quickly, note what happened, and act. Hiding a mistake or blaming the market costs more than the mistake.</p>
+  <p>The most dangerous moment is right after a loss. The urge to win it back fast leads to bigger bets, which lead to bigger losses. The remedy is boring: step away, take a walk, come back when the heat has gone. And if you cannot be disciplined with markets, use plain index funds and let the system do the work.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>The win-it-back spiral, and a way out</figcaption>
+  <div class="sub">What happens after a loss when ego is in charge, and when a pause is.</div>
+  <svg viewBox="0 0 860 230" role="img" aria-label="Top path: a loss leads to a rushed bigger bet, then a bigger loss. Bottom path: a loss leads to a pause, a written note, then calm next steps">
+    <g font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">
+      <rect x="30" y="30" width="150" height="50" rx="12" fill="var(--soft)" stroke="var(--ink3)"/><text x="105" y="60">A loss</text>
+      <rect x="260" y="30" width="170" height="50" rx="12" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="345" y="60">Rush to win it back</text>
+      <rect x="510" y="30" width="150" height="50" rx="12" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="585" y="60">A bigger bet</text>
+      <rect x="720" y="30" width="110" height="50" rx="12" fill="var(--warm)"/><text x="775" y="60" fill="var(--paper)">Bigger loss</text>
+      <rect x="30" y="140" width="150" height="50" rx="12" fill="var(--soft)" stroke="var(--ink3)"/><text x="105" y="170">A loss</text>
+      <rect x="260" y="140" width="170" height="50" rx="12" fill="var(--good-soft)" stroke="var(--good)"/><text x="345" y="170">Step away, pause</text>
+      <rect x="510" y="140" width="150" height="50" rx="12" fill="var(--good-soft)" stroke="var(--good)"/><text x="585" y="170">Note the lesson</text>
+      <rect x="720" y="140" width="110" height="50" rx="12" fill="var(--good)"/><text x="775" y="170" fill="var(--paper)">Carry on</text>
+    </g>
+    <g stroke="var(--ink3)" stroke-width="2"><path d="M182 55 H258"/><path d="M432 55 H508"/><path d="M662 55 H718"/><path d="M182 165 H258"/><path d="M432 165 H508"/><path d="M662 165 H718"/></g>
+    <g fill="var(--ink3)"><path d="M258 49 l8 6 l-8 6z"/><path d="M508 49 l8 6 l-8 6z"/><path d="M718 49 l8 6 l-8 6z"/><path d="M258 159 l8 6 l-8 6z"/><path d="M508 159 l8 6 l-8 6z"/><path d="M718 159 l8 6 l-8 6z"/></g>
+    <text x="430" y="115" font-size="12.5" fill="var(--ink3)" text-anchor="middle">same loss, two different next hours</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Fit the method to the person</figcaption>
+  <div class="sub">A quick way to choose how to invest.</div>
+  <svg viewBox="0 0 860 190" role="img" aria-label="A decision path: if you can follow a rule when markets fall, a chosen method is fine; if not, use simple index funds on a SIP">
+    <g font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">
+      <rect x="280" y="14" width="300" height="46" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="430" y="42">Can you follow a rule on a bad day?</text>
+      <rect x="40" y="120" width="320" height="52" rx="12" fill="var(--good-soft)" stroke="var(--good)"/><text x="200" y="143">Yes: write the method down</text><text x="200" y="161" font-weight="400" font-size="12.5" fill="var(--ink2)">and test it with small sums</text>
+      <rect x="500" y="120" width="320" height="52" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="660" y="143">Not sure: simple index funds</text><text x="660" y="161" font-weight="400" font-size="12.5" fill="var(--ink2)">on an automatic monthly SIP</text>
+    </g>
+    <path d="M360 60 L200 118 M500 60 L660 118" stroke="var(--ink3)" stroke-width="2" fill="none"/>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Choose an approach that suits your temperament</b> and stay with it.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Do not try to win back a loss quickly.</b> Step away.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Admit mistakes fast</b> and write down what to avoid.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>If you cannot be disciplined, use simple index funds</b> instead of trading.</div></div>
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Discipline checklist</h4><ul>
+    <li>After your last loss you waited before acting.</li>
+    <li>You have written down one mistake and the lesson from it.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="mw-edge-simple" data-title="Keep it simple">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Think for yourself</div><h2>Keep it simple, think for yourself and be ready to change</h2></div>
+  <p class="bigidea">Success takes years of learning and a method simple enough to follow without stress. Think independently, be ready to change, and wait for the strong chances.</p>
+  <p>The interviewees did not win by being right every time; most were wrong often. They won because their wins were bigger than their losses, and because they could keep going through bad stretches without losing faith.</p>
+  <p>They think for themselves. Copying someone else's trades without understanding why is a good way to be left holding the loss when that person has already left. They also stay flexible: when conditions change, they change the plan instead of defending it.</p>
+  <p>Patience is part of the method. Fewer, better decisions beat constant activity. For most families the simplest method is a monthly investment in broad funds, which asks nothing more than the habit.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Build slowly, with small amounts</figcaption>
+  <div class="sub">Each step proves the method before the next one.</div>
+  <svg viewBox="0 0 420 230" role="img" aria-label="A staircase from learn, to test with a small sum, to review, to scale up only if it works">
+    <path d="M30 200 H400" stroke="var(--rule)"/>
+    <rect x="40" y="160" width="80" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="130" y="120" width="80" height="80" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="220" y="80" width="80" height="120" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="310" y="40" width="80" height="160" rx="6" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
+    <g font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="80" y="186">Learn</text><text x="170" y="164">Test small</text><text x="260" y="130">Review</text><text x="350" y="100">Scale up</text></g>
+    <text x="350" y="120" font-size="12" fill="var(--ink3)" text-anchor="middle">only if it works</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Wins can be fewer than losses</figcaption>
+  <div class="sub">A method can lose often and still work if the wins are larger. An illustration.</div>
+  <svg viewBox="0 0 420 230" role="img" aria-label="Six small losses and two larger gains; the gains together are larger than the losses together">
+    <line x1="30" y1="120" x2="400" y2="120" stroke="var(--ink3)"/>
+    <g fill="var(--warm)"><rect x="46" y="120" width="30" height="24" rx="3"/><rect x="86" y="120" width="30" height="20" rx="3"/><rect x="126" y="120" width="30" height="26" rx="3"/><rect x="206" y="120" width="30" height="22" rx="3"/><rect x="246" y="120" width="30" height="24" rx="3"/><rect x="326" y="120" width="30" height="20" rx="3"/></g>
+    <g fill="var(--good)"><rect x="166" y="48" width="30" height="72" rx="3"/><rect x="286" y="76" width="30" height="44" rx="3"/></g>
+    <text x="30" y="188" font-size="13" fill="var(--ink2)">Six small losses, two bigger gains: net positive.</text>
+    <text x="30" y="208" font-size="12.5" fill="var(--ink3)">This is why losses must stay small.</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Build your method slowly</b> and test it with small amounts.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Do not copy others' trades</b> without understanding them.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Prefer simple, low-stress methods.</b></div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Be patient.</b> Fewer, better decisions beat constant activity.</div></div>
+  <div class="callout india"><b class="k">In India</b>For most families, a regular SIP in broad funds is the simplest way to apply this idea.</div>
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Simple-method checklist</h4><ul>
+    <li>You can explain your method in two sentences.</li>
+    <li>You tested it with a small amount first.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ ACT ============ -->
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">You are not a professional trader and need not become one. Four small steps for this week.</p>
+  <ol class="steps">
+    <li><b>Name your risky money.</b> Add up everything in short-term trading, tips and speculation. Is it a small share of your total?</li>
+    <li><b>Set a loss limit in writing:</b> the most you will lose on any one idea, and the date you will stop.</li>
+    <li><b>Write a pause rule</b> for after a loss, such as "No new trade for 48 hours."</li>
+    <li><b>Check your SIP runs on its own.</b> If you cannot follow a method on a bad day, let the SIP be your method.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>I know my speculative share.</li>
+    <li>I have a loss limit and a pause rule on paper.</li>
+    <li>My SIP is automatic.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer>
+  <p>An unofficial reading companion to <i>Market Wizards</i> by Jack D. Schwager (1989), written for the Roots app in our own words; it contains no text from the book. The traders' stories are American and professional; Indian points are added by us. Charts and drawings are illustrations, not real data. No fund, company or product is named or recommended. This is general education, not personal financial advice; for specific decisions talk to a SEBI-registered investment adviser.</p>
+</footer>
+</main>
+</div>
+
+<script src="guide-kit.js"></script>
+<script>
+(() => {
+const { inr, num, pct } = GK; const p0 = v => Math.round(v) + "%";
+GK.calc('#calc-mw', () => {
+  const cap = num('#mw-cap'), rk = num('#mw-risk') / 100, n = num('#mw-n'), out = document.getElementById('mw-out');
+  if (!cap || !rk || !n || rk >= 1) { out.textContent = 'Enter money, a share between 0 and 100, and a number of losses.'; return; }
+  const left = cap * Math.pow(1 - rk, n), loss = (1 - Math.pow(1 - rk, n)), need = 1 / Math.pow(1 - rk, n) - 1;
+  out.innerHTML = 'Each idea risks about <b>' + inr(cap * rk) + '</b>. After ' + n + ' losses in a row you would have <b>' + inr(left) + '</b> (down ' + p0(loss * 100) + ').<br>To get back you would need a gain of <b>' + p0(need * 100) + '</b>.';
+});
+})();
+</script>
+</body>
+</html>

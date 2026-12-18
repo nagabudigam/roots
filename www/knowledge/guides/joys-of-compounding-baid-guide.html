@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to The Joys of Compounding</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Investing shelf</div>
+  <h1>The Joys of Compounding, <em>time, temperament and a notebook</em></h1>
+  <div class="by">Gautam Baid · 2020</div>
+  <p class="lede">An Indian investor's collection of lessons from many great investors on temperament, learning and long-term thinking. A good read for anyone in the family who invests directly in Indian shares.</p>
+  <figure style="margin:6px 0 10px">
+    <figcaption>Four habits that compound</figcaption>
+    <div class="sub">Money, calm, notes and learning all grow when you leave them alone.</div>
+    <svg viewBox="0 0 860 170" role="img" aria-label="A rising line with four labelled points: start early, stay calm, keep a journal, keep learning">
+      <line x1="40" y1="140" x2="820" y2="140" stroke="var(--rule)"/>
+      <path d="M40 135 C 200 133, 330 122, 450 100 S 680 50, 820 18" fill="none" stroke="var(--series-1)" stroke-width="3.5"/>
+      <g fill="var(--good)"><circle cx="110" cy="133" r="7"/><circle cx="330" cy="122" r="7"/><circle cx="560" cy="73" r="7"/><circle cx="780" cy="24" r="7"/></g>
+      <g font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="110" y="114">Start early</text><text x="330" y="104">Stay calm</text><text x="560" y="55">Keep a journal</text><text x="750" y="64">Keep learning</text></g>
+      <text x="430" y="162" font-size="12.5" fill="var(--ink3)" text-anchor="middle">An illustration: the biggest part of growth comes last, which is why interruptions hurt.</text>
+    </svg>
+  </figure>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. The book gathers lessons from many investors, so this guide keeps to its main ideas. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#joc-compounding-patience">Start with compounding →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="joc-compounding-patience" data-title="Compounding and patience">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">Earnings that earn</div><h2>Let compounding work and keep learning</h2></div>
+  <p class="bigidea">Compounding means your earnings earn their own earnings. It becomes large only after many years, so starting early, staying invested and avoiding big losses matter most.</p>
+  <p>₹1 lakh growing at 12% a year becomes about ₹3 lakh in ten years, ₹9.6 lakh in twenty, and ₹30 lakh in thirty. Look at where the growth is: the last ten years add more than the first twenty. That is why interrupting the process, even for a good reason, costs more than it appears.</p>
+  <p>Avoiding large losses is part of compounding. If your money falls by half, it has to double just to return to where it was. Reinvest dividends and interest unless you really need the income, and avoid pulling money out only to restart later; each gap shrinks the final sum.</p>
+  <p>The author adds that the other kind of compounding is knowledge. Investors improve by reading and learning every day, even if it is only twenty minutes. That habit, like the money, grows quietly.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Where the growth comes from</figcaption>
+  <div class="sub">₹1 lakh at 12% a year, shown over 40 years. An illustration; hover to read the values.</div>
+  <svg id="joc-grow" viewBox="0 0 860 260" role="img" aria-label="A curve that stays low for years and then rises steeply, passing 3 lakh at year 10, 9.6 lakh at year 20, 30 lakh at year 30 and 93 lakh at year 40"></svg>
+</figure>
+<figure>
+  <figcaption>Falls are hard to climb out of</figcaption>
+  <div class="sub">Gain needed to recover from a loss.</div>
+  <svg viewBox="0 0 420 220" role="img" aria-label="A 20 percent loss needs a 25 percent gain; 33 percent needs 50; 50 percent needs 100">
+    <line x1="40" y1="170" x2="400" y2="170" stroke="var(--grid)"/>
+    <rect x="70" y="138" width="70" height="32" rx="4" fill="var(--series-1)"/><rect x="170" y="110" width="70" height="60" rx="4" fill="var(--series-4)"/><rect x="270" y="50" width="70" height="120" rx="4" fill="var(--warm)"/>
+    <g font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="105" y="130">+25%</text><text x="205" y="102">+50%</text><text x="305" y="42">+100%</text></g>
+    <g font-size="12.5" fill="var(--ink3)" text-anchor="middle"><text x="105" y="192">after a 20% fall</text><text x="205" y="192">after 33%</text><text x="305" y="192">after 50%</text></g>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+<div class="calc" id="calc-jc">
+    <div class="t">What does waiting a few years cost?</div>
+    <div class="row">
+      <label>Monthly SIP (₹)<input type="number" id="jc-sip" value="10000" step="1000" data-money><span class="hint"></span></label>
+      <label>Return (% a year)<input type="number" id="jc-r" value="12" step="0.5"></label>
+      <label>Retire at age<input type="number" id="jc-end" value="60" min="30" max="80"></label>
+    </div>
+    <div class="row">
+      <label>Start now at age<input type="number" id="jc-a1" value="25" min="18" max="70"></label>
+      <label>Or start at age<input type="number" id="jc-a2" value="35" min="18" max="75"></label>
+    </div>
+    <div class="out" id="jc-out"></div>
+    <div class="note">A steady-return sketch: real returns go up and down and are not guaranteed; tax and inflation are ignored.</div>
+  </div>
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Start now.</b> Time matters more than the starting amount.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Avoid pulling money out and restarting;</b> each gap shrinks the end result.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Avoid large losses.</b> Recovering from a 50 percent fall needs a 100 percent gain.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Reinvest dividends and interest</b> unless you need the income.</div></div>
+  <div class="rule"><div class="ico">5</div><div><b>Make learning a daily habit,</b> even 20 minutes of reading.</div></div>
+  <div class="callout india"><b class="k">In India</b>Long-term goals such as retirement or a child's education fit well with tax-saving routes such as PPF, NPS and ELSS, where money is locked in and cannot easily be withdrawn. Check current limits and rules.</div>
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Compounding checklist</h4><ul>
+    <li>You have left your long-term money untouched for at least three years.</li>
+    <li>Your SIP has run without a break for several years.</li>
+    <li>You read or listened to something on money in the past week.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="joc-temperament-process" data-title="Temperament and process">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Calm beats clever</div><h2>Temperament and a sound process beat cleverness</h2></div>
+  <p class="bigidea">Success is more about staying calm than about being smart. A written, rule-based process protects you from your own mood.</p>
+  <p>Fear and greed make people buy high and sell low. Following the crowd feels safe because everyone is wrong together, but it rarely pays. When everyone around you is excited about one sector or a new issue, that is exactly when to slow down.</p>
+  <p>The remedy is to write your rules when you are calm and follow them when you are not: when you will buy, when you will sell, how much goes in any one idea, and what you will never do. Then judge your decisions by the reasoning behind them, not only by the result. A good decision can lose money sometimes; a bad one can win by luck.</p>
+  <p>Keep a margin for error. Do not invest money you will need soon, and avoid borrowing to invest, because debt forces you to sell when prices are low, which is the worst time.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>The crowd arrives late</figcaption>
+  <div class="sub">Interest in a hot idea and its price tend to peak together. An illustration.</div>
+  <svg viewBox="0 0 860 240" role="img" aria-label="A price wave with the crowd's buying marked near the top and the quiet period near the bottom, with the calm investor's steady line below">
+    <line x1="60" y1="200" x2="820" y2="200" stroke="var(--rule)"/>
+    <path d="M60 170 C 200 160, 300 150, 400 70 S 520 30, 560 40 S 650 190, 820 150" fill="none" stroke="var(--series-1)" stroke-width="3"/>
+    <rect x="440" y="30" width="170" height="26" rx="13" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="525" y="48" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="600">crowd piles in</text>
+    <rect x="660" y="190" width="150" height="26" rx="13" fill="var(--soft)" stroke="var(--ink3)"/><text x="735" y="208" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="600">crowd has left</text>
+    <rect x="110" y="136" width="170" height="26" rx="13" fill="var(--good-soft)" stroke="var(--good)"/><text x="195" y="154" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="600">calm buying here</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Your rules come first</figcaption>
+  <div class="sub">The order of events on a hot or a scary day.</div>
+  <svg viewBox="0 0 860 150" role="img" aria-label="Four steps: write rules when calm, a market event happens, check the rules, then act or wait as the rules say">
+    <g font-size="14" font-weight="600" text-anchor="middle" fill="var(--ink)">
+      <rect x="20" y="40" width="190" height="60" rx="14" fill="var(--good-soft)" stroke="var(--good)"/><text x="115" y="66">Write rules</text><text x="115" y="86" font-weight="400" font-size="12.5" fill="var(--ink2)">when you are calm</text>
+      <rect x="240" y="40" width="190" height="60" rx="14" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="335" y="66">A market event</text><text x="335" y="86" font-weight="400" font-size="12.5" fill="var(--ink2)">boom or crash</text>
+      <rect x="460" y="40" width="190" height="60" rx="14" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="555" y="66">Open the rules</text><text x="555" y="86" font-weight="400" font-size="12.5" fill="var(--ink2)">read them aloud</text>
+      <rect x="680" y="40" width="160" height="60" rx="14" fill="var(--good)"/><text x="760" y="66" fill="var(--paper)">Act or wait</text><text x="760" y="86" font-weight="400" font-size="12.5" fill="var(--paper)">as they say</text>
+    </g>
+    <g stroke="var(--ink3)" stroke-width="2"><path d="M212 70 H238"/><path d="M432 70 H458"/><path d="M652 70 H678"/></g>
+    <g fill="var(--ink3)"><path d="M238 64 l8 6 l-8 6z"/><path d="M458 64 l8 6 l-8 6z"/><path d="M678 64 l8 6 l-8 6z"/></g>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Write your investing rules when calm</b> and follow them when you are not.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Be careful when everyone is excited</b> about a hot sector or a new issue.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Judge decisions by the reasoning,</b> not only the result.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Keep a margin for error;</b> never invest money you will need soon.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Avoid leverage,</b> because it forces you to sell when prices are low.</div></div>
+  <div class="callout india"><b class="k">In India</b>Heavy public interest in IPOs and small-company stocks in India has often come before sharp falls. Allocate with care, and check current rules.</div>
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Process checklist</h4><ul>
+    <li>You have written rules for when you will buy and when you will sell.</li>
+    <li>You have a written rule for what you will not do.</li>
+    <li>You judged your last decision by its reasoning, not only its result.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="joc-journal-checklist" data-title="Journal and checklist">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Write it down at the time</div><h2>Keep an investment journal and a checklist</h2></div>
+  <p class="bigidea">We explain our choices well after the fact, which hides our mistakes. Record why you bought when you buy and why you sell when you sell, and use a short checklist each time.</p>
+  <p>Memory flatters us. A year later we remember being sure, whether or not we were. A short entry written on the day removes that comfort and shows what you really believed.</p>
+  <p>For each purchase, write one paragraph: what you bought, why, at what price, what you expect, and what would prove you wrong. When you sell, write another: what happened and what you learned. Re-read the journal every six months; patterns of mistakes become obvious.</p>
+  <p>Add a short checklist to slow hot decisions, and be honest about luck versus skill. A good result from a poor reason is still a poor reason, and you should not repeat it.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>One journal page</figcaption>
+  <div class="sub">The fields for a purchase entry.</div>
+  <svg viewBox="0 0 420 260" role="img" aria-label="A journal page with fields: what I bought, why, price, expected, what proves me wrong, and later: what happened, what I learned">
+    <rect x="30" y="14" width="360" height="232" rx="14" fill="var(--paper)" stroke="var(--rule)" stroke-width="2"/>
+    <g stroke="var(--rule)"><path d="M50 56 H370"/><path d="M50 86 H370"/><path d="M50 116 H370"/><path d="M50 146 H370"/><path d="M50 176 H370"/><path d="M50 226 H370"/></g>
+    <g font-size="12.5" font-weight="600" fill="var(--ink3)"><text x="50" y="46">WHAT I BOUGHT</text><text x="50" y="76">WHY</text><text x="50" y="106">PRICE AND DATE</text><text x="50" y="136">WHAT I EXPECT</text><text x="50" y="166">WHAT WOULD PROVE ME WRONG</text></g>
+    <g font-size="12.5" font-weight="600" fill="var(--good)"><text x="50" y="196">LATER: WHAT HAPPENED, WHAT I LEARNED</text></g>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Good decision, bad outcome?</figcaption>
+  <div class="sub">Judge the thinking, not just the result.</div>
+  <svg viewBox="0 0 420 260" role="img" aria-label="A four-box grid: good reasoning with good result is deserved success; good reasoning with bad result is bad luck; weak reasoning with good result is dumb luck; weak reasoning with bad result is deserved loss">
+    <g font-size="12.5" fill="var(--ink3)" text-anchor="middle"><text x="140" y="24">Good result</text><text x="310" y="24">Bad result</text></g>
+    <g font-size="12.5" fill="var(--ink3)"><text x="10" y="86">Sound</text><text x="10" y="102">reasoning</text><text x="10" y="196">Weak</text><text x="10" y="212">reasoning</text></g>
+    <g font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">
+      <rect x="70" y="36" width="140" height="100" rx="12" fill="var(--good-soft)" stroke="var(--good)"/><text x="140" y="80">Earned</text><text x="140" y="100" font-weight="400" font-size="12.5" fill="var(--ink2)">repeat it</text>
+      <rect x="230" y="36" width="160" height="100" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="310" y="80">Bad luck</text><text x="310" y="100" font-weight="400" font-size="12.5" fill="var(--ink2)">keep the process</text>
+      <rect x="70" y="146" width="140" height="100" rx="12" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="140" y="190">Lucky</text><text x="140" y="210" font-weight="400" font-size="12.5" fill="var(--ink2)">do not repeat</text>
+      <rect x="230" y="146" width="160" height="100" rx="12" fill="var(--soft)" stroke="var(--ink3)"/><text x="310" y="190">Deserved</text><text x="310" y="210" font-weight="400" font-size="12.5" fill="var(--ink2)">fix the method</text>
+    </g>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Write one paragraph for each purchase:</b> what, why, price, and what would prove you wrong.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Write one when you sell:</b> what happened and what you learned.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Re-read the journal every six months.</b></div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Use a checklist to slow hot decisions.</b></div></div>
+  <div class="rule"><div class="ico">5</div><div><b>Be honest about luck versus skill</b> in your results.</div></div>
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Journal checklist</h4><ul>
+    <li>You can find the reason you bought each holding in writing.</li>
+    <li>You keep the journal in one place, and entries are dated.</li>
+    <li>You re-read it at least twice a year.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="ch" id="joc-learn-history-time" data-title="Learn, history, time">
+<div class="col">
+  <div class="chhead"><div class="chnum">4</div><div class="chkick">The second compounding</div><h2>Learn every day, study history and use time well</h2></div>
+  <p class="bigidea">Reading a little each day compounds like money. Study financial history so a fall feels familiar, and remember that time is the one thing you cannot buy back.</p>
+  <p>Twenty minutes a day is about 120 hours a year, and over ten years more than 1,200 hours, which is more than many courses. No genius is needed; only a slot in the day that does not move.</p>
+  <p>History helps with calm. Markets have fallen sharply many times and recovered, and reading about it makes the next fall feel less like a new disaster. The book notes that Indian markets rose over decades despite many changes of government and many scary headlines. A plan built to survive those is calmer than one that reacts to each.</p>
+  <p>Choose deep reading over a constant stream of news and social media. And learn from people better than you; thank them. Time is the one resource you cannot buy back, so spend it on things that compound.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Twenty minutes a day adds up</figcaption>
+  <div class="sub">Hours of reading collected over the years.</div>
+  <svg viewBox="0 0 420 230" role="img" aria-label="Twenty minutes a day gives about 120 hours in one year, 600 in five, and 1,200 in ten">
+    <line x1="40" y1="180" x2="400" y2="180" stroke="var(--grid)"/>
+    <rect x="70" y="170" width="70" height="10" rx="3" fill="var(--series-3)"/><rect x="170" y="130" width="70" height="50" rx="3" fill="var(--series-3)"/><rect x="270" y="30" width="70" height="150" rx="3" fill="var(--series-3)"/>
+    <g font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="105" y="162">120 h</text><text x="205" y="122">600 h</text><text x="305" y="22">1,200 h</text></g>
+    <g font-size="12.5" fill="var(--ink3)" text-anchor="middle"><text x="105" y="200">1 year</text><text x="205" y="200">5 years</text><text x="305" y="200">10 years</text></g>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Scary headlines, long climb</figcaption>
+  <div class="sub">A rising line through years that felt frightening. An illustration, not a real index.</div>
+  <svg viewBox="0 0 860 240" role="img" aria-label="A long rising line with dips marked as an election year, a global crisis, a sharp fall and a slow patch, all followed by recovery">
+    <line x1="60" y1="200" x2="820" y2="200" stroke="var(--rule)"/>
+    <path d="M60 190 L130 170 L180 176 L240 140 L290 150 L330 100 L370 134 L420 120 L470 80 L520 124 L560 92 L620 60 L670 84 L730 40 L780 52 L820 28" fill="none" stroke="var(--series-1)" stroke-width="3"/>
+    <g fill="var(--warm)"><circle cx="180" cy="176" r="5.5"/><circle cx="370" cy="134" r="5.5"/><circle cx="520" cy="124" r="5.5"/><circle cx="670" cy="84" r="5.5"/></g>
+    <g font-size="12.5" fill="var(--ink2)" text-anchor="middle"><text x="180" y="204" dy="16">election year</text><text x="370" y="204" dy="16">global crisis</text><text x="520" y="204" dy="16">sharp fall</text><text x="670" y="204" dy="16">slow patch</text></g>
+    <text x="820" y="16" font-size="13" font-weight="600" fill="var(--good)" text-anchor="end">the long climb continues</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Set a fixed daily slot,</b> even 20 minutes, for reading about money.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Read market history</b> so a fall feels familiar, not new.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Do not stop long-term investing</b> because of elections or political noise.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Prefer deep reading</b> to constant news and social media.</div></div>
+  <div class="rule"><div class="ico">5</div><div><b>Keep learning from people better than you,</b> and thank them.</div></div>
+  <div class="callout india"><b class="k">In India</b>Long-term investing in India has covered several coalition and majority governments; a plan built to survive them is calmer than one that reacts to each election.</div>
+  <div class="callout dated">The book cites index returns for 1984 to 2019; past returns do not guarantee the future.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Learning checklist</h4><ul>
+    <li>You have a regular reading slot.</li>
+    <li>You can name two past market falls and how long recovery took.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ ACT ============ -->
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">Compounding rewards what you start and then leave alone. Five small steps for this week.</p>
+  <ol class="steps">
+    <li><b>Start or restart the SIP.</b> If one is running, raise it a little, and promise yourself no pause for three years.</li>
+    <li><b>Write your rules</b> for buying, selling and what you will never do, on one page.</li>
+    <li><b>Start the journal.</b> For each current holding write a short paragraph of why you hold it.</li>
+    <li><b>Fix a daily reading slot</b> of twenty minutes and choose this month's book.</li>
+    <li><b>Ask what a bad year would do.</b> Check that the money you may need in three years is not in risky holdings.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>My SIP is running.</li>
+    <li>My rules and journal are started.</li>
+    <li>My daily reading slot is fixed.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer>
+  <p>An unofficial reading companion to <i>The Joys of Compounding</i> by Gautam Baid (2020), written for the Roots app in our own words; it contains no text from the book. Return figures in the illustrations are round numbers chosen for clarity, not forecasts. Charts and drawings are illustrations, not real data. No fund, company or product is named or recommended. This is general education, not personal financial advice; for specific decisions talk to a SEBI-registered investment adviser.</p>
+</footer>
+</main>
+</div>
+
+<script src="guide-kit.js"></script>
+<script>
+(() => {
+const { inr, num, fvSip, el, clear, T, path, gridY, crosshair } = GK;
+GK.onDraw(() => {
+  const s = clear('#joc-grow'), X = 80, W = 600, Y0 = 14, H = 200, N = 40, v = t => 1e5 * Math.pow(1.12, t), max = 1e7;
+  const vals = [...Array(N + 1)].map((_, t) => v(t)), sx = t => X + W * t / N, sy = x => Y0 + H - H * x / max;
+  gridY(s, X, W, [0, 2.5e6, 5e6, 7.5e6, 1e7], sy, x => x ? inr(x) : '0');
+  [0, 10, 20, 30, 40].forEach(t => T(s, sx(t), Y0 + H + 22, t ? 'yr ' + t : 'start', { 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--ink3)' }));
+  el('path', { d: path(vals, sx, sy) + 'L' + sx(N) + ' ' + sy(0) + 'L' + sx(0) + ' ' + sy(0) + 'Z', fill: 'var(--series-1)', opacity: .12 }, s);
+  el('path', { d: path(vals, sx, sy), fill: 'none', stroke: 'var(--series-1)', 'stroke-width': 3 }, s);
+  [10, 20, 30, 40].forEach(t => { el('circle', { cx: sx(t), cy: sy(vals[t]), r: 5, fill: 'var(--good)', stroke: 'var(--paper)', 'stroke-width': 2 }, s); });
+  T(s, sx(N) + 10, sy(vals[N]) + 4, inr(vals[N]), { 'font-size': 13.5, 'font-weight': 600, fill: 'var(--ink)' });
+  T(s, sx(30) - 8, sy(vals[30]) - 10, inr(vals[30]), { 'text-anchor': 'end', 'font-size': 12.5, fill: 'var(--ink2)' });
+  crosshair(s, X, W, Y0, H, N, sx, t => '<b>Year ' + t + '</b><br>' + inr(vals[t]) + (t ? '<br>Added this year: ' + inr(vals[t] - vals[t - 1]) : ''));
+});
+GK.calc('#calc-jc', () => {
+  const sip = num('#jc-sip'), r = num('#jc-r') / 100, end = num('#jc-end'), a1 = num('#jc-a1'), a2 = num('#jc-a2'), out = document.getElementById('jc-out');
+  if (!sip || !r || !end || a1 >= end || a2 >= end || a2 <= a1) { out.textContent = 'Enter a SIP, a return, and ages where the later start is after the first and both are before retirement.'; return; }
+  const f1 = fvSip(sip, r, end - a1), f2 = fvSip(sip, r, end - a2), put1 = sip * 12 * (end - a1), put2 = sip * 12 * (end - a2);
+  out.innerHTML = 'Starting at ' + a1 + ': about <b>' + inr(f1) + '</b> (you put in ' + inr(put1) + ').<br>Starting at ' + a2 + ': about <b>' + inr(f2) + '</b> (you put in ' + inr(put2) + ').<br>Waiting ' + (a2 - a1) + ' years costs about <b>' + inr(f1 - f2) + '</b>, while saving only ' + inr(put1 - put2) + ' less.';
+});
+})();
+</script>
+</body>
+</html>

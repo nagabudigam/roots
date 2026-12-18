@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to A Piece of the Action</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Investing shelf</div>
+  <h1>A Piece of the Action, <em>why money products exist</em></h1>
+  <div class="by">Joseph Nocera · 1994</div>
+  <p class="lede">The story of how ordinary American families came to use credit cards, money market funds and mutual funds between the 1950s and the 1980s, driven by inflation and rule changes. Best for anyone who wants to know why easy credit and fund products exist, and why returns must beat inflation.</p>
+  <figure style="margin:6px 0 10px">
+  <figcaption>Three changes that built the modern family wallet</figcaption>
+  <div class="sub">Over about thirty years, prices, credit and funds rearranged how ordinary families handle money.</div>
+  <svg viewBox="0 0 860 180" role="img" aria-label="A timeline in three stops: the 1950s credit card, the 1970s inflation that squeezed savers, and the 1980s rise of mutual funds"><path d="M60 70 H800" stroke="var(--rule)" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="70" r="13" fill="var(--accent)"/><text x="120" y="40" font-size="14" font-weight="600" fill="var(--accent)" text-anchor="middle">1950s</text><text x="120" y="108" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Cards arrive</text><text x="120" y="128" font-size="12.5" fill="var(--ink2)" text-anchor="middle">borrowing becomes easy and normal</text><circle cx="430" cy="70" r="13" fill="var(--warm)"/><text x="430" y="40" font-size="14" font-weight="600" fill="var(--warm)" text-anchor="middle">1970s</text><text x="430" y="108" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Prices race ahead</text><text x="430" y="128" font-size="12.5" fill="var(--ink2)" text-anchor="middle">capped deposits lose to inflation</text><circle cx="740" cy="70" r="13" fill="var(--good)"/><text x="740" y="40" font-size="14" font-weight="600" fill="var(--good)" text-anchor="middle">1980s</text><text x="740" y="108" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Funds go mainstream</text><text x="740" y="128" font-size="12.5" fill="var(--ink2)" text-anchor="middle">ordinary savers reach shares and bonds</text><text x="430" y="166" font-size="12" fill="var(--ink3)" text-anchor="middle">The settings were American; the lessons are about every family's wallet.</text></svg>
+</figure>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. The book is a history of American families from the 1950s to the 1980s, so this guide draws the lessons for Indian families and leaves the details of that time. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#apoa-inflation-savers">Start with inflation and savers →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="apoa-inflation-savers" data-title="Inflation and savers">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">Why returns must beat prices</div><h2>Inflation pushed ordinary savers to new products</h2></div>
+  <p class="bigidea">A return only counts after subtracting inflation and tax. When capped deposits lagged prices, families noticed and moved their money.</p>
+  <p>In the 1970s, American prices rose fast while banks were allowed to pay only a fixed, low rate on deposits. Savers who felt safe were slowly getting poorer: each year their money bought less. Families noticed, and money drifted to products paying market rates. That is how money market funds, a new kind of fund, grew large in a few years.</p>
+  <p>The lesson for any family is old and simple. A rate printed on a deposit receipt is not the whole story. Take off tax, which in India falls on FD interest at your slab rate, and take off price rises. If what remains is near zero, or below, your deposit is keeping the money safe but not growing it.</p>
+  <p>This does not make deposits bad. They are the right place for emergency money and for anything needed within about three years. The mistake is to hold long-term money there only because it feels safe, and then wonder why wealth has not grown.</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>What is left of a 6.5% deposit?</figcaption>
+  <div class="sub">A deposit rate, then tax in the 30% slab, then price rise. Example rates for illustration.</div>
+  <svg viewBox="0 0 860 260" role="img" aria-label="Bars: a 6.5 percent deposit shrinks to 4.55 after tax and becomes minus 1.45 percent once 6 percent inflation is taken off"><path d="M60 180 H820" stroke="var(--grid)" stroke-width="1.5"/>
+  <rect x="90" y="37" width="120" height="143" rx="8" fill="var(--series-1)"/><text x="150" y="29" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">6.5%</text><text x="150" y="204" font-size="12.5" fill="var(--ink2)" text-anchor="middle">interest on paper</text>
+  <rect x="290" y="79.9" width="120" height="100.1" rx="8" fill="var(--series-4)"/><text x="350" y="71.9" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">4.55%</text><text x="350" y="204" font-size="12.5" fill="var(--ink2)" text-anchor="middle">after tax at 30%</text>
+  <rect x="490" y="48" width="120" height="132" rx="8" fill="var(--soft)" stroke="var(--warm)" stroke-width="2" stroke-dasharray="5 4"/><text x="550" y="40" font-size="14" font-weight="600" fill="var(--warm)" text-anchor="middle">6%</text><text x="550" y="204" font-size="12.5" fill="var(--ink2)" text-anchor="middle">prices rise</text>
+  <rect x="690" y="180" width="120" height="31.9" rx="8" fill="var(--warm)"/><text x="750" y="229.9" font-size="14" font-weight="600" fill="var(--warm)" text-anchor="middle">−1.45%</text><text x="750" y="248" font-size="12.5" fill="var(--ink2)" text-anchor="middle">real gain: a small loss</text>
+  <g font-size="22" font-weight="600" fill="var(--ink3)" text-anchor="middle"><text x="250" y="130" >→</text><text x="450" y="130" >→</text><text x="650" y="130" >→</text></g></svg>
+</figure></div>
+<div class="col">
+  <div class="calc" id="calc-real">
+    <div class="t">What does your deposit really earn?</div>
+    <div class="row">
+      <label>Deposit interest (% a year)<input type="number" id="rl-r" value="6.5" step="0.1"></label>
+      <label>Your tax slab (%)<select id="rl-t"><option value="0">Nil</option><option value="5">5</option><option value="20">20</option><option value="30" selected>30</option></select></label>
+      <label>Price rise (% a year)<input type="number" id="rl-i" value="6" step="0.1"></label>
+      <label>Amount (₹)<input type="number" id="rl-a" value="1000000" step="100000" data-money><span class="hint"></span></label>
+    </div>
+    <div class="out" id="rl-out"></div>
+    <div class="note">A simple one-year sketch. Surcharge, cess and the latest slabs are ignored; check current rules.</div>
+  </div>
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Always compare a return with inflation.</b> If your deposit pays 6.5% and prices rise 6%, you gain almost nothing in real terms.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Take off tax too: FD interest is taxed at your slab rate, so a 30% slab family keeps about 70% of the interest.</b></div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Keep bank deposits for money needed within about three years and for the emergency fund.</b> Do not hold long-term money there only because it feels safe.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Once a year, write down the after-tax, after-inflation return on each debt savings product you hold.</b></div></div>
+
+  <div class="callout india"><b class="k">In India</b>Indian deposit rates are set by banks and move with RBI policy. In some years FD rates after tax have been below retail inflation. Liquid and money market funds are the nearest Indian cousins of the funds in the book; they are not bank deposits and carry small risks.</div>
+  <div class="callout dated">The book covers US events from the 1950s to the early 1980s; the interest-rate caps it describes no longer apply.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Real-return checklist</h4><ul>
+    <li>You know the after-tax, after-inflation return on your deposits and debt savings.</li>
+    <li>You compare every return with inflation, not with zero.</li>
+    <li>Long-term money is not sitting in deposits only for comfort.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="apoa-credit-habit" data-title="Easy credit">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">From saving first to spending first</div><h2>Easy credit changed habits from saving first to spending first</h2></div>
+  <p class="bigidea">The credit card went from a mailed experiment to normal life in one generation. Lenders make borrowing easy because it pays them, not because it is cheap for you.</p>
+  <p>Before the 1950s, families mostly saved first and bought later. A bank mailed cards to thousands of homes in 1958 as a trial, and within a generation credit became a part of daily life. Inflation and flat living standards in the 1970s pushed households further into borrowing to keep up.</p>
+  <p>Ease has a price. A card turns a purchase into a number on a statement a month later, so spending hurts less. The interest, if you roll over, is among the highest anywhere. A "no-cost" EMI or buy-now-pay-later offer is the same story in friendlier packaging: the cost is moved into a lost discount or a fee.</p>
+  <p>Use cards as a payment tool, not a loan. Pay the whole bill by the due date. Before taking any EMI, add up the total interest and fees, and prefer borrowing for things that hold or build value, such as a home or education, over things that lose it. Keep total EMIs within about a third of take-home pay.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Convenient is not the same as cheap</figcaption>
+  <div class="sub">A ₹30,000 purchase, paid three ways over a year. An illustration at 36% a year on a rolled-over card.</div>
+  <svg viewBox="0 0 420 240" role="img" aria-label="Bars: paying in full or by debit costs 30,000; letting the card roll over for a year adds roughly 10,800 rupees"><text x="20" y="30" font-size="13" fill="var(--ink2)">Debit or card paid in full</text><rect x="20" y="38" width="260" height="24" rx="6" fill="var(--series-3)"/><text x="288" y="56" font-size="13" font-weight="600" fill="var(--ink)">₹30,000</text>
+  <text x="20" y="98" font-size="13" fill="var(--ink2)">Card rolled over for a year</text><rect x="20" y="106" width="260" height="24" rx="6" fill="var(--series-3)"/><rect x="280" y="106" width="94" height="24" rx="6" fill="var(--warm)"/><text x="20" y="150" font-size="13" font-weight="600" fill="var(--warm)">about ₹40,800 in all</text>
+  <g font-size="12" fill="var(--ink3)"><text x="20" y="190" >The extra ₹10,800 buys nothing.</text><text x="20" y="208" >Ease of borrowing is the lender's product.</text></g></svg>
+</figure>
+<figure>
+  <figcaption>Where "no-cost" EMI hides its cost</figcaption>
+  <div class="sub">The sum you pay can be the same while a discount quietly disappears. Example figures.</div>
+  <svg viewBox="0 0 420 240" role="img" aria-label="Two price tags: pay in one go and get a 3,000 rupee discount, or pay no-cost EMI at the full price"><rect x="14" y="14" width="190" height="130" rx="12" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/><rect x="216" y="14" width="190" height="130" rx="12" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+  <g font-size="13.5" font-weight="600" text-anchor="middle"><text x="109" y="40" fill="var(--good)">Pay in one go</text><text x="311" y="40" fill="var(--warm)">"No-cost" EMI</text></g>
+  <g font-size="12.5" fill="var(--ink2)" text-anchor="middle"><text x="109" y="70" >list price ₹60,000</text><text x="109" y="92" >discount −₹3,000</text><text x="311" y="70" >list price ₹60,000</text><text x="311" y="92" >no discount offered</text><text x="311" y="114" >plus a ₹500 fee</text></g>
+  <g font-size="15" font-weight="600" text-anchor="middle"><text x="109" y="126" fill="var(--good)">You pay ₹57,000</text><text x="311" y="134" fill="var(--warm)">You pay ₹60,500</text></g>
+  <g font-size="12" fill="var(--ink3)"><text x="20" y="178" >Always ask: what is the price if I pay today?</text><text x="20" y="196" >The gap between the two is your real interest.</text></g></svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico w">!</div><div><b>Use a card as a payment tool.</b> Pay the full bill by the due date every month, never just the minimum.</div></div>
+  <div class="rule"><div class="ico">1</div><div><b>Before taking any EMI, add up total interest and fees, not only the monthly amount.</b></div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Borrow for things that hold or build value (a home, education) more than things that lose value (gadgets, holidays).</b></div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>If you carry a card balance, clearing it usually beats most investments, because the card rate is far higher than any return you can count on.</b></div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Keep total EMIs within about a third of take-home income.</b></div></div>
+
+  <div class="callout india"><b class="k">In India</b>Card interest in India is often over 30% a year if you roll over. 'No-cost EMI' deals usually hide the cost in a lost discount or processing fee. Check the loans screen for your own EMI load.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Credit checklist</h4><ul>
+    <li>Your card bills are paid in full each month and your EMIs are a modest share of income.</li>
+    <li>Your card bills are paid in full every month.</li>
+    <li>Your EMIs together are within about a third of take-home pay.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="apoa-investor-education" data-title="Education, not yield">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Why selling hope works</div><h2>Education, direct selling and why yield sells</h2></div>
+  <p class="bigidea">A fund advertised on last year's high return is selling hope. Understanding what you buy is the best protection a family has.</p>
+  <p>The book follows one broker who spent a career teaching ordinary people about shares and bonds. His belief was simple: people only invest in what they understand, and quick-profit salesmen do harm. Meanwhile the fund industry of the 1980s grew largely by advertising high yields, assuming last year's number would repeat, and by selling straight to families rather than through commission agents.</p>
+  <p>Both threads carry over. High past returns pull money in, but they say very little about the next year. And selling without a distributor lowers cost, but it hands the homework to you. Indian mutual fund advertisements carry the line that past performance may not be sustained, and direct plans exist for the same reason.</p>
+  <p>So learn the basics before you invest: what the product holds, what it costs and how risky it is. Choose sellers who talk about risk and cost, not only returns. If you do not want to do the work, pay a SEBI-registered investment adviser a clear fee instead of an invisible commission.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Last year's winner rarely repeats</figcaption>
+  <div class="sub">Rank of five imaginary funds across three years, 1 = best. An illustration.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Lines for five imaginary funds change their rank every year, so the top fund of one year is not the top next year"><g font-size="12.5" fill="var(--ink3)" text-anchor="middle"><text x="80" y="24" >Year 1</text><text x="210" y="24" >Year 2</text><text x="340" y="24" >Year 3</text></g><g font-size="12" fill="var(--ink3)"><text x="14" y="52" >best</text><text x="14" y="218" >worst</text></g><path d="M80 142 L210 74 L340 176" fill="none" stroke="var(--series-1)" stroke-width="3"/><circle cx="80" cy="142" r="6" fill="var(--series-1)"/><circle cx="210" cy="74" r="6" fill="var(--series-1)"/><circle cx="340" cy="176" r="6" fill="var(--series-1)"/><path d="M80 74 L210 176 L340 108" fill="none" stroke="var(--series-2)" stroke-width="3"/><circle cx="80" cy="74" r="6" fill="var(--series-2)"/><circle cx="210" cy="176" r="6" fill="var(--series-2)"/><circle cx="340" cy="108" r="6" fill="var(--series-2)"/><path d="M80 210 L210 142 L340 74" fill="none" stroke="var(--series-3)" stroke-width="3"/><circle cx="80" cy="210" r="6" fill="var(--series-3)"/><circle cx="210" cy="142" r="6" fill="var(--series-3)"/><circle cx="340" cy="74" r="6" fill="var(--series-3)"/><path d="M80 108 L210 210 L340 142" fill="none" stroke="var(--series-4)" stroke-width="3"/><circle cx="80" cy="108" r="6" fill="var(--series-4)"/><circle cx="210" cy="210" r="6" fill="var(--series-4)"/><circle cx="340" cy="142" r="6" fill="var(--series-4)"/><path d="M80 176 L210 108 L340 210" fill="none" stroke="var(--series-6)" stroke-width="3"/><circle cx="80" cy="176" r="6" fill="var(--series-6)"/><circle cx="210" cy="108" r="6" fill="var(--series-6)"/><circle cx="340" cy="210" r="6" fill="var(--series-6)"/><text x="210" y="244" font-size="12" fill="var(--ink3)" text-anchor="middle">Sorting by last year's return is mostly sorting by luck.</text></svg>
+</figure>
+<figure>
+  <figcaption>Three questions before you buy</figcaption>
+  <div class="sub">Education is what protects you when an advertisement shouts about returns.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Three stacked questions: what does it hold, what does it cost, how risky is it"><rect x="20" y="16" width="380" height="58" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="52" cy="45" r="16" fill="var(--accent)"/><text x="52" y="51" font-size="15" font-weight="600" fill="var(--paper)" text-anchor="middle">1</text><text x="82" y="40" font-size="14" font-weight="600" fill="var(--ink)">What does it hold?</text><text x="82" y="60" font-size="12.5" fill="var(--ink2)">companies, bonds, a mix?</text><rect x="20" y="88" width="380" height="58" rx="12" fill="var(--soft)" stroke="var(--ink3)" stroke-width="2"/><circle cx="52" cy="117" r="16" fill="var(--ink3)"/><text x="52" y="123" font-size="15" font-weight="600" fill="var(--paper)" text-anchor="middle">2</text><text x="82" y="112" font-size="14" font-weight="600" fill="var(--ink)">What does it cost?</text><text x="82" y="132" font-size="12.5" fill="var(--ink2)">yearly charge, exit load, tax</text><rect x="20" y="160" width="380" height="58" rx="12" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/><circle cx="52" cy="189" r="16" fill="var(--warm)"/><text x="52" y="195" font-size="15" font-weight="600" fill="var(--paper)" text-anchor="middle">3</text><text x="82" y="184" font-size="14" font-weight="600" fill="var(--ink)">How risky is it?</text><text x="82" y="204" font-size="12.5" fill="var(--ink2)">what is the worst year?</text></svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Do not pick a fund because it topped last year's list; past returns do not carry forward.</b></div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Learn the basics before you invest: what the product holds, what it costs and how risky it is.</b></div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Prefer sellers who explain risk and cost over those who stress returns.</b></div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Direct selling cuts out commission; it only helps if you do the homework yourself or pay a SEBI-registered investment adviser a clear fee.</b></div></div>
+
+  <div class="callout india"><b class="k">In India</b>In India every mutual fund ad must say that past performance may not be sustained. Direct plans of mutual funds exist because of the same idea of selling without commission.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Education checklist</h4><ul>
+    <li>You can explain in two sentences what each of your funds holds and what it charges.</li>
+    <li>You never pick a fund because it topped last year's list.</li>
+    <li>You prefer sellers who explain risk and cost first.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ ACT ============ -->
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">The history is long but the habits are short. Four small steps for this week, with Roots open.</p>
+  <ol class="steps">
+    <li><b>Find your real return.</b> For each deposit or debt fund, write the rate, subtract tax and inflation, and note what is left.</li>
+    <li><b>Check your cards.</b> Confirm every card is paid in full this month, and cancel any card you do not use.</li>
+    <li><b>Add up your EMIs.</b> Total all EMIs, including "no-cost" ones, and compare with a third of take-home pay.</li>
+    <li><b>Test one fund.</b> Explain in two sentences what a fund you own holds and what it costs. If you cannot, learn it before adding more.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>I know the real return on my deposits.</li>
+    <li>My cards are paid in full.</li>
+    <li>I can explain each fund I hold.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer>
+  <p>An unofficial reading companion to <i>A Piece of the Action</i> by Joseph Nocera (1994), written for the Roots app in our own words; it contains no text from the book. Dates and events are as the book describes them for the United States; Indian rates are rough 2026 examples. Illustrations are not real data. No fund, company or product is named or recommended. This is general education, not personal financial advice; for specific decisions talk to a SEBI-registered investment adviser.</p>
+</footer>
+</main>
+</div>
+
+<script src="guide-kit.js"></script>
+<script>
+(() => {
+const { inr, num, pct } = GK;
+GK.calc('#calc-real', () => {
+  const r = num('#rl-r') / 100, t = +document.getElementById('rl-t').value / 100, i = num('#rl-i') / 100, a = num('#rl-a'), out = document.getElementById('rl-out');
+  const net = r * (1 - t), real = (1 + net) / (1 + i) - 1;
+  out.innerHTML = 'After tax: <b>' + pct(net * 100, 2) + '</b>. After tax and inflation: <b>' + (real < 0 ? '−' : '') + pct(Math.abs(real) * 100, 2) + '</b>' + (a ? '<br>On ' + inr(a) + ' that is about <b>' + (real < 0 ? 'minus ' : '') + inr(Math.abs(a * real)) + '</b> of buying power in a year.' : '') + (real <= 0 ? '<br>The deposit keeps the money safe but does not grow it.' : '');
+});
+})();
+</script>
+</body>
+</html>

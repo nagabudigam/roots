@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to Common Sense on Mutual Funds</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Core shelf</div>
+  <h1>Common Sense on Mutual Funds, <em>keep what the market gives</em></h1>
+  <div class="by">John C. Bogle · 1999</div>
+  <p class="lede">Bogle's case for low-cost index funds: costs are the one thing you can control, and most active funds trail the market after costs. A must for any family choosing mutual funds.</p>
+  <figure style="margin:6px 0 10px">
+    <figcaption>What reaches you is the market's return minus what you pay</figcaption>
+    <div class="sub">An illustration: a market earning 10% a year, a fund with a 1.5% yearly cost and some trading and tax drag. The rest is yours.</div>
+    <svg viewBox="0 0 860 240" role="img" aria-label="A 10 percent market return, minus 1.5 percent for fund costs and 0.5 percent for trading and tax, leaves 8 percent for the investor">
+      <line x1="40" y1="190" x2="820" y2="190" stroke="var(--grid)"/>
+      <rect x="60" y="10" width="120" height="180" rx="6" fill="var(--series-1)"/>
+      <rect x="250" y="10" width="120" height="27" rx="4" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+      <rect x="440" y="37" width="120" height="9" rx="3" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+      <rect x="630" y="46" width="120" height="144" rx="6" fill="var(--good)"/>
+      <path d="M180 10 H250 M370 37 H440 M560 46 H630" stroke="var(--ink3)" stroke-dasharray="4 3"/>
+      <g font-size="15" font-weight="700" text-anchor="middle"><text x="120" y="108" fill="var(--paper)">10%</text><text x="310" y="30" fill="var(--ink)">−1.5%</text><text x="690" y="126" fill="var(--paper)">8%</text></g>
+      <text x="566" y="44" font-size="13" font-weight="700" fill="var(--ink)">−0.5%</text>
+      <g font-size="12.5" fill="var(--ink2)" text-anchor="middle"><text x="120" y="212">Market return</text><text x="310" y="212">Fund's yearly cost</text><text x="500" y="212">Trading and tax</text><text x="690" y="212">What you keep</text></g>
+      <text x="310" y="230" font-size="12" fill="var(--ink3)" text-anchor="middle">paid every year</text>
+    </svg>
+  </figure>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. The book is written for Americans, so this guide adds notes for Indian families. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#csmf-costs-matter">Start with costs →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="csmf-costs-matter" data-title="Costs matter most">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">The one thing you control</div><h2>Costs are the surest way to improve returns</h2></div>
+  <p class="bigidea">Nobody can promise what the market will give. You can decide what you pay to take part, and over decades that choice matters more than almost any other.</p>
+  <p>A fund charges a yearly fee, called the <dfn data-tip="The yearly charge, as a percentage of your money, that a mutual fund deducts to cover running costs and the manager's pay.">expense ratio</dfn>. It is taken quietly from the fund's value, so you never write a cheque and rarely notice it. There are two more costs behind it: the fund's buying and selling of its own holdings, which has its own charges, and the tax that comes with the trading. All three come out of your share of the return.</p>
+  <p>The arithmetic is unkind to high costs. If the market earns 11% a year and a fund passes on 9.5% after fees, you give up about one rupee of every seven the market earned for you. Spread over thirty years, the compounding of that gap can be the difference between a comfortable retirement and a tight one.</p>
+  <p>This is why the author ranks cost above fine-tuning your mix. You may get the mix wrong or right; costs are certain every year. The sound habit is to compare funds in the same category, pick the cheaper one unless there is a clear reason not to, and recheck once a year.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Three yearly costs, one big gap</figcaption>
+  <div class="sub">A monthly SIP in a market earning the gross return you choose below, held for the years you choose. Compare a low cost with a high one. Move along the chart.</div>
+  <svg id="cs-chart" viewBox="0 0 860 260" role="img" aria-label="Growth of a monthly SIP at three different yearly costs; the lowest-cost path ends highest and the gap widens each year"></svg>
+</figure>
+</div>
+<div class="col">
+  <div class="calc" id="calc-cost">
+    <div class="t">What does a higher cost take from you?</div>
+    <div class="row">
+      <label>Monthly SIP (₹)<input type="number" id="cs-p" value="15000" step="1000" data-money><span class="hint"></span></label>
+      <label>Years<input type="number" id="cs-y" value="25" min="1" max="45"></label>
+      <label>Market return before costs (% a year)<input type="number" id="cs-r" value="11" step="0.5"></label>
+    </div>
+    <div class="row">
+      <label>Low yearly cost (%)<input type="number" id="cs-a" value="0.2" step="0.1" min="0"></label>
+      <label>High yearly cost (%)<input type="number" id="cs-b" value="1.5" step="0.1" min="0"></label>
+    </div>
+    <div class="out" id="cs-out"></div>
+    <div class="note">A sketch: steady returns, no tax, same monthly amount. Real returns vary year to year and are not guaranteed.</div>
+  </div>
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Compare expense ratios for funds in the same category</b> and prefer the lower one unless there is a clear reason.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Prefer direct plans if you can manage yourself;</b> otherwise pay a SEBI-registered investment adviser a clear fee.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Be wary of funds that trade their holdings heavily.</b> Churn adds cost and tax.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Check costs every year,</b> not only at purchase.</div></div>
+  <div class="callout india"><b class="k">In India</b>SEBI sets caps on expense ratios, and direct plans cost less because there is no distributor commission. A one percentage point gap compounds to a very large amount over twenty years.</div>
+  <div class="callout dated">Cost figures in the book are from the 1990s US market. Indian costs are different and change; read the current factsheet.</div>
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Cost checklist</h4><ul>
+    <li>Your equity funds charge noticeably less than the average fund of their type.</li>
+    <li>You know each fund's expense ratio and whether it is a direct plan.</li>
+    <li>You recheck costs once a year.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="csmf-index-funds" data-title="Broad index fund">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Take the market's return</div><h2>A broad index fund gets you the market's return cheaply</h2></div>
+  <p class="bigidea">Few managers beat the market for many years after costs, and it is hard to know in advance who. A fund that simply follows a broad index gives you the market's return, less a tiny cost.</p>
+  <p>Think of all investors together: they own the whole market, so before costs their average return is the market's return. Some beat it and some trail, but the average cannot be higher. Take out the costs, which active funds charge more of, and the average active fund has to fall behind. That is not a rule about any one manager, only arithmetic about the group.</p>
+  <p>An <dfn data-tip="A fund that holds the companies of a broad market list in the same proportions as the list, instead of a manager choosing among them.">index fund</dfn> avoids the guessing. It holds a wide set of large companies in the index's proportions and charges little. You will never be the top of any league table, and you will never be at the bottom either.</p>
+  <p>Last decade's winners often do not repeat, so chasing them mostly means buying after the rise. If you still like an active fund, test it: has it beaten its own index, after costs, over at least five years?</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Why the average active fund trails</figcaption>
+  <div class="sub">A market earning 10% a year; the same market through three doors. An illustration.</div>
+  <svg viewBox="0 0 420 240" role="img" aria-label="Market 10 percent; average active fund before costs 10 percent, after costs 8.5 percent; index fund 9.8 percent">
+    <g font-size="12.5" fill="var(--ink2)"><text x="20" y="22">The whole market, before costs</text><text x="20" y="76">Average active fund, before its costs</text><text x="20" y="130">Average active fund, after costs</text><text x="20" y="184">Broad index fund, after its small cost</text></g>
+    <rect x="20" y="30" width="300" height="22" rx="5" fill="var(--series-1)"/>
+    <rect x="20" y="84" width="300" height="22" rx="5" fill="var(--series-1)"/>
+    <rect x="20" y="138" width="255" height="22" rx="5" fill="var(--warm)"/>
+    <rect x="20" y="192" width="294" height="22" rx="5" fill="var(--good)"/>
+    <g font-size="14" font-weight="700" fill="var(--ink)"><text x="330" y="47">10%</text><text x="330" y="101">10%</text><text x="285" y="155">8.5%</text><text x="324" y="209">9.8%</text></g>
+  </svg>
+</figure>
+<figure>
+  <figcaption>What "tracking" means</figcaption>
+  <div class="sub">An index fund follows its index closely; the small gap is its cost plus a little slippage.</div>
+  <svg viewBox="0 0 420 240" role="img" aria-label="Two lines that move together, the fund line running just below the index line, with the small gap labelled tracking difference">
+    <path d="M30 190 L80 168 L130 176 L180 140 L230 120 L280 130 L330 90 L390 70" fill="none" stroke="var(--series-1)" stroke-width="3"/>
+    <path d="M30 192 L80 172 L130 181 L180 146 L230 127 L280 138 L330 99 L390 80" fill="none" stroke="var(--series-3)" stroke-width="3" stroke-dasharray="1 0"/>
+    <path d="M350 82 L350 96" stroke="var(--ink)" stroke-width="2"/>
+    <g font-size="12.5" fill="var(--ink2)"><text x="30" y="28">Index (blue) and fund (green)</text><text x="30" y="46">move almost together.</text><text x="230" y="218" font-size="12.5">A smaller gap is better:</text><text x="230" y="234">check it along with the cost.</text></g>
+    <text x="268" y="70" font-size="12.5" font-weight="600" fill="var(--ink)">small gap</text>
+    <path d="M326 70 L346 82" stroke="var(--ink3)" stroke-width="1.2"/>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Use a broad index fund that follows a wide set of large companies</b> as the core of equity money.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not expect a past top performer to repeat.</b> Rank tables look backward.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>If you choose an active fund, test it</b> against its index after costs over at least five years.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Keep it simple:</b> one or two funds are enough for most goals.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>When comparing two index funds,</b> check tracking error and expense ratio.</div></div>
+  <div class="callout india"><b class="k">In India</b>In India active large-cap funds have often trailed their index in recent years, so index funds are a common core choice; in mid and small caps active funds have a stronger case. This is general information, not advice for you.</div>
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Core-holding checklist</h4><ul>
+    <li>Your core equity holding is a low-cost broad index fund, or an active fund that beats its index consistently after costs.</li>
+    <li>You can say which index your fund follows.</li>
+    <li>You have not switched funds just because of a recent ranking.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="csmf-stocks-bonds-time" data-title="Stocks, bonds, time">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Growth, cushion and patience</div><h2>Stocks for growth, bonds for cushion, and time on your side</h2></div>
+  <p class="bigidea">Shares swing more than bonds in the short run but have built the most wealth over long periods. Keep a safe cushion, and let time smooth the ride.</p>
+  <p>In any one year, shares can fall by a third or rise by half. Over twenty years the spread of results narrows, and what remains has mostly been positive and well ahead of rising prices. That is why money for a goal many years away belongs mostly in shares, while money you need soon should not be exposed to a short-term swing.</p>
+  <p>Bonds and other safe assets play a different role: a cushion that barely moves, which keeps you from selling shares in a downturn to pay a bill. They can also fail to beat inflation, so holding only safe assets for decades is a risk of its own.</p>
+  <p>A starting guess for the share of debt is your age, nudged up or down by how calm you are in a fall. The more important rule is to lower equity as the goal date nears, so a bad year near the end cannot spoil it. And look inside a fund: names such as "balanced" or "growth" tell you little about what it really holds.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Longer holding, narrower range</figcaption>
+  <div class="sub">Rough yearly results of an equity portfolio, best and worst, by how long you stay. An illustration of the idea, not real data.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Floating bars: over 1 year results range from minus 35 to plus 70 percent; over 5 years minus 8 to plus 25; over 10 years 0 to 18; over 20 years 6 to 15">
+    <line x1="30" y1="127" x2="405" y2="127" stroke="var(--ink3)" stroke-dasharray="3 3"/>
+    <text x="28" y="121" font-size="11.5" fill="var(--ink3)" text-anchor="end">0</text>
+    <rect x="62" y="28" width="52" height="152" rx="6" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+    <rect x="152" y="94" width="52" height="43" rx="6" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+    <rect x="242" y="103" width="52" height="24" rx="6" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
+    <rect x="332" y="107" width="52" height="12" rx="5" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
+    <g font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="88" y="205">1 year</text><text x="178" y="205">5 years</text><text x="268" y="205">10 years</text><text x="358" y="205">20 years</text></g>
+    <g font-size="12" fill="var(--ink2)" text-anchor="middle"><text x="88" y="223">−35 to +70</text><text x="178" y="223">−8 to +25</text><text x="268" y="223">0 to +18</text><text x="358" y="223">+6 to +15</text></g>
+    <text x="210" y="242" font-size="11.5" fill="var(--ink3)" text-anchor="middle">% a year; bars show the best and worst case</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Less equity as the goal gets closer</figcaption>
+  <div class="sub">One example of the idea, not a recommendation: share in shares (blue) and in safer assets (green).</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="With more than 15 years to go, 75 percent in shares; 10 years, 60; 5 years, 40; 1 year, 10">
+    <g font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="75" y="205">15+ yrs</text><text x="165" y="205">10 yrs</text><text x="255" y="205">5 yrs</text><text x="345" y="205">1 year</text></g>
+    <text x="210" y="226" font-size="12" fill="var(--ink3)" text-anchor="middle">time left until you need the money</text>
+    <rect x="45" y="20" width="60" height="150" fill="var(--good-soft)" stroke="var(--good)"/><rect x="45" y="20" width="60" height="38" fill="var(--good-soft)"/>
+    <rect x="45" y="58" width="60" height="112" rx="0" fill="var(--series-1)"/>
+    <rect x="135" y="20" width="60" height="150" fill="var(--good-soft)" stroke="var(--good)"/><rect x="135" y="80" width="60" height="90" fill="var(--series-1)"/>
+    <rect x="225" y="20" width="60" height="150" fill="var(--good-soft)" stroke="var(--good)"/><rect x="225" y="110" width="60" height="60" fill="var(--series-1)"/>
+    <rect x="315" y="20" width="60" height="150" fill="var(--good-soft)" stroke="var(--good)"/><rect x="315" y="155" width="60" height="15" fill="var(--series-1)"/>
+    <g font-size="13" font-weight="700" text-anchor="middle"><text x="75" y="120" fill="var(--paper)">75%</text><text x="165" y="130" fill="var(--paper)">60%</text><text x="255" y="145" fill="var(--paper)">40%</text><text x="345" y="150" fill="var(--ink)">10%</text></g>
+    <text x="75" y="43" font-size="12" fill="var(--ink2)" text-anchor="middle">safe 25%</text><text x="165" y="43" font-size="12" fill="var(--ink2)" text-anchor="middle">safe 40%</text><text x="255" y="43" font-size="12" fill="var(--ink2)" text-anchor="middle">safe 60%</text><text x="345" y="43" font-size="12" fill="var(--ink2)" text-anchor="middle">safe 90%</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Use more equity for goals many years away</b> and less as the date nears.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>A starting guess for debt is your age,</b> adjusted for how comfortable you are with falls.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Keep a safe base</b> so you are never forced to sell shares in a downturn.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Do not pick funds by catchy names;</b> look at what they actually hold.</div></div>
+  <div class="callout india"><b class="k">In India</b>Hybrid and balanced advantage funds mix both but vary in equity share; check the actual figure in the factsheet. PPF and EPF act as the safe side for many Indian families.</div>
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Mix checklist</h4><ul>
+    <li>Your goals have dates, and the mix for each fits the date.</li>
+    <li>Money needed in the next two or three years is in safe assets.</li>
+    <li>You have read what each fund holds, not just its name.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="ch" id="csmf-simplicity-honesty" data-title="Simple and honest">
+<div class="col">
+  <div class="chhead"><div class="chnum">4</div><div class="chkick">A short list you understand</div><h2>Keep it simple and pick honest fund houses</h2></div>
+  <p class="bigidea">A good plan started today beats a perfect plan never finished. Keep a short list of funds, each with a job, from houses that put investors first.</p>
+  <p>Many funds do not mean more safety. Two funds that hold the same big companies add a second fee and nothing else. The test is overlap: if you could swap one for the other and nothing in your portfolio changed, you hold one fund twice.</p>
+  <p>The book's measure of a fund house is whether it runs funds in the most economical, efficient and honest way, with investors' interests first. In practice: low costs, a steady record, a clear process you can describe in a sentence, and no heavy selling with bonus promises or high commissions behind it.</p>
+  <p>Give each fund one job and be able to say it: core growth, a safe cushion, money for a school fee in three years. If you cannot say it in one sentence, you may not need the fund. And do not wait for the ideal plan; start with a simple one and improve as you learn.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Many funds, one set of companies; few funds, clear jobs</figcaption>
+  <div class="sub">Left: three funds that mostly hold the same large companies. Right: three funds, each with its own job.</div>
+  <svg viewBox="0 0 860 250" role="img" aria-label="Left, three heavily overlapping circles holding the same large companies; right, three boxes naming a core growth fund, a safe cushion fund and a goal fund">
+    <g fill-opacity=".15" stroke-width="1.8"><circle cx="130" cy="110" r="70" fill="var(--series-1)" stroke="var(--series-1)"/><circle cx="185" cy="110" r="70" fill="var(--series-2)" stroke="var(--series-2)"/><circle cx="157" cy="145" r="70" fill="var(--series-3)" stroke="var(--series-3)"/></g>
+    <text x="157" y="22" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Three funds, same big names</text>
+    <text x="157" y="238" font-size="12.5" fill="var(--ink2)" text-anchor="middle">three fees for one portfolio</text>
+    <path d="M330 125 H400" stroke="var(--ink3)" stroke-width="2"/><path d="M394 119 L404 125 L394 131Z" fill="var(--ink3)"/>
+    <g font-size="14" font-weight="600" fill="var(--ink)">
+      <rect x="430" y="40" width="400" height="52" rx="12" fill="var(--series-1)" fill-opacity=".14" stroke="var(--series-1)" stroke-width="2"/><text x="448" y="62">Fund 1: core growth</text><text x="448" y="82" font-size="12.5" font-weight="400" fill="var(--ink2)">long-term money, a broad index</text>
+      <rect x="430" y="104" width="400" height="52" rx="12" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/><text x="448" y="126">Fund 2: safe cushion</text><text x="448" y="146" font-size="12.5" font-weight="400" fill="var(--ink2)">for emergencies and shocks</text>
+      <rect x="430" y="168" width="400" height="52" rx="12" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/><text x="448" y="190">Fund 3: a dated goal</text><text x="448" y="210" font-size="12.5" font-weight="400" fill="var(--ink2)">school fee in three years, kept safe</text>
+    </g>
+  </svg>
+</figure>
+</div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Aim for a small number of funds,</b> each with a clear job.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Check overlap:</b> two funds holding the same companies add no safety.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Prefer funds with a steady record, low costs and a clear process.</b> Dull is fine.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Be wary of products sold with high commissions or bonus promises.</b> Ask who is paid, and how much.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Do not wait for the perfect plan;</b> a good one started today is better.</div></div>
+  <div class="callout india"><b class="k">In India</b>The fund factsheet shows top holdings, expense ratio and the risk-o-meter; use these to compare.</div>
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Simplicity checklist</h4><ul>
+    <li>You can explain what each fund is for in one sentence.</li>
+    <li>No two of your funds hold mostly the same companies.</li>
+    <li>You know who is paid when you buy a product.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ ACT ============ -->
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">Four short tasks turn the book's three ideas, low cost, broad market and a simple plan, into a cleaner portfolio.</p>
+  <ol class="steps">
+    <li><b>List every fund you hold</b> with its yearly cost, using the factsheet or app, and whether the plan is direct or regular.</li>
+    <li><b>Compare each with a broad index fund</b> in the same category, and note any where the extra cost is hard to explain.</li>
+    <li><b>Check overlap.</b> Look at the top holdings of your equity funds; mark any that mostly repeat each other.</li>
+    <li><b>Write one job beside each fund,</b> such as core growth or safe cushion, and circle any that has none.</li>
+    <li><b>Decide one change</b> you can make calmly, such as moving future SIPs to a lower-cost fund, and note the date.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>I know the yearly cost of each fund.</li>
+    <li>I have checked for overlap.</li>
+    <li>Every fund has a one-line job.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer>
+  <p>An unofficial reading companion to <i>Common Sense on Mutual Funds</i> by John C. Bogle (1999), written for the Roots app in our own words; it contains no text from the book. US figures are given as the book reports them, from the 1990s. Illustrations are not real data. No fund, company or product is named or recommended. This is general education, not personal financial advice; for specific decisions talk to a SEBI-registered investment adviser.</p>
+</footer>
+</main>
+</div>
+
+<script src="guide-kit.js"></script>
+<script>
+(() => {
+
+GK.calc('#calc-cost', () => {
+  const { inr, num, pct, fvSip, el, clear, T, path, gridY, crosshair } = GK;
+  const P = num('#cs-p'), Y = Math.round(num('#cs-y')), r = num('#cs-r') / 100, a = num('#cs-a') / 100, b = num('#cs-b') / 100, out = document.getElementById('cs-out'), s = clear('#cs-chart');
+  if (!P || !Y || !r) { out.textContent = 'Enter a monthly amount, years and a market return.'; return; }
+  if (Y > 45 || r - b <= -0.5) { out.textContent = 'Please use up to 45 years and a sensible return.'; return; }
+  const lo = [...Array(Y + 1)].map((_, t) => fvSip(P, r - a, t)), hi = [...Array(Y + 1)].map((_, t) => fvSip(P, r - b, t));
+  const mid = [...Array(Y + 1)].map((_, t) => fvSip(P, r - (a + b) / 2, t));
+  out.innerHTML = 'At <b>' + pct(a * 100) + '</b> cost: <b>' + inr(lo[Y]) + '</b>. At <b>' + pct(b * 100) + '</b> cost: <b>' + inr(hi[Y]) + '</b>.<br>' +
+    'The higher cost takes away <b>' + inr(lo[Y] - hi[Y]) + '</b>, which is <b>' + pct((lo[Y] - hi[Y]) / Math.max(1, lo[Y] - P * 12 * Y) * 100, 0) + '</b> of the gains the low-cost path would have made.';
+  const X = 80, W = 590, Y0 = 14, H = 200, N = Y, max = Math.max(lo[N], hi[N]) * 1.05, sx = t => X + W * t / N, sy = v => Y0 + H - H * v / max;
+  const step = Math.pow(10, Math.floor(Math.log10(max))) * (max / Math.pow(10, Math.floor(Math.log10(max))) > 5 ? 2 : 1), ticks = [];
+  for (let v = 0; v <= max; v += step) ticks.push(v);
+  gridY(s, X, W, ticks, sy, v => v ? inr(v) : '0');
+  const yt = N >= 10 ? [0, .25, .5, .75, 1].map(f => Math.round(f * N)) : [0, N];
+  [...new Set(yt)].forEach(t => T(s, sx(t), Y0 + H + 22, t ? 'yr ' + t : 'start', { 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--ink3)' }));
+  el('path', { d: path(hi, sx, sy), fill: 'none', stroke: 'var(--series-2)', 'stroke-width': 2.5 }, s);
+  el('path', { d: path(lo, sx, sy), fill: 'none', stroke: 'var(--series-1)', 'stroke-width': 2.5 }, s);
+  T(s, sx(N) + 10, sy(lo[N]) + 4, 'Low: ' + inr(lo[N]), { 'font-size': 13.5, 'font-weight': 600, fill: 'var(--ink)' });
+  T(s, sx(N) + 10, sy(hi[N]) + 4, 'High: ' + inr(hi[N]), { 'font-size': 13.5, 'font-weight': 600, fill: 'var(--ink)' });
+  crosshair(s, X, W, Y0, H, N, sx, t => '<b>Year ' + t + '</b><br>Low cost: ' + inr(lo[t]) + '<br>High cost: ' + inr(hi[t]) + '<br>Gap: ' + inr(lo[t] - hi[t]));
+});
+})();
+</script>
+</body>
+</html>

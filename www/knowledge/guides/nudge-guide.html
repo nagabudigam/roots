@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to Nudge</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Mind shelf</div>
+  <h1>Nudge, <em>let good choices happen by default</em></h1>
+  <div class="by">Richard H. Thaler and Cass R. Sunstein · 2008</div>
+  <p class="lede">How the way choices are laid out shapes what people pick, and how defaults can help people save and choose better. Useful for setting up your family's money so good choices happen by default.</p>
+  <figure style="margin:6px 0 10px">
+    <figcaption>The easy route usually wins</figcaption>
+    <div class="sub">People take the path with the fewest steps. So put your savings on the short path and your temptations on the long one.</div>
+    <svg viewBox="0 0 860 210" role="img" aria-label="Two routes to saving: the automatic route moves money on salary day with no effort; the opt-in route has hurdles every month and often ends with nothing saved">
+  <g font-size="14" font-weight="600" fill="var(--ink)">
+  <rect x="20" y="22" width="150" height="50" rx="12" fill="var(--soft)" stroke="var(--rule)"/><text x="36" y="52">Salary arrives</text>
+  <rect x="680" y="22" width="160" height="50" rx="12" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/><text x="696" y="52">Money is saved</text>
+  <rect x="680" y="128" width="160" height="50" rx="12" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/><text x="696" y="158">Often skipped</text></g>
+  <path d="M172 47 H676" stroke="var(--good)" stroke-width="4"/><path d="M666 39 L678 47 L666 55" fill="none" stroke="var(--good)" stroke-width="4"/>
+  <text x="425" y="38" font-size="13.5" font-weight="600" fill="var(--good)" text-anchor="middle">Default: a standing instruction does it for you</text>
+  <path d="M95 74 V153 H676" fill="none" stroke="var(--warm)" stroke-width="3" stroke-dasharray="3 0"/><path d="M666 145 L678 153 L666 161" fill="none" stroke="var(--warm)" stroke-width="3"/>
+  <g fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"><rect x="250" y="136" width="26" height="34" rx="5"/><rect x="380" y="136" width="26" height="34" rx="5"/><rect x="510" y="136" width="26" height="34" rx="5"/></g>
+  <g font-size="12.5" fill="var(--ink2)" text-anchor="middle"><text x="263" y="190">Log in</text><text x="393" y="190">Pick amount</text><text x="523" y="190">Remember</text></g>
+  <text x="425" y="120" font-size="13.5" font-weight="600" fill="var(--warm)" text-anchor="middle">Opt in: a few small hurdles, each month</text>
+</svg>
+  </figure>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. The book's examples come mostly from the United States; this guide adds notes for Indian families. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#nudge-defaults">Start with defaults →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="nudge-defaults" data-title="Set good defaults">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">The central idea</div><h2>Defaults decide most outcomes, so set good ones</h2></div>
+  <p class="bigidea">We drift along the path of least effort. So build your money life so that the good choice is the automatic one, and the bad one takes work.</p>
+  <p>When a company enrols workers in a pension plan automatically and lets them leave if they want, far more people save than when they must sign up themselves. Nothing about the people changed. Only the default did. It is not laziness; it is how every busy mind works.</p>
+  <p>You can use the same trick on your own household. Make saving the thing that happens on salary day without a decision. Make wasteful spending the thing that needs effort: log out of shopping apps, remove saved card details, and turn off one-tap buying.</p>
+  <p>Inertia also keeps unwanted things running. A subscription you forgot, an old insurance policy nobody reviewed, a nominee who is no longer the right one: all continue because stopping them takes a step. A short list of yearly reminders handles that.</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>Same person, same pay, different default</figcaption>
+  <div class="sub">An illustration of one year of saving, by hand and by standing instruction.</div>
+  <svg viewBox="0 0 420 210" role="img" aria-label="Twelve months of saving: by hand, four months are missed; set to automatic, all twelve months are saved">
+  <text x="20" y="22" font-size="13.5" font-weight="600" fill="var(--ink)">By hand: you must remember</text>
+  <text x="20" y="116" font-size="13.5" font-weight="600" fill="var(--ink)">Automatic: set once</text><circle cx="32" cy="54" r="12" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"/><circle cx="32" cy="148" r="12" fill="var(--good)"/><text x="32" y="59" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">J</text><text x="32" y="153" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">J</text><circle cx="64" cy="54" r="12" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"/><circle cx="64" cy="148" r="12" fill="var(--good)"/><text x="64" y="59" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">F</text><text x="64" y="153" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">F</text><circle cx="96" cy="54" r="12" fill="none" stroke="var(--warm)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="96" cy="148" r="12" fill="var(--good)"/><text x="96" y="59" font-size="11.5" font-weight="600" fill="var(--warm)" text-anchor="middle">M</text><text x="96" y="153" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">M</text><circle cx="128" cy="54" r="12" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"/><circle cx="128" cy="148" r="12" fill="var(--good)"/><text x="128" y="59" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">A</text><text x="128" y="153" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">A</text><circle cx="160" cy="54" r="12" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"/><circle cx="160" cy="148" r="12" fill="var(--good)"/><text x="160" y="59" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">M</text><text x="160" y="153" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">M</text><circle cx="192" cy="54" r="12" fill="none" stroke="var(--warm)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="192" cy="148" r="12" fill="var(--good)"/><text x="192" y="59" font-size="11.5" font-weight="600" fill="var(--warm)" text-anchor="middle">J</text><text x="192" y="153" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">J</text><circle cx="224" cy="54" r="12" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"/><circle cx="224" cy="148" r="12" fill="var(--good)"/><text x="224" y="59" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">J</text><text x="224" y="153" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">J</text><circle cx="256" cy="54" r="12" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"/><circle cx="256" cy="148" r="12" fill="var(--good)"/><text x="256" y="59" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">A</text><text x="256" y="153" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">A</text><circle cx="288" cy="54" r="12" fill="none" stroke="var(--warm)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="288" cy="148" r="12" fill="var(--good)"/><text x="288" y="59" font-size="11.5" font-weight="600" fill="var(--warm)" text-anchor="middle">S</text><text x="288" y="153" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">S</text><circle cx="320" cy="54" r="12" fill="none" stroke="var(--warm)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="320" cy="148" r="12" fill="var(--good)"/><text x="320" y="59" font-size="11.5" font-weight="600" fill="var(--warm)" text-anchor="middle">O</text><text x="320" y="153" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">O</text><circle cx="352" cy="54" r="12" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"/><circle cx="352" cy="148" r="12" fill="var(--good)"/><text x="352" y="59" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">N</text><text x="352" y="153" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">N</text><circle cx="384" cy="54" r="12" fill="var(--series-1)" stroke="var(--series-1)" stroke-width="2"/><circle cx="384" cy="148" r="12" fill="var(--good)"/><text x="384" y="59" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">D</text><text x="384" y="153" font-size="11.5" font-weight="600" fill="var(--paper)" text-anchor="middle">D</text><text x="20" y="92" font-size="12.5" fill="var(--ink2)">8 of 12 months saved</text><text x="20" y="188" font-size="12.5" fill="var(--ink2)">12 of 12, without a decision</text></svg>
+</figure></div>
+<div class="col">
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Turn on auto-debit for savings</b> on salary day.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Make the bad option harder:</b> remove saved card details from shopping apps.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Opt in to automatic increases</b> of savings whenever you get a raise.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Set reminders for yearly reviews</b> of insurance, nominees and goals.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Cancel subscriptions you no longer use,</b> because inertia keeps them running.</div></div>
+  <div class="callout india"><b class="k">In India</b>EPF is a good example: it is deducted automatically and most families barely miss it. Apply the same idea with a SIP or recurring deposit that leaves your account the day after salary arrives.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Defaults checklist</h4><ul>
+    <li>Your saving and investing happen without you doing anything each month.</li>
+    <li>At least one tempting purchase path now takes extra steps.</li>
+    <li>Your yearly review dates are in the calendar.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="nudge-biases" data-title="Mental shortcuts">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Why we slip</div><h2>Mental shortcuts mislead us on money choices</h2></div>
+  <p class="bigidea">Quick mental rules save effort but bend decisions. Knowing four or five of them lets you catch yourself before you act.</p>
+  <p><dfn data-tip="Letting the first number you see pull your idea of a fair price or return toward it.">Anchoring</dfn> means the first figure we hear colours everything after it: a "was ₹50,000, now ₹30,000" tag makes ₹30,000 feel cheap. <i>Availability</i> makes recent events seem more likely, which is why people buy cover after a disaster in the news and ignore their own risks the rest of the year.</p>
+  <p>We also copy others (<i>herding</i>), we are more confident than our record deserves, and we react differently to the same fact framed as a loss or a gain. "This fund has lost 10% in a year" feels worse than "it has gained 90% over ten years", though both can be true.</p>
+  <p>And too many options leads either to a poor pick or no pick. The best defence is simple: narrow to a few good choices before comparing, ask how the choice looks framed the other way, and sleep on any big decision.</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>Four shortcuts and what counters each</figcaption>
+  <div class="sub">An illustration of the common ones, in plain terms.</div>
+  <svg viewBox="0 0 860 200" role="img" aria-label="Four mental shortcuts: anchoring, availability, herding and framing, each with the habit that counters it">
+  <rect x="20" y="20" width="200" height="124" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="34" y="46" font-size="15" font-weight="600" fill="var(--ink)">Anchoring</text><text x="34" y="72" font-size="12.5" fill="var(--ink2)">The first price you see</text><text x="34" y="90" font-size="12.5" fill="var(--ink2)">colours what looks fair</text><text x="34" y="116" font-size="12.5" font-weight="600" fill="var(--accent)">Ask for the real basis</text>
+  <rect x="238" y="20" width="200" height="124" rx="12" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.5"/><text x="252" y="46" font-size="15" font-weight="600" fill="var(--ink)">Availability</text><text x="252" y="72" font-size="12.5" fill="var(--ink2)">Last week's news feels</text><text x="252" y="90" font-size="12.5" fill="var(--ink2)">likelier than it is</text><text x="252" y="116" font-size="12.5" font-weight="600" fill="var(--warm)">Think of your own risk</text>
+  <rect x="456" y="20" width="200" height="124" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="470" y="46" font-size="15" font-weight="600" fill="var(--ink)">Herding</text><text x="470" y="72" font-size="12.5" fill="var(--ink2)">Everyone is buying, so</text><text x="470" y="90" font-size="12.5" fill="var(--ink2)">it must be right</text><text x="470" y="116" font-size="12.5" font-weight="600" fill="var(--accent)">Ask why, in one sentence</text>
+  <rect x="674" y="20" width="200" height="124" rx="12" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.5"/><text x="688" y="46" font-size="15" font-weight="600" fill="var(--ink)">Framing</text><text x="688" y="72" font-size="12.5" fill="var(--ink2)">"90% safe" sounds better</text><text x="688" y="90" font-size="12.5" fill="var(--ink2)">than "10% can fail"</text><text x="688" y="116" font-size="12.5" font-weight="600" fill="var(--warm)">Flip it and read it again</text>
+  <text x="430" y="180" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Shared remedy: slow down, narrow to a few options, sleep on it.</text>
+</svg>
+</figure></div>
+<div class="col">
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Be suspicious of a choice because everyone is making it.</b> Ask why it suits you.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Ignore the first price or return quoted</b> and ask what the real basis is.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Buy insurance for your own risk,</b> not because of the last news story.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Narrow your options to a few good ones</b> before comparing.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Sleep on any big money decision.</b> A deadline set by a seller is a warning sign.</div></div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Shortcuts checklist</h4><ul>
+    <li>You can say why you picked each investment in one clear sentence.</li>
+    <li>You waited at least a day before your last big money decision.</li>
+    <li>You compare a few options, not a dozen.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="nudge-recap-borrowing" data-title="Clear borrowing choices">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Loans and fine print</div><h2>Borrowing and savings need transparent, comparable choices</h2></div>
+  <p class="bigidea">Loans have become hard to compare. Make the costs plain, set payments to clear in full, and shop around once a year.</p>
+  <p>Loan offers arrive with teaser rates, fixed and floating options, processing fees and prepayment charges. The book argues the industry leans on the fact that few of us read the fine print. An auto-pay set only for the minimum on a credit card is a negative nudge: it keeps the account tidy while interest piles up.</p>
+  <p>The remedy is to get the whole cost in one number. Look at the total you will pay, including fees and what happens when the rate resets, not just the monthly EMI. A smaller EMI often just means a longer loan and a larger bill.</p>
+  <p>A good habit is to record, evaluate and compare alternative prices every year for loans, insurance and funds, so you can switch when a better offer exists. When anyone pitches you a product, ask the book's four questions: who uses it, who chooses it, who pays and who profits?</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>A smaller EMI is a bigger bill</figcaption>
+  <div class="sub">₹10 lakh at 11% a year, fixed. An illustration of the trade-off.</div>
+  <svg viewBox="0 0 860 230" role="img" aria-label="A 10 lakh loan at 11 percent: the longer the term, the lower the EMI but the more total interest; 20 years costs about 24.8 lakh"><text x="20" y="42" font-size="14" font-weight="600" fill="var(--ink)">5 years</text><rect x="110" y="18" width="180" height="34" rx="6" fill="var(--series-1)"/><rect x="290" y="18" width="54" height="34" fill="var(--warm)"/><text x="356" y="40" font-size="13" fill="var(--ink2)">EMI ₹21,742 · pays ₹13 L</text><text x="20" y="94" font-size="14" font-weight="600" fill="var(--ink)">10 years</text><rect x="110" y="70" width="180" height="34" rx="6" fill="var(--series-1)"/><rect x="290" y="70" width="117" height="34" fill="var(--warm)"/><text x="419" y="92" font-size="13" fill="var(--ink2)">EMI ₹13,775 · pays ₹16.5 L</text><text x="20" y="146" font-size="14" font-weight="600" fill="var(--ink)">15 years</text><rect x="110" y="122" width="180" height="34" rx="6" fill="var(--series-1)"/><rect x="290" y="122" width="189" height="34" fill="var(--warm)"/><text x="491" y="144" font-size="13" fill="var(--ink2)">EMI ₹11,366 · pays ₹20.5 L</text><text x="20" y="198" font-size="14" font-weight="600" fill="var(--ink)">20 years</text><rect x="110" y="174" width="180" height="34" rx="6" fill="var(--series-1)"/><rect x="290" y="174" width="266.40000000000003" height="34" fill="var(--warm)"/><text x="568.4000000000001" y="196" font-size="13" fill="var(--ink2)">EMI ₹10,322 · pays ₹24.8 L</text><g font-size="12.5" fill="var(--ink2)"><rect x="110" y="214" width="12" height="12" rx="3" fill="var(--series-1)"/><text x="130" y="225">Borrowed</text><rect x="210" y="214" width="12" height="12" rx="3" fill="var(--warm)"/><text x="230" y="225">Extra paid back: interest</text></g></svg>
+</figure></div>
+<div class="col">
+  <div class="calc" id="calc-loan">
+    <div class="t">What does this loan really cost?</div>
+    <div class="row">
+      <label>Loan amount (₹)<input type="number" id="ln-p" value="1000000" step="100000" data-money><span class="hint"></span></label>
+      <label>Interest rate (% a year)<input type="number" id="ln-r" value="11" step="0.25"></label>
+      <label>Years<input type="number" id="ln-y" value="10" min="1" max="30"></label>
+      <label>Upfront fees (%)<input type="number" id="ln-f" value="1" step="0.25"></label>
+    </div>
+    <div class="out" id="ln-out"></div>
+    <div class="note">A sketch for a fixed rate. If your rate floats, it will differ; ask how and when it resets and what switching costs.</div>
+  </div>
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Choose full-amount auto-pay on a credit card</b> if you can clear it each month.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Compare total cost of a loan,</b> including fees and rate resets, not just the EMI.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Once a year, review loan, insurance and fund costs</b> against alternatives.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Ask who profits from the product being pitched to you.</b> The answer tells you how hard to look.</div></div>
+  <div class="callout india"><b class="k">In India</b>For floating-rate home loans in India, check how the rate resets and what the lender charges to switch. A SEBI-registered investment adviser is a fee-only source of comparison advice.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Borrowing checklist</h4><ul>
+    <li>You can state the interest rate and total cost of each loan you have.</li>
+    <li>Credit-card auto-pay is set to the full amount.</li>
+    <li>You have a date to compare your loans and policies with alternatives.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="ch" id="nudge-health-wealth-choices" data-title="Big rare choices">
+<div class="col">
+  <div class="chhead"><div class="chnum">4</div><div class="chkick">When you choose seldom</div><h2>Make big, rare choices easy: insurance, health and pensions</h2></div>
+  <p class="bigidea">Rare, high-stakes decisions are hard because we make them seldom and learn slowly. A short checklist and a yearly review beat endless comparison.</p>
+  <p>Picking a home loan, a health plan or a pension is not like picking a snack. You do it a few times in a life, the feedback arrives years later and the choices are dressed in jargon. Faced with complexity, people either give up or choose on a hunch.</p>
+  <p>The book's suggestion is to design the decision. A sensible default, a simple comparison and a reminder at the right moment do most of the work. At home you can do the same. Prefer simple products you understand over feature-rich ones. Compare on a short checklist: cost, cover, exclusions and claim record.</p>
+  <p>Choose once, carefully, then review yearly rather than switching constantly. For a school or a hospital, visit it and talk to people who use it, because a brochure shows only what the seller wants you to see.</p>
+</div>
+<div class="col">
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Prefer simple products you understand</b> over feature-rich ones.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Compare using a short checklist:</b> cost, cover, exclusions, claim record.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Choose once, then review yearly</b> instead of constantly changing.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>For schools or hospitals, visit and ask people who use them,</b> rather than relying on a brochure.</div></div>
+  <div class="callout india"><b class="k">In India</b>US-specific examples such as Medicare plan choice do not apply, but the lesson fits choosing health insurance, term cover and NPS options in India. Read the exclusions and waiting periods on a health policy before the premium.</div>
+  <div class="callout dated">Examples in the book come from the US health and retirement systems around 2008.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Big-choices checklist</h4><ul>
+    <li>You compare big products on the same four items every time.</li>
+    <li>You review your cover and pension choices once a year.</li>
+    <li>You have spoken to an actual user before choosing a school, hospital or plan.</li>
+  </ul></div>
+</div>
+</section>
+
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">Nudge yourself instead of relying on willpower. Five changes you can make in a week.</p>
+  <ol class="steps">
+    <li><b>Automate one saving.</b> Set a standing instruction for the day after salary, even a small amount.</li>
+    <li><b>Add friction to one habit.</b> Remove saved cards from one shopping app or log out of it.</li>
+    <li><b>Cancel one subscription.</b> Look through bank and UPI statements for something you do not use.</li>
+    <li><b>Switch card autopay to the full amount</b> if you can clear the balance each month.</li>
+    <li><b>Book the yearly review.</b> Put insurance, nominees and goals in the calendar for the same day each year.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>One saving now happens by itself.</li>
+    <li>I cancelled something I did not use.</li>
+    <li>My yearly review is in the calendar.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer>
+  <p>An unofficial reading companion to <i>Nudge</i> by Richard H. Thaler and Cass R. Sunstein (2008), written for the Roots app in our own words; it contains no text from the book. Examples in the drawings are made up to show an idea; Indian notes are general. Illustrations are not real data. No fund, company or product is named or recommended. This is general education, not personal financial advice; for specific decisions talk to a SEBI-registered investment adviser.</p>
+</footer>
+</main>
+</div>
+
+<script src="guide-kit.js"></script>
+<script>
+(() => {
+const { inr, num } = GK;
+GK.calc('#calc-loan', () => {
+  const P = num('#ln-p'), r = num('#ln-r') / 1200, y = num('#ln-y'), f = num('#ln-f') / 100, out = document.getElementById('ln-out');
+  if (!P || !y) { out.textContent = 'Enter the loan amount and years.'; return; }
+  const n = Math.round(y * 12), e = r ? P * r / (1 - Math.pow(1 + r, -n)) : P / n, tot = e * n, fee = P * f;
+  out.innerHTML = `EMI: <b>${inr(e)}</b> a month for ${n} months.<br>Total repaid: <b>${inr(tot)}</b>, of which interest is <b>${inr(tot - P)}</b>. Fees: ${inr(fee)}.<br>Every ₹100 borrowed costs about <b>₹${Math.round((tot + fee) / P * 100)}</b> in all.`;
+});
+})();
+
+</script>
+</body>
+</html>

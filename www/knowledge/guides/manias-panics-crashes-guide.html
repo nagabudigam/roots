@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to Manias, Panics, and Crashes</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Investing shelf</div>
+  <h1>Manias, Panics, and Crashes, <em>the same story since the tulip craze</em></h1>
+  <div class="by">Charles P. Kindleberger · 1978</div>
+  <p class="lede">A history of financial bubbles from the tulip craze of 1636 to modern booms, showing the same pattern of easy credit, excitement, panic and fraud. Helps any investor who feels pulled by a fast-rising market.</p>
+  <figure style="margin:6px 0 10px">
+    <figcaption>Five stages, again and again</figcaption>
+    <div class="sub">The details change with each era. The sequence of feelings and credit hardly does.</div>
+    <svg viewBox="0 0 860 200" role="img" aria-label="Five stages of a bubble: something real changes, prices rise as credit spreads, ordinary people join, buyers count on a higher bidder, then panic and fraud come to light"><rect x="20" y="28" width="152" height="78" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><text x="34" y="52" font-size="12" font-weight="700" fill="var(--accent)">1</text><text x="34" y="72" font-size="13.5" font-weight="600" fill="var(--ink)">Something real</text><text x="34" y="90" font-size="13.5" font-weight="600" fill="var(--ink)">changes</text><text x="26" y="130" font-size="12" fill="var(--ink2)">new technology, a policy</text><text x="26" y="147" font-size="12" fill="var(--ink2)">or a financial invention</text><path d="M176 60 l6 6 l-6 6" fill="none" stroke="var(--ink3)" stroke-width="2"/><rect x="188" y="28" width="152" height="78" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><text x="202" y="52" font-size="12" font-weight="700" fill="var(--accent)">2</text><text x="202" y="72" font-size="13.5" font-weight="600" fill="var(--ink)">Prices rise,</text><text x="202" y="90" font-size="13.5" font-weight="600" fill="var(--ink)">credit spreads</text><text x="194" y="130" font-size="12" fill="var(--ink2)">easy loans feed the rise</text><text x="194" y="147" font-size="12" fill="var(--ink2)">and the rise feeds loans</text><path d="M344 60 l6 6 l-6 6" fill="none" stroke="var(--ink3)" stroke-width="2"/><rect x="356" y="28" width="152" height="78" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><text x="370" y="52" font-size="12" font-weight="700" fill="var(--accent)">3</text><text x="370" y="72" font-size="13.5" font-weight="600" fill="var(--ink)">Ordinary people</text><text x="370" y="90" font-size="13.5" font-weight="600" fill="var(--ink)">join in</text><text x="362" y="130" font-size="12" fill="var(--ink2)">"this time is different"</text><text x="362" y="147" font-size="12" fill="var(--ink2)">is the usual story</text><path d="M512 60 l6 6 l-6 6" fill="none" stroke="var(--ink3)" stroke-width="2"/><rect x="524" y="28" width="152" height="78" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><text x="538" y="52" font-size="12" font-weight="700" fill="var(--accent)">4</text><text x="538" y="72" font-size="13.5" font-weight="600" fill="var(--ink)">Buyers count on</text><text x="538" y="90" font-size="13.5" font-weight="600" fill="var(--ink)">a higher bidder</text><text x="530" y="130" font-size="12" fill="var(--ink2)">the price matters less</text><text x="530" y="147" font-size="12" fill="var(--ink2)">than who buys next</text><path d="M680 60 l6 6 l-6 6" fill="none" stroke="var(--ink3)" stroke-width="2"/><rect x="692" y="28" width="152" height="78" rx="12" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1.8"/><text x="706" y="52" font-size="12" font-weight="700" fill="var(--warm)">5</text><text x="706" y="72" font-size="13.5" font-weight="600" fill="var(--ink)">Panic, then</text><text x="706" y="90" font-size="13.5" font-weight="600" fill="var(--ink)">frauds come to light</text><text x="698" y="130" font-size="12" fill="var(--ink2)">cash cushions decide</text><text x="698" y="147" font-size="12" fill="var(--ink2)">who can wait it out</text><text x="430" y="184" font-size="13" fill="var(--ink3)" text-anchor="middle">Upswings can last years; the fall can erase them in one or two. Nobody knows the date.</text></svg>
+  </figure>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. The book is a history of bubbles over several centuries; this guide keeps only the lessons for a family. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#mpc-bubble-pattern">Start with the pattern →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="mpc-bubble-pattern" data-title="The bubble pattern">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">How booms go</div><h2>Bubbles follow a repeating pattern</h2></div>
+  <p class="bigidea">Booms follow similar steps: something real changes, prices rise, easy credit spreads, ordinary people join in, and buyers count on selling to someone at a higher price.</p>
+  <p>A bubble does not start from nothing. Something real changes: a new technology, a change in policy or a clever financial invention. Prices begin to rise for good reasons. Then banks and friends lend more, rising prices attract more buyers, and rising prices feed more lending. At some point buyers are not asking what the asset earns but who will pay more next month.</p>
+  <p>People inside always feel this time is different. The history in the book suggests that the upswing can last years, while the crash can wipe out the gains in a year or two. The exact date can never be known, and that is why trying to time the peak is a loser's game.</p>
+  <p>Your defence is not forecasting but rules. Be careful when prices rise mainly because others are buying, or when easy borrowing is behind the rise. Keep to your planned mix of assets and rebalance when it drifts. Above all, stay out of the leveraged end of any boom, because borrowed money turns a dip into a disaster.</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>Borrowed money magnifies the fall</figcaption>
+  <div class="sub">An illustration: the same ₹10 lakh of your own money, with and without a loan, when prices fall 30%.</div>
+  <svg viewBox="0 0 860 240" role="img" aria-label="Without a loan, a 30 percent fall turns 10 lakh into 7 lakh. With a 20 lakh loan buying 30 lakh of assets, the same fall leaves 21 lakh of assets against a 20 lakh loan, so only 1 lakh of your money remains">
+  <line x1="20" y1="190" x2="840" y2="190" stroke="var(--grid)"/>
+  <text x="20" y="22" font-size="14" font-weight="600" fill="var(--ink)">No loan</text><text x="450" y="22" font-size="14" font-weight="600" fill="var(--ink)">With a ₹20 L loan</text>
+  <rect x="40" y="145" width="80" height="45" rx="4" fill="var(--series-1)"/><rect x="150" y="158.5" width="80" height="31.5" rx="4" fill="var(--series-1)"/>
+  <rect x="470" y="55" width="80" height="135" rx="4" fill="var(--series-1)"/><rect x="470" y="55" width="80" height="90" rx="4" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+  <rect x="580" y="95.5" width="80" height="94.5" rx="4" fill="var(--series-1)"/><rect x="580" y="95.5" width="80" height="90" rx="4" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+  <g font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="80" y="137">₹10 L</text><text x="190" y="150">₹7 L</text><text x="510" y="47">₹30 L</text><text x="620" y="87">₹21 L</text></g>
+  <g font-size="12.5" fill="var(--ink2)" text-anchor="middle"><text x="80" y="210">before</text><text x="190" y="210">after a 30% fall</text><text x="510" y="210">before</text><text x="620" y="210">after a 30% fall</text></g>
+  <g font-size="13" font-weight="600"><text x="250" y="178" fill="var(--ink)">Lost ₹3 L</text><text x="676" y="130" fill="var(--warm)">Loan still ₹20 L,</text><text x="676" y="148" fill="var(--warm)">your money left: ₹1 L</text></g>
+  <text x="20" y="228" font-size="12" fill="var(--ink3)">Blue: your own money. Outlined: the loan.</text>
+</svg>
+</figure></div>
+<div class="col">
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Be careful when prices rise</b> mainly because others are buying.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Be wary when easy borrowing fuels the rise.</b> Lenders joining in is a late sign.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Do not put in more</b> because a neighbour is making money.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Stick to your planned asset mix</b> and rebalance when it drifts.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Stay out of the leveraged end of any boom.</b> Borrowed money turns a dip into a disaster.</div></div>
+  <div class="callout india"><b class="k">In India</b>Indian examples include small-company and IPO frenzies and real-estate booms; the pattern is the same. Ask what an asset earns for you, such as rent or profit, and not only what it sold for last month.</div>
+  <div class="callout dated">Examples in the book run from 1636 to the early 2000s.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Bubble checklist</h4><ul>
+    <li>You can state your planned asset mix and how far you are from it.</li>
+    <li>You have not borrowed to buy anything whose price is just rising.</li>
+    <li>You can say what each holding earns, apart from its price.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="mpc-panic-stay-calm" data-title="Panic: cash and calm">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">When it turns</div><h2>In a panic, cash and calm matter most</h2></div>
+  <p class="bigidea">In a panic everyone rushes to sell at once. The families who fare best have a cash cushion and no reason to be forced sellers.</p>
+  <p>When the mood turns, lenders stop lending and borrowers who relied on new loans to repay old ones cannot. Everyone tries to sell at once, so prices fall further, and a fall in prices causes more forced selling. It is a chain reaction, and it is driven by the need for cash, not by any change in what the businesses are worth.</p>
+  <p>Most crashes have eventually been followed by recoveries, but the recovery goes to those who could wait. A family with an emergency fund and no loans due at short notice can look at a screen full of red and do nothing. A family without them has to sell, and sells at the worst moment.</p>
+  <p>So prepare when things are calm. Keep the emergency fund, avoid loans that must be repaid on demand, and write down what you will do in a crash before it happens. A plan made in advance is much easier to follow than one invented in fear.</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>Who can wait?</figcaption>
+  <div class="sub">An illustration: the same fall and recovery, two families. One has a cushion and no short-term loans; the other has neither.</div>
+  <svg viewBox="0 0 860 240" role="img" aria-label="Prices fall and then recover. A family with a cash cushion holds through and is still invested at the recovery; a family with no cushion and short-term loans must sell near the bottom and misses it">
+  <path d="M40 40 C 180 36, 280 40, 330 60 S 400 150, 480 158 S 640 100, 810 60" fill="none" stroke="var(--series-1)" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="470" cy="158" r="9" fill="var(--warm)" stroke="var(--paper)" stroke-width="2"/>
+  <text x="456" y="187" font-size="13" font-weight="600" fill="var(--warm)" text-anchor="end">Family B sells here:</text><text x="456" y="204" font-size="12.5" fill="var(--ink2)" text-anchor="end">no cushion, loan due</text>
+  <path d="M470 168 L470 176" stroke="none"/>
+  <path d="M150 38 L790 60" stroke="none"/>
+  <circle cx="800" cy="62" r="9" fill="var(--good)" stroke="var(--paper)" stroke-width="2"/>
+  <text x="790" y="96" font-size="13" font-weight="600" fill="var(--good)" text-anchor="end">Family A is still invested,</text><text x="790" y="113" font-size="12.5" fill="var(--ink2)" text-anchor="end">because a cash cushion kept it out of forced sales</text>
+  <text x="40" y="24" font-size="12" fill="var(--ink3)">price</text><text x="820" y="232" font-size="12" fill="var(--ink3)" text-anchor="end">time</text>
+</svg>
+</figure></div>
+<div class="col">
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Keep an emergency fund</b> so you are never a forced seller.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Avoid loans that must be repaid at short notice.</b> They turn a dip into a forced sale.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Do not sell long-term investments in a panic</b> without a plan.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Keep a written plan</b> for what you will do in a crash.</div></div>
+  <div class="callout india"><b class="k">In India</b>Bank deposits are insured only up to a set limit per depositor per bank; check the current figure and spread large sums.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Panic checklist</h4><ul>
+    <li>You have an emergency fund and no loan that can be called in at short notice.</li>
+    <li>Your crash plan is written and your spouse has read it.</li>
+    <li>You know the deposit-insurance limit and your balances per bank.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="mpc-fraud-history" data-title="Fraud follows booms">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">After the party</div><h2>Frauds follow booms; learn from history</h2></div>
+  <p class="bigidea">After a boom, fraud usually comes to light. Schemes that pay early investors with later investors' money collapse when the new money slows.</p>
+  <p>Booms attract frauds for the same reason they attract crowds: lots of eager money and little checking. A scheme that pays early investors out of the money of later ones looks wonderful for a while. When inflows slow, as they always do, it collapses, and the last to join lose most.</p>
+  <p>The book's deeper point is that human behaviour hardly changes, so the best defence is knowing the history. The names and the technology are new each time; the promises are the same: unusual returns, little risk, a deadline and a stranger or a message who found you first.</p>
+  <p>Check who you are dealing with and how the money is truly earned. If a product promises returns well above ordinary ones, the extra return is the price of a risk you cannot see. Keep any single scheme small, whatever it promises, so that a mistake can never become a catastrophe.</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>Why such schemes end</figcaption>
+  <div class="sub">An illustration: new money slows while the payouts promised keep rising.</div>
+  <svg viewBox="0 0 860 230" role="img" aria-label="New money coming into a scheme first grows then slows, while the payouts it promised keep rising, until payouts exceed new money and the scheme collapses">
+  <line x1="60" y1="190" x2="640" y2="190" stroke="var(--grid)"/><rect x="80" y="134" width="52" height="56" rx="5" fill="var(--series-1)" opacity=".75"/><text x="106" y="208" font-size="12" fill="var(--ink3)" text-anchor="middle">1</text><rect x="172" y="92" width="52" height="98" rx="5" fill="var(--series-1)" opacity=".75"/><text x="198" y="208" font-size="12" fill="var(--ink3)" text-anchor="middle">2</text><rect x="264" y="50" width="52" height="140" rx="5" fill="var(--series-1)" opacity=".75"/><text x="290" y="208" font-size="12" fill="var(--ink3)" text-anchor="middle">3</text><rect x="356" y="64.00000000000001" width="52" height="125.99999999999999" rx="5" fill="var(--series-1)" opacity=".75"/><text x="382" y="208" font-size="12" fill="var(--ink3)" text-anchor="middle">4</text><rect x="448" y="106" width="52" height="84" rx="5" fill="var(--series-1)" opacity=".75"/><text x="474" y="208" font-size="12" fill="var(--ink3)" text-anchor="middle">5</text><rect x="540" y="148" width="52" height="42" rx="5" fill="var(--series-1)" opacity=".75"/><text x="566" y="208" font-size="12" fill="var(--ink3)" text-anchor="middle">6</text><path d="M106 162L198 141L290 113L382 85L474 57L566 29" fill="none" stroke="var(--warm)" stroke-width="3"/><circle cx="106" cy="162" r="4.5" fill="var(--warm)"/><circle cx="198" cy="141" r="4.5" fill="var(--warm)"/><circle cx="290" cy="113" r="4.5" fill="var(--warm)"/><circle cx="382" cy="85" r="4.5" fill="var(--warm)"/><circle cx="474" cy="57" r="4.5" fill="var(--warm)"/><circle cx="566" cy="29" r="4.5" fill="var(--warm)"/><circle cx="474" cy="57" r="11" fill="none" stroke="var(--warm)" stroke-width="2"/>
+  <text x="60" y="226" font-size="12" fill="var(--ink3)">months, in order</text>
+  <rect x="670" y="38" width="12" height="12" rx="3" fill="var(--series-1)" opacity=".75"/><text x="690" y="49" font-size="13" fill="var(--ink2)">New money coming in</text>
+  <rect x="670" y="64" width="12" height="3" fill="var(--warm)"/><text x="690" y="70" font-size="13" fill="var(--ink2)">Payouts promised</text>
+  <g font-size="13" font-weight="600" fill="var(--warm)"><text x="670" y="110">When payouts pass</text><text x="670" y="128">new money, it ends.</text></g>
+  <text x="670" y="156" font-size="12.5" fill="var(--ink2)">Early investors look</text><text x="670" y="173" font-size="12.5" fill="var(--ink2)">wonderfully paid until then.</text>
+</svg>
+</figure></div>
+<div class="col">
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico w">!</div><div><b>Be wary of promised returns</b> well above ordinary products.</div></div>
+  <div class="rule"><div class="ico">1</div><div><b>Check that anyone offering advice or a scheme is registered.</b> A registration number is easy to verify.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Never invest because of a message, a stranger or a deadline.</b> Real opportunities survive a week of checking.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Keep your total in any single scheme small.</b> Assume you may be wrong.</div></div>
+  <div class="callout india"><b class="k">In India</b>Check any adviser or scheme on the regulator's website, and use a SEBI-registered investment adviser for advice. Report frauds to the cyber crime portal and to your bank quickly, because speed matters.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Fraud checklist</h4><ul>
+    <li>You have checked the registration of everyone who has advised you.</li>
+    <li>You have no money in anything that promises returns well above ordinary products.</li>
+    <li>You know whom to call at the bank and the cyber crime helpline if something goes wrong.</li>
+  </ul></div>
+</div>
+</section>
+
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">History will not tell you the date, but it tells you what to prepare. Four things to do this week.</p>
+  <ol class="steps">
+    <li><b>Check for borrowed investing.</b> List any loan used to buy shares, property or anything bought mainly for the price rise.</li>
+    <li><b>Confirm your cushion.</b> Find your emergency fund total and check it covers several months of costs plus EMIs.</li>
+    <li><b>Write your crash plan.</b> Three lines: what you will do, what you will not do and who you will talk to first.</li>
+    <li><b>Verify one adviser or scheme.</b> Look up its registration on the regulator's website; drop anything you cannot verify.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>I have no loan used to buy a rising asset.</li>
+    <li>My crash plan is written.</li>
+    <li>I verified one registration.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer>
+  <p>An unofficial reading companion to <i>Manias, Panics, and Crashes</i> by Charles P. Kindleberger (1978), written for the Roots app in our own words; it contains no text from the book. The book's examples run from 1636 to the early 2000s. Illustrations are not real data. No fund, company or product is named or recommended. This is general education, not personal financial advice; for specific decisions talk to a SEBI-registered investment adviser.</p>
+</footer>
+</main>
+</div>
+
+<script src="guide-kit.js"></script>
+</body>
+</html>
