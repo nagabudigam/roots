@@ -765,6 +765,116 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
       return JSON.stringify({ok,why:[/already past 60, so what is left/.test(t1),/Past 60/.test(t2),!/after 45/.test(t2),/Annapoorna’s employer/.test(t3),/None yet|No pension or SCSS yet/.test(t4)].join()})`);
   }
   /* ---- p3-draw end ---- */
+  /* p3-life: Wave 3 life (Year by year, if an earner cannot work, keep or close a policy, rent or own, things that apply to us).
+     Each owner function on the sample, the empty family and one edge case; views render and leave state as it was. */
+  {
+    const END = `const a=state.members[0].id; const endow={id:'tE',owner:a,type:'endow',name:'Endowment plan',cover:5e5,premium:50000,lf:{from:2018,term:20,surr:2.6e5,mat:9e5,pu:3.6e5}};`;
+    const near = (x, w, t = 1) => `Math.abs((${x})-(${w}))<=${t}`;
+    await check('p3-life: lifeYears(): sample, 57 years to 2083, 2027 row and 2053 savings, money lasts, state untouched', `${S}${sane}
+      const before=JSON.stringify(state), Y=lifeYears(), r=Y.rows[0], r53=Y.rows.find(x=>x.y===2053);
+      const ok=Y.K===57&&Y.Ry===2053&&r.y===2027&&r.pay+r.cut===4236000&&r.other===27000&&r.living===1536000&&r.emi===540000&&r.inv===1056000&&r.left===1131000&&Y.out==null&&Y.end.y===2083&&${near('r53.savings/1e7', 26.6, 0.1)}&&Y.rows.every(x=>x.moneyIn>=0)&&JSON.stringify(state)===before&&!walk({rows:Y.rows.map(x=>[x.moneyIn,x.living,x.emi,x.inv,x.left,x.savings]),end:Y.end});
+      return JSON.stringify({ok,why:'2027 in '+fmt(r.moneyIn)+', left '+fmt(r.left)+'; 2053 savings '+fmt(r53.savings)+'; 2083 '+fmt(Y.end.sav)})`);
+    await check('p3-life: lifeYears(): a ₹6 L repair is paid from that year’s left over, a ₹50 L one also from savings, an invested ₹3 L bonus raises them, "count it as saved" raises them; today\'s prices are smaller', `${S}
+      const base=lifeYears().rows.find(x=>x.y===2040).savings;
+      state.lifeEvents=[{id:'e2',name:'House repair',kind:'out',amt:6e5,year:2035}]; const out=lifeYears(), o40=out.rows.find(x=>x.y===2040).savings, r35=out.rows.find(x=>x.y===2035);
+      state.lifeEvents=[{id:'e3',name:'Big repair',kind:'out',amt:50e5,year:2035}]; const big=lifeYears().rows.find(x=>x.y===2040).savings;
+      state.lifeEvents=[{id:'e1',name:'Bonus',kind:'in',amt:3e5,year:2027,invest:true}]; const inn=lifeYears().rows.find(x=>x.y===2040).savings;
+      state.lifeEvents=[]; const sv=lifeYears({saved:true}).rows.find(x=>x.y===2040).savings;
+      const Y=lifeYears(), real=Y.end.real<Y.end.sav;
+      const ok=Math.abs(o40-base)<1&&big<base&&inn>base&&sv>base&&r35.osum>6e5&&r35.tags.some(t=>/House repair/.test(t.t||t))&&real;
+      return JSON.stringify({ok,why:'2040: '+fmt(base)+' · repair '+fmt(o40)+' · big '+fmt(big)+' · bonus '+fmt(inn)+' · saved '+fmt(sv)})`);
+    await check('p3-life: lifeYears() and the view on an empty family: nothing to show, a way in', `state=defaults(); state.sample=false; tab='needs'; sub.needs='years'; render();
+      const page=document.querySelector('#main').innerText, ok=lifeYears()===null&&/Add the people in your family/.test(page)&&!/NaN|undefined/.test(page);
+      return JSON.stringify({ok})`);
+    await check('p3-life: cannotWork(): You ₹65,750 short (₹15,750 must-only), 12/50 months; Spouse ₹10,750, 74 months; aims ₹1.2 Cr/₹75 L; serious illness about ₹72 L/₹45 L', `${S}
+      const C=cannotWork(), y=C[0], s=C[1];
+      const ok=C.length===2&&y.gap===65750&&y.gapMust===15750&&y.lasts===12&&y.lastsMust===50&&s.gap===10750&&s.gapMust===-59250&&s.lasts===74&&y.aim===12e6&&s.aim===75e5&&y.ci.about===72e5&&s.ci.about===45e5;
+      return JSON.stringify({ok,why:'You '+fmt(y.gap)+' short, lasts '+y.lasts+'; Spouse '+fmt(s.gap)+', lasts '+s.lasts})`);
+    await check('p3-life: cannotWork(): empty family gives no earners and the old accident card; one earner has nothing still coming in', `state=defaults(); state.sample=false; const e=cannotWork(); tab='data'; sub.data='cover'; POL.tab='other'; render(); const pg=document.querySelector('#main').innerText;
+      state=sample(); state.members[1].income=0; const one=cannotWork();
+      const ok=(!e||!e.length)&&/ACCIDENT COVER|Accident cover/.test(pg)&&!/If an earner cannot work/.test(pg)&&one.length===1&&one[0].still<3000&&one[0].gap>65750;
+      return JSON.stringify({ok,why:'empty '+JSON.stringify(e)+'; one earner: still '+fmt(one[0].still)+', short '+fmt(one[0].gap)})`);
+    await check('p3-life: polCheck(): made-up endowment: keep 0.56%, paid-up 2.75%, since −1%; by 2038 FD ₹12.5 L / ₹11.7 L, index funds ₹18.7 L / ₹14.8 L', `${S}${END}
+      const P=polCheck(endow);
+      const ok=P.ready&&${near('P.keepIrr*100', 0.56, 0.01)}&&${near('P.puIrr*100', 2.75, 0.01)}&&${near('P.sinceIrr*100', -1.01, 0.02)}&&${near('P.closeFd', 1245990, 5)}&&${near('P.puFd', 1166477, 5)}&&${near('P.closeEq', 1866236, 5)}&&${near('P.puEq', 1479744, 5)}&&P.lifeGap===6e6;
+      return JSON.stringify({ok,why:'keep '+(P.keepIrr*100).toFixed(2)+'%, close in FD '+fmt(P.closeFd)})`);
+    await check('p3-life: polCheck(): no figures typed means not ready; an ended policy says so; the panel draws on the Life tab', `${S}${END}
+      const bare=polCheck(Object.assign({},endow,{lf:{}})), old=polCheck(Object.assign({},endow,{lf:{from:2000,term:10,surr:1,mat:2}}));
+      state.policies.push(endow); lfPolOpen='tE'; tab='data'; sub.data='cover'; POL.tab='life'; render(); const pg=document.querySelector('#main').innerText; lfPolOpen=null;
+      const ok=!bare.ready&&!old.ready&&/Keep paying, make it paid-up, or close it\\?/.test(pg)&&/as of FY 2026-27/.test(pg)&&!/NaN|undefined|Infinity/.test(pg);
+      return JSON.stringify({ok})`);
+    await check('p3-life: homeCheck(): ₹1.2 Cr flat in 2030, ₹35,000 rent: cash ₹32.4 L, EMI ₹83,311, 39% of take-home, flat ₹3.85 Cr vs renting ₹4.13 Cr, break-even 9.5%', `${S}
+      state.lfHome={price:1.2e7,year:2030,rent:35000}; const H=homeCheck(), before=JSON.stringify(state);
+      tab='data'; sub.data='prop'; lfHomeFull=true; render(); const pg=document.querySelector('#main').innerText; lfHomeFull=false;
+      const ok=H.cash===3.24e6&&Math.round(H.emi)===83311&&Math.round(H.pctNow*100)===39&&${near('H.flat/1e7', 3.85, 0.01)}&&${near('H.rent0.after/1e7', 4.13, 0.01)}&&${near('H.even*100', 9.5, 0.1)}&&H.pass===2048&&!H.ready&&/Rent, and invest the difference/.test(pg)&&JSON.stringify(state)===before;
+      return JSON.stringify({ok,why:'own '+fmt(H.flat)+', rent '+fmt(H.rent0.after)})`);
+    await check('p3-life: homeCheck(): nothing to check without a price and rent; an old saved file without the new fields still draws every life page', `state=defaults(); state.sample=false; const e=homeCheck();
+      const o=sample(); for(const k of ['lifeEvents','applies','lfHome']) delete o[k]; state=hydrate(JSON.parse(JSON.stringify(o))); let bad=[];
+      for(const [t,s,extra] of [['needs','years'],['data','cover','other'],['data','cover','life'],['data','prop'],['guide','apply']]){ tab=t; sub[t]=s; if(extra) POL.tab=extra; render(); const tx=document.querySelector('#main').innerText; if(/NaN|undefined|Infinity|\\[object/.test(tx)) bad.push(s+(extra||'')) }
+      const ok=e===null&&homeCheck()===null&&!bad.length;
+      return JSON.stringify({ok,why:bad.join(',')})`);
+    await check('p3-life: careFund() and appliesTo(): one income ₹11.4 L → ₹15.7 L, life ₹1.6 Cr → ₹2.45 Cr; break ₹1.95 L; care for life ₹4.91 Cr by 2053 (₹15,293 a month); Mother ₹66.1 L in 2037', `${S}
+      const c=state.members.find(m=>m.rel==='child').id, p=state.members.find(m=>m.rel==='parent').id;
+      state.applies={sn:{[c]:{on:true,mo:25000,until:85}},care:{[p]:{mo:20000,at:75,yrs:15}}}; const A=appliesTo(), sn=A.sn[0], cr=A.care[0], f=careFund({mo:25000,start:2053,years:53});
+      const ok=!A.one.on&&A.one.efFrom===1144000&&A.one.efTo===1573000&&A.one.lifeFrom===16e6&&A.one.lifeTo===245e5&&A.one.month===10750&&Math.round(A.brk.cost)===194940&&A.brk.proj<A.brk.proj0
+        &&sn.start===2053&&${near('sn.f.corpus', 49113509, 5)}&&Math.round(sn.f.monthly)===15293&&${near('f.corpus', 49113509, 5)}&&cr.start===2037&&${near('cr.f.corpus', 6613793, 5)}&&sn.aimTo>sn.aim;
+      return JSON.stringify({ok,why:'care fund '+fmt(sn.f.corpus)+', Mother '+fmt(cr.f.corpus)})`);
+    await check('p3-life: appliesTo(): empty family gives nothing; one earner switches One income on by itself; Add it to Goals adds one goal', `state=defaults(); state.sample=false; const e=appliesTo();
+      state=sample(); state.members[1].income=0; const A=appliesTo(); const c=state.members.find(m=>m.rel==='child').id; state.applies={sn:{[c]:{on:true,mo:25000,until:85}}};
+      const g0=state.goals.length; tab='guide'; sub.guide='apply'; render(); const b=document.querySelector('[data-act=lfGoal]'); if(b) b.click(); const g1=state.goals.length, added=state.goals.find(g=>g.lf==='sn:'+c);
+      const ok=e===null&&A.one.on&&A.one.auto&&!!b&&g1===g0+1&&!!added;
+      return JSON.stringify({ok,why:'goals '+g0+' → '+g1})`);
+    await check('p3-life: the copy names no fund, insurer or bank and never says buy, sell, best or recommended', `${S}${END}
+      state.policies.push(endow); state.lfHome={price:1.2e7,year:2030,rent:35000}; lfPolOpen='tE'; lfHomeFull=true; let all='';
+      for(const [t,s,extra] of [['needs','years'],['data','cover','other'],['data','cover','life'],['data','prop'],['guide','apply']]){ tab=t; sub[t]=s; if(extra) POL.tab=extra; render(); all+=[...document.querySelectorAll('.lf-yy,.lf-insh,.lf-pol,.lf-home,.lf-apc')].map(e=>e.innerText).join(' ') }
+      lfPolOpen=null; lfHomeFull=false;
+      const hit=(all.match(/\\b(buy|sell|best|recommended|LIC|HDFC|SBI|ICICI|Nifty|Sensex)\\b/gi)||[]), adv=(all.match(/adviser/gi)||[]).length===(all.match(/SEBI-registered investment adviser/gi)||[]).length;
+      const ok=all.length>2000&&!hit.length&&adv;
+      return JSON.stringify({ok,why:hit.join(',')})`);
+    /* review fixes */
+    const RET = `const s=defaults();s.sample=false;const a='rA',b='rB';
+      s.members=[{id:a,name:'Suresh',rel:'self',birth:YEAR-67,retire:60,risk:'conservative',income:0},{id:b,name:'Meena',rel:'spouse',birth:YEAR-63,retire:58,risk:'conservative',income:0}];
+      const h=(owner,cls,name,value)=>({id:uid(),owner,cls,name,value,monthly:0,stepup:null,ret:null,asOf:Date.now()});
+      s.holdings=[h(a,'fd','Bank deposits',80*LAKH),h(b,'eqmf','Equity funds',45*LAKH),h(a,'cash','Savings account',8*LAKH)];
+      s.incomes=[{id:uid(),owner:a,type:'pension',name:'Pension',amount:42000,freq:'m'}];
+      s.expenses=[{id:uid(),name:'Household',amount:45000,kind:'essential',owner:''},{id:uid(),name:'Medicines',amount:12000,kind:'essential',owner:''},{id:uid(),name:'Travel',amount:15000,kind:'lifestyle',owner:''}];
+      s.policies=[{id:'rEnd',owner:a,type:'endow',name:'Old endowment',cover:3*LAKH,premium:25000,lfFrom:2006,lfTerm:21,lfSurr:5.8*LAKH,lfMat:7.2*LAKH,lfPu:6.1*LAKH}];
+      s.goals=[{id:uid(),owner:'',name:'Gift for grandchild',today:5*LAKH,year:YEAR+3,infl:6}]; state=s;`;
+    await check('p3-life: a retired couple: no "every year till", a "paid from savings since retiring" tile, savings said to fall, the years not covered named in the fold; names keep their capitals', `${RET}
+      state.lifeEvents=[{id:'r1',name:'Knee surgery Mumbai',kind:'out',amt:4e5,year:YEAR+2}]; const Y=lifeYears(); lfOpenR=new Set(); tab='flow'; sub.flow='years'; render(); const pg=document.querySelector('#main').innerText, tl=document.querySelector('.lf-tiles').innerText;
+      const ok=Y.working===0&&/Paid from savings since retiring/.test(tl)&&!/Every year till/i.test(tl)&&!/never dip/.test(tl)&&/fall from/.test(tl)&&(!Y.gapYears.length||/not covered/.test(pg))&&/Knee surgery Mumbai/.test(pg)&&!/knee surgery/.test(pg)&&!/NaN|undefined|Infinity/.test(pg);
+      return JSON.stringify({ok,why:tl.replace(/\\s+/g,' ').slice(0,300)+' gaps '+Y.gapYears.length})`);
+    await check('p3-life: Year by year lives in Income & spending; the old Goals route lands there; the pay can be split by person', `${S}
+      tab='needs'; sub.needs='years'; render(); const at=tab+'/'+sub.flow, pg=document.querySelector('#main').innerText, pills=[...document.querySelectorAll('#main .subnav button,#main [role=tab]')].map(b=>b.innerText).join('|');
+      lfSplit=true; render(); const sp=document.querySelector('.lf-t tbody').innerText; lfSplit=false;
+      const ok=at==='flow/years'&&/Your money, year by year/.test(pg)&&/your pay/i.test(sp)&&!SH_SUBS.plan.some(x=>x[1]==='years')&&SH_SUBS.flow.some(x=>x[1]==='years');
+      return JSON.stringify({ok,why:at+' '+pills})`);
+    await check('p3-life: polCheck(): paid-up life cover is cover × years paid ÷ years in all (₹3 L × 20/21), not the maturity value; the form fields and an older x.lf both work', `${RET}
+      const P=polCheck(state.policies[0]), old=polCheck({id:'o',owner:'rA',type:'endow',cover:3e5,premium:25000,lf:{from:2006,term:21,surr:5.8e5,mat:7.2e5,pu:6.1e5}});
+      const f=formFields('policies',state.policies[0]).map(x=>x[0]), f2=formFields('policies',{type:'term'}).map(x=>x[0]);
+      const ok=P.ready&&Math.round(P.puCover)===Math.round(3e5*(YEAR-2006)/21)&&old.ready&&Math.round(old.keepIrr*1e4)===Math.round(P.keepIrr*1e4)&&['lfFrom','lfTerm','lfSurr','lfMat','lfPu'].every(k=>f.includes(k))&&!f2.includes('lfSurr');
+      return JSON.stringify({ok,why:'paid-up cover '+fmt(P.puCover)})`);
+    await check('p3-life: homeCheck(): "Save the cash as a goal" makes the pot: no "No pot", the goal is not a same-year claim on itself, Goals links back', `${S}
+      state.lfHome={price:1.2e7,year:2030,rent:35000}; const h0=homeCheck(); tab='data'; sub.data='prop'; lfHomeFull=true; render(); document.querySelector('[data-act=lfHomeGoal]').click();
+      const H=homeCheck(), box=document.querySelector('.lf-box').innerText; tab='needs'; sub.needs='goals'; render(); const lk=document.querySelector('[data-lfhomego]');
+      const ok=!h0.potReady&&H.potReady&&!!H.own&&!H.same.some(x=>x.g.lf==='home')&&!/No pot/.test(box)&&/Pot/.test(box)&&!!lk; lfHomeFull=false;
+      return JSON.stringify({ok,why:box.replace(/\\s+/g,' ').slice(0,200)})`);
+    await check('p3-life: Things that apply to us change Roots\' rules: One income on adds months and raises the top earner\'s life aim; a parent\'s care off takes a month away; care for life asks for a guardian at any age', `${S}
+      const m0=emergency().months, l0=protection().life.find(x=>x.earning).need, A0=appliesTo();
+      state.applies={one:'on'}; const m1=emergency().months, l1=protection().life.find(x=>x.m.id===A0.one.hi.id).need, A1=appliesTo(); tab='guide'; sub.guide='apply'; render(); const pg=document.querySelector('#main').innerText;
+      const p=state.members.find(m=>m.rel==='parent').id, c=state.members.find(m=>m.rel==='child'); state.applies={care:{[p]:{on:false}}}; const m2=emergency().months;
+      c.birth=YEAR-30; state.applies={}; const k0=ffMinors().includes(c); state.applies={sn:{[c.id]:{on:true}}}; const k1=ffMinors().includes(c);
+      const ok=m1===A0.one.mTo&&m1>m0&&l1===A0.one.lifeTo&&l1>l0&&A1.one.mFrom===m0&&/On: you said/.test(pg)&&m2===m0-1&&!k0&&k1;
+      return JSON.stringify({ok,why:'months '+m0+' → '+m1+', parent off '+m2+'; life '+fmt(l0)+' → '+fmt(l1)})`);
+    await check('p3-life: Check-up shows "If an earner cannot work" as a side row; Decode it and Investments open the keep, pause or close check; the empty family\'s apply page has Open People', `${S}
+      state.holdings.push({id:'hI',owner:state.members[0].id,cls:'ins',name:'Money-back plan',value:1.8e5,monthly:2000,stepup:null,ret:null});
+      tab='sugg'; sub.sugg='check'; render(); const ck=document.querySelector('#main').innerText, row=!!document.querySelector('.lf-ckr'), dec=bkAll().find(x=>x.id==='termonly');
+      tab='data'; sub.data='assets'; render(); const b=document.querySelector('[data-lfpolgo="hI"]'); if(b) b.click(); const went=tab==='data'&&sub.data==='cover'&&lfPolOpen==='hI'&&!!document.querySelector('.lf-pol'); lfPolOpen=null;
+      state=defaults(); state.sample=false; tab='guide'; sub.guide='apply'; render(); const em=!!document.querySelector('#main .lf-empty [data-sub=people]');
+      const ok=row&&/If an earner cannot work/.test(ck)&&dec&&dec.go&&dec.go.fg==='lfpol'&&!!b&&went&&em;
+      return JSON.stringify({ok,why:'row '+row+', decode '+(dec&&JSON.stringify(dec.go))+', button '+!!b+', went '+went+', empty '+em})`);
+  }
+  /* ---- p3-life end ---- */
   /* ---- p3-handoffs: H1-A briefs, H2-A the family pack, H3-B + L13-A the locked read-only copy ---- */
   await check('p3-handoffs: hoEvents: sample has "No Will noted · Child is 5" for a lawyer; empty family none; business and an old Will are noticed', `${S}
     const e=hoEvents(), will=e.find(x=>x.k==='will'); state=defaults(); const e0=hoEvents();
