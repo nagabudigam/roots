@@ -4568,6 +4568,49 @@ body.b3-calm .nw-up.dn{background:var(--surface2);color:var(--text)}
 .in-goto .ic{flex:none}
 .in-bad p{margin:0;font-size:13.5px}
 @media (max-width:640px){.in-need{grid-template-columns:24px 1fr}.in-ob{grid-column:2;justify-content:flex-start}.in-t{font-size:13px}.in-t td{padding:7px 5px}.in-h{margin-right:30px}.in-kpi b{font-size:18px}}
+/* p3-ui-family css: Family (People, Wills & nominees, Family file), Learn and Settings. Scoped to these pages and the Settings panel. */
+/* India rules: the Edit link sits at the top of its row like the other cells (the 44px link box centred it); the count line breaks between items, never after a dot */
+@media (min-width:761px){#setp .rl-t td.e .lnk{min-height:0;padding:0 2px;line-height:1.4;vertical-align:top}}
+#setp .rl-cnt .rl-cn{white-space:nowrap}
+/* India rules, narrow: filters in a 2-column grid (no half-empty second row), the rules-file preview stacked, the open row tinted as one block */
+@media (max-width:760px){
+  #setp .rl-strip .seg{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:2px}
+  #setp .rl-strip .seg button{white-space:nowrap;text-align:center}
+  #setp .rl-strip .seg button:last-child:nth-child(odd){grid-column:1/-1}
+  #setp .rl-cnt{text-align:left;min-width:0}
+  #setp .rl-t tr.rl-r.on{background:color-mix(in srgb,var(--accent) 5%,transparent)} #setp .rl-t tr.rl-r.on td{background:none}
+}
+@media (max-width:600px){
+  #setp .rl-dtw{max-height:none;overflow:visible} /* no box that scrolls inside the scrolling panel */
+  #setp .rl-dt thead{display:none}
+  #setp .rl-dt tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--border)}
+  #setp .rl-dt td{border:0;padding:0}
+  #setp .rl-dt td:first-child,#setp .rl-dt td:nth-child(4){grid-column:1/-1}
+  #setp .rl-dt td:nth-child(n+2)::before{display:block;font-size:11.5px;font-weight:600;color:var(--text3)}
+  #setp .rl-dt td:nth-child(2)::before{content:'Now'} #setp .rl-dt td:nth-child(3)::before{content:'In the file'} #setp .rl-dt td:nth-child(4)::before{content:'Valid from'}
+}
+/* Settings tabs, narrow: two even rows of three, labels on one line (they wrapped unevenly into 1–2 lines) */
+@media (max-width:520px){
+  #setp .st-tb{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px 8px 8px}
+  #setp .st-tb button{min-width:0;white-space:nowrap;font-size:11.5px}
+  #setp .st-tb button span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+}
+/* Family › People, narrow: "Net worth by person" stacks each owner (the table was cut off at the right) */
+@media (max-width:600px){
+  .hd-people .yp-tw{overflow:visible}
+  .hd-pt thead{display:none}
+  .hd-pt,.hd-pt tbody,.hd-pt tfoot{display:block;width:100%}
+  .hd-pt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--border)}
+  .hd-pt td{display:block;border:0!important;padding:0!important;text-align:left!important}
+  .hd-pt td:first-child{grid-column:1/-1;margin-bottom:4px}
+  .hd-pt td.r::before{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text3)}
+  .hd-pt td.r:nth-child(2)::before{content:'Owns'} .hd-pt td.r:nth-child(3)::before{content:'Owes'} .hd-pt td.r:nth-child(4)::before{content:'Net worth'}
+  .hd-pt tfoot tr{border-bottom:0;border-top:1px solid var(--axis)}
+}
+/* Family pages, narrow: a folded row's figure wraps instead of ending in "…" */
+@media (max-width:600px){body[data-view="guide"] #main .fold .ft>span{white-space:normal;overflow:visible;text-overflow:clip}}
+/* Learn: the book name above each note had 2.5:1 contrast (teal on white) */
+body[data-view="learn"] .ln-bk{color:color-mix(in srgb,var(--s3) 58%,var(--text))}
 </style>
 </head>
 <body>
@@ -6915,7 +6958,7 @@ function stRemind(){
   const on=!state.remindOff, o=state.remindOff; state.remindOff=false; let n=0; try{n=shellReminders().length}catch(e){} state.remindOff=o;
   return stCard('Reminders',`<p class="sub">Roots shows a Mac notification 7 days, 3 days and 1 day before, and on the day, when an insurance policy renews, a fixed deposit matures or a loan ends. A notification shows only the name and the day, never an amount. The Dock icon shows how many are due in the next 7 days.</p>
     <label class="st-tog"><input type="checkbox" data-sact="remind"${on?' checked':''}><span>Show reminders</span></label>
-    <p class="hint" style="margin:10px 0 0">${on?(n?`${n} date${n===1?' is':'s are'} coming up in the next year.`:'No dates are coming up yet. Add the renewal date to a policy, or the end date to a loan or deposit.'):'Off. Roots shows no notifications and no number on the Dock icon.'} To change a date, open the policy in Insurance, or the deposit or loan in Money.</p>`);
+    <p class="hint" style="margin:10px 0 0">${on?(n?`${n} date${n===1?' is':'s are'} coming up in the next year.`:'No dates are coming up yet. Add the renewal date to a policy, or the end date to a loan or deposit.'):'Off. Roots shows no notifications and no number on the Dock icon.'} To change a date, open the policy in Insurance, the deposit in Investments, or the loan in Loans.</p>`);
 }
 function stBody(k){
   if(k==='general') return themeCard()||stCard('Appearance','<p class="sub" style="margin:0">Roots follows the light or dark setting of this Mac.</p>');
@@ -9501,7 +9544,7 @@ function lnCellsHTML(){
   const books=lnBooks(); if(!books.length) return v0.apply(this,arguments);
   const g=lnS.bk&&LN_GUIDES[lnS.bk], n=lnTopics().length;
   return `<div class="card ln-intro lnc-intro"><div class="lnc-top"><div class="seg" role="radiogroup" aria-label="Which book">${[['','Both books'],...books.map(b=>[b.id,b.title])].map(([k,l])=>`<button role="radio" aria-checked="${lnS.bk===k}" class="${lnS.bk===k?'on':''}" data-lnbk="${esc(k)}" aria-label="${esc(l)}">${esc(l).replace(/^Let&#39;s Talk /,'<span class="lnbk-p">Let&#39;s Talk </span>')}</button>`).join('')}</div><span class="hint">${n} short notes, sorted by your money box</span>${g?`<a class="btn sm" href="${g}" target="_blank">${ic('guide')}Illustrated guide</a>`:''}</div>
-    <input class="ln-q" type="search" placeholder="Search both books, e.g. term plan, SIP, index fund" aria-label="Search the notes" value="${esc(lnQ.q)}" data-learn-q></div>
+    <input class="ln-q" type="search" placeholder="Search, e.g. term plan or SIP" aria-label="Search the notes in both books" value="${esc(lnQ.q)}" data-learn-q></div>
     <div id="lnList">${lnList()}</div>
     <p class="ln-src">Roots’ own short notes on the ideas in the books, not the books themselves. General education, not personal advice. Figures are from the books’ editions (${books.map(x=>x.year).join(' and ')}); tax rules in particular have changed since. For specific products, tax or legal questions, talk to a SEBI-registered investment adviser or a CA.</p>`}}
 function lnOpenTopic(id){const t=kbTopics().find(x=>x.id===id); if(!t) return; if(typeof stg!=='undefined'&&stg.open) stClose(); if(typeof ask!=='undefined'&&ask.open) askAct('askClose');
@@ -10715,7 +10758,7 @@ function fuFile(){
   for(const c of [...m.children]){
     if(!c.classList||!c.classList.contains('card')||c.classList.contains('ff-hero')) continue;
     if(c.id==='ffWills'){const p=document.createElement('p'); p.className='callout fu-link noprint'; p.id='ffWills';
-      p.innerHTML=`${ic('file')}<span>Wills, guardians and nominees have their own tab: <b>${esc(ffWillTag()[0])}</b>. <a href="#" data-tab="guide" data-sub="wills">Open Wills &amp; nominees ›</a></span>`;
+      p.innerHTML=`${ic('file')}<span>Wills, guardians and nominees have their own tab: <b>${esc(p3fWillWords())}</b>. <a href="#" data-tab="guide" data-sub="wills">Open Wills &amp; nominees ›</a></span>`;
       c.replaceWith(p); continue}
     const h=c.querySelector('h2'), t=h?h.textContent.replace(/\s+/g,' ').trim():'', S=fuFileSpec(c,t,fuOwnCard(c,t)?own++:ds.length);
     ds.push(fuFoldEl(c,S.k,S.t===t?esc(t):S.t,S.f||'',S.s||'',{icon:S.i}));
@@ -14699,9 +14742,9 @@ function rlForm(R){
 function rlPrompts(Q,BD){
   let h='';
   if(Q) h+=rlUi.q?rlQForm(Q):`<div class="rl-due" role="status">${ic('calendar')}<div><b>A new quarter started on ${rlDay(Q.q.s)}.</b> Small-savings rates for ${Q.q.label} are due: check them. Until you do, Roots keeps using the ${esc(Q.was||'last')} rates and marks them “may be out of date”.
-    <p class="rl-btns"><button type="button" class="btn sm primary" data-act="rlQ">Type the new rates</button><button type="button" class="btn sm" data-act="rlPick">Open a rules file…</button></p></div></div>`;
+    <p class="rl-btns"><button type="button" class="btn sm${rlUi.file?'':' primary'}" data-act="rlQ">Type the new rates</button><button type="button" class="btn sm" data-act="rlPick">Open a rules file…</button></p></div></div>`;
   if(BD) h+=`<div class="rl-due" role="status">${ic('calendar')}<div><b>${BD.feb?`Budget ${BD.yr} was on 1 Feb.`:`The new financial year, ${rlFY(BD.lb)}, started on 1 Apr.`}</b> ${BD.rows.length===1?'1 tax rule here was':BD.rows.length+' tax rules here were'} last checked before it: check them with a CA. A new rule may be announced and not yet in force; Roots stores it as “proposed” and keeps using the rule in force.
-    <p class="rl-btns"><button type="button" class="btn sm primary" data-act="rlF" data-f="due">Show the ${BD.rows.length===1?'rule':BD.rows.length+' rules'}</button><button type="button" class="btn sm" data-act="rlPick">Open a rules file…</button><button type="button" class="btn sm" data-act="rlBOk">We checked them with a CA</button></p></div></div>`;
+    <p class="rl-btns"><button type="button" class="btn sm${Q||rlUi.file?'':' primary'}" data-act="rlF" data-f="due">Show the ${BD.rows.length===1?'rule':BD.rows.length+' rules'}</button><button type="button" class="btn sm" data-act="rlPick">Open a rules file…</button><button type="button" class="btn sm" data-act="rlBOk">We checked them with a CA</button></p></div></div>`;
   return h;
 }
 function rlQForm(Q){
@@ -14729,7 +14772,7 @@ function rlView(){
   const F=[['all','All',S.n],['check','To check',S.toCheck],['notin','Not in force',S.approved+S.proposed+S.soon],['mine','Edited by you',S.mine],...(dueN?[['due','Due for a check',dueN]]:[])];
   if(!F.some(f=>f[0]===rlUi.f)) rlUi.f='all';
   const pick=R=>rlUi.f==='all'||(rlUi.f==='check'&&R.status==='to check')||(rlUi.f==='notin'&&['approved','proposed','soon'].includes(R.status))||(rlUi.f==='mine'&&R.edited)||(rlUi.f==='due'&&!!rlDueOf(R,Q,BD));
-  const cnt=[`${S.inForce} in force`,S.approved?`${S.approved} approved, not yet notified`:'',S.proposed?`${S.proposed} proposed`:'',S.soon?`${S.soon} not yet in force`:'',unset?`${unset} not set`:'',S.verified?`<span class="rl-vf">✓ ${S.verified} checked against the regulator</span>`:''].filter(Boolean).join(' · ');
+  const cnt=[`${S.inForce} in force`,S.approved?`${S.approved} approved, not yet notified`:'',S.proposed?`${S.proposed} proposed`:'',S.soon?`${S.soon} not yet in force`:'',unset?`${unset} not set`:'',S.verified?`<span class="rl-vf">✓ ${S.verified} checked against the regulator</span>`:''].filter(Boolean).map((x,i)=>`<span class="rl-cn">${i?'· ':''}${x}</span>`).join(' ');
   let body='';
   for(const [g,name,sub0] of RL_GROUPS){
     const rows=RS.filter(R=>R.group===g&&pick(R)); if(!rows.length) continue;
@@ -14739,7 +14782,7 @@ function rlView(){
     body+=`<tr class="rl-g"><td colspan="6">${esc(nm)} <span>${sub}</span></td></tr>`+rows.map(R=>rlRowHtml(R,Q,BD)).join('');
   }
   return `<div class="card rl"><div class="rl-h"><div><h2>India rules Roots uses</h2><p class="sub">As of ${rlFY()} · last checked ${S.last?rlDay(S.last):'never'} · to check with a CA</p></div>
-      <span class="rl-hb"><button type="button" class="btn" data-act="rlExport">${ic('download')}Export</button><button type="button" class="btn primary" data-act="rlPick">${ic('upload')}Open a rules file…</button></span></div>
+      <span class="rl-hb"><button type="button" class="btn" data-act="rlExport">${ic('download')}Export</button><button type="button" class="btn${Q||BD||rlUi.file?'':' primary'}" data-act="rlPick">${ic('upload')}Open a rules file…</button></span></div>
     ${rlFileCard()}${rlPrompts(Q,BD)}
     <p class="callout rl-warn">${ic('alert')}<span>These values come from tax publishers and the press. Only the NPS rules were checked against the regulator’s own paper. Check with a CA before you rely on a tax figure. Roots does its sums with rules marked <b>In force</b> only.</span></p>
     <div class="rl-strip"><span class="seg" role="group" aria-label="Show rules">${F.map(f=>`<button type="button" data-act="rlF" data-f="${f[0]}" class="${rlUi.f===f[0]?'on':''}" aria-pressed="${rlUi.f===f[0]}">${f[1]} ${f[2]}</button>`).join('')}</span><span class="rl-cnt">${cnt}</span></div>
@@ -15742,6 +15785,15 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 },true);
 /* p3-imports js end */
 
+/* p3-ui-family js start */
+/* Family file: the Wills line in plain words ("0 of 3 grown-ups have a Will · 4 more to check") instead of "0 of 3 adults · 4 checks". Same counts as ffWillTag(). */
+function p3fWillWords(){
+  try{const A=ffAdults(); if(!A.length) return 'add your family first';
+    const n=A.filter(m=>ffWill(m).st==='yes').length, g=state.guide.guard||{}, k=ffNomRows().filter(r=>r.lvl!=='ok').length+ffMinors().filter(m=>!String(g[m.id]||'').trim()).length;
+    return `${n} of ${A.length} grown-up${A.length===1?' has':'s have'} a Will`+(k?` · ${k} more thing${k===1?'':'s'} to check`:'');
+  }catch(e){return ffWillTag()[0]}
+}
+/* p3-ui-family js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'&&hasData()?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
@@ -16310,8 +16362,8 @@ function safeCards(){
     <ul class="obs" style="margin-top:0">
       <li><b>One of you keeps the main copy</b> and makes the changes. After a change, that person sends a new copy.</li>
       <li><b>The other opens the newest file to look.</b> If they change something, they send the file back before anyone else changes anything. The app cannot join two sets of changes into one.</li>
-      <li><b>Opening a file replaces what is on that ${ph?'phone':'device'}.</b> The app first shows both dates, and warns you clearly when the file is older than what is on the ${ph?'phone':'device'}.</li>
-      <li><b>To open the file</b>, they open this app and click “I have a backup file” on the first screen, or open Settings, Backup and click “Open a backup file”.</li>
+      <li><b>Opening a file replaces what is on that ${ph?'phone':DESKTOP?'Mac':'device'}.</b> The app first shows both dates, and warns you clearly when the file is older than what is on the ${ph?'phone':DESKTOP?'Mac':'device'}.</li>
+      <li><b>To open the file</b>, they open this app and click “I have a backup file” on the first screen, or open Settings › Backup &amp; sharing and click “Open a backup file”.</li>
       ${fs&&!ph?`<li><b>${DESKTOP?'On two Macs':'On computers, in Chrome or Edge'}</b>, you can both choose the same ${DESKTOP?'iCloud Drive, Google Drive':'Google Drive, iCloud Drive'} or OneDrive folder under “Save to your own folder”. Do not both make changes at the same time.</li>`:''}
       <li><b>Print the Family file</b> and keep it with your important papers.</li>
     </ul>
@@ -16328,7 +16380,7 @@ function safeCards(){
     <p class="hint" style="margin:12px 0 6px">Know the figure for an earlier month? Choose the month, type the net worth, then click “Add month”. To correct a month, add it again with the right figure.</p>
     <div class="row"><input type="month" id="hMonth" style="width:170px" max="${nowYm}" aria-label="Month"><input id="hNet" style="width:170px" placeholder="Example: 85L" aria-label="Net worth for that month, in rupees"><button class="btn" data-act="addHist">Add month</button></div>
     <p id="hMsg" class="bk-msg" role="alert">${note}</p></div>`;
-  const eraseCard=`<div class="card"><h2>Erase everything on ${dev}</h2><p class="sub">Removes all your family data from ${dev} and shows the sample family again. Use it to start over, or before you give the ${ph?'phone':'device'} to someone else. Backup files you already saved or sent are not touched.</p>
+  const eraseCard=`<div class="card"><h2>Erase everything on ${dev}</h2><p class="sub">Removes all your family data from ${dev} and shows the sample family again. Use it to start over, or before you give the ${ph?'phone':DESKTOP?'Mac':'device'} to someone else. Backup files you already saved or sent are not touched.</p>
     <p><button class="btn danger" data-act="eraseAll">Erase everything on ${dev}</button></p><p class="hint" style="margin:0">The app asks you once more first, and offers a backup.</p></div>`;
   const bkRow=(k,c)=>{if(!c) return ''; const t=((c.match(/<h2>([^<]*)<\/h2>/)||[])[1]||'').trim(), r=(c.match(/^<div class="card"(?: data-r="([^"]*)")?>/)||[])[1]||'', id='p:safe:'+t;
     return `<details class="acc bk-row" data-acc="${id}" data-k="${k}" ${openAcc.has(id)?'open':''}><summary><span class="bk-ic" aria-hidden="true">${ic(titleIcon(t)||'box')}</span><span class="bk-t">${t}</span>${r?`<span class="r">${r}</span>`:''}</summary><div class="in">${c}</div></details>`};
