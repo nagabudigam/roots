@@ -14421,6 +14421,16 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(ans==='added'&&h&&h.nomStatus!=='named'){h.nomStatus='named'}
   save(); render()});
 /* p3-holdings js end */
+/* p3-lead js start: the new statement readers (p3-cas, p3-imports) also tell the alerts (p3-holdings V5) what came in */
+{const o=casApply; casApply=function(){const r=o.apply(this,arguments); try{const j=cas&&cas.done;
+  if(j&&j.at&&!j.undone&&!j.hd){j.hd=true; const asOf=Math.max(0,...Object.values(j.owners||{}).map(l=>l.asOf||0))||j.at;
+    hdFileIn('statement',{file:'Statement PDF',asOf,ids:[...j.added,...j.changed.map(c=>c[0])],tag:j.at}); render()}}catch(e){console.error(e)} return r}}
+{const o=casUndo; casUndo=function(job){try{if(job&&job.hd&&!job.undone) hdUndo(job.at)}catch(e){console.error(e)} return o.apply(this,arguments)}}
+{const o=inSave; inSave=function(job){const r=o.apply(this,arguments); try{
+  if(job&&job.at&&!job.undone&&!job.hd){job.hd=true; const k=(job.files||[]).map(f=>f.kind);
+    hdFileIn('statement',{file:k.length===1?({epf:'EPF passbook',nps:'NPS statement',bank:'Bank statement',trade:'Tradebook'}[k[0]]||'Statement'):'Statements',asOf:Date.now(),ids:[...job.added,...job.hs.map(x=>x[0])],tag:job.at}); render()}}catch(e){console.error(e)} return r}}
+{const o=inUndo; inUndo=function(job){try{if(job&&job.hd&&!job.undone) hdUndo(job.at)}catch(e){console.error(e)} return o.apply(this,arguments)}}
+/* p3-lead js end */
 /* p3-fix1 js start */
 /* Fixes after Wave 1 (build plan 3). Function declarations only, so nothing here is read before it is set at load. */
 /* 3. The setup's market-fall answer (m.fall, from p3-journey) caps the share in shares on long-term money: "Stop adding until it

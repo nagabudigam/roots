@@ -287,6 +287,7 @@ async function main() {
     const canon = `const C=x=>Array.isArray(x)?x.map(C):x&&typeof x==='object'?Object.keys(x).sort().reduce((o,k)=>(o[k]=C(x[k]),o),{}):x; return JSON.stringify(C({h:state.holdings,t:state.txns||[],l:state.impLog||[],g:state.goals}))`;
     const before = await js(canon);
     await js(`document.querySelector('[data-act=casAdd]').click(); await new Promise(r=>setTimeout(r,100)); window.__casJob=cas&&cas.done; return 1`);
+    ok(await js(`return !!(cas.done&&cas.done.hd&&state.hdFiles&&state.hdFiles.statement)`), 'p3-lead: a statement PDF tells the file alerts what came in');
     const after = JSON.parse(await js(`return JSON.stringify({done:cas&&cas.done&&{upd:cas.done.upd,add:cas.done.add,tx:cas.done.tx,nom:cas.done.nom},a:(()=>{const h=state.holdings.find(h=>h.isin==='INF000A01AA1'); return h&&{v:h.value,q:h.qty,src:h.src,o:h.owner,nom:h.nominee,ns:h.nomStatus,m:h.monthly,since:h.since,cls:h.cls,plan:h.imp.plan,ret:retOf(h.id)}})(),d:(()=>{const h=state.holdings.find(h=>h.isin==='INF000D01DD4'); return h&&{ns:h.nomStatus,o:h.owner,plan:mfPlan(h)[0]}})(),tx:(state.txns||[]).filter(t=>t.src==='statement').length})`));
     ok(after.done && after.done.tx === 290 && after.tx === 290, 'cas: 289 purchases and 1 withdrawal kept in state.txns', after.done);
     ok(after.a && after.a.o === 'mR' && after.a.src.how === 'statement' && after.a.src.at === '2026-12-15' && after.a.since === '2018-04-05' && after.a.m === 25000 && after.a.cls === 'eqmf' && after.a.plan === 'direct', 'cas: fund A added: statement date, started Apr 2018, SIP ₹25,000, Direct', after.a);
@@ -369,6 +370,7 @@ async function main() {
     // 2. Add all, with the UPI payment answered "Money lent"
     const k18 = await js(`return inNeeds().find(n=>n.k.startsWith('b:')).k`);
     await js(`inx.ans[${JSON.stringify(k18)}]='lent'; document.querySelector('[data-act=inAdd]').click(); await new Promise(r=>setTimeout(r,80)); return 1`);
+    ok(await js(`return !!(inx&&inx.done&&inx.done.job.hd&&state.hdFiles&&state.hdFiles.statement)`), 'p3-lead: an EPF/NPS/bank statement tells the file alerts what came in');
     R = JSON.parse(await js(`const pf=${H('Employer PF')}, n=${H('NPS pension account')}, c=${H('Savings account')}; return JSON.stringify({pf:[pf.value,pf.invested,pf.src,pf.pf&&pf.pf.you,pf.pf&&pf.pf.er,pf.pf&&pf.pf.int.length],n:[n.value,n.invested,n.src,n.since,mixOf(n).equity],tx:state.txns.filter(t=>t.h===n.id&&t.imp).length,c:[c.value,c.ref],seen:(state.bankSeen||[]).map(b=>[b.ym,b.spend,b.lent,b.out,!!b.lines]),done:!!(inx&&inx.done)})`));
     ok(R.pf[0] === 1200000 && R.pf[1] === 900000 && R.pf[2].how === 'statement' && R.pf[2].at === '2026-11-30' && R.pf[3] === 670000 && R.pf[4] === 530000 && R.pf[5] === 12, 'Add all: PF ₹12 L from statement 30 Nov, your share ₹6.7 L, employer’s ₹5.3 L, interest by year', R.pf);
     ok(R.n[0] === 300000 && R.n[1] === 240000 && R.n[2].how === 'statement' && R.n[3] === '2021-01-10' && Math.abs(R.n[4] - .54) < 1e-9 && R.tx === 48, 'Add all: NPS ₹3 L, 48 contributions in state.txns, Our mix uses 54% in shares', R);
