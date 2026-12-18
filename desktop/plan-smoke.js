@@ -641,6 +641,25 @@ app.whenReady().then(async () => {
       ${SAMPLE} await drop('bank-3months-madeup.csv',${B3}); state.bankRemind=true; state.remindOff=false; const rem=JSON.stringify(shellReminders()||[]), bills=(shellReminders()||[]).filter(x=>/bill|broadband|phone|electric|maintenance/i.test(JSON.stringify(x)));
       const ok=S.safe<0&&G.rows[0].k==='short'&&L.rows.length===1&&L.rows[0].l.all&&L.rows[0].spent>0&&!/₹/.test(rem);
       return JSON.stringify({ok,why:'safe '+(S.safe<0?'− '+fmt(-S.safe):fmt(S.safe))+', one limit '+fmt(L.rows[0].l.amt)+' spent '+fmt(L.rows[0].spent||0)+', '+bills.length+' bill reminders, no ₹ in them: '+!/₹/.test(rem)})`);
+    await check('p3-spend: review fixes: "not mine" answered Spending is counted; one named limit takes only its kind; a newer statement replaces typed figures; a limit no line names has no figure; plain store lines are not optional', `${DROP} ${SAMPLE}
+      await drop('bank-3months-madeup.csv',${B3}); const nov0=(state.bankSeen.find(b=>b.ym==='2026-11')||{}).spend, rec=state.bankReg.find(r=>r.self);
+      rec.notMine=1; spAnsApply(rec,'spend'); rec.ans='spend'; const nov1=(state.bankSeen.find(b=>b.ym==='2026-11')||{}).spend, A=spRegular().acc[0], tr=A.out.find(x=>x.r.notMine), ty=spTyped(tr).lab;
+      spAnsApply(rec,undefined); delete rec.ans; const nov2=(state.bankSeen.find(b=>b.ym==='2026-11')||{}).spend, sip=A.out.find(x=>/SIP/.test(x.name));
+      const novOpt=(state.spSpent||[]).find(x=>x.ym==='2026-11');
+      state.spLimits=[{id:'x',name:'Eating out',amt:10000},{id:'g',name:'Clubs and gym',amt:5000}]; await drop('spendit-dec-madeup.csv',${BD}); const L1=spLimitsNow(NOW), e1=L1.rows[0].spent, g1=L1.rows[1];
+      const rd=state.spSpent.find(x=>x.ym==='2026-12'); rd.typed={x:500,g:2000}; rd.tAsOf='2026-12-18'; rd.src='typed';
+      await drop('spendit-dec-2-madeup.csv',${BD}.replace('to 18/12/2026','to 19/12/2026').replace('18/12/2026,UPI/DR/701801/RESTAURANT BLUE DOOR,18/12/2026,1850.00,,116900.00','18/12/2026,UPI/DR/701801/RESTAURANT BLUE DOOR,18/12/2026,1850.00,,116900.00\\n19/12/2026,UPI/DR/701901/RESTAURANT NEW,19/12/2026,5000.00,,111900.00'));
+      const L2=spLimitsNow(NOW);
+      const ok=nov1===nov0+18000&&nov2===nov0&&ty==='Spending'&&/0954/.test(tr.name)&&!novOpt&&e1===8600&&g1.spent===null&&g1.noWords&&L2.rows[0].spent===13600&&!L2.rows[0].typed&&L2.rows[1].spent===2000&&L2.rows[1].typed&&!!sip&&sip.name==='2 SIPs'&&!sip.twice;
+      return JSON.stringify({ok,why:'Nov spending '+fmt(nov0)+' → '+fmt(nov1)+' → '+fmt(nov2)+', typed column '+ty+', Nov optional kept: '+!!novOpt+', eating out '+fmt(e1)+' then '+fmt(L2.rows[0].spent)+', clubs '+g1.spent+'/'+L2.rows[1].spent+', SIP row '+(sip&&sip.name)})`);
+    await check('p3-spend: review fixes: an already-short plan says there is no room, the ladder holds the would-like goals first, and only lines the family has are listed as never moved', `${DROP} ${SAMPLE}
+      const y=state.members.find(m=>m.rel==='self'), sp=state.members.find(m=>m.rel==='spouse'); y.income=1600000; sp.income=0; state.expenses=state.expenses.map(e=>e.kind==='lifestyle'?{...e,amount:15000}:e); state.loans[0].emi=32000;
+      await drop('spendit-dec-madeup.csv',${BD}); const S=spSafe(NOW), G=spGiveWay(S); tab='flow'; sub.flow='sum'; render(); const t=document.querySelector('#spLims').innerText, side=document.querySelector('#spSafe').innerText;
+      ${SAMPLE} state.spLimits=[]; await drop('spendit-dec-madeup.csv',${BD}); const w=spWaitTxt(spLimitsNow(NOW).past,spSafe(NOW));
+      state=defaults(); const a=uid(); state.members=[{id:a,name:'Raghu',rel:'self',birth:YEAR-67,retire:58,risk:'conservative',income:0}]; state.incomes=[{id:uid(),owner:a,type:'pension',name:'Pension',amount:52000,freq:'m'}];
+      state.expenses=[{id:uid(),owner:'',name:'Groceries',amount:25000,kind:'essential'},{id:uid(),owner:'',name:'Travel',amount:8000,kind:'lifestyle'}]; const R=spGiveWay(); tab='flow'; sub.flow='sum'; render(); const rt=document.querySelector('#spSafe').innerText;
+      const ok=S.safe<0&&G.rows[0].k==='short'&&G.rows.some(r=>r.k==='held')&&/No room this month/.test(t)&&!document.querySelector('#spLims .callout.good')&&side.includes('Short before any optional spending')&&!/Short each month/.test(side)&&/in part/.test(w)&&!R.never.some(x=>/SIPs|life cover/.test(x))&&/Money coming in/.test(rt)&&!/Take-home/.test(rt);
+      return JSON.stringify({ok,why:'safe '+fmt(S.safe)+', ladder '+G.rows.map(r=>r.k).join()+', wait: '+w+', retired never-list '+R.never.length})`);
   }
   /* p3-spend end */
 
