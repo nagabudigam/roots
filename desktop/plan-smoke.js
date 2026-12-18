@@ -159,7 +159,7 @@ app.whenReady().then(async () => {
     state.reviews=[ev]; state.review.last=ev.at; state.review.snap={at:ev.at,net:ev.snap.net,eq:62,eqOn:'long'}; tab='sugg'; sub.sugg='review'; render();`;
   await check('review, first time: today’s snapshot (₹90 L, 4 of 11, 65% vs 66%, ₹26.6 Cr by 2053) and a to-do list in money-box order', `${S} state.review={on:false}; tab='sugg'; sub.sugg='review'; render();
     const t=document.querySelector('.j6').innerText.replace(/\\s/g,' '), L=j6NewList(null,j6View(j6Live())).map(x=>x.k).join(',');
-    const ok=/Your first review/.test(t)&&/nothing to compare/.test(t)&&t.includes('4 of 11')&&t.includes('65%')&&t.includes('about 66% suits')&&t.includes('₹26.6 Cr')&&t.includes('likely by 2053')&&L==='ef,med,life,will'&&!!document.querySelector('[data-cu="rvdone"]')&&!/NaN|undefined/.test(t);
+    const ok=/Your first review/.test(t)&&/nothing to compare/.test(t)&&t.includes('4 of 11')&&t.includes('65%')&&t.includes('about 66% suits')&&t.includes('₹26.6 Cr')&&t.includes('likely by 2053')&&L.replace(/,tx-gains$/,'')==='ef,med,life,will'&&!!document.querySelector('[data-cu="rvdone"]')&&!/NaN|undefined/.test(t);
     return JSON.stringify({ok,why:'list '+L})`);
   await check('review, then → now: arrows, 1 turned green, cash flow lit, last list judged from the figures, net worth split adds up', `${S}${DIW}
     const t=document.querySelector('.j6').innerText.replace(/\\s/g,' '), A=j6View(j6Last()), B=j6View(j6Live()), J=j6Judged(A,B,true), by=k=>J.find(x=>x.k===k).ans;
@@ -630,33 +630,41 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
       state.rules=JSON.parse(was); state.rules[k]=[{from:'2026-04-01',value:rows}];
       let after; try{after=txRegime(a).new.total}catch(e){after=before} state.rules=JSON.parse(was);
       return JSON.stringify({ok:after>before,why:k+': '+fmt(before)+' → '+fmt(after)})`);
-    await check('p3-tax: made-up gains this year: a fund sale uses ₹96,000 of the room, a short-term share sale is taxed ₹3,000, ₹29,000 left', `${MU}
-      const G=txGains(), p=G.people[0];
-      const ok=G.cur&&p.used===96000&&p.left===29000&&p.stNet===15000&&Math.round(p.tax)===3000&&G.lim===125000&&G.ltRate===12.5&&G.stRate===20;
-      return JSON.stringify({ok,why:'used '+fmt(p.used)+', left '+fmt(p.left)+', short term '+fmt(p.stNet)+', tax '+fmt(p.tax)})`);
-    await check('p3-tax: this year’s step: sample You and Spouse ₹1.25 L each from the oldest units; made-up ₹29,000 from the oldest typed units', `${S}
+    await check('p3-tax: made-up gains: ₹96,000 long-term and ₹15,000 short-term taken out; carried losses (₹20,000 short, ₹45,000 long) set off first: ₹46,000 used, ₹79,000 left, ₹0 tax', `${MU}
+      const G=txGains(), p=G.people[0]; const was=state.taxLoss; state.taxLoss=[]; const G0=txGains(), q=G0.people[0]; state.taxLoss=was;
+      const ok=G.cur&&p.carUsed===65000&&p.carLeft===0&&p.used===46000&&p.left===79000&&p.stNet===0&&Math.round(p.tax)===0&&q.used===96000&&q.left===29000&&q.stNet===15000&&Math.round(q.tax)===3000&&G.lim===125000&&G.ltRate===12.5&&G.stRate===20;
+      return JSON.stringify({ok,why:'carried set off '+fmt(p.carUsed)+': used '+fmt(p.used)+', left '+fmt(p.left)+', tax '+fmt(p.tax)+'; with none carried: used '+fmt(q.used)+', short term '+fmt(q.stNet)+', tax '+fmt(q.tax)})`);
+    await check('p3-tax: tax sums: surcharge marginal relief just above ₹50 L; old-regime rebate (a check value while India rules has none) and ₹1 Cr / ₹2 Cr', `
+      const R=txR(), N=txTaxOn(5125000,'new',46,R), O=txTaxOn(487800,'old',31,R), N0=txTaxOn(5e6,'new',46,R);
+      const ok=N.surRel===24250&&N.total===1253200&&N.before===N0.before+125000&&O.total===0&&O.rebate===11890&&R.oldRbOk===false&&R.hraOk===false&&txTaxOn(1e7+1e5,'new',46,R).surRel>0&&txTaxOn(2e7+1e5,'old',46,R).surRel>0;
+      return JSON.stringify({ok,why:'₹51.25 L new: surcharge relief '+fmt(N.surRel)+', tax '+fmt(N.total)+'; ₹4.88 L old: '+fmt(O.total)})`);
+    await check('p3-tax: this year’s step: sample You and Spouse ₹1.25 L each from the oldest units; made-up ₹79,000 from statement units first; none while a carried loss is left', `${S}
       const s=txStep(); const sb=s.people.map(p=>Math.round(p.book)).join(','), you=s.live[0], oldest=you.items[0];
       ${MU} const m=txStep(), mi=m.live[0].items[0];
-      const ok=sb==='125000,125000'&&oldest.gain>0&&Math.round(you.book)===125000&&Math.round(m.book)===29000&&Math.round(m.save)===3625&&mi.h.cls==='eqmf'&&mi.approx===true;
-      return JSON.stringify({ok,why:'sample '+sb+'; made-up '+fmt(m.book)+' from '+mi.h.name.slice(0,12)+'…, less tax later '+fmt(m.save)})`);
+      state.taxLoss.push({id:uid(),who:a,fy:txFYNow()-2,st:0,lt:500000}); const c=txStep(), cr=c.people[0];
+      const ok=sb==='125000,125000'&&oldest.gain>0&&Math.round(you.book)===125000&&Math.round(m.book)===79000&&Math.round(m.save)===9875&&mi.h.cls==='eqmf'&&mi.approx===false&&/Large cap index/.test(mi.h.name)&&cr.why==='carry'&&cr.book===0&&c.live.length===0;
+      return JSON.stringify({ok,why:'sample '+sb+'; made-up '+fmt(m.book)+' from '+mi.h.name.slice(0,12)+'… (statement units first), less tax later '+fmt(m.save)+'; with ₹5 L carried: '+cr.why})`);
     await check('p3-tax: a goal under 3 years away keeps its pot out of the step; "We did it" and "Not this year" are kept per year', `${S}
       const g=state.goals[0], ix=state.holdings.find(h=>h.name==='Index fund SIPs'); g.pot={from:[{h:ix.id,amt:ix.value}]}; g.year=YEAR+1; const s=txStep(); const usesIx=s.live.some(p=>p.items.some(x=>x.h.id===ix.id));
       delete g.pot; const id=state.members[0].id; tab='data'; sub.data='gains'; render(); const b=document.querySelector('[data-act="txMark"][data-id="'+id+'"][data-k="done"]'); if(b) b.click();
       const mk=((state.taxStep||{})[txFYNow()]||{})[id], rv=txReviewStep();
       return JSON.stringify({ok:!usesIx&&!!b&&mk&&mk.k==='done'&&!!rv&&!rv.t.includes('You ')&&rv.t.includes('Spouse'),why:'pot kept out '+!usesIx+', mark '+(mk&&mk.k)+', review: '+(rv&&rv.t)})`);
-    await check('p3-tax: losses: the made-up fund below cost is ₹30,000; booking it would be set off against the short-term gain', `${MU}
-      const L=txLosses(), p=L.people.find(x=>x.id===a);
-      const ok=Math.round(p.held)===30000&&p.v.k==='st'&&Math.round(p.v.amt)===15000&&Math.round(p.v.save)===3000&&p.carSt===20000&&p.carLt===45000&&L.carried===1;
-      return JSON.stringify({ok,why:'held below cost '+fmt(p.held)+', verdict '+p.v.k+' '+fmt(p.v.amt)+' saves '+fmt(p.v.save)+', carried st '+fmt(p.carSt)+' lt '+fmt(p.carLt)})`);
+    await check('p3-tax: losses: the made-up fund is ₹30,000 below cost, long term: never set off against short-term gains; a short-term loss is', `${MU}
+      const L=txLosses(), p=L.people.find(x=>x.id===a); state.taxLoss=[]; const p0=txLosses().people.find(x=>x.id===a);
+      const f2=state.holdings.find(h=>/Midcap/.test(h.name)), t=state.txns.find(x=>x.h===f2.id); t.d=isoOf(Date.now()-90*864e5); const p1=txLosses().people.find(x=>x.id===a);
+      const ok=Math.round(p.held)===30000&&p.v.k==='free'&&p.carSt===20000&&p.carLt===45000&&p.carUsed===65000&&L.carried===1&&p0.v.k==='free'&&p1.v.k==='st'&&Math.round(p1.v.st)===15000&&Math.round(p1.v.save)===3000;
+      return JSON.stringify({ok,why:'long-term loss: '+p.v.k+' / '+p0.v.k+'; short-term loss: '+p1.v.k+' '+fmt(p1.v.st)+' saves '+fmt(p1.v.save)})`);
     await check('p3-tax: For your CA: one long-term row per instalment taken out, dates dd-mm-yyyy, 31 Jan 2018 value asked for', `${MU}
       const R=txCaRows(), r=R[0];
       const ok=R.length===1&&r.units===800&&r.amt===176000&&r.cost===80000&&r.gain===96000&&r.out==='12-08-2026'&&r.in==='10-05-2017'&&r.fmv==='needed';
       return JSON.stringify({ok,why:R.length+' row: '+[r.units,r.out,r.amt,r.in,r.cost,r.gain,r.fmv].join(' ')})`);
     await check('p3-tax: the yearly step line for L5’s list: You and Spouse ₹1.25 L each; judged from the statements (a sale after the review counts)', `${S}
       const it=txReviewStep(), A={at:Date.now()-864e5}, J0=j6Judge(it,A), ix=state.holdings.find(h=>h.name==='Index fund SIPs');
-      state.txns=[{h:ix.id,d:isoOf(Date.now()),kind:'sell',units:100,amt:50000,src:'statement'}]; const J1=j6Judge(it,A);
-      const ok=it.k==='tx-gains'&&/You ₹1\\.25.L, Spouse ₹1\\.25.L/.test(it.t)&&/protection steps come first/.test(it.s)&&J0.auto==='not'&&J1.auto==='half';
-      return JSON.stringify({ok,why:it.s+' · '+it.t+' · judged '+J0.auto+' → '+J1.auto})`);
+      const NL=j6NewList(null,j6View(j6Live())), last=NL[NL.length-1];
+      state.txns=[{h:ix.id,d:isoOf(Date.now()),kind:'sell',units:100,amt:50000,src:'statement'}]; const J1=j6Judge(it,A); state.txns=[];
+      const ids=state.members.slice(0,2).map(m=>m.id); state.taxStep={[txFYNow()]:{[ids[0]]:{k:'skip'},[ids[1]]:{k:'skip'}}}; const J2=j6Judge(it,A), NL2=j6NewList(null,j6View(j6Live()));
+      const ok=it.k==='tx-gains'&&/You ₹1\\.25.L, Spouse ₹1\\.25.L/.test(it.t)&&/protection steps come first/.test(it.s)&&J0.auto==='not'&&J1.auto==='half'&&J2.auto==='not'&&last&&last.k==='tx-gains'&&!NL2.some(x=>x.k==='tx-gains');
+      return JSON.stringify({ok,why:it.t+' · last on the review list '+(last&&last.k)+' · judged '+J0.auto+' → '+J1.auto+'; both "Not this year": '+J2.auto})`);
     await check('p3-tax: hdSlab: unchanged without a typed salary; with one it uses the regime worked out here', `${S}
       const a0=JSON.stringify(hdSlab(state.members[0].id)); ${MU} const t=hdSlab(a);
       const ok=!!t&&t.rate===30&&t.gross===9500000&&typeof JSON.parse(a0)==='object';
@@ -667,9 +675,10 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
       const ok=/Income tax this year: old or new regime/.test(p)&&/to check with a CA/.test(p)&&/Spouse/.test(p)&&clean(p)&&typed&&/40,00,000/.test(document.querySelector('[data-txin="'+id+':gross"]').value)&&clean(p2)&&sub.flow==='tax';
       return JSON.stringify({ok,why:'typed '+typed+', clean '+clean(p)+'/'+clean(p2)})`);
     await check('p3-tax: the Gains page and the previous year; no fund, share, bank or company named by Roots, no buy/sell/best words', `${MU}${T}
-      tab='data'; sub.data='gains'; render(); const p=txt(); document.querySelector('[data-act="txFY"][data-y="'+(txFYNow()-1)+'"]').click(); const q=txt(); const back=sub.data==='gains';
+      tab='data'; sub.data='gains'; render(); const p=txt(); document.querySelector('[data-act="txFY"][data-y="'+(txFYNow()-1)+'"]').click(); const q=txt(); const back=sub.data==='gains'; txFYSel=null;
+      const closed=/unused of/.test(q)&&/is closed/.test(q)&&!/every fund unit and share/.test(q)&&/Rules in force in FY 2025-26/.test(q);
       const mine=p.replace(/Large cap index fund — Direct Plan|Midcap fund Regular Plan|Flexi cap fund SIP \\(typed by hand, no statement yet\\)|Shares in the family demat account|Lakshminarayanan|Venkataraman/g,'');
-      const ok=/This year’s step/.test(p)&&/Losses/.test(p)&&/as of FY 2026-27|Rules as of FY 2026-27/.test(p)&&clean(p)&&clean(q)&&back&&/FY 2025-26/.test(q)&&!/\\b(buy|sell|best|recommended)\\b/i.test(mine)&&!/Nifty|Sensex/.test(mine);
+      const ok=/This year’s step/.test(p)&&/Losses/.test(p)&&/as of FY 2026-27|Rules as of FY 2026-27/.test(p)&&clean(p)&&clean(q)&&back&&closed&&/FY 2025-26/.test(q)&&!/\\b(buy|buying|bought|sell|selling|sold|best|recommended)\\b/i.test(mine)&&!/Nifty|Sensex/.test(mine);
       const w=(mine.match(/.{30}\\b(buy|sell|best|recommended)\\b.{20}/i)||[''])[0];
       return JSON.stringify({ok,why:'clean '+clean(p)+'/'+clean(q)+', stays on Gains '+back+(w?', word: '+w:'')+[/This year’s step/.test(p),/Losses/.test(p),/FY 2025-26/.test(q)].join('/')})`);
     await check('p3-tax: For your CA opens with the "not locked" warning; Save as PDF and loss form open and close', `${MU}
@@ -682,6 +691,13 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
       const o=sample(); for(const k of ['taxIn','taxLoss','taxStep']) delete o[k]; state=hydrate(JSON.parse(JSON.stringify(o))); const ok2=txFamily().X.length===2&&txStep().live.length===2;
       const ok=ok1&&ok2&&/No salary to work tax on yet/.test(a)&&/No shares or equity funds yet/.test(b)&&clean(a)&&clean(b)&&!document.querySelector('[data-act="txCa"]');
       return JSON.stringify({ok,why:[ok1,ok2,clean(a),clean(b)].join('/')})`);
+    await check('p3-tax: a retired couple with a pension gets the pension card, not "add take-home pay"; a low single salary shows ₹0 under both regimes', `${T}
+      state=defaults(); state.sample=false; const r=uid(); state.members=[{id:r,name:'Made-up retiree',rel:'self',birth:YEAR-68,retire:60,income:0,job:'salaried'}]; state.incomes=[{id:uid(),owner:r,type:'pension',name:'Pension',amount:45000}];
+      tab='flow'; sub.flow='tax'; render(); const a=txt();
+      const m=uid(); state.members=[{id:m,name:'Made-up single earner',rel:'self',birth:YEAR-31,retire:58,income:7.2*LAKH,job:'salaried'}]; state.incomes=[]; state.taxIn={[m]:{basic:40000,hra:240000,rent:18000,health:14000,more123:43200}}; state.city='city';
+      const X=txRegime(m); render(); const b=txt();
+      const ok=/Tax on a pension is not worked out yet/.test(a)&&!/Add each earner/.test(a)&&X.old.total===0&&X.new.total===0&&X.lower==='same'&&X.need==null&&/Both come to ₹0/.test(b)&&clean(a)&&clean(b);
+      return JSON.stringify({ok,why:'old '+fmt(X.old.total)+' new '+fmt(X.new.total)+' need '+X.need})`);
   }
   /* ---- p3-tax end ---- */
 
