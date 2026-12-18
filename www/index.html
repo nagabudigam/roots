@@ -4710,6 +4710,115 @@ table.bk-hist .lnk.bk-del:hover{color:var(--crit)!important}
 /* Tiles everywhere: a note never ends with one word alone on its last line */
 .kpi .n,.own-kt :is(.own-kt-f,.own-kt-p),.mb-act{text-wrap:pretty}
 /* p3-ui-shell css end */
+/* p3-ui-checkup css */
+/* Build plan 3, UI audit, area checkup: Check-up (body[data-sec=check]: Money box, To do, Review, Life changes, Markets fell, a product
+   check). Page-scoped only; .fold, .btn, .ck-tag and the rest stay as the shell has them everywhere else. */
+/* a step's figure wraps to a second line instead of being cut off ("Mother h…", "Spou…", long names) */
+body[data-sec=check] #main .cu-r>summary .ft>span{white-space:normal;overflow:visible;text-overflow:clip}
+@media (max-width:560px){body[data-sec=check] #main .fold>summary .ft>span{white-space:normal;overflow:visible;text-overflow:clip}}
+/* To do: the step circle, the chip and "Fix ›" sit on the title's line, not floating in the middle of a three-line row */
+body[data-sec=check] .cu-todo .ob-fi{align-items:start}
+body[data-sec=check] .cu-todo .ob-fi>.ob-fm{padding-top:3px}
+body[data-sec=check] .cu-todo .ob-fi>svg{align-self:start;margin-top:3px}
+/* Review: "Half done" and "Not done" chips one width, so the promises line up */
+body[data-sec=check] .j6-pr>.j6-ans{min-width:78px;text-align:center}
+/* Review: the two side cards end together; Compare and with line up, and each select is wide enough for its date */
+body[data-sec=check] .j6-side{align-items:stretch}
+body[data-sec=check] .j6-cmp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center}
+body[data-sec=check] .j6-cmp label{display:contents}
+body[data-sec=check] .j6-cmp select{max-width:none;width:100%;min-width:0}
+/* Review › to-do list: "New" is a plain outline tag; blue stays for buttons, links and the current choice */
+body[data-sec=check] .ck-tag.j6-new{color:var(--text2);background:none;box-shadow:inset 0 0 0 1px var(--border)}
+/* Life changes: in each row of cards the figures, the steps, the button and the book chips start at the same height */
+body[data-sec=check] .mm-g>.mm-c{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:8px;align-content:start}
+body[data-sec=check] .mm-g>.mm-c>.mm-you{align-self:start}
+body[data-sec=check] .mm-g>.mm-c>.mm-ft{margin-top:0}
+/* Life changes: a long name in a tag wraps inside the card instead of running out of it */
+body[data-sec=check] .mm-top>div{min-width:0}
+body[data-sec=check] .mm-tg{white-space:normal;height:auto;min-height:20px;padding:2px 7px;line-height:1.35}
+/* Markets fell: the checkbox sits on the first line of a two-line item (the shared label:has(checkbox) rule centres it) */
+body[data-sec=check] .b3-ck label:has(>input[type=checkbox]){align-items:flex-start}
+@media (max-width:560px){
+  /* Review › to-do list: the "From your birthday" chip goes under the step, so the step keeps the width of the card */
+  body[data-sec=check] .j6-td{flex-wrap:wrap;row-gap:6px}
+  body[data-sec=check] .j6-td>.j6-what{flex:1 1 calc(100% - 32px)}
+  body[data-sec=check] .j6-td>.ck-tag{order:5;margin:0 0 0 32px}
+  body[data-sec=check] .j6-td>.j6-x{order:6;margin-left:auto}
+  body[data-sec=check] .j6-add{flex-wrap:wrap}
+  body[data-sec=check] .j6-add input{flex:1 1 100%}
+  /* the one main button on a card is a full 32 px to touch */
+  :root body[data-sec=check] #main :is(.mm-fr,.j6-hb,.j6-save,.j6-add) .btn.sm{min-height:32px!important}
+}
+/* round 2 (reviewer's list) */
+/* Money box › step 2: "Money you can use quickly" in three greys (data, not a judgement; blue is for actions, orange for warnings) */
+body[data-sec=check]{--cu-lq1:color-mix(in srgb,var(--text) 70%,var(--surface));--cu-lq2:color-mix(in srgb,var(--text) 40%,var(--surface));--cu-lq3:color-mix(in srgb,var(--text) 16%,var(--surface))}
+/* Money box › an open goal step that comes later: its "a month still needed" is grey like the row, not red */
+body[data-sec=check] .mb-gap:is(.later,.na){background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text2)}
+/* Money box › open step: with two buttons the links go together on the next line, the same in every step */
+body[data-sec=check] .mb-btns:has(>.btn+.btn)::before{content:'';order:1;flex-basis:100%;height:0}
+body[data-sec=check] .mb-btns:has(>.btn+.btn)>.btn{order:0}
+body[data-sec=check] .mb-btns:has(>.btn+.btn)>:not(.btn){order:2}
+body[data-sec=check] .mb-btns:has(>.btn+.btn){row-gap:4px}
+/* From the books: "Book's rule of thumb" on one line */
+body[data-sec=check] .fbk-l{grid-template-columns:186px minmax(0,1fr)}
+/* Books scorecard: the cards flow down two balanced columns, so neither column ends far above the other */
+body[data-sec=check] .fbks-grid.cu-fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;columns:auto;align-items:start}
+body[data-sec=check] .cu-fcol{display:flex;flex-direction:column;gap:12px;min-width:0}
+body[data-sec=check] .cu-fgrid .fbks-gr{margin:0}
+@media (max-width:1180px){body[data-sec=check] .fbks-grid.cu-fgrid{display:flex;flex-direction:column} body[data-sec=check] .cu-fcol{display:contents}}
+/* Fund health note: a plain icon and a plain link, like the rest of the page */
+body[data-sec=check] .sh-moved>.ic{color:var(--text2)}
+body[data-sec=check] .sh-moved a{text-decoration:none;font-weight:600}
+/* To do: a check from the papers is a real job, its title in full colour */
+body[data-sec=check] .cu-todo .ob-fi.sub:not(.ok) .ob-ft b{color:var(--text)}
+/* Review: the callouts run the full width of the page; their icon is grey, not a warning */
+body[data-sec=check] .j6 .callout{max-width:none}
+body[data-sec=check] .j6 .callout>.ic{color:var(--text2)}
+/* Review › Housekeeping: "Last done 12 Jun 2026" on one line */
+body[data-sec=check] .rv-last.cu-last{color:var(--text2)} body[data-sec=check] .rv-last.cu-last b{display:inline;font-weight:600}
+/* Review › Add a step: the button sits in the middle of the field, 32 px tall */
+body[data-sec=check] .j6-add{align-items:center}
+body[data-sec=check] .j6-add .btn.sm{min-height:32px}
+/* Review › chips with an icon keep it on the text line */
+body[data-sec=check] .j6 .ck-tag:has(>.ic){display:inline-flex;align-items:center;gap:4px}
+body[data-sec=check] .j6 .ck-tag .ic{width:12px;height:12px;flex:none}
+body[data-sec=check] .j6-pr>.j6-ans{min-width:96px;justify-content:center}
+/* Life changes: side card and Markets fell headings in sentence case, like every other card heading */
+body[data-sec=check] .mm-side h3,body[data-sec=check] .b3-pg .card h3{text-transform:none;letter-spacing:-.01em;font-size:15px;font-weight:600;color:var(--text)}
+body[data-sec=check] .mm-bk{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* A bonus: a gap between the month tiles and the note under them */
+body[data-sec=check] .mm-months{margin-bottom:12px}
+/* Check a product: the answer field takes the full width under its question, so a normal answer is not cut off */
+body[data-sec=check] .mm-q{grid-template-columns:22px minmax(0,1fr)}
+body[data-sec=check] .mm-q>input,body[data-sec=check] .mm-q>.mm-qa{grid-column:2;text-align:left;width:100%}
+/* Life changes in two columns: an odd last card takes the whole row instead of standing alone in half of it */
+@media (min-width:701px) and (max-width:1180px){body[data-sec=check] .mm-g>.mm-c:last-child:nth-child(odd){grid-column:1/-1}}
+/* Investments › Our mix: the table's headers have room; book chips are links, so blue like on Check-up */
+@media (min-width:761px){@container (min-width:801px){.card.mx7 .mx7-r{grid-template-columns:minmax(0,2.4fr) 72px 82px 114px 114px 132px;column-gap:12px}}}
+.card.mx7 .mx7-bk{color:var(--accent)}
+/* Review › Save as PDF: a heading never ends a page alone (its box reaches 110px down, so it moves with the first rows);
+   the answer chips print (they are buttons on screen); a fold's summary wraps instead of "0 of 8 …"; no fold chevrons */
+@media print{
+  body[data-sec=check] .j6 .card>h2,body[data-sec=check] .j6 .rv-grp,body[data-sec=check] .j6 details.fold>summary{break-inside:avoid;break-after:avoid}
+  body[data-sec=check] .j6 .card>h2::after,body[data-sec=check] .j6 .rv-grp::after{content:'';display:block;height:110px;margin-bottom:-110px}
+  body[data-sec=check] .j6 button.j6-ans{display:inline-flex!important;border:0}
+  body[data-sec=check] .j6 details.fold>summary .ft>span{white-space:normal;overflow:visible;text-overflow:clip}
+  body[data-sec=check] .j6 details.fold>summary>.chev{display:none}
+  body[data-sec=check] .j6 .ck-tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:560px){
+  /* step 2's two inner folds: no icon, the status under the title, so the title and its figure keep the width */
+  body[data-sec=check] .cu-ef .fold>summary{flex-wrap:wrap;row-gap:4px}
+  body[data-sec=check] .cu-ef .fold>summary>.fic{display:none}
+  body[data-sec=check] .cu-ef .fold>summary>.ft{flex:1 1 calc(100% - 40px);order:1}
+  body[data-sec=check] .cu-ef .fold>summary>:not(.ft):not(.fst){order:2}
+  body[data-sec=check] .cu-ef .fold>summary>.fst{order:3;flex-basis:100%;margin-left:0}
+  /* Review › goals: each label sits above its figure, so the two columns stay lined up */
+  body[data-sec=check] .j6-glr>span[data-l]{display:flex;flex-direction:column;align-items:flex-start}
+  body[data-sec=check] .j6-glr>span[data-l]::before{content:attr(data-l)}
+  /* Markets fell: section headings on one line */
+  body[data-sec=check] .b3-sh h3{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -5572,7 +5681,7 @@ function healthChecks(){
     Object.assign(c.at(-1),{opt:true,side:true,st:has?'ok':'na',word:has?'In place':'Optional',r:Math.min(1,x.have/aim),min:has?`${nm} has ${fmt(x.have)} of life cover.`:`${nm} has no salary, so this is a choice, not a gap: about ${fmt(aim)} would pay for help at home and childcare. Not counted in your score.`})}
   /* v6: insurance (F5). Accident cover: aim 5 to 15 times yearly pay, shown but left out of the score */
   const accNeed=5*earn.reduce((s,x)=>s+x.m.income,0), accHi=3*accNeed, aD=p.accident, aDis=p.accDis, accW=earn.length===1?' for '+(ckYou(earn[0].m.name)?'yourself':esc(earn[0].m.name)):', split between the earners by what each one earns';
-  add('acc','Accident cover','Pays if an earner is hurt and cannot work, for a while or for good. A term plan pays only on death, and so does an accident rider on it, usually.','Cover now: '+fmt(aD),earn.length?`${fmt(accNeed)}–${fmt(accHi)} (5 to 15 times yearly take-home pay, and it should pay for disability)`:'Add the take-home pay of each earner to see this',null,0,'',{pri:9,now:fmt(aD)+(aD>aDis?` (${fmt(aDis)} pays for disability)`:''),aim:earn.length?`${fmt(accNeed)}–${fmt(accHi)}`:''});
+  add('acc','Accident cover','Pays if an earner is hurt and cannot work, for a while or for good. A term plan pays only on death, and so does an accident rider on it, usually.','Cover now: '+fmt(aD),earn.length?`${fmt(accNeed)}–${fmt(accHi)} (5 to 15 times yearly take-home pay, and it should pay for disability)`:'Add the take-home pay of each earner to see this',null,0,'',{pri:9,now:fmt(aD)+(aD>aDis?(aDis>0?` (only ${fmt(aDis)} of it pays if an accident disables)`:', paid only if the accident kills'):''),aim:earn.length?`${fmt(accNeed)}–${fmt(accHi)}`:''});
   if(earn.length){const okA=aDis>=accNeed;
     Object.assign(c.at(-1),{side:true,st:okA?'ok':aD<=0?'none':'low',word:okA?'In place':aD>=accNeed?'Death only':aD<=0?'Missing':'Too low',r:accNeed?Math.min(1,aDis/accNeed):0,gap:okA?'':short(accNeed,aDis),
       fix:okA?'':aD>=accNeed?`Your accident cover pays only if the accident kills. Add a personal accident policy of ${fmt(accNeed-aDis)}${accW} that also pays if an accident leaves the earner unable to work.`:`${aD>0?'Raise the accident cover by':'Get accident cover of'} ${fmt(Math.max(0,accNeed-aDis))}${accW}. A personal accident policy also pays for disability. If your term plan has an accident rider, add it in Insurance › Other too.`,because:'An accident can stop a salary for months or for good, and life cover does not pay for that.',note:'A rider on a term plan or a free cover with a bank account or card usually pays only on death. A personal accident policy also pays a part of the cover for a lasting injury, and a weekly amount while you cannot work. Common guidance is 5 to 15 times yearly income.'})}
@@ -7264,7 +7373,7 @@ function obFinish(){
   if(state.policies.length&&np.length) subRow({t:`${np.length} of ${state.policies.length} polic${state.policies.length===1?'y has':'ies have'} no paper kept`,s:`${listAnd(np.slice(0,3).map(p=>esc(p.name||POLICY_TYPES[p.type]||'Policy')))}${np.length>3?' and more':''}. With the paper, Roots checks the nominee and when cover ends, and Ask Roots can answer from it.`,chip:'No paper',btn:'Add PDFs',go:()=>{POL.tab=polKindOf(np[0]); nav('data','cover')()}});
   /* 5–7 goals as one row */
   {const G=['near','mid','far'].map(cell), has=G.filter(c=>c.cnt), st=has.length?has.map(c=>c.st).sort((a,b)=>mbRank(a)-mbRank(b))[0]:'none';
-    it.push({g:'box',n:'5–7',t:'Goals, by when you need the money',s:has.length?has.map(c=>`${c.t}: ${c.line.replace(/^[^·]*· /,'')}${c.gap?' ('+c.gap+')':''}`).join('. '):'None yet. Almost there (under 3 years), In some time (3 to 7 years), Far away (7 years or more).',
+    it.push({g:'box',n:'5–7',t:'Goals, by when you need the money',s:has.length?has.map(c=>`${c.t}: ${c.line.replace(/^[^·]*· /,'')}${c.gap?' ('+c.gap+')':''}`).join('. '):'None yet. Goals are grouped by when the money is needed: within 3 years, in 3 to 7 years, and 7 or more years away.',
       chip:has.length?(has.find(c=>c.st===st)||{}).word||MB_WORD[st]:'Missing',st,ok:st==='ok',m:5,btn:has.length?'Fix':'Add',go:nav('needs','goals')})}
   /* 8 retirement, worked out from figures that may be old */
   const fr=typeof freshInfo==='function'?freshInfo().filter(p=>p.mk&&p.mk.length):[], due=fr.filter(p=>p.st==='due'), nev=fr.filter(p=>p.st==='never'), rc=cell('ret');
@@ -7272,7 +7381,7 @@ function obFinish(){
   const fresh=()=>{tab='dash'; editing=null; if(typeof freshOpen!=='undefined'){freshOpen=true; freshImp=imp} render()};
   if(due.length){const old=due.slice().sort((a,b)=>(b.days||0)-(a.days||0))[0];
     subRow({t:`${due.length===1&&ckYou(old.m.name)?'Your':due.length===1?esc(old.m.name)+'’s':'Some'} investment figures are ${old.days} days old: drop the latest statements`,s:`From ${dateTxt(old.asOf)} · market figures count as old after 45 days.`,chip:'Old',btn:'Drop statements',go:fresh})}
-  for(const p of nev.slice(0,3)) subRow({t:ckYou(p.m.name)?'You have no statement imported yet':`${esc(p.m.name)} has no statement imported yet`,s:`${fmCnt(p.typed.length,'investment','investments')} typed in. Drop ${ckYou(p.m.name)?'your':esc(p.m.name)+'’s'} statement: Roots sees the name on it and files it under ${ckYou(p.m.name)?'you':esc(p.m.name)}.`,chip:'Typed only',btn:'Drop',go:fresh});
+  for(const p of nev.slice(0,3)) subRow({t:ckYou(p.m.name)?'You have no statement imported yet':`${esc(p.m.name)} has no statement imported yet`,s:`${fmCnt(p.typed.length,'investment','investments')} typed in. Drop ${ckYou(p.m.name)?'your':esc(p.m.name)+'’s'} statement: Roots sees the name on it and files it under ${ckYou(p.m.name)?'you':esc(p.m.name)}.`,chip:'Typed only',btn:'Drop statement',go:fresh});
   /* 9–10 gold and home as one row; renting counts as fine */
   {const g=cell('gold'), h=cell('home'), st=g.st==='low'?'low':g.st==='na'?'na':'ok';
     it.push({g:'box',n:'9–10',t:'Gold and home',s:`${g.line}. ${h.line}.`,chip:MB_WORD[st]==='Too low'?g.word:MB_WORD[st],st,ok:st==='ok',m:2,btn:'See',go:ck(g.st==='ok'?'home':'gold')})}
@@ -9543,7 +9652,7 @@ function revDue(){const R=revR(); if(!R||!R.on) return null; const p=revPrev(); 
 function revMix(){try{const M=mixPlan(), X=mixNow(); if(!M||!M.T||!X) return null; return {now:Math.round(X.now*100),chose:Math.round(X.right*100),amt:Math.abs(X.eq-X.rightAmt),mon:M.mon}}catch(e){return null}} /* v7: mix — the right share from mixPlan(), the one owner; p3-w0: on long-term money (mixNow), as Our mix shows it */
 function revRenew(){const t=revToday(), end=t+183*864e5, out=[];
   for(const p of state.policies){const nm=esc(p.name||POLICY_TYPES[p.type]||'Policy')+(p.inst?` · ${esc(p.inst)}`:'');
-    if(p.employer){out.push({p,nm,when:'Renews with your job',amt:'paid by your company',t:end,sum:0}); continue}
+    if(p.employer){out.push({p,nm,when:'Renews with your job, paid by your company',amt:'',t:end,sum:0}); continue} /* p3-ui-checkup: one phrase, not two columns that run together */
     if(['month','quarter','half'].includes(p.freq)&&(p.premAmt>0)){let d=0; try{d=insNextDue(p)}catch(e){} out.push({p,nm,when:d?`Next on ${dateTxt(d)}`:'Every '+({month:'month',quarter:'3 months',half:'6 months'})[p.freq],amt:`${fmt(p.premAmt)} ${POL_FREQ[p.freq]||''}`,t:d||t,sum:p.premAmt*({month:6,quarter:2,half:1})[p.freq]}); continue}
     let d=polAt(p.renewOn); for(let i=0;i<60&&d&&d<t;i++){const x=new Date(d); x.setFullYear(x.getFullYear()+1); d=x.getTime()}
     if(d&&d<=end) out.push({p,nm,when:`${dateTxt(d)} · in ${Math.round((d-t)/864e5)} days`,amt:p.premium?fmt(p.premium):'',t:d,sum:p.premium||0});
@@ -9572,9 +9681,9 @@ function revItems(){
   add('Fresh figures','life','Check what changed in your life','New job, child, loan, move, or someone’s health? Update Family and Income & spending.',`<p class="rv-acts"><button class="btn sm" data-rv="nochange">Nothing changed</button><button class="btn sm ghost" data-rv="go" data-t="guide" data-s="people">Open Family</button></p>`);
   const tot=rn.reduce((s,x)=>s+x.sum,0);
   add('Insurance','renew','Policies renewing in the next 6 months','Keep the money ready in the account you pay bills from.',rn.length?`<div class="rv-mini">${rn.map(x=>`<div><span><b>${x.nm}</b></span><span>${esc(x.when)}</span><span class="r">${x.amt}</span></div>`).join('')}${tot?`<div class="tot"><span><b>Due in the next 6 months</b></span><span></span><span class="r"><b>${fmt(tot)}</b></span></div>`:''}</div>`:'<p class="hint">No policies added yet.</p>');
-  add('Insurance','papers','Policy papers missing',miss.length?`${miss.length} of ${state.policies.length} polic${state.policies.length===1?'y has':'ies have'} no paper in Roots, so nobody can check what ${miss.length===1?'it covers':'they cover'}.`:'Every policy has its paper in Roots.',miss.length?`<div class="rv-mini">${miss.map(p=>`<div><span><b>${esc(p.name||POLICY_TYPES[p.type]||'Policy')}</b></span><span>${p.employer?'ask HR for the PDF':esc(p.docs||'')}</span><span class="ck-tag ck-mid">No paper</span></div>`).join('')}</div><p class="rv-acts"><button class="btn sm" data-pol="pick">${ic('upload')}Add from a PDF</button></p>`:'');
-  add('Insurance','cover','People not covered',[un.med.length?`${esc(un.med.map(m=>m.name).join(' and '))} ${un.med.length===1?'has':'have'} no medical cover.`:'Everyone has medical cover.',un.life.length?`${esc(un.life.map(m=>m.name).join(' and '))} earn${un.life.length===1?'s':''} but ${un.life.length===1?'has':'have'} no life cover.`:''].filter(Boolean).join(' '),`<p class="rv-acts"><button class="btn sm ghost" data-rv="go" data-t="data" data-s="cover">See cover per person ›</button></p>`);
-  add('Insurance','nom','Check nominees',nm.length?nm.slice(0,3).map(r=>`${esc(r.p.name||'A policy')}: ${r.kid?`${esc(r.mm.name)} with no appointee`:r.lvl==='warn'&&r.paper&&r.typed?'the paper and the Family file differ':r.who?'check the nominee':'nominee not known'}`).join(' · ')+'.':'The nominees on the papers match your Family file.',`<p class="rv-acts"><button class="btn sm ghost" data-rv="ff">Open wills and nominees ›</button></p>`);
+  add('Insurance','papers','Policy papers missing',miss.length?`${miss.length} of ${state.policies.length} polic${state.policies.length===1?'y has':'ies have'} no paper in Roots, so nobody can check what ${miss.length===1?'it covers':'they cover'}.`:state.policies.length?'Every policy has its paper in Roots.':'No policies added yet.',miss.length?`<div class="rv-mini">${miss.map(p=>`<div><span><b>${esc(p.name||POLICY_TYPES[p.type]||'Policy')}</b></span><span>${p.employer?'ask HR for the PDF':esc(p.docs||'')}</span><span class="ck-tag ck-mid">No paper</span></div>`).join('')}</div><p class="rv-acts"><button class="btn sm" data-pol="pick">${ic('upload')}Add from a PDF</button></p>`:'');
+  add('Insurance','cover','People not covered',[un.med.length?`${esc(un.med.map(m=>m.name).join(' and '))} ${un.med.length===1?'has':'have'} no medical cover.`:state.members.length?'Everyone has medical cover.':'No family members added yet.',un.life.length?`${esc(un.life.map(m=>m.name).join(' and '))} earn${un.life.length===1?'s':''} but ${un.life.length===1?'has':'have'} no life cover.`:''].filter(Boolean).join(' '),`<p class="rv-acts"><button class="btn sm ghost" data-rv="go" data-t="data" data-s="cover">See cover per person ›</button></p>`);
+  add('Insurance','nom','Check nominees',nm.length?nm.slice(0,3).map(r=>`${esc(r.p.name||'A policy')}: ${r.kid?`${esc(r.mm.name)} with no appointee`:r.lvl==='warn'&&r.paper&&r.typed?'the paper and the Family file differ':r.who?'check the nominee':'nominee not known'}`).join(' · ')+'.':state.policies.length?'The nominees on the papers match your Family file.':'No policies added yet, so there are no nominees to check.',`<p class="rv-acts"><button class="btn sm ghost" data-rv="ff">Open wills and nominees ›</button></p>`);
   const pts=mx?Math.abs(mx.now-mx.chose):0;
   add('Investments','mix','Bring the mix back',mx?(pts<5?`About ${mx.chose}% in shares is right for your long-term money, and you have ${mx.now}%. Close enough.`:`About ${mx.chose}% in shares is right for your long-term money; you now have ${mx.now}%. ${(s=>s?s.t:`Steer new savings into ${mx.now>mx.chose?'PF, PPF, FDs or debt funds':'shares funds'} instead of selling.`)((()=>{try{return mx7Steps(mixPlan())[0]}catch(e){return null}})())} Our mix shows which pot.`) /* v7: mix: the first step from Our mix */:'Add your investments in Investments to see the mix.',`<p class="rv-acts"><button class="btn sm ghost" data-rv="go" data-t="data" data-s="mix">Open Our mix ›</button></p>`);
   const F=state.holdings.filter(h=>MF_CLS.has(h.cls)&&h.value>0), fx=F.filter(h=>/flexi/i.test(mfKind(h).sub||'')).length, rg=F.filter(h=>mfPlan(h)[0]==='regular').length, id=F.filter(h=>mfOpt(h)[0]==='idcw').length;
@@ -9826,7 +9935,7 @@ function mbCells(){
       btn:mbPolBtns('life','How to choose a term plan','term insurance',worst&&mem(worst))})}
   /* 5–7 goals by when the money is needed; they come after the safety net */
   const prot=C.every(c=>c.st==='ok'||c.st==='na'), GP=typeof goalPlan==='function'?state.goals.filter(g=>g.year>=YEAR&&g.today>0).map(goalPlan):[];
-  for(const [bk,n,t,s] of [['near',5,'Almost there','Under 3 yrs'],['mid',6,'In some time','3–7 yrs'],['far',7,'Far away','7+ yrs']]){
+  for(const [bk,n,t,s] of [['near',5,'Goals within 3 years','Under 3 yrs'],['mid',6,'Goals in 3 to 7 years','3–7 yrs'],['far',7,'Goals 7+ years away','7+ yrs']]){
     const B=typeof gBucket==='function'?gBucket(bk):{w:'',keep:'a safe place'}, ps=GP.filter(p=>p.bk===bk), wrong=ps.filter(p=>p.wrong&&!p.g.keepShares), need=ps.reduce((a,p)=>a+(p.covered?0:p.sip||0),0);
     const cost=ps.reduce((a,p)=>a+p.cost,0), set=ps.reduce((a,p)=>a+Math.min(p.fv||0,p.cost),0); let st, act='';
     if(!ps.length) st='later';
@@ -10274,7 +10383,8 @@ const CU_KS={ok:'ok',low:'mid',none:'bad',na:'na',later:'na'};
 /* step 2's two parts */
 function cuEfParts(){
   const e=emergency(), PG={page:'sugg/check'}, s0=scope; let lq='', q=null;
-  try{scope=''; lq=liqCard(); q=liqSum(state.holdings)}catch(x){console.error(x)}finally{scope=s0}
+  const lq0=[LQ.now[1],LQ.locked[1],LQ.slow[1]]; /* p3-ui-checkup: on Check-up the three parts are shades of grey, not the blue of buttons or the orange of a warning */
+  try{scope=''; LQ.now[1]='--cu-lq1'; LQ.locked[1]='--cu-lq2'; LQ.slow[1]='--cu-lq3'; lq=liqCard(); q=liqSum(state.holdings)}catch(x){console.error(x)}finally{scope=s0; [LQ.now[1],LQ.locked[1],LQ.slow[1]]=lq0}
   const st=e.need?{t:`${pct(Math.min(1,e.have/e.need))} there`,k:e.have>=e.need?'ok':e.have>=e.need/2?'mid':'bad'}:null;
   return `<div class="cu-ef">${foldList([fold('ef-card','Your emergency fund',e.need?`${fmt(e.have)} of ${fmt(e.need)} · aim ${e.months} months of costs`:'Add your monthly spending to size it',st,cuStrip(efCard()),{icon:'shield',...PG}),
     lq?fold('ef-liq','Money you can use quickly',q?`${fmt(q.now)} within days · ${fmt(q.tot)} in all`:'',null,cuStrip(lq),{icon:'wallet',...PG}):''])}</div>`;
@@ -10285,8 +10395,9 @@ function cuLadder(){
   if(mbOpen&&mbOpen!=='-'){const id=foldId('mb-'+mbOpen,PG); openAcc.add(id); openAcc.delete('x:'+id)} mbOpen=null;
   const G=[['Base',['cf']],['Safety net',['ef','med','life']],['Goals',['near','mid','far']],['Later life and extras',['ret','gold','home','will']]];
   const rung=c=>{if(!c) return ''; const isN=!!nx&&c.k===nx.k, before=nx&&c.n>nx.n?C.filter(x=>x.n>=nx.n&&x.n<c.n&&x.st!=='ok'&&x.st!=='later').map(x=>x.n):[];
-    const inner=mbStepCard(c,S,isN?{}:{plain:1,eye:before.length?`You opened this one. It comes after step${before.length>1?'s':''} ${listAnd(before.map(String))}.`:`Step ${c.n} of 11`})+(c.k==='ef'?cuEfParts():'');
-    return fold('mb-'+c.k,`${c.n} · ${c.t}`,c.line,c.word?{t:c.word,k:CU_KS[c.st]||'na'}:null,inner,{open:isN,cls:'cu-r '+c.st+(isN?' nx':''),...PG}).replace('<summary>',`<summary><span class="mb-d">${c.st==='ok'?ic('check'):c.n}</span>`)};
+    const ok=c.st==='ok', b0=String(c.btn||''), c2={...c,btn:ok?b0.replace(/class="btn primary"/g,'class="btn"'):/class="btn primary"/.test(b0)?b0:b0.replace('class="btn"','class="btn primary"'),act:c.act||(ok?'This step is in place: nothing to do now. Roots checks it again whenever your figures change.':'')}; /* p3-ui-checkup */
+    const inner=mbStepCard(c2,S,isN?{}:{plain:1,eye:ok?`Step ${c.n} of 11 · in place`:before.length?`You opened this one. It comes after step${before.length>1?'s':''} ${listAnd(before.map(String))}.`:`Step ${c.n} of 11`})+(c.k==='ef'?cuEfParts():'');
+    return fold('mb-'+c.k,`${c.n} · ${c.t}`,c.grp==='goals'?String(c.line).replace(/^[^·]*· /,'').replace(/^./,x=>x.toUpperCase()):c.line,c.word?{t:c.word,k:CU_KS[c.st]||'na'}:null,inner,{open:isN,cls:'cu-r '+c.st+(isN?' nx':''),...PG}).replace('<summary>',`<summary><span class="mb-d">${c.st==='ok'?ic('check'):c.n}</span>`)};
   const more=C.filter(c=>['med','life'].includes(c.k)&&c.st!=='ok'&&c.st!=='na'&&(!nx||c.k!==nx.k));
   const side=`<div class="card mb-lo-card"><h3>Your left-over this month</h3>${S.inc?`<div class="mb-lor"><span>Left after spending, EMIs and investing</span><b>${fmt(S.free)}</b></div>
       ${nx&&nx.use?`<div class="mb-lor"><span>Step ${nx.n}: ${nx.t.toLowerCase()}</span><b>−${fmt(nx.use)}</b></div><div class="mb-lor tot"><span>Still free</span><b>${fmt(Math.max(0,S.free-nx.use))}</b></div>`:''}
@@ -10296,13 +10407,13 @@ function cuLadder(){
   const rest=healthChecks().filter(x=>x.key==='acc'||x.key==='save'), cst=x=>['ok','low','none'].includes(x.st)?x.st:x.ok?'ok':'na';
   const rw=rest.map(cst).sort((a,b)=>mbRank(a)-mbRank(b))[0];
   const two=rest.length?fold('more',rest.length===2?'Two more checks':'One more check',rest.map(x=>esc(String(x.name||'').replace(/<[^>]+>/g,''))).join(' · '),rw?{t:rw==='ok'?'In place':MB_WORD[rw]||'',k:CU_KS[rw]||'na'}:null,
-    rest.map(x=>`<div class="mb-mr"><span class="mb-rt"><b>${x.name}</b><span>${x.now||x.have}${x.aim?` · aim ${x.aim}`:''}</span>${x.fix?`<span class="hint">${x.fix}</span>`:''}</span><span class="mb-chip ${cst(x)}">${x.word||MB_WORD[cst(x)]}</span></div>`).join(''),{icon:'shieldcheck',...PG}):'';
+    rest.map(x=>`<div class="mb-mr"><span class="mb-rt"><b>${x.name}</b><span>${x.now||x.have}${x.aim?` · aim ${x.aim}`:''}</span>${x.fix?`<span class="hint">${x.fix}</span>`:''}</span><span class="mb-chip ${cst(x)}">${cuChipIc(cst(x))}${x.word||MB_WORD[cst(x)]}</span></div>`).join(''),{icon:'shieldcheck',...PG}):'';
   let cov=''; try{const P=protection(), L=P.life.filter(x=>x.earning), c=protCard();
     cov=fold('cover','How much cover you need',['The sums behind steps 3 and 4',state.members.length&&P.healthNeed?'medical '+fmt(P.medFam)+(P.medPar?' + '+fmt(P.medPar)+' for parents':''):'',L.length?'life '+L.map(x=>fmt(x.need)).join(', '):''].filter(Boolean).join(' · '),null,cuStrip(c),{icon:'umbrella',...PG})}catch(x){console.error(x)}
   return `<div class="mb-wrap"><div class="card mb-lad"><div class="mb-hd"><h2>Your money box: ${S.filled} of 11 filled</h2><p class="sub">Fill it from the top. Safety first, then growth. Click any step to open it.</p></div>
     ${G.map(([g,ks])=>`<div class="mb-g">${g}</div>${foldList(ks.map(k=>rung(C.find(c=>c.k===k))))}`).join('')}</div><aside class="mb-side">${side}</aside></div>
     ${two||cov?`<div class="mb-g cu-mg">More checks</div><div class="cu-more">${foldList([two,cov])}</div>`:''}${typeof shFundLine==='function'?shFundLine():''}
-    <p class="hint" style="margin:10px 0 14px">These are common rules of thumb, not advice made for your family. If people depend on you, or you have one income or a big loan, you will often need more.</p>`;
+    <p class="hint" style="margin:10px 0 14px">These are common rules of thumb, not advice made for your family; the books’ rules are put in Roots’ own words. If people depend on you, or you have one income or a big loan, you will often need more.</p>`;
 }
 function cuNotReady(){
   return `<div class="card"><h2>Your money box</h2><p class="sub">${state.members.length?'Add what you own first: PF, FDs, gold, funds and the rest. Check-up can then go through your money box, step by step.':state.holdings.length?'Add your family first. The checks use each person’s age and take-home pay; no age is guessed.':'Add your family and what you own first. Check-up can then go through your money box, step by step.'}</p>
@@ -10314,7 +10425,7 @@ function cuTodo(){
   const G={box:'Fill your money box',safe:'Keep it safe',gone:'If you’re not there',inv:'Ready to invest'};
   const grpN=g=>{const its=f.items.filter(i=>i.g===g&&!i.opt); return `${its.filter(i=>i.ok).length} of ${its.length}`};
   const cellOk=k=>{const c=S.C.find(x=>x.k===k); return !!c&&c.st==='ok'};
-  const row=i=>`<button class="ob-fi${i.ok?' ok':''}${i.sub?' sub':''}" data-ob="fin" data-i="${f.items.indexOf(i)}"><span class="ob-fd">${i.sub?'↳':i.ok?ic('check'):i.n||''}</span><span class="ob-ft"><b>${i.t}</b>${i.s?`<span>${i.s}</span>`:''}</span>${i.chip&&!(i.ok&&!i.sub&&i.chip==='In place')?`<span class="mb-chip ${i.st}">${i.chip}</span>`:''}<span class="ob-fm">${i.ok?'Done':(i.btn||'')+(i.btn?'':i.m+' min')}</span>${ic('chev','go')}</button>`;
+  const row=i=>`<button class="ob-fi${i.ok?' ok':''}${i.sub?' sub':''}" data-ob="fin" data-i="${f.items.indexOf(i)}"><span class="ob-fd">${i.sub?'↳':i.ok?ic('check'):i.n||''}</span><span class="ob-ft"><b>${i.t}</b>${i.s?`<span>${i.s}</span>`:''}</span>${i.chip&&!(i.ok&&!i.sub&&i.chip==='In place')?`<span class="mb-chip ${i.st}">${cuChipIc(i.st)}${i.chip}</span>`:''}<span class="ob-fm">${i.ok?'Done':(i.btn||'')+(i.btn?'':i.m+' min')}</span>${ic('chev','go')}</button>`;
   const head=`<div class="card ob-fh2"><h2>${f.left?`${f.left} job${s1(f.left)} left · your money box is ${p}% filled`:`All done · your money box is ${p}% filled`}</h2><p class="sub">${f.left?'The figure is weighted by what protects the family most: the emergency fund, medical cover and life cover count most. Touch ID does not move it.':'Roots has what it needs for now. New jobs, like an old statement or a missing policy paper, will show up here.'}</p>
     <div class="ob-mbx">${S.C.map(c=>`<span class="ob-mbc ${c.st}" style="flex:${S.w(c.k)}" title="${c.n} · ${c.t}: ${c.word}"><i style="width:${Math.round(c.fill*100)}%"></i><em>${c.n}</em></span>`).join('')}</div>
     <div class="ob-fgs">${['safe','gone','inv'].filter(g=>f.items.some(i=>i.g===g&&!i.opt)).map(g=>`<span>${G[g]} <b>${grpN(g)}</b></span>`).join('')}</div>
@@ -11062,7 +11173,7 @@ function vLife(){
   let C=[]; try{C=mmCards()}catch(e){console.error(e)}
   return `<div class="mm-intro"><p>When life changes, the books say change the money box. Pick what happened: Roots shows the steps with your own figures.</p><span class="mm-from">${ic('book')}From the books</span></div>
     <div class="mm-g">${C.map(o=>mmCard(o,hi)).join('')}</div>
-    <p class="hint mm-foot">These are the books’ rules of thumb, shown with your figures, not advice made for your family. Roots never moves money: “Do it” opens the right page or lays out the steps.</p>`;
+    <p class="hint mm-foot">These are the books’ rules of thumb, shown with your figures, not advice made for your family. Roots never moves money: the button on each card opens the right page or lays out the steps.</p>`;
 }
 /* ---- flow 1: a bonus, a lump sum, an inheritance or a property sale ---- */
 function mmBonus(){
@@ -11373,7 +11484,7 @@ function mx7Page(stage){
   for(const p of P.goals){const s=mx7St(p), pc=Math.round(p.right*100), y=p.yrs;
     const rule=y<3?'Needed within 3 years: all of it safe, in an FD, liquid or money market fund.':y<=7?`${yrsTxt(y)} away: the books keep about ${pc}% in shares (a tenth at 3 years, half at 7).`:y<=10?`${yrsTxt(y)} away: from half up to all in shares.`:'More than 10 years away: nearly all in shares is fine.';
     const note=p.money>0?`${what(p.parts)}. ${rule}`:`Nothing set aside yet. ${rule} <a href="#" data-tab="needs" data-sub="goals">Choose the money for it in Goals ›</a>`;
-    rows.push(row('',`${esc(p.name)} · ${p.g.year}`,note,mx7Chips(y<=7?'reduce-choice-by-box':'mf-asset-allocation',y<=7?'mf-asset-allocation':'product-per-cell'),fmt(p.money),yrs(y),y>10&&pc===100?'up to 100%':`${y>=3&&y<=7?'about ':''}${pc}%`,p.money>0?fmt(p.rightAmt):'—',...nowC(p),mx7Tag(s)))}
+    rows.push(row('',`${esc(p.name)} · ${p.g.year}`,note,mx7Chips(y<=7?'reduce-choice-by-box':'mf-asset-allocation',y<=7?'mf-asset-allocation':'product-per-cell'),fmt(p.money),yrs(y),y>10&&pc===100?'up to 100%':`${y>=3&&y<=7?'about ':''}${pc}%`,p.money>0?fmt(p.rightAmt):'',...nowC(p),mx7Tag(s)))} /* p3-ui-checkup: one dash in a pot not started, not two */
   {const p=P.ret, s=mx7St(p), pc=Math.round(p.right*100), rk=Math.round(P.risk);
     const rule=(p.old?'Around 80 the books keep it all safe.':p.retired?'After retiring the books keep about 30% in a gentle equity fund (an aggressive hybrid fund) and 70% safe, for income.':`100 minus ${P.adults>1?'the adults’ average age':'your age'} (${P.A})${rk?`, ${rk<0?'minus':'plus'} ${Math.abs(rk)} for your comfort`:''} = ${p.cap!=null?p.byDate:pc}%, a little less each year.`)+(p.cap!=null?' '+fx1CapTxt(p):'');
     const pf=p.parts.some(x=>['epf','ppf','post','fd'].includes(x.h.cls))&&s.k==='mid'&&p.now<p.right?' PF and other safe savings fill the safe part, so it is short of shares.':'';
@@ -11707,9 +11818,11 @@ function bkScore(){const A=bkAll().filter(x=>x.chk); if(!A.length) return ''; co
   const gst=g=>g.y===g.n?(g.n<g.xs.length?{t:'Add details',k:'na'}:{t:'Fine',k:'ok'}):g.xs.some(x=>x.st.k==='bad')?{t:'To do',k:'bad'}:{t:'To do',k:'mid'};
   const inner=`<div class="fbks-top"><div class="fbks-num">${Y} <small>of ${N} checks you follow</small></div>${sq}</div>
     ${nx.length?`<p class="hint" style="margin:0 0 10px">Next to fix, watch-outs first: ${nx.map(x=>esc(x.chk.charAt(0).toLowerCase()+x.chk.slice(1))).join('; ')}.</p>`:''}
-    <div class="fbks-grid">${open.map(g=>{const s=gst(g); return `<div class="fbks-gr"><div class="fbks-gh"><b>${esc(g.l)}</b><span class="c">${g.y} of ${g.xs.length}</span><span class="fst fst-${s.k}">${FOLD_ST[s.k]?ic(FOLD_ST[s.k]):''}${s.t}</span></div>${g.xs.map(row).join('')}</div>`}).join('')}</div>
+    <div class="fbks-grid cu-fgrid">${(()=>{const card=(g,i)=>{const s=gst(g); return `<div class="fbks-gr" style="order:${i}"><div class="fbks-gh"><b>${esc(g.l.replace(/^[\d–]+ · /,''))}</b><span class="c">${g.y} of ${g.xs.length}</span><span class="fst fst-${s.k}">${FOLD_ST[s.k]?ic(FOLD_ST[s.k]):''}${s.t}</span></div>${g.xs.map(row).join('')}</div>`};
+      /* p3-ui-checkup: two columns of about the same length; each card goes to the shorter one, in money-box order */
+      const C=[[],[]], H=[0,0]; open.forEach((g,i)=>{const k=H[0]<=H[1]?0:1; C[k].push(card(g,i)); H[k]+=g.xs.length+1}); return C.map(c=>`<div class="cu-fcol">${c.join('')}</div>`).join('')})()}</div>
     ${done.length?`<p class="fbks-done">${ic('okc')} Followed in full: ${esc(listAnd(done.map(g=>g.l.replace(/^[\d–]+ · /,''))))}.</p>`:''}
-    <p class="hint" style="margin:8px 0 0">Checks Roots can’t judge yet (“?”) are left out of the count until the details are added. The books’ rules of thumb, in Roots’ own words; not advice made for your family.</p>`;
+    <p class="hint" style="margin:8px 0 0">Checks Roots can’t judge yet (“?”) are left out of the count until the details are added.</p>`;
   return fold('books','Books scorecard',`You follow ${Y} of ${N} of the books’ checks`,Y===N?{t:'All followed',k:'ok'}:{t:`${N-Y} to do`,k:'mid'},inner,{icon:'book',page:'sugg/check'})}
 {const l0=cuLadder; cuLadder=function(){const h=l0.apply(this,arguments); let s=''; try{s=bkScore()}catch(e){console.error(e)} return s?h+`<div class="mb-g cu-mg">From the books</div><div class="cu-more">${foldList([s])}</div>`:h}}
 /* v7: books — end */
@@ -12319,7 +12432,7 @@ function j6Draft(make){const R=revR(); if(!R) return {ans:{},steps:[],drop:{}}; 
 function j6Judge(it,A,B){
   if(!it||it.own||!B) return {auto:null,sees:'Roots cannot see this one. Tick what happened.'};
   const c0=A.checks[it.k], c1=B.checks[it.k]; if(!c1) return {auto:null,sees:'Roots cannot see this one now. Tick what happened.'};
-  const l0=c0?c0.line:'', l1=c1.line.replace(/^No /,'no '), both=l0&&l1&&l0!==l1?`Then ${l0}; now ${l1}.`:l1?`Still ${l1}.`:'';
+  const l0=c0?c0.line.replace(/^No /,'no '):'', l1=c1.line.replace(/^No /,'no '), both=l0&&l1&&l0!==l1?`Then ${l0}; now ${l1}.`:l1?`Still ${l1}.`:'';
   if(c1.st==='ok') return {auto:'done',sees:`${c1.t} is in place now${l1?': '+l1:''}.`};
   if(c0&&(mbRank(c1.st)>mbRank(c0.st)&&c1.st!=='na'||c1.r>c0.r+.02)) return {auto:'half',sees:both||`${c1.t} is better than it was, but not yet in place.`};
   return {auto:'not',sees:both||`${c1.t}: ${j6Low(c1.word)}.`};
@@ -12337,7 +12450,7 @@ function j6NewList(A,B){
   for(const p of J) if(p.it.own&&p.ans!=='done'&&!d.drop[p.k]) out.push({k:p.k,t:p.t,s:String(p.it.s||''),own:true,from:'carried',was:p.ans});
   for(const s of d.steps) if(s&&s.k&&s.t&&!d.drop[s.k]) out.push({k:s.k,t:String(s.t),s:'',own:true,from:'new',mine:true});
   return out}
-function j6Chip(st,word){const k={ok:'ok',low:'mid',none:'bad'}[st]||'na'; return `<span class="ck-tag ck-${k}">${st==='ok'?ic('check'):''}${esc(word||MB_WORD[st]||'')}</span>`}
+function j6Chip(st,word){const k={ok:'ok',low:'mid',none:'bad'}[st]||'na'; return `<span class="ck-tag ck-${k}">${ic({ok:'check',mid:'alert',bad:'alertc',na:'clock'}[k])}${esc(word||MB_WORD[st]||'')}</span>`} /* p3-ui-checkup: every status chip has its icon, not only In place */
 function j6Tile(label,was,now,delta,dk){return `<div class="card j6-tile"><div class="j6-tl">${label}</div><div class="j6-tn">${was!=null?`<span class="j6-was">${was}</span><span class="j6-ar" aria-label="then, now">→</span>`:''}<span class="j6-now">${now}</span></div><div class="j6-dl j6-${dk||'same'}">${delta}</div></div>`}
 function j6Delta(a,b,f){if(a==null||b==null) return ['','same']; const d=b-a; if(Math.abs(d)<f) return ['About the same','same']; return [`${d>0?'▲':'▼'} ${fmt(Math.abs(d))}`,d>0?'up':'down']}
 function j6Money(A,B){
@@ -12362,7 +12475,7 @@ function j6Housekeeping(){
   const its=revItems(), n=its.filter(x=>x.done).length; let g='', body='';
   for(const x of its){if(x.g!==g){g=x.g; body+=`<div class="rv-grp">${g}</div>`}
     const ex=String(x.extra||'').replace(/data-rv="nochange"/g,'data-cu="nochange"').replace(/data-rv="ff"/g,'data-tab="guide" data-sub="wills"');
-    body+=`<div class="rv-it${x.done?' done':''}"><button class="rv-cb${x.done?' on':''}" data-cu="tick" data-k="${x.k}" role="checkbox" aria-checked="${x.done}" aria-label="Done: ${esc(String(x.t).replace(/<[^>]+>/g,''))}">${x.done?ic('check'):''}</button><div class="rv-t"><b>${x.t}</b><span>${x.x}</span>${ex}</div><div class="rv-last"><b>${x.done?'Today':x.last?dateTxt(x.last):'Never'}</b>${x.done?'done':'last done'}</div></div>`}
+    body+=`<div class="rv-it${x.done?' done':''}"><button class="rv-cb${x.done?' on':''}" data-cu="tick" data-k="${x.k}" role="checkbox" aria-checked="${x.done}" aria-label="Done: ${esc(String(x.t).replace(/<[^>]+>/g,''))}">${x.done?ic('check'):''}</button><div class="rv-t"><b>${x.t}</b><span>${x.x}</span>${ex}</div><div class="rv-last cu-last">${x.done?'Done <b>today</b>':x.last?`Last done <b>${dateTxt(x.last)}</b>`:'Not done yet'}</div></div>`} /* p3-ui-checkup: one line, read left to right */
   return fold('j6-house','Housekeeping',`Statements, renewals, papers, nominees, the mix and your funds · ${n} of ${its.length} done`,n===its.length?{t:'Done',k:'ok'}:null,`<p class="hint" style="margin:0 0 6px">The same 8 checks as before. Roots keeps your ticks until you save the review.</p>${body}`,{icon:'clipboard'})}
 function j6Page(){
   const R=revR()||{}, list=j6List(), now=Date.now(), nx=revNext(), due=revDue();
@@ -12371,8 +12484,8 @@ function j6Page(){
   if(Be&&Ae&&j6At(Be)<=j6At(Ae)){const t=Ae; Ae=Be; Be=t} if(Be&&Ae===Be) Be=null;
   const A=j6View(Ae), B=j6View(Be||j6Live()), live=B.live, nm=A?j6Short(A.name):'';
   const days=A?Math.max(0,Math.round(((live?revToday():new Date(new Date(B.at).toDateString()).getTime())-new Date(new Date(A.at).toDateString()).getTime())/864e5)):0;
-  const nxTxt=nx?`next review ${dateTxt(nx.t)}${nx.name&&nx.name!=='Your second date'?` (${esc(nx.name)})`:''}`:'';
-  const head=`<div class="j6-head"><div><h2>${A?`Since your ${esc(j6Rv(A.name))}`:'Your first review: today’s figures'}</h2><span class="hint">${A?`${esc(j6Cap(j6Short(A.name))||'Last review')}, ${dateTxt(A.at)} → ${live?'today, '+dateTxt(now):esc(j6Short(B.name))+', '+dateTxt(B.at)} · ${days} day${days===1?'':'s'}`:`Today, ${dateTxt(now)}`}${live&&nxTxt?' · '+nxTxt:''}</span></div>
+  const nxTxt=nx?`next review ${dateTxt(nx.t)}${nx.name&&nx.name!=='Your second date'?` (${esc(cuRvMid(nx.name))})`:''}`:'';
+  const head=`<div class="j6-head"><div><h2>${A?`Since ${esc(cuRvThe(A.name,'your'))}`:'Your first review: today’s figures'}</h2><span class="hint">${A?`${esc(j6Cap(j6Short(A.name))||'Last review')}, ${dateTxt(A.at)} → ${live?'today, '+dateTxt(now):esc(j6Short(B.name))+', '+dateTxt(B.at)} · ${days} day${days===1?'':'s'}`:`Today, ${dateTxt(now)}`}${live&&nxTxt?' · '+nxTxt:''}</span></div>
     <span class="j6-hb noprint">${due&&live?`<button class="btn sm" data-rv="snooze">Remind me next week</button>`:''}${!R.on&&live?`<button class="btn sm" data-sact="open" data-k="remind">${ic('bell')}Turn on the reminder</button>`:''}${!live?`<button class="btn sm" data-j6="today">Back to today</button>`:''}<button class="btn sm" data-j6="print">${ic('download')}Save as PDF</button></span></div>`;
   const first=!A?`<div class="callout j6-first">${ic('repeat')}<span>There is no saved review yet, so there is nothing to compare. These are today’s figures. Save this review at the end of the page: ${nx?`the next one, on ${dateTxt(nx.t)},`:'the next one'} puts these figures beside the new ones and checks the to-do list below.</span></div>`
     :A.legacy?`<p class="hint j6-leg">Your review on ${dateTxt(A.at)} kept only net worth and the share in shares. From the next review, every check, goal and to-do item is compared.</p>`:'';
@@ -12388,13 +12501,13 @@ function j6Page(){
   /* last time's list */
   let prom='';
   if(A&&!A.legacy){const J=j6Judged(A,B,live);
-    prom=`<div class="card j6-card"><h2>What you said you would do at ${esc(j6AtName(A.name))}</h2>${J.length?`<p class="sub">${live?'Roots judges each one from your figures. Tap one to correct it.':`As it stood at the ${esc(j6Rv(B.name))}.`}</p><div class="j6-prom">${J.map(p=>{const a=J6_ANS[p.ans];
-      const chip=a?(live?`<button class="ck-tag ck-${a[1]} j6-ans" data-j6="ans" data-k="${esc(p.k)}" aria-label="${esc(a[0])}. Change it">${p.ans==='done'?ic('check'):''}${a[0]}</button>`:`<span class="ck-tag ck-${a[1]} j6-ans">${p.ans==='done'?ic('check'):''}${a[0]}</span>`)
+    prom=`<div class="card j6-card"><h2>What you said you would do at ${esc(j6AtName(A.name))}</h2>${J.length?`<p class="sub">${live?'Roots judges each one from your figures. Tap one to correct it.':`As it stood at ${esc(cuRvThe(B.name,'the'))}.`}</p><div class="j6-prom">${J.map(p=>{const a=J6_ANS[p.ans];
+      const chip=a?(live?`<button class="ck-tag ck-${a[1]} j6-ans" data-j6="ans" data-k="${esc(p.k)}" aria-label="${esc(a[0])}. Change it">${ic({done:'check',half:'alert',not:'alertc'}[p.ans])}${a[0]}</button>`:`<span class="ck-tag ck-${a[1]} j6-ans">${ic({done:'check',half:'alert',not:'alertc'}[p.ans])}${a[0]}</span>`)
         :live?`<span class="j6-tick">${Object.entries(J6_ANS).map(([k,[l]])=>`<button class="btn sm" data-j6="set" data-k="${esc(p.k)}" data-v="${k}">${l}</button>`).join('')}</span>`:'<span class="ck-tag ck-na j6-ans">Not ticked</span>';
       return `<div class="j6-pr">${chip}<span class="j6-what"><b>${esc(p.t)}</b><span>${esc(p.sees)}${p.by==='you'&&p.auto?` You changed this; Roots saw: ${J6_ANS[p.auto][0].toLowerCase()}.`:''}</span></span></div>`}).join('')}</div>`
       :`<p class="sub" style="margin:0">Nothing was on the list at ${esc(j6AtName(A.name))}.</p>`}</div>`}
   /* the 11 checks */
-  const hasA=A&&A.inPlace!=null, at=A?esc(j6Cap(j6Short(A.name))):'';
+  const hasA=A&&A.inPlace!=null, at=A?esc(cuRvMid(j6Cap(j6Short(A.name)))):''; /* p3-ui-checkup: mid-sentence, “at your birthday” */
   const ck=`<div class="card j6-card"><h2>The ${B.keys.length||11} checks${hasA?', then and now':''}</h2>${B.keys.length?`<div class="j6-ck${hasA?'':' j6-one'}" role="table" aria-label="The money-box checks"><div class="j6-ckh" role="row"><span role="columnheader">Check</span>${hasA?`<span role="columnheader">At ${at||'last review'}</span><span aria-hidden="true"></span>`:''}<span role="columnheader">${live?'Now':esc(j6Cap(j6Short(B.name)))}</span><span role="columnheader">Your figure ${live?'now':'then'}</span></div>
     ${B.keys.map(k=>{const c=B.checks[k], p=hasA?A.checks[k]:null, turn=p&&p.st!=='ok'&&c.st==='ok', slip=p&&p.st==='ok'&&c.st!=='ok', same=p&&p.line&&p.line===c.line;
       return `<div class="j6-ckr${turn?' j6-turn':''}" role="row"><span class="j6-ckn" role="cell"><b>${c.n} · ${esc(c.t)}</b></span>${hasA?`<span class="j6-ckt" role="cell">${p?j6Chip(p.st,p.word):'<span class="hint">not kept</span>'}</span><span class="j6-ar" aria-hidden="true">→</span>`:''}<span class="j6-ckw" role="cell">${j6Chip(c.st,c.word)}${turn?'<span class="j6-sr"> turned green</span>':slip?'<span class="j6-sr"> slipped</span>':''}</span><span class="j6-ckf" role="cell">${esc(c.line)}${same&&c.st!=='ok'?', both times':''}</span></div>`}).join('')}</div>`:'<p class="hint">Add your family to see the checks.</p>'}</div>`;
@@ -12408,14 +12521,14 @@ function j6Page(){
   let todo='';
   if(live){const N=j6NewList(A,B), when=nx?` until ${dateTxt(nx.t)}`:'';
     todo=`<div class="card j6-card"><h2>Your to-do list${when}</h2><p class="sub">In money-box order.${A&&!A.legacy?` What was not done at ${esc(j6AtName(A.name))} is carried over and marked.`:' The next review checks each one.'}</p>
-      ${N.length?`<div class="j6-todo">${N.map((x,i)=>`<div class="j6-td"><span class="j6-n">${i+1}</span><span class="j6-what"><b>${esc(x.t)}</b>${x.s?`<span>${esc(x.s)}</span>`:''}</span>${x.from==='carried'?`<span class="ck-tag ck-${x.was==='not'?'mid':'na'}">From ${esc(j6Short(A.name))}</span>`:'<span class="ck-tag j6-new">New</span>'}${x.own?`<button class="j6-x noprint" data-j6="drop" data-k="${esc(x.k)}" aria-label="Take “${esc(x.t)}” off the list" title="Take off the list">${ic('x')}</button>`:''}</div>`).join('')}</div>`
+      ${N.length?`<div class="j6-todo">${N.map((x,i)=>`<div class="j6-td"><span class="j6-n">${i+1}</span><span class="j6-what"><b>${esc(x.t)}</b>${x.s?`<span>${esc(x.s)}</span>`:''}</span>${x.from==='carried'?`<span class="ck-tag ck-${x.was==='not'?'bad':x.was==='half'?'mid':'na'}">${ic(x.was==='not'?'alertc':x.was==='half'?'alert':'clock')}From ${esc(cuRvMid(j6Short(A.name)))} · ${x.was==='not'?'not done':x.was==='half'?'half done':'carried over'}</span>`:A&&!A.legacy?'<span class="ck-tag j6-new">New</span>':''}${x.own?`<button class="j6-x noprint" data-j6="drop" data-k="${esc(x.k)}" aria-label="Take “${esc(x.t)}” off the list" title="Take off the list">${ic('x')}</button>`:''}</div>`).join('')}</div>`
         :`<p class="cu-ok">${ic('okc')}<span>Every money-box step that can be checked is in place. Add a step of your own if there is something to do.</span></p>`}
-      <div class="j6-add noprint"><input data-j6in maxlength="140" placeholder="A step of your own, e.g. Get term plan quotes for Spouse" aria-label="A step of your own"><button class="btn sm" data-j6="add">${ic('plus')}Add a step</button></div>
+      <div class="j6-add noprint"><input data-j6in maxlength="140" placeholder="e.g. Get term plan quotes for Spouse" aria-label="A step of your own"><button class="btn sm" data-j6="add">${ic('plus')}Add a step</button></div>
       ${j6Housekeeping()}
-      <div class="j6-save noprint"><span class="hint">Saving keeps this page as a snapshot on this Mac.${nx?` The ${esc(j6Rv(nx.name==='Your second date'?dateTxt(nx.t):nx.name))} compares with it.`:' The next review compares with it.'}</span><button class="btn primary" data-cu="rvdone">Save this review</button></div></div>`}
+      <div class="j6-save noprint"><span class="hint">Saving keeps this page as a snapshot on this Mac.${nx?` ${esc(j6Cap(cuRvThe(nx.name==='Your second date'?dateTxt(nx.t):nx.name,'the')))} compares with it.`:' The next review compares with it.'}</span><button class="btn primary" data-cu="rvdone">Save this review</button></div></div>`}
   else if(B.todo){todo=`<div class="card j6-card"><h2>The to-do list made at ${esc(j6AtName(B.name))}</h2>${B.todo.length?`<div class="j6-todo">${B.todo.map((x,i)=>`<div class="j6-td"><span class="j6-n">${i+1}</span><span class="j6-what"><b>${esc(x.t)}</b>${x.s?`<span>${esc(x.s)}</span>`:''}</span></div>`).join('')}</div>`:'<p class="sub" style="margin:0">Nothing was on the list.</p>'}</div>`}
   /* past reviews and the dates */
-  const dates=revDates().map(d=>{const n2=revName(d), o=revOcc().find(x=>x.name===n2&&x.t>=revToday()); return `<div class="mb-lor"><span>${esc(n2)}</span><b>${o?dateTxt(o.t):''}</b></div>`}).join('');
+  const dates=revDates().map(d=>{const n2=revName(d), o=revOcc().find(x=>x.name===n2&&x.t>=revToday()); return {t:o?o.t:Infinity,h:`<div class="mb-lor"><span>${esc(n2==='Your second date'?'Second review date':n2)}</span><b>${o?dateTxt(o.t):''}</b></div>`}}).sort((a,b)=>a.t-b.t).map(x=>x.h).join(''); /* p3-ui-checkup: soonest first */
   const old=(Array.isArray(R.hist)?R.hist:[]).filter(h=>h&&h.at&&!list.some(e=>Math.abs(j6At(e)-h.at)<6e4));
   const opt=(sel,withToday)=>`${withToday?`<option value=""${sel==null?' selected':''}>Today</option>`:''}${list.map((e,i)=>`<option value="${i}"${sel===i?' selected':''}>${esc(j6Cap(j6Short(e.name)))}, ${dateTxt(j6At(e))}</option>`).join('')}`;
   const ai=Ae?list.indexOf(Ae):-1, bi=Be?list.indexOf(Be):null;
@@ -13459,7 +13572,7 @@ function b3Rows(X){
   return R;
 }
 function b3Head(R){const bad=R.filter(r=>r.st!=='ok').length; return !bad?'Your goals are still on track.':bad===R.length?'Here is what the fall means for each goal.':`Most of your goals are still on track; ${bad===1?'one needs':bad+' need'} a look.`}
-function b3RowsHtml(R){return `<div class="b3-rows">${R.map(r=>`<div class="b3-r"><b>${r.name}</b><span>${r.line}</span>${mmTag(r.w,r.st==='ok'?'ok':'warn')}</div>`).join('')}</div>`}
+function b3RowsHtml(R){return `<div class="b3-rows">${R.map(r=>`<div class="b3-r"><b>${r.name}</b><span>${String(r.line||'').replace(/^[a-z]/,c=>c.toUpperCase())}</span>${mmTag(r.w,r.st==='ok'?'ok':'warn')}</div>`).join('')}</div>`}
 function b3SrcTxt(F){return `${F.src==='prices'?'the price file':'the statement'} of ${dateTxt(F.asOf)}`}
 function b3Card(){
   const X=b3Figs(); if(!X||!X.F) return ''; const R=b3Rows(X), F=X.F, pol=b3Policy();
@@ -13483,7 +13596,7 @@ function b3Page(){
     X.e.need>0?(X.e.eq<1?'Emergency money has no shares in it: leave it alone.':`Emergency money has ${fmt(X.e.eq)} in shares: move it to an FD or a liquid fund when prices are back.`):'',
     'Look at your goals first, not the news.','Do not take money out to “wait it out”.',`Move money between shares and safe kinds only if the mix is ${band} points or more off the right one, and work out the tax first.`].filter(Boolean);
   const s3=signed?`<div class="b3-sh"><h3>3 · Our money rules say</h3><span class="hint">signed ${pol.signed.length>1?'by both of you':''} ${esc(dateTxt(dayMs(pol.signed.at(-1).at)))}</span></div><ul class="b3-ul">${pol.rules.map(r=>`<li>${esc(r)}</li>`).join('')}<li>${def[0]}</li></ul>`
-    :`<div class="b3-sh"><h3>3 · What the books say</h3><span class="hint">Write your own in Our money rules when it comes</span></div><ul class="b3-ul">${def.map(r=>`<li>${r}</li>`).join('')}</ul>`;
+    :`<div class="b3-sh"><h3>3 · What the books say</h3></div><ul class="b3-ul">${def.map(r=>`<li>${r}</li>`).join('')}</ul>`;
   const ck=[`We have waited ${wait} days since we first thought of it.`,'Both of us agree.','Something real changed: a goal, its year, or the holding no longer fits its goal. Not a news story.','We worked out what leaving costs: exit load, tax, the yearly cost difference, and how many months it takes to earn that back.'];
   const end=S.start?S.start+wait*864e5:0;
   const startL=S.start?`Started ${dateTxt(S.start)}; the ${wait} days end on ${dateTxt(end)}. ${window.rootsHost?'Roots reminds you that day, without amounts.':''}`:`Press “Start the ${wait} days” and Roots ${window.rootsHost?'reminds you when they end, without amounts':'shows the date they end'}.`;
@@ -13503,7 +13616,7 @@ function b3Page(){
 {const n0=mmNotice; mmNotice=function(){return n0.apply(this,arguments).filter(x=>x.k!=='fall')}}
 /* the life-change card keeps its place and opens the page; its figure uses the one fall size */
 {const c0=mmCards; mmCards=function(){const C=c0.apply(this,arguments); try{const c=C.find(x=>x.k==='fall'); if(c){const {T,E}=mmEq(), fr=assume('fall')/100, mx=revMix(), aft=T?Math.round(E*(1-fr)/(T-E*fr)*100):0;
-  c.you=E>0?`A ${Math.round(fr*100)}% fall takes your shares and equity funds from <b>${fmt(E)}</b> to about <b>${fmt(E*(1-fr))}</b> on paper. Your mix would be <b>${aft}%</b> in shares${mx?` against the <b>${mx.chose}%</b> set in Our mix`:''}.`:c.you;
+  c.you=E>0?`A 10% fall is common; Roots works out a deeper one, ${Math.round(fr*100)}%. That takes your shares and equity funds from <b>${fmt(E)}</b> to about <b>${fmt(E*(1-fr))}</b> on paper. Your mix would be <b>${aft}%</b> in shares${mx?` against the <b>${mx.chose}%</b> set in Our mix`:''}.`:c.you;
   c.go='data-mm="open" data-k="fall"'; c.gl=b3Seen()?'What it means for us':'See it with our figures'}}catch(e){console.error(e)} return C}}
 {const d0=vDash; vDash=function(){const v=d0.apply(this,arguments); try{if(tab==='dash'&&!scope&&hasData()&&b3Seen()){const c=b3Card(), i=v.indexOf('<div class="hm-top">'); if(c&&i>=0) return v.slice(0,i)+c+v.slice(i)}}catch(e){console.error(e)} return v}}
 {const r0=render; render=function(){const v=r0.apply(this,arguments); try{document.body.classList.toggle('b3-calm',!!state&&!locked&&tab==='dash'&&!scope&&!!b3Seen())}catch(e){} return v}}
@@ -16102,6 +16215,36 @@ function p3sNtc(){
   try{const sp=document.querySelector('#dropOv .drop-fr>span:not(.drop-ic):not(.drop-ok)'); if(sp&&!sp.dataset.p3s){sp.dataset.p3s='1'; sp.textContent=sp.textContent.replace(/\(([^)]*)\)/g,m=>m.replace(/ /g,'\u00a0')).replace(/ · /g,'\u00a0· ')}}catch(e){console.error(e)}
   return v}}
 /* p3-ui-shell js end */
+/* p3-ui-checkup js start */
+/* Build plan 3, UI audit, area checkup. Display only: no figure, rule or engine function changes.
+   cuRvMid / cuRvThe: a review date the family named "Your birthday" reads "at your birthday" and "Since your birthday review",
+   never "your Your birthday". Read j6Rv only when called (it is a const declared earlier in the file).
+   cuUiPass (after every render, Money box only): the Books scorecard joins "More checks" instead of a second "From the books"
+   heading under the books strip, and the rules-of-thumb line ends the page instead of sitting above the scorecard. */
+function cuChipIc(st){return ic({ok:'okc',low:'alert',mid:'alert',none:'alertc',bad:'alertc'}[st]||'clock')}
+function cuRvMid(n){return String(n??'').replace(/^Your\s/,'your ')}
+function cuRvThe(n,art){const m=/^your\s+(.+)$/i.exec(String(n??'').trim()); return m?'your '+j6Rv(m[1]):art+' '+j6Rv(n)}
+function cuUiPass(){
+  if(!state||locked||tab!=='sugg') return;
+  const m=document.getElementById('main'); if(!m) return;
+  if(sub.sugg==='review') m.querySelectorAll('.j6 .rv-mini .ck-tag:not(:has(svg))').forEach(t=>{const k=(/ck-(ok|mid|bad|na)/.exec(t.className)||[])[1]; if(k) t.insertAdjacentHTML('afterbegin',ic({ok:'check',mid:'alert',bad:'alertc',na:'clock'}[k]))}); /* Housekeeping's chips carry their icon too */
+  if((sub.sugg||'check')!=='check') return;
+  const lab=[...m.querySelectorAll(':scope>.mb-g.cu-mg')], more=lab.find(x=>x.textContent.trim()==='More checks'), bk=lab.find(x=>x.textContent.trim()==='From the books');
+  if(bk){const box=bk.nextElementSibling, to=more&&more.nextElementSibling&&more.nextElementSibling.querySelector(':scope>.fold-l'), from=box&&box.matches('.cu-more')&&box.querySelector(':scope>.fold-l');
+    if(to&&from){while(from.firstChild) to.appendChild(from.firstChild); box.remove(); bk.remove()} else if(!more) bk.textContent='More checks'}
+  const dis=[...m.querySelectorAll(':scope>p.hint')].find(p=>/common rules of thumb, not advice/.test(p.textContent));
+  if(dis&&m.lastElementChild!==dis) m.appendChild(dis);
+}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{cuUiPass()}catch(e){console.error(e)} return v}}
+/* Life changes: two book chips from the same chapter ("Let's Talk Money · Ch 5 ›" twice) looked like one chip shown twice. When a
+   card has two notes from one chapter, each such chip also names its note ("Ch 5: Rule of 72"). */
+function cuChipShort(t){let x=String(t||'').split(':')[0].trim(); if(x.length>24){x=x.slice(0,24); x=x.slice(0,Math.max(10,x.lastIndexOf(' '))).replace(/[,\s]+$/,'')+'…'} return x}
+{const c0=mmChips; mmChips=function(ids){try{const T=kbTopics(), L=(ids||[]).map(id=>T.find(x=>x.id===id)).filter(Boolean), key=t=>t.book.title+'|'+t.ch, n={}; L.forEach(t=>n[key(t)]=(n[key(t)]||0)+1);
+  if(!L.some(t=>n[key(t)]>1)) return c0.apply(this,arguments);
+  const h=L.map(t=>`<button type="button" class="mm-bk" data-lnwhy="${esc(t.id)}" title="Opens the Learn note: ${esc(t.title)}">${esc(t.book.title)} · Ch ${t.ch}${n[key(t)]>1?': '+esc(cuChipShort(t.title)):''} ›</button>`).join('');
+  return h?`<div class="mm-bks">${h}</div>`:''}catch(e){console.error(e); return c0.apply(this,arguments)}}}
+/* p3-ui-checkup js end */
+
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
@@ -17795,19 +17938,20 @@ function allocCard(title,sub,a,risk,holdings,riskCtl='',o={}){
 function protCard(){
   const p=protection(), notes=[];
   const row=(name,kind,have,need)=>{const mx=Math.max(have,need,1), st=have>=need?'green':have>0?'amber':'red';
-    return `<div class="pair"><div>${name}<br><span class="hint">${kind}</span></div><div class="bars" data-tl><div title="Cover now ${fmt(have)}" style="width:${have/mx*100}%;background:var(--tl-${st})"></div><div title="Rule of thumb ${fmt(need)}" style="width:${need/mx*100}%;background:var(--axis)"></div></div><div class="gap">${fmt(have)} now · rule of thumb ${fmt(need)}<br><span class="tl-${st}">${ic(st==='green'?'okc':st==='amber'?'alert':'alertc')}${st==='green'?'In place':(st==='amber'?'Too low':'Missing')+': short by '+fmt(need-have)}</span></div></div>`};
+    return `<div class="pair"><div>${name}<br><span class="hint">${kind}</span></div><div class="bars" data-tl><div title="Cover now ${fmt(have)}" style="width:${have/mx*100}%;background:var(--tl-${st})${have>0?'':';visibility:hidden'}"></div><div title="Rule of thumb ${fmt(need)}" style="width:${need/mx*100}%;background:var(--axis)"></div></div><div class="gap">${fmt(have)} now · rule of thumb ${fmt(need)}<br><span class="tl-${st}">${ic(st==='green'?'okc':st==='amber'?'alert':'alertc')}${st==='green'?'In place':(st==='amber'?'Too low':'Missing')+': short by '+fmt(need-have)}</span></div></div>`};
   const rows=insProtRows(p,row); /* v7: insurance: base cover only, the same figures as the money box and the Insurance page */
   for(const x of p.life) if(!x.earning&&!isDep(x.m)&&age(x.m)<x.m.retire&&!x.m.income) notes.push(ckYou(x.m.name)?'You have no take-home pay entered, so the app does not check life cover for you. If you earn, add your pay in Family, People.':`${esc(x.m.name)} has no take-home pay entered, so the app does not check life cover for ${esc(x.m.name)}. If ${esc(x.m.name)} earns, add the pay in Family, People.`);
   if(p.healthFam>0&&p.healthFam<p.medFam) notes.push('A super top-up policy is usually the cheapest way to raise your medical cover. It is extra cover that starts paying once your hospital bills in a year cross a set amount.');
   if(state.holdings.some(h=>h.cls==='ins')) notes.push('Endowment and ULIP plans mix insurance with investment. They often give little life cover for the premium you pay. Compare what they earn with a term plan plus a separate investment.');
   return `<div class="card"><h2>Do you have enough cover?</h2><p class="sub">Insurance is not an investment. It protects your family when a big hospital bill comes or an earner passes away. With too little cover, one such event can use up your savings.</p>
-    <div class="legend"><span><span class="dot tl3"></span>Coloured bar: cover you have now</span><span><span class="dot" style="background:var(--axis)"></span>Grey bar: rule of thumb (cover to aim for)</span></div>
+    <div class="legend"><span><span class="dot" style="background:var(--tl-green)"></span>Cover you have: in place</span><span><span class="dot" style="background:var(--tl-amber)"></span>Cover you have: too low</span><span><span class="dot" style="background:var(--axis)"></span>Rule of thumb (cover to aim for)</span></div>
     ${rows||'<p class="hint">Add your family members in Family, People to check your cover.</p>'}${notes.length?`<ul class="obs">${notes.map(n=>`<li>${n}</li>`).join('')}</ul>`:''}
     <p class="hint" style="margin:10px 0 0">The rules of thumb used here are not advice made for your family. ${insRuleTxt()}</p></div>`;
 }
 function vSugg(){
   const t=totals(), fam=[];
-  if(!ckReady()) return `<div class="card"><h2>Check-up</h2><p class="sub">${state.members.length?'Add what you own first: PF, FDs, gold, funds and the rest. This screen can then check your money.':state.holdings.length?'Add your family members first. The checks and the rule of thumb for your investment mix use each person’s age and take-home pay. No age is guessed.':'Add your family members and what you own in Investments first. This screen can then check them.'}</p><p style="margin:10px 0 0">${state.members.length?`<button class="btn primary" data-tab="data" data-sub="assets">${ic('plus')}Add what you own</button>`:`<button class="btn primary" data-tab="data" data-sub="people">${ic('plus')}Add your family</button>`}</p></div>`;
+  const cuMx=sub.sugg==='mix', cuThen=cuMx?'Our mix can then set what you own against the rule of thumb for your ages.':'The Check-up can then check your money.'; /* p3-ui-checkup: the empty card names its page */
+  if(!ckReady()) return `<div class="card"><h2>${cuMx?'Our mix':'Check-up'}</h2><p class="sub">${state.members.length?'Add what you own first: PF, FDs, gold, funds and the rest. '+cuThen:state.holdings.length?'Add your family members first. The checks and the rule of thumb for your investment mix use each person’s age and take-home pay. No age is guessed.':'Add your family members and what you own in Investments first. '+cuThen}</p><p style="margin:10px 0 0">${state.members.length?`<button class="btn primary" data-tab="data" data-sub="assets">${ic('plus')}Add what you own</button>`:`<button class="btn primary" data-tab="data" data-sub="people">${ic('plus')}Add your family</button>`}</p></div>`;
   const re=state.holdings.filter(h=>h.cls==='realestate').reduce((s,h)=>s+h.value,0);
   /* The stage is picked from what the family owns outside property: a home cannot be spent or moved around. Tips are shown only when they fit what the family holds. */
   const out=t.assets-re, has=(...k)=>state.holdings.some(h=>k.includes(h.cls)), bad=healthChecks().filter(x=>x.ok===false&&['life','med','ef'].includes(x.key)), hc=k=>bad.some(x=>x.key===k), Y=(c,s)=>c?[s]:[];
