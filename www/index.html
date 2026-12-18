@@ -4001,6 +4001,84 @@ body[data-sec=home] #main{container:hm-main/inline-size}
 .yp-ph{display:none}
 @media (max-width:640px){.yp-k{grid-template-columns:1fr}}
 @media print{.yp-ph{display:block;font-size:20px;font-weight:600;margin:0 0 4px}.yp .card{border:1px solid var(--border)}.yp-fine details{display:block}.yp-fine summary{color:var(--text)}}
+/* p3-review css */
+.j6{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:14px}
+.j6>*{min-width:0}
+.j6>.card,.j6>details.fold{margin:0}
+.j6-head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.j6-head h2{font-size:21px;margin:0 0 2px;letter-spacing:-.01em}
+.j6-head>div{flex:1;min-width:240px}
+.j6-hb{display:flex;gap:8px;flex-wrap:wrap}
+.j6-first{display:flex;gap:10px;align-items:flex-start;margin:0}.j6-first .ic{flex:none;margin-top:2px}
+.j6-leg{margin:0}
+.j6-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.j6-tile{margin:0;padding:14px 15px}
+.j6-tl{font-size:13px;color:var(--text2)}
+.j6-tn{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:4px}
+.j6-was{font-size:14px;color:var(--text3);font-weight:550}
+.j6-ar{color:var(--text3);font-size:14px}
+.j6-now{font-size:20px;font-weight:650;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums}
+.j6-na{font-size:14px;font-weight:500;color:var(--text3)}
+.j6-dl{font-size:12.5px;font-weight:650;margin-top:2px;color:var(--text3)}
+.j6-dl.j6-up,.j6-hr .j6-up{color:var(--tl-green)} .j6-dl.j6-down,.j6-hr .j6-down{color:var(--tl-amber)}
+.j6-why{margin:-4px 0 0;font-size:14px;color:var(--text2)}
+.j6-card h2{margin:0 0 4px}
+.j6-card>.sub{margin:0 0 10px}
+.j6-prom,.j6-todo{display:grid}
+.j6-pr,.j6-td{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--border)}
+.j6-pr:first-child,.j6-td:first-child{border-top:0}
+.j6-what{flex:1;min-width:0}.j6-what b{display:block;font-weight:600}.j6-what span{display:block;font-size:13px;color:var(--text2);margin-top:1px}
+.j6-pr .ck-tag{margin:2px 0 0;flex:none}
+button.j6-ans{border:0;font-family:inherit;cursor:pointer}
+button.j6-ans:hover{filter:brightness(.96)}
+.j6-ans .ic,.j6-ckw .ic,.j6-ckt .ic{width:12px;height:12px;vertical-align:-1px;margin-right:3px}
+.j6-tick{display:flex;gap:4px;flex:none;flex-wrap:wrap;max-width:260px}
+.j6-n{width:22px;height:22px;border-radius:50%;background:var(--wash);color:var(--text2);font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
+.j6-td .ck-tag{margin:2px 0 0;flex:none}
+.ck-tag.j6-new{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.j6-x{border:0;background:none;color:var(--text3);cursor:pointer;padding:2px;border-radius:6px;flex:none}.j6-x:hover{color:var(--text);background:var(--wash)}.j6-x .ic{width:14px;height:14px}
+.j6-add{display:flex;gap:8px;margin:10px 0 12px}
+.j6-add input{flex:1;min-width:0}
+.j6-card details.fold{margin:0 0 4px}
+.j6-save{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.j6-save .hint{flex:1;min-width:220px}
+.j6-ck,.j6-gl{display:grid}
+.j6-ckh,.j6-ckr{display:grid;grid-template-columns:minmax(140px,1fr) 128px 18px 128px minmax(0,2.2fr);gap:8px;align-items:center;padding:8px 6px;border-top:1px solid var(--border)}
+.j6-ck.j6-one .j6-ckh,.j6-ck.j6-one .j6-ckr{grid-template-columns:minmax(140px,1fr) 128px minmax(0,2.4fr)}
+.j6-ckh,.j6-glh{border-top:0;font-size:12.5px;color:var(--text3);font-weight:600}
+.j6-ckr .ck-tag{margin:0}
+.j6-ckr.j6-turn{background:color-mix(in srgb,var(--tl-green) 9%,transparent);border-radius:8px}
+.j6-ckf{font-size:13.5px;color:var(--text2)}
+.j6-ckn b{font-weight:600}
+.j6-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.j6-glh,.j6-glr{display:grid;grid-template-columns:minmax(150px,1.4fr) repeat(4,minmax(0,1fr));gap:8px;align-items:center;padding:8px 6px;border-top:1px solid var(--border)}
+.j6-gl.j6-one .j6-glh,.j6-gl.j6-one .j6-glr{grid-template-columns:minmax(150px,1.4fr) repeat(3,minmax(0,1fr))}
+.j6-glh>span:not(:first-child),.j6-glr>span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.j6-glr i{font-style:normal;color:var(--text3);font-size:12.5px;margin-left:6px}
+.j6-call{margin:10px 0 0}
+.j6-hh,.j6-hr{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:8px;padding:7px 0;border-top:1px solid var(--border);font-size:13.5px}
+.j6-hh{border-top:0;font-size:12.5px;color:var(--text3);font-weight:600}
+.j6-hh>span:not(:first-child),.j6-hr>span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.j6-hr i{font-style:normal;font-size:12px;color:var(--text3)}
+.j6-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.j6-side>.card{margin:0}
+.j6-cmp{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--text2)}.j6-cmp label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.j6-cmp select{max-width:200px}
+@media (max-width:1000px){.j6-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.j6-side{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){
+  .j6-ckh{display:none}
+  .j6-ckr,.j6-ck.j6-one .j6-ckr{grid-template-columns:auto 18px auto 1fr;grid-template-areas:"n n n n" "t a w ." "f f f f";row-gap:4px}
+  .j6-ck.j6-one .j6-ckr{grid-template-areas:"n n n n" "w w w w" "f f f f"}
+  .j6-ckn{grid-area:n}.j6-ckt{grid-area:t}.j6-ckr>.j6-ar{grid-area:a}.j6-ckw{grid-area:w}.j6-ckf{grid-area:f}
+  .j6-glh{display:none}
+  .j6-glr,.j6-gl.j6-one .j6-glr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .j6-glr>span:first-child{grid-column:1/-1}
+  .j6-glr>span:not(:first-child){text-align:left}
+  .j6-glr>span[data-l]::before{content:attr(data-l) ': ';color:var(--text3);font-size:12px}
+  .j6-pr{flex-wrap:wrap}.j6-tick{max-width:none}
+}
+@media (max-width:480px){.j6-tiles{grid-template-columns:minmax(0,1fr)}.j6-hh,.j6-hr{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));font-size:12.5px}}
+@media print{.j6-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.j6 .card{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -11475,6 +11553,191 @@ const askHasKind=t=>{const x=askSplit(t); return /index fund|debt fund|liquid fu
 function askGuardDone(a,q){if(!a||a.blocked||a.stopped||!a.text) return; askGuard(a,q); if(!a.blocked&&askWantsName(q)&&!askHasKind(a.text)){a.raw=a.text; a.blocked=['no kind']; a.text=askCalm(q)}}
 /* p3-w0 js end */
 
+/* p3-review js start */
+/* J6-A: Check-up › Review is one page, "then → now". The last saved review (state.reviews) sits beside today's figures (snapNow()):
+   four figures with arrows, last time's to-do list judged from the figures (the family can correct each one, and ticks its own
+   steps), the 11 checks side by side, goals, and the new to-do list. "Save this review" pushes {at, name, snap, x, todo, judged, of}
+   to state.reviews (every one is kept) and then the old flow runs as before (R.last, R.snap, R.hist, the dates, the reminder).
+   The eight tick-boxes stay, folded as "Housekeeping". Functions only; nothing here runs at load except the wrappers and listeners. */
+const j6Sel={a:null,b:null};
+function j6Txt(h){const s=String(h??''); if(!/[<&]/.test(s)) return s; try{return new DOMParser().parseFromString(s,'text/html').body.textContent||''}catch(e){return s.replace(/<[^>]+>/g,'')}}
+const j6Cap=s=>String(s||'').replace(/^./,c=>c.toUpperCase());
+const j6Low=s=>String(s||'').replace(/^./,c=>c.toLowerCase());
+/* today's figures, in the same shape a saved review keeps */
+function j6Live(){
+  const s=snapNow()||{}, x={lines:{},fill:{}}; let C=[]; try{C=mbCells()}catch(e){}
+  for(const c of C){x.lines[c.k]=j6Txt(c.line); x.fill[c.k]=isFinite(c.r)?Math.round(c.r*1000)/1000:0; (x.acts=x.acts||{})[c.k]=j6Txt(c.act); (x.gaps=x.gaps||{})[c.k]=j6Txt(c.gap)}
+  try{const t=totals(); x.own=Math.round(t.assets); x.owe=Math.round(t.debt)}catch(e){}
+  x.hold=state.holdings.filter(h=>h.value>0).map(h=>({id:h.id,name:String(h.name||'').slice(0,80),v:Math.round(h.value),c:h.invested>0?Math.round(h.invested):null}));
+  x.loans=state.loans.filter(l=>l.balance>0).map(l=>({id:l.id,name:String(l.name||'').slice(0,80),v:Math.round(l.balance)}));
+  try{x.goals=potPlan().map(p=>({id:p.id,name:String(p.g.name||'').slice(0,80),year:p.g.year,cost:Math.round(p.cost||0)}))}catch(e){x.goals=[]}
+  try{const n=needs(); if(n) x.retBy=YEAR+n.yrs}catch(e){}
+  return {at:Date.now(),live:true,snap:s,x};
+}
+function j6List(){return (Array.isArray(state.reviews)?state.reviews:[]).filter(e=>e&&typeof e==='object'&&e.snap&&typeof e.snap==='object').slice().sort((a,b)=>j6At(a)-j6At(b))}
+const j6At=e=>typeof e.at==='number'?e.at:(Date.parse(e.at)||0);
+/* the review before this one: the last saved snapshot, else what an older review kept (net worth and the share in shares) */
+function j6Last(){const L=j6List(); if(L.length) return L[L.length-1];
+  const R=revR()||{}, s=R.snap; if(s&&s.net!=null&&R.last) return {at:R.last,name:'',legacy:true,snap:{net:s.net,mix:s.eqOn==='long'&&s.eq!=null?{now:s.eq/100}:null}};
+  return null}
+function j6View(e){
+  if(!e) return null; const s=e.snap||{}, x=e.x||{}, checks={}, goals={};
+  for(const c of (Array.isArray(s.checks)?s.checks:[])) if(c&&c.k) checks[c.k]={n:c.n,k:c.k,t:String(c.t||''),st:c.st,word:String(c.word||MB_WORD[c.st]||''),line:String((x.lines||{})[c.k]||''),r:+((x.fill||{})[c.k])||0,act:String((x.acts||{})[c.k]||''),gap:String((x.gaps||{})[c.k]||'')};
+  for(const g of (Array.isArray(s.goals)?s.goals:[])) if(g&&g.id) goals[g.id]={id:g.id,name:String(g.name||''),set:+g.set||0,mo:+g.mo||0};
+  for(const g of (Array.isArray(x.goals)?x.goals:[])) if(g&&g.id) goals[g.id]=Object.assign(goals[g.id]||{id:g.id,set:0,mo:0},{name:String(g.name||(goals[g.id]||{}).name||''),year:g.year,cost:+g.cost||0});
+  const ks=Object.keys(checks);
+  return {at:j6At(e),name:String(e.name||''),legacy:!!e.legacy,live:!!e.live,net:typeof s.net==='number'?s.net:null,checks,keys:ks.sort((a,b)=>(checks[a].n||0)-(checks[b].n||0)),
+    inPlace:ks.length?ks.filter(k=>checks[k].st==='ok').length:null,mix:s.mix&&isFinite(s.mix.now)?s.mix:null,ret:s.ret&&isFinite(s.ret.likely)?{likely:s.ret.likely,need:s.ret.need,by:x.retBy}:null,goals,
+    own:x.own,owe:x.owe,hold:Array.isArray(x.hold)?x.hold:null,loans:Array.isArray(x.loans)?x.loans:null,todo:Array.isArray(e.todo)?e.todo:null,judged:Array.isArray(e.judged)?e.judged:null,of:e.of}
+}
+/* the name this review is saved under: the date that is due, else an extra review named by its month (it does not move the next date) */
+function j6Name(){const R=revR()||{}, due=revDue(), pv=revPrev();
+  if(due) return due.name; if(pv&&!(R.last&&R.last>=pv.t)) return pv.name;
+  return new Date().toLocaleDateString('en-IN',{month:'long'})+' review'}
+const j6Rv=n=>!n?'last review':/review$/i.test(n)?n:n+' review';
+const j6AtName=n=>!n?'your last review':/review$/i.test(n)?'your '+n:/^your /i.test(n)?j6Low(n):n;
+const j6Short=n=>!n?'last time':/review$/i.test(n)?String(n).replace(/ review$/i,''):n;
+function j6Draft(make){const R=revR(); if(!R) return {ans:{},steps:[],drop:{}}; if(make){R.cur=R.cur||{at:Date.now(),done:{}}; R.cur.j6=R.cur.j6||{}}
+  const d=R.cur&&R.cur.j6||{}; return {ans:d.ans&&typeof d.ans==='object'?d.ans:(make?(d.ans={}):{}),steps:Array.isArray(d.steps)?d.steps:(make?(d.steps=[]):[]),drop:d.drop&&typeof d.drop==='object'?d.drop:(make?(d.drop={}):{})}}
+/* last time's to-do item, judged from the figures: done, half done, not done; null when Roots cannot tell (the family's own steps) */
+function j6Judge(it,A,B){
+  if(!it||it.own||!B) return {auto:null,sees:'Roots cannot see this one. Tick what happened.'};
+  const c0=A.checks[it.k], c1=B.checks[it.k]; if(!c1) return {auto:null,sees:'Roots cannot see this one now. Tick what happened.'};
+  const l0=c0?c0.line:'', l1=c1.line.replace(/^No /,'no '), both=l0&&l1&&l0!==l1?`Then ${l0}; now ${l1}.`:l1?`Still ${l1}.`:'';
+  if(c1.st==='ok') return {auto:'done',sees:`${c1.t} is in place now${l1?': '+l1:''}.`};
+  if(c0&&(mbRank(c1.st)>mbRank(c0.st)&&c1.st!=='na'||c1.r>c0.r+.02)) return {auto:'half',sees:both||`${c1.t} is better than it was, but not yet in place.`};
+  return {auto:'not',sees:both||`${c1.t}: ${j6Low(c1.word)}.`};
+}
+const J6_ANS={done:['Done','ok'],half:['Half done','mid'],not:['Not done','bad']};
+function j6Judged(A,B,useDraft){
+  if(!A||!A.todo) return []; const d=useDraft?j6Draft():{ans:{}}, saved=!useDraft&&B&&B.judged&&B.of===A.at?B.judged:null;
+  return A.todo.filter(it=>it&&it.k&&it.t).map(it=>{const j=j6Judge(it,A,B), sv=saved&&saved.find(x=>x.k===it.k), mine=useDraft?d.ans[it.k]:sv&&sv.by==='you'?sv.ans:null;
+    const ans=J6_ANS[mine]?mine:j.auto; return {it,k:it.k,t:String(it.t),auto:j.auto,sees:!j.auto&&ans?'Roots cannot see this one; you marked it.':j.sees,ans,by:J6_ANS[mine]&&mine!==j.auto?'you':j.auto?'roots':ans?'you':null}})}
+/* the new to-do list: every money-box step still open, in money-box order, then the family's own steps */
+function j6NewList(A,B){
+  const J=A?j6Judged(A,B,true):[], prev=k=>J.find(x=>x.k===k), d=j6Draft(), out=[];
+  for(const k of B.keys){const c=B.checks[k]; if(c.st!=='none'&&c.st!=='low') continue; const p=prev(k);
+    out.push({k,t:`${c.t}: ${j6Low(c.gap||c.word||MB_WORD[c.st])}`,s:c.act,own:false,from:p&&p.ans!=='done'?'carried':'new',was:p?p.ans:null})}
+  for(const p of J) if(p.it.own&&p.ans!=='done'&&!d.drop[p.k]) out.push({k:p.k,t:p.t,s:String(p.it.s||''),own:true,from:'carried',was:p.ans});
+  for(const s of d.steps) if(s&&s.k&&s.t&&!d.drop[s.k]) out.push({k:s.k,t:String(s.t),s:'',own:true,from:'new',mine:true});
+  return out}
+function j6Chip(st,word){const k={ok:'ok',low:'mid',none:'bad'}[st]||'na'; return `<span class="ck-tag ck-${k}">${st==='ok'?ic('check'):''}${esc(word||MB_WORD[st]||'')}</span>`}
+function j6Tile(label,was,now,delta,dk){return `<div class="card j6-tile"><div class="j6-tl">${label}</div><div class="j6-tn">${was!=null?`<span class="j6-was">${was}</span><span class="j6-ar" aria-label="then, now">→</span>`:''}<span class="j6-now">${now}</span></div><div class="j6-dl j6-${dk||'same'}">${delta}</div></div>`}
+function j6Delta(a,b,f){if(a==null||b==null) return ['','same']; const d=b-a; if(Math.abs(d)<f) return ['About the same','same']; return [`${d>0?'▲':'▼'} ${fmt(Math.abs(d))}`,d>0?'up':'down']}
+function j6Money(A,B){
+  if(!A||A.net==null||B.net==null) return ''; const dn=B.net-A.net;
+  if(Math.abs(dn)<1000) return `<p class="j6-why">Net worth is about the same as at ${esc(j6AtName(A.name))}.</p>`;
+  let parts=[];
+  if(A.hold&&B.hold&&A.owe!=null&&B.owe!=null){
+    let mk=0; for(const h of B.hold){const o=A.hold.find(x=>x.id===h.id); if(o&&o.c>0&&h.c>0) mk+=(h.v-h.c)-(o.v-o.c)}
+    const ow=A.owe-B.owe, rest=dn-mk-ow, P=(v,up,dn2)=>Math.abs(v)<1000?'':v>0?up(fmt(v)):dn2(fmt(-v));
+    parts=[P(rest,x=>`${x} you put in or saved`,x=>`${x} taken out or spent`),P(mk,x=>`about ${x} from markets`,x=>`markets took about ${x}`),P(ow,x=>`${x} less owed`,x=>`${x} more owed`)].filter(Boolean)}
+  return `<p class="j6-why">Net worth ${dn>0?'rose':'fell'} ${fmt(Math.abs(dn))}${parts.length?': '+listAnd(parts):''}.</p>`}
+function j6Holdings(A,B){
+  if(!A||!A.hold||!B.hold) return ''; const rows=[], seen=new Set();
+  const row=(nm,a,b,owe)=>`<div class="j6-hr"><span>${esc(nm)}${owe?' <i>owed</i>':''}</span><span>${a==null?'not there':fmt(a)}</span><span>${b==null?'gone':fmt(b)}</span><span class="${Math.abs((b||0)-(a||0))>=1000?(((b||0)>(a||0))!==!!owe?'j6-up':'j6-down'):''}">${Math.abs((b||0)-(a||0))<1000?'same':((b||0)>(a||0)?'+':'−')+fmt(Math.abs((b||0)-(a||0)))}</span></div>`;
+  for(const h of B.hold){const o=A.hold.find(x=>x.id===h.id); seen.add(h.id); rows.push(row(h.name||'Holding',o?o.v:null,h.v))}
+  for(const o of A.hold) if(!seen.has(o.id)) rows.push(row(o.name||'Holding',o.v,null));
+  const AL=A.loans||[], BL=B.loans||[], sl=new Set();
+  for(const l of BL){const o=AL.find(x=>x.id===l.id); sl.add(l.id); rows.push(row(l.name||'Loan',o?o.v:(A.loans?null:undefined),l.v,true))}
+  for(const o of AL) if(!sl.has(o.id)) rows.push(row(o.name||'Loan',o.v,null,true));
+  return fold('j6-hold','Every holding, then and now',`${B.hold.length} holding${B.hold.length===1?'':'s'}${BL.length?` · ${BL.length} loan${BL.length===1?'':'s'}`:''}`,null,`<div class="j6-hh"><span></span><span>${esc(j6Cap(j6Short(A.name)))}</span><span>${B.live?'Now':esc(j6Cap(j6Short(B.name)))}</span><span>Change</span></div>${rows.join('')}`,{icon:'list'})}
+function j6Housekeeping(){
+  const its=revItems(), n=its.filter(x=>x.done).length; let g='', body='';
+  for(const x of its){if(x.g!==g){g=x.g; body+=`<div class="rv-grp">${g}</div>`}
+    const ex=String(x.extra||'').replace(/data-rv="nochange"/g,'data-cu="nochange"').replace(/data-rv="ff"/g,'data-tab="guide" data-sub="wills"');
+    body+=`<div class="rv-it${x.done?' done':''}"><button class="rv-cb${x.done?' on':''}" data-cu="tick" data-k="${x.k}" role="checkbox" aria-checked="${x.done}" aria-label="Done: ${esc(String(x.t).replace(/<[^>]+>/g,''))}">${x.done?ic('check'):''}</button><div class="rv-t"><b>${x.t}</b><span>${x.x}</span>${ex}</div><div class="rv-last"><b>${x.done?'Today':x.last?dateTxt(x.last):'Never'}</b>${x.done?'done':'last done'}</div></div>`}
+  return fold('j6-house','Housekeeping',`Statements, renewals, papers, nominees, the mix and your funds · ${n} of ${its.length} done`,n===its.length?{t:'Done',k:'ok'}:null,`<p class="hint" style="margin:0 0 6px">The same 8 checks as before. Roots keeps your ticks until you save the review.</p>${body}`,{icon:'clipboard'})}
+function j6Page(){
+  const R=revR()||{}, list=j6List(), now=Date.now(), nx=revNext(), due=revDue();
+  const pick=i=>i!=null&&list[i]?list[i]:null;
+  let Ae=pick(j6Sel.a)||j6Last(), Be=pick(j6Sel.b)||null;
+  if(Be&&Ae&&j6At(Be)<=j6At(Ae)){const t=Ae; Ae=Be; Be=t} if(Be&&Ae===Be) Be=null;
+  const A=j6View(Ae), B=j6View(Be||j6Live()), live=B.live, nm=A?j6Short(A.name):'';
+  const days=A?Math.max(0,Math.round(((live?revToday():new Date(new Date(B.at).toDateString()).getTime())-new Date(new Date(A.at).toDateString()).getTime())/864e5)):0;
+  const nxTxt=nx?`next review ${dateTxt(nx.t)}${nx.name&&nx.name!=='Your second date'?` (${esc(nx.name)})`:''}`:'';
+  const head=`<div class="j6-head"><div><h2>${A?`Since your ${esc(j6Rv(A.name))}`:'Your first review: today’s figures'}</h2><span class="hint">${A?`${esc(j6Cap(j6Short(A.name))||'Last review')}, ${dateTxt(A.at)} → ${live?'today, '+dateTxt(now):esc(j6Short(B.name))+', '+dateTxt(B.at)} · ${days} day${days===1?'':'s'}`:`Today, ${dateTxt(now)}`}${live&&nxTxt?' · '+nxTxt:''}</span></div>
+    <span class="j6-hb noprint">${due&&live?`<button class="btn sm" data-rv="snooze">Remind me next week</button>`:''}${!R.on&&live?`<button class="btn sm" data-sact="open" data-k="remind">${ic('bell')}Turn on the reminder</button>`:''}${!live?`<button class="btn sm" data-j6="today">Back to today</button>`:''}<button class="btn sm" data-j6="print">${ic('download')}Save as PDF</button></span></div>`;
+  const first=!A?`<div class="callout j6-first">${ic('repeat')}<span>There is no saved review yet, so there is nothing to compare. These are today’s figures. Save this review at the end of the page: ${nx?`the next one, on ${dateTxt(nx.t)},`:'the next one'} puts these figures beside the new ones and checks the to-do list below.</span></div>`
+    :A.legacy?`<p class="hint j6-leg">Your review on ${dateTxt(A.at)} kept only net worth and the share in shares. From the next review, every check, goal and to-do item is compared.</p>`:'';
+  /* four figures */
+  const nd=j6Delta(A&&A.net,B.net,1e4);
+  const turned=A&&A.inPlace!=null?B.keys.filter(k=>A.checks[k]&&A.checks[k].st!=='ok'&&B.checks[k].st==='ok').length:0, slipped=A&&A.inPlace!=null?B.keys.filter(k=>A.checks[k]&&A.checks[k].st==='ok'&&B.checks[k].st!=='ok').length:0;
+  const cd=A&&A.inPlace!=null?[turned||slipped?[turned?`▲ ${turned} turned green`:'',slipped?`▼ ${slipped} slipped`:''].filter(Boolean).join(' · '):'No change',slipped&&!turned?'down':turned&&!slipped?'up':'same']:[B.inPlace!=null?'today':'','same'];
+  const mx=B.mix, mxA=A&&A.mix, rt=B.ret, rtA=A&&A.ret, NA='<span class="j6-na">Not worked out yet</span>';
+  const tiles=`<div class="j6-tiles">${j6Tile('Net worth',A&&A.net!=null?fmt(A.net):null,B.net!=null?fmt(B.net):NA,nd[0]||(A?'':'today'),nd[1])}
+    ${j6Tile('Money box checks in place',A&&A.inPlace!=null?String(A.inPlace):null,B.inPlace!=null?`${B.inPlace} of ${B.keys.length}`:NA,cd[0],cd[1])}
+    ${j6Tile('Long-term money in shares',mxA?pct(mxA.now):null,mx?pct(mx.now):NA,mx&&mx.right!=null?`about ${pct(mx.right)} suits your ages`:'','same')}
+    ${j6Tile(`Retirement, likely${rt&&rt.by?' by '+rt.by:''}`,rtA?fmt(rtA.likely):null,rt?fmt(rt.likely):NA,rt?`aim ${fmt(rt.need)}`:'','same')}</div>`;
+  /* last time's list */
+  let prom='';
+  if(A&&!A.legacy){const J=j6Judged(A,B,live);
+    prom=`<div class="card j6-card"><h2>What you said you would do at ${esc(j6AtName(A.name))}</h2>${J.length?`<p class="sub">${live?'Roots judges each one from your figures. Tap one to correct it.':`As it stood at the ${esc(j6Rv(B.name))}.`}</p><div class="j6-prom">${J.map(p=>{const a=J6_ANS[p.ans];
+      const chip=a?(live?`<button class="ck-tag ck-${a[1]} j6-ans" data-j6="ans" data-k="${esc(p.k)}" aria-label="${esc(a[0])}. Change it">${p.ans==='done'?ic('check'):''}${a[0]}</button>`:`<span class="ck-tag ck-${a[1]} j6-ans">${p.ans==='done'?ic('check'):''}${a[0]}</span>`)
+        :live?`<span class="j6-tick">${Object.entries(J6_ANS).map(([k,[l]])=>`<button class="btn sm" data-j6="set" data-k="${esc(p.k)}" data-v="${k}">${l}</button>`).join('')}</span>`:'<span class="ck-tag ck-na j6-ans">Not ticked</span>';
+      return `<div class="j6-pr">${chip}<span class="j6-what"><b>${esc(p.t)}</b><span>${esc(p.sees)}${p.by==='you'&&p.auto?` You changed this; Roots saw: ${J6_ANS[p.auto][0].toLowerCase()}.`:''}</span></span></div>`}).join('')}</div>`
+      :`<p class="sub" style="margin:0">Nothing was on the list at ${esc(j6AtName(A.name))}.</p>`}</div>`}
+  /* the 11 checks */
+  const hasA=A&&A.inPlace!=null, at=A?esc(j6Cap(j6Short(A.name))):'';
+  const ck=`<div class="card j6-card"><h2>The ${B.keys.length||11} checks${hasA?', then and now':''}</h2>${B.keys.length?`<div class="j6-ck${hasA?'':' j6-one'}" role="table" aria-label="The money-box checks"><div class="j6-ckh" role="row"><span role="columnheader">Check</span>${hasA?`<span role="columnheader">At ${at||'last review'}</span><span aria-hidden="true"></span>`:''}<span role="columnheader">${live?'Now':esc(j6Cap(j6Short(B.name)))}</span><span role="columnheader">Your figure ${live?'now':'then'}</span></div>
+    ${B.keys.map(k=>{const c=B.checks[k], p=hasA?A.checks[k]:null, turn=p&&p.st!=='ok'&&c.st==='ok', slip=p&&p.st==='ok'&&c.st!=='ok', same=p&&p.line&&p.line===c.line;
+      return `<div class="j6-ckr${turn?' j6-turn':''}" role="row"><span class="j6-ckn" role="cell"><b>${c.n} · ${esc(c.t)}</b></span>${hasA?`<span class="j6-ckt" role="cell">${p?j6Chip(p.st,p.word):'<span class="hint">not kept</span>'}</span><span class="j6-ar" aria-hidden="true">→</span>`:''}<span class="j6-ckw" role="cell">${j6Chip(c.st,c.word)}${turn?'<span class="j6-sr"> turned green</span>':slip?'<span class="j6-sr"> slipped</span>':''}</span><span class="j6-ckf" role="cell">${esc(c.line)}${same&&c.st!=='ok'?', both times':''}</span></div>`}).join('')}</div>`:'<p class="hint">Add your family to see the checks.</p>'}</div>`;
+  /* goals */
+  const gs=Object.values(B.goals), anySet=gs.some(g=>g.set>0)||(A&&Object.values(A.goals).some(g=>g.set>0)), gA=A&&!A.legacy;
+  const goals=`<div class="card j6-card"><h2>Your goals</h2>${gs.length?`<div class="j6-gl${gA?'':' j6-one'}" role="table" aria-label="Your goals"><div class="j6-glh" role="row"><span role="columnheader">Goal</span><span role="columnheader">Cost</span>${gA?`<span role="columnheader">Set aside at ${at||'last review'}</span>`:''}<span role="columnheader">Set aside ${live?'now':'then'}</span><span role="columnheader">Still needed a month</span></div>
+    ${gs.map(g=>{const o=gA?A.goals[g.id]:null; return `<div class="j6-glr" role="row"><span role="cell"><b>${esc(g.name||'Goal')}</b>${g.year?`<i>${g.year}</i>`:''}</span><span role="cell" data-l="Cost">${fmt(g.cost||0)}</span>${gA?`<span role="cell" data-l="Set aside at ${at||'last review'}">${o?fmt(o.set):'<span class="hint">new goal</span>'}</span>`:''}<span role="cell" data-l="Set aside ${live?'now':'then'}">${fmt(g.set)}</span><span role="cell" data-l="A month"><b>${fmt(g.mo)}</b></span></div>`}).join('')}</div>
+    ${anySet?'':`<div class="callout j6-call">No money is kept for any goal yet, so there is no progress to show${A?', then or now':''}. <a href="#" data-tab="needs" data-sub="goals">Give your money a job</a> and the next review shows each goal’s pot growing.</div>`}`
+    :`<p class="sub" style="margin:0">No goals added yet. <a href="#" data-tab="needs" data-sub="goals">Add one in Goals & retirement</a>; the next review shows how far each one has come.</p>`}</div>`;
+  /* the new list (today only), or the list that review made */
+  let todo='';
+  if(live){const N=j6NewList(A,B), when=nx?` until ${dateTxt(nx.t)}`:'';
+    todo=`<div class="card j6-card"><h2>Your to-do list${when}</h2><p class="sub">In money-box order.${A&&!A.legacy?` What was not done at ${esc(j6AtName(A.name))} is carried over and marked.`:' The next review checks each one.'}</p>
+      ${N.length?`<div class="j6-todo">${N.map((x,i)=>`<div class="j6-td"><span class="j6-n">${i+1}</span><span class="j6-what"><b>${esc(x.t)}</b>${x.s?`<span>${esc(x.s)}</span>`:''}</span>${x.from==='carried'?`<span class="ck-tag ck-${x.was==='not'?'mid':'na'}">From ${esc(j6Short(A.name))}</span>`:'<span class="ck-tag j6-new">New</span>'}${x.own?`<button class="j6-x noprint" data-j6="drop" data-k="${esc(x.k)}" aria-label="Take “${esc(x.t)}” off the list" title="Take off the list">${ic('x')}</button>`:''}</div>`).join('')}</div>`
+        :`<p class="cu-ok">${ic('okc')}<span>Every money-box step that can be checked is in place. Add a step of your own if there is something to do.</span></p>`}
+      <div class="j6-add noprint"><input data-j6in maxlength="140" placeholder="A step of your own, e.g. Get term plan quotes for Spouse" aria-label="A step of your own"><button class="btn sm" data-j6="add">${ic('plus')}Add a step</button></div>
+      ${j6Housekeeping()}
+      <div class="j6-save noprint"><span class="hint">Saving keeps this page as a snapshot on this Mac.${nx?` The ${esc(j6Rv(nx.name==='Your second date'?dateTxt(nx.t):nx.name))} compares with it.`:' The next review compares with it.'}</span><button class="btn primary" data-cu="rvdone">Save this review</button></div></div>`}
+  else if(B.todo){todo=`<div class="card j6-card"><h2>The to-do list made at ${esc(j6AtName(B.name))}</h2>${B.todo.length?`<div class="j6-todo">${B.todo.map((x,i)=>`<div class="j6-td"><span class="j6-n">${i+1}</span><span class="j6-what"><b>${esc(x.t)}</b>${x.s?`<span>${esc(x.s)}</span>`:''}</span></div>`).join('')}</div>`:'<p class="sub" style="margin:0">Nothing was on the list.</p>'}</div>`}
+  /* past reviews and the dates */
+  const dates=revDates().map(d=>{const n2=revName(d), o=revOcc().find(x=>x.name===n2&&x.t>=revToday()); return `<div class="mb-lor"><span>${esc(n2)}</span><b>${o?dateTxt(o.t):''}</b></div>`}).join('');
+  const old=(Array.isArray(R.hist)?R.hist:[]).filter(h=>h&&h.at&&!list.some(e=>Math.abs(j6At(e)-h.at)<6e4));
+  const opt=(sel,withToday)=>`${withToday?`<option value=""${sel==null?' selected':''}>Today</option>`:''}${list.map((e,i)=>`<option value="${i}"${sel===i?' selected':''}>${esc(j6Cap(j6Short(e.name)))}, ${dateTxt(j6At(e))}</option>`).join('')}`;
+  const ai=Ae?list.indexOf(Ae):-1, bi=Be?list.indexOf(Be):null;
+  const past=`<div class="card mb-lo-card"><h3>Past reviews</h3>${list.length?list.slice().reverse().map(e=>{const v=j6View(e); return `<div class="mb-lor"><span>${esc(j6Cap(j6Short(v.name)))}, ${dateTxt(v.at)}</span><b>${v.inPlace!=null?`${v.inPlace} of ${v.keys.length} in place · `:''}${v.net!=null?fmt(v.net):''}</b></div>`}).join(''):''}
+    ${old.slice(-4).reverse().map(h=>`<div class="mb-lor"><span>${dateTxt(h.at)}</span><b>${h.of?`${h.n} of ${h.of} ticked`:'done'}</b></div>`).join('')}
+    ${!list.length&&!old.length?'<p class="hint">No review saved yet.</p>':''}
+    ${list.length>=1?`<div class="j6-cmp noprint"><label>Compare <select data-j6sel="a" aria-label="Compare this review">${opt(ai>=0?ai:null,false)}</select></label><label>with <select data-j6sel="b" aria-label="With this one">${opt(bi,true)}</select></label></div>`:''}
+    <p class="hint" style="margin:8px 0 0">Every saved review is kept on this Mac, inside your locked record.</p></div>`;
+  const side=`<div class="j6-side noprint"><div class="card mb-lo-card"><h3>Your review dates</h3>${dates}<p class="hint">${R.on?'Roots reminds you on these dates; the reminder shows no amounts.':'The reminder is off.'} A review saved between the dates does not move them.</p><p style="margin:8px 0 0"><button class="lnk" data-sact="open" data-k="remind">Change dates ›</button></p></div>${past}</div>`;
+  return `<div class="j6">${head}${first}${tiles}${j6Money(A,B)}${j6Holdings(A,B)}${prom}${ck}${goals}${todo}${side}</div>`;
+}
+{const o=cuReview; cuReview=function(){if(!state) return o.apply(this,arguments); try{return j6Page()}catch(e){console.error(e); return o.apply(this,arguments)}}}
+/* Settings › Reminders: say what the review now does */
+{const o=revCard; revCard=function(){return String(o.apply(this,arguments)).replace('Roots lists what changed since last time and walks you through 8 checks: fresh figures, renewals, missing papers, who is not covered, nominees, the mix and your funds.','Roots puts today’s figures beside the last review’s, checks last time’s to-do list and writes the new one, then keeps 8 housekeeping checks: fresh figures, renewals, missing papers, who is not covered, nominees, the mix and your funds.')}}
+/* saving: push the snapshot before the old "done" handler clears the draft (window, capture: runs first) */
+function j6Save(){
+  if(!state||locked) return null; const A=j6View(j6Last()), L=j6Live(), B=j6View(L);
+  const J=A&&!A.legacy?j6Judged(A,B,true):[], N=j6NewList(A&&!A.legacy?A:null,B);
+  const e={at:L.at,name:j6Name(),snap:L.snap,x:L.x,todo:N.map(x=>({k:x.k,t:String(x.t).slice(0,200),s:String(x.s||'').slice(0,400),own:!!x.own,from:x.from})),
+    judged:J.map(p=>({k:p.k,t:p.t.slice(0,200),ans:p.ans||null,auto:p.auto,by:p.by})),of:A&&!A.legacy?A.at:null};
+  if(!Array.isArray(state.reviews)) state.reviews=[]; state.reviews.push(e); j6Sel.a=j6Sel.b=null; return e}
+addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-cu="rvdone"],[data-rv="done"]'); if(!b||!state||locked) return; try{j6Save()}catch(x){console.error(x)}},true);
+document.addEventListener('click',e=>{
+  const b=e.target&&e.target.closest&&e.target.closest('[data-j6]'); if(!b||!state||locked) return; e.preventDefault(); e.stopPropagation(); const a=b.dataset.j6, y=scrollY;
+  if(a==='print'){window.print(); return}
+  if(a==='today'){j6Sel.a=j6Sel.b=null; render(); window.scrollTo(0,0); return}
+  state.review=revR()||{on:false};
+  if(a==='ans'||a==='set'){const d=j6Draft(true), k=b.dataset.k, A=j6View(j6Last()), B=j6View(j6Live()), p=j6Judged(A,B,true).find(x=>x.k===k); if(!p) return;
+    const ord=['done','half','not'], v=a==='set'?b.dataset.v:ord[(ord.indexOf(p.ans)+1)%3];
+    if(J6_ANS[v]&&v!==p.auto) d.ans[k]=v; else delete d.ans[k]}
+  if(a==='add'){const i=document.querySelector('[data-j6in]'), t=i?String(i.value).trim().slice(0,140):''; if(!t){if(i) i.focus(); return} const d=j6Draft(true); d.steps.push({k:'own:'+Date.now().toString(36),t})}
+  if(a==='drop'){const d=j6Draft(true), k=b.dataset.k; if(d.steps.some(s=>s.k===k)) d.steps.splice(d.steps.findIndex(s=>s.k===k),1); else d.drop[k]=1}
+  save(); render(); scrollTo(0,y);
+  if(a==='add') document.querySelector('[data-j6in]')?.focus({preventScroll:true});
+},true);
+document.addEventListener('keydown',e=>{const i=e.target; if(e.key==='Enter'&&i&&i.matches&&i.matches('[data-j6in]')){e.preventDefault(); document.querySelector('[data-j6="add"]')?.click()}});
+document.addEventListener('change',e=>{const s=e.target; if(!s||!s.dataset||!s.dataset.j6sel||!state||locked) return; const v=s.value===''?null:+s.value; j6Sel[s.dataset.j6sel]=v; const y=scrollY; render(); scrollTo(0,y)});
+/* p3-review js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'&&hasData()?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */

@@ -146,6 +146,42 @@ app.whenReady().then(async () => {
   { const src = fs.readFileSync(path.join(__dirname, '..', 'www', 'index.html'), 'utf8'), ok = !src.includes('bank statements · .csv .xlsx .pdf'); n++; if (!ok) fails++;
     console.log(`${ok ? 'PASS' : 'FAIL'} drop screen says what works today (no .pdf bank statements)`); }
 
+  /* ---- p3-review (Wave 1, J6-A): Check-up › Review, then → now ---- */
+  { const DIW = `state.review={on:false}; const L=j6Live(), ev=JSON.parse(JSON.stringify(L)); delete ev.live;
+    ev.at=new Date(2026,10,8,10).getTime(); ev.name='Diwali'; ev.snap.net=87.2e5; const cf=ev.snap.checks.find(c=>c.k==='cf'); cf.st='none'; cf.word='Pay cards first'; ev.x.lines.cf='a card bill is due';
+    ev.snap.mix.now=.62; ev.snap.ret.likely=26.4e7; ev.x.owe=40.6e5; ev.x.loans=[{id:state.loans[0].id,name:'Home loan',v:40.2e5},{id:'card1',name:'Credit card',v:38000}];
+    for(const h of ev.x.hold) if(h.name==='Index fund SIPs'){h.v=17.4e5; h.c=12.7e5}
+    ev.todo=[{k:'own:quotes',t:'Get term plan quotes for Spouse',s:'',own:true,from:'new'},{k:'med',t:'Health cover: short by ₹10 L',s:'',own:false,from:'new'},{k:'ef',t:'Emergency fund: short by ₹3.44 L',s:'',own:false,from:'new'}];
+    state.reviews=[ev]; state.review.last=ev.at; state.review.snap={at:ev.at,net:ev.snap.net,eq:62,eqOn:'long'}; tab='sugg'; sub.sugg='review'; render();`;
+  await check('review, first time: today’s snapshot (₹90 L, 4 of 11, 68% vs 66%, ₹26.9 Cr by 2053) and a to-do list in money-box order', `${S} state.review={on:false}; tab='sugg'; sub.sugg='review'; render();
+    const t=document.querySelector('.j6').innerText.replace(/\\s/g,' '), L=j6NewList(null,j6View(j6Live())).map(x=>x.k).join(',');
+    const ok=/Your first review/.test(t)&&/nothing to compare/.test(t)&&t.includes('4 of 11')&&t.includes('68%')&&t.includes('about 66% suits')&&t.includes('₹26.9 Cr')&&t.includes('likely by 2053')&&L==='ef,med,life,will'&&!!document.querySelector('[data-cu="rvdone"]')&&!/NaN|undefined/.test(t);
+    return JSON.stringify({ok,why:'list '+L})`);
+  await check('review, then → now: arrows, 1 turned green, cash flow lit, last list judged from the figures, net worth split adds up', `${S}${DIW}
+    const t=document.querySelector('.j6').innerText.replace(/\\s/g,' '), A=j6View(j6Last()), B=j6View(j6Live()), J=j6Judged(A,B,true), by=k=>J.find(x=>x.k===k).ans;
+    const lit=[...document.querySelectorAll('.j6-turn')].map(r=>r.innerText.replace(/\\s/g,' ').split('\\n')[0]);
+    const ok=/Since your Diwali review/.test(t)&&t.includes('₹87.2 L')&&t.includes('▲ ₹2.8 L')&&t.includes('1 turned green')&&lit.length===1&&/Cash flow/.test(lit[0])&&by('med')==='not'&&by('ef')==='not'&&by('own:quotes')===null
+      &&document.querySelectorAll('[data-j6="set"][data-k="own:quotes"]').length===3&&/Net worth rose ₹2.8 L: .*you put in or saved, about ₹30,000 from markets and ₹60,000 less owed/.test(t)&&/From Diwali/.test(t);
+    return JSON.stringify({ok,why:lit.join('|')+' · '+J.map(x=>x.k+':'+x.ans).join(', ')})`);
+  await check('review: the family corrects a judgement and ticks its own step; Save pushes a snapshot, keeps the old flow and the dates', `${S}${DIW}
+    const nx0=revNext().t; document.querySelector('[data-j6="set"][data-k="own:quotes"][data-v="half"]').click(); document.querySelector('[data-j6="ans"][data-k="med"]').click();
+    const i=document.querySelector('[data-j6in]'); i.value='Book a meeting for the Wills'; document.querySelector('[data-j6="add"]').click();
+    document.querySelector('[data-cu="rvdone"]').click(); await new Promise(r=>setTimeout(r,100));
+    const e=state.reviews[1], R=state.review, j=k=>e.judged.find(x=>x.k===k)||{};
+    const ok=state.reviews.length===2&&e.of===state.reviews[0].at&&e.snap.checks.length===11&&e.x.lines.ef&&j('own:quotes').ans==='half'&&j('own:quotes').by==='you'&&j('med').ans==='done'&&j('med').by==='you'&&j('med').auto==='not'
+      &&e.todo.some(x=>x.t==='Book a meeting for the Wills'&&x.own)&&e.todo.find(x=>x.k==='own:quotes').from==='carried'&&e.todo.find(x=>x.k==='ef').from==='carried'&&e.todo.find(x=>x.k==='life').from==='new'
+      &&R.last===e.at&&R.snap.net===9e6&&R.snap.eq===68&&R.hist.length===1&&R.hist[0].of===8&&!R.cur&&revNext().t===nx0&&e.name==='December review'&&/Since your December review/.test(document.querySelector('.j6').innerText.replace(/\\s/g,' '));
+    return JSON.stringify({ok,why:e.name+' · '+e.judged.map(x=>x.k+':'+x.ans+'/'+x.by).join(', ')+' · '+e.todo.map(x=>x.k+':'+x.from).join(', ')})`);
+  await check('review: any two saved reviews compare; an older review with only net worth still shows; an empty family shows no broken figures', `${S}${DIW}
+    document.querySelector('[data-cu="rvdone"]').click(); await new Promise(r=>setTimeout(r,100)); j6Sel.a=0; j6Sel.b=1; render();
+    const c=document.querySelector('.j6').innerText.replace(/\\s/g,' '); j6Sel.a=j6Sel.b=null;
+    state.reviews=[]; state.review={on:false,last:Date.now()-200*864e5,snap:{net:84e5,eq:60,eqOn:'long'}}; render(); const l=document.querySelector('.j6').innerText.replace(/\\s/g,' ');
+    state=defaults(); state.sample=false; tab='sugg'; sub.sugg='review'; render(); const z=document.querySelector('.j6').innerText.replace(/\\s/g,' ');
+    const ok=/Back to today/.test(c)&&/As it stood at the December review/.test(c)&&/kept only net worth/.test(l)&&l.includes('60%')&&/Your first review/.test(z)&&!/NaN|undefined|Infinity|\\[object/.test(c+l+z);
+    return JSON.stringify({ok})`);
+  await check('review: Settings › Reminders card says what the review does now', `${S} return JSON.stringify({ok:revCard().includes('beside the last review')&&!revCard().includes('walks you through 8 checks')})`);
+  }
+  /* ---- p3-review end ---- */
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
   app.exit(fails || errors.length ? 1 : 0);
