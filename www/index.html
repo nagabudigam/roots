@@ -4581,6 +4581,135 @@ body.b3-calm .nw-up.dn{background:var(--surface2);color:var(--text)}
 .in-goto .ic{flex:none}
 .in-bad p{margin:0;font-size:13.5px}
 @media (max-width:640px){.in-need{grid-template-columns:24px 1fr}.in-ob{grid-column:2;justify-content:flex-start}.in-t{font-size:13px}.in-t td{padding:7px 5px}.in-h{margin-right:30px}.in-kpi b{font-size:18px}}
+/* p3-ui-shell css start */
+/* Home: the side column holds the next step, the money box and the four tiles, so it carries real content beside the
+   net worth card. The net worth card is never shorter than the side; when the side is shorter, each tile takes at most
+   56 px of the difference between its title and its figure (p3sBalance), so a tile never turns hollow. The money box shows its 11 cells in three labelled rows */
+body[data-sec=home] .hm-top.hm-top-h{align-items:start}
+body[data-sec=home] .hm-top.hm-top-h>.hm-hero{align-self:stretch}
+body[data-sec=home] .hm-top.hm-top-h>.hm-side{position:static!important}
+body[data-sec=home] .hm-next .mb-act{text-wrap:pretty}
+body[data-sec=home] .hm-next .mb-lnks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:12px}
+body[data-sec=home] .hm-next .mb-lnks>button.lnk{padding:2px 0;min-height:0}
+@media (min-width:1181px){@container hm-main (min-width:901px){
+body[data-sec=home] .hm-side>.hm-box .hm-then{display:none}
+body[data-sec=home] .hm-side>.hm-box .hm-bh>span{order:3;flex:1 0 100%}
+body[data-sec=home] .hm-side>.hm-box .hm-bh>.lnk{margin-left:auto}
+body[data-sec=home] .hm-side>.hm-box .hm-cells{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;margin-top:12px}
+body[data-sec=home] .hm-side>.hm-box .hm-cell:nth-child(8){grid-column:1}
+body[data-sec=home] .hm-side>.hm-box .hm-cell span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}}
+@media (max-width:700px){body[data-sec=home] .hm-box .hm-cells{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
+  body[data-sec=home] .hm-box .hm-cell:nth-child(8){grid-column:1}
+  body[data-sec=home] .hm-box .hm-cell span{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* Home tiles: icon above the title, so every title fits on one line; title, figure, bar and note sit on shared rows */
+body[data-sec=home] .hm-k4>.kpi .l{flex-direction:column;align-items:flex-start;gap:8px;min-height:0!important;line-height:1.3}
+@supports (grid-template-rows:subgrid){
+  body[data-sec=home] .hm-k4{grid-template-rows:none;grid-auto-rows:auto;align-content:start}
+  body[data-sec=home] .hm-k4>.kpi{display:grid!important;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:stretch}
+  body[data-sec=home] .hm-k4>.kpi>.l{grid-row:1}
+  body[data-sec=home] .hm-k4>.kpi>.kv{grid-row:2;align-self:end;margin-top:calc(12px + var(--p3x,0px))}
+  body[data-sec=home] .hm-k4>.kpi>.hm-bar{grid-row:3}
+  body[data-sec=home] .hm-k4>.kpi>.n{grid-row:4;align-self:start}
+}
+/* Family file bar: a clear track, and a low count still shows as a short bar, never a dot */
+body[data-sec=home] .hm-k4 .hm-bar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--text) 14%,transparent)}
+body[data-sec=home] .hm-k4 .hm-bar i{min-width:16px;border-radius:4px}
+body[data-sec=home] .hm-k4 .hm-bar i[style*="width:0%"]{min-width:0}
+/* Net worth card: "Each crore" and "Why the line dips" get their own line, so their pills start together and never
+   leave one pill alone on a second row; the boxes under the chart never cut a name short */
+.nw-ms>.nw-ms-h{flex:1 0 100%;margin:0}
+.nw-chip em{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+/* Page header: a long name in the person switcher shows in full when there is room */
+@media (min-width:1100px){:is(.pg-h,.pn-scope) .scope .sh-nm{max-width:16em!important}}
+/* Drop overlay: the list of files reads as a short paragraph, not one line across the window */
+.drop-fr>span:not(.drop-ic):not(.drop-ok){max-width:52ch;text-wrap:balance;line-height:1.45}
+/* Narrow window: the last card clears the floating Ask button and the bottom bar */
+@media (max-width:899px){#main{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}}
+/* Narrow window: the bottom bar scrolls on purpose; a soft edge shows there is more, and the page you are on is in view */
+@media (max-width:899px){
+  :is(#nav,#main .subnav,#main .pg-h .scope).p3-fr{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+  :is(#nav,#main .subnav,#main .pg-h .scope).p3-fl{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent)}
+  :is(#nav,#main .subnav,#main .pg-h .scope).p3-fl.p3-fr{-webkit-mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+  /* the bottom bar: item widths are set so the bar shows whole items and exactly half of the next one, and it stops on
+     whole items; the half item is the sign that it scrolls (no cut-off word fragments at odd places) */
+  #nav.p3-snap{scroll-snap-type:x mandatory;scroll-padding-inline:6px}
+  #nav.p3-snap>button{flex:0 0 var(--p3nw)!important;width:var(--p3nw)!important;max-width:none!important;scroll-snap-align:start}
+  #nav.p3-snap.p3-fr{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),rgba(0,0,0,.25));mask-image:linear-gradient(to right,#000 calc(100% - 22px),rgba(0,0,0,.25))}
+  #nav.p3-snap.p3-fl{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 22px),rgba(0,0,0,.25));mask-image:linear-gradient(to left,#000 calc(100% - 22px),rgba(0,0,0,.25))}
+  #nav.p3-snap.p3-fl.p3-fr{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,.25),#000 22px,#000 calc(100% - 22px),rgba(0,0,0,.25));mask-image:linear-gradient(to right,rgba(0,0,0,.25),#000 22px,#000 calc(100% - 22px),rgba(0,0,0,.25))}
+}
+/* Folded rows: a heading that only repeats the row's own title is hidden */
+#main details.fold>.in .p3-dup{display:none}
+/* Toasts: the Undo link is a link (blue), readable on the dark toast in light mode and on the light toast in dark mode */
+#toasts .toast .lnk{color:#5aa9ff!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #toasts .toast .lnk{color:#0057c8!important}}
+:root[data-theme="dark"] #toasts .toast .lnk{color:#0057c8!important}
+/* "Why the line dips" with a long goal name: the pill becomes a rounded box, number at the top, so it does not turn into a lozenge */
+.nw-dips .nw-dp{border-radius:14px;align-items:flex-start;padding-top:5px;padding-bottom:5px;line-height:1.4}
+.nw-dips .nw-dp i{margin-top:1px}
+/* "Why the line dips": the reasons sit in a grid (two columns when there is room, one on a narrow card), so the rows
+   do not run ragged with one pill alone, then two, then one */
+.nw-ms.nw-dips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));justify-items:start;align-items:start;gap:8px}
+.nw-ms.nw-dips:empty{display:none}
+.nw-ms.nw-dips>.nw-ms-h{grid-column:1/-1}
+.nw-ms.nw-dips>.nw-dp{max-width:100%}
+/* Home Retirement tile: the status reads in the tile's own text colour with a tick, not green on green */
+body[data-sec=home] .hm-k4>.kpi .v .hm-ok{color:var(--text)!important}
+body[data-sec=home] .hm-k4>.kpi .v .hm-ok::before{content:"✓ ";font-size:.8em}
+/* Side panels (Ask Roots and the "how" panel) behave the same: from 1300 px they sit beside the page and the page
+   makes room; below that they float over the page with a dim layer behind them (a click on it closes the panel),
+   so the page is never squeezed to a strip and nothing is cut off under the panel without a sign */
+@media (min-width:900px) and (max-width:1299px){
+  body.ask-open{padding-right:0!important}
+  body.h4-open:not(.ask-open){padding-right:0!important}
+  body.ask-open #askDim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:59}
+  body.h4-open:not(.ask-open)::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:60}
+  .ask-panel,.h4-panel{box-shadow:-14px 0 36px rgba(0,0,0,.18)!important}
+}
+/* Home notice strip: the notices are stacked in one place, so the strip keeps the height of its tallest notice and the
+   page below does not jump when you press Next */
+.ntc>.ntc-st{display:grid;flex:1;min-width:0}
+.ntc>.ntc-st>.ntc-i{grid-area:1/1;display:block!important;visibility:hidden;align-self:center}
+.ntc>.ntc-st>.ntc-i.on{visibility:visible}
+@media (max-width:599px){.ntc>.ntc-st{flex:1 0 100%}}
+@container hm-main (max-width:860px){.ntc>.ntc-st>.ntc-i{align-self:start}}
+/* the strip's one main action (Update now, when figures are due) is the filled button */
+#main .ntc .ntc-i .fresh-strip.fs-due .btn.primary{background:var(--ink)!important;color:var(--on-ink)!important;border-color:transparent!important}
+/* Net worth history: the two boxes have visible labels; "Delete" on a row is quiet grey text, not a blue link */
+.p3-hrow{align-items:flex-end!important;gap:10px!important;flex-wrap:wrap}
+.p3-lb{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text2)}
+.p3-lb>input{margin:0}
+table.bk-hist .lnk.bk-del{color:var(--text2)!important;font-weight:500}
+table.bk-hist .lnk.bk-del:hover{color:var(--crit)!important}
+/* Toasts on a narrow window sit above the floating Ask button, not over it */
+@media (max-width:899px){#toasts{bottom:calc(134px + env(safe-area-inset-bottom))!important}}
+/* Stacked tables on a narrow window: a figure sits at the right with its label at the left, as in the other lists,
+   so the figures line up down the page */
+@media (max-width:600px){
+  table.stackm td.num[data-l]{text-align:right!important}
+  table.stackm td.num[data-l]::before{content:attr(data-l);float:left;margin-right:12px;text-align:left}
+  table.stackm td.num[data-l]::after{content:"";display:block;clear:both}
+}
+/* Share bars in tables: a longer, clearer bar; a small share (2-6%) still shows as a short bar, never a dot */
+.ibar{width:64px;height:8px;background:color-mix(in srgb,var(--text) 14%,transparent)}
+.ibar i{min-width:6px}
+.ibar i[style^="width:0%"],.ibar i[style^="width:0;"]{min-width:0}
+/* ⌘K search: the page behind is dimmed in dark mode too, as for the "Something changed?" picker */
+.pal-bg{background:rgba(0,0,0,.32)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pal-bg{background:rgba(0,0,0,.6)!important}}
+:root[data-theme="dark"] .pal-bg{background:rgba(0,0,0,.6)!important}
+/* Home, empty family: the Start-here buttons keep their own width on a narrow window (never stretched) */
+@media (max-width:479px){body[data-sec=home] .welcome .btn{flex:0 0 auto!important}}
+/* Sample-family notice on a narrow window: its four buttons sit two and two, not three and one */
+@media (max-width:599px){
+  body[data-sec=home] .ntc .sh-ex>.btn:nth-of-type(-n+2){order:1}
+  body[data-sec=home] .ntc .sh-ex::after{content:"";flex:0 0 100%;height:0;order:2}
+  body[data-sec=home] .ntc .sh-ex>.btn:nth-of-type(n+3){order:3}
+}
+/* Tiles everywhere: a note never ends with one word alone on its last line */
+.kpi .n,.own-kt :is(.own-kt-f,.own-kt-p),.mb-act{text-wrap:pretty}
+/* p3-ui-shell css end */
 </style>
 </head>
 <body>
@@ -5481,7 +5610,7 @@ function sampleBar(){
   const mine=!!state.mine;
   return `<div class="sh-ex sh-pill noprint" title="The people and amounts here are made up, so you can look around.">${ic('eye')}<span>Sample family${mine?'':', not yours'}</span>
     <button class="btn primary" data-act="clear" title="${mine?'Goes back to your own details.':'Leaves the sample and starts the guided setup of your own family.'}">${mine?'Back to my own details':'Start fresh'}</button>
-    ${mine?'':`<button class="btn" data-act="keep" title="Keeps the sample as your own details. You change each name and amount to yours.">Keep &amp; edit</button><button class="btn" data-ob="welcome" title="Leaves the sample and goes back to the welcome screen">Back</button>${tab==='dash'?`<button class="btn" data-act="import" title="Open a backup file">${ic('file')}<span class="hidem">Backup file</span></button>`:''}`}</div>`;
+    ${mine?'':`<button class="btn" data-act="keep" title="Keeps the sample as your own details. You change each name and amount to yours.">Keep &amp; edit</button><button class="btn" data-ob="welcome" title="Leaves the sample and goes back to the welcome screen">Back to welcome</button>${tab==='dash'?`<button class="btn" data-act="import" title="Open a backup file">${ic('file')}<span class="hidem">Backup file</span></button>`:''}`}</div>`;
 }
 /* Back button. One history entry for each place: tab, sub-tab, open form. Entries are added only here, after a render. */
 const TAB_KEYS=['dash','data','flow','needs','proj','sugg','guide','safe','learn']; /* v7: shell: Learn is in the back history too */
@@ -6181,7 +6310,7 @@ if(window.rootsHost&&rootsHost.onCommand) rootsHost.onCommand(menuCmd);
 const pal={open:false,ix:0,rows:[],back:null};
 const palTap=attrs=>{const b=document.createElement('button'); b.hidden=true; for(const [k,v] of Object.entries(attrs)) b.dataset[k]=v; document.body.appendChild(b); b.click(); b.remove()};
 function palAll(q){
-  const P=[], I=[], A=[], pg=(t,s,l,i,k)=>P.push({g:'Pages',ic:i,l,k,run:()=>palTap(s?{tab:t,sub:s}:{tab:t})});
+  const P=[], I=[], A=[], pg=(t,s,l,i,k)=>P.push({g:'Pages',ic:i,l,k:'',old:k,run:()=>palTap(s?{tab:t,sub:s}:{tab:t})});
   for(const [t,s,l,i,k] of shPages()) pg(t,s,l,i,k); /* v7: shell: every page and sub-tab from the sidebar map; the old name stays searchable */
   for(const [k,i,l] of ST_TABS) P.push({g:'Settings',ic:i,l:'Settings · '+l,k:k==='backup'?'backup file, folder, daily copies, share with family':k==='security'?'sign-in, passphrase, Touch ID, erase':'',run:()=>stOpen(k)});
   const it=(list,s,x,ic,amt,kind)=>I.push({g:'Items',ic,l:list==='members'?x.name:itemLabel(list,x),k:kind,a:amt,run:()=>{tab='data'; sub.data=s; editing=null; render(); window.scrollTo(0,0); palTap({edit:list+':'+x.id})}});
@@ -6198,7 +6327,7 @@ function palAll(q){
   if(window.rootsHost&&rootsHost.theme){ themeIcons(); } if(window.rootsHost&&rootsHost.theme) for(const [k,l] of [['dark','Dark mode'],['light','Light mode'],['system','Appearance: same as this Mac']]) A.push({g:'Actions',ic:'sun',l,run:()=>themeSet(k)});
   A.push({g:'Actions',ic:'lock',l:'Lock',k:sec.key?'':'turn on sign-in in Settings first',run:()=>{if(sec.key) palTap({act:'lockNow'}); else {stOpen('security'); toast('Turn on sign-in here first. Then Roots can lock.')}}});
   if(ASK_ON) A.push({g:'Actions',ic:'sparkles',l:'Ask Roots',kb:'⌘J',run:()=>askOpen()});
-  const words=q.toLowerCase().split(/\s+/).filter(Boolean), hit=r=>words.every(w=>(r.l+' '+(r.k||'')+' '+r.g).toLowerCase().includes(w));
+  const words=q.toLowerCase().split(/\s+/).filter(Boolean), hit=r=>words.every(w=>(r.l+' '+(r.k||'')+' '+(r.old||'')+' '+r.g).toLowerCase().includes(w)); /* p3-ui-shell: old page names stay searchable but are not shown */
   if(!words.length) return [...P,...A];
   const out=[...P.filter(hit).slice(0,6),...I.filter(hit).slice(0,8),...A.filter(hit)];
   if(ASK_ON) out.push({g:'',ask:1,ic:'sparkles',l:`Ask Roots: “${q.trim()}”`,run:()=>{askOpen(); const put=()=>{const i=$('#askIn'); if(!i) return; i.value=q.trim(); i.dispatchEvent(new Event('input',{bubbles:true})); if(!i.disabled) i.focus()}; put(); setTimeout(put,60)}});
@@ -7942,21 +8071,22 @@ function nwDraw(){
   const L=Math.max(...ticks.map(v=>(v?fmt(v):'₹0').length))*7.2+16, R=W-(narrow?10:20), T=22, B=H-30, X=m=>L+(R-L)*(m-m0)/(M-m0), Y=v=>B-(B-T)*v/top;
   const halo='paint-order="stroke" stroke="var(--surface)" stroke-width="5" stroke-linejoin="round"';
   let g=ticks.map(v=>`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'var(--grid)':'var(--axis)'}"/><text x="${L-10}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--text2)">${v?fmt(v):'₹0'}</text>`).join('');
-  const step=nwHor>10?5:nwHor>5?2:1; for(let y=step;y<=nwHor;y+=step) g+=`<text x="${X(y*12)}" y="${H-8}" text-anchor="${y===nwHor?'end':'middle'}" font-size="12" fill="var(--text2)">${YEAR+y}</text>`;
+  const step=nwHor>10?5:nwHor>5?2:1; for(let y=step;y<=nwHor;y+=step){if(y!==nwHor&&X(y*12)+18>X(M)-40) continue; /* p3-ui-shell: no year label right against the end label */ g+=`<text x="${X(y*12)}" y="${H-8}" text-anchor="${y===nwHor?'end':'middle'}" font-size="12" fill="var(--text2)">${YEAR+y}</text>`}
   if(past.length){g+=`<rect x="${X(m0)}" y="${T}" width="${X(0)-X(m0)}" height="${B-T}" fill="var(--wash)" opacity=".55"/>`; if(X(0)-X(m0)>70||X(12)-X(0)>90) g+=`<text x="${X(m0)}" y="${H-8}" font-size="12" fill="var(--text2)">${mLabel(D.past[0].ym)}</text>`}
   /* v9 N2: no crore lines or labels on the chart; a small dot marks each crore and the dates are listed under it */
-  let ml='', msl=[]; if(k==='net'){for(const c of [1,2,3,4,5,7,10,15,20,25,50,75,100].map(x=>x*CR)){if(c<=ser[0]) continue; const mi=ser.findIndex(v=>v>=c); if(mi<0||mi>M) continue; msl.push({c,mi});
-    ml+=`<circle cx="${X(mi)}" cy="${Y(c)}" r="3.5" fill="var(--surface)" stroke="${col}" stroke-width="1.5"/>`}}
+  let ml='', msl=[], mlc=[]; if(k==='net'){for(const c of [1,2,3,4,5,7,10,15,20,25,50,75,100].map(x=>x*CR)){if(c<=ser[0]) continue; const mi=ser.findIndex(v=>v>=c); if(mi<0||mi>M) continue; msl.push({c,mi});
+    ml+=`<circle cx="${X(mi)}" cy="${Y(c)}" r="3.5" fill="var(--surface)" stroke="${col}" stroke-width="1.5"/>`; mlc.push({x:X(mi),y:Y(c),s:`<circle cx="${X(mi)}" cy="${Y(c)}" r="3.5" fill="var(--surface)" stroke="${col}" stroke-width="1.5"/>`})}}
   const path=a=>a.map((q,i)=>(i?'L':'M')+X(q.m).toFixed(1)+' '+Y(q.v).toFixed(1)).join('');
   g+=`<path d="${path(fut)}L${X(M)} ${B}L${X(0)} ${B}Z" fill="${col}" opacity=".08"/>`;
   if(past.length) g+=`<path d="${path([...past,fut[0]])}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
-  g+=`<path d="${path(fut)}" fill="none" stroke="${col}" stroke-width="2.5" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/>`+ml;
+  g+=`<path d="${path(fut)}" fill="none" stroke="${col}" stroke-width="2.5" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/>`; /* p3-ui-shell: crore points go in after the dips are known */
   g+=`<line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${B}" stroke="var(--axis)"/>`;
   /* v12: number each dip (a goal paid for, the salary stopping) and say why under the chart */
   const dips=[]; if(k==='net'&&sim.ev){const byM=new Map(); for(const e of sim.ev){if(e.m>M||e.m<1) continue; if(!byM.has(e.m)) byM.set(e.m,[]); byM.get(e.m).push(e)}
     for(const [m,es] of [...byM].sort((a,b)=>a[0]-b[0])) dips.push({m,es,i:dips.length+1})}
-  for(const d of dips){const cx=X(d.m), cy=Math.min(B-10,Y(ser[d.m])+16);
-    g+=`<g class="nw-dip"><line x1="${cx}" x2="${cx}" y1="${Y(ser[d.m])+3}" y2="${cy-8}" stroke="var(--tl-amber,#c77700)" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="8" fill="var(--tl-amber,#c77700)" stroke="var(--surface)" stroke-width="1.5"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${d.i}</text><title>${d.es.map(e=>e.t==='ret'?'The last salary stops: living costs now come from your investments':esc(e.n)+': '+fmt(e.v)+' taken out').join('; ')}</title></g>`}
+  g+=mlc.filter(c=>!dips.some(d=>Math.hypot(X(d.m)-c.x,Math.min(B-9,Y(ser[d.m]))-c.y)<18)).map(c=>c.s).join(''); /* p3-ui-shell: a crore point under a dip number is left out */
+  for(const d of dips){const cx=X(d.m), cy=Math.min(B-9,Y(ser[d.m])); /* p3-ui-shell: the number sits on the dip itself */
+    g+=`<g class="nw-dip"><circle cx="${cx}" cy="${cy}" r="8" fill="var(--tl-amber,#c77700)" stroke="var(--surface)" stroke-width="1.5"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${d.i}</text><title>${d.es.map(e=>e.t==='ret'?'The last salary stops: living costs now come from your investments':esc(e.n)+': '+fmt(e.v)+' taken out').join('; ')}</title></g>`}
   const up=k==='loan'||Y(fut[0].v)>B-30?-14:24;
   g+=`<circle cx="${X(0)}" cy="${Y(fut[0].v)}" r="6" fill="${col}" stroke="var(--surface)" stroke-width="3"/>${Y(fut[0].v)>B-30&&k!=='loan'?`<text x="${X(0)}" y="${H-8}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Today</text>`:`<text x="${X(0)+12}" y="${Y(fut[0].v)+(Y(fut[0].v)>B-30?-14:up)}" font-size="13" font-weight="650" fill="var(--text)" ${halo}>Today ${fmt(fut[0].v)}</text>`}`; /* v9 N2: near the bottom, "Today" goes on the year row so the rising line never crosses it */
   const e=fut[M]; g+=`<circle cx="${X(M)}" cy="${Y(e.v)}" r="5" fill="${col}" stroke="var(--surface)" stroke-width="2"/><text x="${X(M)-10}" y="${Y(e.v)+(e.v<fut[0].v?24:-12)}" text-anchor="end" font-size="13" font-weight="650" fill="var(--text)" ${halo}>${e.v>0.5?fmt(e.v):'₹0'} in ${yr}</text>`;
@@ -7965,7 +8095,7 @@ function nwDraw(){
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}: ${fmt(fut[0].v)} today, about ${fmt(e.v)} in ${yr}">${g}</svg><div class="nw-tip"></div>`;
   card.querySelector('.nw-lg').innerHTML=`${past.length?`<span><i style="border-color:${col}"></i>Your records</span>`:''}<span><i class="d" style="border-color:${col}"></i>Expected, if you keep going as now</span><span class="r">In that year's rupees</span>`;
   {const dl=card.querySelector('.nw-dips'); if(dl) dl.innerHTML=dips.length?`<span class="nw-ms-h">Why the line dips</span>`+dips.map(d=>{const y=YEAR+Math.floor((d.m-1)/12)+(d.m%12===0?1:0); return `<span class="nw-mp nw-dp"><i>${d.i}</i>${d.es.map(e=>e.t==='ret'?`<b>${y}</b> · last salary stops, living costs come from investments`:`<b>${y}</b> · ${esc(e.n)} <b>${fmt(e.v)}</b>`).join(' · ')}</span>`}).join(''):''}
-  {const ms=card.querySelector('.nw-ms'); if(ms) ms.innerHTML=msl.length?`<span class="nw-ms-h">Each crore, and when you reach it</span>`+msl.map(x=>{const d=new Date(NOW.getFullYear(),NOW.getMonth()+x.mi,1); return `<span class="nw-mp"><b>₹${x.c/CR} Cr</b> · ${d.toLocaleString('en-IN',{month:'short'}).replace('Sept','Sep')} ${d.getFullYear()}</span>`}).join(''):''}
+  {const ms=card.querySelector('.nw-ms'); if(ms) ms.innerHTML=msl.length?`<span class="nw-ms-h">${msl.every((x,i)=>!i||x.c-msl[i-1].c===CR)?'Each crore':'Each milestone'}, and when you reach it</span>`+msl.map(x=>{const d=new Date(NOW.getFullYear(),NOW.getMonth()+x.mi,1); return `<span class="nw-mp"><b>₹${x.c/CR} Cr</b> · ${d.toLocaleString('en-IN',{month:'short'}).replace('Sept','Sep')} ${d.getFullYear()}</span>`}).join(''):''}
   /* point at the chart to read any month */
   const svg=box.querySelector('svg'), tip=box.querySelector('.nw-tip'), xl=svg.querySelector('.nw-x'), xd=svg.querySelector('.nw-xd');
   svg.onmousemove=ev=>{const r=svg.getBoundingClientRect(), x=(ev.clientX-r.left)/r.width*W, m=Math.round(m0+(x-L)/(R-L)*(M-m0));
@@ -10854,10 +10984,10 @@ function mmRate(p){
   const avg=once?t:t-(n-1)/2, ratio=get/tot, dbl=ratio>1?Math.log2(ratio):0, per=dbl>0?avg/dbl:0;
   return {once,n,t,tot,r,avg,ratio,dbl,per,r72:per>0?72/per:null};
 }
-const MM_PICK=[['Money came in',[['bonus','coins','A bonus or lump sum arrived','Emergency money first, then an STP over 6 months'],['raise','briefcase','A salary raise','Invest at least half of it'],['windfall','house','An inheritance or a property sale','Fill the gaps, 54EC bonds for property gains, then an STP']]],
-  ['Markets moved',[['fall','trenddown','Markets fell 10% or more','Keep SIPs going; rebalance only if 5+ points off'],['rise','trend','Markets rose fast','Check the mix; no “hot” new funds']]],
-  ['Family changed',[['child','baby','A new child, or a parent depends on us','More term cover, guardians in the will'],['grown','cap','A child became independent','Their goal money moves to retirement'],['retire','umbrella','Retirement is 5 years away','Towards 70% safe, plan the monthly income']]],
-  ['Before you buy',[['policy','handshake','Someone is selling me a policy or a product','Six questions and the Rule of 72 decoder']]]];
+const MM_PICK=[['Money came in',[['bonus','coins','A bonus or lump sum arrived','Emergency money first, then move the rest into shares in monthly parts over 6 months'],['raise','briefcase','A salary raise','Invest at least half of it'],['windfall','house','An inheritance or a property sale','Fill the gaps, look at tax-saving bonds for a property gain, then invest the rest in monthly parts']]],
+  ['Markets moved',[['fall','trenddown','Markets fell 10% or more','Keep monthly investments (SIPs) going; change the mix only if it is 5 or more points off your plan'],['rise','trend','Markets rose fast','Check the mix; no “hot” new funds']]],
+  ['Family changed',[['child','baby','A new child, or a parent depends on us','More term cover, guardians in the will'],['grown','cap','A child became independent','Their goal money moves to retirement'],['retire','umbrella','Retirement is 5 years away','Move towards 70% in safer places, plan the monthly income']]],
+  ['Before you buy',[['policy','handshake','Someone is selling me a policy or a product','Six questions to ask, and a quick way to check the return they promise']]]];
 /* ---- the nine cards ---- */
 function mmCards(){
   const e=emergency(), short=mmShort(e), b=budget(), lo=leftOver(), mx=revMix(), {T,E}=mmEq(), P=protection(), M=mmR(), now=Date.now();
@@ -15829,9 +15959,152 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 },true);
 /* p3-imports js end */
 
+/* p3-ui-shell js start */
+/* Home: the next-step card and the money box name the goal cells by what they are ("Goals 3 to 7 years away"), not by
+   the book's bucket name alone ("In some time"); the Check-up ladder keeps its own headings */
+const P3S_GOALT={near:'Goals under 3 years away',mid:'Goals 3 to 7 years away',far:'Goals 7 or more years away'};
+function p3sGoalS(S){
+  if(!S||!S.C) return S;
+  const C=S.C.map(c=>P3S_GOALT[c.k]?{...c,t:P3S_GOALT[c.k]}:c), nx=S.next?C.find(c=>c.k===S.next.k)||S.next:S.next;
+  return {...S,C,next:nx};
+}
+{const h0=hmNext; hmNext=function(S){return p3sNextBtns(h0.call(this,p3sGoalS(S)))}}
+/* Home next step: one filled button; "how to choose", "type it in" and "Open Check-up" are links on one row under it */
+function p3sNextBtns(h){
+  try{const t=document.createElement('template'); t.innerHTML=h; const bs=t.content.querySelector('.mb-btns'), pr=bs&&bs.querySelector('.btn.primary'); if(!pr) return h;
+    const lnks=[...bs.querySelectorAll('button:not(.primary)')]; if(lnks.length<3) return h;
+    for(const b of lnks){if(b.classList.contains('btn')){b.className='lnk mb-why'; const s=b.querySelector('svg,.ic'); if(s) s.remove(); b.append(' ›')}
+      if(/^or type it in$/i.test(b.textContent.trim())) b.textContent='Type it in'}
+    const row=document.createElement('div'); row.className='mb-lnks'; lnks.forEach(b=>row.appendChild(b)); bs.after(row);
+    return t.innerHTML}catch(e){console.error(e); return h}
+}
+{const b0=hmBox; hmBox=function(S){return b0.call(this,p3sGoalS(S))}}
+/* Home tile: a title that fits on one line beside the other three */
+{const r0=vDash; vDash=function(){const v=r0.apply(this,arguments); return typeof v==='string'?p3sTileIcons(v.replace('<div class="l">'+ic('wallet')+'You invest every month</div>','<div class="l">'+ic('wallet')+'You invest monthly</div>')):v}}
+/* Home tiles: each tile has its own icon, so tiles that open the same page do not look alike */
+function p3sTileIcons(v){
+  for(const [from,to,ls] of [['wallet','box',['Things you own','Things owned']],['wallet','briefcase',['Take-home pay']],['wallet','trend',['Profit so far','Loss so far']],['umbrella','receipt',['Costs every month']],['umbrella','flame',['Work optional in','Work optional']]])
+    for(const l of ls) v=v.split('<div class="l">'+ic(from)+l+'</div>').join('<div class="l">'+ic(to)+l+'</div>');
+  return v;
+}
+/* Net worth card: the boxes under the chart sit in even rows (4 + 4, not 5 + 3), wide enough for every name */
+{const d0=nwDraw; nwDraw=function(){const v=d0.apply(this,arguments);
+  try{const box=document.querySelector('#nwChart'), ch=box&&box.closest('.nw')&&box.closest('.nw').querySelector('.nw-chips');
+    if(ch){const n=ch.children.length, w=ch.clientWidth, gap=8, mw=124;
+      if(n&&w){const max=Math.max(1,Math.floor((w+gap)/(mw+gap))), rows=Math.ceil(n/max), cols=Math.max(Math.ceil(n/rows),Math.min(max,4)); /* a few boxes keep a box's width, from the left */
+        ch.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`}}}catch(e){console.error(e)}
+  return v}}
+/* Narrow window: the bottom bar and a page's sub-tabs scroll sideways when they do not fit; the item you are on is
+   brought into view, and a soft edge shows on the side that has more */
+function p3sEdge(n){
+  if(!n) return;
+  const sc=n.scrollWidth>n.clientWidth+2&&getComputedStyle(n).overflowX!=='visible';
+  n.classList.toggle('p3-fl',sc&&n.scrollLeft>4); n.classList.toggle('p3-fr',sc&&n.scrollLeft+n.clientWidth<n.scrollWidth-4);
+  if(sc&&!n.dataset.p3s){n.dataset.p3s='1'; n.addEventListener('scroll',()=>p3sEdge(n),{passive:true})}
+}
+function p3sNavEdge(){
+  {const n=document.getElementById('nav'); if(n){const nar=matchMedia('(max-width:899px)').matches, bs=[...n.children].filter(b=>b.tagName==='BUTTON'&&getComputedStyle(b).display!=='none');
+    if(nar&&bs.length){n.classList.add('p3-snap'); const cs=getComputedStyle(n), w=n.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight), k=Math.floor(w/72-0.5);
+      if(bs.length*72>w&&k>0) n.style.setProperty('--p3nw',(w/(k+0.5)).toFixed(2)+'px'); else {n.classList.remove('p3-snap'); n.style.removeProperty('--p3nw')}}
+    else{n.classList.remove('p3-snap'); n.style.removeProperty('--p3nw')}}}
+  for(const n of document.querySelectorAll('#nav,#main .subnav,#main .pg-h .scope')){
+    if(n.scrollWidth>n.clientWidth+2&&getComputedStyle(n).overflowX!=='visible'){const on=n.querySelector('button.on,[aria-current="page"],[aria-selected="true"]');
+      if(on&&!n.dataset.p3c){const a=on.offsetLeft, b=a+on.offsetWidth; if(a<n.scrollLeft||b>n.scrollLeft+n.clientWidth) n.scrollLeft=Math.max(0,a-(n.clientWidth-on.offsetWidth)/2)}}
+    p3sEdge(n)}
+}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{p3sNavEdge()}catch(e){console.error(e)} return v}}
+addEventListener('resize',()=>{try{p3sNavEdge()}catch(e){}});
+/* Folded rows: when an open row's card starts with the same heading as the row itself, that second heading is hidden
+   (it said the same thing twice, one line apart) */
+function p3sFoldDup(root){
+  for(const d of (root||document).querySelectorAll('#main details.fold')){
+    const t=d.querySelector(':scope>summary .ft>b'), inn=d.querySelector(':scope>.in'); if(!t||!inn) continue;
+    const a=inn.firstElementChild, h=a&&(/^H[23]$/.test(a.tagName)?a:a.firstElementChild&&/^H[23]$/.test(a.firstElementChild.tagName)?a.firstElementChild:null);
+    if(h&&h.textContent.trim().toLowerCase()===t.textContent.trim().toLowerCase()) h.classList.add('p3-dup');
+  }
+}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{p3sFoldDup()}catch(e){console.error(e)} return v}}
+/* Home: the money box joins the side column, under the next step, so the side carries real content beside the net
+   worth card instead of stretching its cards hollow */
+function p3sHomeSide(){
+  if(tab!=='dash') return;
+  const side=document.querySelector('#main>.hm-top-h>.hm-side'), bx=document.querySelector('#main>.hm-box'); if(!side||!bx) return;
+  const nx=side.querySelector(':scope>.hm-next'); if(nx) nx.after(bx); else side.prepend(bx);
+  p3sBalance(); const hero=side.parentElement.querySelector(':scope>.hm-hero');
+  if(hero&&typeof ResizeObserver==='function'){p3sRO&&p3sRO.disconnect(); p3sRO=new ResizeObserver(()=>requestAnimationFrame(p3sBalance)); p3sRO.observe(hero.parentElement)}
+}
+var p3sRO=null;
+function p3sBalance(){
+  const top=document.querySelector('#main>.hm-top-h'), side=top&&top.querySelector(':scope>.hm-side'), hero=top&&top.querySelector(':scope>.hm-hero'), k4=side&&side.querySelector(':scope>.hm-k4'); if(!k4) return;
+  const was=k4.style.getPropertyValue('--p3x'); k4.style.setProperty('--p3x','0px');
+  let x=0; if(getComputedStyle(top).gridTemplateColumns.trim().split(/\s+/).length>1){
+    /* the money box stays in the side only while the side is not longer than the net worth card (a short card, as
+       for a family with one thing, keeps the box in its own full-width row under both) */
+    const H=e=>e.getBoundingClientRect().height; hero.style.alignSelf='start'; const hh=H(hero);
+    const bin=side.querySelector(':scope>.hm-box'), bout=document.querySelector('#main>.hm-box');
+    if(bin&&H(side)>hh+60){bin.dataset.p3h=Math.round(H(bin)); top.after(bin)}
+    else if(bout&&H(side)+(+bout.dataset.p3h||280)+14<=hh+60){const nx=side.querySelector(':scope>.hm-next'); if(nx) nx.after(bout); else side.prepend(bout)}
+    hero.style.alignSelf='';
+    const d=H(hero)-H(side), rows=Math.ceil(k4.children.length/2)||1; x=Math.max(0,Math.min(56,Math.floor(d/rows)))}
+  else{const bout=document.querySelector('#main>.hm-box'); if(bout){const nx=side.querySelector(':scope>.hm-next'); if(nx) nx.after(bout); else side.prepend(bout)}}
+  if(was!==x+'px') k4.style.setProperty('--p3x',x+'px'); else k4.style.setProperty('--p3x',was);
+}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{p3sHomeSide()}catch(e){console.error(e)} return v}}
+/* Page header: the sub-tabs never run over the buttons on the right. When they do not fit beside the title they take
+   their own row under it; a page's lone tool button (no person switcher beside it) joins the sub-tab row, or the
+   title row on a wide window, or the action row on a narrow one, instead of sitting alone on a row of its own */
+function p3sHead(){
+  const h=document.querySelector('#main>.pg-h.pg-one'); if(!h) return;
+  h.style.removeProperty('grid-template-areas'); h.style.removeProperty('grid-template-columns');
+  if(!h.getClientRects().length) return;
+  const q=s=>h.querySelector(':scope>'+s), vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).display!=='none';
+  const sn=q('.subnav:not(.chips)'), pm=q('.pg-main'), tb=[q('.toolbar'),q('.pg-exp')].find(vis), lone=!!tb&&!vis(q('.scope'))&&!vis(q('.pg-r2'));
+  const rows=(getComputedStyle(h).gridTemplateAreas.match(/"[^"]*"/g)||[]).map(r=>r.slice(1,-1).trim().split(/\s+/));
+  const R=e=>e.getBoundingClientRect(), hit=(a,b)=>{if(!vis(a)||!vis(b)) return false; const r=R(a), s=R(b); return r.right>s.left-6&&r.left<s.right&&r.bottom>s.top&&r.top<s.bottom};
+  const set=(cols,rs)=>{h.style.setProperty('grid-template-columns',cols,'important'); h.style.setProperty('grid-template-areas',rs.map(r=>'"'+r.join(' ')+'"').join(' '),'important')};
+  const clear=()=>{h.style.removeProperty('grid-template-areas'); h.style.removeProperty('grid-template-columns')};
+  const wrapped=e=>vis(e)&&(e.scrollWidth>e.clientWidth+2||R(e).right>R(h).right+1);
+  if(rows.length&&rows[0].join(' ')==='t s m'){
+    const rest=rows.slice(1), noCA=rest.filter(r=>!(r.includes('a')&&r.includes('c')));
+    const tight=vis(sn)&&(hit(sn,pm)||wrapped(sn));
+    if(!tight){ if(!lone) return;
+      set('auto minmax(0,1fr) auto auto',[['t','s','a','m'],...noCA.map(r=>[r[0],r[0],r[0],r[0]])]);
+      if(!(hit(sn,tb)||hit(tb,pm)||wrapped(tb))) return; clear()}
+    if(!tight&&!vis(sn)){clear(); return}
+    const qs=r=>r.filter(x=>x[0]==='q'), nq=r=>r.filter(x=>x[0]!=='q'); /* the question under the title stays right under it */
+    set('auto minmax(0,1fr) auto',[['t','t','m'],...qs(rest),lone?['s','s','a']:['s','s','s'],...nq(lone?noCA:rest)]);
+    if(lone&&(hit(sn,tb)||wrapped(tb))){ if(tight) set('auto minmax(0,1fr) auto',[['t','t','m'],...qs(rest),['s','s','s'],...nq(rest)]); else clear()}
+    return;
+  }
+  if(rows.length&&rows[0].join(' ')==='t m'&&lone&&rows.some(r=>r.join(' ')==='s s')){
+    set('minmax(0,1fr) auto',rows.filter(r=>!(r.includes('c')&&r.includes('a'))).map(r=>r.join(' ')==='s s'?['s','a']:r));
+    if(hit(sn,tb)||wrapped(sn)||wrapped(tb)) clear(); return;
+  }
+  if(rows.length&&rows.every(r=>r.length===1)&&lone&&vis(pm)){
+    set('auto minmax(0,1fr)',rows.filter(r=>r[0]!=='a'&&r[0]!=='c').map(r=>r[0]==='m'?['m','a']:[r[0],r[0]]));
+    if(hit(pm,tb)||wrapped(tb)||R(tb).top>R(pm).bottom) clear();
+  }
+}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{p3sHead()}catch(e){console.error(e)} return v}}
+{let w0=0; const ro=typeof ResizeObserver==='function'?new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width); if(w!==w0){w0=w; requestAnimationFrame(()=>{try{p3sHead()}catch(e){}})}}):null;
+  const go=()=>{const m=document.getElementById('main'); if(m&&ro) ro.observe(m); else setTimeout(go,300)}; go()}
+/* "how" panel floating over the page (below 1300 px): a click on the dim layer closes it, as for Ask Roots */
+document.addEventListener('click',e=>{if(e.target===document.body&&document.body.classList.contains('h4-open')&&!document.body.classList.contains('ask-open')&&matchMedia('(min-width:900px) and (max-width:1299px)').matches&&typeof h4Close==='function') h4Close()});
+/* Home notice strip: the notices sit in one stacked box (see the css) */
+function p3sNtc(){
+  const st=document.querySelector('#main>.ntc'); if(!st||st.querySelector(':scope>.ntc-st')) return;
+  const it=[...st.querySelectorAll(':scope>.ntc-i')]; if(it.length<2) return;
+  const w=document.createElement('div'); w.className='ntc-st'; it[0].before(w); it.forEach(x=>w.appendChild(x));
+}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{p3sNtc()}catch(e){console.error(e)} return v}}
+/* Drop overlay: a file kind and its endings never split across two lines, and no line starts with "·" */
+{const d0=dropShow; dropShow=function(on){const v=d0.apply(this,arguments);
+  try{const sp=document.querySelector('#dropOv .drop-fr>span:not(.drop-ic):not(.drop-ok)'); if(sp&&!sp.dataset.p3s){sp.dataset.p3s='1'; sp.textContent=sp.textContent.replace(/\(([^)]*)\)/g,m=>m.replace(/ /g,'\u00a0')).replace(/ · /g,'\u00a0· ')}}catch(e){console.error(e)}
+  return v}}
+/* p3-ui-shell js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
-  const t=tab==='dash'&&hasData()?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
+  const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
   const d=document.createElement('div'); d.className='pg-h'; d.innerHTML=`<h2 class="pg-t">${t}</h2>`;
   for(const q of [':scope>.subnav:not(.chips)',':scope>.scope',':scope>.toolbar',':scope>.sh-ex']){const e=m.querySelector(q); if(e) d.appendChild(e)}
   if(hasData()) d.insertAdjacentHTML('beforeend',expBtn());
@@ -16294,7 +16567,7 @@ function vDash(){
   const bar=scopeBar(), HS=SH(), LS=SL(), t=totals(HS,LS), b=byBucket(HS), tot=t.assets||1, fam=totals();
   if(!hasData()) return `<div class="hero"><div class="l">Welcome</div><div class="v" style="font-size:28px">All your family's money, in one place</div><div class="n">See your net worth: what you own minus what you owe. Everything you enter stays on this Mac.</div></div>
     <div class="card"><h2>Start here</h2><p class="sub">Import the statement file (Excel or CSV) from your broker or mutual fund app. Or type things in yourself.</p><div class="row welcome"><button class="btn primary" data-act="impStart">${ic('upload')}Import statement</button><button class="btn" data-tab="data" data-sub="people">${ic('plus')}Start with your family</button><button class="btn" data-act="import">${ic('file')}I have a backup file</button><button class="btn" data-act="sample">${ic('eye')}See a sample family</button></div>
-    <ol class="steps vsteps" style="margin-top:20px"><li><b>Add what you own.</b> <span class="hint">Upload a statement from Groww or a similar app. Or type in your property, gold, PF, FDs and the rest.</span></li><li><b>Add your family.</b> <span class="hint">Say who owns what, and who depends on whom.</span></li><li><b>See the whole picture.</b> <span class="hint">Your net worth, when you will reach each crore, and what to fix first.</span></li></ol></div>`;
+    <ol class="steps vsteps" style="margin-top:20px"><li><b>Add what you own.</b> <span class="hint">Upload the statement file from your broker or fund app. Or type in your property, gold, PF, FDs and the rest.</span></li><li><b>Add your family.</b> <span class="hint">Say who owns what, and who depends on whom.</span></li><li><b>See the whole picture.</b> <span class="hint">Your net worth, when you will reach each crore, and what to fix first.</span></li></ol></div>`;
   const cur=ymOf(new Date()), past=state.history.filter(x=>x.ym<cur), p=past.at(-1), d=p&&!scope?t.net-p.net:null, pts=scope?[]:[...past.map(x=>x.net),t.net];
   let spark=''; if(pts.length>=2){const lo=Math.min(...pts), r=(Math.max(...pts)-lo)||1;
     const P=pts.map((v,i)=>[(i/(pts.length-1)*300),(40-(v-lo)/r*34)]), L=P.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '), E=P.at(-1);
@@ -16313,7 +16586,7 @@ function vDash(){
   const BL={equity:'Shares and equity funds',debt:'Fixed income: PF, FD, bonds',realestate:'Property'};
   const alloc=HS.length?`<div class="card"><h2>Where the money is</h2><p class="sub">${me?'Everything you own':'Everything owned'}, ${fmt(t.assets)} in all, split by kind. Loans are not taken off here.</p>${stackBar(b)}<div class="alloc">${Object.keys(BUCKETS).filter(k=>b[k]>0).map(k=>`<button class="chip" data-tab="data" data-sub="assets"><span class="dot" style="background:${cssv(BUCKETS[k].c)}"></span>${BL[k]||BUCKETS[k].label} <b>${ckP(bp[bk.indexOf(k)])}</b> <span class="hm-amt">${fmt(b[k])}</span></button>`).join('')}</div><p class="hint" style="margin:10px 0 0">Click a kind to see it in Investments.${ckMixNote(HS)}</p></div>`:'';
   const gain=gi?acc('gain','Profit or loss so far',`<span class="ck-r2">${gz?'No change':`${gv>=gi?'▲ Up':'▼ Down'} ${(Math.abs(gv-gi)/gi*100).toFixed(1)}%`}${gh.length<HS.length?`<small>for ${gh.length} of ${HS.length} things</small>`:''}</span>`,gainCard(HS))+monAcc:monAcc;
-  const types=HS.length?acc('cls','What you own, by kind',Object.keys(cls).length+(Object.keys(cls).length===1?' kind':' kinds'),`<p class="sub">${me?'Everything you own':'Everything owned'}, grouped by kind. “Share” is how much of the total each kind makes up.</p><div class="scroll"><table class="data"><tr><th>Kind</th><th class="num">Worth today</th><th class="num">Share</th><th class="num hidem">Added a month</th></tr>${ck.map((k,i)=>`<tr data-go="${k}" role="button" tabindex="0"><td><span class="dot" style="background:${cssv(BUCKETS[Object.keys(CLASSES[k].mix)[0]].c)}"></span>${CLASSES[k].label}</td><td class="num">${fmt(cls[k])}</td><td class="num"><span class="ibar"><i style="width:${cls[k]/tot*100}%"></i></span><span class="ib-p">${ckP(cp[i])}</span></td><td class="num hidem">${fmt(HS.filter(h=>h.cls===k).reduce((s,h)=>s+h.monthly,0))}</td></tr>`).join('')}</table></div><p class="hint" style="margin:8px 0 0">Click a kind to open it in Investments.</p>`):'';
+  const types=HS.length?acc('cls','What you own, by kind',Object.keys(cls).length+(Object.keys(cls).length===1?' kind':' kinds'),`<p class="sub">${me?'Everything you own':'Everything owned'}, grouped by kind. “Share” is how much of the total each kind makes up.</p><div class="scroll"><table class="data"><tr><th>Kind</th><th class="num">Worth today</th><th class="num">Share</th><th class="num hidem">Added a month</th></tr>${ck.map((k,i)=>`<tr data-go="${k}" role="button" tabindex="0"><td><span class="dot" style="background:${cssv(BUCKETS[Object.keys(CLASSES[k].mix)[0]].c)}"></span>${CLASSES[k].label}</td><td class="num">${fmt(cls[k])}</td><td class="num"><span class="ibar"><i style="width:${cls[k]/tot*100}%"></i></span><span class="ib-p">${ckP(cp[i])}</span></td><td class="num hidem">${fmt(HS.filter(h=>h.cls===k).reduce((s,h)=>s+h.monthly,0))}</td></tr>`).join('')}</table></div><p class="hint" style="margin:8px 0 0">The dot shows the group each kind counts in on the net worth chart: shares, PF and FDs, property, gold and silver, cash or other. Click a kind to open it in Investments.</p>`):'';
   if(scope){
     const mine=allItems().filter(i=>inScope(i.x,scope)), ok=mine.filter(i=>complete(i.list,i.x)).length, m=member(scope);
     return bar+(!depV&&HS.length?nwCard({t,p,d,crossed,me,HS,fam}):hero)+`<div class="kpis">${kpi('data','assets',me?'Things you own':'Things owned',HS.length,LS.length?`and ${LS.length} loan${LS.length===1?'':'s'}, in Loans`:'click to see them in Investments')}${m&&m.income?kpi('data','people','Take-home pay',fmt(m.income/12),`a month · grows ${m.hike??state.levers.hike}% a year`):depV?(dx=>dx?kpi('needs','budget','Costs every month',fmt(dx),'entered for '+esc(m.name)+' in Income & spending'):'')(state.expenses.filter(e=>e.owner===m.id).reduce((s,e)=>s+e.amount,0)):(sm=>kpi('proj','','In '+Math.round(sm.N/12)+' years',fmt(sm.nom.at(-1)),'net worth, if you keep investing like now'))(simulate({scope}))}${kpi('guide','','Family file',mine.length?`${ok} of ${mine.length}`:'—',mine.length?'items have the details your family needs':'nothing added here yet',mine.length?ok/mine.length:null)}${gi&&!gz?kpi('data','assets',gv>=gi?'Profit so far':'Loss so far',`${gv>=gi?'+':'−'}${(Math.abs(gv-gi)/gi*100).toFixed(1)}%`,`${fmt(Math.abs(gv-gi))} ${gv>=gi?'more':'less'} than the amount put in`):depV?'':kpi('proj','','Future growth','Open Growth','for '+esc(scopeName()))}</div>`+alloc+foldList([gain,types]);
@@ -16341,7 +16614,7 @@ function vDash(){
   const S=mbSum(), sp=hmSplit(hero2,d!==null);
   const owSt=(()=>{const c=hc.find(x=>x.key==='card'&&x.ok===false), e=hc.find(x=>x.key==='emi'&&x.ok===false); return c?{t:'Pay cards first',k:'bad'}:e?{t:'EMIs high',k:'mid'}:null})(), gapN=hc.filter(x=>['life','med','medp'].includes(x.key)&&x.ok===false), inSt=!state.policies.length&&state.members.length?{t:'No cover added',k:'bad'}:gapN.length?{t:`${gapN.length} gap${gapN.length===1?'':'s'}`,k:gapN.some(x=>x.st==='none')?'bad':'mid'}:null; /* v7: checkup-home */
   return bar+`<div class="hm-top">${sp.top}${hmNext(S)}</div>`+cuDyk(S)+(typeof mmBanner==='function'?mmBanner():'')/* v7: moments */+freshStrip()+hmBox(S)
-    +`<div class="kpis hm-k4">${t.monthly>0?kpi('data','assets','You invest every month',fmt(t.monthly),'SIPs, PF, NPS and others'):kpi('proj','',ms?`Reach ₹${ms.c} Cr in`:'Next crore',ms?(ms.miss?state.levers.horizon+'+ years':dur(ms.month)):'—',ms?'if you keep investing like now':'see how your money may grow')}${kpi('needs','retire','Retirement',n&&n.corpus?(onTrack?'<span class="hm-ok">On track</span>':Math.round(n.proj/n.corpus*100)+'%'):'—',n?(onTrack?`likely ${fmt(n.proj)}, aim ${fmt(n.corpus)}`:'of the money you will need'):'add monthly expenses to see this',n&&n.corpus&&!onTrack?n.proj/n.corpus:null)}${hmFireTile(kpi)}${kpi('guide','','Family file',items.length?`${docd} of ${items.length}`:'—',items.length?'items have the details your family needs':'add what you own, a loan or a policy to see this',items.length?docd/items.length:null,ffBar)}</div>`
+    +`<div class="kpis hm-k4">${t.monthly>0?kpi('data','assets','You invest every month',fmt(t.monthly),'SIPs, PF, NPS and others'):kpi('proj','',ms?`Reach ₹${ms.c} Cr in`:'Next crore',ms?(ms.miss?state.levers.horizon+'+ years':dur(ms.month)):'—',ms?'if you keep investing like now':'see how your money may grow')}${kpi('needs','retire','Retirement',n&&n.corpus?(onTrack?'<span class="hm-ok">On track</span>':Math.round(n.proj/n.corpus*100)+'%'):'—',n?(onTrack?`likely ${fmt(n.proj)}, aim ${fmt(n.corpus)}`:'of the money you will need'):'add monthly spending to see this',n&&n.corpus&&!onTrack?n.proj/n.corpus:null)}${hmFireTile(kpi)}${kpi('guide','','Family file',items.length?`${docd} of ${items.length}`:'—',items.length?'items have the details your family needs':'add what you own, a loan or a policy to see this',items.length?docd/items.length:null,ffBar)}</div>`
     +sp.chart+next+foldList([gain /* v7: checkup-home: one tidy list of folded rows */
     ,(owners.length>1?acc('own','Who owns what',`${np} ${np===1?'person':'people'}${owners.some(o=>!o.id)?' and shared':''}`,`<p class="sub">Each person's net worth: what they own minus what they owe. The bar shows how it compares with the others.</p><div class="rows">${owners.map((o,i)=>`<button class="li" data-scope="${o.id||'joint'}" data-tab="dash"><span class="ib">${o.id?esc(ownerName(o.id).trim().charAt(0).toUpperCase()):ic('users')}</span><span class="a"><b>${esc(ownerName(o.id))}</b><span><span class="bar" style="display:block;margin-top:5px;width:${Math.max(3,Math.abs(o.t.net)/maxO*100)}%;background:${o.t.net<0?'var(--crit)':'var(--meas)'}"></span></span></span><span class="b"><b>${fmt(o.t.net)}</b><span>${o.t.net<0?'owes more than owns':fam.net>0?ckP(op[i])+' of the family total':''}</span></span>${ic('chev','go')}</button>`).join('')}</div><p class="hint" style="margin:8px 0 0">Click a name to see only that person's money.</p>`):'')
     ,types
@@ -16356,7 +16629,7 @@ function histCard(){
   const narrow=innerWidth<640, W=narrow?380:760, H=narrow?200:220, m={l:narrow?46:58,r:narrow?8:16,t:12,b:26}, v=h.map(x=>x.net), lo=Math.min(0,...v), hi=Math.max(...v,1), step=niceStep(hi-lo,4), y0=Math.floor(lo/step)*step, y1=Math.ceil(hi/step)*step;
   const ix=ym=>{const [y,mo]=ym.split('-').map(Number);return y*12+mo}, a=ix(h[0].ym), span=Math.max(1,ix(h.at(-1).ym)-a);
   const X=x=>m.l+(W-m.l-m.r)*(ix(x.ym)-a)/span, Y=n=>H-m.b-(H-m.t-m.b)*(n-y0)/(y1-y0);
-  let g=''; for(let n=y0;n<=y1+1;n+=step) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(n)}" y2="${Y(n)}" stroke="${n===0?'var(--axis)':'var(--grid)'}"/><text x="${m.l-8}" y="${Y(n)+4}" text-anchor="end" font-size="11" fill="var(--text2)">${n===0?'0':fmt(n).replace('₹','')}</text>`;
+  let g=''; for(let n=y0;n<=y1+1;n+=step) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(n)}" y2="${Y(n)}" stroke="${n===0?'var(--axis)':'var(--grid)'}"/><text x="${m.l-8}" y="${Y(n)+4}" text-anchor="end" font-size="11" fill="var(--text2)">${n===0?'₹0':fmt(n)}</text>`; /* p3-ui-shell: ₹ on the axis, as on the net worth chart */
   const lab=[h[0],h.length>4?h[Math.floor(h.length/2)]:null,h.at(-1)].filter(Boolean);
   g+=lab.map((x,i)=>`<text x="${X(x)}" y="${H-7}" text-anchor="${i===0?'start':i===lab.length-1?'end':'middle'}" font-size="11" fill="var(--text2)">${mLabel(x.ym)}</text>`).join('');
   const first=h[0], last=h.at(-1), ch=last.net-first.net;
@@ -16413,7 +16686,7 @@ function safeCards(){
     ${h.map((x,i)=>({x,d:i?x.net-h[i-1].net:null})).reverse().map(({x,d})=>`<tr><td>${mLabel(x.ym)}${x.ym===nowYm&&auto?'<br><span class="hint">This month. The app keeps it up to date.</span>':''}</td><td class="num">${fmt(x.net)}</td><td class="num">${d===null?'First month':d===0?'No change':(d>0?'▲ Up ':'▼ Down ')+fmt(Math.abs(d))}</td><td class="num">${x.ym===nowYm&&auto?'':`<button class="lnk bk-del" data-delh="${x.ym}" aria-label="Delete ${mLabel(x.ym)}">Delete</button>`}</td></tr>`).join('')}</table></div>`
       :`<p class="hint">${state.sample?'No months recorded. The app does not record sample data.':'No months recorded yet. The app records a month once you have added an investment or a loan.'}</p>`}
     <p class="hint" style="margin:12px 0 6px">Know the figure for an earlier month? Choose the month, type the net worth, then click “Add month”. To correct a month, add it again with the right figure.</p>
-    <div class="row"><input type="month" id="hMonth" style="width:170px" max="${nowYm}" aria-label="Month"><input id="hNet" style="width:170px" placeholder="Example: 85L" aria-label="Net worth for that month, in rupees"><button class="btn" data-act="addHist">Add month</button></div>
+    <div class="row p3-hrow"><label class="p3-lb">Month<input type="month" id="hMonth" style="width:170px" max="${nowYm}" aria-label="Month"></label><label class="p3-lb">Net worth that month<input id="hNet" style="width:170px" placeholder="Example: 85L" aria-label="Net worth for that month, in rupees"></label><button class="btn" data-act="addHist">Add month</button></div>
     <p id="hMsg" class="bk-msg" role="alert">${note}</p></div>`;
   const eraseCard=`<div class="card"><h2>Erase everything on ${dev}</h2><p class="sub">Removes all your family data from ${dev} and shows the sample family again. Use it to start over, or before you give the ${ph?'phone':'device'} to someone else. Backup files you already saved or sent are not touched.</p>
     <p><button class="btn danger" data-act="eraseAll">Erase everything on ${dev}</button></p><p class="hint" style="margin:0">The app asks you once more first, and offers a backup.</p></div>`;
