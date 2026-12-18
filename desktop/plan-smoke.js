@@ -303,6 +303,47 @@ app.whenReady().then(async () => {
       const old=state.holdings[2]; frxOk(old.id); const ok2=fresh(old).word==='fresh'&&/^checked /.test(frxText(old))&&/All 11 figures are fresh/.test(freshStrip());
       return JSON.stringify({ok:ok1&&ok2,why:'strip '+ok1+' ('+lines+' of '+inv+' lines), still right '+ok2})`);
   }
+  /* p3-trust: H4-A how panels + What Roots assumes; B3-A markets-fell card and page */
+  await check('p3-trust: each "how" is read from the function that makes the figure', `${S}
+    const n=needs(), e=emergency(), b=budget(), P=protection(), L=P.life.find(x=>x.earning), md=P.med, pp=potPlan().find(p=>p.mo>0);
+    const t=k=>{const D=h4Data(k); return D?D.t+' '+D.math.join(' '):''};
+    const why=[[t('ret.likely').includes(fmt(n.proj)),'likely'],[t('ret.aim').includes(fmt(n.corpus)),'aim'],[t('ef').includes(fmt(e.need)),'ef'],
+      [t('med').includes(fmt(md.fam)),'med'],[t('life:'+L.m.id).includes(fmt(L.need)),'life'],[t('goal:'+pp.id).includes(fmt(pp.mo)),'goal'],
+      [t('free').includes(fmt(mbSum().free))&&mbSum().free===Math.max(0,Math.round(b.left)),'free']].filter(x=>!x[0]).map(x=>x[1]);
+    return JSON.stringify({ok:!why.length,why:why.join(',')})`);
+  await check('p3-trust: the aim arithmetic rebuilds needs().corpus', `${S}
+    const n=needs(), L=state.levers, i=L.inflation/100, r=L.postRet/100, g=(1+i)/(1+r), F=(1-Math.pow(g,n.span))/(1-g);
+    const c=n.annual*F+n.goalsAfter+n.loansAtR; return JSON.stringify({ok:Math.abs(c-n.corpus)<1,why:c+' vs '+n.corpus})`);
+  await check('p3-trust: "how" chips on Retirement, Check-up, Your plan and Insurance; the panel opens and closes', `${S}
+    const c=[]; tab='needs'; sub.needs='retire'; render(); c.push(document.querySelectorAll('#needsOut .h4-how').length>=2);
+    tab='sugg'; sub.sugg='check'; render(); c.push(document.querySelectorAll('#main .h4-how').length>=4);
+    tab='needs'; sub.needs='plan'; render(); c.push(document.querySelectorAll('.yp .h4-how').length>=6);
+    tab='data'; sub.data='cover'; render(); c.push(document.querySelectorAll('#main .h4-how').length>=1);
+    h4Open('ef'); const open=!document.getElementById('h4Panel').hidden&&document.body.classList.contains('h4-open'); h4Close();
+    c.push(open, document.getElementById('h4Panel').hidden);
+    return JSON.stringify({ok:c.every(Boolean),why:c.join(',')})`);
+  await check('p3-trust: What Roots assumes lists assumptions(); an own value is saved with its date and Reset removes it', `${S}
+    tab='needs'; sub.needs='assume'; render(); const rows=document.querySelectorAll('.h4a-t tbody tr').length, i=document.querySelector('[data-h4a="fall"]');
+    i.value='25'; i.dispatchEvent(new Event('change',{bubbles:true})); const set=state.assume.fall===25&&!!state.assumeAt.fall&&assume('fall')===25;
+    document.querySelector('[data-h4r="fall"]').click(); const back=!('fall' in state.assume)&&assume('fall')===30;
+    return JSON.stringify({ok:sub.needs==='assume'&&rows>15&&set&&back,why:[sub.needs,rows,set,back].join(',')})`);
+  await check('p3-trust: no fall, no card; a fall 10% or more shows the card, hides the old line, and ends when prices are back', `${S}
+    tab='dash'; render(); const none=!document.querySelector('.b3-card');
+    const ids=state.holdings.filter(h=>(mixOf(h).equity||0)>0).map(h=>h.id), keep=state.holdings.map(h=>h.value); let b=0,a=0;
+    for(const h of state.holdings){const w=mixOf(h).equity||0; if(w>0){b+=h.value*w; h.value=Math.round(h.value*(1-.3*w)); a+=h.value*w}}
+    const noted=b3NoteFall({at:Date.now(),asOf:Date.now(),before:b,after:a,ids,src:'statement'}); render();
+    const card=!!document.querySelector('.b3-card')&&document.body.innerText.includes('Your goals are still on track.')&&!mmNotice().some(x=>x.k==='fall');
+    state.holdings.forEach((h,j)=>h.value=keep[j]); const gone=!b3Seen();
+    const small=!b3NoteFall({at:Date.now(),before:100,after:95});
+    return JSON.stringify({ok:none&&noted&&card&&gone&&small,why:[none,noted,card,gone,small].join(',')})`);
+  await check('p3-trust: the Markets fell page in both modes; the fall in rupees matches assume("fall"); the reminder has no amounts', `${S}
+    const {E}=mmEq(); mmOpen('fall'); const t=document.getElementById('main').textContent, X=b3Figs();
+    const ask=t.includes('If shares fell 30%')&&t.includes('Before we take money out of anything')&&Math.abs(X.loss-E*.3)<E*.02;
+    document.querySelector('[data-b3="start"]').click(); const r=shellReminders().find(x=>String(x.id).startsWith('b3-wait:'));
+    const clean=!!r&&!/₹|\\d{2,}/.test(r.title+r.body);
+    return JSON.stringify({ok:ask&&clean,why:[ask,!!r,clean,X.loss,E].join(',')})`);
+  /* p3-trust end */
+
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
   app.exit(fails || errors.length ? 1 : 0);

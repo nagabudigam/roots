@@ -4203,6 +4203,91 @@ button.j6-ans:hover{filter:brightness(.96)}
 .prc-hit{background:none;border:1px solid var(--border);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;color:var(--text);cursor:pointer;text-align:left}
 .prc-hit:hover{border-color:var(--accent)}.prc-hit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));font-weight:600}
 @media (max-width:640px){.frx-ln{white-space:normal}.frx-b{margin-left:0}.prc-t{font-size:13px}.prc-t th:nth-child(2),.prc-t td:nth-child(2){display:none}.prc-t td{padding:8px 5px}.prc-t small{white-space:normal}.prc-t td:first-child{min-width:120px}}
+/* p3-trust css */
+/* H4-A: the "how" chip, the side panel (where Ask Roots opens; one at a time), What Roots assumes. B3-A: the markets-fell card and page. */
+.h4-how{display:inline-flex;align-items:center;height:18px;padding:0 7px;margin-left:5px;border-radius:9px;border:0;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-family:inherit;font-size:11px;font-weight:600;line-height:1;letter-spacing:.01em;vertical-align:2px;cursor:pointer;white-space:nowrap;text-transform:none}
+.h4-how:hover{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.h4-how:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.h4-panel{position:fixed;z-index:61;background:var(--surface);display:flex;flex-direction:column;gap:8px;padding:14px}
+.h4-panel[hidden],body.ask-open .h4-panel{display:none}
+@media (min-width:900px){.h4-panel{top:0;right:0;bottom:0;width:380px;border-left:1px solid var(--border);box-shadow:-8px 0 24px rgba(0,0,0,.06)} body.h4-open:not(.ask-open){padding-right:380px}}
+@media (max-width:899px){.h4-panel{left:0;right:0;bottom:0;height:min(80vh,660px);border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.18);z-index:70;padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
+.h4-panel .ap-h>b{font-size:15px;line-height:1.3}
+.h4-ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface2);color:var(--text2);flex:none} .h4-ic .ic{width:16px;height:16px;margin:0}
+.h4-body{overflow:auto;flex:1;min-height:0;padding:0 2px 8px}
+.h4-body h3{margin:16px 0 6px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text3)}
+.h4-body p{margin:0;font-size:13.5px;line-height:1.5}
+.h4-body .lnk{padding:0;font-size:inherit;min-height:0;display:inline;vertical-align:baseline;line-height:inherit}
+.h4-lead{color:var(--text2)}
+.h4-in{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--grid)}
+.h4-in>span:first-child{display:flex;flex-direction:column;min-width:0;font-size:13.5px}
+.h4-in b{font-weight:500}
+.h4-in small{color:var(--text3);font-size:12px;line-height:1.35;margin-top:1px}
+.h4-in .v{font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;font-size:13.5px}
+.h4-in .v .lnk{font-weight:600;color:var(--text)}
+.h4-math{background:var(--surface2);border-radius:10px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.65;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.h4-math b{font-weight:700}
+.h4-warn{display:flex;gap:8px;margin-top:12px!important;padding:9px 11px;border-radius:10px;background:color-mix(in srgb,var(--tl-amber) 12%,transparent)}
+.h4-warn .ic{width:16px;height:16px;flex:none;color:var(--tl-amber);margin-top:2px}
+.h4-ft{margin-top:16px!important;font-size:12.5px!important;color:var(--text3)}
+.h4-tabs{display:flex;gap:4px;margin:2px 0 10px}
+.h4-tabs button{border:0;border-radius:8px;padding:4px 10px;background:var(--surface2);color:var(--text2);font-family:inherit;font-size:13px;cursor:pointer}
+.h4-tabs button.on{background:var(--ink);color:var(--on-ink)}
+.h4-fold{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:10px 0 0;font-size:13px}
+.h4-fold .lnk{padding:0}
+.h4-all{margin:8px 0 0} .h4-all .lnk{padding:0}
+.h4a-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px} .h4a-h h2{margin:0} .h4a-h .lnk{padding:0}
+.h4a-tw{overflow-x:auto;margin-top:10px}
+.h4a-t{width:100%;border-collapse:collapse;font-size:13.5px}
+.h4a-t th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--grid)}
+.h4a-t td{padding:9px 8px;border-bottom:1px solid var(--grid);vertical-align:top;line-height:1.4}
+.h4a-t td.v{font-weight:600}
+.h4a-t td.u{color:var(--text2)}
+.h4a-t td .lnk{padding:0;font-size:inherit;min-height:0;display:inline;vertical-align:baseline;line-height:inherit}
+.h4a-t th:first-child{width:24%} .h4a-t th:nth-child(2){width:26%} .h4a-t th:nth-child(3){width:12%}
+.h4a-t td.c{white-space:nowrap;text-align:right}
+.h4a-ed{display:inline-flex;align-items:center;gap:8px}
+.h4a-ed input{width:72px;min-height:30px;padding:4px 8px;font-size:13.5px}
+.h4a-f{margin:12px 0 0}
+@media (max-width:700px){.h4a-t thead{display:none} .h4a-t tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,48%);gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--grid)} .h4a-t td{border:0;padding:1px 0} .h4a-t td.u{grid-column:1/-1} .h4a-t td.c{text-align:left} .h4a-t td.v{text-align:right}}
+.b3-card{margin-bottom:14px}
+.b3-top{display:flex;align-items:flex-start;gap:12px}
+.b3-hd{flex:1;min-width:0}
+.b3-hd h2{margin:0 0 4px;font-size:18px}
+.b3-hd p{margin:0;color:var(--text2);font-size:14px;line-height:1.45}
+.b3-x{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;color:var(--text3)!important;font-size:13px;padding:0}
+.b3-x .ic{width:14px;height:14px;margin:0}
+.b3-rows{margin:10px 0 0}
+.b3-r{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--grid);font-size:14px}
+.b3-r:last-child{border-bottom:0}
+.b3-r b{font-weight:600}
+.b3-r>span:not(.mm-tg){color:var(--text2)}
+@media (max-width:700px){.b3-top{flex-wrap:wrap} .b3-hd{flex:1 1 200px} .b3-x{margin-left:56px} .h4a-t td.c:empty{display:none}
+.b3-r{grid-template-columns:minmax(0,1fr) auto}}
+@media (max-width:700px){ .b3-r>span:not(.mm-tg){grid-column:1/-1;grid-row:2}}
+.b3-ft{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:12px}
+.b3-ft>span{color:var(--text2);font-size:13.5px;flex:1 1 260px}
+.b3-pg{display:grid;gap:12px;margin-bottom:12px}
+.b3-pg>.card{margin:0}
+.b3-pg h2{margin:0 0 4px}
+.b3-pg h3{margin:14px 0 4px;font-size:16px}
+.b3-pg .card>h3:first-child,.b3-sh h3{margin-top:0}
+.b3-sh{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.b3-more{margin:8px 0 0} .b3-more .lnk{padding:0}
+.b3-pg p .lnk,.h4-fold .lnk,.h4-all .lnk,.h4a-h .lnk{padding:0;min-height:0;display:inline;vertical-align:baseline;line-height:inherit}
+.b3-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
+.b3-k>div{background:var(--surface2);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.b3-k b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.b3-k span{font-size:13px;color:var(--text2)}
+@media (max-width:700px){.b3-k{grid-template-columns:1fr}}
+.b3-p{margin:0;font-size:14px;line-height:1.5}
+.b3-ul{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.55}
+.b3-ck{display:flex;flex-direction:column;margin-top:6px}
+.b3-ck label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--grid);font-size:14px;line-height:1.45;cursor:pointer}
+.b3-ck input{margin-top:3px;width:16px;height:16px;flex:none}
+.b3-ck small{display:block;color:var(--text3);font-size:12.5px;margin-top:2px}
+body.b3-calm .nw-up.dn{background:var(--surface2);color:var(--text)}
+@media print{.h4-panel,.h4-how,.b3-card{display:none!important}}
 </style>
 </head>
 <body>
@@ -9440,7 +9525,7 @@ function shRoute(){
   if(tab==='sugg'&&!['check','todo','review'].concat(typeof vLife==='function'?['life']:[]).includes(sub.sugg)) sub.sugg='check';
   if(tab==='guide'&&sub.guide==='share'){sub.guide='people'; tab='safe'; sub.safe='backup'}
   if(tab==='data'&&!['assets','mix','funds','stmts','prop','loans','cover','people'].includes(sub.data)) sub.data='assets';
-  if(tab==='needs'&&!['plan','goals','retire','fire','budget'].includes(sub.needs)) sub.needs='goals';
+  if(tab==='needs'&&!['plan','goals','retire','fire','budget','assume'].includes(sub.needs)) sub.needs='goals';
 }
 /* Jobs left in the setup list, while there are any (not for the sample family). */
 function shTodo(){try{if(!state||locked||state.sample||!(hasData()||state.onboard)) return 0; return obFinish().left||0}catch(e){return 0}}
@@ -12553,6 +12638,369 @@ function frxAfter(r,key,mark,ln){const i=r.indexOf(`data-edit="${key}"`); if(i<0
 /* The monthly reminder also asks for today's price file, once the family uses it. Never amounts or fund names. */
 {const o=freshRemItem; freshRemItem=function(){const r=o.apply(this,arguments); try{if(r&&frxPrices()) r.body='Download the holdings files from your apps, and today’s price file, then drop them into Roots.'}catch(e){} return r}}
 /* p3-fresh js end */
+/* p3-trust js start */
+/* Build plan 3, Wave 1, area trust. H4-A: a small "how" beside key figures opens a side panel (where Ask Roots opens) with what
+   went in, the rule, the arithmetic and where it comes from; one "What Roots assumes" page (Goals & retirement › What Roots
+   assumes, sub 'assume') lists assumptions() with where each is used and an edit for the family's own values (state.assume,
+   dated in state.assumeAt). B3-A: when shares and equity funds are 10% or more below the last statement (or a price file, through
+   b3NoteFall), Home opens with a calm "Your goals are still on track." card, and Check-up › Life changes › Markets fell shows the
+   goals first, the fall in rupees, the family's own rules (state.policy) or the books' steps, and a checklist before taking money
+   out. Every figure is read from the function that makes it (needs, retirePool, emergency, efPlan, mbCells, protection, medNeed,
+   potPlan, goalPlan, budget, mixNow, assumptions, withScenario); nothing here works a figure out a second way.
+   Function declarations and lets only: nothing here reads a later const at load. */
+
+/* ---- H4-A: what each "how" shows ---- */
+let h4Key='', h4Back=null;
+function h4Day(t){const x=typeof t==='number'?t:dayMs(t); return isFinite(x)?new Date(x).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):''}
+function h4Pow(base,n){return `${trim(base)}<sup>${n}</sup>`}
+function h4Num(x){return (Math.round(x*100)/100).toFixed(2).replace(/\.?0+$/,'')}
+/* the dates of a list of holdings, from fresh(): "as entered, 8 Dec 2026" or "dated 9 Oct to 8 Dec 2026" */
+function h4Dates(list){
+  const ds=[...new Set(list.map(h=>{try{return fresh(h).at}catch(e){return null}}).filter(Boolean))].sort();
+  if(!ds.length) return 'no date yet'; if(ds.length===1) return 'as of '+h4Day(ds[0]);
+  return `dated ${h4Day(ds[0])} to ${h4Day(ds.at(-1))}`;
+}
+const H4_GO={proj:['proj',''],retire:['needs','retire'],goals:['needs','goals'],plan:['needs','plan'],fire:['needs','fire'],flow:['flow','sum'],out:['flow','out'],in:['flow','in'],assets:['data','assets'],loans:['data','loans'],cover:['data','cover'],mix:['data','mix'],check:['sugg','check'],people:['guide','people'],life:['sugg','life'],assume:['needs','assume']};
+function h4Link(k,label){const g=H4_GO[k]; return g?`<button type="button" class="lnk" data-tab="${g[0]}"${g[1]?` data-sub="${g[1]}"`:''}>${label}</button>`:label}
+function h4Earners(){return state.members.filter(m=>m.income>0&&age(m)<m.retire)}
+
+/* ret.likely: needs().proj, on retirePool() */
+function h4RetLikely(){
+  const n=needs(); if(!n) return null;
+  const L=state.levers, W=workPlan(), P=retirePool(), b=budget(), yr=YEAR+n.yrs, f=Math.pow(1+L.inflation/100,n.yrs);
+  const fin=state.holdings.filter(h=>h.cls!=='realestate'&&h.value>0), on=state.holdings.filter(h=>h.monthly>0&&payStop(h,W)>0);
+  const sum=l=>l.reduce((s,h)=>s+h.monthly,0), sip=sum(on.filter(h=>!PAYROLL.has(h.cls))), pf=sum(on.filter(h=>h.cls==='epf')), nps=sum(on.filter(h=>h.cls==='nps'));
+  const rates=[...new Map(fin.map(h=>[CLASSES[h.cls].label+' '+trim(classRet(h))+'%',classRet(h)])).entries()].sort((a,c)=>c[1]-a[1]).map(x=>x[0]);
+  const gs=state.goals.filter(g=>g.year>=YEAR&&g.today>0&&!g.pot&&Math.max(1,(g.year-YEAR)*12)<=W.R).sort((a,c)=>a.year-c.year);
+  let pp=[]; try{pp=potPlan()}catch(e){} const mo=pp.filter(p=>!p.has&&p.g.year<=yr).reduce((s,p)=>s+p.mo,0);
+  const stops=W.earn.filter(working).map(m=>`${ckYou(m.name)?'Your':esc(m.name)+'’s'} amounts stop in ${YEAR+W.stopOf(m)/12}`);
+  return {t:`How ${fmt(n.proj)} was worked out`,lead:`What your investments may grow to by ${yr} if you keep investing as you do now.`,go:'proj',
+    in:[['Investments today',`all but property${P.pm?', less the money kept for goals and emergencies':''} · ${h4Dates(fin)}`,fmt(P.total),'assets'],
+      ['Added each month',[sip?`SIPs and others ${fmt(sip)}`:'',pf?`PF ${fmt(pf)}`:'',nps?`NPS ${fmt(nps)}`:''].filter(Boolean).join(' · ')||'nothing yet',fmt(b.inv),'assets'],
+      ['Rises each year, with pay','Growth setting',L.hike+'%','proj'],
+      ['Growth a year',rates.join(', ')||'none yet','by kind','proj'],
+      ...(gs.length?[['Goals paid from this money',gs.map(g=>`${esc(g.name||'A goal')} ${g.year}`).join(', '),fmt(gs.reduce((s,g)=>s+goalCost(g),0)),'goals']]:[])],
+    rule:`Each month every holding grows at its own rate and gets its monthly amount.${stops.length?' '+stops.join('; ')+'.':''}${gs.length?' Each goal is taken out in its year.':''}`,
+    math:[`each month: value × (1 + its yearly rate)<sup>1/12</sup> + its monthly amount`,`${fin.length} holding${fin.length===1?'':'s'} × ${W.R} months → <b>${fmt(n.proj)}</b>`,
+      ...(n.yrs?[`in today’s prices: ${fmt(n.proj)} ÷ ${h4Pow(1+L.inflation/100,n.yrs)} (${h4Num(f)}) = <b>${fmt(n.proj/f)}</b>`]:[])],
+    src:'Your own figures, and Roots’ growth settings: a guess, not a promise. Retirement’s 300-run test shows good and bad markets.',
+    warn:mo>0&&gs.length?`Goals still need ${fmt(mo)} a month that is not yet invested. Until it is, this figure pays for them out of the same money.`:''};
+}
+/* ret.aim: needs().corpus, step by step */
+function h4RetAim(){
+  const n=needs(); if(!n) return null;
+  const L=state.levers, D=defaults().levers, b=budget(), yr=YEAR+n.yrs, i=L.inflation/100, r=L.postRet/100, g=(1+i)/(1+r), span=n.span, F=Math.abs(1-g)<1e-9?span:(1-Math.pow(g,span))/(1-g), f=Math.pow(1+i,n.yrs);
+  const set=k=>L[k]!==D[k]?'set by you':'Roots’ setting', young=adults().slice().sort((x,y)=>y.birth-x.birth)[0];
+  const parts=[n.goalsAfter>0?` + goals after then ${fmt(n.goalsAfter)}`:'',n.loansAtR>0?` + loans still owed then ${fmt(n.loansAtR)}`:''].join('');
+  return {t:`How the aim of ${fmt(n.corpus)} was worked out`,lead:`The money your family needs ${n.yrs?`in ${yr}, when the last salary stops`:'now'}, in that year’s rupees.`,go:'retire',
+    in:[['Spending today','Income & spending',fmt(b.exp*12)+' a year','out'],
+      ['Spending after you stop work',`Retirement, ${set('retPct')}`,n.pct+'%','retire'],
+      ...(n.rent?[['Rent coming in','Income & spending › Money in',fmt(n.rent*12)+' a year','in']]:[]),
+      ...(n.yrs?[[`Prices rise, for ${yrsTxt(n.yrs)}`,`Growth, ${set('inflation')}`,L.inflation+'%','proj']]:[]),
+      ['Money earns after work stops',`Retirement, ${set('postRet')}`,L.postRet+'%','retire'],
+      ['Must last until',`${young?`${ckYou(young.name)?'you are':esc(young.name)+' is'} ${L.life}, `:''}Retirement, ${set('life')}`,'age '+L.life,'retire']],
+    rule:`Enough ${n.yrs?`in ${yr} `:''}to pay each year’s spending, rising with prices, from money that keeps earning, for ${yrsTxt(span)}.`,
+    math:[`${fmt(b.exp*12)} × ${n.pct}%${n.rent?` − rent ${fmt(n.rent*12)}`:''} = ${fmt(n.base)} a year today`,
+      ...(n.yrs?[`× ${h4Pow(1+i,n.yrs)} (${h4Num(f)}) = ${fmt(n.annual)} a year in ${yr}`]:[]),
+      `${span} years, rising ${L.inflation}%, money earning ${L.postRet}%: × ${h4Num(F)}`,
+      ...(parts?[`${fmt(n.annual*F)}${parts}`]:[]),`= <b>${fmt(n.corpus)}</b>${n.yrs?` · in today’s prices ${fmt(n.today)}`:''}`],
+    src:`Roots’ Retirement settings${['retPct','postRet','life','inflation'].some(k=>L[k]!==D[k])?', with the ones you changed':', unchanged by you'}. Tax when you take money out is not counted.`};
+}
+/* ef: emergency() and efPlan(), and Check-up's step from mbCells() */
+function h4Ef(){
+  const e=emergency(); if(!e.need) return null;
+  const b=budget(), short=Math.max(0,e.need-e.have); let c=null; try{c=mbCells().find(x=>x.k==='ef')}catch(x){}
+  const why=e.set?`you chose ${e.months}; Roots would suggest ${e.sug}`:'6'+e.why.map(w=>`, ${w[1]>0?'+':'−'}${Math.abs(w[1])} ${w[0].charAt(0).toLowerCase()+w[0].slice(1).replace(/,.*$/,'')}`).join('');
+  const add=[['Must-pay spending','Income & spending, as entered',b.ess,'out'],...(e.opt?[['Optional spending','you chose to count it',b.life,'out']]:[]),['Loan EMIs','Loans',b.pay,'loans'],['Insurance premiums',`Insurance: ${fmt(b.prem*12)} a year`,b.prem,'cover']].filter(x=>x[2]>0);
+  const use=c&&c.use>0?c.use:0, mo=use?Math.max(1,Math.ceil(short/use)):0;
+  return {t:`How emergency money of ${fmt(e.need)} was worked out`,lead:'Money you can reach within days if a salary stops or a big bill comes.',go:'check',
+    in:[...add.map(x=>[x[0],x[1],fmt(x[2]),x[3]]),['Months for your family',why,String(e.months),'check']],
+    rule:'Keep six months (three to twelve) of must-pay costs, EMIs and premiums where you can reach them in days. Roots adds or takes off months for your family.',
+    math:[`(${add.map(x=>fmt(x[2])).join(' + ')}) × ${e.months} = <b>${fmt(e.need)}</b>`,
+      `have: ${e.parts.map(p=>esc(p[0])+' '+fmt(p[1])).join(' + ')||'nothing yet'}${e.potCut?` − kept for goals ${fmt(e.potCut)}`:''} = ${fmt(e.have)}${short>0?` · short ${fmt(short)}`:' · full'}`,
+      ...(use?[`Check-up’s step: ${fmt(use)} a month of your free money, for ${mo} month${mo===1?'':'s'}`]:[])],
+    src:`SEBI and NISM investor education: six months is the usual rule. ${h4Link('check','Choose your own number of months')} in Check-up › Money box.`};
+}
+/* med: medNeed() through protection() */
+function h4Med(){
+  const P=protection(), md=P.med; if(!md||!md.fam) return null;
+  const big=md.city==='metro', cityW={metro:'a big city',city:'a smaller city',town:'a town'}[md.city]||'a city';
+  const band=md.old>=45?'someone is 45 or older':md.kids?'with children':md.adults>=2?'a couple':'one adult', base=md.kids>=3?md.fam-5*LAKH:md.fam;
+  const par=md.parents.map(m=>esc(m.name));
+  return {t:`How medical cover of ${fmt(md.fam)} was worked out`,lead:'The cover your family should have of its own: one policy shared by the family, and one of their own for parents.',go:'cover',
+    in:[['Who the family cover is for',`${md.adults} adult${md.adults===1?'':'s'}${md.kids?` and ${md.kids} child${md.kids===1?'':'ren'}`:''}`,String(md.adults+md.kids),'people'],
+      ...(md.old?[['The oldest adult','Family › People','age '+md.old,'people']]:[]),['Where you live','Family › People',cityW.replace(/^a /,''),'people'],
+      ...(par.length?[['Parents who need their own',listAnd(par),String(par.length),'people']]:[]),['Your own cover now','Insurance, cover from work not counted',fmt(P.healthFam),'cover']],
+    rule:'About ₹10 L for a couple, ₹15 L with children and ₹25 L once someone is 45 or older, ₹5 L more in a big city (and ₹7.5 L for one adult outside one); ₹5 L more with three or more children. Parents need a policy of their own: ₹10 L, or ₹15 L for two.',
+    math:[`${band}, in ${cityW}: ${fmt(base)}`,...(md.kids>=3?[`+ ₹5 L for three or more children = ${fmt(md.fam)}`]:[]),`aim <b>${fmt(md.fam)}</b> · you have ${fmt(P.healthFam)}${P.healthFam<md.fam?` · ${fmt(md.fam-P.healthFam)} more`:' · enough'}`,
+      ...(md.par?[`${listAnd(par)}: <b>${fmt(md.par)}</b> of their own · have ${fmt(P.healthPar)}`]:[])],
+    src:`Common guidance for Indian families. Hospital costs rise about ${assume('med')}% a year (${h4Link('assume','What Roots assumes')}), so check it every 2 or 3 years. Cover from work is shown but not counted: it stops with the job.`};
+}
+/* life:<member id>: lifeNeed() through protection() */
+function h4Life(id){
+  const P=protection(), E=P.life.filter(x=>x.earning); if(!E.length) return null;
+  const x=E.find(y=>y.m.id===id)||E.find(y=>y.have<y.need)||E[0], b=budget(), you=ckYou(x.m.name), nm=you?'your':esc(x.m.name)+'’s', tot=h4Earners().reduce((s,m)=>s+m.income,0), sp=Math.round((x.share||1)*1000)/10;
+  const L=x.loans>0?` + ${fmt(x.loans)} loans`:'', more=x.need>x.have?` · ${fmt(x.need-x.have)} more`:' · enough';
+  const math=x.how==='spend'?[`${fmt(b.exp*12)} × ${sp}% = ${fmt(x.spend)}`,`× 15 = ${fmt(15*x.spend)}${L} = ${fmt(15*x.spend+x.loans)}`,`rounded up to the next ₹5 L = <b>${fmt(x.need)}</b> (at 20 times: ${fmt(x.hi)})`]
+    :x.how==='pay'?[`${fmt(x.pay)} × 8 = ${fmt(8*x.pay)}${L} = ${fmt(8*x.pay+x.loans)}`,`rounded up to the next ₹5 L = <b>${fmt(x.need)}</b> (at 10 times: ${fmt(x.hi)})`]:[`no one else depends on this income: the loans, <b>${fmt(x.need)}</b>`];
+  return {t:`How life cover of ${fmt(x.need)} was worked out`,lead:`The cover ${you?'you need':esc(x.m.name)+' needs'}, so the family can carry on if ${you?'you pass':esc(x.m.name)+' passes'} away.`,go:'cover',tabs:E.map(y=>[y.m.id,esc(y.m.name),y===x]),
+    in:[...(x.how==='spend'?[['Family spending',`${fmt(b.exp)} a month, Income & spending`,fmt(b.exp*12)+' a year','out']]:[]),
+      ['Share of take-home pay',`${fmt(x.pay)} of ${fmt(tot)} a year`,sp+'%','people'],...(x.loans>0?[['Loans',`${nm.charAt(0).toUpperCase()+nm.slice(1)} own, and ${nm} part of shared loans`,fmt(x.loans),'loans']]:[])],
+    rule:x.how==='pay'?'Cover of 8 to 10 times yearly take-home pay, plus your loans (Roots uses 15 to 20 times spending once spending is added).':'Cover of 15 to 20 times your share of a year’s spending, plus your loans.',
+    math:[...math,`${you?'you have':esc(x.m.name)+' has'} ${fmt(x.have)}${more}`],
+    src:`The book’s rule of thumb: Let’s Talk Money, chapter 5. <button type="button" class="lnk" data-lnwhy="life-insurance-term">Read the note in Learn</button>`};
+}
+/* goal:<id>: potPlan() and goalPlan() */
+function h4Goal(id){
+  let p=null; try{p=potPlan().find(r=>r.id===id)}catch(e){} if(!p) return null;
+  const g=p.g, G=goalPlan(g), L=state.levers, y=Math.max(0,g.year-YEAR), infl=g.infl??L.inflation, f=Math.pow(1+infl/100,y), near=soon(G.mo);
+  const F=G.mo>0?(near?sipFactor(G.mo,L.returns.fd,0):sipFactor(G.mo)):0;
+  return {t:`How ${fmt(p.mo)} a month for ${esc(g.name||'this goal')} was worked out`,lead:`What ${esc(g.name||'this goal')} still needs each month, from now till ${g.year}.`,go:'goals',
+    in:[['Costs today','Goals',fmt(g.today),'goals'],['Its price rises',g.infl!=null?'set by you':'Growth setting',trim(infl)+'% a year','goals'],['Needed in',yrsTxt(y)+' from now',String(g.year),'goals'],
+      ['Set aside for it',p.set?G.hs.map(x=>esc(x.h.name||CLASSES[x.h.cls].label)).join(', '):'nothing yet',fmt(p.set),'goals'],
+      [near?'Kept safe, at the FD rate':'In equity funds',near?'the same amount every month':`rising ${L.hike}% a year with pay`,trim(near?L.returns.fd:L.returns.eqmf)+'%','proj']],
+    rule:`Money needed in under ${SOON} years is kept safe and taken to grow no faster than an FD, the same amount every month. Later goals go into equity funds, and the monthly amount rises each year with pay.`,
+    math:[`${fmt(g.today)} × ${h4Pow(1+infl/100,y)} (${h4Num(f)}) = ${fmt(G.cost)} in ${g.year}`,...(p.set?[`set aside ${fmt(p.set)} may grow to ${fmt(G.fv)} · still needed ${fmt(G.need)}`]:[]),
+      ...(G.covered?['<b>covered</b>: nothing more is needed each month']:F?[`₹1 a month for ${G.mo} months grows to ${h4Num(F)}`,`${fmt(G.need)} ÷ ${h4Num(F)} = <b>${fmt(p.mo)} a month</b>`]:[])],
+    src:'The goal’s own price rise and Roots’ growth settings: a guess, not a promise. Let’s Talk Mutual Funds puts money by when it is needed.'};
+}
+/* free: what mbSum() and Your plan call "free each month", from budget() */
+function h4Free(){
+  const b=budget(), free=mbSum().free; if(!b.income) return null;
+  const P=[['Must-pay spending',b.ess,'out'],['Optional spending',b.life,'out'],['Loan EMIs',b.pay,'loans'],['Insurance premiums',b.prem,'cover'],['Invested from take-home pay',b.invTake,'assets']].filter(x=>x[1]>0);
+  return {t:`How ${fmt(free)} free each month was worked out`,lead:'What is left each month after spending, EMIs, premiums and what you already invest.',go:'flow',
+    in:[['Take-home pay','Income & spending › Money in',fmt(b.income),'in'],...P.map(x=>[x[0],x[0]==='Insurance premiums'?`${fmt(b.prem*12)} a year ÷ 12`:x[0].startsWith('Invested')&&b.cut?`PF and NPS (${fmt(b.cut)}) are cut before pay arrives`:'',fmt(x[1]),x[2]])],
+    rule:'What reaches the bank each month, less everything that goes out of it.',
+    math:[`${fmt(b.income)} − ${P.map(x=>fmt(x[1])).join(' − ')}`,`= <b>${b.left<0?'−'+fmt(-b.left)+': nothing is free':fmt(free)}</b>`],
+    src:'Your own figures in Income & spending, Loans, Insurance and Investments.'};
+}
+function h4Data(k){
+  if(!state||locked||!k) return null;
+  try{
+    if(k==='ret.likely') return h4RetLikely(); if(k==='ret.aim') return h4RetAim(); if(k==='ef') return h4Ef(); if(k==='med') return h4Med(); if(k==='free') return h4Free();
+    if(k==='life'||k.startsWith('life:')) return h4Life(k.slice(5)); if(k.startsWith('goal:')) return h4Goal(k.slice(5));
+  }catch(e){console.error(e)}
+  return null;
+}
+/* ---- the panel: one at a time with Ask Roots, in the same place ---- */
+function h4Html(D){
+  const row=x=>`<div class="h4-in"><span><b>${x[0]}</b>${x[1]?`<small>${x[1]}</small>`:''}</span><span class="v">${x[3]&&H4_GO[x[3]]?`<button type="button" class="lnk" data-tab="${H4_GO[x[3]][0]}"${H4_GO[x[3]][1]?` data-sub="${H4_GO[x[3]][1]}"`:''} title="Opens where it is changed">${x[2]}</button>`:x[2]}</span></div>`;
+  return `<div class="ap-h"><span class="h4-ic">${ic('bulb')}</span><b id="h4T">${D.t}</b><button class="ap-x" data-h4x="1" aria-label="Close" title="Close (Esc)">${ic('x')}</button></div>
+    <div class="h4-body">${D.tabs&&D.tabs.length>1?`<div class="h4-tabs" role="tablist">${D.tabs.map(t=>`<button type="button" role="tab" aria-selected="${t[2]}" class="${t[2]?'on':''}" data-h4="life:${t[0]}">${t[1]}</button>`).join('')}</div>`:''}
+    <p class="h4-lead">${D.lead}</p>
+    <h3>What went in</h3><div class="h4-ins">${D.in.map(row).join('')}</div>
+    <h3>The rule</h3><p>${D.rule}</p>
+    <h3>The arithmetic</h3><div class="h4-math">${D.math.map(m=>`<div>${m}</div>`).join('')}</div>
+    <h3>Where it comes from</h3><p>${D.src}</p>${D.warn?`<p class="h4-warn">${ic('alert')}<span>${D.warn}</span></p>`:''}
+    <p class="h4-ft">Worked out ${h4Day(Date.now())} · ${h4Link(D.go,'Change an input')} · ${h4Link('assume','What Roots assumes')}${typeof ASK_ON!=='undefined'&&ASK_ON?' · <button type="button" class="lnk" data-h4ask="1">Ask Roots about this</button>':''}</p></div>`;
+}
+function h4Close(){h4Key=''; const p=document.getElementById('h4Panel'); if(p) p.hidden=true; document.body.classList.remove('h4-open'); const b=h4Back; h4Back=null; if(b&&b.isConnected&&b.focus) b.focus({preventScroll:true})}
+function h4Paint(){
+  const p=document.getElementById('h4Panel');
+  if(!h4Key||!state||locked){if(p) p.hidden=true; document.body.classList.remove('h4-open'); if(locked||!state) h4Key=''; return}
+  const D=h4Data(h4Key); if(!D){h4Key=''; if(p) p.hidden=true; document.body.classList.remove('h4-open'); return}
+  let el=p; if(!el){el=document.createElement('aside'); el.id='h4Panel'; el.className='h4-panel noprint'; el.setAttribute('role','dialog'); el.setAttribute('aria-labelledby','h4T'); document.body.appendChild(el)}
+  const y=el.querySelector('.h4-body')?el.querySelector('.h4-body').scrollTop:0;
+  el.innerHTML=h4Html(D); el.hidden=false; document.body.classList.add('h4-open'); const bd=el.querySelector('.h4-body'); if(bd) bd.scrollTop=y;
+}
+function h4Open(k,from){
+  if(!state||locked) return;
+  if(typeof ask==='object'&&ask.open) try{askAct('askClose')}catch(e){}
+  if(!h4Data(k)){try{toast('Roots needs a few more of your figures before it can show how this is worked out.')}catch(e){} return}
+  if(!h4Key) h4Back=from||null; h4Key=k; h4Paint();
+  const x=document.querySelector('#h4Panel .ap-x'); if(x&&!(from&&from.closest&&from.closest('#h4Panel'))) x.focus({preventScroll:true});
+}
+/* ---- the "how" chips, placed after each render beside the figures (the views stay as they are) ---- */
+function h4Chip(k,label,span){const a=`data-h4="${k}" aria-label="How ${label} was worked out" title="How this was worked out"`; return span?`<span class="h4-how noprint" role="button" tabindex="0" ${a}>how</span>`:`<button type="button" class="h4-how noprint" ${a}>how</button>`}
+function h4Put(el,k,label,span){if(!el||el.querySelector(':scope>.h4-how')) return; el.insertAdjacentHTML('beforeend',' '+h4Chip(k,label,span))}
+function h4Deco(){
+  if(!state||locked) return; const M=document.getElementById('main'); if(!M) return;
+  const txt=e=>(e&&e.textContent||'').trim(), n=(()=>{try{return needs()}catch(e){return null}})();
+  /* Retirement: likely and aim; the old fold becomes a link to the panel and to What Roots assumes */
+  for(const t of M.querySelectorAll('#needsOut .tile')){const l=txt(t.querySelector('.l')), v=t.querySelector('.v'); if(!n||!v) continue;
+    if(/^Money needed/.test(l)) h4Put(v,'ret.aim',fmt(n.corpus)); else if(/^Investments (by then|today)/.test(l)) h4Put(v,'ret.likely',fmt(n.proj))}
+  for(const d of M.querySelectorAll('#needsOut details.pn-why')) if(txt(d.querySelector('summary'))==='How this is worked out') d.outerHTML=`<p class="h4-fold noprint"><button type="button" class="lnk" data-h4="ret.likely">How this is worked out ›</button><span>·</span>${h4Link('assume','What Roots assumes ›')}<span class="hint">every assumption on one page</span></p>`;
+  /* Check-up › Money box: the line of each rung, and the open step's fold */
+  const KEY={ef:'ef',med:'med',life:'life',ret:'ret.likely'};
+  const rungs=[...M.querySelectorAll('.mb-rh[data-k]')].map(b=>[b.dataset.k,b.closest('.mb-r'),b.querySelector('.mb-rt>span')])
+    .concat([...M.querySelectorAll('details.cu-r[data-acc^="f:sugg/check:mb-"]')].map(d=>[d.dataset.acc.split(':mb-')[1],d,d.querySelector(':scope>summary .ft>span')]));
+  for(const [rk,r,s] of rungs){const k=KEY[rk]; if(!k||!r) continue; if(r.classList.contains('na')||!h4Data(k)) continue;
+    if(s) h4Put(s,k,txt(s),true);
+    const d=r.querySelector('details.mb-how'); if(d) d.outerHTML=`<p class="h4-fold noprint"><button type="button" class="lnk" data-h4="${k}">How this is worked out ›</button></p>`}
+  /* Your plan: free each month, the safety-net rows and each line of the table */
+  const Y=M.querySelector('.yp'); if(Y){
+    const fk=Y.querySelector('.yp-k>div:first-child'); if(fk&&/^Free each month/.test(txt(fk.querySelector('span')))) h4Put(fk.querySelector('b'),'free',txt(fk.querySelector('b')));
+    const RK={'Emergency fund':'ef','Health cover':'med','Life cover':'life','Retirement':'ret.likely'};
+    for(const r of Y.querySelectorAll('.yp-r')){const k=RK[txt(r.querySelector('b'))]; const l=r.querySelector('.l'); if(k&&l) h4Put(l,k,txt(r.querySelector('b')))}
+    let P=null; try{P=ypLines()}catch(e){} const rows=[...Y.querySelectorAll('.yp-t tr')].filter(tr=>tr.querySelector('td')&&!tr.classList.contains('sum'));
+    if(P&&rows.length===P.L.length){const gl=P.GP.filter(p=>!p.covered&&p.sip>0); let gi=0;
+      P.L.forEach((x,i)=>{const td=rows[i].querySelectorAll('td')[1]; const k=x.k==='ef'?'ef':x.k==='goal'?(gl[gi]?'goal:'+gl[gi++].g.id:''):''; if(k&&td) h4Put(td.querySelector('b'),k,txt(td.querySelector('b')))})}
+    const fine=Y.querySelector('.yp-fine details'); if(fine&&!fine.querySelector('.h4-all')) fine.insertAdjacentHTML('beforeend',`<p class="h4-all noprint">${h4Link('assume','Every assumption, on one page: What Roots assumes ›')}</p>`);
+  }
+  /* Insurance: medical aim beside the chips; life need per earner */
+  const H=M.querySelector('.pol-hero.health'); if(H){const c=H.querySelector('.ib-chips')||H.querySelector('.ib-l'); h4Put(c,'med','the medical cover aim')}
+  for(const r of M.querySelectorAll('.pol-hero.life .ph-lr:not(.opt)')){const nm=txt(r.querySelector('.ph-lt b')), m=h4Earners().find(x=>x.name.trim()===nm), s=r.querySelector('.ph-lt span'); if(m&&s&&s.querySelector('i')) h4Put(s,'life:'+m.id,'the life cover need for '+nm)}
+}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{h4Deco(); h4Paint()}catch(e){console.error(e)} return v}}
+{const n0=renderNeedsOut; renderNeedsOut=function(){const v=n0.apply(this,arguments); try{h4Deco()}catch(e){console.error(e)} return v}}
+{const a0=askOpen; askOpen=function(){if(h4Key) h4Close(); return a0.apply(this,arguments)}}
+addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('[data-h4],[data-h4x],[data-h4ask]'); if(!t||!state||locked) return;
+  e.preventDefault(); e.stopPropagation();
+  if(t.dataset.h4x) return h4Close();
+  if(t.dataset.h4ask){const p=document.getElementById('h4Panel'), D=h4Data(h4Key); if(!p||!D) return; const text=(p.querySelector('.h4-body').innerText||'').slice(0,1500); h4Close(); return askOpen({label:D.t.replace(/<[^>]+>/g,''),text})}
+  h4Open(t.dataset.h4,t);
+},true);
+addEventListener('keydown',e=>{
+  const t=e.target; if((e.key==='Enter'||e.key===' ')&&t&&t.matches&&t.matches('span.h4-how')){e.preventDefault(); e.stopPropagation(); h4Open(t.dataset.h4,t); return}
+  if(e.key==='Escape'&&h4Key&&!editing&&!document.querySelector('dialog[open]')){e.preventDefault(); e.stopPropagation(); h4Close()}
+},true);
+
+/* ---- What Roots assumes: one list, from assumptions() ---- */
+const H4_USED={'Retirement aim':'retire','Retirement likely':'retire','Retirement':'retire','Retirement (medical costs)':'retire','Retirement (accounts)':'retire','The 300-run market test':'retire','Goal costs':'goals','Goals':'goals','Goals 7 years or more away':'goals','Work optional':'fire','Today’s prices':'proj','Growth':'proj','Net worth path':'proj','Your plan':'plan','Check-up 2':'check','Check-up 3':'check','Check-up 4':'check','Insurance':'cover','Our mix':'mix','Review':'check','Markets fall':'life','Fit check':'mix','Fund overlap':'mix'};
+const H4_OWN={fall:[10,60,1],med:[0,25,.5],oneCo:[1,50,1],band:[1,20,1],npsPension:[0,12,.5]};
+function h4Val(x){
+  if(x.value==null) return esc(x.unit); if(x.unit==='₹') return fmt(x.value);
+  if(x.key==='lifeCover') return `${x.value} ${esc(x.unit)}`; if(x.key==='life') return 'age '+x.value; if(x.key==='efMonths') return x.value+' months';
+  return /^%/.test(x.unit)?`${trim(x.value)}${esc(x.unit)}`:`${trim(x.value)} ${esc(x.unit)}`;
+}
+function h4AssumeView(){
+  if(!state.members.length) return emptyCard('What Roots assumes','Add your family first. Roots then lists every guess behind your figures here.');
+  let A=[]; try{A=assumptions()}catch(e){console.error(e)}
+  const at=state.assumeAt&&typeof state.assumeAt==='object'?state.assumeAt:{}, own=state.assume&&typeof state.assume==='object'?state.assume:{};
+  const held=new Set(state.holdings.map(h=>h.cls)), retAll=A.filter(x=>x.key.startsWith('ret.')), ret=retAll.filter(x=>held.has(x.key.slice(4))||x.by==='You'), rest=A.filter(x=>!x.key.startsWith('ret.'));
+  const rows=[]; for(const x of rest){rows.push(x); if(x.key==='hike'&&retAll.length) rows.push({key:'ret',label:'Growth a year, by kind',value:ret.map(r=>`${esc(r.label.replace(/ grow$/,''))} ${trim(r.value)}%`).join(' · ')+(retAll.length>ret.length?`<small class="hint"> · the kinds you hold; ${retAll.length-ret.length} others in Growth</small>`:''),unit:'',usedIn:retAll[0].usedIn,by:ret.some(r=>r.by==='You')?'You, for some':'Roots',raw:true})}
+  const used=x=>(x.usedIn||[]).map(u=>H4_USED[u]?h4Link(H4_USED[u]==='life'?'life':H4_USED[u],esc(u)):esc(u)).join(', ');
+  const change=x=>{const k=x.key;
+    if(H4_OWN[k]){const [lo,hi,st]=H4_OWN[k], mine=typeof own[k]==='number'; return `<span class="h4a-ed"><input type="number" inputmode="decimal" min="${lo}" max="${hi}" step="${st}" value="${x.value}" data-h4a="${k}" aria-label="${esc(x.label)}">${mine?`<button type="button" class="lnk" data-h4r="${k}" title="Back to Roots’ ${ASSUME[k]}">Reset</button>`:''}</span>`}
+    if(k.startsWith('goal.')) return `<button type="button" class="lnk" data-edit="goals:${esc(k.slice(5))}">Change</button>`;
+    const go={inflation:'proj',hike:'proj',ret:'proj',goalSoon:'proj',goalFar:'proj',retPct:'retire',postRet:'retire',life:'retire',swr:'fire',efMonths:'check',medCover:'people',shares:'mix'}[k];
+    return go?h4Link(go,'Change'):'<span class="hint">—</span>'};
+  const by=x=>{const k=x.key; if(H4_OWN[k]&&typeof own[k]==='number') return `You${at[k]?', '+h4Day(at[k]):''}`; return esc(x.by||(x.value==null?'—':'Roots'))};
+  return `<div class="card h4a"><div class="h4a-h"><h2>What Roots assumes</h2>${h4Link('plan','‹ Your plan')}</div>
+    <p class="sub">Every guess behind your figures, in one list. Change one, and every figure it moves is worked out again.</p>
+    <div class="h4a-tw"><table class="h4a-t"><thead><tr><th>Assumption</th><th>Value</th><th>Set by</th><th>Used in</th><th><span class="sr">Change</span></th></tr></thead><tbody>
+    ${rows.map(x=>`<tr${H4_OWN[x.key]?' class="own"':''}><td>${esc(x.label)}</td><td class="v">${x.raw?x.value:h4Val(x)}</td><td>${by(x)}</td><td class="u">${used(x)}</td><td class="c">${change(x)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="hint h4a-f">“Used in” opens that page; “Change” opens where the value is set. The five values with a box are Roots’ own guesses with no other screen: type your own, and Reset puts Roots’ value back. Settings stay where they are today; nothing here replaces them.</p></div>`;
+}
+{const n0=vNeeds; vNeeds=function(){if(sub.needs==='assume') return planNav()+h4AssumeView(); return n0.apply(this,arguments)}}
+try{ASK_GO.assumes=['needs','assume']; ASK_GO_NAME.assumes='Goals & retirement · What Roots assumes'}catch(e){}
+document.addEventListener('change',e=>{const i=e.target; if(!i||!i.dataset||!i.dataset.h4a||!state||locked) return; const k=i.dataset.h4a, R=H4_OWN[k]; if(!R) return;
+  const v=+String(i.value).replace(',','.'); if(!isFinite(v)||i.value===''){render(); return}
+  const x=Math.max(R[0],Math.min(R[1],Math.round(v/R[2])*R[2]));
+  if(!state.assume||typeof state.assume!=='object') state.assume={}; if(!state.assumeAt||typeof state.assumeAt!=='object') state.assumeAt={};
+  if(x===ASSUME[k]){delete state.assume[k]; delete state.assumeAt[k]} else {state.assume[k]=x; state.assumeAt[k]=isoOf(Date.now())}
+  save(); render();
+},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-h4r]'); if(!b||!state||locked) return; e.preventDefault(); const k=b.dataset.h4r;
+  if(state.assume&&typeof state.assume==='object') delete state.assume[k]; if(state.assumeAt&&typeof state.assumeAt==='object') delete state.assumeAt[k];
+  save(); render(); try{toast(`Back to Roots’ value, ${ASSUME[k]}.`)}catch(x){}
+},true);
+/* Ask Roots reads the same list */
+{const c0=askContext; askContext=function(){const s=c0.apply(this,arguments); try{const A=assumptions(); if(A.length) return s+'\n## What Roots assumes (one list; the family may change any)\n'+A.map(x=>`- ${x.label}: ${x.value==null?x.unit:x.unit==='₹'?fmt(x.value):x.value+' '+x.unit}${x.by?` (set by ${x.by})`:''}; used in ${(x.usedIn||[]).join(', ')}`).join('\n')+'\n'}catch(e){} return s}}
+
+/* ---- B3-A: when markets fall ---- */
+/* the family's own fall rules (A3, state.policy.fall = {rules:[text], wait:days}, signed = [{who, at}]); null until they have some */
+function b3Policy(){const P=state.policy&&typeof state.policy==='object'?state.policy:{}, f=P.fall&&typeof P.fall==='object'?P.fall:{};
+  const rules=Array.isArray(f.rules)?f.rules.filter(x=>typeof x==='string'&&x.trim()).slice(0,8):[], signed=Array.isArray(P.signed)?P.signed.filter(s=>s&&s.at):[];
+  return {rules,signed,wait:+f.wait>=1&&+f.wait<=365?Math.round(+f.wait):30}}
+/* the fall Roots has seen and still shows: 10% or more below the last file, under 90 days old, not hidden, not back within 10% */
+function b3Seen(){
+  if(!state) return null; const M=mmR(), f=M.fall; if(!f||!(f.at>0)||!(f.before>0)) return null;
+  if(Date.now()-f.at>90*864e5||M.dis['fall:'+f.at]) return null;
+  if(Array.isArray(f.ids)&&f.ids.length){let v=0,inv=0,n=0; for(const id of f.ids){const h=state.holdings.find(x=>x.id===id); if(!h) continue; const w=mixOf(h).equity||0; v+=(h.value||0)*w; inv+=(h.invested||0)*w; n++}
+    if(n&&v-Math.max(0,inv-(f.inv0||0))>=f.before*.9) return null}
+  return f;
+}
+function b3Ids(ids){let inv=0; const out=[]; for(const id of ids||[]){const h=state.holdings.find(x=>x.id===id); if(!h) continue; const w=mixOf(h).equity||0; if(w>0){out.push(id); inv+=(h.invested||0)*w}} return {ids:out.slice(0,200),inv0:Math.round(inv)}}
+/* for the price file (T3) or any other source: o = {at, asOf, before, after, put, ids, src}; values in rupees of shares only */
+function b3NoteFall(o){
+  if(!state||!o||!(+o.before>0)) return false; const put=+o.put||0, p=((+o.after||0)-put-o.before)/o.before; if(!(p<=-.1)) return false;
+  const at=+o.at||Date.now(); mmR().fall={at,asOf:o.asOf||at,owner:'',before:Math.round(o.before),after:Math.round(+o.after||0),put:Math.round(put),p:Math.round(p*1000)/10,src:o.src==='prices'?'prices':'statement',...b3Ids(o.ids)};
+  return true;
+}
+{const a0=mmAfterImport; mmAfterImport=function(job){const M=state&&state.moments, was=M&&M.fall; const v=a0.apply(this,arguments);
+  try{const f=state&&state.moments&&state.moments.fall; if(f&&f!==was&&job&&f.at===job.at&&!f.ids){Object.assign(f,b3Ids((job.changed||[]).map(c=>c[0]))); f.src='statement'}}catch(e){console.error(e)} return v}}
+/* the figures, from the app's own functions: as they are after a seen fall, or with shares lowered by assume('fall') when asked */
+function b3Calc(){
+  const {E}=mmEq(), t=totals(), e=emergency(), n=needs(); let mx=null; try{mx=mixNow()}catch(x){}
+  const efEq=(e.items||[]).reduce((s,h)=>s+(h.value||0)*(mixOf(h).equity||0),0); let P=[]; try{P=potPlan()}catch(x){}
+  const G=P.filter(p=>p.g.today>0).map(p=>{const g=p.g, y=Math.max(0,g.year-YEAR), eq=p.from.reduce((s,x)=>{const h=state.holdings.find(z=>z.id===x.h); return s+(h?x.amt*(mixOf(h).equity||0):0)},0);
+    const r={name:esc(g.name||'A goal')+', '+g.year,id:g.id};
+    if(!(p.set>0)) return {...r,line:y<SOON?'nothing set aside yet; its money is meant to stay safe':`${yrsTxt(y)} to go; nothing set aside yet, so the fall does not touch it`,st:'ok',w:'Untouched'};
+    if(eq<1) return {...r,line:`${fmt(p.set)} set aside, no shares in it`,st:'ok',w:'Untouched'};
+    if(p.bk==='far') return {...r,line:`${yrsTxt(y)} to go; SIPs get more units now`,st:'ok',w:'On plan'};
+    return {...r,line:`${fmt(eq)} of its money is in shares, ${yrsTxt(y)} to go`,st:'warn',w:'Check it'}});
+  return {E,net:t.net,e:{have:e.have,need:e.need,eq:efEq},n:n?{proj:n.proj,corpus:n.corpus,yrs:n.yrs}:null,mx,G};
+}
+function b3Figs(){
+  const F=b3Seen();
+  if(F){const c=b3Calc(), loss=Math.max(0,F.before-(F.after-(F.put||0))); return {...c,F,seen:true,fr:Math.abs(F.p)/100,loss,E0:c.E+loss,net0:c.net+loss}}
+  const fr=assume('fall')/100, b=b3Calc(), c=withScenario(s=>{for(const h of s.holdings){const w=mixOf(h).equity||0; if(w>0) h.value=(h.value||0)*(1-fr*w)}},b3Calc);
+  if(!c) return null; const loss=Math.max(0,b.net-c.net); return {...c,E:Math.max(0,b.E-loss),F:null,seen:false,fr,loss,E0:b.E,net0:b.net};
+}
+function b3Rows(X){
+  const R=[]; if(X.e.need>0) R.push(X.e.eq<1?{name:'Emergency money',line:`${fmt(X.e.have)}, no shares in it`,st:'ok',w:'Untouched'}:{name:'Emergency money',line:`${fmt(X.e.eq)} of it is in shares`,st:'warn',w:'Check it'});
+  R.push(...X.G);
+  if(X.n&&X.n.corpus){const ok=X.n.proj>=X.n.corpus; R.push({name:'Retirement'+(X.n.yrs?', '+(YEAR+X.n.yrs):''),line:`likely ${fmt(X.n.proj)} against ${fmt(X.n.corpus)}${ok?', even if the fall never came back':''}`,st:ok?'ok':'warn',w:ok?'In place':'Check it'})}
+  return R;
+}
+function b3Head(R){const bad=R.filter(r=>r.st!=='ok').length; return !bad?'Your goals are still on track.':bad===R.length?'Here is what the fall means for each goal.':`Most of your goals are still on track; ${bad===1?'one needs':bad+' need'} a look.`}
+function b3RowsHtml(R){return `<div class="b3-rows">${R.map(r=>`<div class="b3-r"><b>${r.name}</b><span>${r.line}</span>${mmTag(r.w,r.st==='ok'?'ok':'warn')}</div>`).join('')}</div>`}
+function b3SrcTxt(F){return `${F.src==='prices'?'the price file':'the statement'} of ${dateTxt(F.asOf)}`}
+function b3Card(){
+  const X=b3Figs(); if(!X||!X.F) return ''; const R=b3Rows(X), F=X.F, pol=b3Policy();
+  const rl=pol.rules.length&&pol.signed.length?`Your rules: keep every SIP going. Wait ${pol.wait} days before taking any money out.`:`The books: keep every SIP going, and wait ${pol.wait} days before taking any money out.`;
+  return `<div class="card b3-card noprint" role="status"><div class="b3-top"><span class="mm-ico">${ic('target')}</span><div class="b3-hd"><h2>${b3Head(R)}</h2><p>Shares and equity funds are ${mmF1(Math.abs(F.p))}% lower in ${b3SrcTxt(F)} than in the one before. Here is what that means for each goal.</p></div>
+    <button type="button" class="lnk b3-x" data-mm="dis" data-k="fall:${F.at}" title="Hide this card">hide for now ${ic('x')}</button></div>${b3RowsHtml(R)}
+    <div class="b3-ft"><button class="btn primary" data-mm="open" data-k="fall">What this means for us</button><span>${rl}</span></div></div>`;
+}
+/* the page: Check-up › Life changes › Markets fell */
+function b3St(){const M=mmR(), F=b3Seen(), key=F?String(F.at):'ask'; if(!M.b3||typeof M.b3!=='object'||M.b3.key!==key) M.b3={key,chk:[0,0,0,0],start:M.b3&&M.b3.start||null}; return M.b3}
+function b3Page(){
+  const X=b3Figs(); if(!X) return '';
+  const R=b3Rows(X), pol=b3Policy(), signed=pol.rules.length&&pol.signed.length, pc=Math.round(X.fr*100), more=Math.round((1/(1-X.fr)-1)*100), S=b3St(), wait=pol.wait;
+  const sip=state.holdings.filter(h=>h.monthly>0&&!PAYROLL.has(h.cls)&&(mixOf(h).equity||0)>0).reduce((s,h)=>s+h.monthly,0);
+  const mx=X.mx, band=state.policy&&+state.policy.band>0?+state.policy.band:assume('band'), lo=mx?Math.max(0,Math.round(mx.right*100)-band):0, hi=mx?Math.min(100,Math.round(mx.right*100)+band):0, now=mx?Math.round(mx.now*100):0;
+  const mixL=mx&&mx.base>0?` Long-term money ${X.seen?'is now':'would be'} ${now}% in shares, ${now<lo?`under the band of ${lo}–${hi}%: new SIP money goes to shares first, which brings it back`:now>hi?`over the band of ${lo}–${hi}%`:`inside the band of ${lo}–${hi}%: nothing to move`}.`:'';
+  const crumb=`<div class="mm-crumb"><button class="lnk" data-mm="back">‹ Life changes</button><span>·</span><span>Markets fell</span><span class="mm-from">${ic('book')}From the books</span></div>`;
+  const top=X.seen?`<h2>Markets fell: what it means for us</h2><p class="sub">Shares and equity funds are ${mmF1(Math.abs(X.F.p))}% lower in ${b3SrcTxt(X.F)}. Goals first, then the fall, then what we do.</p>`
+    :`<h2>If shares fell ${pc}%: what it would mean for us</h2><p class="sub">Roots has not seen a fall in the files you added. These figures suppose shares and equity funds fall ${pc}%, the size of a bad year (${h4Link('assume','What Roots assumes')}).</p>`;
+  const def=[`Keep every SIP going${sip?`: <b>${fmt(sip)} a month</b>`:''}. At prices ${pc}% lower, the same money gets <b>${more}% more units</b>.`,
+    X.e.need>0?(X.e.eq<1?'Emergency money has no shares in it: leave it alone.':`Emergency money has ${fmt(X.e.eq)} in shares: move it to an FD or a liquid fund when prices are back.`):'',
+    'Look at your goals first, not the news.','Do not sell to “wait it out”.',`Move money between shares and safe kinds only if the mix is ${band} points or more off the right one, and work out the tax first.`].filter(Boolean);
+  const s3=signed?`<div class="b3-sh"><h3>3 · Our money rules say</h3><span class="hint">signed ${pol.signed.length>1?'by both of you':''} ${esc(dateTxt(dayMs(pol.signed.at(-1).at)))}</span></div><ul class="b3-ul">${pol.rules.map(r=>`<li>${esc(r)}</li>`).join('')}<li>${def[0]}</li></ul>`
+    :`<div class="b3-sh"><h3>3 · What the books say</h3><span class="hint">Write your own in Our money rules when it comes</span></div><ul class="b3-ul">${def.map(r=>`<li>${r}</li>`).join('')}</ul>`;
+  const ck=[`We have waited ${wait} days since we first thought of it.`,'Both of us agree.','Something real changed: a goal, its year, or the holding no longer fits its goal. Not a news story.','We worked out what leaving costs: exit load, tax, the yearly cost difference, and how many months it takes to earn that back.'];
+  const end=S.start?S.start+wait*864e5:0;
+  const startL=S.start?`Started ${dateTxt(S.start)}; the ${wait} days end on ${dateTxt(end)}. ${window.rootsHost?'Roots reminds you that day, without amounts.':''}`:`Press “Start the ${wait} days” and Roots ${window.rootsHost?'reminds you when they end, without amounts':'shows the date they end'}.`;
+  return crumb+`<div class="b3-pg">
+    <div class="card">${top}<h3>1 · Our goals first</h3><p class="sub">Money for near goals was kept out of shares for this reason.</p>${b3RowsHtml(R)}<p class="b3-more">${h4Link('goals','See each goal ›')}</p></div>
+    <div class="card"><h3>2 · The fall, in rupees, on paper</h3><div class="b3-k"><div><b>${fmt(X.E)}</b><span>our shares and equity funds, from ${fmt(X.E0)}</span></div><div><b>${fmt(X.loss)}</b><span>less, until prices recover</span></div><div><b>${fmt(X.net)}</b><span>net worth, from ${fmt(X.net0)}</span></div></div>
+      <p class="b3-p">Nothing is lost unless it is taken out.${mixL}</p></div>
+    <div class="card">${s3}</div>
+    <div class="card"><h3>4 · Before we take money out of anything</h3><p class="sub">${signed?'Our rule: all four, every time.':'All four, every time.'}</p>
+      <div class="b3-ck">${ck.map((t,i)=>`<label><input type="checkbox" data-b3c="${i}"${S.chk[i]?' checked':''}><span>${t}${i===0?`<small>${startL}</small>`:''}</span></label>`).join('')}</div>
+      <div class="b3-ft">${S.start?`<button class="btn" data-b3="stop">Clear the ${wait} days</button>`:`<button class="btn primary" data-b3="start">Start the ${wait} days</button>`}<span>Roots never moves money and never stops you. This is the wait ${signed?'your rules ask':'the books suggest'} for.</span></div></div></div>
+    <p class="hint mm-foot">These are rules of thumb with your own figures, not advice made for your family. Roots sees a fall only in the files you add: it has no market data and no internet.</p>`;
+}
+{const v0=vLife; vLife=function(){if(mmFlow==='fall'&&state.members.length){try{return b3Page()}catch(e){console.error(e)}} return v0.apply(this,arguments)}}
+{const o0=mmOpen; mmOpen=function(k){if(k!=='fall') return o0.apply(this,arguments); editing=null; tab='sugg'; sub.sugg='life'; mmHi=''; mmFlow='fall'; render(); window.scrollTo(0,0)}}
+/* the old one-line "Roots noticed" fall note is replaced by the card */
+{const n0=mmNotice; mmNotice=function(){return n0.apply(this,arguments).filter(x=>x.k!=='fall')}}
+/* the life-change card keeps its place and opens the page; its figure uses the one fall size */
+{const c0=mmCards; mmCards=function(){const C=c0.apply(this,arguments); try{const c=C.find(x=>x.k==='fall'); if(c){const {T,E}=mmEq(), fr=assume('fall')/100, mx=revMix(), aft=T?Math.round(E*(1-fr)/(T-E*fr)*100):0;
+  c.you=E>0?`A ${Math.round(fr*100)}% fall takes your shares and equity funds from <b>${fmt(E)}</b> to about <b>${fmt(E*(1-fr))}</b> on paper. Your mix would be <b>${aft}%</b> in shares${mx?` against the <b>${mx.chose}%</b> set in Our mix`:''}.`:c.you;
+  c.go='data-mm="open" data-k="fall"'; c.gl=b3Seen()?'What it means for us':'See it with our figures'}}catch(e){console.error(e)} return C}}
+{const d0=vDash; vDash=function(){const v=d0.apply(this,arguments); try{if(tab==='dash'&&!scope&&hasData()&&b3Seen()){const c=b3Card(), i=v.indexOf('<div class="hm-top">'); if(c&&i>=0) return v.slice(0,i)+c+v.slice(i)}}catch(e){console.error(e)} return v}}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{document.body.classList.toggle('b3-calm',!!state&&!locked&&tab==='dash'&&!scope&&!!b3Seen())}catch(e){} return v}}
+{const s0=shellReminders; shellReminders=function(){const o=s0.apply(this,arguments); try{const M=state&&state.moments, b=M&&M.b3; if(Array.isArray(o)&&!locked&&!state.remindOff&&b&&b.start>0){const d=new Date(b.start+b3Policy().wait*864e5); d.setHours(9,0,0,0);
+  if(d.getTime()>=new Date(new Date().toDateString()).getTime()) o.push({id:'b3-wait:'+b.start,title:'Your waiting days are over',body:'Before taking money out, go through the four checks in Roots.',due:d.getTime(),go:'sugg.life',days:[0]})}}catch(e){} return o}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-b3]'); if(!b||!state||locked) return; e.preventDefault(); const S=b3St();
+  if(b.dataset.b3==='start') S.start=Date.now(); else if(b.dataset.b3==='stop') S.start=null; save(); render();
+  if(b.dataset.b3==='start') try{toast(`The ${b3Policy().wait} days end on ${dateTxt(S.start+b3Policy().wait*864e5)}.`)}catch(x){}},true);
+document.addEventListener('change',e=>{const i=e.target; if(!i||!i.dataset||i.dataset.b3c==null||!state||locked) return; const n=+i.dataset.b3c, S=b3St(); if(n>=0&&n<4){S.chk[n]=i.checked?1:0; save()}},true);
+/* p3-trust js end */
 
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
