@@ -4568,6 +4568,67 @@ body.b3-calm .nw-up.dn{background:var(--surface2);color:var(--text)}
 .in-goto .ic{flex:none}
 .in-bad p{margin:0;font-size:13.5px}
 @media (max-width:640px){.in-need{grid-template-columns:24px 1fr}.in-ob{grid-column:2;justify-content:flex-start}.in-t{font-size:13px}.in-t td{padding:7px 5px}.in-h{margin-right:30px}.in-kpi b{font-size:18px}}
+/* p3-ui-flow css: Income & spending (Summary, Money in, Money out, From what you own) */
+/* the three limits: the empty part of each gauge shows in dark too (its wash colour equals the tile in dark) */
+.fa-g svg>path:first-of-type{stroke:color-mix(in srgb,var(--text) 13%,transparent)!important}
+body[data-sec=flow] .fa-g .gl-chip:not(.good):not(.warn){background:color-mix(in srgb,var(--text) 8%,transparent)}
+.fa-g .gl-chip .ic{width:13px;height:13px;flex:none}
+.fl-noacc{margin:0}
+.fl-hide{display:none}
+.callout.fl-over{margin:10px 0 0}.callout.fl-over>.ic{color:var(--crit)}
+/* seen in your bank statement: the icon stays with the first line when the title wraps */
+.in-seen h2{align-items:flex-start}.in-seen h2 .ic{flex:none;margin-top:3px}
+.in-seen .in-chip.warn .ic{color:var(--tl-amber)}
+/* Money in: one person's salary card is half width, not the whole row */
+@media (min-width:561px){body[data-sec=flow] .io-pcs{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}}
+/* an empty card's title is centred like its text (emptyCard is shared: the lead may fix it everywhere) */
+body[data-sec=flow] .card[style*="text-align:center"]>h2{justify-content:center}
+/* From what you own: the table */
+.hd-it td:first-child{min-width:150px}.hd-it td:nth-child(2) small{white-space:nowrap}
+body[data-sec=flow] .callout.hd-cut{max-width:none;width:auto}
+.hd-fyr{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+@media (max-width:560px){
+  body[data-sec=flow] .io-pc .fgrid{grid-template-columns:minmax(0,1fr)}
+  body[data-sec=flow] .io-who{flex-wrap:wrap;row-gap:4px} body[data-sec=flow] .io-who .io-sp{display:none} body[data-sec=flow] .io-who .io-amt{flex-basis:100%;padding-left:44px}
+  body[data-sec=flow] .fold .ft>span{white-space:normal}
+}
+@media screen and (max-width:600px){
+  .hd-it,.hd-it tbody{display:block;min-width:0!important;width:100%}
+  .hd-it thead{display:none}
+  .hd-it tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:3px;padding:10px 0;border-top:1px solid var(--grid)}
+  .hd-it td{display:block;grid-column:1/-1;border:0!important;padding:0!important;min-width:0!important;text-align:left}
+  .hd-it td:first-child{grid-column:1;grid-row:1}
+  .hd-it td.r{grid-column:2;grid-row:1;text-align:right}
+  .hd-it td:empty{display:none}
+  .hd-it tr:not(.sum) td:nth-child(2){font-size:13px;color:var(--text2)}
+  .hd-it tr:not(.sum) td:nth-child(2)::before{content:"Whose: "}
+  .hd-it tr:not(.sum) td:nth-child(2) small{display:inline;margin-left:4px;font-size:inherit;color:inherit}
+  .hd-it tr:not(.sum) td:nth-child(2) small::before{content:"· "}
+  .hd-it tr:not(.sum) td:nth-child(4)::before{content:"Tax: ";font-weight:600;color:var(--text)}
+  .hd-it tr:not(.sum) td:nth-child(5){font-size:13px;color:var(--text2)}
+  .hd-it tr:not(.sum) td:nth-child(5)::before{content:"Cut at source: ";font-weight:600;color:var(--text)}
+  .hd-it tr.sum td{font-size:14px}
+  .hd-it tr.hd-gh td{padding-top:8px!important}
+}
+/* "For your CA…": no near-blank first page, the column heads on every page, rows kept whole */
+@media print{
+  body.hd-print .hd-inc{break-inside:auto}
+  body.hd-print .hd-it thead{display:table-header-group}
+  body.hd-print .hd-it tr,body.hd-print .hd-top,body.hd-print .hd-cut,body.hd-print .hd-yard{break-inside:avoid}
+  body.hd-print .pg-q{display:none}
+  body.hd-print .hd-inc .yp-tw{overflow:visible}
+  body.hd-print .hd-it{width:100%;min-width:0!important;table-layout:auto}
+  body.hd-print .hd-it td,body.hd-print .hd-it th{min-width:0!important}
+}
+/* page head, 1200-1399 px: the four tabs and "Add money coming in" / "Add an expense" do not fit on the title row, so the tabs go under the title (as below 1200 px), on every tab of this page so they do not jump */
+@media (min-width:1200px) and (max-width:1399px){
+  body[data-sec=flow] .pg-h.pg-one{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"t m" "q q" "s s" "c a" "x x"!important}
+  body[data-sec=flow] .pg-h.pg-one.pg-nox{grid-template-areas:"t m" "q q" "s s" "c a"!important}
+  body[data-sec=flow] .pg-h.pg-one:not(:has(>.pg-q)){grid-template-areas:"t m" "s s" "c a" "x x"!important}
+  body[data-sec=flow] .pg-h.pg-one.pg-nox:not(:has(>.pg-q)){grid-template-areas:"t m" "s s" "c a"!important}
+  body[data-sec=flow] .pg-one>.subnav{justify-self:start}
+}
+/* p3-ui-flow css end */
 </style>
 </head>
 <body>
@@ -8624,7 +8685,7 @@ function flowAccounts(o){o=o||{}; /* v7: inout: o.gs false leaves out the limits
     [`Move ${fmt(spend+buf)} to Spend-it.`,`${buf?`That is ${fmt(spend)} for the month plus 10% while you learn what a month really costs; from ${after}, ${fmt(spend)}. `:''}Bills, EMIs and premiums are paid from here only.`],
     [`Move the rest, ${fmt(inv-buf)}, to Invest-it.`,`${b.invTake?`Your SIPs and other monthly investing (${fmt(b.invTake)}) go out from here. `:''}${job?job.t:''}`]];
   const done=steps.filter((_,i)=>pd[i]).length, gs=faLimits(b);
-  const gsH=`<div class="fa-gs">${gs.map(([t,f,lim,up,sub])=>{const ok=up?f>=lim:f<=lim; return `<div class="fa-g">${gaugeSVG(t,f,lim,up)}<div class="fa-gt">${t}</div><div class="hint">${sub}</div><span class="gl-chip ${ok?'good':'warn'}">${up?(ok?'Above aim':'Below aim'):(ok?'Within limit':'Over the limit')}</span>${up&&idle>0&&b.gross?`<span class="gl-chip">${pct((b.inv+idle)/b.gross)} if the ${fmt(idle)} is invested</span>`:''}</div>`}).join('')}</div>
+  const gsH=`<div class="fa-gs">${gs.map(([t,f,lim,up,sub])=>{const ok=up?f>=lim:f<=lim; return `<div class="fa-g">${gaugeSVG(t,f,lim,up)}<div class="fa-gt">${t}</div><div class="hint">${sub}</div><span class="gl-chip ${ok?'good':'warn'}">${ic(ok?'okc':'alert')}${up?(ok?'Above aim':'Below aim'):(ok?'Within limit':'Over the limit')}</span>${up&&idle>0&&b.gross?`<span class="gl-chip">${pct((b.inv+idle)/b.gross)} if the ${fmt(idle)} is invested</span>`:''}</div>`}).join('')}</div>
     <p class="hint" style="margin:8px 0 0">The short line across each gauge marks the limit in Let’s Talk Money. ${b.cut?`Saving counts PF and NPS, so it is measured against pay before those cuts (${fmt(b.gross)}).`:'Saving is measured against take-home pay.'}</p>`;
   if(o.gs==='only') return gsH;
   return `<div class="card fa">${o.bare?'':'<h2>Your three accounts</h2>'}<p class="sub">Salary goes to one account, then splits into two on salary day. Spending comes out of one; saving is done first, from the other.</p>
@@ -10025,7 +10086,7 @@ function ioSummary(b,sumC){
   if(acc){const pd=state.payday&&state.payday.ym===ymOf(now)?state.payday.d||[]:[], dn=[0,1,2].filter(i=>pd[i]).length;
     rows.push(fold('acc','Your three accounts',`Salary day: ${dn} of 3 moves done for ${mon}`,dn>=3?{t:'Done',k:'ok'}:{t:`${3-dn} move${3-dn===1?'':'s'} left`,k:'na'},acc,{icon:'flow'}))}
   if(b.income){const gs=faLimits(b), off=gs.filter(([,f,lim,up])=>up?f<lim:f>lim);
-    rows.push(fold('lim','The book’s three limits',gs.map(([,f],i)=>`${['Living costs','EMIs','saving'][i]} ${pct(f)}`).join(' · '),off.length?{t:off.length===1?(off[0][3]?'Saving below 20%':`${off[0][0]} over ${pct(off[0][2])}`):`${off.length} limits missed`,k:'mid'}:{t:'All within',k:'ok'},flowAccounts({gs:'only'}),{icon:'gauge'}))}
+    rows.push(fold('lim','The book’s three limits',gs.map(([,f],i)=>`${['Living costs','EMIs','saving'][i]} ${pct(f)}`).join(' · '),off.length?{t:off.length===1?(off[0][3]?'Saving below 20%':`${off[0][0]} over ${pct(off[0][2])}`):`${off.length} limits missed`,k:'mid'}:{t:'All within',k:'ok'},flowAccounts({gs:'only'})||`<p class="hint fl-noacc">The three gauges show once less goes out each month than comes in. Today ${fmt(Math.max(0,-free))} a month more goes out than comes in: see Where the monthly income goes, below.</p>`,{icon:'gauge'}))}
   rows.push(fold('where','Where the monthly income goes',b.income?`${pct(b.exp/b.income)} living costs · ${pct(b.pay/b.income)} EMIs · ${pct(b.invTake/b.income)} invested · ${pct(idle/b.income)} not yet invested`:`${fmt(out)} a month going out`,null,sumC,{icon:'pie'}));
   const ef=emergency(), efSt=!ef.need?null:ef.have>=ef.need?{t:'Covered',k:'ok'}:{t:`Short by ${fmt(ef.need-ef.have)}`,k:ef.have/ef.need>=.6?'mid':'bad'};
   rows.push(`<button type="button" class="io-go" data-tab="sugg" data-sub="check"><span class="fic">${ic('umbrella')}</span><span class="ft"><b>Emergency fund</b><span>${ef.need?`${fmt(ef.have)} of ${fmt(ef.need)} · step 2 of your money box`:'Add your monthly costs in Money out to work it out · step 2 of your money box'}</span></span>${efSt?`<span class="fst fst-${efSt.k}">${ic(FOLD_ST[efSt.k])}${efSt.t}</span>`:''}<span class="io-lk">Open in Check-up ›</span></button>`);
@@ -14242,7 +14303,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 });
 
 /* ---- V2-A: what your money paid you this year ---- */
-SH_SUBS.flow.push(['flow','own','From what you own','arrowin','Income from what you own, dividends, interest']);
+SH_SUBS.flow.push(['flow','own','From what you own','coins','Income from what you own, dividends, interest']);
 try{ASK_GO.ownincome=['flow','own']; ASK_GO_NAME.ownincome='Income & spending · From what you own'}catch(e){}
 {const o=navFix; navFix=function(){const keep=tab==='flow'&&sub.flow==='own'; const r=o.apply(this,arguments); if(keep&&tab==='flow') sub.flow='own'; return r}}
 let hdFY=null; /* the first year of the financial year shown; null = this one */
@@ -14298,15 +14359,15 @@ function hdTdsTxt(l){return {fd:l.amt>5e4?`The bank cuts 10% above ₹50,000 a y
 function hdIncView(){
   const fy=hdFY||hdFYNow(), I=hdIncome(fy); if(!I) return '';
   const fyBtns=[hdFYNow()-1,hdFYNow()].map(y=>`<button class="hd-sb${y===fy?' on':''}" data-act="hdFY" data-y="${y}">${hdFYName(y)}</button>`).join('');
-  const dt=(s)=>hdDay(s), head=`<div class="hd-fy"><div class="hd-seg" role="group" aria-label="Financial year">${fyBtns}</div><span class="hint">${dt(I.from)} – ${dt(I.to)} · ${I.now?`whole year, as expected on ${hdDay(isoOf(Date.now()))}`:'worked out from today’s amounts'}</span><span class="hd-sp"></span><span class="hint">Rules as of FY 2026-27, to check with a CA</span><button class="btn sm" data-act="hdIncPrint">${ic('file')}For your CA…</button></div>`;
-  if(!I.lines.length&&!I.inside.length) return head+emptyCard('Nothing paid out yet','When you add FDs, savings, shares or money lent, and income like dividends or rent under Money in, Roots shows here what they pay you each year and how it is taxed.');
+  const dt=(s)=>hdDay(s), head=`<div class="hd-fy"><div class="hd-seg" role="group" aria-label="Financial year">${fyBtns}</div><span class="hint">${dt(I.from)} – ${dt(I.to)} · ${I.now?`whole year, as expected on ${hdDay(isoOf(Date.now()))}`:'worked out from today’s amounts'}</span><span class="hd-sp"></span><span class="hd-fyr"><span class="hint">Rules as of FY 2026-27, to check with a CA</span><button class="btn sm" data-act="hdIncPrint">${ic('file')}For your CA…</button></span></div>`;
+  if(!I.lines.length&&!I.inside.length) return (()=>{const O=hdIncome(fy===hdFYNow()?hdFYNow()-1:hdFYNow()); return O&&(O.lines.length||O.inside.length)?head:''})()+emptyCard('Nothing paid out yet','When you add FDs, savings, shares or money lent, and income like dividends or rent under Money in, Roots shows here what they pay you each year and how it is taxed.');
   const ppl=[...state.members.filter(m=>!isDep(m)||I.by[m.id]).map(m=>m.id),...Object.keys(I.by).filter(k=>!member(k))].filter((v,i,a)=>a.indexOf(v)===i);
   const nameOf=k=>member(k)?esc(ownerName(k)):hdHufs().find(u=>u.id===k)?esc(hdHufName(hdHufs().find(u=>u.id===k))):'Shared';
   const kinds=P=>{const w=[...new Set(P.lines.map(l=>({fd:'FD',post:'post office',bond:'bonds',sgb:'gold bonds',sav:'savings',div:'dividends',divx:'dividends',lent:'money lent',int:'interest',rent:'rent'}[l.k])))]; return listAnd(w)};
   const tile=k=>{const P=I.by[k]; if(!P) {const m=member(k); const why=state.holdings.some(h=>portion(h,k)>0&&MF_CLS.has(h.cls))?'the funds are Growth, so nothing is paid out':'nothing in this name pays out'; const ins=I.inside.some(x=>x.id===k)?`; ${I.inside.filter(x=>x.id===k).map(x=>({epf:'PF',ppf:'PPF',ssy:'Sukanya Samriddhi',nps:'NPS'}[x.k])).filter((v,i,a)=>a.indexOf(v)===i).join(' and ')} interest stays inside`:''; return `<div class="hd-tile"><b>₹0</b><span>paid out</span><small>${m?esc(m.name):'Shared'} · ${why}${ins}</small></div>`}
     return `<div class="hd-tile"><b>${fmt(P.amt)}</b><small>${nameOf(k)} · ${esc(kinds(P))}${P.tax?` · about ${rs(P.tax)} tax at ${member(k)?ckPoss(ownerName(k)):'the'} slab`:P.slab&&P.slab.rebate?' · no tax under the new-regime rebate':!member(k)?' · say whose it is to see the tax':''}</small></div>`};
   const row=l=>{const P=I.by[l.id||'']; return `<tr><td><b>${esc(l.t)}</b><small>${l.s}${l.got?' · received, from your statements':''}</small></td><td>${nameOf(l.id)}${l.first?'<small>first-named</small>':''}</td><td class="r">${fmt(l.amt)}${l.got?'':'<small>expected</small>'}</td><td class="hd-tx">${hdTaxTxt(l,P)}</td><td class="hd-tx">${hdTdsTxt(l)}</td></tr>`};
-  const sums=ppl.filter(k=>I.by[k]).map(k=>{const P=I.by[k]; return `<tr class="sum"><td>${nameOf(k)}, this year</td><td></td><td class="r">${fmt(P.amt)}</td><td>${P.tax?`Tax about ${rs(P.tax)} at ${P.rate}% + 4% cess ${HD_CHK}`:P.slab&&P.slab.rebate?'No tax: under the new-regime rebate':'—'}</td><td>₹0 cut</td></tr>`}).join('');
+  const sums=ppl.filter(k=>I.by[k]).map(k=>{const P=I.by[k]; return `<tr class="sum"><td colspan="2">${nameOf(k)}, this year</td><td class="r">${fmt(P.amt)}</td><td>${P.tax?`Tax about ${rs(P.tax)} at ${P.rate}% + 4% cess ${HD_CHK}`:P.slab&&P.slab.rebate?'No tax: under the new-regime rebate':'—'}</td><td>₹0 cut</td></tr>`}).join('');
   const inside=I.inside.length?(()=>{const g={}; for(const x of I.inside){(g[x.k]=g[x.k]||[]).push(x)} const lim=rule('pf.taxInt')||{limit:25e4};
     const rows=Object.entries(g).map(([k,xs])=>{const amt=xs.reduce((s,x)=>s+x.amt,0), ws=[...new Set(xs.map(x=>x.id))], wh=ws.length>1?'Both':nameOf(ws[0]), own=xs.map(x=>(x.h.monthly||0)*12);
       const how=k==='epf'?(own.every(v=>v<=lim.limit)?`Not taxed: what ${ws.length>1?'each of you puts':'you put'} in each year (${own.filter(v=>v>0).map(v=>fmt(v)).join(' and ')||'nothing typed'}) is under ${fmt(lim.limit)}.`:`The interest on what you put in above ${fmt(lim.limit)} a year is taxed at your slab.`)
@@ -15644,7 +15705,7 @@ function inTellSave(fm){
 function inSeenCard(out){
   const B=(state.bankSeen||[]).slice().sort((a,b)=>String(b.ym).localeCompare(String(a.ym))); if(!B.length) return '';
   const last=B[0], all=B.filter(b=>b.ym===last.ym), at=frxWhen(all[0].to), typed=Math.round(budget().exp||0), sp=all.reduce((s,b)=>s+b.spend,0);
-  const M=all.flatMap(b=>b.m||[]), seenFor=(k,id)=>M.filter(x=>x.k===k&&x.id===id).reduce((s,x)=>s+x.amt,0), ok=`<span class="in-chip good">${ic('okc')}</span>`;
+  const M=all.flatMap(b=>b.m||[]), seenFor=(k,id)=>M.filter(x=>x.k===k&&x.id===id).reduce((s,x)=>s+x.amt,0), ok=`<span class="in-chip good">${ic('okc')}Matches</span>`;
   const R=[];
   if(!out){for(const m of state.members.filter(m=>m.income>0)){const a=seenFor('sal',m.id); if(a) R.push([`${ckPoss(m.name).replace(/^./,c=>c.toUpperCase())} take-home`,`${rs(m.income/12)} a month · seen ${rs(a)} in statement ${at}`,inNear(m.income/12,a,500)])}
     for(const x of state.incomes){const a=seenFor('inc',x.id); if(a) R.push([esc(x.name||'Money in'),`${rs(incMonthly(x))} a month · seen in statement ${at}`,inNear(incMonthly(x),a,5)])}}
@@ -15652,7 +15713,7 @@ function inSeenCard(out){
     for(const l of state.loans){const a=seenFor('loan',l.id); if(a) R.push([esc(l.name||'Loan')+' EMI',`${rs(l.emi)} a month · seen in statement ${at}`,inNear(l.emi,a,5)])}
     R.push(['All spending',`typed ${rs(typed)} a month · seen ${rs(sp)} from ${all.length===1?'your account':all.length+' accounts'} in ${esc(last.name)}`,null])}
   if(!R.length) return '';
-  return `<div class="card in-seen"><h2>${ic('file')}Seen in your bank statement, ${esc(last.name)}</h2>${R.map(([a,b,c])=>`<div class="in-bk"><span><b>${a}</b> <span class="in-mut">${b}</span></span>${c===null?'<span class="in-chip">Your figure kept</span>':c?ok:'<span class="in-chip warn">differs</span>'}</div>`).join('')}
+  return `<div class="card in-seen"><h2>${ic('file')}Seen in your bank statement, ${esc(last.name)}</h2>${R.map(([a,b,c])=>`<div class="in-bk"><span><b>${a}</b> <span class="in-mut">${b}</span></span>${c===null?'<span class="in-chip">Your figure kept</span>':c?ok:`<span class="in-chip warn">${ic('alert')}Differs</span>`}</div>`).join('')}
     <p class="in-mut in-small">Roots never adds a second line for something already typed. A seen amount sits under the typed one, so the two can be compared, month after month.</p></div>`;
 }
 
@@ -16795,7 +16856,7 @@ function vNeeds(){
         ${b.cut?`<p class="hint pn-cut">Cut from salary before it reaches you: <b>${cutNames} ${fmt(b.cut)}</b> a month. This is not taken out of the take-home pay above. It is still part of what you invest.</p>`:''}
         ${b.prem?`<p class="hint" style="margin:0 0 10px">Insurance premiums are what you pay in a year for the policies in Insurance, divided by 12. A savings plan (endowment, ULIP) that is also under Investments with a monthly amount is counted once, under Investing.</p>`:''}
         ${b.gross&&(b.inv>0||state.members.some(working))?`<p class="callout${invOk?' good':''}">${ic(invOk?'okc':'alert')}<span>You invest <b>${fmt(b.inv)}</b> a month${b.cut&&b.invTake?` (${fmt(b.invTake)} from take-home pay and ${fmt(b.cut)} cut from salary)`:''}. That is <b>${pct(b.saveRate)}</b> of ${b.cut?`your pay before the ${cutNames} cut (${fmt(b.gross)})`:'your income'}. ${invOk?'You are doing OK. The rule of thumb is 20% or more.':'The rule of thumb is to invest 20% or more.'}</span></p>`:''}
-        ${b.income&&b.left<0?(earners.some(m=>!working(m))?`<p class="hint" style="margin:10px 0 0">Your expenses, EMIs, premiums and investing add up to ${fmt(-b.left)} a month more than the income that still comes in. The plan takes it that this comes out of your investments.</p>`:`<p class="hint" style="color:var(--crit);margin:10px 0 0">⚠ Your expenses, EMIs, premiums and investing add up to ${fmt(-b.left)} a month more than the income you have entered. Check the amounts below.</p>`):''}</div>`, outC=`<div class="list pn-wrap"><div class="gh"><span>Monthly expenses</span><span>${fmt(b.exp)} a month</span></div>
+        ${b.income&&b.left<0?(earners.some(m=>!working(m))?`<p class="hint" style="margin:10px 0 0">Your expenses, EMIs, premiums and investing add up to ${fmt(-b.left)} a month more than the income that still comes in. The plan takes it that this comes out of your investments.</p>`:`<p class="callout fl-over">${ic('alertc')}<span>Your expenses, EMIs, premiums and investing add up to ${fmt(-b.left)} a month more than the income you have entered. Check the amounts in Money in and Money out.</span></p>`):''}</div>`, outC=`<div class="list pn-wrap"><div class="gh"><span>Monthly expenses</span><span>${fmt(b.exp)} a month</span></div>
         ${state.expenses.map(e=>li(`expenses:${e.id}`,esc(e.name||'Expense'),`${e.kind==='lifestyle'?'Optional':'Must-pay'}${member(e.owner)?' · for '+who(e.owner):''}`,fmt(e.amount),'a month',false,e.kind==='lifestyle'?'star':'house',e.kind==='lifestyle'?'var(--s2)':'')).join('')}${state.expenses.length?'':'<p class="hint nd-empty">No expenses added yet. Start with the big ones: groceries, rent, school fees, bills.</p>'}</div>
       <div class="toolbar"><button class="btn primary" data-add="expenses">${ic('plus')}Add an expense</button></div>
       <p class="hint">Must-pay is what your family cannot skip: food, rent, school fees, medicines. Optional is what you could cut in a tight month: eating out, travel, shopping. Do not add loan EMIs, SIPs or insurance premiums here. Roots takes them from Loans, Insurance and Investments.</p>`;
@@ -16805,7 +16866,7 @@ function vNeeds(){
     const premC=pols.length?ioRoList('Insurance premiums',b.prem,pols.map(p=>[esc(p.name||POLICY_TYPES[p.type]||'Policy'),`${fmt(p.premium)} a year · ${p.owner?who(p.owner):'Whole family'}`,p.premium/12,POLICY_IC[p.type]||'shield']),'From your policies, a year’s premium divided by 12.','Change in Insurance','cover')+`
       <p class="hint">A savings plan (endowment, ULIP) that is also under Investments with a monthly amount is counted once, under Investing.</p>`:'';
     if(fv==='in') return flowNav()+ioIn(b);
-    if(fv==='out') return flowNav()+`<p class="fl-line">Money out is <b>${fmt(out)}</b> a month: expenses ${fmt(b.exp)}${b.pay?`, loan EMIs ${fmt(b.pay)}`:''}${b.prem?`, insurance premiums ${fmt(b.prem)}`:''}. What you invest each month is on the Summary tab.</p>`+outC+emiC+premC;
+    if(fv==='out') return flowNav()+`<p class="fl-line${out?'':' fl-hide'}">Money out is <b>${fmt(out)}</b> a month: expenses ${fmt(b.exp)}${b.pay?`, loan EMIs ${fmt(b.pay)}`:''}${b.prem?`, insurance premiums ${fmt(b.prem)}`:''}. What you invest each month is on the Summary tab.</p>`+outC+emiC+premC;
     return flowNav()+ioSummary(b,sumC); /* v7: inout: N5-A / N10-A; the emergency fund card is in Check-up › Money box (one row here links there) */
   }
   if(v==='goals'&&typeof goalsView==='function') return planNav()+goalsView(); /* v6: plan. Goals by when the money is needed (R5); the list below is the old view, kept as a fallback */
