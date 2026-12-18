@@ -639,6 +639,16 @@ app.whenReady().then(async () => {
       const html=document.querySelector('#main').innerHTML, sub2=[...document.querySelectorAll('.subnav [data-sub], [data-sub]')].map(e=>e.dataset.sub).join(',');
       const ok=kept&&!!t&&L.length===4&&/sc-chip/.test(html)&&/data-act="scShow"/.test(html)&&!html.includes('data-act="scDel" data-id="'+t.id+'"')&&/plans/.test(sub2)&&/stress/.test(sub2);
       return JSON.stringify({ok,why:L.length+' plans: '+L.map(s=>s.name).join(', ')})`);
+    await check('p3-scen: review fixes: examples seed once, names are escaped once, cover never beats Today, steps fit the family', `${S}
+      tab='needs'; sub.needs='plans'; render(); const L=scList(); for(const s of L.filter(s=>!s.today)) L.splice(L.indexOf(s),1); render(); const once=scList().length===1;
+      const a=state.members[0]; a.name="D'Souza & Iyer <x>"; scNewS={step:'stop',patch:{},what:[],auto:[],err:''}; render(); document.querySelectorAll('.sc-new [data-scf=age]').forEach(e=>e.value='55'); scAddStep(); render();
+      const plain=scNewS.what[0].includes("D'Souza & Iyer <x>")&&!/&amp;|&#39;|&lt;/.test(document.querySelector('#main').innerText); scNewS=null;
+      state=sample(); const X=scStress(), d=X.tests.find(t=>t.k==='dies'), cov=[...d.lines.join(' ').matchAll(/of cover: (\\d+)/g)].map(m=>+m[1]);
+      const capped=cov.length===2&&cov.every(v=>v<=X.MC.lasted);
+      const s=sample(); s.members[1].income=0; s.members[1].job='home'; s.holdings.forEach(h=>{if(h.owner===s.members[1].id&&h.monthly) h.monthly=0}); s.expenses.forEach(e=>{if(e.kind==='lifestyle') e.amount=15000}); state=s;
+      const Y=scStress(), st=Y.tests.find(t=>t.k==='salary').step, m=st.match(/Put ₹([\\d,]+) a month/), afford=!m||+m[1].replace(/,/g,'')<=Math.max(0,leftOver().idle)+1;
+      const ok=once&&plain&&capped&&afford;
+      return JSON.stringify({ok,why:'seed once '+once+', plain names '+plain+', with cover '+cov.join('/')+' vs today '+X.MC.lasted+', salary step: '+st.slice(0,60)})`);
   }
   /* ---- p3-scen end ---- */
 

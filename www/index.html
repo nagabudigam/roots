@@ -5564,6 +5564,8 @@ body[data-sec=plan] .sc-pr dt{font-weight:600;color:var(--text2)} body[data-sec=
 body[data-sec=plan] .sc-yy{margin:12px 0 0;padding:0} body[data-sec=plan] .sc-yy:not([open]){margin-bottom:-4px} body[data-sec=plan] .sc-yy>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13.5px}
 body[data-sec=plan] table.sc-yt{margin-top:8px} body[data-sec=plan] table.sc-yt td,body[data-sec=plan] table.sc-yt th{padding:7px 10px;white-space:normal}
 body[data-sec=plan] table.sc-yt th.r,body[data-sec=plan] table.sc-yt td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+body[data-sec=plan] table.sc-yt th.r{white-space:normal;min-width:6.5em;max-width:11em;overflow-wrap:anywhere;vertical-align:bottom} body[data-sec=plan] table.sc-yt td:nth-child(2){min-width:13em}
+body[data-sec=plan] table.sc-t .sc-v{white-space:normal;max-width:100%;align-items:flex-start} body[data-sec=plan] table.sc-t .sc-v svg{margin-top:2px}
 body[data-sec=plan] table.sc-yt small{color:var(--text2)} body[data-sec=plan] .sc-yn{margin:6px 0 0}
 body[data-sec=plan] .sc-odds{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
 body[data-sec=plan] .sc-tl{margin:12px 0 8px}
@@ -17423,6 +17425,8 @@ const SC_V={holds:['Holds','okc','ok'],tight:['Tight','alert','mid'],short:['Sho
 const scYou=m=>!!m&&/^you$/i.test(String(m.name||'').trim());
 const scNm=m=>!m?'someone':scYou(m)?'you':esc(m.name), scNmC=m=>!m?'Someone':scYou(m)?'You':esc(m.name), scPos=m=>!m?'their':scYou(m)?'your':esc(m.name)+'’s', scPosC=m=>!m?'Their':scYou(m)?'Your':esc(m.name)+'’s';
 const scTxt=s=>String(s||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+/* plain text (not escaped): for S.what, S.auto and saved names, which are escaped once where they are shown */
+const scNmT=m=>!m?'someone':scYou(m)?'you':String(m.name||''), scNmCT=m=>!m?'Someone':scYou(m)?'You':String(m.name||''), scPosCT=m=>!m?'Their':scYou(m)?'Your':String(m.name||'')+'’s';
 function scVw(k){const v=SC_V[k]||SC_V.na; return `<span class="sc-v sc-v-${k}">${ic(v[1])}${v[0]}</span>`}
 function scIn10(p){const k=p>=1?10:p<=0?0:Math.min(9,Math.max(1,Math.round(p*10))); return p>=1?'10 times in 10':p<=0?'0 times in 10':p>.95?'more than 9 times in 10':p<.05?'less than 1 time in 10':`about ${k} time${k===1?'':'s'} in 10`}
 function scYoung(){const ad=adults(); return ad.slice().sort((a,b)=>b.birth-a.birth)[0]||null}
@@ -17537,6 +17541,28 @@ function scPast(patch,o){
     return {F,B,starts,hardest,held,tight,verdict,e:eqAt(0),gS,alt,lasted,ranOut:RUNS-lasted,worst,beat,own,today};
   });
 }
+/* a lump sum paid in now (a term plan or accident cover paying out): kept as new holdings from the first month, split between
+   equity funds and deposits as the family's own money is split today, so the market test swings it like the rest of the money
+   (a one-off event in simulate() would be kept with no swing, and only after the first month's costs) */
+function scLumpIn(c,amt,owner){
+  if(!(amt>0)) return; const pool=c.holdings.filter(h=>h&&h.value>0&&!PAYROLL.has(h.cls)&&!['realestate','lent','ins','chit','crypto'].includes(h.cls)&&!retJewel(h));
+  let t=0, e=0; for(const h of pool){const mx=(CLASSES[h.cls]||{}).mix||{}; t+=h.value; e+=h.value*(mx.equity||0)}
+  const eq=t>0?Math.max(0,Math.min(1,e/t)):.5, add=(cls,v)=>{if(v>0) c.holdings.push({id:'sc-lump-'+cls,cls,name:'Cover paid out',value:v,monthly:0,owner:owner||''})};
+  add('eqmf',amt*eq); add('fd',amt*(1-eq));
+}
+/* prices test when no salary is left to add from: spend less (the aim moves with spending), and keep the order of taking money out */
+function scPriceStep(r,short){
+  const yrSp=retSpend().base, cut=r.aim>0&&short>0?Math.ceil(yrSp/12*Math.min(1,short/r.aim)/500)*500:0;
+  return `No salary is left to add from, so the lever is spending. ${cut>0?`About ${fmt(cut)} a month less (in today’s prices) closes the gap on the likely path. `:'Spending a little less each year makes the money last longer. '}Keep taking each year’s money from safe money first, and leave the shares part to grow faster than prices.`;
+}
+/* the emergency step for the salary test, sized to what is left over each month */
+function scEfStep(ef,aim){
+  const gap=Math.max(0,aim-ef.have); if(gap<1) return 'Keep it where it is, in an FD or savings you can break any day.';
+  let free=0; try{free=Math.max(0,Math.round((leftOver()||{}).idle||0))}catch(e){}
+  if(free<500) return `Nothing is left over each month now. To build the ${fmt(gap)} still missing, pause a SIP for a while or trim optional spending, and keep the money in an FD you can break any day.`;
+  const per=Math.min(free,Math.max(1000,Math.ceil(gap/12/1000)*1000)), mo=Math.ceil(gap/per), when=mo<=24?`${mo} month${mo===1?'':'s'}`:`about ${Math.round(mo/12)} years`;
+  return `Put ${fmt(per)} a month${per<free?` of your ${fmt(free)} left-over`:', all of what is left over,'} into an FD you can break any day: ${when} to reach ${fmt(aim)}.${mo>24?' Trimming optional spending gets there sooner.':''}`;
+}
 /* the five tests and the market test, on copies of the figures */
 function scStress(){
   const n=needs(); if(!n) return null;
@@ -17550,23 +17576,25 @@ function scStress(){
   /* the years that matter: goals, the last salary, the year it runs out, the end; in today's prices */
   const yy=cols=>{const ev=new Map(), add=(y,t)=>{if(y<YEAR||y>YEAR+M/12) return; ev.set(y,ev.has(y)?ev.get(y)+'; '+t:t)};
     for(const g of state.goals.filter(g=>g.year>=YEAR&&g.today>0)) add(g.year,`${esc(g.name||'A goal')} paid for`);
-    if(R>0) add(yr,'Last salary stops'); for(const c of cols) if(c.out) add(c.out,`Runs out (${esc(c.t)})`); add(YEAR+Math.floor(M/12),yg?`${scNmC(yg)} ${yg.birth+L.life===YEAR+Math.floor(M/12)?'is '+L.life:'at '+(YEAR+Math.floor(M/12)-yg.birth)}`:'The end of the plan');
+    if(R>0) add(yr,'Last salary stops'); for(const c of cols) if(c.out) add(c.out,`Runs out (${c.t})`); add(YEAR+Math.floor(M/12),yg?`${scNmC(yg)} ${yg.birth+L.life===YEAR+Math.floor(M/12)?'is '+L.life:'at '+(YEAR+Math.floor(M/12)-yg.birth)}`:'The end of the plan');
     const val=(c,y)=>{const m=Math.min(M,(y-YEAR)*12); const v=c.at?c.at(m):c.real[Math.min(c.real.length-1,m)]; return v};
     const ys=[...ev.keys()].sort((a,b)=>a-b);
-    return `<div class="sc-tw"><table class="data stackm sc-yt"><tr><th>Year</th><th>What happens</th><th class="r">Today’s plan</th>${cols.map(c=>`<th class="r">${esc(c.t)}</th>`).join('')}</tr>${ys.map(y=>`<tr><td>${y}</td><td>${ev.get(y)}</td><td class="r">${fmt(base.real[Math.min(M,(y-YEAR)*12)])}</td>${cols.map(c=>`<td class="r">${fmt(val(c,y))}</td>`).join('')}</tr>`).join('')}</table></div><p class="hint sc-yn">Investments, home not counted, in today’s prices.</p>`};
+    return `<div class="sc-tw"><table class="data stackm sc-yt"><tr><th>Year</th><th>What happens</th><th class="r">Today’s plan</th>${cols.map(c=>`<th class="r">${c.t}</th>`).join('')}</tr>${ys.map(y=>`<tr><td>${y}</td><td>${ev.get(y)}</td><td class="r">${fmt(base.real[Math.min(M,(y-YEAR)*12)])}</td>${cols.map(c=>`<td class="r">${fmt(val(c,y))}</td>`).join('')}</tr>`).join('')}</table></div><p class="hint sc-yn">Investments, home not counted, in today’s prices.</p>`};
   const cmp=(r,lbl)=>`Retirement likely <b>${fmt(r.likely)}</b>${Math.abs(r.likely-n.proj)>n.proj*.005?` instead of ${fmt(n.proj)}`:', the same as now'} (${lbl||yr}). Market test <b>${r.lasted} of ${RUNS}</b>.`;
   /* 1. a salary stops for 6 months */
   if(E.length){const e=E[0], pay=e.income/12, keep=b.income-pay, short=b.exp+b.pay+b.prem+scSips(W,e.id)-keep, must=b.ess+b.pay+b.prem-keep, r=run({gaps:[{who:e.id,from:1,months:6,pay:0}]}), ef=emergency();
     const v=!r?'na':r.out?'breaks':ef.have<6*Math.max(0,short)-1?'short':r.lasted<RUNS*.8?'tight':'holds';
     tests.push({k:'salary',t:'A salary stops for 6 months',v,lines:[
       `${scPosC(e)} salary, from ${scMonTxt(1)}. ${short>0?`Spending as now: <b>${fmt(short)} a month</b> comes out of savings, <b>${fmt(6*short)}</b> in six months. ${must>0?`Must-pays only, SIPs paused: ${fmt(must)} a month, ${fmt(6*must)} in all.`:'Must-pays only, SIPs paused: the other pay covers them.'}`:'The pay that still comes in covers spending, EMIs and premiums: nothing comes out of savings.'}`,
-      r?cmp(r):''],prot:`${box('ef')}: ${fmt(ef.have)} today, aim ${fmt(ef.need)}`,step:act('ef')||(ef.have<6*Math.max(0,short)?`Build the emergency money up to ${fmt(6*short)}.`:'Keep it where it is, in an FD or savings you can break any day.'),
+      r?cmp(r):''],prot:`${box('ef')}: ${fmt(ef.have)} today, aim ${fmt(ef.need)}`,step:scEfStep(ef,Math.max(ef.need,6*Math.max(0,short))),
       yy:r?yy([{t:'This test',real:r.real,out:r.out}]):''})}
   else tests.push({k:'salary',t:'A salary stops for 6 months',v:'na',lines:['No one in the family earns a salary now, so this test does not apply.'],prot:box('ef'),step:''});
   /* 2. an earner dies */
   if(E.length){const per=E.map(m=>{const lf=P.life.find(x=>x.m.id===m.id)||{have:0,need:0}, cover=lf.have||0, need=lf.need||0;
       const ls=state.loans.filter(l=>l.balance>0&&(l.owner===m.id||!member(l.owner))).sort((a,c)=>c.balance-a.balance);
-      const pt=c=>{let left=c; const lp={}, cl=[]; for(const l of ls) if(left>=l.balance){lp[l.id]=null; left-=l.balance; cl.push(l)} return {p:Object.assign({gaps:[{who:m.id,from:1,months:Math.max(1,W.stopOf(m)),pay:0}]},cl.length?{loans:lp}:{},left>0?{events:[{year:YEAR,amt:left}]}:{}),cl,left}};
+      const sv=E.find(x=>x!==m)||adults().find(x=>x.id!==m.id)||null;
+      const pt=c=>{let left=c; const lp={}, cl=[]; for(const l of ls) if(left>=l.balance){lp[l.id]=null; left-=l.balance; cl.push(l)} const q=Object.assign({gaps:[{who:m.id,from:1,months:Math.max(1,W.stopOf(m)),pay:0}]},cl.length?{loans:lp}:{});
+        return {p:S=>{patchInto(S,q); scLumpIn(S,left,sv&&sv.id)},cl,left}};
       const a=pt(cover), r=run(a.p), up=need>cover?run(pt(need).p):null, emi=b.pay-a.cl.reduce((s,l)=>s+(l.emi||0),0), keep=b.income-m.income/12, short=b.exp+b.prem+emi-keep;
       const v=!r?'na':r.out?'breaks':cover<need-1?'short':r.lasted<RUNS*.8?'tight':'holds';
       const others=E.filter(x=>x!==m), on=others.length?listAnd(others.map(scNm)):'';
@@ -17578,7 +17606,7 @@ function scStress(){
   else tests.push({k:'dies',t:'An earner dies',v:'na',lines:['No one in the family earns a salary now, so this test does not apply.'],prot:box('life'),step:''});
   /* 3. the main earner cannot work after an accident */
   if(E.length){const e=E[0], acc=state.policies.filter(p=>p.type==='accident'&&(p.owner===e.id||!p.owner)), dis=acc.filter(accDisOf).reduce((s,p)=>s+(p.cover||0),0), accAll=acc.reduce((s,p)=>s+(p.cover||0),0);
-    const r=run(Object.assign({gaps:[{who:e.id,from:1,months:Math.max(1,W.stopOf(e)),pay:0}]},dis>0?{events:[{year:YEAR,amt:dis}]}:{}));
+    const r=run(S=>{patchInto(S,{gaps:[{who:e.id,from:1,months:Math.max(1,W.stopOf(e)),pay:0}]}); scLumpIn(S,dis,e.id)});
     const keep=b.income-e.income/12, short=b.exp+b.pay+b.prem+scSips(W,e.id)-keep, v=!r?'na':r.out?'breaks':dis<=0?'short':r.lasted<RUNS*.8?'tight':'holds';
     tests.push({k:'accident',t:'An earner cannot work after an accident',v,lines:[
       `${scNmC(e)}, from now. ${P.life.some(x=>x.m.id===e.id&&x.have>0)?`The term plan pays nothing (${scYou(e)?'you are':scNm(e)+' is'} alive). `:''}${dis>0?`The accident cover pays <b>${fmt(dis)}</b> if ${scNm(e)} can never work again.`:accAll>0?`The accident cover of ${fmt(accAll)} pays <b>on death only</b>.`:'There is no accident cover.'}`,
@@ -17601,7 +17629,7 @@ function scStress(){
       tests.push({k:'prices',t:'Prices rise 2% faster',v,lines:[
         `${trim(L.inflation+2)}% a year instead of ${trim(L.inflation)}%${Object.keys(gp).length?', and each goal’s own price rise 2% faster too':''}. Goals need <b>${fmt(r.goalsMo)} a month</b> instead of ${fmt(g0)}.`,
         `Retirement aim <b>${fmt(r.aim)}</b> against ${fmt(r.likely)} likely (${yr} rupees)${short>0?`: <b>${fmt(short)} short</b>`:''}. ${r.out?`${fuCap(outTxt(r.out))}.`:`The money lasts till ${yg?scNm(yg)+' is ':'age '}${L.life}.`} Market test <b>${r.lasted} of ${RUNS}</b>.`],
-        prot:`${box('far')} and ${box('ret').replace(/^Box /,'box ')}: shares are the part that grows faster than prices`,step:r.extra>0?`About ${fmt(r.extra)} a month more from now, raised with pay each year, closes the gap on the likely path.`:'Nothing to add now. Keep long-term money in shares, which grow faster than prices.',
+        prot:`${box('far')} and ${box('ret').replace(/^Box /,'box ')}: shares are the part that grows faster than prices`,step:r.extra>0?`About ${fmt(r.extra)} a month more from now, raised with pay each year, closes the gap on the likely path.`:short>0||r.out?scPriceStep(r,short):'Nothing to add now. Keep long-term money in shares, which grow faster than prices.',
         yy:yy([{t:'This test',real:r.real,out:r.out}])})}}
   return {MC,tests,n,yr};
 }
@@ -17611,8 +17639,9 @@ function scEnsureToday(){
   const L=scList(); let ch=false;
   if(!L.some(s=>s&&s.today)){L.unshift({id:'today',name:'Today',today:true,patch:{},what:[],at:isoOf(Date.now()),show:true}); ch=true}
   /* the sample family opens with the three try-outs from the mock, so a parent sees what the page does */
-  if(state.sample&&L.length===1){const E=scEarners(), sp=E.find(m=>m.rel==='spouse')||E[1], ed=state.goals.find(g=>g.kind==='education');
-    if(E.length>1) L.push({id:uid(),name:'Both stop at 55',patch:{members:Object.fromEntries(E.map(m=>[m.id,{retire:55}]))},what:[E.map(m=>`${scNm(m)} at 55 (${m.birth+55})`).join(', ')],at:isoOf(Date.now()),show:true});
+  const T0=L.find(s=>s&&s.today); if(T0&&!T0.seeded&&L.length>1){T0.seeded=true; ch=true}
+  if(state.sample&&T0&&!T0.seeded){T0.seeded=true; const E=scEarners(), sp=E.find(m=>m.rel==='spouse')||E[1], ed=state.goals.find(g=>g.kind==='education');
+    if(E.length>1) L.push({id:uid(),name:'Both stop at 55',patch:{members:Object.fromEntries(E.map(m=>[m.id,{retire:55}]))},what:[E.map(m=>`${scNmT(m)} at 55 (${m.birth+55})`).join(', ')],at:isoOf(Date.now()),show:true});
     if(sp) L.push({id:uid(),name:`${scYou(sp)?'Your':sp.name+'’s'} 2-year break`,patch:{gaps:[{who:sp.id,from:`${YEAR+1}-01`,months:24,pay:0}]},what:[`no pay or SIPs in ${YEAR+1} and ${YEAR+2}`],at:isoOf(Date.now()),show:true});
     if(ed) L.push({id:uid(),name:`${ed.name||'Education'} ₹40 L`,patch:{goals:{[ed.id]:{today:40*LAKH}}},what:[`costs ₹40 L in today’s prices`],at:isoOf(Date.now()),show:false});
     ch=true}
@@ -17675,36 +17704,45 @@ function scNewForm(){
       ${E.length?`<button type="button" class="sc-opt" data-act="scStep" data-s="break">${ic('clock')}<b>A break from work</b><small>no pay and no SIPs for some months</small></button>`:''}
       ${gl.length?`<button type="button" class="sc-opt" data-act="scStep" data-s="goal">${ic('flag')}<b>A goal costs more, or moves</b><small>${gl.length} goal${gl.length===1?'':'s'}</small></button>`:''}
       ${!E.length&&!gl.length?'<p class="hint">Add an earner or a goal to try a plan.</p>':''}</div>`+foot(S.what.length?'scName':'',S.what.length?'Next':'');
-  if(S.step==='stop') return head+`<div class="sc-fg">${E.map(m=>`<label>${scNmC(m)} ${scYou(m)?'stop':'stops'} work at<input type="number" inputmode="numeric" data-scf="age" data-id="${esc(m.id)}" min="${age(m)+1}" max="80" value="${esc(m.retire||60)}"><small>${age(m)} now · planned ${m.retire||60} (${m.birth+(m.retire||60)})</small></label>`).join('')}</div>`+foot('scAdd','Add this change');
-  if(S.step==='break') return head+`<div class="sc-fg"><label>Who<select data-scf="who">${E.map(m=>`<option value="${esc(m.id)}">${scNmC(m)}</option>`).join('')}</select></label>
-      <label>From<input type="month" data-scf="from" min="${YEAR}-${String(NOW.getMonth()+1).padStart(2,'0')}" value="${YEAR+1}-01"></label>
-      <label>How long, in months<input type="number" inputmode="numeric" data-scf="months" min="1" max="120" value="24"><small>no pay, no SIPs, and anything short comes out of savings</small></label></div>`+foot('scAdd','Add this change');
-  if(S.step==='goal') return head+`<div class="sc-fg"><label>Which goal<select data-scf="goal">${gl.map(g=>`<option value="${esc(g.id)}">${esc(g.name||'A goal')} · ${g.year} · ${fmt(g.today)} today</option>`).join('')}</select></label>
-      <label>Cost in today’s prices<input type="text" inputmode="decimal" data-scf="cost" placeholder="e.g. 40 L" value="${esc(gl[0]?fmt(gl[0].today).replace('₹',''):'')}"></label>
-      <label>Year<input type="number" inputmode="numeric" data-scf="year" min="${YEAR}" max="${YEAR+60}" value="${esc(gl[0]?gl[0].year:YEAR+5)}"></label></div>`+foot('scAdd','Add this change');
-  return head+`<div class="sc-fg"><label>Name of this plan<input type="text" data-scf="name" maxlength="40" value="${esc(S.name||S.auto.join(' + ')||'My plan')}"></label></div>
+  const F=S.f||{}, fv=(k,d)=>F[k]!=null?F[k]:d;
+  if(S.step==='stop') return head+`<div class="sc-fg">${E.map(m=>`<label>${scNmC(m)} ${scYou(m)?'stop':'stops'} work at<input type="number" inputmode="numeric" data-scf="age" data-id="${esc(m.id)}" min="${age(m)+1}" max="80" value="${esc(fv('age-'+m.id,m.retire||60))}"><small>${age(m)} now · planned ${m.retire||60} (${m.birth+(m.retire||60)})</small></label>`).join('')}</div>`+foot('scAdd','Add this change');
+  if(S.step==='break') return head+`<div class="sc-fg"><label>Who<select data-scf="who">${E.map(m=>`<option value="${esc(m.id)}"${fv('who','')===m.id?' selected':''}>${scNmC(m)}</option>`).join('')}</select></label>
+      <label>From<input type="month" data-scf="from" min="${YEAR}-${String(NOW.getMonth()+1).padStart(2,'0')}" value="${esc(fv('from',`${YEAR+1}-01`))}"></label>
+      <label>How long, in months<input type="number" inputmode="numeric" data-scf="months" min="1" max="120" value="${esc(fv('months',24))}"><small>no pay, no SIPs, and anything short comes out of savings</small></label></div>`+foot('scAdd','Add this change');
+  if(S.step==='goal'){const g0=gl.find(g=>g.id===F.goal)||gl[0], same=g0&&F.goal===g0.id;
+    return head+`<div class="sc-fg"><label>Which goal<select data-scf="goal">${gl.map(g=>`<option value="${esc(g.id)}"${g===g0?' selected':''}>${esc(g.name||'A goal')} · ${g.year} · ${fmt(g.today)} today</option>`).join('')}</select></label>
+      <label>Cost in today’s prices<input type="text" inputmode="decimal" data-scf="cost" data-for="${esc(g0?g0.id:'')}" data-v0="${esc(g0?scAmtTxt(g0.today):'')}" placeholder="e.g. 40 L" value="${esc(same&&F.cost!=null?F.cost:g0?scAmtTxt(g0.today):'')}"></label>
+      <label>Year<input type="number" inputmode="numeric" data-scf="year" data-for="${esc(g0?g0.id:'')}" data-v0="${esc(g0?g0.year:'')}" min="${YEAR}" max="${YEAR+60}" value="${esc(same&&F.year!=null?F.year:g0?g0.year:YEAR+5)}"></label></div>`+foot('scAdd','Add this change')}
+  return head+`<div class="sc-fg"><label>Name of this plan<input type="text" data-scf="name" maxlength="60" value="${esc(S.name||scCut(S.auto.join(' + '),60)||'My plan')}"></label></div>
     <p class="hint">Saved on this Mac with your record. It never changes your real figures.</p><div class="sc-fb"><button type="button" class="btn primary" data-act="scSave">Save this plan</button><button type="button" class="btn" data-act="scMore">Change something else too</button><button type="button" class="btn" data-act="scCancel">Cancel</button></div></div>`;
 }
+function scAmtTxt(v){return fmt(v).replace('₹','')}
+function scCut(t,n){t=String(t||''); if(t.length<=n) return t; const c=t.slice(0,n-1), sp=c.lastIndexOf(' '); return (sp>n*.5?c.slice(0,sp):c).replace(/[\s+,·]+$/,'')+'…'}
+/* the form's typed values are kept in S.f, so an error or Back does not wipe them */
+function scKeepF(){const S=scNewS; if(!S) return; S.f=S.f||{}; for(const e of document.querySelectorAll('.sc-new [data-scf]')){const k=e.dataset.scf; if(k==='name') continue; S.f[k==='age'?'age-'+e.dataset.id:k]=e.value}}
 function scMerge(p,q){for(const k of Object.keys(q)){if(k==='gaps'||k==='events') p[k]=(p[k]||[]).concat(q[k]); else if(q[k]&&typeof q[k]==='object'&&!Array.isArray(q[k])){p[k]=p[k]||{}; for(const id of Object.keys(q[k])) p[k][id]=Object.assign({},p[k][id],q[k][id])} else p[k]=q[k]} return p}
 function scAddStep(){
   const S=scNewS, v=f=>{const e=document.querySelector(`.sc-new [data-scf="${f}"]`); return e?e.value:''};
-  S.err='';
+  S.err=''; scKeepF();
   if(S.step==='stop'){const E=scEarners(), mem={}, w=[], ages=[];
     for(const m of E){const el=document.querySelector(`.sc-new [data-scf="age"][data-id="${m.id}"]`), a=Math.round(+(el&&el.value)); if(!(a>age(m)&&a<=80)){S.err=`${scNmC(m)}: choose an age from ${age(m)+1} to 80.`; return}
-      if(a!==(m.retire||60)){mem[m.id]={retire:a}; w.push(`${scNm(m)} at ${a} (${m.birth+a})`); ages.push(a)}}
+      if(a!==(m.retire||60)){mem[m.id]={retire:a}; w.push(`${scNmT(m)} at ${a} (${m.birth+a})`); ages.push(a)}}
     if(!w.length){S.err='Change at least one age.'; return}
-    scMerge(S.patch,{members:mem}); S.what.push(w.join(', ')); S.auto.push(ages.length>1&&ages.every(a=>a===ages[0])&&ages.length===E.length?`${E.length===2?'Both':'All'} stop at ${ages[0]}`:w.length===1?`${scNmC(member(Object.keys(mem)[0]))} ${scYou(member(Object.keys(mem)[0]))?'stop':'stops'} at ${ages[0]}`:'Other stop ages')}
+    scMerge(S.patch,{members:mem}); S.what.push(w.join(', ')); S.auto.push(ages.length>1&&ages.every(a=>a===ages[0])&&ages.length===E.length?`${E.length===2?'Both':'All'} stop at ${ages[0]}`:w.length===1?`${scNmCT(member(Object.keys(mem)[0]))} ${scYou(member(Object.keys(mem)[0]))?'stop':'stops'} at ${ages[0]}`:'Other stop ages')}
   else if(S.step==='break'){const m=member(v('who')), f=v('from'), k=Math.round(+v('months')), a=simMonth(f);
     if(!m||!/^\d{4}-\d\d$/.test(f)){S.err='Choose who and the month the break starts.'; return} if(!(k>=1&&k<=120)){S.err='Choose a break of 1 to 120 months.'; return}
-    scMerge(S.patch,{gaps:[{who:m.id,from:f,months:k,pay:0}]}); S.what.push(`${scNmC(m)}: no pay or SIPs, ${scMonTxt(a)} to ${scMonTxt(a+k-1)}`); S.auto.push(`${scPosC(m)} ${k%12===0?(k/12)+'-year':k+'-month'} break`)}
-  else if(S.step==='goal'){const g=state.goals.find(x=>x.id===v('goal')), c=parseAmt(v('cost')), y=Math.round(+v('year'));
+    scMerge(S.patch,{gaps:[{who:m.id,from:f,months:k,pay:0}]}); S.what.push(`${scNmCT(m)}: no pay or SIPs, ${scMonTxt(a)} to ${scMonTxt(a+k-1)}`); S.auto.push(`${scPosCT(m)} ${k%12===0?(k/12)+'-year':k+'-month'} break`)}
+  else if(S.step==='goal'){const g=state.goals.find(x=>x.id===v('goal')), el=f=>document.querySelector(`.sc-new [data-scf="${f}"]`),
+      /* a cost or year still showing another goal's figures (picked without a change event) is read as this goal's own */
+      own=(f,d)=>{const e=el(f); return e&&g&&e.dataset.for&&e.dataset.for!==g.id&&e.value===e.dataset.v0?d:v(f)};
+    const c=parseAmt(own('cost',g?scAmtTxt(g.today):'')), y=Math.round(+own('year',g?g.year:''));
     if(!g){S.err='Choose a goal.'; return} if(!(c>0)){S.err='Type the cost in today’s prices, for example 40 L.'; return} if(!(y>=YEAR&&y<=YEAR+60)){S.err=`Choose a year from ${YEAR} to ${YEAR+60}.`; return}
-    const ch={}; if(Math.abs(c-g.today)>=1) ch.today=c; if(y!==g.year) ch.year=y; if(!Object.keys(ch).length){S.err='Change the cost or the year.'; return}
-    scMerge(S.patch,{goals:{[g.id]:ch}}); S.what.push(`${esc(g.name||'A goal')}${ch.today?` costs ${fmt(c)} today`:''}${ch.year?` in ${y}`:''}`); S.auto.push(`${g.name||'Goal'}${ch.today?' '+fmt(c):''}${ch.year?' in '+y:''}`)}
-  S.step='name';
+    const ch={}; if(Math.abs(c-g.today)>=1&&scAmtTxt(c)!==scAmtTxt(g.today)) ch.today=c; if(y!==g.year) ch.year=y; if(!Object.keys(ch).length){S.err='Change the cost or the year.'; return}
+    scMerge(S.patch,{goals:{[g.id]:ch}}); S.what.push(`${g.name||'A goal'}${ch.today?` costs ${fmt(c)} today`:''}${ch.year?` in ${y}`:''}`); S.auto.push(`${g.name||'Goal'}${ch.today?' '+fmt(c):''}${ch.year?' in '+y:''}`)}
+  S.step='name'; S.f={};
 }
 function scSaveNew(){
-  const S=scNewS, el=document.querySelector('.sc-new [data-scf="name"]'), name=String(el&&el.value||'').trim().slice(0,40)||S.auto.join(' + ')||'My plan', L=scList();
+  const S=scNewS, el=document.querySelector('.sc-new [data-scf="name"]'), name=String(el&&el.value||'').trim().slice(0,60)||scCut(S.auto.join(' + '),60)||'My plan', L=scList();
   const p={id:uid(),name,patch:S.patch,what:S.what.slice(),at:isoOf(Date.now()),show:true};
   const on=L.filter(s=>!s.today&&s.show); if(on.length>=2) on[0].show=false;
   L.push(p); scNewS=null; save(); render(); toast(`Saved “${esc(name)}”. Your real figures stay as they are.`);
@@ -17712,7 +17750,6 @@ function scSaveNew(){
 function scPrint(){window.print()}
 /* ---------------- Stress tests (D2-A) and Past markets (L1-A) ---------------- */
 function scStressView(){
-  if(!needs()) return scEmpty('What if something goes wrong?');
   const seg=`<div class="sc-sw noprint"><div class="seg sc-seg" role="radiogroup" aria-label="Show"><button type="button" role="radio" data-act="scSeg" data-s="tests" class="${scSeg==='past'?'':'on'}" aria-checked="${scSeg!=='past'}">Five tests</button><button type="button" role="radio" data-act="scSeg" data-s="past" class="${scSeg==='past'?'on':''}" aria-checked="${scSeg==='past'}">Past markets</button></div></div>`;
   return seg+(scSeg==='past'?scPastView():scTestsView());
 }
@@ -17726,7 +17763,7 @@ function scTestsView(){
     <p class="hint">You need ${fmt(M.need)} in ${M.yr}. All in that year’s rupees, as on Retirement.</p>`:''}
     <p class="hint"><b>What this test does not cover:</b> a lost salary, a death, an accident, prices rising faster. Those are the five tests below. <button type="button" class="lnk" data-act="scSeg" data-s="past">How the plan would have done in past Indian markets ›</button></p></div>`;
   const tc=t=>`<div class="card sc-test" id="sc-${t.k}"><div class="sc-th"><h3>${t.t}</h3>${scVw(t.v)}</div>${t.lines.filter(Boolean).map(l=>`<p>${l}</p>`).join('')}
-    ${t.prot||t.step?`<dl class="sc-pr">${t.prot?`<dt>Protects</dt><dd>${t.prot}</dd>`:''}${t.step?`<dt>One step</dt><dd>${esc(t.step)}</dd>`:''}</dl>`:''}
+    ${t.prot||t.step?`<dl class="sc-pr">${t.prot?`<dt>Protects</dt><dd>${t.prot}</dd>`:''}${t.step?`<dt>One step</dt><dd>${t.step}</dd>`:''}</dl>`:''}
     ${t.yy?`<details class="why sc-yy" data-acc="scyy-${t.k}"${openAcc.has('scyy-'+t.k)?' open':''}><summary>See year by year</summary>${t.yy}</details>`:''}</div>`;
   const leg=`<div class="card sc-leg"><h2>How to read the words</h2><dl class="sc-lw">
     <dt>${scVw('holds')}</dt><dd>Money lasts; goals paid on time.</dd>
@@ -17739,7 +17776,9 @@ function scTestsView(){
 function scPastView(){
   const F=scPastFile(), fileLine=F?`<div class="card sc-file"><p>${ic('file')}<span>Past years: <b>${esc(F.name)}</b> on this Mac · ${F.from} to ${F.to} · shares (with dividends), gold, prices${F.at?` · read ${new Date(F.at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}`:''}</span></p><span class="sc-fa"><button type="button" class="btn" data-act="scFile">${ic('upload')}Change file</button><button type="button" class="lnk" data-act="scFileOff">Remove</button></span></div>`:'';
   if(!F) return scPastEmpty();
-  const X=scPast(); if(!X) return fileLine+`<div class="card"><p class="hint">Add your family and spending first.</p></div>`;
+  if(!needs()) return fileLine+scEmpty('Your plan in India’s past markets');
+  if(scEnsureToday()) save();
+  const X=scPast(); if(!X) return fileLine+scEmpty('Your plan in India’s past markets');
   const B=X.B, h=X.hardest, yg=scYoung(), L=state.levers, d=B.d, N=X.starts.length, tod=k=>fmt(h.run.path[k]/d(k));
   const yr=B.yr0, lowK=h.run.lowK, fallK=Math.max(1,lowK), mlt=trim(Math.round((B.N[fallK]>0?h.run.path[fallK]/B.N[fallK]:h.run.lowM)*10)/10), x0=X.F.by.get(h.y);
   const pctTxt=v=>(v>=0?'+':'−')+Math.abs(Math.round(v))+'%';
@@ -17774,7 +17813,7 @@ function scYearTable(X,h){
   for(let k=0;k<B.K;k++){const x=X.F.by.get(s.y+k), left=s.run.out!==null&&k>=s.run.out?'₹0':fmt(s.run.path[k+1]/d(k+1));
     if(!x){rows.push(`<tr><td>${B.yr0+k}${k<B.K-1?` to ${B.yr0+B.K-1}`:''}</td><td>Roots’ usual rates</td><td class="r">${trim(B.p*100)}% a year</td><td class="r">${trim(B.i*100)}%</td><td class="r">${s.run.out!==null?'₹0':fmt(s.run.path[B.K]/d(B.K))} at the end</td></tr>`); break}
     rows.push(`<tr><td>${B.yr0+k}${k===0&&B.n.yrs?'<small> last salary stops</small>':''}</td><td>${x.y}</td><td class="r">${pt(x.eq)}</td><td class="r">${pt(x.cpi)}</td><td class="r">${left}</td></tr>`)}
-  return `<details class="why sc-yy" data-acc="scpy"${openAcc.has('scpy')||scPY?' open':''}><summary>See ${s.y} year by year</summary><div class="sc-tw"><table class="data stackm sc-yt"><tr><th>Year</th><th>Plays like</th><th class="r">Shares</th><th class="r">Prices</th><th class="r">Left at year end</th></tr>${rows.join('')}</table></div><p class="hint sc-yn">In today’s prices. Shares and prices are the file’s figures for that year; ${pct(X.e)} of the money is in shares.</p></details>`;
+  return `<details class="why sc-yy" data-acc="scpy"${openAcc.has('scpy')||scPY?' open':''}><summary>See ${s.y} year by year</summary><div class="sc-tw"><table class="data stackm sc-yt"><tr><th>Year</th><th>Plays like</th><th class="r">Shares</th><th class="r">Prices</th><th class="r">Left at year end</th></tr>${rows.join('')}</table></div><p class="hint sc-yn">In today’s prices. Shares and prices are the file’s figures for that year. Shares start at ${pct(X.e)} of the money and fall with age, as Roots’ mix rule keeps them (none from age 80).</p></details>`;
 }
 function scPastEmpty(){
   return `<div class="card sc-pe"><h2>How your plan would have done in past Indian markets</h2>
@@ -17813,7 +17852,7 @@ function scDraw(){
   const m={l:62,r:narrow?12:20,t:16,b:30}, X_=k=>m.l+(Wd-m.l-m.r)*k/K, Y=v=>H-m.b-(H-m.t-m.b)*Math.min(v,y1*1.02)/y1;
   const P=a=>a.map((v,k)=>`${k?'L':'M'}${X_(k).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
   let g=''; for(let v=0;v<=y1+step/2;v+=step) g+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'var(--grid)':'var(--axis)'}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--text2)">${v?fmt(v):'₹0'}</text>`;
-  const xs=narrow?(K>=24?10:K>12?5:K>6?2:1):(K>40?10:K>20?5:K>8?2:1); for(let k=0;k<=K;k+=xs) if(K-k>=xs*.6||k===K) g+=`<text x="${X_(k)}" y="${H-9}" text-anchor="${k===0?'start':k===K?'end':'middle'}" font-size="12" fill="var(--text2)">${B.yr0+k}</text>`;
+  const xs=narrow?(K>=24?10:K>12?5:K>6?2:1):(K>40?10:K>20?5:K>8?2:1); const tk=[]; for(let k=0;k<=K;k+=xs) if(K-k>=xs*.6||k===K) tk.push(k); if(tk.at(-1)!==K) tk.push(K); for(const k of tk) g+=`<text x="${X_(k)}" y="${H-9}" text-anchor="${k===0?'start':k===K?'end':'middle'}" font-size="12" fill="var(--text2)">${B.yr0+k}</text>`;
   const oth=lines.filter(l=>l!==h).map(l=>`<path d="${P(l.v)}" fill="none" stroke="var(--s6)" stroke-opacity=".55" stroke-width="1.2"/>`).join('');
   const lk=X.hardest.run.lowK, lx=X_(lk), ly=Y(h.v[lk]), lbl=`${X.hardest.y}: ${fmt(h.v[lk])}`, anc=lx>Wd*.7?'end':'start';
   box.innerHTML=`<svg width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" aria-hidden="true"><defs><clipPath id="scClip"><rect x="${m.l}" y="${m.t-6}" width="${Wd-m.l-m.r+2}" height="${H-m.t-m.b+6}"/></clipPath></defs>${g}<g clip-path="url(#scClip)">${oth}
@@ -17822,18 +17861,24 @@ function scDraw(){
 }
 /* the page: route, draw, Retirement's link to what the market test does not cover */
 {const v0=vNeeds; vNeeds=function(){if(state&&tab==='needs'&&sub.needs==='plans') return planNav()+scPlansView(); if(state&&tab==='needs'&&sub.needs==='stress') return planNav()+scStressView(); return v0.apply(this,arguments)}}
-{const r0=render; render=function(){const v=r0.apply(this,arguments); try{if(state&&!locked&&tab==='needs'&&sub.needs==='stress'&&scSeg==='past') scDraw()}catch(e){console.error(e)} return v}}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{if(state&&!locked&&tab==='needs'&&sub.needs==='stress'&&scSeg==='past') scDraw()}catch(e){console.error(e)}
+  try{scTabsClear(); requestAnimationFrame(()=>{try{scTabsClear()}catch(e){}})}catch(e){}
+  return v}}
+/* phone: the chosen tab sits clear of the fade at the right edge of the tab row (Plans and Stress tests are the last two) */
+function scTabsClear(){const sn=document.querySelector('#main>.pg-h>.subnav'), on=sn&&sn.querySelector('.on'); if(!on||document.body.dataset.sec!=='plan'||sn.scrollWidth<=sn.clientWidth+2) return;
+  const a=sn.getBoundingClientRect(), o=on.getBoundingClientRect(), over=o.right-(a.right-40);
+  if(over>0) sn.scrollLeft+=over; else if(o.left<a.left+8) sn.scrollLeft-=a.left+8-o.left; if(typeof plTabsEdge==='function') plTabsEdge()}
 {const n0=renderNeedsOut; renderNeedsOut=function(){const v=n0.apply(this,arguments); try{const el=document.querySelector('#needsOut .nd-odds'); if(el&&!document.querySelector('#needsOut .sc-rl')){const nx=el.nextElementSibling&&el.nextElementSibling.matches('p.hint')?el.nextElementSibling:el;
   nx.insertAdjacentHTML('afterend',`<p class="hint sc-rl">What this test does not cover: a lost salary, a death, an accident, prices rising faster. <a href="#" data-tab="needs" data-sub="stress">See the stress tests ›</a></p>`)}}catch(e){console.error(e)} return v}}
-{let scRW=0; addEventListener('resize',()=>{clearTimeout(scRW); scRW=setTimeout(()=>{try{if(state&&!locked&&tab==='needs'&&sub.needs==='stress'&&scSeg==='past') scDraw()}catch(e){}},150)})}
+{let scRW=0; addEventListener('resize',()=>{clearTimeout(scRW); scRW=setTimeout(()=>{try{if(state&&!locked&&tab==='needs'&&sub.needs==='stress'&&scSeg==='past') scDraw()}catch(e){} try{if(state&&!locked) scTabsClear()}catch(e){}},150)})}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act]'); if(!t||!state||locked) return; const a=t.dataset.act; if(!/^sc[A-Z]/.test(a)) return; e.preventDefault();
   const L=scList(), id=t.dataset.id;
   if(a==='scSeg'){scSeg=t.dataset.s==='past'?'past':'tests'; render(); return}
   if(a==='scShow'){const s=L.find(x=>x.id===id); if(!s||s.today) return; if(s.show){s.show=false} else {const on=L.filter(x=>!x.today&&x.show); if(on.length>=2) on[on.length-1].show=false; s.show=true} save(); render(); return}
   if(a==='scDel'){const j=L.findIndex(x=>x.id===id); if(j<0||L[j].today) return; const s=L[j]; L.splice(j,1); save(); render(); toast(`Deleted “${esc(s.name)}”.`,()=>{scList().splice(Math.min(j,scList().length),0,s); save(); render()}); return}
   if(a==='scNew'){scNewS={step:'pick',patch:{},what:[],auto:[],err:''}; render(); const c=document.querySelector('.sc-new'); if(c) c.scrollIntoView({block:'nearest'}); return}
-  if(a==='scStep'){if(scNewS){scNewS.step=t.dataset.s; scNewS.err=''} render(); return}
-  if(a==='scBack'){if(scNewS){scNewS.step='pick'; scNewS.err=''} render(); return}
+  if(a==='scStep'){if(scNewS){scNewS.step=t.dataset.s; scNewS.err=''; scNewS.f={}} render(); return}
+  if(a==='scBack'){if(scNewS){scNewS.step='pick'; scNewS.err=''; scNewS.f={}} render(); return}
   if(a==='scMore'){if(scNewS){scNewS.step='pick'; scNewS.err=''} render(); return}
   if(a==='scName'){if(scNewS) scNewS.step='name'; render(); return}
   if(a==='scCancel'){scNewS=null; render(); return}
@@ -17845,6 +17890,10 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(a==='scFileOff'){const was=state.pastYears; state.pastYears=null; scPY=null; save(); render(); toast('The past-years file is no longer used.',()=>{state.pastYears=was; save(); render()}); return}
   if(a==='scTpl'){scTpl(); return}
 });
+/* picking another goal fills in that goal's own cost and year */
+document.addEventListener('change',e=>{const t=e.target; if(!t||!t.matches||!t.matches('.sc-new select[data-scf="goal"]')||!state) return;
+  const g=state.goals.find(x=>x.id===t.value), c=document.querySelector('.sc-new [data-scf="cost"]'), y=document.querySelector('.sc-new [data-scf="year"]'); if(!g) return;
+  if(c){c.value=scAmtTxt(g.today); c.dataset.for=g.id; c.dataset.v0=c.value} if(y){y.value=g.year; y.dataset.for=g.id; y.dataset.v0=String(g.year)} if(scNewS){scNewS.f=scNewS.f||{}; scNewS.f.goal=g.id; scNewS.f.cost=c?c.value:null; scNewS.f.year=y?y.value:null}});
 /* a past-years file dropped while Past markets is open is read here, not sent to the statement import */
 addEventListener('drop',e=>{try{if(!state||locked||!e.dataTransfer||tab!=='needs'||sub.needs!=='stress'||scSeg!=='past') return; const f=(e.dataTransfer.files||[])[0]; if(!f||!/\.(csv|txt)$/i.test(f.name||'')) return;
   e.preventDefault(); e.stopImmediatePropagation(); try{dropN=0; dropShow(false)}catch(x){} scTakeFile(f)}catch(err){}},true);
