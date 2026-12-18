@@ -111,7 +111,7 @@ const odd = [
 ];
 
 app.whenReady().then(() => main().catch(e => { console.log('FAIL crashed: ' + (e && e.stack || e)); app.exit(1) }));
-setTimeout(() => { console.log('FAIL timed out'); app.exit(1) }, 150000);
+setTimeout(() => { console.log('FAIL timed out'); app.exit(1) }, 240000);
 async function main() {
   await sleep(300); const win = BrowserWindow.getAllWindows()[0], wc = win.webContents, errors = [];
   wc.on('console-message', e => { if (e.level === 'error' || e.level === 3) errors.push(e.message) });
@@ -233,6 +233,106 @@ async function main() {
   await js(`document.querySelector('[data-act=impNext]').click(); await new Promise(r=>setTimeout(r,300)); return 1`);
   ok(await js(`return imp&&imp.fileName`) === 'two.xlsx', 'queue: next file opens');
   await js(`imp=null; render(); return 1`);
+
+  /* ---------- p3-cas: statement PDFs (made-up, written by fixtures/make-cas-madeup.js) ---------- */
+  {
+    const P = require('./fixtures/make-cas-madeup.js').make(), PW = P.camsPriyaLocked.password;
+    const fileJs = (f, name) => `new File([Uint8Array.from(atob('${Buffer.from(f).toString('base64')}'),c=>c.charCodeAt(0))],${JSON.stringify(name)},{type:'application/pdf'})`;
+    const until = async (cond, ms = 15000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await js(`return !!(${cond})`)) return true; await sleep(100) } return false };
+    const pick = async (f, name) => { await js(`cas=null; POL.step=null; POL.d=null; POL.err=''; polPick(${fileJs(f, name)}); return 1`); };
+    const view = () => js(`return JSON.stringify(cas&&{files:cas.files.map(f=>({kind:f.kind,holder:f.holder,owner:f.owner,from:f.from?isoOf(f.from):'',to:f.to?isoOf(f.to):'',bad:f.bad.length,items:f.items.map(x=>({n:x.name,isin:x.isin,u:x.units,v:Math.round(x.value),c:Math.round(x.cost||0),tx:x.tx.length,sip:x.tx.filter(t=>t.kind==='sip').length,sell:x.tx.filter(t=>t.kind==='sell').length,nom:x.nom,ok:x.ok,open:x.open,cls:casClass(x)}))})),lock:!!cas.lock,err:cas.lock&&cas.lock.err,skip:cas.skip,reading:cas.reading})`).then(JSON.parse);
+    // a PDF that is not a statement goes on, unchanged, to the policy reader
+    await pick(P.letter.bytes, P.letter.name);
+    ok(await until(`POL.step&&POL.step!=='read'`), 'cas: a made-up letter PDF goes to the policy reader');
+    ok(await js(`return cas===null`), 'cas: the letter is not claimed as a statement');
+    await js(`POL.step=null; POL.d=null; render(); return 1`);
+    // a locked PDF whose name does not say statement: also left to the policy reader (which says it is locked)
+    await pick(P.letterLocked.bytes, P.letterLocked.name);
+    ok(await until(`POL.step==='err'`) && await js(`return POL.err==='locked'&&cas===null`), 'cas: a locked non-statement PDF goes to the policy reader');
+    await js(`POL.step=null; POL.err=''; render(); return 1`);
+    // the registrars' detailed statement, dropped
+    await pick(P.camsRavi.bytes, P.camsRavi.name);
+    ok(await until(`cas&&cas.files.length&&!cas.reading`), 'cas: CAMS/KFintech statement claimed and read');
+    let v = await view(), f0 = v.files[0] || { items: [] };
+    ok(f0.kind === 'mf' && f0.holder === 'Ravi Kumar' && f0.owner === 'mR' && f0.from === '2018-04-01' && f0.to === '2026-12-15', 'cas: layout, holder (Ravi picked), dates', f0);
+    const A = f0.items.find(x => /^Alpha Nifty/.test(x.n)) || {}, B = f0.items.find(x => /^Beta Midcap/.test(x.n)) || {};
+    ok(f0.items.length === 2 && A.isin === 'INF000A01AA1' && A.sip === 105 && A.tx === 105 && A.ok && A.open === 0, 'cas: fund A: ISIN, 105 SIPs since Apr 2018, units add up', A);
+    ok(B.sip === 72 && B.sell === 1 && B.ok, 'cas: fund B: 72 SIPs and one withdrawal, units add up', B);
+    ok(Math.abs(A.v + B.v - P.camsRavi.total) <= 2 && JSON.stringify(A.nom) === '["Priya Kumar"]' && f0.bad === 0, 'cas: worth matches the statement, nominee read, nothing unread', { got: A.v + B.v, want: P.camsRavi.total });
+    ok(await js(`return /Here is what Roots found/.test(document.querySelector('#main').innerText)&&tab==='data'&&sub.data==='stmts'`), 'cas: review shown on Investments › Statements');
+    await shot('cas-1-review');
+    // the locked statement: asks for the password, a wrong one is refused, the right one opens it; the password is never kept
+    await js(`polPick(${fileJs(P.camsPriyaLocked.bytes, P.camsPriyaLocked.name)}); return 1`);
+    ok(await until(`cas&&cas.lock&&!cas.reading`), 'cas: a locked statement asks for its password');
+    ok(await js(`return !!document.querySelector('#casPw')&&/This statement is locked/.test(document.querySelector('#main').innerText)`), 'cas: password box shown');
+    await shot('cas-2-locked');
+    await js(`document.querySelector('#casPw').value='WRONG1234X'; document.querySelector('[data-act=casUnlock]').click(); return 1`);
+    ok(await until(`cas.lock&&cas.lock.err==='wrong'`), 'cas: a wrong password is refused');
+    await js(`document.querySelector('#casPw').value=${JSON.stringify(PW)}; document.querySelector('#casPw').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})); return 1`);
+    ok(await until(`!cas.lock&&cas.files.length===2`), 'cas: the right password opens it');
+    v = await view(); const f1 = v.files[1] || { items: [] }, G = f1.items.find(x => /^Gamma/.test(x.n)) || {}, D = f1.items.find(x => /^Delta/.test(x.n)) || {};
+    ok(f1.owner === 'mP' && G.sip === 56 && D.sip === 56 && JSON.stringify(D.nom) === '[]' && f1.bad === 1, 'cas: Priya’s 2 funds, 56 SIPs each, Delta has no nominee, 1 line not read', f1);
+    const leak = await js(`const p=${JSON.stringify(PW)}; return [JSON.stringify(state),document.documentElement.outerHTML,JSON.stringify(localStorage),JSON.stringify(cas,(k,x)=>k==='bytes'?undefined:x)].some(s=>s.includes(p))`);
+    ok(!leak, 'cas: the password is not in the record, the page, localStorage or the review');
+    // the demat statement, through Import statement
+    await js(`await impLoad(${fileJs(P.nsdl.bytes, P.nsdl.name)}); return 1`);
+    v = await view(); const f2 = v.files[2] || { items: [] };
+    ok(f2.kind === 'demat' && f2.owner === 'mR' && f2.to === '2026-11-30' && f2.items.length === 5 && Math.abs(f2.items.reduce((s, x) => s + x.v, 0) - P.nsdl.total) <= 2, 'cas: NSDL statement: 4 shares and 1 fund, worth adds up, Ravi', f2);
+    ok((f2.items.find(x => x.isin === 'INF000E01AE5') || {}).cls === 'gold' && (f2.items.find(x => x.isin === 'INF000E01AE5') || {}).c === 50020, 'cas: the gold fund in the demat account is gold, with its cost');
+    let c = JSON.parse(await js(`const c=casCalc(); return JSON.stringify({need:c.need,n:c.nBuy,s:c.rows.map(R=>R.s),upd:c.rows.filter(R=>R.s==='match').map(R=>R.x.isin)})`));
+    ok(c.need === 0 && c.n === 105 + 72 + 56 + 56 && c.s.filter(x => x === 'newer').length === 3, 'cas: 289 purchases; 3 shares already in Roots from a newer file keep their newer figures', c);
+    const alphaV = await js(`return state.holdings.find(h=>h.isin==='INE000A01011').value`);
+    await shot('cas-3-three-statements');
+    // Add all
+    const canon = `const C=x=>Array.isArray(x)?x.map(C):x&&typeof x==='object'?Object.keys(x).sort().reduce((o,k)=>(o[k]=C(x[k]),o),{}):x; return JSON.stringify(C({h:state.holdings,t:state.txns||[],l:state.impLog||[],g:state.goals}))`;
+    const before = await js(canon);
+    await js(`document.querySelector('[data-act=casAdd]').click(); await new Promise(r=>setTimeout(r,100)); window.__casJob=cas&&cas.done; return 1`);
+    const after = JSON.parse(await js(`return JSON.stringify({done:cas&&cas.done&&{upd:cas.done.upd,add:cas.done.add,tx:cas.done.tx,nom:cas.done.nom},a:(()=>{const h=state.holdings.find(h=>h.isin==='INF000A01AA1'); return h&&{v:h.value,q:h.qty,src:h.src,o:h.owner,nom:h.nominee,ns:h.nomStatus,m:h.monthly,since:h.since,cls:h.cls,plan:h.imp.plan,ret:retOf(h.id)}})(),d:(()=>{const h=state.holdings.find(h=>h.isin==='INF000D01DD4'); return h&&{ns:h.nomStatus,o:h.owner,plan:mfPlan(h)[0]}})(),tx:(state.txns||[]).filter(t=>t.src==='statement').length})`));
+    ok(after.done && after.done.tx === 290 && after.tx === 290, 'cas: 289 purchases and 1 withdrawal kept in state.txns', after.done);
+    ok(after.a && after.a.o === 'mR' && after.a.src.how === 'statement' && after.a.src.at === '2026-12-15' && after.a.since === '2018-04-05' && after.a.m === 25000 && after.a.cls === 'eqmf' && after.a.plan === 'direct', 'cas: fund A added: statement date, started Apr 2018, SIP ₹25,000, Direct', after.a);
+    ok(after.a && after.a.ret && after.a.ret.rate > 0.03 && after.a.ret.rate < 0.2 && !after.a.ret.approx, 'cas: yearly return worked out from the real purchases', after.a && after.a.ret);
+    ok(after.a && after.a.nom === 'Priya Kumar' && after.a.ns === 'named' && after.d && after.d.ns === 'none' && after.d.plan === 'regular', 'cas: nominees noted; no nominee marked; Regular plan seen', { a: after.a && after.a.nom, d: after.d });
+    ok(await js(`const h=state.holdings.find(h=>h.isin==='INE000A01011'); return !!h&&h.value===${alphaV}&&h.src.at!=='2026-11-30'&&h.nominee==='Priya Kumar'`), 'cas: a share with newer figures keeps them; its nominee is noted');
+    ok(await js(`const h=state.holdings.find(h=>h.isin==='INE000D01014'); return !!h&&h.value===Math.round(800*96.4)&&h.src.at==='2026-11-30'&&h.qty===800&&h.cls==='stocks'&&h.ref==='Demat account ending 2345'`), 'cas: a new share added from the demat statement, dated 30 Nov');
+    ok(await js(`return (state.impLog||[]).filter(x=>x.held==='Statement PDF').length`) === 2, 'cas: import history: one line for each person');
+    await shot('cas-4-done');
+    // re-reading the same statement: everything matches, no new holdings, no doubled purchases
+    await pick(P.camsRavi.bytes, P.camsRavi.name); await until(`cas&&cas.files.length&&!cas.reading`);
+    c = JSON.parse(await js(`const c=casCalc(); return JSON.stringify(c.rows.map(R=>R.s))`));
+    ok(c.length === 2 && c.every(s => s === 'match'), 'cas: same statement again: both funds match', c);
+    const nH = await js(`return state.holdings.length`);
+    await js(`casApply(); await new Promise(r=>setTimeout(r,50)); return 1`);
+    ok(await js(`return (state.txns||[]).filter(t=>t.src==='statement').length`) === 290 && await js(`return state.holdings.length`) === nH, 'cas: same statement again: no new holdings, purchases not doubled');
+    // undo, twice: every holding, transaction, goal and history line is back as it was
+    await js(`casUndo(cas.done); casUndo(window.__casJob); return 1`);
+    ok(await js(canon) === before, 'cas: undo puts everything back');
+    // a line the family typed in: Roots asks before putting the funds in its place, and the goal money follows
+    await js(`const t={id:'tIdx',owner:'mR',cls:'eqmf',name:'Index fund SIPs',value:5000000,monthly:40000,stepup:null,ret:null}; state.holdings.push(t);
+      state.goals.push({id:'gCas',owner:'',name:'Made-up goal',today:500000,year:YEAR+5,infl:null,pot:{from:[{h:'tIdx',amt:200000}],pri:'must'}}); save(); return 1`);
+    await pick(P.camsRavi.bytes, P.camsRavi.name); await until(`cas&&cas.files.length&&!cas.reading`);
+    c = JSON.parse(await js(`const c=casCalc(); return JSON.stringify({need:c.need,q:c.q.map(q=>q.h.name),dis:document.querySelector('[data-act=casAdd]').disabled,txt:document.querySelector('.cas-chk')?document.querySelector('.cas-chk').innerText:''})`));
+    ok(c.need === 1 && c.q[0] === 'Index fund SIPs' && c.dis && /look like the line you typed in/.test(c.txt), 'cas: typed line: asks first, Add all waits', c);
+    await shot('cas-5-typed-line');
+    await js(`document.querySelector('[data-act=casAns][data-v=replace]').click(); await new Promise(r=>setTimeout(r,30)); document.querySelector('[data-act=casAdd]').click(); await new Promise(r=>setTimeout(r,80)); return 1`);
+    c = JSON.parse(await js(`const g=state.goals.find(g=>g.id==='gCas'), h=state.holdings.find(h=>h.id===g.pot.from[0].h); return JSON.stringify({gone:!state.holdings.some(h=>h.id==='tIdx'),to:h&&h.isin,rep:cas.done&&cas.done.rep})`));
+    ok(c.gone && c.to === 'INF000A01AA1' && c.rep === 1, 'cas: typed line replaced; the goal’s money now comes from the biggest fund', c);
+    await js(`casUndo(cas.done); return 1`);
+    ok(await js(`return state.holdings.some(h=>h.id==='tIdx')&&state.goals.find(g=>g.id==='gCas').pot.from[0].h==='tIdx'&&!state.holdings.some(h=>h.isin==='INF000A01AA1')`), 'cas: undo brings the typed line and the goal link back');
+    await js(`state.holdings=state.holdings.filter(h=>h.id!=='tIdx'); state.goals=state.goals.filter(g=>g.id!=='gCas'); save(); return 1`);
+    // shares from the demat statement onto the one line the family typed in, for a family of one
+    const keep = await js(`window.__keep=JSON.stringify(state); state=defaults(); state.members=[{id:'mO',name:'Ravi Kumar',rel:'self',birth:1985,retire:60,risk:'moderate',income:0}];
+      state.holdings=[{id:'hS',owner:'mO',cls:'stocks',name:'Shares bought directly',value:500000,monthly:0,stepup:null,ret:null}]; save(); cas=null; render(); return 1`);
+    await js(`await impLoad(${fileJs(P.nsdl.bytes, P.nsdl.name)}); return 1`);
+    c = JSON.parse(await js(`const c=casCalc(); return JSON.stringify(c.rows.map(R=>R.s))`));
+    ok(c.filter(s => s === 'group').length === 4 && c.filter(s => s === 'new').length === 1, 'cas: 4 shares match the typed line, the gold fund is new', c);
+    await shot('cas-6-shares-typed');
+    await js(`casApply(); return 1`);
+    ok(await js(`const h=state.holdings.find(h=>h.id==='hS'); return h.value===Math.round(120*1520.5+300*410.25+45*2610+800*96.4)&&h.name==='Shares bought directly'&&h.src.how==='statement'&&h.nominee==='Priya Kumar'&&state.holdings.length===2`), 'cas: the typed line takes the demat total and keeps its name; nominee noted');
+    await js(`state=hydrate(JSON.parse(window.__keep)); save(); cas=null; tab='data'; sub.data='assets'; render(); return 1`);
+    // a statement on the sample family is not read into it
+    await js(`const k=state; state=sample(); polPick(${fileJs(P.camsRavi.bytes, P.camsRavi.name)}); await new Promise(r=>setTimeout(r,1500)); window.__s=cas===null&&!POL.step; state=k; render(); return 1`);
+    ok(await js(`return window.__s`), 'cas: the sample family is left as it is');
+  }
 
   // 11. odd and broken files
   for (const [label, name, bytes, want, cls] of odd) {
