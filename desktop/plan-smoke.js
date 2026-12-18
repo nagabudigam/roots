@@ -29,9 +29,11 @@ app.whenReady().then(async () => {
   await check('old saved data gives the same retirement, goals and growth figures', `
     const o=sample(); o.holdings[6].cls='epf'; o.holdings[6].name='Employer PF'; for(const k of ['txns','prices','rules','reviews','scenarios','policy','p3V']) delete o[k];
     for(const h of o.holdings) delete h.src;
+    /* the gold row as it was saved then (one row, no gold type) and no money-lent answer */ Object.assign(o.holdings[8],{name:'Gold jewellery and gold bonds',value:8e5,invested:4.5e5}); delete o.holdings[8].gtype; o.holdings.length=11; delete o.holdings[10].backBy;
     state=hydrate(JSON.parse(JSON.stringify(o)));
     const n=needs(), mo=state.goals.map(goalPlan).reduce((s,p)=>s+p.sip,0), nom=simulate({}).nom.at(-1), mc=monteCarlo({months:(n.yrs+n.span)*12,skipRE:true}).lasted;
-    const want={proj:266762489.09646335,corpus:117362303.15497154,mo:51840.29566380791,nom:351721513.4908587,mc:0.9766666666666667};
+    /* p3-fix1 (owner, Dec 2026): jewellery and money lent with no year to get it back are no longer retirement money. Before: proj 266762489.09646335, nom 351721513.4908587, mc 0.9766666666666667 */
+    const want={proj:260792401.6866284,corpus:117362303.15497154,mo:51840.29566380791,nom:350490726.7737703,mc:0.9633333333333334};
     const got={proj:n.proj,corpus:n.corpus,mo,nom,mc}, off=Object.keys(want).filter(k=>Math.abs(got[k]-want[k])>1e-6*Math.max(1,want[k]));
     return JSON.stringify({ok:!off.length,why:off.length?'differs: '+off.map(k=>k+' '+got[k]+' vs '+want[k]).join(', '):'likely '+fmt(n.proj)+', aim '+fmt(n.corpus)})`);
   await check('old saved data: holdings get a source and date, accident policies keep their kind', `
@@ -57,10 +59,10 @@ app.whenReady().then(async () => {
     const ok=by('education').from.length===1&&by('education').from[0].amt===9e5&&by('marriage').from[0].amt===3.5e5&&car.from.length===0&&state.goals.every(g=>!g.pot)
       &&by('education').pri==='must'&&car.pri==='want';
     return JSON.stringify({ok,why:txt})`);
-  await check('with J5-A pots: goals need ₹43,396 a month, retirement rises, pool is ₹39.5 L + gold and money lent, state untouched', `${S}${sane}
+  await check('with J5-A pots: goals need ₹43,396 a month, retirement rises, pool is ₹39.5 L + gold bonds (not jewellery or money lent), state untouched', `${S}${sane}
     const before=JSON.stringify(state), n0=needs(), sp=suggestPots();
     const r=withScenario(s=>{for(const x of sp){const g=s.goals.find(g=>g.id===x.g); g.pot={from:x.from,pri:x.pri,latest:null}}},()=>{const n=needs(), P=potPlan(); return {proj:n.proj,corpus:n.corpus,mo:P.reduce((s,p)=>s+p.mo,0),set:P.reduce((s,p)=>s+p.set,0),pool:retirePool(),ef:emergency().have,lasted:monteCarlo({months:(n.yrs+n.span)*12,skipRE:true}).lasted,P}});
-    const ok=Math.round(r.mo)===43396&&r.set===12.5e5&&r.proj>n0.proj&&Math.abs(r.corpus-n0.corpus)<1&&r.pool.total===39.5e5+8e5+2e5&&r.ef===8e5&&JSON.stringify(state)===before&&!walk(r);
+    const ok=Math.round(r.mo)===43396&&r.set===12.5e5&&r.proj>n0.proj&&Math.abs(r.corpus-n0.corpus)<1&&r.pool.total===39.5e5+3e5&&r.ef===8e5&&JSON.stringify(state)===before&&!walk(r);
     return JSON.stringify({ok,why:'likely '+fmt(n0.proj)+' → '+fmt(r.proj)+', aim '+fmt(r.corpus)+', goals '+fmt(r.mo)+' a month, market test '+Math.round(r.lasted*300)+' of 300'})`);
   await check('potPlan(): the same as goalPlan() when no goal has a pot', `${S}
     const P=potPlan(), G=state.goals.map(goalPlan); return JSON.stringify({ok:P.length===3&&P.every(p=>{const g=G.find(x=>x.g.id===p.id); return Math.abs(g.sip-p.mo)<1e-9&&g.set===p.set&&!p.has})})`);
@@ -80,7 +82,7 @@ app.whenReady().then(async () => {
     const X=mixNow(); tab='data'; sub.data='mix'; render(); await new Promise(r=>setTimeout(r,200));
     const row=[...document.querySelectorAll('.mx7-r')].find(r=>/Retirement and long-term money/.test(r.textContent)), pc=row?[...row.querySelectorAll('.mx7-pc')].map(c=>parseInt(c.textContent)):[];
     const rv=revItems().find(x=>x.k==='mix').x, want=[Math.round(X.right*100),Math.round(X.now*100)];
-    const ok=pc[0]===want[0]&&pc[1]===want[1]&&rv.includes(want[0]+'% in shares')&&rv.includes('have '+want[1]+'%')&&X.base===52e5;
+    const ok=pc[0]===want[0]&&pc[1]===want[1]&&rv.includes(want[0]+'% in shares')&&rv.includes('have '+want[1]+'%')&&X.base===55e5;
     return JSON.stringify({ok,why:'right '+want[0]+'%, now '+want[1]+'% of '+fmt(X.base)+' · Our mix '+pc.join('/')+' · Review: '+rv.replace(/<[^>]+>/g,'').slice(0,90)})`);
 
   /* 6. transactions and yearly return */
@@ -148,14 +150,14 @@ app.whenReady().then(async () => {
 
   /* ---- p3-review (Wave 1, J6-A): Check-up › Review, then → now ---- */
   { const DIW = `state.review={on:false}; const L=j6Live(), ev=JSON.parse(JSON.stringify(L)); delete ev.live;
-    ev.at=new Date(2026,10,8,10).getTime(); ev.name='Diwali'; ev.snap.net=87.2e5; const cf=ev.snap.checks.find(c=>c.k==='cf'); cf.st='none'; cf.word='Pay cards first'; ev.x.lines.cf='a card bill is due';
+    ev.at=new Date(2026,10,8,10).getTime(); ev.name='Diwali'; ev.snap.net=87.2e5; const cf=ev.snap.checks.find(c=>c.k==='cf'); cf.st='none'; cf.word='Pay cards first'; cf.line='a card bill is due';
     ev.snap.mix.now=.62; ev.snap.ret.likely=26.4e7; ev.x.owe=40.6e5; ev.x.loans=[{id:state.loans[0].id,name:'Home loan',v:40.2e5},{id:'card1',name:'Credit card',v:38000}];
     for(const h of ev.x.hold) if(h.name==='Index fund SIPs'){h.v=17.4e5; h.c=12.7e5}
     ev.todo=[{k:'own:quotes',t:'Get term plan quotes for Spouse',s:'',own:true,from:'new'},{k:'med',t:'Health cover: short by ₹10 L',s:'',own:false,from:'new'},{k:'ef',t:'Emergency fund: short by ₹3.44 L',s:'',own:false,from:'new'}];
     state.reviews=[ev]; state.review.last=ev.at; state.review.snap={at:ev.at,net:ev.snap.net,eq:62,eqOn:'long'}; tab='sugg'; sub.sugg='review'; render();`;
-  await check('review, first time: today’s snapshot (₹90 L, 4 of 11, 68% vs 66%, ₹26.9 Cr by 2053) and a to-do list in money-box order', `${S} state.review={on:false}; tab='sugg'; sub.sugg='review'; render();
+  await check('review, first time: today’s snapshot (₹90 L, 4 of 11, 65% vs 66%, ₹26.6 Cr by 2053) and a to-do list in money-box order', `${S} state.review={on:false}; tab='sugg'; sub.sugg='review'; render();
     const t=document.querySelector('.j6').innerText.replace(/\\s/g,' '), L=j6NewList(null,j6View(j6Live())).map(x=>x.k).join(',');
-    const ok=/Your first review/.test(t)&&/nothing to compare/.test(t)&&t.includes('4 of 11')&&t.includes('68%')&&t.includes('about 66% suits')&&t.includes('₹26.9 Cr')&&t.includes('likely by 2053')&&L==='ef,med,life,will'&&!!document.querySelector('[data-cu="rvdone"]')&&!/NaN|undefined/.test(t);
+    const ok=/Your first review/.test(t)&&/nothing to compare/.test(t)&&t.includes('4 of 11')&&t.includes('65%')&&t.includes('about 66% suits')&&t.includes('₹26.6 Cr')&&t.includes('likely by 2053')&&L==='ef,med,life,will'&&!!document.querySelector('[data-cu="rvdone"]')&&!/NaN|undefined/.test(t);
     return JSON.stringify({ok,why:'list '+L})`);
   await check('review, then → now: arrows, 1 turned green, cash flow lit, last list judged from the figures, net worth split adds up', `${S}${DIW}
     const t=document.querySelector('.j6').innerText.replace(/\\s/g,' '), A=j6View(j6Last()), B=j6View(j6Live()), J=j6Judged(A,B,true), by=k=>J.find(x=>x.k===k).ans;
@@ -168,9 +170,9 @@ app.whenReady().then(async () => {
     const i=document.querySelector('[data-j6in]'); i.value='Book a meeting for the Wills'; document.querySelector('[data-j6="add"]').click();
     document.querySelector('[data-cu="rvdone"]').click(); await new Promise(r=>setTimeout(r,100));
     const e=state.reviews[1], R=state.review, j=k=>e.judged.find(x=>x.k===k)||{};
-    const ok=state.reviews.length===2&&e.of===state.reviews[0].at&&e.snap.checks.length===11&&e.x.lines.ef&&j('own:quotes').ans==='half'&&j('own:quotes').by==='you'&&j('med').ans==='done'&&j('med').by==='you'&&j('med').auto==='not'
+    const ok=state.reviews.length===2&&e.of===state.reviews[0].at&&e.snap.checks.length===11&&e.snap.checks.find(c=>c.k==='ef').line&&!e.x.lines&&j('own:quotes').ans==='half'&&j('own:quotes').by==='you'&&j('med').ans==='done'&&j('med').by==='you'&&j('med').auto==='not'
       &&e.todo.some(x=>x.t==='Book a meeting for the Wills'&&x.own)&&e.todo.find(x=>x.k==='own:quotes').from==='carried'&&e.todo.find(x=>x.k==='ef').from==='carried'&&e.todo.find(x=>x.k==='life').from==='new'
-      &&Math.abs(R.last-e.at)<5000&&R.snap.net===9e6&&R.snap.eq===68&&R.hist.length===1&&R.hist[0].of===8&&!R.cur&&revNext().t===nx0&&e.name==='December review'&&/Since your December review/.test(document.querySelector('.j6').innerText.replace(/\\s/g,' '));
+      &&Math.abs(R.last-e.at)<5000&&R.snap.net===9e6&&R.snap.eq===65&&R.hist.length===1&&R.hist[0].of===8&&!R.cur&&revNext().t===nx0&&e.name==='December review'&&/Since your December review/.test(document.querySelector('.j6').innerText.replace(/\\s/g,' '));
     return JSON.stringify({ok,why:e.name+' · '+e.judged.map(x=>x.k+':'+x.ans+'/'+x.by).join(', ')+' · '+e.todo.map(x=>x.k+':'+x.from).join(', ')})`);
   await check('review: any two saved reviews compare; an older review with only net worth still shows; an empty family shows no broken figures', `${S}${DIW}
     document.querySelector('[data-cu="rvdone"]').click(); await new Promise(r=>setTimeout(r,100)); j6Sel.a=0; j6Sel.b=1; render();
@@ -222,7 +224,7 @@ app.whenReady().then(async () => {
   const G = `state=sample(); tab='needs'; sub.needs='goals'; render(); await new Promise(r=>setTimeout(r,100));`;
   const txt = `const T=s=>(document.querySelector(s)||{}).textContent||'';`;
   await check('pots: Goals shows Roots’ suggestion (₹9 L, ₹3.5 L, car nothing) and the preview, and saves nothing', `${G}${txt}
-    const card=T('#ptCard'), tiles=T('.gl-sum'), ok=card.includes('Half of your Index fund SIPs')&&card.includes('Half of Spouse’s Mutual fund SIPs')&&card.includes(fmt(49.5e5))&&card.includes(fmt(70e5))
+    const card=T('#ptCard'), tiles=T('.gl-sum'), ok=card.includes('Half of your Index fund SIPs')&&card.includes('Half of Spouse’s Mutual fund SIPs')&&card.includes(fmt(42.5e5))&&card.includes(fmt(63e5))&&card.includes('Gold jewellery '+fmt(5e5)+' (jewellery is not for spending)')&&card.includes('Loan to a cousin '+fmt(2e5)+' (no year set for getting it back)')
       &&card.includes('goals need ₹43,396 a month instead of ₹51,840')&&tiles.includes('₹51,840')&&tiles.includes('Roots suggests '+fmt(12.5e5))&&state.goals.every(g=>!g.pot)&&!!document.querySelector('[data-pt=use]');
     return JSON.stringify({ok,why:card.replace(/\\s+/g,' ').slice(0,140)})`);
   await check('pots: “Use this split” saves g.pot; Goals, Your plan and Check-up 5–7 show the same ₹43,396 (car ₹27,826, far ₹15,570)', `${G}${txt}
@@ -235,7 +237,7 @@ app.whenReady().then(async () => {
   await check('pots: Retirement shows the pot-mode figure from needs(), the same on Goals, Retirement and Check-up 8', `${G}${txt}
     document.querySelector('[data-pt=use]').click(); await new Promise(r=>setTimeout(r,100));
     const n=needs(), was=potWas().n.proj, g=T('.pt-ret'); tab='needs'; sub.needs='retire'; render(); await new Promise(r=>setTimeout(r,150)); const r=T('#needsOut'), c8=mbCells().find(x=>x.k==='ret').line;
-    const ok=n.proj>was&&g.includes('about '+fmt(n.proj))&&g.includes('was '+fmt(was))&&r.includes(fmt(n.proj))&&r.includes('Worked out on its own money: '+fmt(49.5e5))&&c8.includes(fmt(n.proj));
+    const ok=n.proj>was&&g.includes('about '+fmt(n.proj))&&g.includes('was '+fmt(was))&&r.includes(fmt(n.proj))&&r.includes('Worked out on its own money: '+fmt(42.5e5))&&c8.includes(fmt(n.proj));
     return JSON.stringify({ok,why:'retirement likely '+fmt(was)+' → '+fmt(n.proj)+', aim '+fmt(n.corpus)})`);
   await check('pots: changing a line is capped at what the holding has; the FD for the car takes it out of the emergency money', `${G}
     const car=state.goals.find(g=>g.name==='Car upgrade'), fd=state.holdings.find(h=>h.cls==='fd');
@@ -299,8 +301,8 @@ app.whenReady().then(async () => {
     await check('fresh: one family strip and a grey line under each value; "Still right" makes a figure fresh', `${S}
       const home=freshStrip(); tab='data'; sub.data='assets'; frxOpen=null; render(); const m=document.querySelector('#main'), t=m.innerText;
       const lines=m.querySelectorAll('.own-t .frx-ln').length, inv=state.holdings.filter(h=>h.cls!=='realestate'&&h.value>0).length;
-      const ok1=/1 figure needs a look/.test(home)&&/shares/.test(home)&&/10 of 11 figures are fresh/.test(t)&&lines===inv&&m.querySelectorAll('.frx-i').length===1&&!/Value is \\d+ days old/.test(t)&&/Drop today’s price file/.test(t);
-      const old=state.holdings[2]; frxOk(old.id); const ok2=fresh(old).word==='fresh'&&/^checked /.test(frxText(old))&&/All 11 figures are fresh/.test(freshStrip());
+      const ok1=/1 figure needs a look/.test(home)&&/shares/.test(home)&&/11 of 12 figures are fresh/.test(t)&&lines===inv&&m.querySelectorAll('.frx-i').length===1&&!/Value is \\d+ days old/.test(t)&&/Drop today’s price file/.test(t);
+      const old=state.holdings[2]; frxOk(old.id); const ok2=fresh(old).word==='fresh'&&/^checked /.test(frxText(old))&&/All 12 figures are fresh/.test(freshStrip());
       return JSON.stringify({ok:ok1&&ok2,why:'strip '+ok1+' ('+lines+' of '+inv+' lines), still right '+ok2})`);
   }
   /* p3-trust: H4-A how panels + What Roots assumes; B3-A markets-fell card and page */
@@ -347,9 +349,9 @@ app.whenReady().then(async () => {
   { const fx = f => JSON.stringify(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'));
     const JAN = `const D0=Date.now; Date.now=()=>new Date(2027,0,5,10).getTime();`, FEB = `const D0=Date.now; Date.now=()=>new Date(2027,1,3,10).getTime();`, BACK = `Date.now=D0;`;
     const BAD = `const t=document.querySelector('#setp').innerText; const broken=['NaN','undefined','[object','Infinity'].some(x=>t.includes(x));`;
-  await check('rules: Settings › India rules lists every RULES row in 7 groups, with value, valid from, status, source and checked date', `${S} rlUi={f:'all',ed:'',q:false,file:null,done:null}; stOpen('rules'); ${BAD}
+  await check('rules: Settings › India rules lists every RULES row in 7 groups, plus the yardsticks (not set), with value, valid from, status, source and checked date', `${S} rlUi={f:'all',ed:'',q:false,file:null,done:null}; stOpen('rules'); ${BAD}
     const rows=document.querySelectorAll('#setp .rl-r').length, g=document.querySelectorAll('#setp .rl-g').length, S2=rlSum();
-    const ok=rows===rlKeys().length&&g===7&&!broken&&t.includes('India rules Roots uses')&&t.includes('As of FY 2026-27')&&t.includes('to check with a CA')&&t.includes('7.1% a year')&&t.includes('1 Oct 2026 to 31 Dec 2026')
+    const ok=rows===rlKeys().length&&g===8&&!broken&&t.includes('India rules Roots uses')&&t.includes('As of FY 2026-27')&&t.includes('to check with a CA')&&t.includes('7.1% a year')&&t.includes('1 Oct 2026 to 31 Dec 2026')
       &&t.includes(fmt(125000)+' a year, for each person')&&t.includes('Nil to '+fmt(4e5))&&S2.toCheck===5&&S2.verified===4&&S2.approved===1&&S2.proposed===1&&document.querySelectorAll('#setp .rl-chk').length>=5&&ST_TABS.some(x=>x[0]==='rules');
     stClose(); return JSON.stringify({ok,why:rows+' rows, '+S2.inForce+' in force, '+S2.toCheck+' to check'})`);
   await check('rules: the values shown are rule()’s; filters give 5 to check and 2 not in force', `${S} rlUi={f:'all',ed:'',q:false,file:null,done:null}; stOpen('rules');
@@ -417,8 +419,92 @@ app.whenReady().then(async () => {
     document.querySelector('#main .rl-as [data-k="rules"]').click(); const open=stg.open&&stg.tab==='rules'; stClose();
     state=defaults(); state.sample=false; tab='dash'; render(); stOpen('rules'); ${BAD} const empty=!broken&&document.querySelectorAll('#setp .rl-r').length===rlKeys().length&&!document.getElementById('main').innerText.includes('Small-savings rates'); stClose();
     return JSON.stringify({ok:yp&&as&&open&&empty,why:[yp,as,open,empty].join(',')})`);
+  await check('rules: yardsticks (yard.*) show as not set; a rules file fills them as dated lists rule() reads; bad ones are left out; Undo', `${S} rlUi={f:'all',ed:'',q:false,file:null,done:null}; stOpen('rules'); ${BAD}
+    const yr=[...document.querySelectorAll('#setp .rl-r')].filter(r=>/^yard\\./.test(r.dataset.k)), unset=yr.length===8&&yr.every(r=>r.innerText.includes('Not set'))&&rule('yard.top50')==null&&!broken&&t.includes('8 not set');
+    await rlLoad({name:'rules-madeup-yardsticks.json',size:2000},${fx('rules-madeup-yardsticks.json')}); const card=document.querySelector('#setp .rl-file').innerText;
+    const prev=card.includes('Biggest 50 companies')&&card.includes('Average Flexi Cap fund')&&card.includes('3 lines were left out')&&card.includes('Use these 4 changes');
+    document.querySelector('#setp [data-act="rlFileGo"]').click();
+    const top=rule('yard.top50'), back=rule('yard.top50','2026-06-01'), fl=rule('yard.fund.flexicap'), ab=rule('yard.abroad'), list=Array.isArray(state.rules['yard.top50'])&&state.rules['yard.top50'].length===2;
+    stOpen('rules'); const t2=document.querySelector('#setp').innerText; const shown=t2.includes('11.5% a year')&&t2.includes('Average Flexi Cap fund')&&t2.includes('-4.5% a year')&&t2.includes('6 not set')&&!['NaN','undefined','[object'].some(x=>t2.includes(x));
+    const ex=JSON.parse(rlExportText()), exOk=ex.rules.filter(r=>/^yard\\./.test(r.key)).length===4;
+    document.querySelector('#setp [data-act="rlUndo"]').click(); const undone=rule('yard.top50')==null&&rule('yard.fund.flexicap')==null; stClose();
+    return JSON.stringify({ok:unset&&prev&&top===11.5&&back===12&&fl===13.2&&ab===-4.5&&list&&shown&&exOk&&undone,why:[unset,prev,top,back,fl,ab,list,shown,exOk,undone].join(',')})`);
   }
   /* ---- p3-rules end ---- */
+  /* ---- p3-fix1: shared fixes after Wave 1 ---- */
+  await check('p3-fix1 (2): potPlan() reads g.pri and g.latest when a goal has no pot; the pot wins when it has one', `${S}
+    const car=state.goals.find(g=>g.name==='Car upgrade'), row=()=>potPlan().find(p=>p.id===car.id);
+    const d=[row().pri,row().latest]; car.pri='must'; car.latest=2032; const a=[row().pri,row().latest,gPri(car),ypLines().L.find(x=>x.id===car.id).pri];
+    car.pot={from:[],pri:'want',latest:2031}; const b=[row().pri,row().latest];
+    const ok=d[0]==='want'&&d[1]===null&&a.join()==='must,2032,must,must'&&b.join()==='want,2031';
+    return JSON.stringify({ok,why:[d,a,b].map(x=>x.join('/')).join(' · ')})`);
+  await check('p3-fix1 (3): the fall answer caps long-term shares (stop adding 50%, move it somewhere safe 30%); Our mix, Your plan, Review and the setup step agree', `${S}
+    const you=state.members[0], sp=state.members[1], r0=mixNow().right, n0=needs().proj, pc=()=>Math.round(mixNow().right*100);
+    you.fall='pause'; you.risk='conservative'; const p1=pc(); you.fall='safe'; const p2=pc(); sp.fall='stay'; const p3=pc(); you.fall='stay'; you.risk='moderate'; const p4=pc();
+    you.fall='safe'; you.risk='conservative'; tab='data'; sub.data='mix'; render(); await new Promise(r=>setTimeout(r,150));
+    const row=[...document.querySelectorAll('.mx7-r')].find(r=>/Retirement and long-term money/.test(r.textContent)), rc=row?parseInt(row.querySelector('.mx7-pc').textContent):null, held=row&&/Held at 30%/.test(row.textContent);
+    const life=document.querySelector('.mx7-life .now .p'), lp=life?parseInt(life.textContent):null;
+    tab='needs'; sub.needs='plan'; render(); const yp=document.querySelector('.yp').textContent.includes('about 30% suits your family');
+    const sn=Math.round(snapNow().mix.right*100), rv=revItems().find(x=>x.k==='mix').x.includes('30% in shares'), as=assumptions().find(x=>x.key==='shares').value;
+    state.sample=false; state.onboard=null; obOpen('jfall'); await new Promise(r=>setTimeout(r,200)); const calc=(document.querySelector('[data-j2calc]')||{}).textContent||'';
+    const ok=Math.round(r0*100)===66&&p1===50&&p2===30&&p3===30&&p4===66&&rc===30&&held&&lp===30&&yp&&sn===30&&rv&&as===30&&calc.includes('about 30%')&&calc.includes('instead of 66%')&&/could be about ₹[\\d.]+\\s(L|Cr) less/.test(calc);
+    return JSON.stringify({ok,why:'mix '+[66,p1,p2,p3,p4].join('/')+'% · Our mix '+rc+'%, life '+lp+'%, snap '+sn+'% · '+calc.replace(/\\s+/g,' ').slice(0,220)})`);
+  await check('p3-fix1 (4): snapNow() keeps each check’s line and fill and the retirement year; Review reads them from snap, and x for old reviews', `${S}
+    const s=snapNow(), n=needs(), cf=s.checks.find(c=>c.k==='ef');
+    const okS=s.checks.every(c=>typeof c.line==='string'&&c.line&&typeof c.r==='number'&&isFinite(c.r))&&s.ret.by===YEAR+n.yrs&&!/<|&amp;/.test(s.checks.map(c=>c.line).join(''));
+    const nv=j6View({at:Date.now()-864e5,name:'',snap:s,x:{}}), old=JSON.parse(JSON.stringify(s)); for(const c of old.checks){delete c.line; delete c.r} delete old.ret.by;
+    const ov=j6View({at:Date.now()-864e5,name:'',snap:old,x:{lines:{ef:'old line'},fill:{ef:.25},retBy:2050}});
+    const ok=okS&&nv.checks.ef.line===cf.line&&nv.checks.ef.r===cf.r&&nv.ret.by===YEAR+n.yrs&&ov.checks.ef.line==='old line'&&ov.checks.ef.r===.25&&ov.ret.by===2050;
+    return JSON.stringify({ok,why:'ef: '+cf.line+' ('+cf.r+'), retirement '+s.ret.by})`);
+  await check('p3-fix1 (5, 6, 9): setup names its cover gaps; the review toast says when the next one is due; Still right writes a checked source', `${S}
+    state.sample=false; state.onboard=null; obOpen('jret'); await new Promise(r=>setTimeout(r,80)); const k=(document.querySelector('.j2-knows')||{}).textContent||'';
+    const okK=/4 cover gaps to close first: medical, .+’s medical and life cover for you and Spouse/.test(k);
+    state=sample(); state.review={on:true}; const t=fx1RevToast(), okT=/^Review saved on this Mac\\. The next one is due in [A-Z][a-z]+( \\d{4})?; Roots will remind you\\.$/.test(t);
+    const h=state.holdings[2]; frxOk(h.id); const okC=h.src.how==='checked'&&!h.src.checked&&fresh(h).how==='checked'&&/^checked /.test(fresh(h).line)&&fresh(h).word==='fresh';
+    const o=Object.assign({},h,{src:{how:'typed',at:isoOf(Date.now()),checked:true}}), okO=fresh(o).how==='checked'&&/^checked /.test(frxText(o));
+    return JSON.stringify({ok:okK&&okT&&okC&&okO,why:k.replace(/\\s+/g,' ').match(/\\d cover gaps[^A-Z]*/)+' · '+t})`);
+  await check('p3-fix1 (8): isStale(), the Investments chip and the freshness strip on Home and Investments count the same old figures with fresh()', `${S}
+    const H=state.holdings, d=n=>Date.now()-n*864e5; const ap=H.find(h=>h.cls==='realestate'); ap.asOf=d(340); ap.src={how:'typed',at:isoOf(d(340))};
+    const nd=H.find(h=>h.cls==='gold'); delete nd.asOf; delete nd.src;
+    const n=state.holdings.filter(isStale).length, strip=frxAll().filter(x=>x.f.word==='old').length;
+    tab='dash'; render(); const st=freshStrip(), home=document.querySelector('#main .frx-strip'), hs=home?home.textContent:'';
+    tab='data'; sub.data='assets'; frxOpen=null; render(); const chip=[...document.querySelectorAll('.own-attn .mn-chip')].map(b=>b.textContent).find(t=>/old value/.test(t))||'', inv=document.querySelector('.frx-strip').textContent;
+    const ok=n===strip&&n===3&&st.includes(n+' figures need')&&hs.includes(n+' figures need')&&chip===n+' old values'&&inv.includes(n+' need a look');
+    return JSON.stringify({ok,why:'isStale '+n+', strip '+strip+' · chip '+chip})`);
+  { const NAV = JSON.stringify(fs.readFileSync(path.join(__dirname, 'fixtures', 'NAVAll-sample.txt'), 'utf8'));
+  await check('p3-fix1 (7): a fall in the price file opens the calm Home card through b3NoteFall; a small move does not; undo takes it away', `${S}
+    const f=state.holdings.find(h=>h.name==='Index fund SIPs'), v0=f.value; Object.assign(f,{isin:'INF000X01AA1',qty:Math.round(v0*.7/62.2222)});
+    prc=null; await prcLoad(new File([${NAV}],'NAVAll.txt')); prcApply(); const F=b3Seen();
+    tab='dash'; render(); const card=!!document.querySelector('.b3-card')&&/the price file of/.test(document.querySelector('.b3-card').textContent);
+    const okF=!!F&&F.src==='prices'&&F.ids.includes(f.id)&&Math.abs(F.p+30)<1&&card;
+    prcUndo(); const gone=!b3Seen()&&f.value===v0;
+    state=sample(); const g=state.holdings.find(h=>h.name==='Index fund SIPs'); Object.assign(g,{isin:'INF000X01AA1',qty:Math.round(g.value*.95/62.2222)}); prc=null; await prcLoad(new File([${NAV}],'NAVAll.txt')); prcApply(); const small=!b3Seen(); prc=null;
+    return JSON.stringify({ok:okF&&gone&&small,why:'fall '+(F&&F.p)+'% from '+(F&&F.src)+', card '+card+', undo '+gone+', 5% '+small})`);
+  }
+  await check('p3-fix1 (12a): gold jewellery is not retirement money (pool, engine, pot split); gold bonds are; net worth and the mix keep them as before', `${S}
+    const jw=state.holdings.find(h=>h.name==='Gold jewellery'), sgb=state.holdings.find(h=>h.gtype==='sgb'), p0=needs().proj, net0=totals().net;
+    const inPool=id=>retirePool().parts.some(x=>x.h.id===id), a=[!inPool(jw.id),inPool(sgb.id),!retCounts(jw).on,retCounts(sgb).on];
+    jw.value+=5e5; const pJ=needs().proj, nJ=totals().net; jw.value-=5e5; sgb.value+=5e5; const pS=needs().proj; sgb.value-=5e5;
+    const sp=suggestPots(), r=withScenario(c=>{for(const x of sp){const g=c.goals.find(g=>g.id===x.g); g.pot={from:x.from,pri:x.pri,latest:null}}},()=>{const p1=needs().proj; const j=state.holdings.find(h=>h.name==='Gold jewellery'); j.value+=5e5; const p2=needs().proj; return [p1,p2,retirePool().total]});
+    const ok=a.every(Boolean)&&pJ===p0&&nJ===net0+5e5&&pS>p0&&r[0]===r[1]&&r[2]===42.5e5&&net0===9e6&&Math.round(mixNow().right*100)===66;
+    return JSON.stringify({ok,why:'likely '+fmt(p0)+' (jewellery +₹5 L: '+fmt(pJ)+', gold bonds +₹5 L: '+fmt(pS)+'), pots pool '+fmt(r[2])+', net worth '+fmt(net0)})`);
+  await check('p3-fix1 (12b): money lent counts only with a year to get it back; after retirement it counts from that year; the form asks; Ask, the how panel, What Roots assumes and Your plan say the same', `${S}
+    const l=state.holdings.find(h=>h.cls==='lent'), n0=needs(), retY=YEAR+n0.yrs, at=m=>simulate({months:m,skipRE:true}).nom[m], m0=at((retY+6-YEAR)*12), mB0=at((retY+4-YEAR)*12), inPool=()=>retirePool().parts.some(x=>x.h.id===l.id);
+    const none=[l.backBy===null,!inPool(),!retCounts(l).on]; delete l.backBy; const old=!retCounts(l).on&&needs().proj===n0.proj;
+    l.backBy=YEAR+2; const soon=[inPool(),retCounts(l).from===0], pSoon=needs().proj;
+    l.backBy=retY+5; const late=[!inPool(),retCounts(l).from===(retY+5-YEAR)*12], pLate=needs().proj, mLate=at((retY+6-YEAR)*12), mBefore=at((retY+4-YEAR)*12); l.backBy=null;
+    editing={list:'holdings',id:l.id}; render(); const el=document.querySelector('[data-bind="holdings:'+l.id+':backBy"]'), q=/Do you expect it back by a set year\\?/.test(document.getElementById('sheet').textContent);
+    el.value=String(YEAR+3); el.dispatchEvent(new Event('change',{bubbles:true})); const saved=l.backBy===YEAR+3; el.value=''; el.dispatchEvent(new Event('change',{bubbles:true})); const cleared=l.backBy==null; editing=null; render();
+    const ctx=askContext(), D=h4Data('ret.likely'), A=assumptions().find(x=>x.key==='retMoney'); tab='needs'; sub.needs='plan'; render(); const yp=document.querySelector('.yp-fine').textContent;
+    const say=ctx.includes('Loan to a cousin, '+fmt(2e5)+' (no year set for getting it back)')&&ctx.includes('Gold jewellery, '+fmt(5e5)+' (jewellery is not for spending)')&&D.in.some(r=>r[0]==='Not counted'&&r[2]===fmt(7e5))&&!!A&&/money lent with no year set/.test(yp);
+    const ok=none.every(Boolean)&&old&&soon.every(Boolean)&&pSoon>n0.proj&&late.every(Boolean)&&pLate===n0.proj&&mBefore===mB0&&mLate>m0&&q&&saved&&cleared&&say;
+    return JSON.stringify({ok,why:'no year '+fmt(n0.proj)+', back by '+(YEAR+2)+' '+fmt(pSoon)+', back by '+(retY+5)+': at retirement '+fmt(pLate)+', in '+(retY+6)+' '+fmt(mLate)+' vs '+fmt(m0)+' · form '+[q,saved,cleared].join('/')+' · say '+say})`);
+  await check('p3-fix1 (10): Home shows one net worth figure: the big number, the chart’s Today and the tile agree, also after the count-up', `${S}
+    const ids=state.holdings.filter(h=>(mixOf(h).equity||0)>0).map(h=>h.id); for(const h of state.holdings){const w=mixOf(h).equity||0; if(w>0) h.value=Math.round(h.value*(1-.3*w))}
+    lastNum['hero-']=7936100.3; tab='dash'; render(); await new Promise(r=>setTimeout(r,1100));
+    const big=(document.querySelector('.nw-v .tick')||{}).textContent, today=[...document.querySelectorAll('svg text')].map(t=>t.textContent).find(t=>/^Today /.test(t))||'', tile=(document.querySelector('.nw-n.nw-t')||{}).textContent;
+    const f=fmt(totals().net), ok=big===f&&today==='Today '+f&&tile===f&&fmt(7935000+1e-6)===fmt(7935000-1e-6)&&fmt(7935000)===fmt(7934999.9999999);
+    return JSON.stringify({ok,why:[big,today,tile].join(' | ')})`);
 
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));

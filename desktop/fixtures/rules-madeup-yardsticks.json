@@ -1,0 +1,10 @@
+{"roots":"india-rules","version":1,"made":"2026-12-15","note":"Made-up yardsticks for tests. Not real returns.",
+ "rules":[
+  {"key":"yard.top50","value":12.0,"from":"2026-04-01","status":"in force","source":"Made-up test file: not real returns","checked":"2026-12-15"},
+  {"key":"yard.top50","value":11.5,"from":"2026-10-01","status":"in force","source":"Made-up test file: not real returns","checked":"2026-12-15"},
+  {"key":"yard.fund.flexicap","value":13.2,"from":"2026-10-01","status":"in force","source":"Made-up test file: not real returns","checked":"2026-12-15"},
+  {"key":"yard.abroad","value":-4.5,"from":"2026-10-01","status":"in force","source":"Made-up test file: not real returns","checked":"2026-12-15"},
+  {"key":"yard.mid","value":"about twelve","from":"2026-10-01","status":"in force","source":"Made-up test file","checked":"2026-12-15"},
+  {"key":"yard.small","value":150,"from":"2026-10-01","status":"in force","source":"Made-up test file","checked":"2026-12-15"},
+  {"key":"yard.nothing","value":10,"from":"2026-10-01","status":"in force","source":"Made-up test file","checked":"2026-12-15"}
+ ]}
