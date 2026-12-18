@@ -5504,6 +5504,56 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 /* Person pills: full first names at desktop widths */
 @media (min-width:600px){.scope .sh-nm{max-width:16em}}
 /* p3-lead-ui css end */
+/* p3-tax css */
+/* Build plan 3, Wave 3, area tax: Income & spending › Tax (X2-A) and Investments › Gains (X3-A, L4-A). Scoped to tx- classes. */
+.tx-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 14px;margin:0 0 12px}.tx-head .tx-sp{flex:1}.tx-head .hint{margin:0}
+.tx-h{font-size:17px;margin:0 0 2px}
+.tx-card h2{display:flex;align-items:center;gap:8px}
+.tx-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--wash);color:var(--text);font-size:12px;font-weight:700;flex:0 0 22px}
+.tx-lede{margin:0 0 12px}
+.tx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:16px;align-items:start}
+.tx-sal,.tx-reg,.tx-sp1{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface2);min-width:0}
+.tx-who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 8px}.tx-who b{font-size:15px}
+.tx-fg{display:grid;grid-template-columns:1fr}
+.tx-f{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 12px;align-items:center;padding:6px 0;border-top:1px solid var(--border);margin:0;min-height:56px}
+.tx-fg>.tx-f:first-child{border-top:0}
+.tx-fl{font-size:13.5px;color:var(--text)}.tx-fl small{display:block;font-size:12px;color:var(--text2)}
+.tx-f input,.tx-f select{min-height:32px;margin:0}.tx-f input{text-align:right;font-variant-numeric:tabular-nums}
+.tx-ro b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;padding-right:9px}
+.tx-ck{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:13px}.tx-ck .ic{flex:0 0 18px;width:18px;height:18px;margin-top:1px}
+.tx-ok .ic{color:var(--tl-green)}.tx-off .ic{color:var(--tl-amber)}.tx-est .ic{color:var(--text2)}
+.tx-t{font-size:13.5px}.tx-t td.nm b{font-weight:600}.tx-t td.nm>span{display:block;font-size:12px;color:var(--text3);margin-top:1px}
+.tx-t td.r span,.tx-t td.r small{display:block;font-size:11.5px;color:var(--text3);font-weight:400}
+.tx-t .tx-sum td{border-top:1.5px solid var(--axis)}
+.tx-nc{color:var(--text3);font-size:12.5px;white-space:nowrap}
+.tx-v{display:flex;gap:8px;align-items:center;margin:10px 0 4px;font-size:14px}.tx-v .ic{flex:0 0 18px;color:var(--text2)}
+.tx-what{margin:0;font-size:13.5px;color:var(--text2)}
+.tx-fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0 6px}
+.tx-fi{border:1px solid var(--border);border-radius:12px;padding:10px 12px}.tx-fi .l{display:block;font-size:12px;color:var(--text2)}.tx-fi b{font-size:18px;font-variant-numeric:tabular-nums}.tx-fi .hint{display:block}
+.tx-foot{margin:12px 0 0}.tx-nc-c{margin-top:14px}
+.tx-chk{margin-left:4px}
+.tx-bar{display:flex;height:10px;border-radius:5px;background:var(--wash);overflow:hidden;margin:8px 0 6px}
+.tx-bar span{height:100%;display:block}.tx-bar .tx-bu,.tx-lg i.tx-bu{background:var(--s6)}.tx-bar .tx-bs,.tx-lg i.tx-bs{background:var(--s3)}.tx-lg i.tx-bl{background:var(--wash);box-shadow:inset 0 0 0 1px var(--axis)}
+.tx-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--text2)}.tx-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tx-big{font-size:14px;color:var(--text2)}.tx-big b{font-size:22px;color:var(--text);font-variant-numeric:tabular-nums;margin-right:4px}
+.tx-fact{font-size:13px;margin:8px 0 0}
+.tx-card h3.tx-bk{font-size:17px;margin:0 0 4px;text-transform:none;letter-spacing:0;color:var(--text)}
+.tx-sp1 p{margin:0 0 6px;font-size:13.5px}
+.tx-kv{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,.9fr);gap:10px;margin:10px 0 0}.tx-kv>div{min-width:0}.tx-kv .l{display:block;font-size:12px;color:var(--text2)}.tx-kv b{display:block;font-variant-numeric:tabular-nums;white-space:nowrap}.tx-kv span:not(.l){font-size:12px;color:var(--text2)}
+.tx-tog{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface2);font-size:13px}
+.tx-catch{margin:12px 0 0;padding-left:20px;font-size:13px}.tx-catch li{margin:4px 0}
+.tx-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 6px}.tx-bb{display:inline-flex;gap:6px;align-items:center}.tx-acts>.hint{flex:1 1 260px}
+.tx-done{display:flex;gap:6px;align-items:flex-start;font-size:13px;margin:8px 0 0}.tx-done .ic{color:var(--tl-green);flex:0 0 18px}
+.tx-lr{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--border)}.tx-lr>div{flex:1;min-width:0}.tx-lr>div b{display:block}.tx-lr>div span{font-size:12.5px;color:var(--text2)}.tx-lr>b.r{font-variant-numeric:tabular-nums}
+.tx-lf{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px 12px;align-items:end;padding:10px 0;border-top:1px solid var(--border)}.tx-lf label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--text2)}.tx-lfb{display:flex;gap:6px}
+.tx-rules{margin:8px 0;padding-left:18px;font-size:13px}
+.tx-x{font-size:13px;padding:0 4px;vertical-align:middle}.tx-x .ic{width:14px;height:14px}
+.tx-mtr{margin-bottom:16px}.tx-mtr>.card{margin-bottom:0}
+.tx-skip{margin:8px 0 0}
+@media (max-width:560px){.tx-f{grid-template-columns:minmax(0,1fr) 128px}.tx-kv{grid-template-columns:1fr}}
+@media print{body.tx-print #nav,body.tx-print .subnav,body.tx-print .noprint,body.tx-print .hd-seg,body.tx-print .tx-acts,body.tx-print .pg-q{display:none!important}body.tx-print .yp-tw{overflow:visible}}
+.tx-nw{white-space:nowrap}
+/* p3-tax css end */
 </style>
 </head>
 <body>
@@ -17301,6 +17351,450 @@ document.addEventListener('change',e=>{const i=e.target; if(i&&i.type==='date') 
 {const r0=render; render=function(){const v=r0.apply(this,arguments); try{ufOb(); ufDates()}catch(e){console.error(e)} return v}}
 if(typeof OB_KINDS!=='undefined'){const s=OB_KINDS.find(z=>z[0]==='other'); if(s&&s[3]==='Chit fund, crypto, RSUs…') s[3]='Chit fund, crypto, RSUs and more'}
 /* p3-ui-forms js end */
+
+/* p3-tax js start */
+/* Build plan 3, Wave 3, area tax. X2-A: Income & spending › Tax, old or new regime for each earner (the salary question laid out
+   like a salary slip, then every line of the working side by side). X3-A + L4-A: Investments › Gains, one financial year at a time:
+   this year's step (book the gains that fit each person's tax-free room: take out and put back), a room meter per person, what was
+   taken out this year, the gains still in the units held, losses with a verdict, and "For your CA…" (a statement to print and a
+   long-term gains file). The step also joins the review's to-do list (J6), last, and is judged from the next statement.
+   Every value comes from rule() (Settings › India rules). As of FY 2026-27 · to check with a CA. Roots does the sums; it files nothing.
+   Owner functions (one per figure; every screen calls these):
+     txIn(id)          one earner's salary parts: what the family typed (state.taxIn[id]) and what Roots knows (PF, NPS, loan, premiums)
+     txRegime(id,more) tax under the old and the new regime for one earner, line by line, the lower one, and what would change it
+     txFamily()        txRegime for every salaried earner, added up
+     txLots(h)         one equity fund or share holding, unit by unit: what is held (oldest first) and what was taken out
+     txGains(fy)       per person: gains taken out in the year, the tax-free room used and left, the tax, the gains still in the units
+     txStep()          this year's step per person (L4-A): the units that fill the room, what to take out and put back, tax saved later
+     txLosses(fy)      per person: losses held, booked this year and carried from past returns, with this year's verdict
+     txCaRows(fy)      the rows of the long-term gains file for the CA
+     txReviewStep()    the review's to-do line for this year's step, or null
+   State (all optional, read through ||, never break an older file): state.taxIn = {memberId: {gross, erPf, erNps, basic, hra, rent,
+   health, parents, more123, regime}}, state.taxLoss = [{id, who, fy, st, lt}], state.taxStep = {fy: {memberId: {k:'done'|'skip', at}}}.
+   Nothing here runs at load but constants, two SH_SUBS entries and the wrappers; no later const is read at load. */
+const TX_EQ=new Set(['eqmf','stocks']);           /* equity funds and shares held directly: the ₹1.25 L room applies (first build: equity only) */
+const TX_FLOOR=10000;                              /* L4-A: the step shows only when the room left is over this (owner to confirm the floor) */
+const TX_CESS_GUESS=4;                             /* used only while India rules has no value for the cess: always shown with a "check" chip */
+let txFYSel=null, txOpen=null, txLossAdd=null;
+const txFYNow=()=>NOW.getMonth()>=3?YEAR:YEAR-1;
+const txFYName=y=>`FY ${y}-${String((y+1)%100).padStart(2,'0')}`;
+const txSpan=fy=>[dayMs(`${fy}-04-01`),dayMs(`${fy+1}-03-31`)+864e5-1];
+const txChk=t=>`<span class="hd-chk tx-chk" title="Not checked against the Act yet: to check with a CA">${esc(t||'check')}</span>`;
+const txAsOf=()=>`As of ${rlFY()} · to check with a CA`;
+const txNm=id=>member(id)?esc(flFirst(member(id).name)):'Shared';
+const txPoss=id=>member(id)?(ckYou(member(id).name)?'your':esc(flFirst(member(id).name))+'’s'):'the';
+const txMon=t=>new Date(t).toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+/* "Apr–Dec 2018", "2019", "Jan 2024 – 17 Dec 2025" */
+function txPeriod(a,b){const A=new Date(dayMs(a)), B=new Date(dayMs(b===undefined?a:b)), m=d=>d.toLocaleDateString('en-IN',{month:'short'});
+  if(A.getFullYear()===B.getFullYear()&&A.getMonth()===B.getMonth()) return txMon(A);
+  if(A.getFullYear()===B.getFullYear()) return A.getMonth()===0&&B.getMonth()===11?String(A.getFullYear()):`${m(A)}–${m(B)} ${A.getFullYear()}`;
+  return `${txMon(A)} – ${txMon(B)}`}
+/* held more than 12 months on date t */
+function txLong(d,t){const a=new Date(dayMs(d)); a.setFullYear(a.getFullYear()+1); return (t==null?Date.now():t)>a.getTime()}
+/* the rules in use (today): every value from rule() */
+function txR(at){
+  const g=k=>rule(k,at), c=g('tax.cess'), sd=g('tax.stdded')||{};
+  return {newS:g('tax.new.slabs')||[],newRb:g('tax.new.rebate')||null,old:g('tax.old.slabs')||{},oldRb:g('tax.old.rebate'),sd:{old:+sd.old||0,new:+sd.new||0},sur:g('tax.surcharge')||[],
+    cess:typeof c==='number'&&isFinite(c)?c:TX_CESS_GUESS,cessOk:typeof c==='number'&&isFinite(c),c123:+g('ded.123')||0,npsOwn:+g('ded.npsOwn')||0,npsEr:g('ded.npsEmployer')||{},
+    h126:g('ded.126')||{},homeInt:+g('ded.homeInt')||0,ltRate:+g('ltcg.rate')||0,ltLim:+g('ltcg.limit')||0,stRate:+g('stcg.rate')||0};
+}
+function txSlab(ti,S){let t=0,lo=0; for(const [hi,r] of S||[]){const top=hi==null?Infinity:hi; if(ti>lo) t+=(Math.min(ti,top)-lo)*r/100; lo=top; if(ti<=top) break} return t}
+function txTop(ti,S){let r=0,lo=0; for(const [hi,x] of S||[]){const top=hi==null?Infinity:hi; if(ti>lo) r=x; lo=top; if(ti<=top) break} return r}
+/* old-regime slabs for an age: the nil band grows at 60 and at 80 (rules row tax.old.slabs) */
+function txOldSlabs(R,ag){const O=R.old||{}, base=O.under60||[], nil=ag>=80?O.nil80:ag>=60?O.nil60:null; if(!nil) return base;
+  const out=[[nil,0]]; for(const [hi,r] of base){if(+r===0||(hi!=null&&hi<=nil)) continue; out.push([hi,r])} return out}
+/* tax on a taxable income: slabs, rebate (and the new regime's marginal relief just above it), surcharge, cess */
+function txTaxOn(ti,reg,ag,R){
+  R=R||txR(); ti=Math.max(0,ti||0); const S=reg==='new'?R.newS:txOldSlabs(R,ag), slab=txSlab(ti,S);
+  const rb=reg==='new'?R.newRb:(R.oldRb&&typeof R.oldRb==='object'?R.oldRb:null); let rebate=0, relief=0;
+  if(rb&&rb.upto&&ti<=rb.upto) rebate=Math.min(slab,+rb.amt||0);
+  else if(reg==='new'&&rb&&rb.upto&&slab>ti-rb.upto) relief=slab-(ti-rb.upto);
+  const base=Math.max(0,slab-rebate-relief); let sp=0; for(const [lo,p] of R.sur||[]) if(ti>lo) sp=p; if(reg==='new') sp=Math.min(sp,25);
+  const sur=base*sp/100, cess=(base+sur)*R.cess/100;
+  return {ti,slab:Math.round(slab),rebate:Math.round(rebate),relief:Math.round(relief),sur:Math.round(sur),surPct:sp,cess:Math.round(cess),before:Math.round(base+sur),total:Math.round(base+sur+cess),top:txTop(ti,S)};
+}
+/* the next 12 months of a loan: interest and principal */
+function txLoan12(l){let b=+l.balance||0, int=0, prin=0; const r=(+l.rate||0)/1200, e=+l.emi||0; for(let i=0;i<12&&b>0;i++){const it=b*r, p=Math.max(0,Math.min(b,e-it)); int+=it; prin+=p; b-=p} return {int,prin}}
+/* who pays the premiums of a shared policy: the person setup calls "self", else the first earner */
+function txPayer(){const a=adults(); return ((a.find(m=>m.rel==='self'&&m.income>0)||a.find(m=>m.income>0)||a[0])||{}).id||''}
+const txEarner=m=>!!m&&working(m)&&!isDep(m);
+const txSalaried=m=>txEarner(m)&&(!m.job||m.job==='salaried'||m.job==='govt');
+
+/* ---- txIn(id): one earner's salary parts ---- */
+function txIn(id){
+  const m=member(id); if(!m) return null; const t=(state.taxIn&&state.taxIn[id]&&typeof state.taxIn[id]==='object')?state.taxIn[id]:{}, num=v=>isFinite(+v)&&+v>0?+v:0;
+  const yr=cs=>state.holdings.filter(h=>cs.includes(h.cls)||(h.cls==='post'&&cs.includes(h.ptype))).reduce((s,h)=>s+(+h.monthly||0)*12*portion(h,id),0);
+  const ownPf=yr(['epf']), ownNps=yr(['nps']), ppf=yr(['ppf','ssy']);
+  const payer=txPayer(), P=state.policies.filter(p=>p&&!p.employer&&+p.premium>0);
+  const life=P.filter(p=>(p.type==='term'||p.type==='endow')&&p.owner===id).reduce((s,p)=>s+(+p.premium||0),0);
+  let health=0, parents=0; for(const p of P.filter(p=>p.type==='health')){const o=member(p.owner);
+    if(p.owner===id&&o&&o.rel!=='parent') health+=+p.premium; else if(!o&&id===payer) health+=+p.premium; else if(o&&o.rel==='parent'&&id===payer) parents+=+p.premium; else if(o&&o.rel==='child'&&id===payer) health+=+p.premium}
+  let int=0, prin=0; for(const l of state.loans.filter(l=>l.type==='home'&&+l.balance>0)){const w=portion(l,id); if(!(w>0)) continue; const y=txLoan12(l); int+=y.int*w; prin+=y.prin*w}
+  int=Math.round(int/1000)*1000; prin=Math.round(prin/1000)*1000; /* rounded, as on the bank's certificate the family types later */
+  const par=state.members.filter(x=>x.rel==='parent'), parSenior=par.some(x=>age(x)>=60);
+  const has=k=>t[k]!==undefined&&t[k]!==null&&t[k]!=='';
+  return {m,id,t,typed:num(t.gross)>0,gross:num(t.gross)||null,erPf:num(t.erPf),erNps:num(t.erNps),basic:num(t.basic),hra:num(t.hra),rent:num(t.rent),more123:num(t.more123),
+    ownPf,ownNps,ppf,life,int:Math.round(int),prin:Math.round(prin),health:has('health')?num(t.health):health,healthAuto:health,parents:has('parents')?num(t.parents):parents,parentsAuto:parents,
+    hasPar:par.length>0,parSenior,govt:m.job==='govt',age:age(m),takeHome:+m.income||0,regime:t.regime==='old'?'old':'new'};
+}
+/* salary before tax worked back from the take-home pay (new regime, the default): take-home = salary − own PF − own NPS − tax */
+function txWorkBack(I,R){
+  const th=I.takeHome; if(!(th>0)) return 0; R=R||txR(); let lo=th, hi=th*2+5e5;
+  const f=g=>g-I.ownPf-I.ownNps-txTaxOn(Math.max(0,g-R.sd.new),'new',I.age,R).total;
+  for(let i=0;i<60;i++){const g=(lo+hi)/2; if(f(g)<th) lo=g; else hi=g} return Math.round(hi/1000)*1000;
+}
+/* ---- txRegime(id, more): both regimes for one earner. more = other income added to both (e.g. interest) ---- */
+function txRegime(id,more){
+  const I=txIn(id); if(!I) return null; const R=txR(), est=I.gross?0:txWorkBack(I,R), gross=I.gross||est, extra=Math.max(0,+more||0);
+  const erY=I.erNps*12, bY=I.basic*12, pc=k=>+(I.govt?R.npsEr.govt:R.npsEr[k])||0;
+  const capN=bY?bY*pc('new')/100:erY, capO=bY?bY*pc('old')/100:erY, erN=Math.min(erY,capN), erO=Math.min(erY,capO);
+  const metro=state.city==='metro', hraEx=I.hra>0&&I.rent>0&&bY>0?Math.max(0,Math.min(I.hra,I.rent*12-.1*bY,(metro?.5:.4)*bY)):0;
+  const b1=Math.min(I.ownNps,R.npsOwn), pool=I.ownPf+I.ppf+I.life+I.prin+(I.ownNps-b1)+I.more123, d123=Math.min(pool,R.c123);
+  const hsLim=+(I.age>=60?R.h126.self60:R.h126.self)||0, hpLim=+(I.parSenior?R.h126.parents60:R.h126.parents)||0;
+  const hl=Math.min(I.int,R.homeInt), hs=Math.min(I.health,hsLim), hp=Math.min(I.parents,hpLim);
+  const dedO=R.sd.old+hraEx+d123+b1+hl+hs+hp, tiO=Math.max(0,gross+extra+erY-erO-dedO), tiN=Math.max(0,gross+extra+erY-erN-R.sd.new);
+  const O=txTaxOn(tiO,'old',I.age,R), N=txTaxOn(tiN,'new',I.age,R), lower=O.total<N.total?'old':N.total<O.total?'new':'same', diff=Math.abs(O.total-N.total);
+  /* what would have to change */
+  let need=null, short=null, open=[], fall=null;
+  if(lower!=='old'){let lo=0, hi=tiO; if(txTaxOn(0,'old',I.age,R).total<=N.total){for(let i=0;i<50;i++){const x=(lo+hi)/2; if(txTaxOn(tiO-x,'old',I.age,R).total<=N.total) hi=x; else lo=x} need=Math.ceil(hi/1000)*1000}
+    if(I.hasPar&&hp<hpLim) open.push({k:'parents',amt:hpLim-hp,t:`a health policy for ${I.parSenior?'a parent over 60':'your parents'}`});
+    if(hs<hsLim) open.push({k:'health',amt:hsLim-hs,t:`a health premium in ${txPoss(id)} name`});
+    if(d123<R.c123) open.push({k:'123',amt:R.c123-d123,t:'more under section 123 (earlier 80C)'});
+    if(b1<R.npsOwn) open.push({k:'1b',amt:R.npsOwn-b1,t:'more into your own NPS'});
+    open=open.filter(o=>o.amt>=1000);
+    if(open.length){const all=open.reduce((s,x)=>s+x.amt,0); short=txTaxOn(tiO-all,'old',I.age,R).before-N.before}}
+  else{let lo=0, hi=dedO; for(let i=0;i<50;i++){const x=(lo+hi)/2; if(txTaxOn(tiO+x,'old',I.age,R).total>=N.total) hi=x; else lo=x} fall=Math.ceil(hi/1000)*1000}
+  /* the take-home check (the regime the employer uses, new unless the family says old) */
+  const T=I.regime==='old'?O:N, model=gross-I.ownPf-I.ownNps-T.total, off=I.takeHome>0?model-I.takeHome:null, match=off!=null&&Math.abs(off)<=Math.max(25000,.03*I.takeHome);
+  const parts=[I.ownPf?`PF ${fmt(I.ownPf)}`:'',I.ppf?`PPF ${fmt(I.ppf)}`:'',I.life?`life premium ${fmt(I.life)}`:'',I.prin?`loan principal ${fmt(I.prin)}`:'',I.ownNps-b1>0?`NPS ${fmt(I.ownNps-b1)}`:'',I.more123?`more you typed ${fmt(I.more123)}`:''].filter(Boolean);
+  const L=[{t:'Salary before tax',o:gross,n:gross,pos:1}];
+  if(extra) L.push({t:'Other income',s:'interest and dividends Roots knows of',o:extra,n:extra,pos:1});
+  if(erY) L.push({t:I.govt?'Government’s NPS share':'Employer’s NPS share',s:`${fmt(erY)} added as salary, taken off again${bY?` up to ${pc('new')}% of basic pay`:''}`,o:erY-erO>0?erY-erO:'nil',n:erY-erN>0?erY-erN:'nil',pos:1});
+  L.push({t:'Standard deduction',s:'section 19',o:-R.sd.old,n:-R.sd.new});
+  if(I.hra>0) L.push({t:'Rent allowance (HRA)',s:I.rent>0?`rent ${fmt(I.rent)} a month${bY?'':' · type basic pay to work it out'}`:'no rent paid, so taxed in full',o:hraEx?-hraEx:0,n:'nc'});
+  if(pool>0) L.push({t:'Section 123',s:`earlier 80C · ${parts.join(', ')} · limit ${fmt(R.c123)}`,o:-d123,n:'nc'});
+  if(I.ownNps>0) L.push({t:ckYou(I.m.name)?'Your own NPS, extra':'Own NPS, extra',s:`earlier 80CCD(1B) · ${fmt(I.ownNps)}, limit ${fmt(R.npsOwn)}`,o:-b1,n:'nc'});
+  if(I.int>0) L.push({t:'Home-loan interest',s:`section 22 · ${txPoss(id)} share of the next 12 months · limit ${fmt(R.homeInt)}`,o:-hl,n:'nc'});
+  if(I.health>0) L.push({t:'Health premium',s:`section 126 · limit ${fmt(hsLim)}`,o:-hs,n:'nc'});
+  if(I.parents>0) L.push({t:'Parents’ health premium',s:`section 126 · limit ${fmt(hpLim)}`,o:-hp,n:'nc'});
+  return {I,id,gross,est,extra,old:O,new:N,lower,diff,need,open,short,fall,model,off,match,lines:L,cessOk:R.cessOk,cess:R.cess,ded:{std:R.sd,hraEx,d123,b1,hl,hs,hp,erO,erN}};
+}
+/* ---- txFamily(): every salaried earner ---- */
+function txFamily(){
+  if(!state) return null; const E=state.members.filter(txSalaried), X=E.map(m=>txRegime(m.id)).filter(Boolean), other=state.members.filter(m=>txEarner(m)&&!txSalaried(m));
+  const sum=k=>X.reduce((s,x)=>s+x[k].total,0);
+  return {X,other,newT:sum('new'),oldT:sum('old'),best:X.reduce((s,x)=>s+Math.min(x.old.total,x.new.total),0),est:X.some(x=>x.est>0),rent:state.incomes.some(i=>i.type==='rent'||i.type==='business')};
+}
+
+/* ---- txLots(h): an equity holding unit by unit, oldest first ---- */
+function txLots(h){
+  if(!h||!TX_EQ.has(h.cls)) return null; const now=Date.now(), tx=(state.txns||[]).filter(t=>t&&t.h===h.id&&isFinite(dayMs(t.d)));
+  const isIn=t=>t.kind==='buy'||t.kind==='sip'||(t.kind==='switch'&&+t.units>0), isOut=t=>t.kind==='sell'||(t.kind==='switch'&&+t.units<0);
+  const ins=tx.filter(isIn), outs=tx.filter(isOut); let lots=[], sold=[], approx=false, how='typed';
+  if(h.cls==='stocks'&&ins.length){
+    const D=inLotData(h); how='lots';
+    for(const g of D.G){for(const l of g.lots) if(l.left>1e-9) lots.push({d:isoOf(dayMs(l.t.d)),units:l.left,cost:l.cost,worth:l.worth,g:g.k}); for(const s of g.sold) sold.push({buy:isoOf(dayMs(s.buy.d)),sell:isoOf(dayMs(s.sell.d)),units:s.units,cost:s.cost,amt:s.amt,g:g.k})}
+    if(lots.some(l=>l.worth==null)){const c=lots.reduce((s,l)=>s+l.cost,0); for(const l of lots) l.worth=c>0?(h.value||0)*l.cost/c:0; approx=true}
+  } else if(ins.length&&ins.every(t=>+t.units>0)){
+    how='statement'; const L=ins.slice().sort((a,b)=>dayMs(a.d)-dayMs(b.d)).map(t=>({d:isoOf(dayMs(t.d)),left:+t.units,cost:+t.amt||0}));
+    for(const o of outs.slice().sort((a,b)=>dayMs(a.d)-dayMs(b.d))){let q=Math.abs(+o.units)||0; const px=(+o.amt||0)/(q||1);
+      for(const l of L){if(q<=1e-9) break; if(dayMs(l.d)>dayMs(o.d)||l.left<=1e-9) continue; const u=Math.min(l.left,q), c=l.cost*u/l.left; sold.push({buy:l.d,sell:isoOf(dayMs(o.d)),units:u,cost:c,amt:u*px,sw:o.kind==='switch'}); l.cost-=c; l.left-=u; q-=u}}
+    const left=L.filter(l=>l.left>1e-9), U=left.reduce((s,l)=>s+l.left,0), px=U>0?(h.value||0)/U:0;
+    lots=left.map(l=>({d:l.d,units:l.left,cost:l.cost,worth:l.left*px})); if(+h.qty>0&&U>0&&Math.abs(+h.qty-U)/U>.02) approx=true;
+  } else {
+    const f=holdFlows(h); if(!f) return {h,lots:[],sold:[],approx:true,how:'none',who:firstHolder(h)};
+    const fl=f.flows.filter(x=>x.amt<0).map(x=>({d:isoOf(dayMs(x.d)),amt:-x.amt})), r=xirr([...f.flows,{d:now,amt:h.value||0}]);
+    const w=fl.map(x=>x.amt*(r!=null&&isFinite(r)?Math.pow(1+r,(now-dayMs(x.d))/(365*864e5)):1)), W=w.reduce((s,v)=>s+v,0)||1;
+    lots=fl.map((x,i)=>({d:x.d,units:null,cost:x.amt,worth:(h.value||0)*w[i]/W})); approx=true; how=tx.length?'amounts':'typed';
+  }
+  for(const l of lots){l.lt=txLong(l.d,now); l.gain=l.worth-l.cost}
+  lots.sort((a,b)=>dayMs(a.d)-dayMs(b.d));
+  return {h,lots,sold,approx,how,who:firstHolder(h)};
+}
+/* goals whose pot uses this holding */
+function txPots(h){return state.goals.filter(g=>potFrom(g).some(x=>x.h.id===h.id)||g.goal===h.id||h.goal===g.id)}
+
+/* ---- txGains(fy): X3-A, per person ---- */
+function txGains(fy){
+  if(!state) return null; fy=fy==null?txFYNow():fy; const [t0,t1]=txSpan(fy), now=Date.now(), cur=fy===txFYNow(), at=isoOf(Math.min(now,t1)), R=txR(at);
+  const H=state.holdings.filter(h=>TX_EQ.has(h.cls)&&(h.value>0||(state.txns||[]).some(t=>t&&t.h===h.id))), P={};
+  const per=id=>P[id]=P[id]||{id,taken:[],held:[],ltG:0,stG:0,ltL:0,stL:0,ltHeld:0,stHeld:0,ltLossHeld:0,stLossHeld:0,approx:false,worth:0};
+  for(const h of H){const X=txLots(h); if(!X) continue; const p=per(X.who||'');
+    for(const s of X.sold){const ts=dayMs(s.sell); if(ts<t0||ts>t1) continue; const lt=txLong(s.buy,ts), g=s.amt-s.cost; p.taken.push({h,lt,buy:s.buy,sell:s.sell,cost:s.cost,amt:s.amt,gain:g,units:s.units,sw:!!s.sw});
+      if(lt){if(g>=0) p.ltG+=g; else p.ltL-=g} else {if(g>=0) p.stG+=g; else p.stL-=g}}
+    if(cur){let lt=0,st=0,ltl=0,stl=0; for(const l of X.lots){if(l.gain>=0){if(l.lt) lt+=l.gain; else st+=l.gain} else {if(l.lt) ltl-=l.gain; else stl-=l.gain}}
+      if(X.lots.length){p.held.push({h,X,lt,st,ltl,stl,worth:X.lots.reduce((s,l)=>s+l.worth,0),cost:X.lots.reduce((s,l)=>s+l.cost,0)}); p.ltHeld+=lt; p.stHeld+=st; p.ltLossHeld+=ltl; p.stLossHeld+=stl; p.worth+=h.value||0; if(X.approx) p.approx=true}}
+  }
+  const lim=R.ltLim;
+  for(const p of Object.values(P)){let st=p.stG-p.stL, lt=p.ltG-p.ltL; if(st<0){lt+=st; st=0}
+    p.stNet=st; p.ltNet=lt; p.used=Math.min(lim,Math.max(0,lt)); p.left=Math.max(0,lim-p.used); p.taxLt=Math.max(0,lt-lim)*R.ltRate/100; p.taxSt=st*R.stRate/100; p.tax=p.taxLt+p.taxSt; p.carry=Math.max(0,-lt);
+    /* one row per holding, date and kind (instalments grouped) */
+    const g={}; for(const x of p.taken){const k=x.h.id+'|'+x.sell+'|'+(x.lt?1:0)+'|'+(x.sw?1:0); const r=g[k]=g[k]||{h:x.h,sell:x.sell,lt:x.lt,sw:x.sw,cost:0,amt:0,gain:0,n:0,b0:x.buy,b1:x.buy}; r.cost+=x.cost; r.amt+=x.amt; r.gain+=x.gain; r.n++; if(x.buy<r.b0) r.b0=x.buy; if(x.buy>r.b1) r.b1=x.buy}
+    p.rows=Object.values(g).sort((a,b)=>a.sell<b.sell?-1:a.sell>b.sell?1:(b.lt?1:0)-(a.lt?1:0));
+    for(const r of p.rows) r.tax=r.lt?null:Math.max(0,r.gain)*R.stRate/100}
+  const ord=[...state.members.filter(m=>!isDep(m)).map(m=>m.id),...state.members.filter(m=>isDep(m)).map(m=>m.id),''];
+  const people=Object.values(P).sort((a,b)=>ord.indexOf(a.id)-ord.indexOf(b.id));
+  const sum=k=>people.reduce((s,p)=>s+(p[k]||0),0);
+  return {fy,cur,t0,t1,at,R,lim,ltRate:R.ltRate,stRate:R.stRate,people,H,tx:(state.txns||[]).some(t=>t&&H.some(h=>h.id===t.h)),ltTaken:sum('ltG')-sum('ltL'),stTaken:sum('stG')-sum('stL'),tax:sum('tax'),left:sum('left')};
+}
+/* ---- txStep(): L4-A, this year's step per person ---- */
+function txStep(){
+  const G=txGains(); if(!G) return null; const marks=((state.taxStep||{})[G.fy])||{}, out=[];
+  for(const p of G.people){const mk=marks[p.id]||null, r={id:p.id,left:p.left,used:p.used,items:[],book:0,out:0,cost:0,mark:mk&&mk.k?mk.k:null,markAt:mk&&mk.at,why:null,approx:false,near:[]};
+    out.push(r); if(!member(p.id)){r.why='who'; continue} if(p.left<=TX_FLOOR){r.why=p.used>0?'full':'none'; continue}
+    let room=p.left; const hs=p.held.slice().sort((a,b)=>(a.h.cls==='eqmf'?0:1)-(b.h.cls==='eqmf'?0:1)||(dayMs((a.X.lots[0]||{}).d)||0)-(dayMs((b.X.lots[0]||{}).d)||0));
+    for(const x of hs){if(room<=1) break; const pots=txPots(x.h), soon=pots.filter(g=>g.year-YEAR<3);
+      if(soon.length){r.near.push({h:x.h,g:soon[0]}); continue}
+      const groups={}; for(const l of x.X.lots){(groups[l.g||'']=groups[l.g||'']||[]).push(l)}
+      const it={h:x.h,from:null,to:null,out:0,cost:0,gain:0,units:0,approx:x.X.approx,how:x.X.how,regular:MF_CLS.has(x.h.cls)&&mfPlan(x.h)[0]==='regular',pots};
+      for(const L of Object.values(groups)){for(const l of L){if(room<=1||!l.lt) break; let f=1; if(l.gain>room) f=room/l.gain;
+        it.out+=l.worth*f; it.cost+=l.cost*f; it.gain+=l.gain*f; if(l.units) it.units+=l.units*f; it.from=it.from&&it.from<l.d?it.from:l.d; it.to=it.to&&it.to>l.d?it.to:l.d; room-=l.gain*f}}
+      if(it.gain>=1000){r.items.push(it); if(it.approx) r.approx=true}}
+    r.book=r.items.reduce((s,x)=>s+x.gain,0); r.out=r.items.reduce((s,x)=>s+x.out,0); r.cost=r.items.reduce((s,x)=>s+x.cost,0);
+    if(r.book<1000){r.why=r.near.length&&!p.held.some(x=>x.X.lots.some(l=>l.lt&&l.gain>0)&&!txPots(x.h).some(g=>g.year-YEAR<3))?'pot':'young'; r.items=[]; r.book=0}
+    r.leftAfter=Math.max(0,p.left-r.book); r.save=r.book*G.ltRate/100}
+  const live=out.filter(r=>r.book>0&&r.mark!=='skip');
+  return {fy:G.fy,G,people:out,live,book:live.reduce((s,r)=>s+r.book,0),save:live.reduce((s,r)=>s+r.save,0),left:live.reduce((s,r)=>s+r.left,0)};
+}
+/* ---- txLosses(fy): losses held, booked and carried, with this year's verdict ---- */
+function txLosses(fy){
+  const G=txGains(fy); if(!G) return null; const S=G.cur?txStep():null, carried=(Array.isArray(state.taxLoss)?state.taxLoss:[]).filter(x=>x&&typeof x==='object');
+  const ids=[...new Set([...G.people.map(p=>p.id),...carried.map(x=>x.who)])].filter(id=>member(id)||id==='');
+  const people=ids.map(id=>{const p=G.people.find(x=>x.id===id)||{ltLossHeld:0,stLossHeld:0,ltL:0,stL:0,stNet:0,ltNet:0,held:[]}, held=p.ltLossHeld+p.stLossHeld, booked=p.ltL+p.stL;
+    const list=p.held.filter(x=>x.ltl+x.stl>0).map(x=>({h:x.h,loss:x.ltl+x.stl,lt:x.ltl,st:x.stl})), car=carried.filter(x=>x.who===id);
+    const step=S&&S.people.find(r=>r.id===id), book=step&&step.mark!=='skip'?step.book:0; let v={k:'none',save:0};
+    if(held>0){if(p.stNet>0) v={k:'st',save:Math.min(held,p.stNet)*G.stRate/100,amt:Math.min(held,p.stNet)};
+      else{const over=p.ltNet+book-G.lim; v=over>0?{k:'lt',save:Math.min(p.ltLossHeld,over)*G.ltRate/100,amt:Math.min(p.ltLossHeld,over)}:{k:'free',save:0}}}
+    return {id,held,booked,list,car,carSt:car.reduce((s,x)=>s+(+x.st||0),0),carLt:car.reduce((s,x)=>s+(+x.lt||0),0),v}});
+  return {fy:G.fy,G,people,held:people.reduce((s,p)=>s+p.held,0),booked:people.reduce((s,p)=>s+p.booked,0),carried:carried.length};
+}
+/* ---- txCaRows(fy): the long-term gains file, one row per instalment taken out, shaped like the return's schedule (columns to check with a CA) ---- */
+function txCaRows(fy){
+  const G=txGains(fy); if(!G) return []; const dd=d=>{const t=new Date(dayMs(d)); return `${pad(t.getDate())}-${pad(t.getMonth()+1)}-${t.getFullYear()}`}, rows=[];
+  for(const p of G.people) for(const x of p.taken.filter(x=>x.lt)) rows.push({who:p.id,isin:x.h.isin||(x.h.imp&&x.h.imp.isin)||'',name:x.h.name||CLASSES[x.h.cls].label,units:x.units?+(+x.units).toFixed(3):'',out:dd(x.sell),amt:Math.round(x.amt),in:dd(x.buy),cost:Math.round(x.cost),fmv:dayMs(x.buy)<dayMs('2018-02-01')?'needed':'',gain:Math.round(x.gain)});
+  return rows;
+}
+/* ---- txReviewStep(): the review's to-do line (J6), last, after the protection steps ---- */
+function txReviewStep(){
+  try{const S=txStep(); const ps=S?S.live.filter(r=>r.mark!=='done'):[]; if(!ps.length) return null; const two=ps.length>1;
+    return {k:'tx-gains',t:`Book this year’s tax-free gains: ${ps.map(r=>`${flFirst(ownerName(r.id))} ${fmt(r.book)}`).join(', ')}`,
+      s:`Uses no new money; your protection steps come first. Room left ${fmt(ps.reduce((t,r)=>t+r.left,0))}${two?' for the '+(ps.length===2?'two':ps.length)+' of you':''} until 31 Mar ${S.fy+1}. ${txAsOf()}.`}}catch(e){console.error(e); return null}
+}
+function txJudge(it,A){
+  const since=A?(typeof A.at==='number'?A.at:Date.parse(A.at)||0):0, eq=new Set(state.holdings.filter(h=>TX_EQ.has(h.cls)).map(h=>h.id));
+  const outs=(state.txns||[]).filter(t=>t&&eq.has(t.h)&&(t.kind==='sell'||(t.kind==='switch'&&+t.units<0))), after=outs.filter(t=>dayMs(t.d)>=since);
+  const last=outs.map(t=>dayMs(t.d)).sort((a,b)=>b-a)[0], S=txStep(), left=S?S.live:[];
+  if(!left.length) return {auto:'done',sees:'This year’s tax-free room is used, going by your figures.'};
+  if(after.length) return {auto:'half',sees:`Your statements show units taken out on ${hdDay(isoOf(Math.max(...after.map(t=>dayMs(t.d)))))}; ${fmt(S.left)} of room is still left.`};
+  return {auto:'not',sees:`Your statements show no units taken out${last?' since '+hdDay(isoOf(last)):''}.`};
+}
+
+/* ---- X2-A: Income & spending › Tax ---- */
+function txIntro(){return `<p class="hint tx-lede">Roots knows your take-home pay. Tax is worked out on the salary before tax: take it from Form 16 or a salary slip.</p>`}
+function txField(id,k,label,sub,val,ph){return `<label class="tx-f"><span class="tx-fl">${label}${sub?`<small>${sub}</small>`:''}</span><input data-txin="${esc(id)}:${k}" inputmode="decimal" autocomplete="off" value="${typeof val==='string'?esc(val):val?grp(val):''}" placeholder="${esc(ph||'')}" aria-label="${esc(String(label).replace(/<[^>]+>/g,''))}"></label>`}
+function txKnown(label,sub,val){return `<div class="tx-f tx-ro"><span class="tx-fl">${label}${sub?`<small>${sub}</small>`:''}</span><b>${val}</b></div>`}
+function txSalCard(X){
+  const I=X.I, id=I.id, nm=txNm(id), you=ckYou(I.m.name), g=I.govt;
+  const head=`<div class="tx-who"><b>${nm}</b><span class="hint">${g?'government job · ':''}take-home ${fmt(I.takeHome)} a year</span></div>`;
+  const f=[txField(id,'gross','Salary before tax, a year','Form 16, “gross salary”',I.gross,X.est?'about '+grp(X.est):''),
+    txKnown(you?'Your PF share, a month':'Own PF share, a month','already in Roots',I.ownPf?fmt(I.ownPf/12):'None'),
+    txField(id,'erPf',g?'Government’s PF share, a month':'Employer’s PF share, a month','',I.erPf,'None'),
+    txKnown(you?'Your NPS share, a month':'Own NPS share, a month','already in Roots',I.ownNps?fmt(I.ownNps/12):'None'),
+    txField(id,'erNps',g?'Government’s NPS share, a month':'Employer’s NPS share, a month',g?'usually 14% of basic pay':'',I.erNps,'None'),
+    txField(id,'basic','Basic pay + DA, a month','needed for rent allowance and the NPS limit',I.basic,'optional'),
+    txField(id,'hra','Rent allowance (HRA), a year','',I.hra,'None'),
+    txField(id,'rent','Rent you pay, a month','',I.rent,I.int>0?'No rent':'None'),
+    txField(id,'health','Health premiums, a year',I.healthAuto?`${fmt(I.healthAuto)} from Insurance; type to change`:'for yourself, spouse, children',I.t.health!=null&&I.t.health!==''?(grp(I.health)||'0'):0,I.healthAuto?grp(I.healthAuto):'None'),
+    I.hasPar?txField(id,'parents','Parents’ health premium, a year',I.parentsAuto?`${fmt(I.parentsAuto)} from Insurance; type to change`:I.parSenior?'a parent is over 60':'',I.t.parents!=null&&I.t.parents!==''?(grp(I.parents)||'0'):0,I.parentsAuto?grp(I.parentsAuto):'None'):'',
+    txField(id,'more123','More under section 123, a year','ELSS, school fees, PPF not in Roots',I.more123,'None')].join('');
+  const T=I.regime==='old'?X.old:X.new, eq=`${fmt(X.gross)} − ${[I.ownPf?`PF ${fmt(I.ownPf)}`:'',I.ownNps?`NPS ${fmt(I.ownNps)}`:''].filter(Boolean).join(' − ')}${I.ownPf||I.ownNps?' − ':''}tax ${fmt(T.total)} = ${fmt(X.model)} take-home`;
+  const chk=!I.takeHome?'':X.est?`<p class="tx-ck tx-est">${ic('bulb')}<span>Roots worked this back from ${you?'your':'the'} take-home pay of ${fmt(I.takeHome)} (new regime, the default): about <b>${fmt(X.est)}</b>. Type the figure from Form 16 to be sure.</span></p>`
+    :X.match?`<p class="tx-ck tx-ok">${ic('okc')}<span><b>Matches.</b> ${eq}. Roots has ${fmt(I.takeHome)}.</span></p>`
+    :`<p class="tx-ck tx-off">${ic('alert')}<span><b>Does not match.</b> ${eq}; Roots has ${fmt(I.takeHome)}, ${fmt(Math.abs(X.off))} ${X.off>0?'less':'more'}. Check the salary, or other cuts from pay (professional tax, a loan from work), or the take-home in <a href="#" data-tab="guide" data-sub="people">Family › People</a>.</span></p>`;
+  const reg=`<label class="tx-f tx-regsel"><span class="tx-fl">${you?'Your':'The'} employer cuts tax under<small>for the check below; new is the default</small></span><select data-txin="${esc(id)}:regime" aria-label="Regime the employer uses"><option value="new"${I.regime!=='old'?' selected':''}>New regime</option><option value="old"${I.regime==='old'?' selected':''}>Old regime</option></select></label>`;
+  return `<div class="tx-sal">${head}<div class="tx-fg">${f}${reg}</div>${chk}</div>`;
+}
+function txCell(v){if(v==='nc') return '<span class="tx-nc">not counted</span>'; if(v==='nil') return '<span class="tx-nc">nil</span>'; if(typeof v!=='number') return ''; return v<0?`− ${rs(-v)}`:v===0?'₹0':rs(v)}
+function txRegCard(X){
+  const I=X.I, id=I.id, O=X.old, N=X.new, you=ckYou(I.m.name);
+  const rows=X.lines.map(l=>`<tr><td class="nm"><b>${esc(l.t)}</b>${l.s?`<span>${esc(l.s)}</span>`:''}</td><td class="r">${txCell(l.o)}</td><td class="r">${txCell(l.n)}</td></tr>`).join('');
+  const reb=(T,reg)=>T.rebate?`<span>rebate ${rs(T.rebate)}${reg==='new'?' (section 156)':''}</span>`:T.relief?`<span>relief just above the rebate ${rs(T.relief)} ${txChk()}</span>`:'';
+  const sur=O.sur||N.sur?`<tr><td class="nm"><b>Surcharge</b><span>on income above ${fmt(5e6)}</span></td><td class="r">${rs(O.sur)}</td><td class="r">${rs(N.sur)}</td></tr>`:'';
+  const tbl=`<div class="yp-tw"><table class="own-t tx-t"><thead><tr><th></th><th class="r">Old regime</th><th class="r">New regime</th></tr></thead><tbody>${rows}
+    <tr class="tx-sum"><td class="nm"><b>Taxed on</b></td><td class="r">${rs(O.ti)}</td><td class="r">${rs(N.ti)}</td></tr>
+    <tr><td class="nm"><b>Tax at the slabs</b><span>${O.rebate||N.rebate||O.relief||N.relief?'after the rebate':'no rebate above '+fmt(((txR().newRb)||{}).upto||0)}</span></td><td class="r">${rs(O.slab-O.rebate-O.relief)}${reb(O,'old')}</td><td class="r">${rs(N.slab-N.rebate-N.relief)}${reb(N,'new')}</td></tr>${sur}
+    <tr><td class="nm"><b>Cess ${+X.cess}%</b>${X.cessOk?'':`<span>not in India rules yet ${txChk()}</span>`}</td><td class="r">${rs(O.cess)}</td><td class="r">${rs(N.cess)}</td></tr></tbody>
+    <tfoot><tr><td class="nm"><b>Tax for the year</b></td><td class="r">${rs(O.total)}</td><td class="r">${rs(N.total)}</td></tr></tfoot></table></div>`;
+  const W=X.lower==='same'?'Both regimes cost the same':`${X.lower==='new'?'New':'Old'} regime: ${rs(X.diff)} less a year`;
+  const verdict=`<p class="tx-v">${ic('scale')}<span><b>Lower:</b> ${W}${X.est?' <span class="hint">(salary worked back from take-home)</span>':''}</span></p>`;
+  let why='';
+  if(X.lower!=='old'){const op=X.open.slice(0,2);
+    why=X.need!=null?`For the old regime to cost less ${you?'you':txNm(id)} would need ${X.need>=LAKH?'about '+fmt(X.need):rs(X.need)} more of deductions.`:'The old regime cannot cost less at this salary.';
+    if(op.length) why+=` ${op.length>1?'The ones still open':'The one still open'}: ${listAnd(op.map(o=>`${o.t} (up to ${rs(o.amt)})`))}. With ${op.length>1?'them':'it'}, the old regime ${X.short>0?`would still cost ${rs(X.short)} more, before cess`:'would cost less: check with your CA'}.`}
+  else why=`The old regime costs less because of ${you?'your':txPoss(id)} deductions. If they fell by about ${fmt(X.fall)}, the new regime would cost less.`;
+  return `<div class="tx-reg"><div class="tx-who"><b>${txNm(id)}</b><span class="hint">${I.govt?'government job':'salaried'} · ${fmt(X.gross)} before tax</span></div>${tbl}${verdict}<p class="tx-what">${why}</p></div>`;
+}
+function vTax(){
+  const F=txFamily(), S=rlSum(), due=rlStale(), fy=txFYNow();
+  const head=`<div class="tx-head"><div><h2 class="tx-h">Income tax this year: old or new regime</h2><p class="hint">${txFYName(fy)} · rules as of ${S.last?rlDay(S.last):rlFY()}, to check with a CA · each of you chooses separately</p></div><span class="tx-sp"></span><button class="btn sm noprint" data-act="txPrint">${ic('file')}Save as PDF</button></div>`;
+  if(!F||!F.X.length){const o=F&&F.other.length;
+    return head.replace(/<button class="btn sm noprint" data-act="txPrint">[\s\S]*?<\/button>/,'')+emptyCard(o?'Only salaried earners for now':'No salary to work tax on yet',o?`Business, freelance and commission income is left out of this first build. ${esc(listAnd(F.other.map(m=>flFirst(m.name))))}’s tax needs a CA.`:'Add each earner’s take-home pay in <a href="#" data-tab="guide" data-sub="people">Family › People</a>. Roots then works out the tax under both regimes, from the rules in Settings › India rules.')}
+  const I=hdIncome(), more=x=>I&&I.by[x.I.id]?I.by[x.I.id].amt:0;
+  const dueP=due.budget?`<p class="callout tx-due">${ic('calendar')}<span><b>Tax rules are due for a check</b> after the Budget. <button type="button" class="lnk" data-sact="open" data-k="rules">See the India rules ›</button></span></p>`:'';
+  const s1=`<div class="card tx-card"><h2><span class="tx-n">1</span>Your salary before tax and its parts</h2>${txIntro()}<div class="tx-grid">${F.X.map(txSalCard).join('')}</div></div>`;
+  const s2=`<div class="card tx-card"><h2><span class="tx-n">2</span>Tax under each regime</h2><div class="tx-grid">${F.X.map(txRegCard).join('')}</div>`;
+  const nc=F.X.map(x=>({x,a:more(x)})).filter(o=>o.a>0), flip=nc.filter(o=>{const Y=txRegime(o.x.I.id,o.a); return Y&&Y.lower!==o.x.lower&&Y.lower!=='same'});
+  const ncP=nc.length?`<p class="callout tx-nc-c">${ic('bulb')}<span><b>Not counted yet:</b> what your money pays you this year, ${listAnd(nc.map(o=>`${txNm(o.x.I.id)} ${fmt(o.a)}`))}: interest on FDs and savings, dividends. It is taxed with the first-named holder’s income. ${flip.length?`<b>It would change the answer for ${listAnd(flip.map(o=>txNm(o.x.I.id)))}.</b>`:'It would not change either answer.'} <a href="#" data-tab="flow" data-sub="own">From what you own ›</a></span></p>`:'';
+  const left=[F.other.length?`${listAnd(F.other.map(m=>esc(flFirst(m.name))))}’s business or freelance income`:'',F.rent?'rent from a let-out home and business income in Money in':'','capital gains (see Investments › Gains)'].filter(Boolean);
+  const fam=`<div class="tx-fam"><div class="tx-fi"><span class="l">Family, new regime</span><b>${rs(F.newT)}</b><span class="hint">${esc(F.X.map(x=>flFirst(x.I.m.name)+' '+fmt(x.new.total)).join(' + '))}</span></div><div class="tx-fi"><span class="l">Family, old regime</span><b>${rs(F.oldT)}</b><span class="hint">${esc(F.X.map(x=>flFirst(x.I.m.name)+' '+fmt(x.old.total)).join(' + '))}</span></div><div class="tx-fi"><span class="l">Each at the lower one</span><b>${rs(F.best)}</b><span class="hint">about ${fmt(Math.round(F.best/1200)*100)} a month</span></div></div>`;
+  const foot=`<p class="hint tx-foot">Roots does these sums from your figures and the rules in <a href="#" data-sact="open" data-k="rules">Settings › India rules</a>. It does not file a return or tell your employer anything, and it never says which regime to choose. Left out of this first build: ${esc(listAnd(left))}. Check with a CA before you file. ${bkChip('tax-basics')}</p>`;
+  return dueP+head+s1+s2+ncP+fam+foot+'</div>';
+}
+
+/* ---- X3-A + L4-A: Investments › Gains ---- */
+function txBar(used,step,lim){const p=v=>Math.max(0,Math.min(100,lim>0?v/lim*100:0)), u=p(used), s=Math.min(p(step),100-u);
+  return `<div class="tx-bar" role="img" aria-label="Used ${fmt(used)}${step?`, this step ${fmt(step)}`:''}, left ${fmt(Math.max(0,lim-used-step))} of ${fmt(lim)}"><span class="tx-bu" style="width:${u}%"></span>${step?`<span class="tx-bs" style="width:${s}%"></span>`:''}</div>`}
+function txFacts(r,G){/* the room fact line under a meter (X3-A): arithmetic, never "take it out" */
+  const p=G.people.find(x=>x.id===r.id)||r, S=txStep(), st=S&&S.people.find(x=>x.id===r.id), it=st&&st.items[0];
+  const all=`All long-term gain in ${txPoss(r.id)} units: ${rs(p.ltHeld)}.`;
+  if(!it) return all; const per=txPeriod(it.from,it.to);
+  return `${rs(it.gain)} of long-term gain sits in ${txPoss(r.id)} ${esc(it.h.name||'')} units from ${per} (worth ${fmt(it.out)}). ${Math.abs(it.gain-p.left)<1000?'That is the same as the room left.':'That is inside the room left.'} ${all}`}
+function txStepCard(S){
+  const G=S.G, rs1=S.people.filter(r=>member(r.id)), show=rs1.filter(r=>r.book>0&&r.mark!=='skip'), skip=rs1.filter(r=>r.book>0&&r.mark==='skip'); if(!show.length&&!skip.length) return '';
+  let C=[]; try{C=mbCells()}catch(e){} const prot=C.filter(c=>['ef','med','life'].includes(c.k)&&(c.st==='none'||c.st==='low'));
+  const per=r=>{const pots=[...new Set(r.items.flatMap(it=>it.pots.map(g=>`${esc(g.name)} ${g.year}`)))], you=ckYou(ownerName(r.id));
+    const what=r.items.map(it=>{const per=txPeriod(it.from,it.to), nm=esc(it.h.name||CLASSES[it.h.cls].label);
+      return it.regular?`Move ${rs(it.out)} of ${txPoss(r.id)} Regular-plan units of ${nm} from ${per} to the Direct plan of the same scheme. This is the same move as the Regular-to-Direct one on <a href="#" data-tab="data" data-sub="funds">Fund health</a>: one move, one room.`
+        :`Take out ${rs(it.out)} of ${txPoss(r.id)} ${nm} ${it.h.cls==='stocks'?'shares bought in':'units from'} ${per} and put the same ${rs(it.out)} back into the same ${it.h.cls==='stocks'?'shares':'fund'}.`}).join(' ');
+    const mk=r.mark==='done'?`<p class="tx-done">${ic('okc')}<span>You said you did this${r.markAt?' on '+hdDay(r.markAt):''}. Roots moves the meter when the next statement shows the units taken out and put back. <button class="lnk" data-act="txMark" data-id="${esc(r.id)}" data-k="">Undo</button></span></p>`:'';
+    return `<div class="tx-sp1"><div class="tx-who"><b>${txNm(r.id)}</b>${r.approx?`<span class="hint">≈ from what you typed</span>`:''}</div><h3 class="tx-bk">Book ${rs(r.book)} of gain</h3><p>${what}</p>
+      ${txBar(r.used,r.book,G.lim)}<div class="tx-lg"><span><i class="tx-bu"></i>Used ${rs(r.used)}</span><span><i class="tx-bs"></i>This step ${rs(r.book)}</span><span>Left after: <b>${rs(r.leftAfter)}</b></span></div>
+      <div class="tx-kv"><div><span class="l">Tax on it now</span><b>₹0</b><span>inside ${you?'your':'the'} room</span></div><div><span class="l">What these units cost${you?' you':''}, after</span><b>${rs(r.cost)} → ${rs(r.out)}</b></div><div><span class="l">Less tax later, at most</span><b>${rs(r.save)}</b></div></div>${mk}</div>`};
+  const pots=[...new Set(show.flatMap(r=>r.items.flatMap(it=>it.pots.map(g=>`${g.name} ${g.year}`))))];
+  const catches=[`<b>No exit load expected</b> (a fee some funds charge if money is taken out early): these units are over 12 months old. ${txChk('check the scheme’s terms')}`,
+    '<b>Out of the market for 2–3 working days</b> between taking out and putting back; the price can move either way in that time.',
+    `<b>A new 12-month clock:</b> the put-back units are short term for 12 months after you put them back (${+G.stRate}% tax if taken out in that time).${pots.length?` Their pots, ${esc(listAnd(pots))}, are years away.`:' They are long-term money.'}`,
+    '<b>Same holding, same pot:</b> the money goes back into the same fund or shares, so every goal and the retirement pool keep their amounts.'];
+  const fam=show.length>1?`<div class="tx-tog"><span><b>Together:</b> ${rs(S.book)} of gain booked with no tax</span><span>Up to ${rs(S.save)} less tax later</span><span>Costs: a little stamp duty and STT (a tiny tax when units are taken out) ${txChk()}</span><span>Your mix does not change</span></div>`:'';
+  const btns=show.filter(r=>r.mark!=='done').map(r=>`<span class="tx-bb">${show.length>1?`<span class="hint">${txNm(r.id)}:</span>`:''}<button class="btn sm${show.length===1?' primary':''}" data-act="txMark" data-id="${esc(r.id)}" data-k="done">${ic('check')}We did it</button><button class="btn sm" data-act="txMark" data-id="${esc(r.id)}" data-k="skip">Not this year</button></span>`).join('');
+  const sk=skip.length?`<p class="hint tx-skip">Not this year for ${listAnd(skip.map(r=>txNm(r.id)))}. <button class="lnk" data-act="txMark" data-id="${esc(skip[0].id)}" data-k="">Show the step again</button></p>`:'';
+  const protP=prot.length?`<p class="callout tx-prot">${ic('shieldcheck')}<span><b>Protection comes first.</b> ${esc(listAnd(prot.map(c=>c.t)))} ${prot.length>1?'are':'is'} not in place yet: <a href="#" data-tab="sugg" data-sub="check">Check-up</a>. This step uses no new money, so it can wait for them.</span></p>`:'';
+  return `<div class="card tx-card tx-step" id="txStep"><h2>This year’s step: book gains inside your tax-free room</h2>
+    <p class="sub">Each of you can have ${rs(G.lim)} of long-term gain a year with no tax. This year’s room runs to 31 Mar ${G.fy+1} and does not carry over. To <b>book a gain</b> is to take units out so the gain counts in this year; putting the same money back raises what the units cost you, so less gain is taxed later.</p>${protP}
+    ${show.length?`<div class="tx-grid">${show.map(per).join('')}</div>${fam}<ol class="tx-catch">${catches.map(c=>`<li>${c}</li>`).join('')}</ol>
+    <div class="tx-acts">${btns}<span class="hint">Roots does not move money: do it in your fund app, then drop the next statement. Roots sees the units taken out and put back and moves the meters.</span>${bkChip('mf-tax','How mutual funds are taxed')}</div>`:''}${sk}
+    <p class="hint">${txAsOf()}. It shows only units over 12 months old whose goal is 3 or more years away, and only when the room left is over ${fmt(TX_FLOOR)}. Shares and funds put back count the same; Roots fills the room from funds first, oldest units first.</p></div>`;
+}
+function txMeters(G){
+  const P=G.people.filter(p=>member(p.id)); if(!P.length) return '';
+  return `<div class="tx-grid tx-mtr">${P.map(p=>`<div class="card tx-card tx-m"><div class="tx-who"><b>${txNm(p.id)}</b><span class="hint">tax-free long-term gain, ${G.cur?'this year':txFYName(G.fy)}</span></div>
+    <div class="tx-big"><b>${rs(p.left)}</b> left of ${rs(G.lim)}</div>${txBar(p.used,0,G.lim)}<div class="tx-lg"><span><i class="tx-bu"></i>Used ${rs(p.used)}</span><span><i class="tx-bl"></i>Left ${rs(p.left)}</span></div>
+    ${G.cur?`<p class="tx-fact">${txFacts(p,G)}${p.approx?' <span class="hint">≈ worked out from what you typed: put in and since when.</span>':''}</p>`:''}${p.tax>0?`<p class="tx-fact"><b>Tax on gains this year: ${rs(p.tax)}</b>, before cess.</p>`:''}</div>`).join('')}</div>`;
+}
+function txTaken(G){
+  const rows=G.people.flatMap(p=>p.rows.map(r=>({p,r}))).sort((a,b)=>a.r.sell<b.r.sell?-1:1);
+  const none=!G.tx?`Roots has no statement transactions yet. Drop your consolidated statement in <a href="#" data-tab="data" data-sub="stmts">Statements</a>, or add buying lots to shares: Roots then lists every gain taken out, oldest units first.`:`Nothing taken out in ${txFYName(G.fy)}${G.cur?' so far':''}.`;
+  if(!rows.length) return `<div class="card tx-card"><h2>Taken out ${G.cur?'this year':'in '+txFYName(G.fy)}</h2><p class="sub" style="margin:0">${none}</p></div>`;
+  const tr=({p,r})=>`<tr><td>${hdDay(r.sell)}</td><td>${txNm(p.id)}</td><td class="nm"><b>${r.sw?'Regular → Direct plan, same scheme':esc(r.h.name||CLASSES[r.h.cls].label)}</b><span>${r.n>1?r.n+' instalments, ':''}${r.h.cls==='stocks'?'bought':'units from'} ${txPeriod(r.b0,r.b1)}</span></td><td>${r.lt?'Long term':'Short term'}</td><td class="r">${rs(r.cost)}</td><td class="r">${rs(r.amt)}</td><td class="r">${r.gain<0?'− '+rs(-r.gain):rs(r.gain)}</td><td class="r">${r.lt?(r.gain<=0?'—':p.ltNet<=G.lim?'₹0 <small>in room</small>':`<small>above the room: ${+G.ltRate}% in the total</small>`):r.gain>0?`${rs(r.tax)} <small>at ${+G.stRate}%</small>`:'—'}</td></tr>`;
+  const S=k=>rows.reduce((s,x)=>s+x.r[k],0);
+  return `<div class="card tx-card"><h2>Taken out ${G.cur?'this year':'in '+txFYName(G.fy)}</h2><p class="sub">Oldest units go first. Moving between plans of a scheme counts as taking out.</p>
+    <div class="yp-tw"><table class="own-t tx-t tx-tk"><thead><tr><th>Date</th><th>Who</th><th>What</th><th>Held</th><th class="r">Put in</th><th class="r">Taken out at</th><th class="r">Gain</th><th class="r">Tax</th></tr></thead><tbody>${rows.map(tr).join('')}</tbody>
+    <tfoot><tr><td colspan="4">${G.cur?'This year so far':txFYName(G.fy)}: long term ${rs(Math.max(0,G.ltTaken))} · short term ${rs(Math.max(0,G.stTaken))}</td><td class="r">${rs(S('cost'))}</td><td class="r">${rs(S('amt'))}</td><td class="r">${rs(S('gain'))}</td><td class="r">${rs(G.tax)}</td></tr></tfoot></table></div>
+    <p class="hint">Tax before cess${txR().cessOk?'':' '+txChk()}. Shares held directly share the same ${fmt(G.lim)} limit.</p></div>`;
+}
+function txHeld(G){
+  const R=G.people.flatMap(p=>p.held.map(x=>({p,x}))); if(!R.length) return '';
+  const tr=({p,x},i,a)=>{const first=a.findIndex(y=>y.p===p)===i; return `<tr><td>${first?txNm(p.id):''}</td><td class="nm"><b>${esc(x.h.name||CLASSES[x.h.cls].label)}</b>${x.X.approx?'<span>≈ from what you typed</span>':''}</td><td class="r">${x.lt-x.ltl<0?'− '+rs(x.ltl-x.lt):rs(x.lt-x.ltl)}${x.ltl&&x.lt?`<small>after a loss of ${rs(x.ltl)}</small>`:''}</td><td class="r">${x.st-x.stl<0?'− '+rs(x.stl-x.st):rs(x.st-x.stl)}${x.stl&&x.st?`<small>after a loss of ${rs(x.stl)}</small>`:''}</td><td class="r">${first?(member(p.id)?rs(p.left):'<button class="lnk" data-act="txWho" data-h="'+esc(x.h.id)+'">Say whose</button>'):''}</td></tr>`};
+  const at=state.prices&&state.prices.asOf?`prices of ${hdDay(state.prices.asOf)}`:'the values in Roots';
+  return `<div class="card tx-card"><h2>Gains still in the units you hold</h2><p class="sub">At ${at}. Nothing is taxed until units are taken out.</p>
+    <div class="yp-tw"><table class="own-t tx-t"><thead><tr><th>Who</th><th>Holding</th><th class="r">Long term</th><th class="r">Short term</th><th class="r">Room left this year</th></tr></thead><tbody>${R.map(tr).join('')}</tbody></table></div>
+    <p class="hint">If units were taken out and the money put straight back in: the new units cost today’s price, so less gain is taxed later, and a new 12-month clock starts. It takes a few days, when the money is out of the market. An exit load may apply <span class="tx-nw">${txChk('check the scheme’s terms')}.</span> Debt funds, hybrid funds, gold, NPS and shares abroad have their own rules and are left out of this first build.</p></div>`;
+}
+function txLossCard(fy){
+  const L=txLosses(fy); if(!L) return ''; const G=L.G, P=L.people.filter(p=>member(p.id)); if(!P.length) return '';
+  const names=listAnd(P.map(p=>txNm(p.id)));
+  const heldTxt=L.held>0?P.filter(p=>p.held>0).map(p=>`${txNm(p.id)}: ${p.list.map(x=>`${esc(x.h.name||'')} ${rs(x.loss)}`).join(', ')}`).join(' · '):`every fund unit and share ${P.length>1?'you hold':'held'} is worth more than it cost`;
+  const car=P.flatMap(p=>p.car.map(c=>({p,c})));
+  const carTxt=car.length?car.map(({p,c})=>`${txNm(p.id)} ${txFYName(+c.fy)}: ${[+c.st?`short term ${rs(+c.st)}`:'',+c.lt?`long term ${rs(+c.lt)}`:''].filter(Boolean).join(', ')} <button class="x tx-x" data-act="txLossDel" data-k="${esc(c.id)}" aria-label="Remove this line" title="Remove">${ic('x')}</button>`).join('<br>'):'none typed · losses left over from past years are listed in your last tax return; your CA has it';
+  const v=P.filter(p=>p.held>0).map(p=>p.v.k==='st'?`<b>${txNm(p.id)}:</b> booking ${rs(p.v.amt)} of the loss would be set off against this year’s short-term gains: about ${rs(p.v.save)} less tax, before cess.`
+    :p.v.k==='lt'?`<b>${txNm(p.id)}:</b> this year’s long-term gains go over the room; booking ${rs(p.v.amt)} of the loss would cut tax by about ${rs(p.v.save)}, before cess.`
+    :`<b>${txNm(p.id)}:</b> booking it now would cut gains that are tax-free anyway, and the units put back would carry more gain into a later year: nothing saved. Keep it for a year your long-term gains go over ${rs(G.lim)}.`);
+  const verdict=L.held>0?`<p class="callout tx-lv">${ic('bulb')}<span>${v.join(' ')} ${txChk()}</span></p>`
+    :`<p class="callout tx-lv">${ic('bulb')}<span><b>Nothing to do here this year.</b> No holding is below what it cost. When one is, Roots says whether booking it would cut this year’s tax. It helps only in a year your long-term gains go over ${rs(G.lim)}, or against short-term gains, if your CA confirms a loss is set off before the room is used.</span></p>`;
+  const f=txLossAdd?`<form class="tx-lf" data-txloss="1" autocomplete="off"><label>Whose<select name="who">${P.map(p=>`<option value="${esc(p.id)}">${txNm(p.id)}</option>`).join('')}</select></label>
+    <label>From the return for<select name="fy">${[0,1,2,3,4,5,6,7].map(k=>txFYNow()-1-k).map(y=>`<option value="${y}">${txFYName(y)}</option>`).join('')}</select></label>
+    <label>Short-term loss left over<input name="st" inputmode="decimal" placeholder="₹0"></label><label>Long-term loss left over<input name="lt" inputmode="decimal" placeholder="₹0"></label>
+    <span class="tx-lfb"><button class="btn sm primary" type="submit">Save</button><button class="btn sm" type="button" data-act="txLossCancel">Cancel</button></span></form>`:'';
+  return `<div class="card tx-card tx-loss" id="txLoss"><h2>Losses</h2><p class="sub">A loss is booked only when units or shares are taken out below what they cost. To <b>set off</b> a loss is to subtract it from a gain, so less gain is taxed.</p>
+    <div class="tx-lr"><div><b>Held, below cost</b><span>${heldTxt}</span></div><b class="r">${L.held>0?rs(L.held):'None'}</b></div>
+    <div class="tx-lr"><div><b>Booked ${G.cur?'this year':'in '+txFYName(G.fy)}</b><span>${names}</span></div><b class="r">${L.booked>0?rs(L.booked):'None'}</b></div>
+    <div class="tx-lr"><div><b>Carried from earlier years</b><span>${carTxt}</span></div>${txLossAdd?'':`<button class="btn sm" data-act="txLossAdd">${ic('plus')}Add from your return</button>`}</div>${f}
+    ${verdict}<ul class="tx-rules"><li><b>Short-term loss:</b> set off against short- or long-term gains.</li><li><b>Long-term loss:</b> set off against long-term gains only.</li><li><b>Left over:</b> carried forward (kept to use against gains in later years) for 8 years, only if the return is filed on time.</li></ul>
+    <p class="hint">Losses cannot be set off against salary. Whether a loss is set off before or after the ${fmt(G.lim)} room ${txChk()}. Each person’s losses are their own. ${txAsOf()}.</p></div>`;
+}
+function vGains(){
+  const fy=txFYSel==null?txFYNow():txFYSel, G=txGains(fy);
+  const btn=[txFYNow()-1,txFYNow()].map(y=>`<button class="hd-sb${y===fy?' on':''}" data-act="txFY" data-y="${y}" aria-pressed="${y===fy}">${txFYName(y)}</button>`).join('');
+  const span=`${hdDay(isoOf(G.t0))} – ${hdDay(isoOf(G.t1))}${G.cur?` · so far, to ${hdDay(isoOf(Date.now()))}`:''}`;
+  const head=`<div class="hd-fy tx-fy"><div class="hd-seg" role="group" aria-label="Financial year">${btn}</div><span class="hint">${span}</span><span class="hd-sp"></span><span class="hint">Rules as of ${rlFY()} · to check with a CA</span><button class="btn sm noprint" data-act="txCa">${ic('file')}For your CA…</button></div>`;
+  if(!G.H.length) return head.replace(/<button class="btn sm noprint" data-act="txCa">[\s\S]*?<\/button>/,'')+emptyCard('No shares or equity funds yet','When you add equity funds or shares you hold yourself, Roots shows here, for each of you, how much of this year’s tax-free long-term gain is used and left, what was taken out, and the gains still in the units. Debt funds, gold and NPS have their own rules and are left out of this first build.');
+  const S=G.cur?txStep():null, sh=G.people.filter(p=>!member(p.id)&&(p.held.length||p.taken.length));
+  const who=sh.length?`<p class="callout tx-who-c">${ic('alert')}<span><b>Gains are taxed in the first-named holder’s name.</b> ${esc(listAnd(sh.flatMap(p=>p.held.map(x=>x.h.name||'')).filter(Boolean)))} ${sh.length>1?'have':'has'} no single owner in Roots. <a href="#" data-tab="data" data-sub="assets">Say whose in Holdings ›</a></span></p>`:'';
+  return head+who+(S?txStepCard(S):'')+txMeters(G)+txTaken(G)+(G.cur?txHeld(G):'')+txLossCard(fy)
+    +`<p class="hint tx-foot">Roots shows the arithmetic from your statements and the rules in <a href="#" data-sact="open" data-k="rules">Settings › India rules</a>; it does not file a return. ${txAsOf()}. ${bkChip('mf-tax')}</p>`;
+}
+async function txCa(){
+  const fy=txFYSel==null?txFYNow():txFYSel, rows=txCaRows(fy);
+  const a=await bkAsk(`For your CA · ${txFYName(fy)}`,`<p>Two things to hand your CA at filing time.</p><p><b>Gains statement (PDF):</b> this page, ready to print or save as PDF.</p><p><b>Long-term gains file (CSV):</b> ${rows.length?`${rows.length} row${rows.length===1?'':'s'}, one for each instalment taken out, shaped like the long-term gains schedule of the return (section 198, earlier 112A). The form for the year is new, so its columns are to check with a CA.`:`nothing long-term was taken out in ${txFYName(fy)}, so the file would have only its headings.`}</p><p class="bk-warn tl-amber">${ic('alert')}<span><b>The file is not locked.</b> Anyone who opens it can read it. Keep it somewhere safe, and delete it when you are done.</span></p>`,[['','Cancel'],['pdf','Gains statement (PDF)'],['csv','Long-term gains file (CSV)','primary']]);
+  if(a==='pdf'){txPrint(); return}
+  if(a!=='csv') return;
+  const q=v=>{const s=String(v??''); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  const L=[['Whose','ISIN','Scheme or share','Units','Date taken out','Value taken out','Date put in','Cost','Value on 31 Jan 2018','Gain'].join(',')].concat(rows.map(r=>[ownerName(r.who),r.isin,r.name,r.units,r.out,r.amt,r.in,r.cost,r.fmv,r.gain].map(q).join(',')));
+  try{const name=`Roots long-term gains ${txFYName(fy)}.csv`, el=document.createElement('a'); el.href=URL.createObjectURL(new Blob([L.join('\n')+'\n'],{type:'text/csv'})); el.download=name; document.body.appendChild(el); el.click(); el.remove(); setTimeout(()=>URL.revokeObjectURL(el.href),60000);
+    toast(`File made: ${name}. Choose where to save it. It is not locked.`)}catch(e){toast('The file could not be made. '+(e&&e.message||''))}
+}
+function txPrint(){document.body.classList.add('tx-print'); window.print(); setTimeout(()=>document.body.classList.remove('tx-print'),500)}
+
+/* ---- wiring: sub-pages, routes, Ask Roots, the delegated handlers ---- */
+SH_SUBS.flow.push(['flow','tax','Tax','scale','Income tax, old or new regime']);
+SH_SUBS.inv.push(['data','gains','Gains','trend','Capital gains, tax-free room']);
+try{ASK_GO.tax=['flow','tax']; ASK_GO_NAME.tax='Income & spending · Tax'; ASK_GO.gains=['data','gains']; ASK_GO_NAME.gains='Investments · Gains'}catch(e){}
+{const o=navFix; navFix=function(){const kt=tab==='flow'&&sub.flow==='tax', kg=tab==='data'&&sub.data==='gains'; const r=o.apply(this,arguments); if(kt&&tab==='flow') sub.flow='tax'; if(kg&&tab==='data') sub.data='gains'; return r}}
+{const o=shRoute; shRoute=function(){const kg=tab==='data'&&sub.data==='gains'; const r=o.apply(this,arguments); if(kg&&tab==='data') sub.data='gains'; return r}}
+{const o=vFlow; vFlow=function(){if(state&&sub.flow==='tax'){try{return flowNav()+vTax()}catch(e){console.error(e); return flowNav()+emptyCard('Tax could not be worked out','Something in the figures stopped the sums. Your data is safe.')}} return o.apply(this,arguments)}}
+{const o=vData; vData=function(){if(state&&tab==='data'&&sub.data==='gains'){try{return shPills('inv')+vGains()}catch(e){console.error(e); return shPills('inv')+emptyCard('Gains could not be worked out','Something in the figures stopped the sums. Your data is safe.')}} return o.apply(this,arguments)}}
+/* X2 owns the slab: once a salary before tax is typed, From what you own uses it (else the old worked-back figure) */
+{const o=hdSlab; hdSlab=function(id,extra=0){try{const t=state&&state.taxIn&&state.taxIn[id]; if(t&&+t.gross>0){const X=txRegime(id); if(X){const reg=X.I.regime, T=txTaxOn(X[reg].ti+(+extra||0),reg,X.I.age); return {rate:T.slab<=T.rebate?0:T.top,gross:X.gross,ti:T.ti,rebate:T.rebate>0&&T.slab<=T.rebate}}}}catch(e){console.error(e)} return o.apply(this,arguments)}}
+/* L4-A: the step joins the review's to-do list, last, and is judged from the statements */
+/* L4-A's step goes into L5's list (Our steps), which the steps agent owns: txReviewStep() is ready for it, and j6Judge below judges it. */
+{const o=j6Judge; j6Judge=function(it,A,B){if(it&&it.k==='tx-gains'&&!it.own){try{return txJudge(it,A)}catch(e){console.error(e)}} return o.apply(this,arguments)}}
+/* the quick-cash card is added under every Investments page; it is not about gains, so not on this one */
+{const o=liqCard; liqCard=function(){return tab==='data'&&sub.data==='gains'?'':o.apply(this,arguments)}}
+function txSet(id,k,v){if(!state.taxIn||typeof state.taxIn!=='object'||Array.isArray(state.taxIn)) state.taxIn={}; const t=state.taxIn[id]=Object.assign({},state.taxIn[id]); if(v===null||v===''||v===undefined) delete t[k]; else t[k]=v; t.at=isoOf(Date.now())}
+document.addEventListener('change',e=>{const i=e.target&&e.target.closest&&e.target.closest('[data-txin]'); if(!i||!state||locked) return; const [id,k]=i.dataset.txin.split(':'); if(!member(id)) return;
+  if(k==='regime'){txSet(id,k,i.value==='old'?'old':null); save(); render(); return}
+  const raw=String(i.value||'').trim(), v=raw===''?null:parseAmt(raw); if(v===null&&raw!==''){toast('That amount could not be read. Type it like 31,70,000 or 31.7 L.'); return}
+  if(v!==null&&(v<0||v>1e10)){toast('That amount is out of range.'); return}
+  const was=JSON.stringify((state.taxIn||{})[id]||{}); txSet(id,k,v===null?null:Math.round(v)); save(); render();
+  toast('Saved.',()=>{state.taxIn[id]=JSON.parse(was); save(); render()},5000)});
+document.addEventListener('keydown',e=>{const i=e.target&&e.target.closest&&e.target.closest('input[data-txin]'); if(i&&e.key==='Enter'){e.preventDefault(); i.blur()}});
+document.addEventListener('submit',e=>{const f=e.target&&e.target.closest&&e.target.closest('form[data-txloss]'); if(!f||!state||locked) return; e.preventDefault();
+  const st=parseAmt(f.st.value||'0'), lt=parseAmt(f.lt.value||'0'); if(st===null||lt===null||st<0||lt<0||st>1e10||lt>1e10){toast('Type each loss as an amount, like 40,000.'); return} if(!(st>0||lt>0)){toast('Type at least one loss.'); return}
+  if(!Array.isArray(state.taxLoss)) state.taxLoss=[]; const x={id:uid(),who:member(f.who.value)?f.who.value:'',fy:+f.fy.value,st:Math.round(st),lt:Math.round(lt),at:isoOf(Date.now())};
+  state.taxLoss.push(x); txLossAdd=null; save(); render(); toast('Loss saved.',()=>{state.taxLoss=state.taxLoss.filter(y=>y!==x); save(); render()},6000)});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act^="tx"]'); if(!t||!state||locked) return; const a=t.dataset.act; if(!/^tx[A-Z]/.test(a)) return; e.preventDefault();
+  if(a==='txFY'){txFYSel=+t.dataset.y===txFYNow()?null:+t.dataset.y; render(); return}
+  if(a==='txPrint'){txPrint(); return}
+  if(a==='txCa'){txCa(); return}
+  if(a==='txWho'){tab='data'; sub.data='assets'; editing={list:'holdings',id:t.dataset.h}; render(); return}
+  if(a==='txLossAdd'){txLossAdd={}; render(); const s=document.querySelector('form[data-txloss] select'); if(s) s.focus(); return}
+  if(a==='txLossCancel'){txLossAdd=null; render(); return}
+  if(a==='txLossDel'){const x=(state.taxLoss||[]).find(y=>y&&y.id===t.dataset.k); if(!x) return; state.taxLoss=state.taxLoss.filter(y=>y!==x); save(); render(); toast('Removed.',()=>{state.taxLoss.push(x); save(); render()},6000); return}
+  if(a==='txMark'){const id=t.dataset.id, k=t.dataset.k, fy=txFYNow(); if(!member(id)) return; if(!state.taxStep||typeof state.taxStep!=='object') state.taxStep={};
+    const was=JSON.stringify(state.taxStep), m=state.taxStep[fy]=Object.assign({},state.taxStep[fy]); if(k) m[id]={k,at:isoOf(Date.now())}; else delete m[id];
+    save(); render(); if(k) toast(k==='done'?'Marked as done. Roots checks it against your next statement.':'Hidden for this year.',()=>{state.taxStep=JSON.parse(was); save(); render()},6000); return}
+});
+/* p3-tax js end */
 
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
