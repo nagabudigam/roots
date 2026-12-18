@@ -14,6 +14,7 @@
     "signin-smoke": "node build.mjs --copy-only && electron signin-smoke.js",
     "import-smoke": "node build.mjs --copy-only && electron import-smoke.js",
     "insurance-smoke": "node build.mjs --copy-only && electron insurance-smoke.js",
+    "plan-smoke": "node build.mjs --copy-only && electron plan-smoke.js",
     "install-app": "bash install.sh"
   },
   "devDependencies": {
