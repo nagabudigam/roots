@@ -4568,6 +4568,41 @@ body.b3-calm .nw-up.dn{background:var(--surface2);color:var(--text)}
 .in-goto .ic{flex:none}
 .in-bad p{margin:0;font-size:13.5px}
 @media (max-width:640px){.in-need{grid-template-columns:24px 1fr}.in-ob{grid-column:2;justify-content:flex-start}.in-t{font-size:13px}.in-t td{padding:7px 5px}.in-h{margin-right:30px}.in-kpi b{font-size:18px}}
+/* p3-ui-forms css: UI audit, area forms (edit forms, kind picker, guided setup, lock and sign-in, password boxes) */
+/* edit forms: a long choice never runs under the select's arrow */
+.sheet select{padding-right:32px!important;text-overflow:ellipsis}
+/* "Owned by": the second choice (which HUF, how it is split) is a lighter selection than the first, so one row is filled */
+.sheet .hd-seg2 .hd-sb.on{background:color-mix(in srgb,var(--ink) 12%,var(--surface));color:var(--ink);border-color:color-mix(in srgb,var(--ink) 55%,transparent)}
+/* the person form: "Add for Asha: + Investment + Loan + Policy", then "See your money" at the end of the same row */
+.sheet .fm-adds[data-uf]{align-items:center;gap:6px;margin-bottom:14px}
+.sheet .fm-adds .uf-for{font-size:13px;color:var(--text2);margin-right:2px}
+.sheet .fm-adds .uf-sp{flex:1}
+.sheet .fm-adds .btn[data-scope]{height:26px!important;min-height:26px!important;padding:0 10px!important;font-size:13px!important;gap:5px}
+.sheet .fm-adds .btn[data-scope] .ic{width:14px;height:14px}
+/* welcome: the three stops end on one line ("You get" lined up), in plain text colour; narrow: number beside the title */
+.j1-path li{height:100%}
+.j1-path em{margin-top:auto;padding-top:6px;color:var(--text)}
+@media (max-width:760px){.j1-path li{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:12px;row-gap:2px}.j1-path .j1-n{grid-row:1/span 3;margin:0}.j1-path em{padding-top:2px}}
+/* guided setup rail: "Finish later" stays in view on an 800-pixel-high window */
+@media (min-width:900px) and (max-height:900px){.ob-rail{padding-top:40px}.ob-st{padding-top:5px;padding-bottom:5px}.ob-grp{margin:10px 8px 2px}.ob-prog{margin-bottom:10px}.ob-later{margin-top:8px}}
+/* narrow setup: the parts bar under the title is enough (no second "Part 1 of 6" bar on top), and "Finish later" is reachable */
+@media (max-width:899px){.ob-rail{position:relative}.ob-rail .ob-out{display:inline-flex;position:absolute;top:44px;right:14px;margin:0;min-height:32px;align-items:center}
+  body:has(.j2-prog) .ob-rail .ob-prog{display:none}}
+/* What Roots knows so far: an amount never breaks inside ("₹8 L of ₹11.4 L" keeps "₹11.4 L" whole) */
+.j2-k b{white-space:nowrap}
+/* stop-work ages are two digits: a short box, number next to its label */
+.j2-row .j2-f:has([data-j2ret]){max-width:170px}
+/* What you own & owe: money columns read from the right, with their headings */
+.ob-inner[data-step=own] .ob-r5 .ob-rh>span:nth-child(3),.ob-inner[data-step=own] .ob-r5 .ob-rh>span:nth-child(4){text-align:right}
+/* the money box step: the note goes under the two buttons, not squeezed beside them */
+.ob-bxgo .hint{flex:1 1 100%}
+/* lock and sign-in screens: no sidebar button and no "Family net worth —" while Roots is locked or a passphrase is being set */
+body.is-locked:has(#main .lk-wrap,#main .su-card) :is(#sbTog,header .nw){display:none!important}
+.lk-card .lg-go{width:auto;align-self:flex-end;min-width:110px;padding:0 22px}
+.lk-help>details>summary{color:var(--ink)}
+/* password boxes for locked files: icons at text size, the same spacing in both boxes */
+.in-pw .hint .ic{width:13px;height:13px;vertical-align:-2px;margin-right:2px}
+.cas-lock h2{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -4583,7 +4618,7 @@ body.b3-calm .nw-up.dn{background:var(--surface2);color:var(--text)}
 <nav id="nav" aria-label="Main menu"></nav>
 <div id="sheet"></div>
 <dialog id="passDlg" style="border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);max-width:360px;padding:18px"><form method="dialog">
-  <h2 style="font-size:15px;margin:0 0 6px">Password</h2><p id="passMsg" class="hint" style="margin:0 0 10px"></p>
+  <h2 style="font-size:15px;margin:0 0 6px">Open a locked file</h2><p id="passMsg" class="hint" style="margin:0 0 10px"></p>
   <input type="password" id="passIn" autocomplete="off" aria-label="Password">
   <label class="bk-show"><input type="checkbox" data-bkshow="passIn"> Show what I type</label>
   <div class="row" style="margin-top:12px"><button class="btn primary" value="ok">Unlock</button><button class="btn" value="cancel">Cancel</button></div><button class="x ov-x" value="cancel" aria-label="Close" title="Close (Esc)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form></dialog>
@@ -6009,7 +6044,7 @@ function vSetup(){
     <div class="su-chk"><label class="su-f">Word ${s.ask[0]+1}<input id="suW1" autocomplete="off" spellcheck="false"></label><label class="su-f">Word ${s.ask[1]+1}<input id="suW2" autocomplete="off" spellcheck="false"></label></div>
     <p id="suMsg" class="bk-msg tl-red" role="alert">${esc(s.err||'')}</p>
     <div class="su-act"><button class="btn" data-act="suBack">Back</button><button class="btn primary" data-act="suNext" ${s.busy?'disabled':''}>${s.busy?'Locking your data…':'Lock my data'}</button></div>`;
-  else if(s.step===3){const can=bioSt&&bioSt.can; body=`<h2>Turn on Touch ID</h2><p class="sub">${can?'Open Roots with your fingerprint. Your passphrase is still asked once a week, and after the Mac restarts.':`Touch ID is not available on ${dev}, or no fingerprint is added in System Settings. You can turn it on later in Settings, Security.`}</p>
+  else if(s.step===3){const can=bioSt&&bioSt.can; body=`<h2>Turn on Touch ID</h2><p class="sub">${can?'Open Roots with your fingerprint. Your passphrase is still asked once a week, and after the Mac restarts.':`Touch ID is not available on ${dev}, or no fingerprint is added in System Settings. You can turn it on later in Settings › Security.`}</p>
     ${can?`<button class="lk-fp" data-act="suBio" aria-label="Turn on Touch ID">${FP_SVG}</button>`:''}<p id="suMsg" class="bk-msg tl-red" role="alert">${esc(s.err||'')}</p>
     <div class="su-act"><button class="btn${can?'':' primary'}" data-act="suSkip">${can?'Skip':'Continue'}</button>${can?`<button class="btn primary" data-act="suBio">Turn on Touch ID</button>`:''}</div>`}
   else body=`<h2>Old copies</h2><p class="sub">${s.plain?`<b>${s.plain} cop${s.plain===1?'y':'ies'}</b> of your data from before today ${s.plain===1?'is':'are'} on ${dev} without a lock. Remove ${s.plain===1?'it':'them'}, so that only locked copies are left. Backup files you saved yourself are not touched.`:`All the copies on ${dev} are now locked.`}</p>
@@ -7190,7 +7225,7 @@ function vWelcome(){
   <p class="ob-why">Roots keeps one clear record of what your family owns, owes and is covered for, and what they would need to know if you were not there. It all stays on ${DEV()}.</p>
   <div class="ob-doors">
     <button class="ob-door main" data-ob="start"><span class="ob-dic">${ic('box')}</span><span class="ob-dt"><b>See your family's money box</b><span>Four short steps: family, money in &amp; out, safety net, what you own. You lock it right after.</span></span><span class="ob-tm">about 8 min</span></button>
-    <div class="ob-keep"><b>Keep these nearby and Roots does the typing</b> (all optional):<ul><li>Holdings statements from Groww or your broker, as Excel or CSV. Yours and your spouse's.</li><li>Policy PDFs: your health policy and your term plan.</li></ul>No papers at hand? Type rough amounts instead: about 7 min. You can add the papers later.</div>
+    <div class="ob-keep"><b>Keep these nearby and Roots does the typing</b> (all optional):<ul><li>Holdings statements from your broker or fund app, as Excel or CSV. Yours and your spouse's.</li><li>Policy PDFs: your health policy and your term plan.</li></ul>No papers at hand? Type rough amounts instead: about 7 min. You can add the papers later.</div>
     <button class="ob-door" data-act="import"><span class="ob-dic">${ic('folder')}</span><span class="ob-dt"><b>Open a backup file</b><span>You already use Roots on another Mac.</span></span></button>
     <button class="ob-door" data-ob="look"><span class="ob-dic">${ic('eye')}</span><span class="ob-dt"><b>Look around first</b><span>Explore a sample family. It's kept apart and nothing of yours is touched.</span></span></button></div>
   <div class="ob-trust"><span>${ic('lock')}Stays on ${DEV()}</span><span>${ic('cloudoff')}No account, no internet</span><span>${ic('heart')}Free and open source</span></div></div>`;
@@ -7235,7 +7270,7 @@ function obBody(k){
       <div class="ob-q"><span class="ob-qi">💰</span><div class="ob-t"><b>Any other money coming in?</b><span>Tick what applies, then say how much and how often.</span><div class="ob-chips">${OB_INC.map(([t,i,l])=>`<button type="button" class="ob-chip${on.has(t)?' on':''}" data-ob="inc" data-k="${t}">${i} ${l}</button>`).join('')}</div></div></div>
       ${rows?`<div class="ob-rows ob-r4i"><div class="ob-row ob-rh"><span>What</span><span>Whose</span><span>How much</span><span>How often</span><span></span></div>${rows}</div>`:''}
       <div class="ob-q"><span class="ob-qi">🧾</span><div class="ob-t"><b>Household spending</b><span>A month: rent, groceries, bills, school fees, help. Leave out EMIs: loans come later.</span></div><input class="ob-amt" data-obhh inputmode="decimal" value="${e&&e.amount?grp(e.amount):''}" placeholder="e.g. 85k" aria-label="Household spending a month"></div></div>
-      <p class="ob-est">A rough number is fine. Type amounts like 85k, 12L or 1.2cr. You can break spending into categories later, in ${obFlow()?'Cash flow':'Plan, Budget'}.</p>`};
+      <p class="ob-est">A rough number is fine. Type amounts like 85k, 12L or 1.2cr. You can break spending into categories later, in ${obFlow()?'Income &amp; spending':'Plan › Budget'}.</p>`};
   }
   if(k==='goals'){
     const ch=obGoalChips(), ids=obIds(o.goal), other=state.goals.filter(g=>!ids.has(g.id)), ord=x=>{const i=ch.findIndex(c=>c.k===x); return i<0?99:i};
@@ -7260,7 +7295,7 @@ function obBody(k){
     const rest=other.filter(h=>!OB_KINDS.some(x=>x[0]===h.cls)), em=emergency(), mo=em.months||6, need=em.need||em.monthly*mo;
     /* v6: checkup-home-setup (R2): statements are dropped here and checked inside the step; emergency money moved to Safety net; loans folded in */
     const lb=obBody('loans');
-    return {e:'Step 4 · See your money box',h:'What do you own and owe?',w:'Drop the holdings statements from Groww or your broker and Roots fills in every fund and share, in the right person’s name. Then tick what isn’t on a statement, like PF, gold or your home, and add a rough amount. Account numbers and nominees come later.',cont:'See your money box',
+    return {e:'Step 4 · See your money box',h:'What do you own and owe?',w:'Drop the holdings statements from your broker or fund app and Roots fills in every fund and share, in the right person’s name. Then tick what isn’t on a statement, like PF, gold or your home, and add a rough amount. Account numbers and nominees come later.',cont:'See your money box',
       b:`${obDropBox('imp')}${obPapers()}
       <div class="ob-lbl" id="obKinds" tabindex="-1">Not on a statement? Tick it and add a rough amount</div>
       <div class="ob-kinds" style="margin-top:10px">${OB_KINDS.map(([c,i,l,s])=>{const on=wk.has(c), n=other.filter(y=>y.cls===c).length; return `<button type="button" class="ob-kind${on?' on':''}" data-ob="kind" data-k="${c}" aria-pressed="${on}"><span class="ob-ke">${i}</span><b>${l}</b><span>${!on&&n?n+' already in Roots':s}</span></button>`}).join('')}</div>
@@ -7305,7 +7340,7 @@ function obBody(k){
       ${nx?`<div class="ob-note warn ob-ckfirst">${ic('alert')}<span><b>Start here · ${nx.n}: ${nx.t}${nx.gap?', '+nx.gap.replace(/^./,c=>c.toLowerCase()):''}.</b> ${nx.act} <a href="#" data-ob="ck">See&nbsp;what&nbsp;to&nbsp;do</a></span></div>`:`<div class="ob-note ob-ckfirst">${ic('okc')}<span>Every check that can be made is in place.</span></div>`}
       ${G.map(([g,ks])=>`<div class="ob-lbl">${g}</div><div class="ob-cks">${ks.map(x=>cellH(S.C.find(c=>c.k===x))).join('')}</div>`).join('')}
       ${papers?`<p class="ob-est">${papers}</p>`:''}
-      ${fin?`<p class="ob-end"><button class="btn primary" data-ob="home">Go to my Home page</button></p>`:`<div class="ob-bxgo">${sec.key?`<button class="btn primary" data-ob="next">Continue</button>`:`<button class="btn primary" data-ob="next">${ic('lock')}Lock it now · 4 min</button>`}<button class="btn" data-ob="home">Go to Home</button><span class="hint">${sec.key?'':'Your policy papers, policy numbers and nominees are locked along with everything else once you lock Roots. '}Goals, nominees and a Will wait in Finish setting up.</span></div>`}`};
+      ${fin?`<p class="ob-end"><button class="btn primary" data-ob="home">Go to my Home page</button></p>`:`<div class="ob-bxgo">${sec.key?`<button class="btn primary" data-ob="next">Continue</button>`:`<button class="btn primary" data-ob="next">${ic('lock')}Lock it now</button>`}<button class="btn" data-ob="home">Go to Home</button><span class="hint">${sec.key?'':'Your policy papers, policy numbers and nominees are locked along with everything else once you lock Roots. '}Goals, nominees and a Will wait in Finish setting up.</span></div>`}`};
   }
   if(k==='loans'){
     const mine=new Set(Object.values(o.loan)), wiz=state.loans.filter(l=>mine.has(l.id)), other=state.loans.filter(l=>!mine.has(l.id)), on=new Set(wiz.map(l=>l.type));
@@ -9721,7 +9756,7 @@ function hmFireTile(kpi){
 function obDropBox(k){
   const pol=k==='pol', sp=state.members.some(m=>m.rel==='spouse');
   return `<div class="ob-drop"><input type="file" id="impFile" multiple accept=".xlsx,.csv,.tsv,.txt,.xls,text/csv,text/plain,text/tab-separated-values,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden><input type="file" id="obPolFile" multiple accept="application/pdf,.pdf" hidden>
-    <span class="ob-dri">${ic('upload')}</span><span class="ob-drt"><b>${pol?'Drop your policy PDFs':`Drop your broker statements${sp?', yours and your spouse’s':''}`}</b><span>${pol?'The health policy and the term plan. Several at once is fine. Read on this Mac in about 20–30 seconds each; nothing is sent anywhere.':'The holdings report from Groww or your broker, as Excel or CSV: shares and mutual funds. Several at once is fine. Each file picks its person from the name on it.'}</span></span>
+    <span class="ob-dri">${ic('upload')}</span><span class="ob-drt"><b>${pol?'Drop your policy PDFs':`Drop your broker statements${sp?', yours and your spouse’s':''}`}</b><span>${pol?'The health policy and the term plan. Several at once is fine. Read on this Mac in about 20–30 seconds each; nothing is sent anywhere.':'The holdings report from your broker or fund app, as Excel or CSV: shares and mutual funds. Several at once is fine. Each file picks its person from the name on it.'}</span></span>
     <span class="ob-drb"><button class="btn primary" data-obp="${pol?'pol':'imp'}">Choose files…</button><button class="btn" data-obp="type" data-k="${pol?'obType':'obKinds'}">Type it in</button></span></div>`;
 }
 function obPapers(){
@@ -15741,6 +15776,67 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(a==='inLotWorth'){const D=inLotData(h); if(!D.known) return; const was={value:h.value,asOf:h.asOf,src:h.src}; h.value=Math.round(D.worth); h.asOf=Date.now(); h.src={how:'typed',at:isoOf(Date.now())}; save(); render(); toast(`Worth is now ${rs(D.worth)}.`,()=>{Object.assign(h,was); save(); render()},6000); return}
 },true);
 /* p3-imports js end */
+
+/* p3-ui-forms js start */
+/* UI audit, area forms (build plan 3). Display-only fixes to the edit forms, the kind picker, guided setup, the lock and
+   sign-in screens. Nothing here changes a figure or a rule. Wraps only; no top-level const read at load. */
+var UF_NAME={stocks:'e.g. Shares in my demat account',eqmf:'e.g. Index fund SIP',hybmf:'e.g. Balanced fund',debtmf:'e.g. Liquid fund for emergencies',rsu:'e.g. Shares from my employer',foreign:'e.g. US shares',pms:'e.g. PMS account',aif:'e.g. Category II AIF',
+  cash:'e.g. Savings account',fd:'e.g. FD at the bank',post:'e.g. NSC at the post office',ppf:'e.g. PPF account',ssy:'e.g. Sukanya account for my daughter',bonds:'e.g. Government savings bonds',epf:'e.g. Employer PF',nps:'e.g. NPS pension account',
+  gold:'e.g. Gold chain, gold bonds',silver:'e.g. Silver coins',realestate:'e.g. Flat in Pune',reit:'e.g. REIT units',ins:'e.g. Endowment policy',lent:'e.g. Loan to a cousin',chit:'e.g. Chit fund, 20 members',crypto:'e.g. Coins in an app',other:'e.g. A painting'};
+var UF_VALUE={cash:'The balance today, in the accounts and at home.',lent:'What is still owed to you today.',realestate:'What it would sell for today. Only your family’s share.',chit:'What you have paid in so far.',epf:'The balance on the PF passbook.',nps:'The value on the NPS statement.',ppf:'The balance in the passbook.',ssy:'The balance in the passbook.',fd:'What the deposits hold today, with interest.'};
+var UF_MONTH={eqmf:'Your SIP into it each month.',hybmf:'Your SIP into it each month.',debtmf:'Your SIP into it each month.',stocks:'If you buy shares every month.',epf:'The PF cut from your salary each month.',nps:'What goes into it each month.',fd:'The RD instalment, if it is a recurring deposit.',post:'What you put in each month (RD, PPF).',ppf:'What you put in each month.',ssy:'What you put in each month.',chit:'The monthly payment.',lent:'If you lend more each month.',ins:'The premium each month.'};
+var UF_REF={cash:'e.g. Account ending 4521',fd:'e.g. FD receipt ending 4521',epf:'e.g. UAN ending 4321',nps:'e.g. PRAN ending 1234',stocks:'e.g. Demat ID ending 2345',ppf:'e.g. Passbook number',post:'e.g. Certificate number',ssy:'e.g. Passbook number',realestate:'e.g. Deed 1234 of 2019',lent:'e.g. Note or cheque number',gold:'e.g. Locker number',rsu:'e.g. Employee ID'};
+{const o=formFields; formFields=function(list,x){let r=o.apply(this,arguments); try{
+  if(list==='holdings'&&x){const c=x.cls;
+    r=r.map(f=>{if(!Array.isArray(f)) return f; const g=f.slice();
+      if(g[0]==='name'&&UF_NAME[c]) g[3]=UF_NAME[c];
+      else if(g[0]==='value'&&UF_VALUE[c]&&!(c==='gold'&&x.gtype==='physical')) g[5]=String(g[5]||'').replace('What you would get if you sold or closed it today.',UF_VALUE[c]);
+      else if(g[0]==='monthly'&&UF_MONTH[c]) g[5]=UF_MONTH[c];
+      else if(g[0]==='backBy') g[3]='e.g. '+(YEAR+3);
+      return g});
+    if(c==='lent'&&!x.monthly) r=r.filter(f=>!(Array.isArray(f)&&(f[0]==='monthly'||f[0]==='stepup')));
+    /* money lent: "Worth today" pairs with "Total you put in"; the year it comes back sits next to "Started on" */
+    const bi=r.findIndex(f=>Array.isArray(f)&&f[0]==='backBy'), si=r.findIndex(f=>Array.isArray(f)&&f[0]==='since');
+    if(bi>=0&&si>=0&&bi<si){const [b]=r.splice(bi,1); r.splice(r.findIndex(f=>Array.isArray(f)&&f[0]==='since')+1,0,b)}
+  }
+  if(list==='goals'&&x){
+    r=r.map(f=>{if(!Array.isArray(f)) return f; const g=f.slice();
+      if(g[0]==='pri'&&g[3]&&typeof g[3]==='object'){const p=gPri(x), M={must:'Must have: paid first',want:'Would like: can wait'}; g[3]=p==='must'?{must:M.must,want:M.want}:{want:M.want,must:M.must};
+        g[5]='Must have: paid first, after your safety net. Would like: waits, or moves to a later year, when the money does not stretch to every goal.'}
+      if(g[0]==='latest') g[3]='e.g. '+((+x.year||YEAR)+2);
+      if(g[0]==='owner') g[4]=0;
+      return g});
+    /* "Year you need the money" and "Latest year it could wait until" side by side; the price rise next to "Who is it for?" */
+    const li=r.findIndex(f=>Array.isArray(f)&&f[0]==='latest'), yi=r.findIndex(f=>Array.isArray(f)&&f[0]==='year');
+    if(li>=0&&yi>=0){const [l]=r.splice(li,1); r.splice(yi+1,0,l)}
+  }}catch(e){console.error(e)} return r}}
+/* the picker: an amount never breaks from its unit ("₹50 L") */
+{const o=kpHTML; kpHTML=function(){return o.apply(this,arguments).replace(/(₹[\d.,]+) (L|Cr)\b/g,'$1&nbsp;$2')}}
+/* the form: property is owned in names, not run as an account; HUF explained the first time it is chosen */
+{const o=sheetHTML; sheetHTML=function(){let r=o.apply(this,arguments); try{
+  if(editing&&editing.list==='holdings'){const x=itemOf('holdings',editing.id);
+    if(x&&['realestate','lent','gold','silver','other'].includes(x.cls)) r=r.replace('>Single or joint account?<','>In one name or joint names?<').replace(/How the account is run \(“Joint: either one can use it”\) stays a separate question under Details for your family\. /,'')
+      .replace('>First name on the account<','>First name on the papers<').replace('For tax, the bank’s slip is in the first-named holder’s name, and whose','For tax, whose');
+    r=r.replace('The HUF’s holdings count in the family’s net worth','An HUF (Hindu Undivided Family) holds money in its own name. Its holdings count in the family’s net worth')}
+  }catch(e){console.error(e)} return r}}
+function ufDom(){
+  const sh=document.querySelector('#sheet .sheet'); if(!sh||!editing) return;
+  const x=itemOf(editing.list,editing.id); if(!x) return;
+  if(editing.list==='holdings'){const i=sh.querySelector('[data-bind$=":ref"]'); if(i&&UF_REF[x.cls]) i.placeholder=UF_REF[x.cls]}
+  /* the person form: "Add for Asha: Investment · Loan · Policy" and "See your money" on one row */
+  const ad=sh.querySelector('.fm-adds'); if(ad&&!ad.dataset.uf){ad.dataset.uf='1';
+    const nm=(x.name||'').trim(), self=!nm||nm.toLowerCase()==='you'||x.rel==='self', first=nm.split(/\s+/)[0]||nm, who=self?'you':first;
+    for(const b of ad.querySelectorAll('[data-addfor]')){const l=b.dataset.addfor.split(':')[0], t={holdings:'Investment',loans:'Loan',policies:'Policy'}[l]; if(!t) continue;
+      b.setAttribute('aria-label',(b.textContent||'').trim()); const ic=b.querySelector('svg'); b.textContent=''; if(ic) b.append(ic); b.append(t)}
+    const lab=document.createElement('span'); lab.className='uf-for'; lab.textContent='Add for '+who+':'; ad.prepend(lab);
+    const p=ad.nextElementSibling, s=p&&p.tagName==='P'?p.querySelector('.btn[data-scope]'):null;
+    if(s&&p.children.length===1){const sp=document.createElement('span'); sp.className='uf-sp'; ad.append(sp,s); p.remove();
+      if(!self&&first!==nm){s.setAttribute('aria-label',(s.textContent||'').trim()); const ic=s.querySelector('svg'); s.textContent=''; if(ic) s.append(ic); s.append(`See ${first}’s money`)}}}
+}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{ufDom()}catch(e){console.error(e)} return v}}
+/* guided setup: the part holding goals, stopping work and market falls says so */
+if(typeof J2_PARTS!=='undefined'&&J2_PARTS[4]&&J2_PARTS[4][0]==='Goals') J2_PARTS[4][0]='Goals & retirement';
+/* p3-ui-forms js end */
 
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
