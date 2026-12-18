@@ -1,0 +1,19 @@
+Scheme Code;ISIN Div Payout/ ISIN Growth;ISIN Div Reinvestment;Scheme Name;Plan;Option;Net Asset Value;Date
+
+Open Ended Schemes(Equity Scheme - Large Cap Fund)
+
+Example Mutual Fund
+
+900101;INF000X01AA1;-;Example Large Cap Index Fund;Direct Plan;Growth Option;62.2222;17-Dec-2026
+900102;INF000X01AB9;INF000X01AC7;Example Large Cap Index Fund;Regular Plan;IDCW Option;31.0500;17-Dec-2026
+900103;INF000X01AD5;-;Example Large Cap Fund;Regular Plan;Growth Option;85.0000;17-Dec-2026
+
+Open Ended Schemes(Equity Scheme - Mid Cap Fund)
+
+Sample Mutual Fund
+
+900201;INF000Y01AA9;-;Sample Midcap Index Fund;Direct Plan;Growth Option;27.2000;17-Dec-2026
+900202;INF000Y01AB7;-;Sample Flexi Cap Fund;Direct Plan;Growth Option;45.0000;17-Dec-2026
+900203;INF000Y01AC5;-;Sample Closed Fund;Direct Plan;Growth Option;N.A.;17-Dec-2026
+900204;INF000Y01AD3;-;Sample Liquid Fund;Direct Plan;Growth Option;1,234.5678;16-Dec-2026
+a broken line;;;

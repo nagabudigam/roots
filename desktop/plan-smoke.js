@@ -146,6 +146,45 @@ app.whenReady().then(async () => {
   { const src = fs.readFileSync(path.join(__dirname, '..', 'www', 'index.html'), 'utf8'), ok = !src.includes('bank statements · .csv .xlsx .pdf'); n++; if (!ok) fails++;
     console.log(`${ok ? 'PASS' : 'FAIL'} drop screen says what works today (no .pdf bank statements)`); }
 
+  /* ---- p3-fresh (Wave 1): T4-A sources and dates, T3-A today's price file. Made-up fixture: desktop/fixtures/NAVAll-sample.txt ---- */
+  { const NAV = JSON.stringify(fs.readFileSync(path.join(__dirname, 'fixtures', 'NAVAll-sample.txt'), 'utf8'));
+    await check('fresh: the price file is read (heading, sections, N.A. and broken lines skipped, old and headless layouts too)', `
+      const P=prcParse(${NAV}), old=prcParse('Scheme Code;ISIN Div Payout/ ISIN Growth;ISIN Div Reinvestment;Scheme Name;Net Asset Value;Date\\n\\nX Mutual Fund\\n111;INF000Z01AA1;-;Old Layout Fund - Direct - Growth;10.5;17-Dec-2026\\n');
+      const bare=prcParse('222;INF000Z01AB9;-;No Heading Fund;Direct Plan;Growth Option;20.25;17-Dec-2026');
+      const ok=P.n===6&&P.nav['900101']===62.2222&&P.nav['900204']===1234.5678&&!P.nav['900203']&&isoOf(P.asOf)==='2026-12-17'&&P.byIsin['INF000X01AC7']==='900102'
+        &&old.nav['111']===10.5&&old.byIsin['INF000Z01AA1']==='111'&&bare.nav['222']===20.25&&prcIs(${NAV})&&!prcIs('Stock Name,ISIN,Quantity\\nAAA LTD,INE000A01001,10\\n');
+      return JSON.stringify({ok,why:P.n+' lines, as of '+isoOf(P.asOf)})`);
+    await check('fresh: a dropped .txt price file goes to the price reader, a .csv still to the import; no change before Update', `${S}
+      prc=null; imp=null; await impLoad(new File([${NAV}],'NAVAll.txt',{type:'text/plain'}));
+      const a=!!(prc&&prc.n===6)&&!imp; prc=null; await impLoad(new File(['Stock Name,ISIN,Quantity,Average buy price,Buy value,Closing price,Closing value,Unrealised P&L\\nAAA LTD,INE000A01001,10,100,1000,150,1500,500\\n'],'groww-stocks.csv',{type:'text/csv'}));
+      const b=!!(imp&&imp.parts)&&!prc; imp=null; render();
+      return JSON.stringify({ok:a&&b,why:'price file '+a+', statement '+b})`);
+    await check('fresh: funds matched by ISIN and by name, revalued through applyPrices on Update, h.src prices, undo puts them back', `${S}
+      const h=state.holdings, f1=h[1], f2=h[7]; Object.assign(f1,{isin:'INF000X01AA1',qty:18000,src:{how:'statement',at:'2026-11-30'},asOf:new Date(2026,10,30).getTime()}); Object.assign(f2,{name:'Sample Flexi Cap Fund Direct Growth',qty:8000});
+      const before=JSON.stringify([f1,f2]), net0=totals().net; prc=null; await prcLoad(new File([${NAV}],'NAVAll.txt'));
+      const c=prcCalc(), card=prcCard(); prcApply();
+      const ok1=c.changes.length===2&&f1.value===Math.round(18000*62.2222)&&f2.value===360000&&f1.code==='900101'&&f2.code==='900202'&&f1.src.how==='prices'&&f1.src.at==='2026-12-17'&&f1.src.units==='2026-11-30'
+        &&state.prices.asOf==='2026-12-17'&&state.prices.nav['900101']===62.2222&&/^prices of 17 Dec/.test(fresh(f1).line)&&/units from statement 30 Nov/.test(frxText(f1))&&/Fund prices as of/.test(card)&&/Not in this file/.test(card);
+      tab='data'; sub.data='assets'; render(); const page=document.querySelector('#main').innerText, ok2=/2 funds revalued/.test(page)&&/Fund prices as of 17 Dec 2026/.test(page);
+      prcUndo(); const ok3=JSON.stringify([f1,f2])===before&&totals().net===net0&&!state.prices.asOf;
+      return JSON.stringify({ok:ok1&&ok2&&ok3,why:'apply '+ok1+', page '+ok2+', undo '+ok3})`);
+    await check('fresh: a typed fund is picked from the file once and its units typed, then it is revalued', `${S}
+      prc=null; await prcLoad(new File([${NAV}],'NAVAll.txt')); const f=state.holdings[1];
+      const a=prcCalc().miss.includes(f); prc.links[f.id]='900201'; const b=prcCalc().noUnits.includes(f); prc.units[f.id]=10000; const c=prcCalc().changes.find(x=>x.id===f.id);
+      prc=null; return JSON.stringify({ok:a&&b&&!!c&&c.now===272000})`);
+    await check('fresh: typing a value writes h.src typed today; an import writes h.src statement', `${S}
+      state.sample=false; const h=state.holdings[3]; editing={list:'holdings',id:h.id}; render(); const el=document.querySelector('[data-bind="holdings:'+h.id+':value"]');
+      el.value='3,20,000'; el.dispatchEvent(new Event('change',{bubbles:true})); editing=null; render(); const a=h.value===320000&&h.src.how==='typed'&&h.src.at===isoOf(Date.now());
+      await impLoad(new File(['Stock Name,ISIN,Quantity,Average buy price,Buy value,Closing price,Closing value,Unrealised P&L\\nAAA LTD,INE000A01001,10,100,1000,150,1500,500\\n'],'groww-stocks.csv',{type:'text/csv'}));
+      imp.owner=state.members[0].id; applyImport(); const s=state.holdings.find(x=>x.isin==='INE000A01001'), b=!!s&&s.src.how==='statement'&&!!s.src.at; imp=null; state=sample(); render();
+      return JSON.stringify({ok:a&&b,why:'typed '+a+', statement '+b})`);
+    await check('fresh: one family strip and a grey line under each value; "Still right" makes a figure fresh', `${S}
+      const home=freshStrip(); tab='data'; sub.data='assets'; frxOpen=null; render(); const m=document.querySelector('#main'), t=m.innerText;
+      const lines=m.querySelectorAll('.own-t .frx-ln').length, inv=state.holdings.filter(h=>h.cls!=='realestate'&&h.value>0).length;
+      const ok1=/1 figure needs a look/.test(home)&&/shares/.test(home)&&/10 of 11 figures are fresh/.test(t)&&lines===inv&&m.querySelectorAll('.frx-i').length===1&&!/Value is \\d+ days old/.test(t)&&/Drop today’s price file/.test(t);
+      const old=state.holdings[2]; frxOk(old.id); const ok2=fresh(old).word==='fresh'&&/^checked /.test(frxText(old))&&/All 11 figures are fresh/.test(freshStrip());
+      return JSON.stringify({ok:ok1&&ok2,why:'strip '+ok1+' ('+lines+' of '+inv+' lines), still right '+ok2})`);
+  }
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
   app.exit(fails || errors.length ? 1 : 0);

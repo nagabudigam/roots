@@ -204,7 +204,7 @@ async function main() {
   let L = JSON.parse(await js(`return JSON.stringify(state.impLog||[])`));
   ok(L.filter(x => x.owner === 'mR').length === 3 && L.filter(x => x.owner === 'mP').length === 1, 'history: 3 imports for Ravi, 1 for Priya (undone one left out)', L.map(x => x.owner + ':' + x.kinds));
   ok(!JSON.stringify(L).includes('.xlsx'), 'history: no file names kept');
-  ok(/never imported|days old|updated today/.test(await js(`return freshStrip()`)), 'Home strip: how old the figures are');
+  ok(/figures are fresh|need(s)? a look/.test(await js(`return freshStrip()`)), 'Home strip: how fresh the family’s figures are (one family strip, p3-fresh)');
 
   // 9c. v6 (F14): a fund missing from two newer statements is offered for removal, with undo
   await js(`const h=state.holdings.find(h=>/^Delta/.test(h.name)); h.imp.goneAt-=10*864e5; save(); return 1`);
