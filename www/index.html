@@ -5510,7 +5510,7 @@ table.dr-acc{min-width:860px;font-size:13px} table.dr-acc th{white-space:normal;
 table.dr-acc td{vertical-align:top} table.dr-acc td small{display:block;color:var(--text2);font-size:12px;font-weight:400}
 table.dr-acc td.num b{font-variant-numeric:tabular-nums} table.dr-acc .dr-rl{color:var(--text2);max-width:300px;line-height:1.4}
 table.dr-acc tr.dr-nh td{color:var(--text2)} table.dr-acc tr.dr-sum td{border-top:2px solid var(--axis)}
-table.dr-acc td:last-child{white-space:nowrap}
+table.dr-acc td:last-child{white-space:nowrap} table.dr-acc tr.dr-sum td:last-child{white-space:normal}
 .dr-e{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600} .dr-e .ic{width:14px;height:14px}
 .dr-e.part{color:var(--tl-amber)} .dr-e.any{color:var(--tl-green)}
 button.btn.sm.dr-x{height:26px}
@@ -5569,12 +5569,20 @@ svg.dr-med{display:block;width:100%;max-width:640px;height:auto} .dr-ax{font-siz
 .dr-wi>div{border:1px solid var(--border);border-radius:12px;padding:12px} .dr-wi p{margin:4px 0 0} .dr-ft{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
 table.dr-age{max-width:560px} table.dr-age td.num,table.dr-age th.num{text-align:right}
 .dr-fine{margin:4px 0 0}
-@media (min-width:601px) and (max-width:1180px){table.dr-acc{min-width:0} table.dr-acc .dr-rl{max-width:none;min-width:180px}}
+@media (min-width:601px) and (max-width:1180px){table.dr-acc{min-width:0} table.dr-acc .dr-rl{max-width:none;min-width:180px} table.dr-acc td.num small{white-space:normal;min-width:90px} table.dr-acc td:first-child{min-width:120px}}
 @media (max-width:1180px){.dr-bs{grid-template-columns:minmax(0,1fr)} .dr-ar{flex-direction:row;padding:6px 0} .dr-ar span .ic{transform:rotate(-90deg)}}
 @media (max-width:600px){table.dr-acc{min-width:0} table.dr-acc tr:first-child{display:none} table.dr-acc,table.dr-acc tbody,table.dr-acc tr,table.dr-acc td{display:block;width:100%}
   table.dr-acc tr{border-top:1px solid var(--grid);padding:8px 0} table.dr-acc td{border:0!important;padding:2px 0;text-align:left!important}
   table.dr-acc td.num:not(:empty)::before{content:attr(data-l);color:var(--text2);font-size:12px;margin-right:6px} table.dr-acc .dr-rl{max-width:none} table.dr-acc .dr-na{display:none}
   .dr-you b{font-size:11px}}
+.dr-e.past{color:var(--text2)}
+.dr-tk span.s{transform:none} .dr-tk span.e{transform:translateX(-100%)}
+svg.dr-med-n{display:none}
+.dr-tiles .tile .v.dr-none{color:var(--text2)}
+.dr-vn .ic{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+ul.dr-ul{list-style:disc}
+@media (max-width:600px){svg.dr-med:not(.dr-med-n){display:none} svg.dr-med-n{display:block;max-width:420px} .dr-tk span:nth-child(even){display:none}
+  table.dr-age{font-size:12px} table.dr-age th,table.dr-age td{padding-left:6px;padding-right:6px}}
 /* p3-draw css end */
 </style>
 </head>
@@ -17389,12 +17397,14 @@ if(typeof OB_KINDS!=='undefined'){const s=OB_KINDS.find(z=>z[0]==='other'); if(s
                 line, by age. Retirement's "takes out X%" and the spending band both read it.
      drBuckets() D4: the income floor, the three buckets (shares follow the mix rule after work stops: mx7RetEq), what fills
                 each, and what stays outside; in today's prices.
-     drTax()    D4: a rough yearly tax once work stops, as of FY 2026-27, to check with a CA.
+     drTax()    D4: a rough yearly tax once work stops (index-fund gains, plus slab tax on SCSS and bucket 1–2 interest and the
+                NPS pension), as of FY 2026-27, to check with a CA.
      drBand()   L2: the spending band in rupees, the family's plan on it, the must-pay floor, bad-market range and what-ifs.
    New saved fields (all optional, old files load unchanged): holding.pfEmp = 'full' | 'ceil' | 'unsure' (what the employer
    adds to PF), state.draw = {q:{top, par}} (premium quotes the family typed for a top-up and a parent's policy). */
 const DR={eps:8.33,gainShare:.8,oop:15000,topPerL:400,parPerL:4000,scssMax:30e5,cess:4,b1Years:3,step:10,raiseOf:.8};
 const drNum=x=>typeof x==='number'&&isFinite(x)?x:0;
+const drFirst=nm=>{nm=String(nm||''); return nm.length>14?nm.split(/\s+/)[0]:nm}; /* a long name shortened to its first word, as the Whose column does */
 function drDefl(yrs){return Math.pow(1+state.levers.inflation/100,Math.max(0,yrs||0))}
 const drAF=(span,g)=>Math.abs(1-g)<1e-9?span:(1-Math.pow(g,span))/(1-g); /* the needs() sum: a year's spending, raised with prices, taken at the start of each year */
 /* one holding's own path, month by month, in the engine's own method (simulate): growth each month at its kind's rate, the
@@ -17423,7 +17433,7 @@ function drAccts(){
   const W=workPlan(), R=W.R, yrs=n.yrs, retY=YEAR+yrs, pool=retirePool(), L=state.levers;
   const start=new Map(pool.parts.map(x=>[x.h.id,x.amt])), parts=pool.parts.map(x=>x.h);
   const at=(h)=>{const g=drGrow(h,start.get(h.id)||0,h.monthly,R,W); return g[R]};
-  const rows=[], add=r=>rows.push(r), who=h=>{const m=member(h.owner); return m?(m.name.length>14?m.name.split(/\s+/)[0]:m.name):'Shared'};
+  const rows=[], add=r=>rows.push(r), who=h=>{const m=member(h.owner); return m?drFirst(m.name):'Shared'}, y0=YEAR+(NOW.getMonth()>=6?1:0);
   const pfRule=rule('pf.taxInt')||{limit:25e4}, pfPart=rule('pf.partial')||{keep:25,serviceMonths:12}, ltcg=rule('ltcg.limit'), ltR=rule('ltcg.rate');
   const exit=rule('nps.exit60')||{lump:80,annuity:20}, gov=rule('nps.govt')||{lump:60,annuity:40}, small=rule('nps.small')||{allLump:8e5,tier:12e5,lumpMax:6e5};
   let empFV=0, taxFV=0, npsCut=0, penPV=0, altFV=0, pens=[], pfQs=[];
@@ -17434,10 +17444,10 @@ function drAccts(){
     /* tax on PF interest: your own money above the yearly limit; the tax paid each year is money that no longer grows to R */
     const s=(h.stepup??(m&&m.hike!=null?m.hike:L.hike))/100, stopY=Math.floor(payStop(h,W)/12), rate=classRet(h)/100, slab=(drSlab(m)/100)*(1+drCess()/100), lim=(emp>0?pfRule.limit:(pfRule.noEmployer||pfRule.limit))||25e4;
     let ex=0, tax=0, pass=null;
-    for(let y=0;y<yrs;y++){const C=y<stopY?12*own*Math.pow(1+s,y):0; if(C>lim&&pass==null) pass=YEAR+y; const i=ex*rate; tax+=i*slab*Math.pow(1+rate,Math.max(0,yrs-y-1)); ex=ex*(1+rate)+Math.max(0,C-lim)}
+    for(let y=0;y<yrs;y++){const C=y<stopY?12*own*Math.pow(1+s,y):0; if(C>lim&&pass==null) pass=y?y0+y:'now'; const i=ex*rate; tax+=i*slab*Math.pow(1+rate,Math.max(0,yrs-y-1)); ex=ex*(1+rate)+Math.max(0,C-lim)}
     empFV+=eG; taxFV+=tax; if(earn&&own>0) pfQs.push({h,m,emp,alt:alt-eG,ans:h.pfEmp||''});
     add({k:'pf',h,label:'PF (EPF)',rate:classRet(h),who:who(h),today:start.get(h.id)||0,mo:own,emp,at:at(h)+eG-tax,empAt:eG,tax,pass,early:'part',
-      rule:`Interest is tax-free on your own money up to ${fmt(lim)} a year.${pass?` From ${pass} ${m&&ckYou(m.name)?'you put':esc(m?m.name:'')+' puts'} in more; interest on the extra is taxed each year.`:''}`});
+      rule:`Interest is tax-free on your own money up to ${fmt(lim)} a year.${pass?(()=>{const you=m&&ckYou(m.name), nm=you?'you':esc(drFirst(m?m.name:''));return pass==='now'?` ${you?'You already put':nm+' already puts'} in more; interest on the extra is taxed each year.`:` From ${pass} ${nm} put${you?'':'s'} in more; interest on the extra is taxed each year.`})():''}`});
   }
   /* NPS: at 60 part becomes a pension (never cashed); the rest is a lump sum */
   for(const h of parts.filter(h=>h.cls==='nps')){
@@ -17448,7 +17458,7 @@ function drAccts(){
     const cut=m60<=R?P*Math.pow(1+classRet(h)/100,(R-m60)/12):P/Math.pow(1+L.postRet/100,(m60-R)/12), sp=Math.max(1,n.span), y0=Math.max(1,Math.ceil((m60-R)/12)), r=L.postRet/100;
     let pv=0; for(let k=y0;k<=sp;k++) pv+=12*pen/Math.pow(1+r,k);
     npsCut+=cut; penPV+=pv; if(pen>0) pens.push({h,m,pen,year:YEAR+Math.ceil(m60/12),P,ann,govt});
-    add({k:'nps',h,label:'NPS',rate:classRet(h),who:who(h),today:start.get(h.id)||0,mo:drNum(h.monthly),emp:0,at:g[R]-cut,pen,early:'part',
+    add({k:'nps',h,label:'NPS',rate:classRet(h),who:who(h),today:start.get(h.id)||0,mo:drNum(h.monthly),emp:0,at:g[R]-cut,pen,early:a>=60?'past':'part',past:a>=60,ann:Math.round(ann*100),govt,
       rule:a>=60?'Already past 60: what is left can be taken out as the scheme allows.':`At 60 (${YEAR+Math.ceil(m60/12)}): ${govt?`for a government job, ${gov.lump}% as a lump sum and ${gov.annuity}% becomes a pension`:`up to ${exit.lump}% as a lump sum, at least ${exit.annuity}% becomes a pension. All of it as a lump sum if it is ${fmt(small.allLump)} or less`}.`});
   }
   const grp=(k,label,rule0,early)=>{const hs=parts.filter(h=>drKind(h)===k); if(!hs.length) return; const ws=[...new Set(hs.map(who))];
@@ -17475,8 +17485,12 @@ function drMed(o){
   const q=(state.draw&&state.draw.q)||{}, prem0=own.reduce((s,p)=>s+drNum(p.premium),0), have=own.reduce((s,p)=>s+drNum(p.cover),0);
   const big=md.city==='metro', aim45=(big?30:25)*LAKH, aim=Math.max(md.fam,md.old>=45?aim45:0), old=md.old, y45=old&&old<45?YEAR+45-old:null, aimLater=Math.max(aim,aim45);
   const gap=Math.max(0,aimLater-have), top=gap>0?(q.top>0?q.top:gap/LAKH*DR.topPerL):0;
-  const pars=md.parents.map(m=>{const has=hp.some(p=>!p.employer&&(p.owner===m.id||insMedWho(p).includes(m.id))); const prem=has?0:(q.par>0?q.par:md.par/Math.max(1,md.parents.length)/LAKH*DR.parPerL);
-    return {m,has,cover:has?0:md.par/Math.max(1,md.parents.length),prem,till:m.birth+90,quote:q.par>0}});
+  /* parents: one with a policy keeps paying its premium (counted here); one without gets Insurance's own aim (md.par, for all the
+     parents with none) and premium range by age (insSeniorCost), the middle of it until the family adds a quote */
+  const covers=m=>hp.filter(p=>!p.employer&&(p.owner===m.id||insMedWho(p).includes(m.id))), bare=md.parents.filter(m=>!covers(m).length), mid=c=>(c[0]+c[1])/2;
+  const pars=md.parents.map(m=>{const cv=covers(m), has=cv.length>0, paid=cv.filter(p=>p.owner===m.id).reduce((s,p)=>s+drNum(p.premium),0), range=has?null:insSeniorCost(age(m));
+    const prem=has?paid:(q.par>0?q.par:Math.round((bare.length>1?.85:1)*mid(range)/1000)*1000);
+    return {m,has,paid,cover:has?0:md.par,prem,range,two:bare.length>1,till:m.birth+90,quote:q.par>0}});
   const ad=adults().filter(m=>!par.has(m.id)), oop=DR.oop*Math.max(1,Math.min(2,ad.length));
   const workEnds=work.map(p=>{const m=member(p.owner); return {p,year:m?YEAR+Math.round(W.stopOf(m)/12):retY}});
   const end=retY+span, path=[]; let pv=0, prem=0, cst=0;
@@ -17529,19 +17543,27 @@ function drBuckets(){
 function drTax(){
   const B=drBuckets(); if(!B) return null; const rate=rule('ltcg.rate')||12.5, ex=rule('ltcg.limit')||125000, cess=drCess(), ad=adults(), who=Math.max(1,Math.min(2,ad.length));
   const draw=B.gapY, gain=draw*DR.gainShare, t=y=>Math.max(0,y-ex*who)*rate/100*(1+cess/100), normal=t(gain), after=t(2*gain);
-  const slabs=rule('tax.new.slabs'), nil=Array.isArray(slabs)?slabs[0][0]:4e5, reb=(rule('tax.new.rebate')||{}).upto||12e5;
-  const per=Math.max(0,...B.scss.map(x=>x.amt*(rule('scss.rate')||8.2)/100),0)+12*B.pen/who;
-  return {normal,after,draw,gain,rate,ex,cess,who,per,nil,reb,slabWord:per<=nil?`under ${fmt(nil)} each, so no slab tax in the new regime`:per<=reb?`under ${fmt(reb)} each, so no tax after the new regime's rebate`:'above the rebate limit: some slab tax is due'};
+  const slabs=rule('tax.new.slabs'), S=Array.isArray(slabs)?slabs:[[4e5,0],[8e5,5],[12e5,10],[16e5,15],[20e5,20],[24e5,25],[null,30]], nil=S[0][0]||4e5, reb=(rule('tax.new.rebate')||{}).upto||12e5;
+  /* income taxed at the slab each year: SCSS interest, interest on the rest of buckets 1 and 2 (FDs, savings, debt and hybrid funds,
+     counted as if paid each year; a debt fund's gain is taxed the same way, but only when it is taken out) and the NPS pension */
+  const fdR=drNum(state.levers.returns&&state.levers.returns.fd)||7, sc=B.scss.reduce((s,x)=>s+x.amt,0), scI=sc*(rule('scss.rate')||8.2)/100, fdI=(B.b1+Math.max(0,B.b2-sc))*fdR/100, penY=12*B.pen;
+  const inc=scI+fdI+penY, per=inc/who;
+  const slab=x=>{if(x<=reb) return 0; let tx=0, lo=0; for(const [hi,p] of S){const top=hi==null?Infinity:hi; if(x>lo) tx+=(Math.min(x,top)-lo)*p/100; lo=top; if(x<=top) break} return tx*(1+cess/100)};
+  const slabTax=slab(per)*who;
+  return {normal:normal+slabTax,after:after+slabTax,gainTax:normal,slabTax,draw,gain,rate,ex,cess,who,per,inc,scI,fdI,penY,fdR,nil,reb,
+    slabWord:per<=nil?`about ${fmt(per)} a year${who>1?' each':''}, under ${fmt(nil)}, so no slab tax in the new regime`:per<=reb?`about ${fmt(per)} a year${who>1?' each':''}, under ${fmt(reb)}, so no tax after the new regime’s rebate`:`about ${fmt(per)} a year${who>1?' each':''}, above the ${fmt(reb)} rebate limit, so slab tax of about ${fmt(slabTax)} a year${who>1?' for both':''}`};
 }
 /* L2: the spending band in rupees a month (today's prices), and what a bad or a good first year would do */
 function drBand(){
   const B=drBuckets(); if(!B) return null; const S=B.S, d=B.d, money=S.money/d, mo=x=>x*money/12, spendMo=B.spend/12;
-  let lo=null; try{const n=S.X.n, mc=monteCarlo({months:(n.yrs+n.span)*12,skipRE:true}), R=workPlan().R; if(mc.p10[R]!=null&&n.proj>0) lo=Math.max(0,mc.p10[R]*(S.X.likely/n.proj)-S.med)/d}catch(e){}
+  /* a bad market (1 path in 10): before work stops, the money when it stops; once it has stopped, the money after one bad year
+     (its spending taken), with the lines a year older */
+  const live=S.X.n.yrs===0, g1=(1+state.levers.inflation/100)/(1+state.levers.postRet/100), trimAt1=1/drAF(Math.max(1,state.levers.life-S.a0-1),g1), raiseAt1=trimAt1*DR.raiseOf;
+  let lo=null; try{const n=S.X.n, mc=monteCarlo({months:(n.yrs+n.span)*12,skipRE:true}), R=workPlan().R, k=live?12:R; if(mc.p10[k]!=null&&n.proj>0) lo=Math.max(0,mc.p10[k]*(S.X.likely/n.proj)-S.med)/(live?drDefl(1):d)}catch(e){}
   const must=B.ess*spendMo, fall=(assume('fall')||30)/100, e=B.M0>0?B.b3/B.M0:0, after=money-fall*B.b3, good=(money-B.spend)*(e*1.12+(1-e)*1.01);
-  const l1=S.lines.find(x=>x.age===S.a0+5)||S.lines[0], raiseAt1=1/drAF(Math.max(1,state.levers.life-S.a0-1),(1+state.levers.inflation/100)/(1+state.levers.postRet/100))*DR.raiseOf;
-  const word=S.plan>S.trim?'trim':S.plan<S.raise?'raise':'keep';
-  return {money,spendMo,share:S.plan,raiseMo:mo(S.raise),trimMo:mo(S.trim),lo,loRaise:lo!=null?S.raise*lo/12:null,loTrim:lo!=null?S.trim*lo/12:null,must,floor:B.floor,
-    fallTo:after,fallShare:after>0?B.spend/after:Infinity,trimBelow:B.spend/S.trim,goodTo:good,goodShare:good>0?B.spend*1.0/good:Infinity,raiseAt1,stepMo:spendMo*DR.step/100,word,B,S,live:S.X.n.yrs===0};
+  const word=S.plan>S.trim?'trim':S.plan<S.raise?'raise':'keep', lr=live?raiseAt1:S.raise, lt=live?trimAt1:S.trim;
+  return {money,spendMo,share:S.plan,raiseMo:mo(S.raise),trimMo:mo(S.trim),lo,loRaise:lo!=null?lr*lo/12:null,loTrim:lo!=null?lt*lo/12:null,must,floor:B.floor,
+    fallTo:after,fallShare:after>0?B.spend/after:Infinity,trimBelow:B.spend/S.trim,goodTo:good,goodShare:good>0?B.spend*1.0/good:Infinity,raiseAt1,trimAt1,stepMo:spendMo*DR.step/100,word,B,S,live};
 }
 
 /* ---------- screens ---------- */
@@ -17552,23 +17574,23 @@ function drAges(yrs){return adults().map(m=>`${ckYou(m.name)?'you':esc(m.name)} 
 function drRetFolds(){
   const X=drRet(); if(!X) return ''; const A=X.A, M=X.M, n=X.n, yr=A.retY, chip=(t,k)=>({t,k});
   const head=`<tr><th>Account</th><th>Whose</th><th class="num">Today</th><th class="num">In each month</th><th class="num">In ${yr}</th><th>Its rule, in one line</th><th>Before 60?</th></tr>`;
-  const early=e=>e==='part'?`<span class="dr-e part">${ic('alert')}Partly</span>`:`<span class="dr-e any">${ic('okc')}Any day</span>`;
+  const early=e=>e==='past'?`<span class="dr-e past">Past 60</span>`:e==='part'?`<span class="dr-e part">${ic('alert')}Partly</span>`:`<span class="dr-e any">${ic('okc')}Any day</span>`;
   const tr=r=>`<tr><td><b>${r.label}</b>${r.rate!=null?`<small>${trim(r.rate)}% a year${r.k==='pf'&&r.rate===rule('pf.rate')?', FY 2025-26':''}</small>`:r.names?`<small>${esc(r.names.slice(0,3).join(', '))}${r.names.length>3?` and ${r.names.length-3} more`:''}</small>`:''}</td><td>${r.who?drWho(r.who):'—'}</td><td class="num" data-l="Today">${fmt(r.today)}</td>
-    <td class="num" data-l="In each month">${r.mo>0?fmt(r.mo)+(r.k==='pf'?' yours':''):'—'}${r.emp>0?`<small>+ ${fmt(r.emp)} employer</small>`:''}</td><td class="num" data-l="In ${yr}"><b>${fmt(r.at-(r.paidOut||0))}</b>${r.pen>0?`<small>+ ${fmt(r.pen)} a month</small>`:''}${r.paidOut>0?`<small>after ${fmt(r.paidOut)} for goals</small>`:''}</td><td class="dr-rl">${r.rule}</td><td>${early(r.early)}</td></tr>`;
+    <td class="num" data-l="In each month">${r.mo>0?fmt(r.mo)+(r.k==='pf'?' yours':''):'—'}${r.emp>0?`<small>+ ${fmt(r.emp)} employer</small>`:''}</td><td class="num" data-l="In ${yr}"><b>${fmt(r.at-(r.paidOut||0))}</b>${r.pen>0?`<small>+ ${fmt(r.pen)} a month</small>`:''}${r.paidOut>0?`<small>after ${fmt(r.paidOut)} paid out on the way</small>`:''}</td><td class="dr-rl">${r.rule}</td><td>${early(r.early)}</td></tr>`;
   const nh=x=>`<tr class="dr-nh"><td><b>${x.label}</b><small>${esc(x.sub)}</small></td><td class="dr-na">—</td><td class="num dr-na">—</td><td class="num dr-na">—</td><td class="num dr-na">—</td><td class="dr-rl">${x.line}</td><td>${x.edit?`<button class="btn sm" data-edit="${x.edit}">Change PF</button>`:`<button class="btn sm" data-addk="${x.addk}">${ic('plus')}Add one</button>`}</td></tr>`;
   const tot=A.rows.reduce((s,r)=>s+r.at-(r.paidOut||0),0), pen=A.pens.reduce((s,p)=>s+p.pen,0);
-  const table=`<div class="dr-scroll"><table class="data dr-acc">${head}${A.rows.map(tr).join('')}${A.notHeld.map(nh).join('')}<tr class="dr-sum"><td colspan="2"><b>Investments for retirement</b></td><td class="num" data-l="Today"><b>${fmt(A.rows.reduce((s,r)=>s+r.today,0))}</b></td><td class="num" data-l="In each month"><b>${fmt(A.rows.reduce((s,r)=>s+r.mo+r.emp,0))}</b></td><td class="num" data-l="In ${yr}"><b>${fmt(tot)}</b></td><td colspan="2">${pen>0?`plus a pension of ${fmt(pen)} a month from ${Math.min(...A.pens.map(p=>p.year))}`:''}</td></tr></table></div>`;
-  const P=A.partial, steps=`<div class="dr-steps">${X.steps.map(([t,v,k],i)=>`<div class="${k==='base'?'b':''}"><span>${t}</span><b>${i?(v<0?'− ':'+ ')+fmt(Math.abs(v)):fmt(v)}</b></div>`).join('')}<div class="b t"><span>With each account’s rules</span><b>${fmt(X.likely)}</b></div></div>`;
-  const qs=A.pfQs.map(q=>{const nm=q.m&&ckYou(q.m.name)?'your':esc(q.m?q.m.name:'')+'’s', a=q.ans;
-    return `<div class="dr-q"><p><b>One question for ${nm} payslip.</b> Does the employer add 12% of ${a==='ceil'?'':'your '}<b>full basic pay</b>, or of <b>${fmt(rule('pf.wageCeil')||25000)} only</b>? It changes this PF in ${yr} by about ${fmt(Math.abs(q.alt))}.</p>
+  const table=`<div class="dr-scroll"><table class="data dr-acc">${head}${A.rows.map(tr).join('')}${A.notHeld.map(nh).join('')}<tr class="dr-sum"><td colspan="2"><b>Investments for retirement</b></td><td class="num" data-l="Today"><b>${fmt(A.rows.reduce((s,r)=>s+r.today,0))}</b></td><td class="num" data-l="In each month"><b>${fmt(A.rows.reduce((s,r)=>s+r.mo+r.emp,0))}</b></td><td class="num" data-l="In ${yr}"><b>${fmt(tot)}</b></td><td colspan="2">${pen>0?`plus a pension of ${listAnd(A.pens.slice().sort((a,b)=>a.year-b.year).map((p,i)=>`${fmt(p.pen)} a month from ${p.year}`+(A.pens.length>1?` (${drWho(drFirst(p.m.name))==='You'?'yours':esc(drFirst(p.m.name))+'’s'})`:'')))}`:''}</td></tr></table></div>`;
+  const P=A.partial, moved=Math.abs(X.likely-n.proj)>=1, steps=`<div class="dr-steps">${X.steps.map(([t,v,k],i)=>`<div class="${k==='base'?'b':''}"><span>${t}</span><b>${i?(v<0?'− ':'+ ')+fmt(Math.abs(v)):fmt(v)}</b></div>`).join('')}<div class="b t"><span>With each account’s rules</span><b>${fmt(X.likely)}</b></div></div>`;
+  const qs=A.pfQs.map(q=>{const you=!q.m||ckYou(q.m.name), nm=you?'your':esc(drFirst(q.m.name))+'’s', a=q.ans;
+    return `<div class="dr-q"><p><b>One question for ${nm} payslip.</b> Does ${you?'your':esc(drFirst(q.m.name))+'’s'} employer add 12% of ${you?'your':'their'} <b>full basic pay</b> to PF, or 12% of <b>${fmt(rule('pf.wageCeil')||25000)} only</b>? It changes this PF in ${yr} by about ${fmt(Math.abs(q.alt))}.</p>
       <div class="seg dr-seg" role="group" aria-label="What the employer adds to PF">${[['full','Full basic'],['ceil',fmt(rule('pf.wageCeil')||25000)+' only'],['unsure','Not sure']].map(([k,l])=>`<button data-act="drPf" data-id="${q.h.id}" data-v="${k}" class="${(a||'')===k?'on':''}" aria-pressed="${(a||'')===k}">${l}</button>`).join('')}</div>
       <p class="hint">${a?'':'Not answered yet, so Roots uses the cautious figure (as “Not sure”). '}The payslip or the PF passbook shows it. Now counted: ${fmt(q.emp)} a month from the employer.</p></div>`}).join('');
   const P1=protection(), coverFirst=P1.life.some(x=>x.earning&&x.have<x.need)||P1.healthFam<P1.medFam;
   const verdict=`<p class="callout${X.ok?' good':''}">${ic(X.ok?'okc':'alert')}<span>${X.ok?`In place: ${fmt(X.likely)} likely against ${fmt(X.aim)} needed, with each account’s rules and medical costs. No new money is needed here.`:`Short: ${fmt(X.likely)} likely against ${fmt(X.aim)} needed, with each account’s rules and medical costs.`}${coverFirst?' Your next spare rupee goes to cover first. <a href="#" data-tab="needs" data-sub="plan">Open Your plan ›</a>':''}</span></p>`;
-  const accIn=`<p class="sub">Each account grows by its own rules. Values in ${yr}, in that year’s rupees. ${A.paid>0?`Paying for goals on the way${workPlan().earn.length>1?', and for the years when one salary has stopped,':''} leaves ${fmt(A.paid)} less in funds and FDs by ${yr}: they pay first, never PF or NPS.`:''}</p>${table}
+  const accIn=`<p class="sub">Each account grows by its own rules. ${n.yrs?`Values in ${yr}, in that year’s rupees.`:'Work has stopped, so the values are today’s.'} ${A.paid>0?`Paying for goals on the way${workPlan().earn.length>1?', and for the years when one salary has stopped,':''} with the growth that money would have had, leaves ${fmt(A.paid)} less in funds and FDs by ${yr}: they pay first, never PF or NPS.`:''}</p>${table}
     <p class="hint">“Partly”: PF can be drawn for illness, a child’s education or marriage, or a home, after ${P.serviceMonths||12} months’ work, keeping ${P.keep||25}% of the balance; NPS allows a few withdrawals before 60, for set reasons such as medical treatment. Every rupee taken out stops growing. Rules as of FY 2026-27 · to check with a CA.</p>
-    <h3 class="dr-h3">From ${fmt(n.proj)} to ${fmt(X.likely)}</h3>${steps}${qs}${verdict}
-    <p class="hint">The employer’s PF share is counted on your answer; Roots’ figure above it on this page (and on Home and Check-up) does not count it yet, nor the PF tax or the NPS pension. NPS pension rate ${assume('npsPension')}% a year: an assumption to agree. Goals are paid from their pots when you have set them up in Goals.</p>`;
+    ${moved?`<h3 class="dr-h3">From ${fmt(n.proj)} to ${fmt(X.likely)}</h3>${steps}`:`<p class="hint">No account rule changes Roots’ figure here: ${fmt(X.likely)}${n.yrs?` in ${yr}`:' now'}.</p>`}${qs}${verdict}
+    ${moved||A.pens.length?`<p class="hint">${[A.empFV>=1&&'The employer’s PF share is counted on your answer.',moved&&`Roots’ figure at the top of this page (and on Home and Check-up) does not count ${listAnd([A.empFV>=1&&'the employer’s PF share',A.taxFV>=1&&'the PF tax',A.npsCut>=1&&'the NPS pension'].filter(Boolean))} yet.`,A.pens.length&&`NPS pension rate ${assume('npsPension')}% a year: an assumption to agree.`].filter(Boolean).join(' ')}</p>`:''}<p class="hint">Goals are paid from their pots when you have set them up in Goals.</p>`;
   const st=X.ok?chip('In place','ok'):chip('Short','mid');
   const f1=fuF('dr-acc','Where your retirement money sits',`${A.rows.length} accounts · ${fmt(X.likely)} with each account’s rules`,st,accIn,'wallet');
   let f2='';
@@ -17580,25 +17602,33 @@ function drRetFolds(){
   return f1+f2+go;
 }
 function drMedHTML(X){
-  const M=X.M, n=X.n, yr=M.retY, P=M.path, nm=m=>ckYou(m.name)?'you':esc(m.name);
+  const M=X.M, n=X.n, yr=M.retY, P=M.path, bare=M.pars.filter(x=>!x.has);
+  const own=M.have>M.aimLater?`${fmt(M.have)}, more than the ${fmt(M.aimLater)} aim`:M.have>=M.aimLater?`${fmt(M.have)}, the full aim`:M.have>=M.aim?`${fmt(M.have)}, enough for now`:`${fmt(M.have)} of the ${fmt(M.aim)} aim`;
   const facts=[M.work.length?`<div><b>Work cover ends in ${Math.min(...M.work.map(w=>w.year))}</b><span>The ${fmt(M.work.reduce((s,w)=>s+drNum(w.p.cover),0))} from work stops when the job stops. Roots never counted it, so nothing falls away, but your own policy must be in place before then.</span></div>`:'',
-    `<div><b>Your own cover: ${fmt(M.have)} of ${fmt(M.aim)}</b><span>${M.y45?`The aim rises to ${fmt(M.aim45)} in ${M.y45}, when the eldest of you turns 45. `:''}A policy taken later costs more, and illnesses you already have can wait up to 3 years.</span></div>`,
-    ...M.pars.map(x=>`<div><b>${esc(x.m.name)}: ${x.has?'has a policy':'no policy'}</b><span>${x.has?`${esc(x.m.name)}’s own policy is in Insurance.`:`${esc(x.m.name)} is ${age(x.m)}. A ${fmt(x.cover)} policy in ${esc(x.m.name)}’s own name is suggested; until you add a quote, Roots uses a rough ${fmt(x.prem)} a year.`}</span></div>`)].filter(Boolean).join('');
-  /* the cost path, today's prices, as stacked bars every few years */
-  const ys=P.filter((p,i)=>i===0||p.y===yr+1||(p.y-YEAR)%Math.max(3,Math.round(P.length/9))===0||i===P.length-1), top=Math.max(1,...ys.map(p=>p.own+p.par+p.oop))*1.12;
-  const Wd=560,H=190,l=52,r=8,t=10,bt=34, bw=Math.min(34,(Wd-l-r)/ys.length*.6), x=k=>l+(Wd-l-r)*(k+.5)/ys.length, y=v=>t+(H-t-bt)*(1-v/top), tk=[0,top/2/1.12,top/1.12].map(v=>+v.toPrecision(2));
-  const bars=ys.map((p,k)=>{let b=0; return [['own','--s1'],['par','--s2'],['oop','--s3']].map(([f,c])=>{const h=(H-t-bt)*p[f]/top; if(h<.3) return ''; b+=h; return `<rect x="${(x(k)-bw/2).toFixed(1)}" y="${(H-bt-b).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" style="fill:var(${c})"><title>${p.y}: ${fmt(p[f])}</title></rect>`}).join('')+`<text x="${x(k).toFixed(1)}" y="${H-bt+14}" text-anchor="middle" class="dr-ax">${p.y}</text><text x="${x(k).toFixed(1)}" y="${(y(p.own+p.par+p.oop)-4).toFixed(1)}" text-anchor="middle" class="dr-ax dr-axv">${fmt(p.own+p.par+p.oop)}</text>`}).join('');
-  const wk=ys.findIndex(p=>p.y>yr), wx=wk>0?(x(wk-1)+x(wk))/2:null;
-  const chart=`<svg class="dr-med" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Medical costs a year, in today's prices: ${ys.map(p=>p.y+' '+fmt(p.own+p.par+p.oop)).join(', ')}.">${tk.map(v=>`<line x1="${l}" x2="${Wd-r}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--grid)"/><text x="${l-6}" y="${(y(v)+4).toFixed(1)}" text-anchor="end" class="dr-ax">${v?fmt(v):'₹0'}</text>`).join('')}${wx?`<line x1="${wx.toFixed(1)}" x2="${wx.toFixed(1)}" y1="${t}" y2="${H-bt}" style="stroke:var(--axis)" stroke-dasharray="4 4"/><text x="${(wx+4).toFixed(1)}" y="${t+10}" class="dr-ax">work stops</text>`:''}${bars}</svg>
-    <div class="dr-lg"><span><i style="background:var(--s1)"></i>Your own policy’s premium</span>${M.pars.some(x=>!x.has)?'<span><i style="background:var(--s2)"></i>A parent’s policy</span>':''}<span><i style="background:var(--s3)"></i>Costs no policy pays, after work stops</span><span class="hint">each year, in today’s prices</span></div>`;
-  const m12=drMed({med:M.med+2});
-  const sum=`<div class="dr-steps">${X.aimSteps.map(([t,v],i)=>`<div class="${i?'':'b'}"><span>${t}</span><b>${i?(v<0?'− ':'+ ')+fmt(Math.abs(v)):fmt(v)}</b></div>`).join('')}<div class="b t"><span>Money needed then, in ${yr}</span><b>${fmt(X.aim)}</b></div></div>`;
-  const step=M.gap>0||M.pars.some(x=>!x.has)?`<p class="callout">${ic('shield')}<span><b>One step:</b> ${M.gap>0?`add a super top-up (cover that starts paying once a claim passes your policy’s amount) of ${fmt(M.gap)} over your ${fmt(M.have)} policy now${M.y45&&M.y45>YEAR?', while you are under 45':''}. That is ${fmt(M.aimLater)} in all: enough now, after 45, and after work cover ends.`:''}${M.pars.some(x=>!x.has)?` ${M.gap>0?'Then add':'Add'} ${listAnd(M.pars.filter(x=>!x.has).map(x=>esc(x.m.name)+'’s'))} own ${fmt(M.pars.find(x=>!x.has).cover)} policy.`:''} <a href="#" data-tab="data" data-sub="cover">Open Insurance ›</a></span></p>`:'';
-  const q=(state.draw&&state.draw.q)||{}, qf=`<details class="dr-qf"${drUI.quote?' open':''}><summary>Add the premium quotes</summary><div class="dr-qrow">${M.gap>0?`<label>Top-up of ${fmt(M.gap)}, a year<input inputmode="numeric" data-drq="top" value="${q.top>0?esc(String(q.top)):''}" placeholder="${fmt(M.top)}"></label>`:''}${M.pars.some(x=>!x.has)?`<label>A parent’s policy, a year<input inputmode="numeric" data-drq="par" value="${q.par>0?esc(String(q.par)):''}" placeholder="${fmt(M.pars.find(x=>!x.has).prem)}"></label>`:''}</div><p class="hint">From a quote or a renewal notice. Leave blank to use Roots’ rough figure.</p></details>`;
-  return `<p class="sub">Premiums for your own cover and the costs no policy pays, from now to ${M.retY+M.span}. Medical prices grow about ${trim(M.med)}% a year here: a planner convention (planners use 10–12%), not data.</p>
+    `<div><b>Your own cover: ${own}</b><span>${M.y45&&M.have<M.aimLater?`The aim rises to ${fmt(M.aim45)} in ${M.y45}, when the eldest of you turns 45. `:''}${M.have>=M.aimLater?'Keep it renewed every year without a break: a policy taken later costs more.':'A policy taken later costs more, and illnesses you already have can wait up to 3 years.'}</span></div>`,
+    ...M.pars.map(x=>`<div><b>${esc(x.m.name)}: ${x.has?'has a policy':'no policy'}</b><span>${x.has?`${esc(x.m.name)}’s own policy is in Insurance.${x.paid>0?` Its ${fmt(x.paid)} a year is counted here, rising with medical prices till ${esc(x.m.name)} is 90.`:''}`:`${esc(x.m.name)} is ${age(x.m)}. Insurance suggests a policy of ${fmt(x.cover)}${x.two?' for both':''} in their own name, about ${insRange(x.range)} a year at this age; ${x.quote?`your quote of ${fmt(x.prem)} a year is used`:`until you add a quote, Roots uses ${fmt(x.prem)} a year`}.`}</span></div>`)].filter(Boolean).join('');
+  /* the cost path, today's prices, as stacked bars every few years: a wide chart, and a narrow one (fewer bars, bigger type) for small windows */
+  const chartOf=(Wd,H,nb,fs,cls)=>{
+    const pick=new Set(Array.from({length:nb},(_,j)=>Math.round(j*(P.length-1)/Math.max(1,nb-1))));
+    const ys=cls?P.filter((p,i)=>pick.has(i)||(p.y===yr+1&&![...pick].some(k=>Math.abs(k-i)<2))):P.filter((p,i)=>i===0||p.y===yr+1||(p.y-YEAR)%Math.max(3,Math.round(P.length/nb))===0||i===P.length-1), top=Math.max(1,...ys.map(p=>p.own+p.par+p.oop))*1.14;
+    const l=fs*5.4,r=8,t=10,bt=fs*3.2, bw=Math.min(34,(Wd-l-r)/ys.length*.6), x=k=>l+(Wd-l-r)*(k+.5)/ys.length, y=v=>t+(H-t-bt)*(1-v/top), tk=[0,top/2/1.14,top/1.14].map(v=>+v.toPrecision(2));
+    const bars=ys.map((p,k)=>{let b=0; return [['own','--s1'],['par','--s2'],['oop','--s3']].map(([f,c])=>{const h=(H-t-bt)*p[f]/top; if(h<.3) return ''; b+=h; return `<rect x="${(x(k)-bw/2).toFixed(1)}" y="${(H-bt-b).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" style="fill:var(${c})"><title>${p.y}: ${fmt(p[f])}</title></rect>`}).join('')
+      +`<text x="${x(k).toFixed(1)}" y="${(H-bt+fs*1.35).toFixed(1)}" text-anchor="middle" class="dr-ax" style="font-size:${fs}px">${cls?"’"+String(p.y).slice(2):p.y}</text>${cls?'':`<text x="${x(k).toFixed(1)}" y="${(y(p.own+p.par+p.oop)-4).toFixed(1)}" text-anchor="middle" class="dr-ax" style="font-size:${fs-1}px">${fmt(p.own+p.par+p.oop)}</text>`}`}).join('');
+    const wk=ys.findIndex(p=>p.y>yr), wx=wk>0?(x(wk-1)+x(wk))/2:null;
+    return `<svg class="dr-med${cls?' '+cls:''}" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Medical costs a year, in today's prices: ${ys.map(p=>p.y+' '+fmt(p.own+p.par+p.oop)).join(', ')}.">${tk.map(v=>`<line x1="${l}" x2="${Wd-r}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--grid)"/><text x="${l-6}" y="${(y(v)+fs*.4).toFixed(1)}" text-anchor="end" class="dr-ax" style="font-size:${fs}px">${v?fmt(v):'₹0'}</text>`).join('')}${wx?`<line x1="${wx.toFixed(1)}" x2="${wx.toFixed(1)}" y1="${t}" y2="${H-bt}" style="stroke:var(--axis)" stroke-dasharray="4 4"/><text x="${(wx+4).toFixed(1)}" y="${t+fs}" class="dr-ax" style="font-size:${fs}px">work stops</text>`:''}${bars}</svg>`};
+  const chart=chartOf(560,190,9,10,'')+chartOf(320,200,5,12,'dr-med-n')+`
+    <div class="dr-lg"><span><i style="background:var(--s1)"></i>Your own policy’s premium</span>${M.pars.some(x=>x.prem>0)?'<span><i style="background:var(--s2)"></i>A parent’s policy</span>':''}<span><i style="background:var(--s3)"></i>Costs no policy pays, after work stops</span><span class="hint">each year, in today’s prices</span></div>`;
+  const m12=drMed({med:M.med+2}), aim12=X.aim-M.pv+m12.pv;
+  const sum=`<div class="dr-steps">${X.aimSteps.map(([t,v],i)=>`<div class="${i?'':'b'}"><span>${t}</span><b>${i?(v<0?'− ':'+ ')+fmt(Math.abs(v)):fmt(v)}</b></div>`).join('')}<div class="b t"><span>Money needed ${M.yrs?`then, in ${yr}`:'now'}</span><b>${fmt(X.aim)}</b></div></div>`;
+  const when=['now',M.y45&&M.y45>YEAR&&'after 45',M.work.length&&M.yrs>0&&'after work cover ends'].filter(Boolean);
+  const acts=[M.gap>0?`add a super top-up (cover that starts paying once a claim passes your policy’s amount) of ${fmt(M.gap)} over your ${fmt(M.have)} policy now${M.y45&&M.y45>YEAR?', while you are under 45':''}. That is ${fmt(M.aimLater)} in all: ${when.length>1?'enough '+listAnd(when):'the full aim'}.`:'',
+    bare.length?`${M.gap>0?'Then add':'add'} ${listAnd(bare.map(x=>esc(x.m.name)+'’s'))} own policy of ${fmt(bare[0].cover)}${bare.length>1?' for both':''}.`:''].filter(Boolean);
+  const step=acts.length?`<p class="callout">${ic('shield')}<span><b>${acts.length>1?'Two steps':'One step'}:</b> ${acts.join(' ')} <a href="#" data-tab="data" data-sub="cover">Open Insurance ›</a></span></p>`:'';
+  const q=(state.draw&&state.draw.q)||{}, qf=`<details class="dr-qf"${drUI.quote?' open':''}><summary>Add the premium quotes</summary><div class="dr-qrow">${M.gap>0?`<label>Top-up of ${fmt(M.gap)}, a year<input inputmode="numeric" data-drq="top" value="${q.top>0?esc(String(q.top)):''}" placeholder="${fmt(M.top)}"></label>`:''}${bare.length?`<label>A parent’s policy, a year<input inputmode="numeric" data-drq="par" value="${q.par>0?esc(String(q.par)):''}" placeholder="${fmt(bare[0].prem)}"></label>`:''}</div><p class="hint">From a quote or a renewal notice. Leave blank to use Roots’ rough figure.</p></details>`;
+  return `<p class="sub">Premiums for your own cover${M.pars.some(x=>x.prem>0)?' and your parents’':''}, and the costs no policy pays, from now to ${M.retY+M.span}. Medical prices grow about ${trim(M.med)}% a year here: a planner convention (planners use 10–12%), not data.</p>
     <div class="dr-facts">${facts}</div>${chart}${sum}
-    <p class="hint">At ${trim(M.med+2)}% a year it would be ${fmt(m12.pv)} instead${m12.pv+n.corpus-X.A.penPV<X.likely?`, still under the ${fmt(X.likely)} you are likely to have`:''}. Costs no policy pays (medicines, check-ups, the part a claim leaves) are taken as ${fmt(DR.oop)} a year for each adult in today’s prices, from the year after work stops: a rule to agree. ${M.topQuote||!M.gap?'':'The top-up premium is a rough figure until you add a quote. '}For seniors, the insurance regulator does not let a health policy’s premium rise more than 10% a year without its approval (circular of 30 Jan 2025).</p>
-    ${step}${(M.gap>0||M.pars.some(x=>!x.has))?qf:''}${mx7Chips('health-insurance','health-older-preexisting')}`;
+    <p class="hint">At ${trim(M.med+2)}% a year, medical costs would add ${fmt(m12.pv)} instead of ${fmt(M.pv)}, so the money needed would be ${fmt(aim12)}: ${aim12<=X.likely?`still under the ${fmt(X.likely)} you are likely to have`:`more than the ${fmt(X.likely)} you are likely to have`}. Costs no policy pays (medicines, check-ups, the part a claim leaves) are taken as ${fmt(DR.oop)} a year for each adult in today’s prices, from ${M.yrs?'the year after work stops':'next year'}: a rule to agree. ${M.topQuote||!M.gap?'':'The top-up premium is a rough figure until you add a quote. '}For seniors, the insurance regulator does not let a health policy’s premium rise more than 10% a year without its approval (circular of 30 Jan 2025).</p>
+    ${step}${(M.gap>0||bare.length)?qf:''}${mx7Chips('health-insurance','health-older-preexisting')}`;
 }
 const drUI={quote:false};
 /* ---------- the Taking money out page (D4-A with L2-A's band) ---------- */
@@ -17610,9 +17640,9 @@ function drView(){
   const S=B.S, X=S.X, yr=B.retY, live=B.yrs===0, last=retireInfo(), d=B.d, sp=B.spend/12;
   const lead=live?`Work has stopped, so this is the plan from now. All amounts in today’s prices.`:`From <b>${yr}</b>, when ${last.whoLow} ${last.verb} work (${drAges(B.yrs)}). All amounts in <b>today’s prices</b>: ₹1 today is about ₹${trim(d)} then.`;
   const tiles=`<div class="tiles dr-tiles">
-    <div class="tile"><div class="l">You plan to spend</div><div class="v">${fmt(sp)} <small>a month</small></div><div class="n">${X.n.pct}% of today’s ${fmt(budget().exp)} · ${drP(S.plan)} of your money a year${live?'':` · ${fmt(sp*d)} in ${yr} rupees`}</div></div>
+    <div class="tile"><div class="l">You plan to spend</div><div class="v">${fmt(sp)} <small>a month</small></div><div class="n">${X.n.pct}% of today’s ${fmt(budget().exp)}${live?'':` · ${fmt(sp*d)} in ${yr} rupees`} · ${drP(S.plan)} a year of the ${fmt(S.money/d)} left after medical costs</div></div>
     <div class="tile"><div class="l">${live?'Your money, likely':'Money then, likely'}</div><div class="v">${fmt(B.M0)}</div><div class="n">${live?'':`${fmt(X.likely)} in ${yr} rupees · `}with each account’s rules · home and jewellery not counted</div></div>
-    <div class="tile"><div class="l">Income floor</div><div class="v">${fmt(B.floor)} <small>a month</small></div><div class="n">${B.floor>0?`about ${Math.round(B.floor*12/B.spend*100)}% of spending, paid whatever markets do`:'no scheme or pension in place yet'}</div></div></div>`;
+    <div class="tile"><div class="l">Income floor</div>${B.floor>=1?`<div class="v">${fmt(B.floor)} <small>a month</small></div><div class="n">about ${Math.round(B.floor*12/B.spend*100)}% of spending, paid whatever markets do</div>`:`<div class="v dr-none">None yet</div><div class="n">No pension, and no one is 60 or more in ${yr} for the Senior Citizens’ Savings Scheme</div>`}</div></div>`;
   const bucket=(k,t,yrs,amt,what,from)=>`<div class="dr-b dr-b${k}"><div class="dr-bh"><span class="dr-bn">${k}</span><span><b>${t}</b><small>${yrs}</small></span><b class="dr-bv">${fmt(amt)}</b></div><p>${what}</p>${from.length?`<p class="hint"><b>Filled from:</b> ${from.map(x=>`${x.what} ${fmt(x.amt)}`).join(', ')}</p>`:''}</div>`;
   const F=k=>B.src.filter(x=>x.bk===k);
   const sc=B.scss.reduce((s,x)=>s+x.amt,0), b2safe=Math.max(0,B.b2-sc);
@@ -17626,6 +17656,7 @@ function drView(){
   const ss=B.scss, floorIn=`<p class="sub">Money that arrives every month without anything being cashed in.</p>
     ${ss.length?`<p>Senior Citizens’ Savings Scheme (SCSS: a 5-year post office and bank scheme for people over 60, ${trim(rule('scss.rate')||8.2)}% paid every 3 months): ${ss.map(x=>`${drWho(x.m.name)} ${fmt(x.amt)}`).join(', ')}, from bucket 2 → ${fmt(ss.reduce((s,x)=>s+x.mo,0))} a month.</p>`:`<p>No one is 60 or more in ${yr}, so the Senior Citizens’ Savings Scheme is not counted yet.</p>`}
     ${B.pen>0?`<p>NPS pension (an annuity: a monthly income for life, paid for with part of the NPS money): about ${fmt(B.pen)} a month in today’s prices.</p>`:''}
+    ${B.floor>=1?'':`<p>No NPS pension either. With no floor, bucket 1 pays all the spending, so it matters more to keep it topped up.</p>`}
     <p class="hint">The floor’s rupees are fixed, so it covers a little less each year; it is topped back up when each SCSS term is renewed. SCSS limit taken as ${fmt(DR.scssMax)} each, assumed to rise with prices: to check. Rate from ${dateTxt(dayMs((RULES.find(x=>x.key==='scss.rate')||{}).from))||'the rules table'}, fixed when opened.</p>`;
   const ex=rule('ltcg.limit')||125000, rules=`<ol class="dr-ol"><li>Top bucket 1 back up to ${DR.b1Years} years of spending.</li>
     <li>If index funds are <b>higher</b> than a year ago, take it from bucket 3. If they are <b>lower</b>, take it from bucket 2, and pay bucket 2 back in the next good year.</li>
@@ -17633,14 +17664,19 @@ function drView(){
     <li>When an SCSS term ends after 5 years, renew it from bucket 2.</li></ol><p class="hint">${live?'Roots reminds you on this Mac before each 1 May review.':'Once work stops, Roots reminds you on this Mac before each 1 May review.'}</p>`;
   const nps=X.A.rows.filter(r=>r.k==='nps'), pf=X.A.rows.filter(r=>r.k==='pf');
   const order=`<ol class="dr-ol">${B.v.cash>=1?`<li>Savings and FDs → bucket 1.</li>`:''}${pf.length?`<li>PF${pf.length>1?', both':''} (${fmt(B.v.pf)}, tax-free after 5 years’ work) → the rest of bucket 1, then bucket 2. PF stops paying interest some time after the last money goes in, so it is not left there. <span class="tax-asof">Rule to check</span></li>`:''}
-    ${nps.map(r=>`<li>NPS, ${drWho(r.who).toLowerCase()==='you'?'yours':esc(r.who)+'’s'}: the lump sum → bucket 2; the rest buys a pension for life. Tax on the lump sum above 60%: <span class="tax-asof">to check with a CA</span></li>`).join('')}
+    ${nps.map(r=>{const w=drWho(r.who).toLowerCase()==='you'?'yours':esc(r.who)+'’s';
+      return r.past?`<li>NPS, ${w}: already past 60, so what is left → bucket 2, taken out as the scheme allows.</li>`
+        :r.ann>0?`<li>NPS, ${w}: the lump sum (${100-r.ann}%) → bucket 2; the other ${r.ann}% is paid as a pension for life (an annuity), which counts in the floor. The lump sum is tax-free up to 60% of the NPS money; the pension is taxed as income each year. <span class="tax-asof">As of FY 2026-27 · to check with a CA</span></li>`
+        :`<li>NPS, ${w}: small enough to take all of it as a lump sum at 60 → bucket 2. <span class="tax-asof">To check with a CA</span></li>`}).join('')}
     ${B.scss.length?'<li>SCSS for each of you who is 60 or more, from bucket 2 → the income floor.</li>':''}
     <li>Index funds and other funds stay in bucket 3 and are drawn once a year, by rule 2.</li>
     <li>${B.v.post>=1?'PPF and post office schemes: draw them last; PPF keeps growing tax-free.':'PPF-style accounts: none today. If you open one, draw it last: it keeps growing tax-free.'}</li></ol>`;
-  const tax=`<p>Tax might be about <b>${fmt(T.normal)}</b> a year (${fmt(T.after)} in the year after a fall, when bucket 2 is paid back): ${trim(T.rate)}% on index-fund gains above ${fmt(T.ex)} each${T.cess?`, plus ${T.cess}% cess (to check)`:''}. Interest from SCSS, FDs and the pension stays ${T.slabWord}.</p>
-    <p class="hint">Taken: ${fmt(T.draw)} a year from index funds (what the floor does not pay), ${Math.round(DR.gainShare*100)}% of it gain. Today’s rules, limits assumed to rise with prices. <span class="tax-asof">As of FY 2026-27 · to check with a CA</span></p>`;
+  const tax=`<p>Tax might be about <b>${fmt(T.normal)}</b> a year in all (${fmt(T.after)} in the year after a fall, when bucket 2 is paid back).</p>
+    <ul class="dr-ol dr-ul"><li><b>Index-fund gains: ${fmt(T.gainTax)}.</b> ${trim(T.rate)}% on gains above ${fmt(T.ex)} a year${T.who>1?' each':''}${T.cess?`, plus ${T.cess}% cess`:''}. Taken: ${fmt(T.draw)} a year from index funds (what the floor does not pay), ${Math.round(DR.gainShare*100)}% of it gain.</li>
+    <li><b>Interest and pension: ${T.slabTax>=1?fmt(T.slabTax):'no tax'}.</b> ${[T.scI>=1&&`SCSS interest ${fmt(T.scI)}`,T.fdI>=1&&`interest on the FDs, savings and debt funds in buckets 1 and 2 ${fmt(T.fdI)} (at ${trim(T.fdR)}% a year)`,T.penY>=1&&`the NPS pension ${fmt(T.penY)}`].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())||'None'}${T.who>1?', split between the two of you':''}: ${T.slabWord}.${T.slabTax>=1?' A debt fund’s gain is taxed only when it is taken out, so money kept there rather than in FDs spreads this tax over the years.':''}</li></ul>
+    <p class="hint">Interest is counted as if paid each year. Today’s rules and slabs, limits assumed to rise with prices; amounts in today’s prices. <span class="tax-asof">As of FY 2026-27 · to check with a CA</span></p>`;
   const folds=foldList([
-    fuF('dr-floor','The income floor',`${fmt(B.floor)} a month · ${B.scss.length?'SCSS':''}${B.scss.length&&B.pen>0?' and ':''}${B.pen>0?'NPS pension':''}`,'',floorIn,'umbrella'),
+    fuF('dr-floor','The income floor',B.floor>=1?`${fmt(B.floor)} a month · ${[B.scss.length&&'SCSS',B.pen>0&&'NPS pension'].filter(Boolean).join(' and ')}`:'No pension or SCSS yet','',floorIn,'umbrella'),
     fuF('dr-rule','Once a year, at the 1 May review','Top bucket 1 back up · four rules','',rules,'calendar'),
     fuF('dr-order',live?'Which account first':'Which account first, when work stops',[B.v.cash>=1&&'Savings and FDs',pf.length&&'PF',nps.length&&'NPS','funds last'].filter(Boolean).join(' → '),'',order,'list'),
     fuF('dr-tax','Tax each year, roughly',`about ${fmt(T.normal)} a year · as of FY 2026-27`,'',tax,'receipt')]);
@@ -17648,31 +17684,40 @@ function drView(){
     <p class="hint dr-fine">Roots works from the figures you entered and common rules of thumb. It names kinds of account, never a company or a fund. Roots is not a SEBI-registered investment adviser; talk to one before a big decision.</p>`;
 }
 function drBandHTML(N){
-  if(!N) return ''; const S=N.S, B=N.B, live=N.live, max=Math.max(N.trimMo*1.3,N.spendMo*1.2,1), pos=v=>Math.max(0,Math.min(100,v/max*100)), stepT=v=>Math.pow(10,Math.floor(Math.log10(v)));
-  const st=Math.max(stepT(max/4),1), ticks=[]; for(let v=0;v<=max;v+=st*(max/st>8?2:1)) ticks.push(v);
-  const word={raise:['Room for a raise','ok','trend'],keep:['Keep','ok','okc'],trim:['Trim','bad','trenddown']}[N.word];
-  const yN=S.young&&!ckYou(S.young.name)?esc(S.young.name)+' is':'you are';
+  if(!N) return ''; const S=N.S, B=N.B, live=N.live, max=Math.max(N.trimMo*1.3,N.spendMo*1.2,N.must*1.1,1), pos=v=>Math.max(0,Math.min(100,v/max*100));
+  /* ticks: a round step that gives at most 5 labels; narrow windows show every other one (CSS) */
+  const p10=Math.pow(10,Math.floor(Math.log10(max))), st=[.1,.2,.25,.5,1,2,2.5,5].map(x=>x*p10).find(x=>Math.floor(max/x)+1<=5)||p10*5, ticks=[]; for(let v=0;v<=max+1e-6;v+=st) ticks.push(v);
+  const word={raise:['Room for a raise','ok','trend'],keep:['Keep','ok','okc'],trim:['Trim','mid','trenddown']}[N.word];
+  const yN=S.young&&!ckYou(S.young.name)?esc(drFirst(S.young.name))+' is':'you are', over=S.plan>S.trim, yp=pos(N.spendMo);
   const band=`<div class="dr-band" role="img" aria-label="Spending band: raise line ${fmt(N.raiseMo)} a month, trim line ${fmt(N.trimMo)} a month; you plan ${fmt(N.spendMo)}.">
       <div class="dr-tr"><i class="z r" style="width:${pos(N.raiseMo)}%"></i><i class="z k" style="left:${pos(N.raiseMo)}%;width:${pos(N.trimMo)-pos(N.raiseMo)}%"></i><i class="z t" style="left:${pos(N.trimMo)}%;right:0"></i>
-        <span class="dr-you" style="left:${pos(N.spendMo)}%"><b>You plan ${fmt(N.spendMo)}</b></span>${N.must>0?`<span class="dr-must" style="left:${pos(N.must)}%" title="Must-pay spending"></span>`:''}</div>
-      <div class="dr-tk">${ticks.map(v=>`<span style="left:${pos(v)}%">${v?fmt(v):'₹0'}</span>`).join('')}</div>
+        <span class="dr-you" style="left:${yp}%"><b style="transform:translateX(${yp<15?-10:yp>85?-90:-50}%)">You plan ${fmt(N.spendMo)}</b></span>${N.must>0?`<span class="dr-must" style="left:${pos(N.must)}%" title="Must-pay spending"></span>`:''}</div>
+      <div class="dr-tk">${ticks.map((v,i)=>`<span class="${i===0?'s':pos(v)>88?'e':''}" style="left:${pos(v)}%">${v?fmt(v):'₹0'}</span>`).join('')}</div>
       <div class="dr-zl"><span>${ic('trend')}Room for a raise</span><span>${ic('okc')}Keep</span><span>${ic('trenddown')}Trim</span></div></div>
     <div class="dr-lines"><div><span>Raise line</span><b>${fmt(N.raiseMo)}</b><small>${drP(S.raise)} a year</small></div><div><span>Trim line</span><b>${fmt(N.trimMo)}</b><small>${drP(S.trim)} a year: the most that lasts till ${yN} ${state.levers.life}</small></div><div><span>Must-pay spending</span><b>${fmt(N.must)}</b><small>never trimmed below this${N.floor>0?`; ${fmt(Math.min(N.floor,N.must))} of it from the income floor`:''}</small></div></div>`;
   const ins=N.word==='raise'?`You plan to spend well under what your money is likely to allow. ${fmt(N.spendMo)} a month is ${drP(S.plan)} of your money a year; the trim line ${live?'now':'then'} is ${drP(S.trim)}. Nothing to change now, and no reason to save less. After work stops, a good year may allow a ${DR.step}% raise, at most one every 3 years. A raise is allowed, never required.`
     :N.word==='keep'?`Your plan sits inside the band: ${drP(S.plan)} of your money a year, between the raise line (${drP(S.raise)}) and the trim line (${drP(S.trim)}). Keep spending the same, raised with prices.`
-    :`Your plan takes out ${drP(S.plan)} of your money a year, above the trim line of ${drP(S.trim)}: on this path the money may not last till ${yN} ${state.levers.life}. ${live?`Trim ${DR.step}% from travel, gifts and eating out, never below ${fmt(N.must)} a month.`:'Before work stops: invest more, work a little longer, or plan to spend less, as Retirement shows.'}`;
+    :`Your plan takes out ${drP(S.plan)} of your money a year, above the trim line of ${drP(S.trim)}: your money (${fmt(N.money)}) is below the ${fmt(N.trimBelow)} at which this spending would last till ${yN} ${state.levers.life}. ${live?`Trim ${DR.step}% from travel, gifts and eating out, never below ${fmt(N.must)} a month.`:'Before work stops: invest more, work a little longer, or plan to spend less, as Retirement shows.'}`;
+  const bad=N.lo!=null?(live?` After a bad year (1 path in 10), the band would be about ${fmt(N.loRaise)} to ${fmt(N.loTrim)} a month.`:` A bad market (1 path in 10) by then gives a band of about ${fmt(N.loRaise)} to ${fmt(N.loTrim)} a month instead.`):'';
   const card=`<div class="card dr-card"><div class="dr-h"><h2>Your spending band</h2>${live?'':'<span class="dr-pv">Preview</span>'}<span class="fst fst-${word[1]}">${ic(word[2])}${word[0]}</span></div>
-    <p class="sub">How much you could take out each year and still have money till ${yN} ${state.levers.life}, worked out from the likely path.${S.med>0?` Of your ${fmt(B.M0)}, ${fmt(B.med)} is set aside for medical costs${live?'':' after work stops'} (Retirement), so the band works on ${fmt(N.money)}.`:''}${N.lo!=null?` A bad market gives about ${fmt(N.loRaise)} to ${fmt(N.loTrim)} a month instead.`:''} ${live?'Checked once a year, at the 1 May review.':'Checked for real once a year, at the 1 May review after work stops.'}</p>${band}
+    <p class="sub">How much you could take out each year and still have money till ${yN} ${state.levers.life}, worked out from the likely path.${S.med>0?` Of your ${fmt(B.M0)}, ${fmt(B.med)} is set aside for medical costs${live?'':' after work stops'} (Retirement), so the band works on ${fmt(N.money)}.`:''}${bad} ${live?'Checked once a year, at the 1 May review.':'Checked for real once a year, at the 1 May review after work stops.'}</p>${band}
     <p class="callout">${ic('bulb')}<span>${ins}</span></p>${mx7Chips('exit-swp','retirement-assumptions')}</div>`;
   const stepMo=N.stepMo, rl=`<ol class="dr-ol"><li>Work out the <b>share taken out</b>: the coming year’s spending ÷ all your money (the three buckets and the money kept outside them).</li>
     <li>After a year your money <b>fell</b>, if the share is over the trim line: trim spending ${DR.step}% (${fmt(stepMo)} a month at today’s figure). Take it from travel, gifts and eating out. Never below ${fmt(N.must)} a month.</li>
     <li>After a year your money <b>grew</b>, if the share is under the raise line and there was no raise in the last 3 years: you may raise spending ${DR.step}% (${fmt(stepMo)} a month).</li>
     <li>Any other year: keep spending the same, raised with prices. Bucket 1 pays what the income floor does not, and is topped back up by the refill rule.</li></ol>`;
-  const wi=`<div class="dr-wi"><div><b>A ${Math.round((assume('fall')||30))}% fall in shares, ${live?'this year':'the year work stops'}</b><p class="dr-ft">${fmt(N.money)} → ${fmt(N.fallTo)}</p><p class="hint">Shares ${fmt(B.b3)} lose ${fmt(N.money-N.fallTo)}. Share taken out ${drP(S.plan)} → ${drP(N.fallShare)}: ${N.fallShare>S.trim?'over the trim line, so a trim of 10% would follow':'still under the trim line, so <b>no trim</b>'}. Bucket 2 refills bucket 1 that year, so no shares are cashed at a low. A trim would come only if your money fell below ${fmt(N.trimBelow)}.</p></div>
-    <div><b>${live?'A good year':'A good first year'}: shares up 12%</b><p class="dr-ft">${fmt(N.money)} → ${fmt(N.goodTo)}</p><p class="hint">After the year’s spending. Share taken out ${drP(N.goodShare)}: ${N.goodShare<N.raiseAt1?`under the raise line (${drP(N.raiseAt1)} a year later), so a ${DR.step}% raise is allowed: ${fmt(N.spendMo*(1+DR.step/100))} a month. The next one no sooner than 3 years later.`:`not under the raise line (${drP(N.raiseAt1)}), so keep.`}</p></div></div>`;
-  const ages=`<div class="dr-scroll"><table class="data dr-age"><tr><th>${S.young&&!ckYou(S.young.name)?esc(S.young.name)+'’s age':'Your age'}</th>${S.lines.map(l=>`<th class="num">${l.age}</th>`).join('')}</tr><tr><td>Raise line</td>${S.lines.map(l=>`<td class="num">${drP(l.raise)}</td>`).join('')}</tr><tr><td>Trim line</td>${S.lines.map(l=>`<td class="num">${drP(l.trim)}</td>`).join('')}</tr></table></div>
+  const fallT=over?`already over the trim line before the fall, so the ${DR.step}% trim is due either way; the fall makes it more pressing. Bucket 2 refills bucket 1 that year, so no shares are cashed at a low.`
+    :N.fallShare>S.trim?`over the trim line, so a trim of ${DR.step}% would follow. Bucket 2 refills bucket 1 that year, so no shares are cashed at a low.`
+    :`still under the trim line, so <b>no trim</b>. Bucket 2 refills bucket 1 that year, so no shares are cashed at a low. A trim would come only if your money fell below ${fmt(N.trimBelow)}.`;
+  const goodT=N.goodShare>N.trimAt1?`still over the trim line (${drP(N.trimAt1)} a year later), so the ${DR.step}% trim is still due.`
+    :N.goodShare<N.raiseAt1?`under the raise line (${drP(N.raiseAt1)} a year later), so a ${DR.step}% raise is allowed: ${fmt(N.spendMo*(1+DR.step/100))} a month. The next one no sooner than 3 years later.`
+    :`between the raise line (${drP(N.raiseAt1)}) and the trim line (${drP(N.trimAt1)}) a year later, so keep.`;
+  const wi=`<div class="dr-wi"><div><b>A ${Math.round((assume('fall')||30))}% fall in shares, ${live?'this year':'the year work stops'}</b><p class="dr-ft">${fmt(N.money)} → ${fmt(N.fallTo)}</p><p class="hint">Shares ${fmt(B.b3)} lose ${fmt(N.money-N.fallTo)}. Share taken out ${drP(S.plan)} → ${drP(N.fallShare)}: ${fallT}</p></div>
+    <div><b>${live?'A good year':'A good first year'}: shares up 12%</b><p class="dr-ft">${fmt(N.money)} → ${fmt(N.goodTo)}</p><p class="hint">After the year’s spending of ${fmt(B.spend)}. Share taken out ${drP(N.goodShare)}: ${goodT}</p></div></div>`;
+  const ages=`<div class="dr-scroll"><table class="data dr-age"><tr><th>${S.young&&!ckYou(S.young.name)?esc(drFirst(S.young.name))+'’s age':'Your age'}</th>${S.lines.map(l=>`<th class="num">${l.age}</th>`).join('')}</tr><tr><td>Raise line</td>${S.lines.map(l=>`<td class="num">${drP(l.raise)}</td>`).join('')}</tr><tr><td>Trim line</td>${S.lines.map(l=>`<td class="num">${drP(l.trim)}</td>`).join('')}</tr></table></div>
     <p class="hint">Fewer years are left to ${state.levers.life}, so each year’s share can be larger. Set by “Money should last till age” (${state.levers.life}) and “Yearly growth after retirement” (${state.levers.postRet}%) in Retirement. Tax on what you take out is on this page’s tax line, as of FY 2026-27 · to check with a CA.</p>`;
-  return card+foldList([fuF('dr-band-rule','The rule, once a year at the 1 May review',`raise, keep or trim by ${DR.step}% · at most one raise in 3 years`,'',rl,'repeat'),fuF('dr-band-wi','What if: a bad year, a good year',`a ${Math.round(assume('fall')||30)}% fall → ${drP(N.fallShare)} taken out`,N.fallShare>S.trim?{t:'Trim',k:'mid'}:{t:'No trim',k:'ok'},wi,'scale'),fuF('dr-band-age','The lines move up as you get older',S.lines.length?`trim line ${drP(S.lines[0].trim)} at ${S.lines[0].age} → ${drP(S.lines.at(-1).trim)} at ${S.lines.at(-1).age}`:'','',ages,'sliders')]);
+  const wiTrim=over||N.fallShare>S.trim;
+  return card+foldList([fuF('dr-band-rule','The rule, once a year at the 1 May review',`raise, keep or trim by ${DR.step}% · at most one raise in 3 years`,'',rl,'repeat'),fuF('dr-band-wi','What if: a bad year, a good year',`a ${Math.round(assume('fall')||30)}% fall → ${drP(N.fallShare)} taken out`,wiTrim?{t:'Trim',k:'mid'}:{t:'No trim',k:'ok'},wi,'scale'),fuF('dr-band-age','The lines move up as you get older',S.lines.length?`trim line ${drP(S.lines[0].trim)} at ${S.lines[0].age} → ${drP(S.lines.at(-1).trim)} at ${S.lines.at(-1).age}`:'','',ages,'sliders')]);
 }
 /* ---------- wiring ---------- */
 {const L=SH_SUBS.plan, i=L.findIndex(x=>x[1]==='retire'); if(i>=0&&!L.some(x=>x[1]==='draw')) L.splice(i+1,0,['needs','draw','Taking money out','repeat','SWP, buckets, spending band'])}
@@ -17682,8 +17727,10 @@ function drBandHTML(N){
 {const y0=ydHTML; ydHTML=function(){let h=y0.apply(this,arguments); try{
   const S=drShare(); if(!S) return h; const f=drRetFolds(), A=S.A, n=S.X.n;
   /* L2: Retirement's SWP line says the family's share of its likely money, and 4.3% becomes "the most that lasts", the trim line */
-  h=h.replace(/Your plan takes out <b>[^<]*<\/b> in the first year: [^<]*?raised each year with prices\./,`Your plan takes out <b>${drP(S.plan)}</b> of your likely money in the first year (${fmt(A)} of ${fmt(S.money)}${S.med>0?', after medical costs':''}). <b>${drP(S.trim)}</b> (${fmt(A)} of ${fmt(S.aimSpend)}) is the most you can take out and still last till ${state.levers.life}: the trim line on <a href="#" data-tab="needs" data-sub="draw">Taking money out</a>.`)
-    .replace(/Your plan · ([\d.]+%) a year/g,'The most that lasts · $1 a year');
+  const Lv=state.levers, cap=Math.max(1,Lv.life-S.a0), yL=swpLasts(S.money,S.plan,Lv.postRet/100,Lv.inflation/100,cap+20), lastT=yL>=cap-.5?`it lasts beyond ${Lv.life}`:`it lasts till about ${Math.round(S.a0+yL)}`, okP=S.plan<=S.trim+1e-9;
+  h=h.replace(/<span class="gl-chip (?:good|warn)">(?:OK|Short)<\/span><span>Your plan takes out <b>[^<]*<\/b> in the first year: [^<]*?raised each year with prices\.(?: It lasts till about \d+\.)?/,`<span class="gl-chip ${okP?'good':'warn'}">${okP?'OK':'Short'}</span><span>Your plan takes out <b>${drP(S.plan)}</b> of your likely money in the first year (${fmt(A)} of ${fmt(S.money)}${S.med>0?', after medical costs':''}), raised each year with prices: ${lastT}. <b>${drP(S.trim)}</b> (${fmt(A)} of ${fmt(S.aimSpend)}) is the most you can take out and still last till ${Lv.life}: the trim line on <a href="#" data-tab="needs" data-sub="draw">Taking money out</a>.`)
+    .replace(/Your plan · ([\d.]+%) a year/g,'The most that lasts · $1 a year')
+    .replace('Tax on what you take out is not counted.','Tax on what you take out: the tax line on <a href="#" data-tab="needs" data-sub="draw">Taking money out</a>.');
   if(!h) return f; const k='<div class="fold-l">'; return h.startsWith(k)?k+f+h.slice(k.length):foldList(f)+h;
 }catch(e){console.error(e)} return h}}
 {const n0=renderNeedsOut; renderNeedsOut=function(){const v=n0.apply(this,arguments); try{
@@ -17692,7 +17739,11 @@ function drBandHTML(N){
   const aim=f(/^Money needed/), lk=f(/^Investments (by then|today)/);
   if(aim&&!aim.querySelector('.dr-tn')&&Math.abs(X.aim-X.n.corpus)>=1) aim.querySelector('.n').insertAdjacentHTML('beforeend',` <span class="dr-tn">With the NPS pension and medical costs after work stops: <b>${fmt(X.aim)}</b> (below).</span>`);
   if(lk&&!lk.querySelector('.dr-tn')&&Math.abs(X.likely-X.n.proj)>=1) lk.querySelector('.n').insertAdjacentHTML('beforeend',` <span class="dr-tn">With each account’s rules: <b>${fmt(X.likely)}</b> (below).</span>`);
-  for(const p of el.querySelectorAll('p.pn-note')) if(/A pension, or any other income/.test(p.textContent)) p.innerHTML=p.innerHTML.replace(/A pension, or any other income you will get after you stop working, is not counted yet(: to allow for it, lower “Expenses after retirement” below)?\./,'The NPS pension is counted in “Where your retirement money sits” below; any other pension or income after you stop working is not counted yet.');
+  /* the headline verdict still comes from needs(); when the figures with each account's rules and medical costs say otherwise, say so
+     beside it (moving the headline itself needs a change in the shared needs(): listed for the lead) */
+  const vs=[...el.querySelectorAll('p > span')].find(x=>/^(✓ On track|⚠ Short by)/.test(x.textContent)), okH=vs&&/^✓/.test(vs.textContent);
+  if(vs&&okH!==X.ok&&!el.querySelector('.dr-vn')) vs.parentElement.insertAdjacentHTML('beforeend',` <span class="dr-tn dr-vn">${ic(X.ok?'okc':'alert')}With each account’s rules and medical costs, the figures below say <b>${X.ok?'in place':'short'}</b>: ${fmt(X.likely)} likely against ${fmt(X.aim)} needed. The headline above does not count them yet.</span>`);
+  if(X.A.pens.length) for(const p of el.querySelectorAll('p.pn-note')) if(/A pension, or any other income/.test(p.textContent)) p.innerHTML=p.innerHTML.replace(/A pension, or any other income you will get after you stop working, is not counted yet(: to allow for it, lower “Expenses after retirement” below)?\./,'The NPS pension is counted in “Where your retirement money sits” below; any other pension or income after you stop working is not counted yet.');
 }catch(e){console.error(e)} return v}}
 /* the payslip question, the quotes, the holding form */
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act]'); if(!t||!state||locked) return; const a=t.dataset.act; if(!/^dr[A-Z]/.test(a)) return; e.preventDefault();

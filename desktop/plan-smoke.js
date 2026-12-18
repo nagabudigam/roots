@@ -635,6 +635,27 @@ app.whenReady().then(async () => {
     await check('p3-draw: a retired couple: the band is live (no Preview), SCSS for both, a 1 May reminder with no amounts', `${RETD} tab='needs'; sub.needs='draw'; render();
       const t=document.getElementById('main').innerText, B=drBuckets(), R=shellReminders().filter(x=>x.id.startsWith('draw-refill')), ok=!/Preview/i.test(t)&&B.yrs===0&&B.scss.length===2&&R.length===1&&!/₹|\\d{3}/.test(R[0].title+R[0].body)&&!/NaN|undefined/.test(t);
       return JSON.stringify({ok,why:'money '+fmt(B.M0)+', floor '+fmt(B.floor)+', reminder '+(R[0]&&R[0].title)})`);
+    /* review fixes (round 2) */
+    await check('p3-draw: drTax counts bucket 1 and 2 interest and the NPS pension at the slab (sample: slab tax due); a retired couple stays under the rebate', `${S}
+      const T=drTax(), B=drBuckets(), sc=B.scss.reduce((s,x)=>s+x.amt,0), want=(B.b1+B.b2-sc)*(state.levers.returns.fd||7)/100;
+      ${RETD} const T2=drTax(); tab='needs'; sub.needs='draw'; openAcc.add(foldId('dr-tax',{})); render(); const t=document.getElementById('main').innerText;
+      const ok=Math.abs(T.fdI-want)<1&&T.per>T.reb&&T.slabTax>0&&Math.abs(T.normal-T.gainTax-T.slabTax)<1&&T2.slabTax===0&&T2.fdI>0&&/Interest and pension: no tax/.test(t);
+      return JSON.stringify({ok,why:'sample: interest '+fmt(T.fdI)+' + SCSS '+fmt(T.scI)+' + pension '+fmt(T.penY)+' → '+fmt(T.per)+' each, slab tax '+fmt(T.slabTax)+'; retired '+fmt(T2.per)+' each'})`);
+    await check('p3-draw: retired couple already over the trim line: the bad-market band is a year on (not the band itself); the what-ifs follow the trim rule', `${RETD} state.expenses[0].amount=120000; const n=drBand(); tab='needs'; sub.needs='draw'; openAcc.add(foldId('dr-band-wi',{})); render(); const t=document.getElementById('main').innerText;
+      const ok=n.live&&n.word==='trim'&&n.lo!=null&&Math.abs(n.loTrim-n.trimMo)>100&&/After a bad year/.test(t)&&/already over the trim line/.test(t)&&!/A trim would come only/.test(t)&&!/so keep\\./.test(t)&&n.goodShare>n.trimAt1&&/still due/.test(t);
+      return JSON.stringify({ok,why:'band '+fmt(n.raiseMo)+'–'+fmt(n.trimMo)+', after a bad year '+fmt(n.loRaise)+'–'+fmt(n.loTrim)+', good year share '+(n.goodShare*100).toFixed(1)+'%'})`);
+    await check('p3-draw: drMed parents follow Insurance: no policy → md.par cover and the premium range by age; a parent’s own policy premium is counted', `${S}
+      const md=medNeed(), M=drMed(), p0=M.pars[0], c=insSeniorCost(age(p0.m)), mid=Math.round((c[0]+c[1])/2/1000)*1000;
+      state.policies.push({id:uid(),owner:p0.m.id,type:'health',name:'Senior policy',cover:5*LAKH,premium:50000}); const M2=drMed(), p1=M2.pars[0]; state.policies.pop();
+      const ok=!p0.has&&p0.cover===md.par&&p0.prem===mid&&p1.has&&p1.paid===50000&&p1.prem===50000;
+      return JSON.stringify({ok,why:p0.m.name+': aim '+fmt(p0.cover)+', '+fmt(p0.prem)+' a year (range '+fmt(c[0])+'–'+fmt(c[1])+'); with a policy: '+fmt(p1.paid)+' counted'})`);
+    await check('p3-draw: copy: first names in rules and the payslip question, past-60 NPS, no “after 45” for retirees, an empty floor says so', `${RETD}
+      let t1,t2,t3,t4; state.holdings.push({id:uid(),owner:state.members[0].id,cls:'nps',name:'NPS',value:12*LAKH,monthly:0}); tab='needs'; sub.needs='draw'; openAcc.add(foldId('dr-order',{})); render(); t1=document.getElementById('main').innerText;
+      sub.needs='retire'; openAcc.add(foldId('dr-acc',{})); openAcc.add(foldId('dr-med',{})); render(); t2=document.getElementById('main').innerText;
+      { ${S} const sp=state.members.find(m=>m.rel==='spouse'); sp.name='Annapoorna Lakshmi Narasimhan'; const pf=state.holdings.find(h=>h.cls==='epf'); pf.owner=sp.id; sp.income=sp.income||12*LAKH; tab='needs'; sub.needs='retire'; render(); t3=document.getElementById('main').innerText; }
+      { ${RETD} state.members.forEach(m=>{m.birth=YEAR-45}); state.members[0].income=10*LAKH; state.members[0].retire=55; state.members[1].retire=55; tab='needs'; sub.needs='draw'; render(); t4=document.getElementById('main').innerText; }
+      const ok=/already past 60, so what is left/.test(t1)&&/Past 60/.test(t2)&&!/after 45/.test(t2)&&/the full aim|enough now/.test(t2)&&/Annapoorna’s employer/.test(t3)&&!/Annapoorna Lakshmi Narasimhan puts/.test(t3)&&/None yet|No pension or SCSS yet/.test(t4)&&!/₹0 a month/.test(t4);
+      return JSON.stringify({ok,why:[/already past 60, so what is left/.test(t1),/Past 60/.test(t2),!/after 45/.test(t2),/Annapoorna’s employer/.test(t3),/None yet|No pension or SCSS yet/.test(t4)].join()})`);
   }
   /* ---- p3-draw end ---- */
   console.log(`${n - fails} of ${n} passed`);
