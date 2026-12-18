@@ -13875,7 +13875,7 @@ function casDrop(){
   if(!cas) h=h.replace(/<button class="btn primary" data-act="impPick">[\s\S]*?<\/button>/,'');
   h=h.replace('brought in from a statement file (Excel or CSV from Groww, Zerodha, CAMS, KFintech or another app)','brought in from a statement: the PDF from CAMS and KFintech or NSDL/CDSL, or an Excel or CSV file from a broker or fund app');
   const i=h.indexOf('id="impFile"'), j=i<0?-1:h.indexOf('</div>',i);
-  const add=cas?casCard():casDrop();
+  const add=cas?casCard():''; /* p3-lead: the drop place is inDropBox (p3-imports), which lists the CAS kinds too */
   if(j>=0) h=h.slice(0,j+6)+add+h.slice(j+6); else h=add+h;
 }catch(e){console.error(e)} return h}}
 /* the setup's papers step shows the review too */
@@ -15178,9 +15178,11 @@ function inSeenCard(out){
 /* ---- Statements tab: one drop place ---- */
 function inDropBox(){
   return `<div class="card in-drop"><div class="in-dt"><span class="in-dic">${ic('upload')}</span><div><h2>Drop any statement here</h2><p class="sub">Roots works out what kind it is. One file or many, for anyone in the family.</p>
-    <div class="in-kinds"><span>EPF passbook (PDF)</span><span>NPS statement (PDF)</span><span>Bank statement (PDF, CSV or Excel)</span><span>Broker tradebook (Excel, CSV)</span><span>Holdings list (Excel, CSV)</span></div></div>
+    <div class="in-kinds"><span>Mutual fund statement, CAS (PDF)</span><span>Demat statement, NSDL or CDSL (PDF)</span><span>EPF passbook (PDF)</span><span>NPS statement (PDF)</span><span>Bank statement (PDF, CSV or Excel)</span><span>Broker tradebook (Excel, CSV)</span><span>Holdings list (Excel, CSV)</span></div></div>
     <button class="btn primary" data-act="impPick">${ic('upload')}Choose files</button></div>
     <p class="hint">${ic('lock')} Read on this Mac. Nothing is sent anywhere. A policy paper dropped here still goes to Insurance: Roots tells them apart by what is written inside. <details class="in-where"><summary>Where to download each one</summary><ul>
+      <li><b>Mutual fund statement (CAS):</b> on the CAMS or KFintech website, ask for the “Consolidated Account Statement”. Choose <b>Detailed</b> (with transactions), the dates <b>since the beginning</b>, and a password you will remember. It comes by email as a PDF in a few minutes; type the password when Roots asks. It is free.</li>
+      <li><b>Demat statement:</b> NSDL or CDSL emails it every month to anyone with a demat account (an account that holds shares). Drop it as it is.</li>
       <li><b>EPF passbook:</b> the EPFO passbook site, signing in with your UAN. Download the passbook as PDF for each member ID.</li>
       <li><b>NPS statement:</b> your NPS account online, or the NPS app: the transaction statement, from the date you joined.</li>
       <li><b>Bank statement:</b> net banking › Statements, as PDF or CSV. A locked PDF is fine: Roots asks for its password.</li>
