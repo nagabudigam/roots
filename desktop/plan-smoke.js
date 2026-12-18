@@ -80,7 +80,8 @@ app.whenReady().then(async () => {
   /* 5. one share-in-shares figure */
   await check('mixNow() is what Our mix shows for long-term money, and Review says the same', `${S}
     const X=mixNow(); tab='data'; sub.data='mix'; render(); await new Promise(r=>setTimeout(r,200));
-    const row=[...document.querySelectorAll('.mx7-r')].find(r=>/Retirement and long-term money/.test(r.textContent)), pc=row?[...row.querySelectorAll('.mx7-pc')].map(c=>parseInt(c.textContent)):[];
+    /* p3-mix (A1-A): the Our mix rows are band rows now; "right N% · now N%" sits above each band */
+    const row=[...document.querySelectorAll('.p3mx-r')].find(r=>/Retirement and long-term money/.test(r.textContent)), bt=row?(row.querySelector('.p3mx-bt')||{}).textContent||'':'', pc=(bt.match(/\\d+(?=%)/g)||[]).map(Number);
     const rv=revItems().find(x=>x.k==='mix').x, want=[Math.round(X.right*100),Math.round(X.now*100)];
     const ok=pc[0]===want[0]&&pc[1]===want[1]&&rv.includes(want[0]+'% in shares')&&rv.includes('have '+want[1]+'%')&&X.base===55e5;
     return JSON.stringify({ok,why:'right '+want[0]+'%, now '+want[1]+'% of '+fmt(X.base)+' · Our mix '+pc.join('/')+' · Review: '+rv.replace(/<[^>]+>/g,'').slice(0,90)})`);
@@ -193,7 +194,7 @@ app.whenReady().then(async () => {
     const t=document.body.innerText, ok=document.querySelectorAll('.j1-path li').length===3&&!!document.querySelector('[data-ob=j1files]')&&!!document.querySelector('[data-ob=start]')&&!!document.querySelector('[data-ob=look]')&&!!document.querySelector('.j1-foot [data-act=import]')&&!/\\bmin\\b/.test(t)&&t.includes('You get: your net worth');
     return JSON.stringify({ok})`);
   await check('journey: setup asks goals, stop-working age and the market fall before the money box; old step ids kept', `
-    const k=OB_K.join(','); return JSON.stringify({ok:k==='family,pay,safety,own,jgoal,jret,jfall,box,lock,backup',why:k})`);
+    const k=OB_K.join(','); /* p3-mix (L10-A) adds the last fall and the trade-off after the fall question */ return JSON.stringify({ok:k==='family,pay,safety,own,jgoal,jret,jfall,jlast,jtrade,box,lock,backup',why:k})`);
   await check('journey: a goal from the pick-list lands in state.goals with its cost then and must have / would like', `${W8}
     state=defaults(); obStart(); await W(30); obOpen('jgoal'); await W(30);
     clk('[data-ob=goal][data-k=car]'); await W(80); const g=state.goals[0];
@@ -220,7 +221,7 @@ app.whenReady().then(async () => {
     clk('[data-ob=j2fall][data-v=safe]'); await W(200); const r2=you.risk, right2=mixNow().right, calc=document.querySelector('[data-j2calc]').textContent;
     clk('[data-ob=next]'); await W(30); const sp=state.members[1], nm=document.querySelector('.j2-who')&&document.querySelector('.j2-who').textContent;
     clk('[data-ob=j2fall][data-v=pause]'); await W(30); clk('[data-ob=next]'); await W(50);
-    const ok=okH&&r1==='moderate'&&r2==='conservative'&&you.fall==='safe'&&right2<right1&&sp.fall==='pause'&&sp.risk==='conservative'&&/less/.test(calc)&&state.onboard.step==='box'&&!!document.querySelector('[data-ob=j2plan]');
+    const ok=okH&&r1==='moderate'&&r2==='conservative'&&you.fall==='safe'&&right2<right1&&sp.fall==='pause'&&sp.risk==='conservative'&&/less/.test(calc)&&state.onboard.step==='jlast';
     return JSON.stringify({ok,why:h+' | '+calc+' | '+nm})`);
   /* ---- p3-pots (Wave 1, J5-A): pots on Goals, and Goals, Your plan, Check-up 5–7 and Retirement agree ---- */
   const G = `state=sample(); tab='needs'; sub.needs='goals'; render(); await new Promise(r=>setTimeout(r,100));`;
@@ -444,7 +445,7 @@ app.whenReady().then(async () => {
     const you=state.members[0], sp=state.members[1], r0=mixNow().right, n0=needs().proj, pc=()=>Math.round(mixNow().right*100);
     you.fall='pause'; you.risk='conservative'; const p1=pc(); you.fall='safe'; const p2=pc(); sp.fall='stay'; const p3=pc(); you.fall='stay'; you.risk='moderate'; const p4=pc();
     you.fall='safe'; you.risk='conservative'; tab='data'; sub.data='mix'; render(); await new Promise(r=>setTimeout(r,150));
-    const row=[...document.querySelectorAll('.mx7-r')].find(r=>/Retirement and long-term money/.test(r.textContent)), rc=row?parseInt(row.querySelector('.mx7-pc').textContent):null, held=row&&/Held at 30%/.test(row.textContent);
+    const row=[...document.querySelectorAll('.p3mx-r')].find(r=>/Retirement and long-term money/.test(r.textContent)), rc=row?parseInt(((row.querySelector('.p3mx-bt')||{}).textContent||'').replace(/^\\D+/,'')):null, held=row&&/held at 30%/i.test(row.textContent);
     const life=document.querySelector('.mx7-life .now .p'), lp=life?parseInt(life.textContent):null;
     tab='needs'; sub.needs='plan'; render(); const yp=document.querySelector('.yp').textContent.includes('about 30% suits your family');
     const sn=Math.round(snapNow().mix.right*100), rv=revItems().find(x=>x.k==='mix').x.includes('30% in shares'), as=assumptions().find(x=>x.key==='shares').value;
@@ -532,7 +533,7 @@ app.whenReady().then(async () => {
     return JSON.stringify({ok,why:'exact '+rt1(x.mine)+'%; regular '+rt1(r.mine)+'%'})`);
   await check('p3-returns: Holdings shows the column in every kind, the card and the yardstick fold; a typed holding with no start asks for it and opens the form there', `${S}
     tab='data'; sub.data='assets'; scope=''; render(); const m=document.getElementById('main'), t=m.textContent;
-    const cols=m.querySelectorAll('table.own-t:not(.rt-t) thead th.rt-c').length===m.querySelectorAll('table.own-t:not(.rt-t)').length;
+    const cols=m.querySelectorAll('table.own-t:not(.rt-t):not(.p3mx-fit) thead th.rt-c').length===m.querySelectorAll('table.own-t:not(.rt-t):not(.p3mx-fit)').length;
     const card=!!m.querySelector('.rt-card')&&t.includes('counting when each rupee went in')&&!!m.querySelector('[data-acc$=":rtys"]');
     const h=state.holdings.find(x=>x.cls==='stocks'); delete h.since; delete h.invested; render(); const b=document.querySelector('[data-act="rtStart"]'); b.click();
     const opened=editing&&editing.id===h.id&&/:invested$/.test((document.activeElement||{}).dataset?.bind||''); editing=null; render();
@@ -594,6 +595,87 @@ app.whenReady().then(async () => {
       return JSON.stringify({ok,why:'prices '+!!P1+', kind '+(al[0]&&al[0].was+' → '+al[0].now)+', undo '+gone+'; import '+!!S1+', undo '+S0})`);
   }
   /* ---- p3-holdings end ---- */
+
+  /* p3-mix */
+  /* ---- p3-mix (Wave 3, A1-A, A2-A, A3-A, L10-A): Our mix bands and this month's money, does each holding fit its goal, spread,
+     Our money rules with the exit worksheet and index-fund tests, Able and Willing. Made-up families: desktop/fixtures/mix-madeup.js ---- */
+  { const FX = require('./fixtures/mix-madeup.js');
+    const BAD = `const junk=t=>/NaN|undefined|Infinity|\\[object/.test(t), words=t=>/\\b(buy|sell|best|recommended)\\b/i.test(t);`;
+    await check('p3-mix: mixBands() on the sample: five pots, ±5 bands, retirement 61–71% with 65% inside, nothing outside', `${S}
+      const B=mixBands(), r=B.pots.find(x=>x.k==='ret'), ef=B.pots.find(x=>x.k==='ef'), pc=v=>Math.round(v*100);
+      const ok=B.band===5&&B.pots.length===5&&pc(r.right)===66&&pc(r.lo)===61&&pc(r.hi)===71&&pc(r.now)===65&&r.w==='in'&&ef.w==='in'&&pc(ef.hi)===5&&B.out.length===0&&B.pots.filter(x=>x.w==='none').length===3;
+      return JSON.stringify({ok,why:B.pots.map(x=>x.name+' '+pc(x.lo)+'–'+pc(x.hi)+' '+x.w).join(', ')})`);
+    await check('p3-mix: mixMonth() splits this month’s free money pot by pot: emergency ₹35,000 safe, each goal at its right share, and adds up', `${S}
+      const M=mixMonth(), Y=ypLines(), give=Y.L.filter(x=>x.k==='ef'||x.k==='goal').reduce((t,x)=>t+(x.give||0),0), car=state.goals.find(g=>g.name==='Car upgrade'), c=M.by['g:'+car.id];
+      const ok=M.has&&Math.round(M.by.ef.safe)===35000&&Math.abs(M.safe+M.eq-M.total)<2&&Math.abs(M.total-give)<2&&c&&Math.round(c.give)===27826&&Math.round(c.eq)===5565&&Math.round(M.safe)===57261&&Math.round(M.eq)===29579;
+      return JSON.stringify({ok,why:'safe '+fmt(M.safe)+', shares '+fmt(M.eq)+', of '+fmt(M.total)+' · '+mixMonthLine(mixBands()).slice(0,120)})`);
+    await check('p3-mix: mixMoveTax(): ₹1.25 L of gains free a year each, then about ₹3,472 per ₹1 L from the index fund (12.5% of the gain part)', `${S}
+      const T=mixMoveTax(), ix=T.rows.find(r=>r.h.name==='Index fund SIPs');
+      const ok=T.room===rule('ltcg.limit')&&T.rate===rule('ltcg.rate')&&!!ix&&Math.round(ix.per1L)===3472&&Math.round(ix.gain)===5e5;
+      return JSON.stringify({ok,why:T.rows.map(r=>r.h.name+' '+fmt(r.per1L)+' per ₹1 L').join(', ')})`);
+    await check('p3-mix: mixFit(): the sample keeps nothing for a goal (all fit); a made-up family with a mid-cap fund for a car in 4 years and an FD for education in 13 years gets two misfits', `${S}
+      const F0=mixFit(); ${FX.single}; const F=mixFit(), bad=F.bad, mid=bad.find(r=>/Mid cap/.test(r.h.name)), fd=bad.find(r=>r.h.name==='Fixed deposits');
+      const ok=F0.bad.length===0&&F0.kept.length===0&&F.kept.length===2&&bad.length===2&&mid&&/Too risky for 4 years/.test(mid.fit.t)&&mid.move&&fd&&fd.fit.t==='Safe, but slow'&&/13 years/.test(fd.why);
+      return JSON.stringify({ok,why:bad.map(r=>r.h.name+': '+r.fit.t).join('; ')})`);
+    await check('p3-mix: mixSpread(): funds per kind, one fund house, biggest holding, and three companies held directly checked against 10% of share money', `${FX.single};
+      const S2=mixSpread(), D=S2.direct, cap=S2.P.eqAmt*assume('oneCo')/100;
+      const ok=S2.per.n===3&&S2.per.dup.length===0&&Math.round(S2.house.share*100)===88&&S2.house.name==='Fund house A'&&D.co.length===3&&D.checked&&Math.abs(D.cap-cap)<1&&D.over.length===(D.co.filter(c=>c.v>cap).length)&&S2.biggest.h.name.startsWith('Nifty 50');
+      return JSON.stringify({ok,why:'house '+Math.round(S2.house.share*100)+'%, companies '+D.co.length+', cap '+fmt(D.cap)+', over '+D.over.length})`);
+    await check('p3-mix: willOf()/willFam(): answers that point two ways use the careful one until the person picks; the most careful earner holds the family; only-fall and old “conservative” keep their 50% cap', `${S}
+      const you=state.members[0], sp=state.members[1];
+      Object.assign(you,{fall:'stay',lastFall:'stopped',trade:'dates'}); const w1=willOf(you), c1=willFam().cap;
+      you.willPick='dates'; const w2=willOf(you), c2=willFam().cap; delete you.willPick;
+      Object.assign(you,{fall:'pause',lastFall:undefined,trade:undefined}); const c3=mx7FallCap();
+      Object.assign(you,{fall:undefined,risk:'conservative'}); const c4=willFam().cap; you.risk='moderate';
+      Object.assign(sp,{fall:'safe'}); Object.assign(you,{fall:'stay'}); const W=willFam();
+      const ok=w1.open&&!w1.agree&&w1.level==='50'&&c1===50&&w2.level==='dates'&&!w2.open&&c2==null&&c3===50&&c4===50&&W.cap===30&&W.who[0]===sp;
+      return JSON.stringify({ok,why:[w1.level,c1,w2.level,c2,c3,c4,W.cap].join('/')})`);
+    await check('p3-mix: ableNow() is worked out, not asked: 66% by the dates; emergency short and cover short show, but never lower the mix', `${S}
+      const A=ableNow(), t=A.checks.map(c=>(c.ok?'+':'!')+c.t).join(' | '), r0=Math.round(mixNow().right*100);
+      const ok=Math.round(A.ceil)===66&&A.checks.length>=5&&A.checks.some(c=>!c.ok&&/Emergency money/.test(c.t))&&A.checks.some(c=>c.ok&&/Steady pay/.test(c.t))&&r0===66;
+      return JSON.stringify({ok,why:t})`);
+    await check('p3-mix: mixRetAt(30): long-term money held at 30% still clears the retirement aim on the sample, below today’s likely figure; saves nothing', `${S}
+      const before=JSON.stringify(state), R=mixRetAt(30), R0=mixRetAt(null);
+      const ok=R&&R.proj<R.base&&R.proj>R.aim&&R0.proj===R0.base&&JSON.stringify(state)===before;
+      return JSON.stringify({ok,why:'at 30% '+fmt(R.proj)+', as today '+fmt(R.base)+', aim '+fmt(R.aim)})`);
+    await check('p3-mix: mrRules(): the fall part is 30% of today’s shares (₹35.5 L → ₹24.9 L), the SIPs ₹60,000; Our money rules prints two signature lines', `${S}${BAD}
+      const R=mrRules(), F=R.fall; ypMode='rules'; tab='needs'; sub.needs='plan'; render(); const m=document.getElementById('main'), t=m.innerText;
+      const ok=F.pc===30&&Math.round(F.eq/1e5)===36&&Math.abs(F.after-F.eq*.7)<1&&F.sip===60000&&m.querySelectorAll('.mr-sig').length===2&&/Our money rules/.test(t)&&t.includes(fmt(F.after))&&!junk(t)&&!words(t);
+      ypMode='goes'; render(); return JSON.stringify({ok,why:fmt(F.eq)+' → '+fmt(F.after)+', SIPs '+fmt(F.sip)})`);
+    await check('p3-mix: mrExit(): a made-up Regular plan worth ₹4 L moving to Direct: short-term tax on about a year of SIPs, long-term inside the room, pays back in about 6 months', `${FX.single};
+      const h=state.holdings.find(x=>/Regular Plan/.test(x.name)), X=mrExit(h,{load:0,now:1.5,next:.7});
+      const ok=X.reg&&X.to==='Direct plan of the same scheme'&&Math.round(X.diff)===3200&&X.ltTax===0&&X.stTax>0&&X.be>=5&&X.be<=7&&Math.abs(X.moveNow-(X.stTax+X.ltTax+X.loadAmt))<1;
+      return JSON.stringify({ok,why:'move now '+fmt(X.moveNow)+', saves '+fmt(X.diff)+' a year, pays back in '+X.be+' months'})`);
+    await check('p3-mix: signing: “We signed it” writes state.policy (signed by each adult, fall rules as text) for Wave 0’s fall page; Change a rule changes the wait and band', `${S}
+      ypMode='rules'; tab='needs'; sub.needs='plan'; mxPol().printed=Date.now(); render(); document.querySelector('[data-act=mrSigned]').click(); await new Promise(r=>setTimeout(r,50));
+      const P=state.policy, ok1=P.signed.length===2&&Array.isArray(P.fall.rules)&&P.fall.rules.some(r=>/SIP/.test(r));
+      document.querySelector('[data-act=mrEdit]').click(); await new Promise(r=>setTimeout(r,30)); const w=document.querySelector('[data-mre=wait]'), b=document.querySelector('[data-mre=band]'); w.value='45'; b.value='7';
+      document.querySelector('[data-act=mrEditSave]').click(); await new Promise(r=>setTimeout(r,50)); const ok2=P.fall.wait===45&&mixBands().band===7; ypMode='goes';
+      return JSON.stringify({ok:ok1&&ok2,why:P.signed.length+' signed; wait '+P.fall.wait+', band '+mixBands().band})`);
+    await check('p3-mix: L10 replaces the Low/Medium/High switch: none on Our mix or the member form; the Family card shows Need, Able and Willing; editing an answer lands in the member', `${S}${BAD}
+      tab='data'; sub.data='mix'; render(); const mx=document.getElementById('main'), none=!mx.querySelector('[data-risk],[data-mxrisk],.riskctl')&&!/Low|Medium|High/.test((mx.querySelector('.p3mx-held')||{}).textContent||'');
+      const you=state.members[0]; editing={list:'members',id:you.id}; render(); const form=!document.querySelector('#sheet [data-bind$=":risk"]'); editing=null;
+      tab='guide'; sub.guide='people'; wlEdit=true; render(); const c=document.getElementById('wlCard'), t=c?c.innerText:'';
+      const sel=c.querySelector('[data-wl="'+you.id+':trade"]'); sel.value='30'; sel.dispatchEvent(new Event('change',{bubbles:true})); await new Promise(r=>setTimeout(r,40));
+      const got=you.trade==='30'&&!!you.willAt&&willFam().cap===30; wlEdit=false; render();
+      const ok=none&&form&&/Need/.test(t)&&/Able/.test(t)&&/Willing/.test(t)&&got&&!junk(t)&&!words(t);
+      return JSON.stringify({ok,why:[none,form,got].join('/')})`);
+    await check('p3-mix: setup asks the last fall and the trade-off after the fall question, per earner, then the money box', `const W=ms=>new Promise(r=>setTimeout(r,ms)), clk=q=>{const b=document.querySelector(q); if(!b) throw new Error('no '+q); b.click()};
+      state=sample(); state.sample=false; state.onboard=null; obOpen('jlast'); await W(40); const you=state.members[0], sp=state.members[1];
+      clk('[data-ob=wllast][data-v=kept]'); await W(30); clk('[data-ob=next]'); await W(40); clk('[data-ob=wllast][data-v=out]'); await W(30); clk('[data-ob=next]'); await W(40);
+      const s1=state.onboard.step; clk('[data-ob=wltrade][data-v="50"]'); await W(30); clk('[data-ob=next]'); await W(40); clk('[data-ob=wltrade][data-v=dates]'); await W(30); clk('[data-ob=next]'); await W(60);
+      const ok=you.lastFall==='kept'&&sp.lastFall==='out'&&s1==='jtrade'&&you.trade==='50'&&sp.trade==='dates'&&state.onboard.step==='box'&&willFam().cap===30;
+      return JSON.stringify({ok,why:[you.lastFall,sp.lastFall,s1,you.trade,sp.trade,state.onboard.step,willFam().cap].join('/')})`);
+    await check('p3-mix: three families (sample, a made-up single earner, a made-up retired couple) and an empty one: every p3-mix screen renders with no NaN or stray words, and the figures never throw', `${BAD}
+      const fams=[()=>{state=sample()},()=>{${FX.single}},()=>{${FX.retired}},()=>{${FX.empty}}], out=[];
+      for(const f of fams){f(); const r=[mixBands(),mixMonth(),mixMoveTax(),mixFit(),mixSpread(),willFam(),ableNow(),mrRules()];
+        let t=''; for(const [tb,sb,m] of [['data','mix',''],['data','assets','mxfit'],['data','funds','mxspread'],['needs','plan','rules'],['guide','people','']]){
+          tab=tb; sub[tb]=sb; ypMode=m==='rules'?'rules':'goes'; if(m&&m!=='rules') openAcc.add(foldId(m)); render(); t+=[...document.querySelectorAll('.p3mx-held,.p3mx-month,.p3mx-t,.p3mx-fit,.p3mx-sps,.p3mx-tx,.mr,#wlCard')].map(e=>e.innerText).join(' ')+' '}
+        ypMode='goes'; out.push({bad:junk(t),w:words(t),n:r.filter(x=>x==null).length})}
+      const ok=out.every(o=>!o.bad&&!o.w)&&out.slice(0,3).every(o=>o.n===0);
+      return JSON.stringify({ok,why:out.map(o=>(o.bad?'junk':'clean')+(o.w?'+words':'')+' '+o.n+' null').join(', ')})`);
+  }
+  /* ---- p3-mix end ---- */
 
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
