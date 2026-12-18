@@ -4079,6 +4079,58 @@ button.j6-ans:hover{filter:brightness(.96)}
 }
 @media (max-width:480px){.j6-tiles{grid-template-columns:minmax(0,1fr)}.j6-hh,.j6-hr{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));font-size:12.5px}}
 @media print{.j6-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.j6 .card{break-inside:avoid}}
+/* p3-journey css */
+.ob-wel.j1{max-width:960px}
+.j1 .ob-h{font-size:32px;margin-bottom:6px}
+.j1-path{list-style:none;margin:6px 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.j1-path li{position:relative;padding:0 18px 0 0;display:flex;flex-direction:column;gap:2px}
+.j1-path li::before{content:"";position:absolute;left:28px;right:0;top:13px;height:2px;background:color-mix(in srgb,var(--text) 14%,transparent)}
+.j1-path li:last-child::before{display:none}
+.j1-n{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;position:relative;z-index:1;margin-bottom:8px}
+.j1-path b{font-size:15.5px} .j1-path span{font-size:13.5px;color:var(--text2)} .j1-path em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--good);margin-top:4px}
+.j1-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.j1-door{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:1.5px solid var(--border);border-radius:12px;padding:16px;background:var(--surface)}
+.j1-door.main{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,var(--surface))}
+.j1-door .ob-dic{width:36px;height:36px;border-radius:10px} .j1-door .ob-dic .ic{width:19px;height:19px}
+.j1-door b{font-size:16px} .j1-door>span:not(.ob-dic){font-size:13.5px;color:var(--text2);flex:1}
+.j1-door .btn{margin-top:8px;font-size:14px;padding:7px 14px;border-radius:8px;font-weight:600}
+.j1-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--text2)}
+.j1-foot>span{flex:1;min-width:240px;display:flex;gap:7px;align-items:flex-start} .j1-foot .ic{width:15px;height:15px;flex:none;margin-top:1px}
+.j1-foot .lnk{font-size:13.5px;font-weight:600}
+@media (max-width:760px){.j1-path,.j1-doors{grid-template-columns:minmax(0,1fr)}.j1-path{gap:14px}.j1-path li::before{display:none}.j1 .ob-h{font-size:28px}}
+.j2-prog{display:flex;gap:6px;margin:0 0 6px} .j2-prog i{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,var(--text) 10%,transparent)}
+.j2-prog i.on{background:var(--ink)} .j2-prog i.half{background:linear-gradient(90deg,var(--ink) 50%,color-mix(in srgb,var(--text) 10%,transparent) 50%)}
+.j2-progl{font-size:12.5px;color:var(--text3);margin:0 0 18px} .j2-progl b{color:var(--text2)}
+.j2-iv{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(210px,1fr);gap:18px;align-items:start}
+.j2-main{min-width:0}
+.j2-knows{border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:var(--surface);font-size:13.5px;position:sticky;top:20px}
+.j2-kh{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.j2-k{display:flex;gap:8px;align-items:flex-start;padding:4px 0;color:var(--text3)} .j2-k.ok{color:var(--text2)} .j2-k b{color:var(--text);font-weight:600}
+.j2-k .ic{width:14px;height:14px;flex:none;margin-top:2px;color:var(--good)} .j2-k i{width:10px;height:10px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--text) 30%,transparent);flex:none;margin:4px 2px 0}
+.j2-why{border-top:1px solid var(--border);margin-top:10px;padding-top:8px} .j2-why summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13px} .j2-why p{margin:6px 0 0;font-size:13px;color:var(--text2);line-height:1.45}
+.j2-chips{margin:0 0 4px}
+.j2-one{border-top:1px solid var(--border);margin-top:16px;padding-top:14px}
+.j2-gh{display:flex;align-items:baseline;gap:10px;justify-content:space-between} .j2-gh b{font-size:16px} .j2-gh span{font-size:12.5px;color:var(--text3)}
+.j2-row{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+.j2-f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--text2);flex:1;min-width:150px} .j2-f.j2-wide{flex-basis:100%;margin-top:10px}
+.j2-f input{height:36px;border-radius:8px;padding:0 10px;font-size:14px;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);background:var(--surface);color:var(--text);margin:0;font:inherit}
+.j2-calc{font-size:13.5px;color:var(--text2);background:var(--surface2);border-radius:10px;padding:9px 12px;margin-top:4px;line-height:1.5} .j2-calc b{color:var(--text)}
+.j2-calc a{color:var(--accent);font-weight:600;text-decoration:none} .j2-calc a:hover{text-decoration:underline}
+.j2-calc .j2-rate{width:62px;height:28px;padding:0 8px;border-radius:6px;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);background:var(--surface);color:var(--text);font:inherit}
+.j2-lbl{font-size:13px;color:var(--text2);margin:16px 0 8px;font-weight:600}
+.j2-opts{display:grid;gap:8px;margin:4px 0 12px} .j2-opts.j2-two{grid-template-columns:1fr 1fr}
+.j2-opt{display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;color:var(--text);border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:12px;padding:10px 14px;background:var(--surface);cursor:pointer}
+.j2-opt:hover{border-color:color-mix(in srgb,var(--ink) 50%,var(--border))}
+.j2-opt.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);background:color-mix(in srgb,var(--ink) 5%,var(--surface))}
+.j2-opt b{font-size:14.5px} .j2-opt span{font-size:13px;color:var(--text2)}
+.j2-who{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px} .j2-who span:last-child{margin-left:auto;font-size:12.5px;color:var(--text3)}
+.ob-inner:is([data-step=jgoal],[data-step=jret],[data-step=jfall]){max-width:980px}
+.ob-inner[data-step=jfall] .ob-h{font-size:23px;line-height:1.3;max-width:760px}
+.j2-row .j2-f{max-width:320px}
+.j2-yp{margin-top:14px}
+.j1-path .j1-n{color:#fff}
+@media (max-width:600px){.ob-inner:is([data-step=jgoal],[data-step=jret],[data-step=jfall]) .ob-foot{flex-wrap:wrap;row-gap:8px}.ob-inner:is([data-step=jgoal],[data-step=jret],[data-step=jfall]) .ob-foot .btn{white-space:nowrap}.ob-inner:is([data-step=jgoal],[data-step=jret],[data-step=jfall]) .ob-foot .btn.primary{margin-left:auto}}
+@media (max-width:760px){.j2-iv{grid-template-columns:minmax(0,1fr)}.j2-knows{position:static}.j2-opts.j2-two{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -11738,6 +11790,198 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{const i=e.target; if(e.key==='Enter'&&i&&i.matches&&i.matches('[data-j6in]')){e.preventDefault(); document.querySelector('[data-j6="add"]')?.click()}});
 document.addEventListener('change',e=>{const s=e.target; if(!s||!s.dataset||!s.dataset.j6sel||!state||locked) return; const v=s.value===''?null:+s.value; j6Sel[s.dataset.j6sel]=v; const y=scrollY; render(); scrollTo(0,y)});
 /* p3-review js end */
+/* p3-journey js start */
+/* Wave 1 · journey (build plan 3): J1-A the first screen (one path, three stops, start from papers / questions / the sample
+   family, "I have a Roots backup") and J2-A three new setup questions, one at a time, before the money box result (k==='box'):
+   goals from the pick-list with cost, year and must have / would like (jgoal), when each earner stops working (jret), and what
+   each earner would do in a 30% market fall (jfall, the fall from assume('fall')). Answers land in the existing data:
+   state.goals (g.pri, and g.pot.pri when the goal already has a pot), m.retire, m.risk (+ m.fall, the answer itself).
+   Progress is shown by part. No times are promised. Everything else in the setup is unchanged; old steps keep their ids. */
+const J2_PARTS=[['Family',['family']],['Money in & out',['pay']],['Safety net',['safety']],['What you own',['own']],['Goals',['jgoal','jret','jfall']],['Your plan',['box']]];
+{const bi=OB_STEPS.findIndex(s=>s.k==='box'); if(bi>0&&!OB_STEPS.some(s=>s.k==='jgoal')){
+  OB_STEPS.splice(bi,0,{g:'Your plan'},{k:'jgoal',t:'Goals',m:2},{k:'jret',t:'When you stop working',m:1},{k:'jfall',t:'If markets fall',m:1});
+  OB_K.splice(0,OB_K.length,...OB_STEPS.filter(s=>s.k).map(s=>s.k))}}
+const J2_FALL={stay:['Leave it and keep investing','Roots uses the mix that fits each goal’s date.','moderate'],
+  pause:['Stop adding until it recovers','Roots holds your long-term money a little safer than the dates alone suggest.','conservative'],
+  safe:['Move it somewhere safe','Roots holds it a good deal safer, and shows what that costs you by retirement.','conservative']};
+function j2Part(k){const i=J2_PARTS.findIndex(p=>p[1].includes(k)); return i<0?null:{i,n:i+1,of:J2_PARTS.length,t:J2_PARTS[i][0]}}
+const j2Age=m=>m&&m.birth?age(m):null;
+/* the goals walked one at a time: the ones picked here in chip order, then any others still to come */
+function j2Goals(){
+  const o=state.onboard||{}, ch=obGoalChips(), ord=x=>{const i=ch.findIndex(c=>c.k===x); return i<0?99:i};
+  const mine=Object.keys(o.goal||{}).sort((a,b)=>ord(a)-ord(b)).flatMap(k=>obRows(o.goal,k,'goals')), ids=new Set(mine.map(g=>g.id));
+  return [...mine,...state.goals.filter(g=>!ids.has(g.id)&&g.year>=YEAR).sort((a,b)=>a.year-b.year)];
+}
+const j2Pri=g=>g.pot&&(g.pot.pri==='must'||g.pot.pri==='want')?g.pot.pri:g.pri==='must'||g.pri==='want'?g.pri:g.kind==='education'?'must':'want';
+function j2Cur(){const W=j2Goals(), o=state.onboard; let i=Math.max(0,Math.min(W.length-1,+o.jgi||0)); if(!W.length) i=0; o.jgi=i; return {W,i,g:W[i]||null}}
+function j2Calc(k){
+  if(k==='jgoal'){const g=j2Cur().g; if(!g) return '';
+    if(!(g.today>0)) return 'Type what it would cost today, and Roots works out what it will cost in the year you need it.';
+    const own=g.infl!=null&&isFinite(g.infl), r=own?g.infl:state.levers.inflation, what={education:'education costs',medical:'medical costs',marriage:'wedding costs'}[g.kind]||'its cost';
+    const o=state.onboard, rate=o.jrate===g.id?`<input class="ob-amt j2-rate" data-j2infl="${esc(g.id)}" inputmode="decimal" maxlength="4" value="${trim(r)}" aria-label="How much the cost rises a year, in %"> % a year`:`${trim(r)}% a year; <a href="#" data-ob="j2rate">change</a>`;
+    return g.year>YEAR?`By ${g.year} this will cost about <b>${fmt(goalCost(g))}</b>. Roots raises ${what} by ${rate}.`:`This year it costs about <b>${fmt(goalCost(g))}</b>. Roots raises ${what} by ${rate}.`}
+  if(k==='jret'){const E=obEarners();
+    if(E.some(m=>!m.birth)) return 'Add each person’s year of birth in step 1, Your family, and Roots works out how long your money has to grow.';
+    let R=null; try{R=retireInfo()}catch(e){}
+    const last=R&&isFinite(R.year)&&R.year!=null?R.year:Math.max(...E.map(m=>YEAR+Math.max(0,(m.retire||60)-age(m)))), y=Math.max(0,Math.round(last-YEAR));
+    return y>0?`Your long-term money has <b>${y} year${y===1?'':'s'}</b> to grow before the last salary stops, in ${Math.round(last)}.`:'The last salary stops this year, so your long-term money now has to pay for the years ahead.'}
+  if(k==='jfall'){const m=j2Earner(); if(!m||!m.fall) return ''; return j2Effect(m)}
+  return '';
+}
+function j2Earner(){const E=obEarners(), o=state.onboard; o.jfi=Math.max(0,Math.min(E.length-1,+o.jfi||0)); return E[o.jfi]}
+/* what an answer does: the share in shares Roots aims for on long-term money (mixNow, with this person's comfort), and for
+   "Move it somewhere safe" what holding it that way could cost by retirement (needs(), on a copy that never saves) */
+function j2Effect(m){
+  const at=risk=>withScenario(c=>{const x=c.members.find(y=>y.id===m.id); if(x) x.risk=risk},()=>{const M=mixNow(); return M?M.right:null});
+  const a=at('moderate'), b=at(J2_FALL[m.fall][2]); if(a==null||b==null) return 'Roots will use this answer once you add your investments.';
+  const who=obYou(m)?'your':esc(obNm(m))+'’s';
+  if(m.fall==='stay') return `Roots aims for about <b>${pct(a)}</b> of the family’s long-term money in shares, set by when each rupee is needed.`;
+  let s=`Roots aims for about <b>${pct(b)}</b> of the family’s long-term money in shares, instead of ${pct(a)}${state.members.filter(x=>!isDep(x)).length>1?`, with ${who} answer counted`:''}.`;
+  if(m.fall==='safe'){const c=j2SafeCost(m); if(c&&c.cost>0) s+=` Held that way, the money at retirement could be about <b>${fmt(c.cost)}</b> less (about ${fmt(c.safe)} instead of ${fmt(c.base)}).`}
+  return s;
+}
+function j2SafeCost(m){
+  let n0=null; try{n0=needs()}catch(e){} if(!n0||!(n0.proj>0)) return null;
+  const safe=withScenario(c=>{const x=c.members.find(y=>y.id===m.id); if(x) x.risk='conservative'},()=>{
+    const P=mixPlan(), r=P&&P.ret; if(!r||!r.money) return null;
+    const pure=r.parts.filter(p=>(mixOf(p.h).equity||0)>=.9&&p.v>0), eq=pure.reduce((s,p)=>s+p.v,0), cut=Math.min(eq,r.eq-r.money*r.right); if(!(cut>0)||!eq) return n0.proj;
+    const f=cut/eq; let v=0,mo=0;
+    for(const p of pure){const h=state.holdings.find(y=>y.id===p.h.id); if(!h) continue; const dv=p.v*f, dm=(h.monthly||0)*(p.v/Math.max(1,h.value))*f; h.value-=dv; h.monthly=Math.max(0,(h.monthly||0)-dm); v+=dv; mo+=dm}
+    state.holdings.push({id:'j2safe',owner:'',cls:'debtmf',name:'Safer money',value:v,monthly:mo});
+    const n=needs(); return n?n.proj:null});
+  return safe==null?null:{base:n0.proj,safe,cost:Math.max(0,n0.proj-safe)};
+}
+/* "What Roots knows so far": figures from the same functions every page uses */
+function j2Knows(k){
+  const o=state.onboard, S=mbSum(); let E=null, hc=[]; try{E=emergency()}catch(e){} try{hc=healthChecks()}catch(e){}
+  const deps=state.members.filter(isDep).length, gaps=hc.filter(x=>['med','medp','life'].includes(x.key)&&x.ok===false).length, cov=hc.some(x=>['med','life'].includes(x.key)&&x.ok!==null);
+  const PP=potPlan(), gm=PP.reduce((s,x)=>s+(x.mo||0),0), Ee=obEarners(), fall=Ee.filter(m=>m.fall).length;
+  const row=(ok,t)=>`<div class="j2-k${ok?' ok':''}">${ok?ic('check'):'<i></i>'}<span>${t}</span></div>`;
+  const why={jgoal:'A planner asks what the money is for before anything else. Each goal gets its own cost in the year you need it and its own monthly amount, so it is not paid out of retirement money without anyone saying so.',
+    jret:'The year the last salary stops sets how long your money has to grow, how much retirement needs, and how much life cover each earner needs until then.',
+    jfall:'Markets fall every few years. How your family would act in a fall matters more than any label like “high risk”. Your answer can only make the mix safer than the dates allow, never riskier.'}[k]||'';
+  return `<div class="j2-kh">What Roots knows so far</div>
+    ${row(state.members.length>0,state.members.length?`<b>Family of ${state.members.length}</b>${deps?`, ${deps===1?'one person depends':deps+' people depend'} on you`:''}`:'Your family')}
+    ${row(S.inc>0,S.inc>0?`<b>${fmt(S.free)} a month</b> not yet given a job`:'Money in &amp; out')}
+    ${row(!!(E&&E.need>0),E&&E.need>0?`Emergency money <b>${fmt(E.have)} of ${fmt(E.need)}</b>`:'Emergency money')}
+    ${row(cov,cov?(gaps?`${gaps} cover gap${gaps===1?'':'s'} to close first`:'Medical and life cover in place'):'Medical and life cover')}
+    ${row(o.done.includes('jgoal')||PP.length>0&&k!=='jgoal',PP.length?`${fmCnt(PP.length,'goal','goals')}${gm>0?`, <b>${fmt(gm)} a month</b>`:''}`:'Goals')}
+    ${row(o.done.includes('jret'),o.done.includes('jret')?'Stop working: '+Ee.map(m=>`${obYou(m)?'you':esc(obNm(m))} at ${m.retire||60}`).join(', '):'When you stop working')}
+    ${row(fall>0,fall?'If markets fall: answered':'If markets fall')}
+    ${why?`<details class="j2-why"><summary>Why Roots asks this</summary><p>${why}</p></details>`:''}`;
+}
+function j2Refresh(){
+  const o=state&&state.onboard; if(!o||!['jgoal','jret','jfall'].includes(o.step)) return;
+  const c=document.querySelector('[data-j2calc]'); if(c){const h=j2Calc(o.step); c.innerHTML=h; c.hidden=!h}
+  const k=document.querySelector('.j2-knows'); if(k) k.innerHTML=j2Knows(o.step);
+}
+const j2Shell=(k,left)=>`<div class="j2-iv"><div class="j2-main">${left}</div><aside class="j2-knows" aria-label="What Roots knows so far">${j2Knows(k)}</aside></div>`;
+function j2Body(k){
+  const p=j2Part(k), e=`Part ${p.n} of ${p.of} · ${p.t}`;
+  if(k==='jgoal'){
+    const o=state.onboard, ch=obGoalChips(), {W,i,g}=j2Cur();
+    const chips=`<div class="ob-chips j2-chips">${ch.map(c=>{const on=c.k!=='other'&&!!o.goal[c.k]; return `<button type="button" class="ob-chip${on?' on':''}" data-ob="goal" data-k="${esc(c.k)}" aria-pressed="${on}">${c.i} ${esc(c.l)}</button>`}).join('')}</div>`;
+    const mine=obIds(o.goal), had=state.goals.filter(x=>!mine.has(x.id)&&x.year>=YEAR);
+    let one=had.length?`<p class="ob-est j2-had">Already in Goals &amp; retirement: ${listAnd(had.slice(0,4).map(x=>esc(x.name||'Goal')))}${had.length>4?' and more':''}. Pick only what is new; each goal is shown below, one at a time.</p>`:'';
+    if(g){const pr=j2Pri(g), nm=String(g.name||'').trim(), edu=g.kind==='education';
+      one+=`<div class="j2-one"><div class="j2-gh"><b>${nm?esc(nm):'Something else'}</b>${W.length>1?`<span>Goal ${i+1} of ${W.length}</span>`:''}</div>
+        ${!nm||g.obk==='other'?`<label class="j2-f j2-wide">What is it for?<input data-obf="goals:${esc(g.id)}:name" value="${esc(g.name||'')}" placeholder="For example, a new kitchen" maxlength="60"></label>`:''}
+        <div class="j2-row"><label class="j2-f">What would it cost today?${obAmt(`goals:${esc(g.id)}:today`,g.today,'e.g. 20L','Cost today')}</label>
+          <label class="j2-f">Year you need it<input class="ob-amt" data-obf="goals:${esc(g.id)}:year" inputmode="numeric" maxlength="4" value="${g.year||''}" placeholder="${YEAR+5}" aria-label="Year you need the money"></label></div>
+        <div class="j2-calc" data-j2calc>${j2Calc('jgoal')}</div>
+        <p class="ob-est">${edu?'Not sure of today’s cost? Use what a course you have in mind charges this year.':'Not sure of today’s cost? Use today’s price of something like it.'} A rough figure is better than none.</p>
+        <div class="j2-lbl">How much does it matter?</div>
+        <div class="j2-opts j2-two" role="radiogroup" aria-label="How much it matters">${[['must','Must have','Paid before anything else after protection, even if other goals wait.'],['want','Would like','Waits, or moves to a later year, if money is short.']].map(([v,t,s])=>`<button type="button" role="radio" aria-checked="${pr===v}" class="j2-opt${pr===v?' on':''}" data-ob="j2pri" data-v="${v}"><b>${t}</b><span>${s}</span></button>`).join('')}</div></div>`}
+    else one+=`<div class="ob-note">${ic('bulb')}<span>Pick what applies above. If nothing big is coming up, press Next: retirement is asked on its own.</span></div>`;
+    return {e,h:'What is your family saving for?',w:'Pick any that apply. Retirement is asked next, on its own.',b:j2Shell(k,chips+one),cont:g&&i<W.length-1?'Next goal: '+esc(String(W[i+1].name||'').trim()||'Something else'):'Next'};
+  }
+  if(k==='jret'){
+    const E=obEarners(), f=m=>{const a=j2Age(m); return `<label class="j2-f">${esc(obNm(m))}${a!=null?` (${a} now)`:''}<input class="ob-amt" data-j2ret="${esc(m.id)}" inputmode="numeric" maxlength="2" value="${m.retire||60}" aria-label="${esc(obNm(m))}: age to stop working"></label>`};
+    return {e,h:E.length>1?'At what age would each of you like to stop working?':'At what age would you like to stop working?',w:'A wish is enough. The plan will say if it is within reach.',
+      b:j2Shell(k,`<div class="j2-row">${E.map(f).join('')}</div><div class="j2-calc" data-j2calc>${j2Calc('jret')}</div>`),cont:'Next'};
+  }
+  if(k==='jfall'){
+    const E=obEarners(), o=state.onboard, m=j2Earner(), M=mixNow(), fall=assume('fall'), eq=M&&M.eq>0?M.eq:0, h=eq?`Your long-term money has ${fmt(eq)} in shares. In a bad year it could show about ${fmt(eq*fall/100)} less for a while. What would ${obYou(m)?'you':esc(obNm(m))} do?`:`If shares fell by ${fall}% in a bad year, what would ${obYou(m)?'you':esc(obNm(m))} do?`;
+    const opts=Object.keys(J2_FALL).map(v=>`<button type="button" role="radio" aria-checked="${m.fall===v}" class="j2-opt${m.fall===v?' on':''}" data-ob="j2fall" data-v="${v}" data-m="${esc(m.id)}"><b>${J2_FALL[v][0]}</b><span>${J2_FALL[v][1]}</span></button>`).join('');
+    const c=j2Calc('jfall');
+    return {e,h,w:`${eq?'':`No shares in your long-term money yet, so answer for the day there are: ₹10 L in shares could show ${fmt(10*LAKH*fall/100)} less. `}Long-term money is what you invest for retirement, after emergency money and goals. A fall like this comes every few years, and markets have taken months to a few years to come back.`,
+      b:j2Shell(k,`${E.length>1?`<div class="j2-who">${obAv(m,1)}<b>${obYou(m)?'Your answer':esc(obNm(m))+'’s answer'}</b><span>${o.jfi+1} of ${E.length}</span></div>`:''}<div class="j2-opts" role="radiogroup" aria-label="What you would do in a fall">${opts}</div><div class="j2-calc" data-j2calc${c?'':' hidden'}>${c}</div>
+        <p class="ob-est">Asked once for each earner. You can change it any time in Family.</p>`),cont:o.jfi<E.length-1?'Next: '+esc(obNm(E[o.jfi+1])):'See your plan'};
+  }
+}
+{const b0=obBody; obBody=function(k){
+  if(['jgoal','jret','jfall'].includes(k)){obNorm(state.onboard); return j2Body(k)}
+  const b=b0.apply(this,arguments), p=j2Part(k);
+  if(b&&p&&p.t!=='Your plan'&&typeof b.e==='string'&&/^Step \d+/.test(b.e)) b.e=`Part ${p.n} of ${p.of} · ${p.t}`;
+  if(b&&k==='own'&&b.cont==='See your money box') b.cont='Continue'; /* goals come next now; the money box follows the plan questions */
+  if(b&&(k==='box'||k==='done')&&typeof b.b==='string'){
+    b.b=b.b.replace('Goals, nominees and a Will wait in Finish setting up.','Nominees and a Will wait in Check-up › To do.');
+    const yp=`<div class="ob-note j2-yp">${ic('file')}<span><b>Your family’s plan</b> is one page: what to protect first and where each month’s free money goes, to save or print. <a href="#" data-ob="j2plan">Open Your&nbsp;plan</a></span></div>`;
+    const at=b.b.search(/<div class="ob-bxgo">|<p class="ob-end">/); if(at>=0) b.b=b.b.slice(0,at)+yp+b.b.slice(at)}
+  return b}}
+{const v0=vOb; vOb=function(){
+  let s=v0.apply(this,arguments); const o=state.onboard, cur=o.step, p=j2Part(cur);
+  /* no times promised; progress by part */
+  s=s.replace(/<span class="ob-m">\d+ min<\/span>/g,'<span class="ob-m"></span>');
+  if(p){const lbl=`<span>Part ${p.n} of ${p.of} · ${p.t}</span><span></span>`; s=s.replace(/<div class="ob-pt">[\s\S]*?<\/div>/,`<div class="ob-pt">${lbl}</div>`);
+    const bar=`<div class="j2-prog" aria-hidden="true">${J2_PARTS.map((x,i)=>{const done=x[1].every(k=>o.done.includes(k)||o.skip.includes(k)); return `<i class="${i===p.i?'half':i<p.i||done?'on':''}"></i>`}).join('')}</div>
+      <div class="j2-progl"><span>${J2_PARTS.map((x,i)=>i===p.i?`<b>${x[0]}</b>`:x[0]).join(' · ')}</span></div>`;
+    s=s.replace(/(<div class="ob-inner ob-in" data-step="[a-z]+">)/,`$1${bar}`)}
+  else if(cur==='lock'||cur==='backup') s=s.replace(/<div class="ob-pt"><span>[^<]*<\/span><span>[^<]*<\/span><\/div>/,`<div class="ob-pt"><span>Keep it safe</span><span></span></div>`);
+  if(cur==='jgoal') s=s.replace('data-ob="skip">Skip for now<','data-ob="skip">Skip goals for now<');
+  return s}}
+{const a0=obAct; obAct=async function(a,t){
+  const o=state&&state.onboard, d=t&&t.dataset||{};
+  if(a==='j1files'){const i=document.getElementById('obWelFile'); if(i) i.click(); return}
+  if(!o) return a0.apply(this,arguments);
+  const st=o.step;
+  if(a==='goal'&&st==='jgoal'){const before=new Set(state.goals.map(g=>g.id)); const r=await a0.apply(this,arguments); const nw=state.goals.find(g=>!before.has(g.id));
+    if(nw){const ix=j2Goals().findIndex(g=>g.id===nw.id); if(ix>=0){o.jgi=ix; render()}} return r}
+  if(st==='jgoal'&&(a==='next'||a==='back')){const {W,i}=j2Cur();
+    if(a==='next'&&i<W.length-1){o.jgi=i+1; o.jrate=''; save(); render(); window.scrollTo(0,0); return}
+    if(a==='back'&&i>0){o.jgi=i-1; o.jrate=''; save(); render(); window.scrollTo(0,0); return}
+    if(a==='next'){obNorm(o); const ids=obIds(o.goal), gone=state.goals.filter(g=>ids.has(g.id)&&!g.today&&!String(g.name||'').trim()); for(const g of gone) obDrop(o.goal,g.id); state.goals=state.goals.filter(g=>!gone.includes(g))}}
+  if(st==='jfall'&&(a==='next'||a==='back')){const E=obEarners(), i=Math.max(0,Math.min(E.length-1,+o.jfi||0));
+    if(a==='next'&&i<E.length-1){o.jfi=i+1; save(); render(); window.scrollTo(0,0); return}
+    if(a==='back'&&i>0){o.jfi=i-1; save(); render(); window.scrollTo(0,0); return}}
+  if(a==='go'&&d.k==='jfall') o.jfi=0;
+  if(a==='j2pri'){const g=j2Cur().g; if(g&&(d.v==='must'||d.v==='want')){g.pri=d.v; if(g.pot&&typeof g.pot==='object') g.pot.pri=d.v; save(); render()} return}
+  if(a==='j2rate'){const g=j2Cur().g; if(g){o.jrate=g.id; render(); setTimeout(()=>{const i=document.querySelector('[data-j2infl]'); if(i){i.focus(); i.select&&i.select()}},70)} return}
+  if(a==='j2fall'){const m=member(d.m); if(m&&J2_FALL[d.v]){m.fall=d.v; m.risk=J2_FALL[d.v][2]; save(); render()} return}
+  if(a==='j2plan'){if(setupV&&setupV.ob) setupV=null; o.open=false; o.fin=o.fin||Date.now(); tab='needs'; sub.needs='plan'; save(); render(); window.scrollTo(0,0); return}
+  return a0.apply(this,arguments)}}
+document.addEventListener('change',e=>{
+  const el=e.target; if(!state||locked||!el||!el.dataset) return;
+  if(el.dataset.j2ret){const m=member(el.dataset.j2ret); if(!m) return; const r=numCheck('members',m,'retire',el.value);
+    if(r.msg||r.v==null){el.value=m.retire||60; return toast(r.msg||'Type an age, like 60.')} m.retire=r.v; el.value=r.v; save(); j2Refresh(); return}
+  if(el.dataset.j2infl){const g=state.goals.find(x=>x.id===el.dataset.j2infl); if(!g) return; const v=parseFloat(String(el.value).replace('%',''));
+    if(!(v>=0&&v<=30)) {el.value=g.infl??state.levers.inflation; return toast('Type a rise from 0 to 30% a year.')} g.infl=Math.round(v*10)/10; state.onboard.jrate=''; save(); j2Refresh(); return}
+  if(el.dataset.obf&&/^goals:[^:]+:(today|year|name)$/.test(el.dataset.obf)) j2Refresh();
+});
+/* J1-A: the first screen. One path with three stops; start from papers, from questions or with the sample family; a backup link. */
+vWelcome=function(){
+  const stop=(n,t,s,g)=>`<li><span class="j1-n">${n}</span><b>${t}</b><span>${s}</span><em>You get: ${g}</em></li>`;
+  const door=(icon,t,s,btn,main)=>`<div class="j1-door${main?' main':''}"><span class="ob-dic">${ic(icon)}</span><b>${t}</b><span>${s}</span>${btn}</div>`;
+  return `<div class="ob-drag"></div><div class="ob-wel j1 ob-in"><div class="ob-brand"><span class="ob-logo">${ic('home')}</span>Roots</div>
+  <h1 class="ob-h">Welcome to Roots</h1><p class="ob-why">One path. Stop whenever you have what you came for; carry on any day.</p>
+  <ol class="j1-path">${stop(1,'What you own and owe','Add holdings and loans, or let Roots read a statement.','your net worth')}${stop(2,'Money health check','Add income, spending and insurance.','your money box: 11 checks, in order')}${stop(3,'Your family’s plan','Add goals and when you want to stop working.','one page, to save or print')}</ol>
+  <div class="j1-doors">
+    ${door('upload','Start from your papers',`Drop a holdings statement from your broker (Excel or CSV) or a policy PDF. Roots reads it on ${DEV()} and fills in what it can.`,`<button class="btn primary" data-ob="j1files">Choose files…</button>`,1)}
+    ${door('list','Answer a few questions','No papers at hand. Rough figures are fine; you can correct them later.','<button class="btn" data-ob="start">Start</button>')}
+    ${door('eye','Look around first','See every page filled in for a made-up family of four. Nothing is saved.','<button class="btn" data-ob="look">Open the sample family</button>')}</div>
+  <input type="file" id="obWelFile" multiple accept=".xlsx,.csv,.tsv,.txt,.pdf,text/csv,text/plain,text/tab-separated-values,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+  <div class="j1-foot"><span>${ic('lock')}Everything stays on ${DEV()}: no account, no internet. Roots offers to lock it with a passphrase once your money box is ready.</span><button class="lnk" data-act="import">I have a Roots backup</button></div></div>`;
+};
+/* "Start from your papers": statements go to What you own, policy PDFs to Safety net; both are read by what Roots already has */
+document.addEventListener('change',e=>{const el=e.target; if(!el||el.id!=='obWelFile'||!state||locked) return;
+  const fs=[...(el.files||[])].slice(0,20); el.value=''; if(!fs.length) return;
+  const isPdf=f=>/\.pdf$/i.test(f.name||'')||f.type==='application/pdf', pdf=fs.filter(isPdf), sh=fs.filter(f=>!isPdf(f));
+  obWelcome=false; editing=null; draft=null; if(state.sample) state=defaults();
+  if(!state.onboard) obNew(); state.onboard.open=true; tab='dash'; obEnsureSelf();
+  if(sh.length){obPolQ=pdf.slice(0,20); obGo('own'); impLoad(sh[0],sh.slice(1))}
+  else{obPolQ=pdf.slice(1); obGo('safety'); polPick(pdf[0])}
+});
+/* p3-journey js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'&&hasData()?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */

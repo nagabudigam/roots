@@ -182,6 +182,42 @@ app.whenReady().then(async () => {
   await check('review: Settings › Reminders card says what the review does now', `${S} return JSON.stringify({ok:revCard().includes('beside the last review')&&!revCard().includes('walks you through 8 checks')})`);
   }
   /* ---- p3-review end ---- */
+  /* ---- p3-journey (Wave 1): J1-A first screen, J2-A setup questions. Answers land in state.goals, m.retire, m.risk. */
+  const W8 = `const W=ms=>new Promise(r=>setTimeout(r,ms)), clk=q=>{const b=document.querySelector(q); if(!b) throw new Error('no '+q); b.click()};`;
+  await check('journey: J1 first screen has three stops, three ways in, a backup link and no times', `${W8}
+    state=defaults(); obWelcome=true; tab='dash'; render(); await W(50);
+    const t=document.body.innerText, ok=document.querySelectorAll('.j1-path li').length===3&&!!document.querySelector('[data-ob=j1files]')&&!!document.querySelector('[data-ob=start]')&&!!document.querySelector('[data-ob=look]')&&!!document.querySelector('.j1-foot [data-act=import]')&&!/\\bmin\\b/.test(t)&&t.includes('You get: your net worth');
+    return JSON.stringify({ok})`);
+  await check('journey: setup asks goals, stop-working age and the market fall before the money box; old step ids kept', `
+    const k=OB_K.join(','); return JSON.stringify({ok:k==='family,pay,safety,own,jgoal,jret,jfall,box,lock,backup',why:k})`);
+  await check('journey: a goal from the pick-list lands in state.goals with its cost then and must have / would like', `${W8}
+    state=defaults(); obStart(); await W(30); obOpen('jgoal'); await W(30);
+    clk('[data-ob=goal][data-k=car]'); await W(80); const g=state.goals[0];
+    clk('[data-ob=j2pri][data-v=must]'); await W(50);
+    const calc=(document.querySelector('[data-j2calc]')||{}).textContent||'', ok1=state.goals.length===1&&g.pri==='must'&&calc.includes(fmt(goalCost(g)))&&j2Pri(g)==='must';
+    g.pot={from:[],pri:'want',latest:null}; render(); clk('[data-ob=j2pri][data-v=must]'); await W(50); const ok2=g.pot.pri==='must';
+    delete g.pot; clk('[data-ob=next]'); await W(80);
+    return JSON.stringify({ok:ok1&&ok2&&state.onboard.step==='jret'&&state.onboard.done.includes('jgoal'),why:calc})`);
+  await check('journey: goals are shown one at a time; Next goal walks them, Back walks back', `${W8}
+    state=sample(); state.sample=false; state.onboard=null; obOpen('jgoal'); await W(30);
+    const n0=document.querySelector('[data-ob=next]').textContent; clk('[data-ob=next]'); await W(50); const i1=state.onboard.jgi;
+    clk('[data-ob=back]'); await W(50); const i0=state.onboard.jgi; clk('[data-ob=next]'); clk('[data-ob=next]'); await W(50); clk('[data-ob=next]'); await W(50);
+    return JSON.stringify({ok:/^Next goal: /.test(n0)&&i1===1&&i0===0&&state.onboard.step==='jret',why:n0})`);
+  await check('journey: the stop-working age lands in each member; an age below today’s is refused', `${W8}
+    state=sample(); state.sample=false; state.onboard=null; obOpen('jret'); await W(30); const m=state.members[0], i=document.querySelector('[data-j2ret="'+m.id+'"]');
+    i.value='58'; i.dispatchEvent(new Event('change',{bubbles:true})); await W(30); const a=m.retire;
+    i.value='20'; i.dispatchEvent(new Event('change',{bubbles:true})); await W(30);
+    const calc=document.querySelector('[data-j2calc]').textContent, ok=a===58&&m.retire===58&&/years? to grow/.test(calc); m.retire=60;
+    return JSON.stringify({ok,why:calc})`);
+  await check('journey: the market fall is 30% of the shares in long-term money; the answer sets risk and only ever lowers the mix', `${W8}
+    state=sample(); state.sample=false; state.onboard=null; const M=mixNow(), you=state.members[0]; you.risk='aggressive'; obOpen('jfall'); await W(30);
+    const h=document.querySelector('.ob-h').textContent, okH=assume('fall')===30&&h.includes(fmt(M.eq))&&h.includes(fmt(M.eq*.3));
+    clk('[data-ob=j2fall][data-v=stay]'); await W(30); const r1=you.risk, right1=mixNow().right;
+    clk('[data-ob=j2fall][data-v=safe]'); await W(200); const r2=you.risk, right2=mixNow().right, calc=document.querySelector('[data-j2calc]').textContent;
+    clk('[data-ob=next]'); await W(30); const sp=state.members[1], nm=document.querySelector('.j2-who')&&document.querySelector('.j2-who').textContent;
+    clk('[data-ob=j2fall][data-v=pause]'); await W(30); clk('[data-ob=next]'); await W(50);
+    const ok=okH&&r1==='moderate'&&r2==='conservative'&&you.fall==='safe'&&right2<right1&&sp.fall==='pause'&&sp.risk==='conservative'&&/less/.test(calc)&&state.onboard.step==='box'&&!!document.querySelector('[data-ob=j2plan]');
+    return JSON.stringify({ok,why:h+' | '+calc+' | '+nm})`);
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
   app.exit(fails || errors.length ? 1 : 0);
