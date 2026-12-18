@@ -1,0 +1,109 @@
+{
+ "roots": "india-rules",
+ "version": 1,
+ "made": "2026-12-31",
+ "note": "Made-up rules file for tests. Not real rates.",
+ "rules": [
+  {
+   "key": "ppf.rate",
+   "value": 7.0,
+   "from": "2027-01-01",
+   "till": "2027-03-31",
+   "status": "in force",
+   "source": "Made-up test file: not real rates",
+   "checked": "2026-12-31"
+  },
+  {
+   "key": "ssy.rate",
+   "value": 8.0,
+   "from": "2027-01-01",
+   "till": "2027-03-31",
+   "status": "in force",
+   "source": "Made-up test file: not real rates",
+   "checked": "2026-12-31"
+  },
+  {
+   "key": "scss.rate",
+   "value": 8.1,
+   "from": "2027-01-01",
+   "till": "2027-03-31",
+   "status": "in force",
+   "source": "Made-up test file: not real rates",
+   "checked": "2026-12-31"
+  },
+  {
+   "key": "nsc.rate",
+   "value": 7.6,
+   "from": "2027-01-01",
+   "till": "2027-03-31",
+   "status": "in force",
+   "source": "Made-up test file: not real rates",
+   "checked": "2026-12-31"
+  },
+  {
+   "key": "kvp.rate",
+   "value": 7.4,
+   "from": "2027-01-01",
+   "till": "2027-03-31",
+   "status": "in force",
+   "source": "Made-up test file: not real rates",
+   "checked": "2026-12-31"
+  },
+  {
+   "key": "pomis.rate",
+   "value": 7.3,
+   "from": "2027-01-01",
+   "till": "2027-03-31",
+   "status": "in force",
+   "source": "Made-up test file: not real rates",
+   "checked": "2026-12-31"
+  },
+  {
+   "key": "ltcg.rate",
+   "value": 12.5,
+   "from": "2024-07-23",
+   "status": "in force",
+   "source": "Made-up test file: not real rates",
+   "checked": "2026-12-31"
+  },
+  {
+   "key": "ltcg.limit",
+   "value": 125000,
+   "from": "2024-07-23",
+   "status": "in force",
+   "source": "Made-up test file: not real rates",
+   "checked": "2026-12-31"
+  },
+  {
+   "key": "stcg.rate",
+   "value": 20,
+   "from": "2024-07-23",
+   "status": "in force",
+   "source": "Made-up test file: not real rates",
+   "checked": "2026-12-31"
+  },
+  {
+   "key": "tax.stdded",
+   "value": {
+    "new": 75000,
+    "old": 50000
+   },
+   "from": "2024-04-01",
+   "status": "in force",
+   "source": "Made-up test file: not real rates",
+   "checked": "2026-12-31"
+  },
+  {
+   "key": "nps.exit60",
+   "value": {
+    "lump": 80,
+    "annuity": 20,
+    "stayTill": 85
+   },
+   "from": "2025-12-19",
+   "status": "in force",
+   "source": "Made-up test file: not real rates",
+   "checked": "2026-12-31"
+  }
+ ]
+}

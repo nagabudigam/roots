@@ -1,0 +1,54 @@
+{
+ "roots": "india-rules",
+ "version": 1,
+ "made": "2026-12-31",
+ "rules": [
+  {
+   "key": "ppf.rate",
+   "value": 7.0,
+   "from": "2027-01-01",
+   "status": "in force",
+   "source": "Made-up test file: not real rates"
+  },
+  {
+   "key": "made.up.rule",
+   "value": 5,
+   "from": "2027-01-01",
+   "status": "in force"
+  },
+  {
+   "key": "tax.stdded",
+   "value": 75000,
+   "from": "2027-04-01",
+   "status": "in force"
+  },
+  {
+   "key": "nsc.rate",
+   "value": 7.6,
+   "from": "1 Jan 2027",
+   "status": "in force"
+  },
+  {
+   "key": "pf.partial.new",
+   "value": {
+    "keep": 10,
+    "finalMonths": 2
+   },
+   "from": "2026-11-19",
+   "status": "approved"
+  },
+  {
+   "key": "ded.hraCities",
+   "value": 50,
+   "from": "2027-04-01",
+   "status": "approved",
+   "source": "Made-up test file: not real rates"
+  },
+  {
+   "key": "kvp.rate",
+   "value": 7.4,
+   "from": "2027-01-01",
+   "status": "maybe"
+  }
+ ]
+}

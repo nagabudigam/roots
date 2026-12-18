@@ -343,6 +343,82 @@ app.whenReady().then(async () => {
     const clean=!!r&&!/₹|\\d{2,}/.test(r.title+r.body);
     return JSON.stringify({ok:ask&&clean,why:[ask,!!r,clean,X.loss,E].join(',')})`);
   /* p3-trust end */
+  /* ---- p3-rules (Wave 2, X1-A): Settings › India rules. Made-up fixtures: desktop/fixtures/rules-madeup-*.json/.csv ---- */
+  { const fx = f => JSON.stringify(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'));
+    const JAN = `const D0=Date.now; Date.now=()=>new Date(2027,0,5,10).getTime();`, FEB = `const D0=Date.now; Date.now=()=>new Date(2027,1,3,10).getTime();`, BACK = `Date.now=D0;`;
+    const BAD = `const t=document.querySelector('#setp').innerText; const broken=['NaN','undefined','[object','Infinity'].some(x=>t.includes(x));`;
+  await check('rules: Settings › India rules lists every RULES row in 7 groups, with value, valid from, status, source and checked date', `${S} rlUi={f:'all',ed:'',q:false,file:null,done:null}; stOpen('rules'); ${BAD}
+    const rows=document.querySelectorAll('#setp .rl-r').length, g=document.querySelectorAll('#setp .rl-g').length, S2=rlSum();
+    const ok=rows===rlKeys().length&&g===7&&!broken&&t.includes('India rules Roots uses')&&t.includes('As of FY 2026-27')&&t.includes('to check with a CA')&&t.includes('7.1% a year')&&t.includes('1 Oct 2026 to 31 Dec 2026')
+      &&t.includes(fmt(125000)+' a year, for each person')&&t.includes('Nil to '+fmt(4e5))&&S2.toCheck===5&&S2.verified===4&&S2.approved===1&&S2.proposed===1&&document.querySelectorAll('#setp .rl-chk').length>=5&&ST_TABS.some(x=>x[0]==='rules');
+    stClose(); return JSON.stringify({ok,why:rows+' rows, '+S2.inForce+' in force, '+S2.toCheck+' to check'})`);
+  await check('rules: the values shown are rule()’s; filters give 5 to check and 2 not in force', `${S} rlUi={f:'all',ed:'',q:false,file:null,done:null}; stOpen('rules');
+    const same=rlKeys().every(k=>{const R=rlRow(k); return R.v===rule(k)});
+    document.querySelector('#setp [data-act="rlF"][data-f="check"]').click(); const c=document.querySelectorAll('#setp .rl-r').length;
+    document.querySelector('#setp [data-act="rlF"][data-f="notin"]').click(); const n=document.querySelectorAll('#setp .rl-r').length;
+    document.querySelector('#setp [data-act="rlF"][data-f="all"]').click(); stClose();
+    return JSON.stringify({ok:same&&c===5&&n===2,why:c+' to check, '+n+' not in force'})`);
+  await check('rules: an edit is used from its date, keeps Roots’ value, shows Edited by you; Undo and Put back restore', `${S} rlUi={f:'all',ed:'',q:false,file:null,done:null}; stOpen('rules');
+    document.querySelector('#setp [data-act="rlEd"][data-k="ppf.rate"]').click(); const f=document.querySelector('#setp .rl-ed[data-k="ppf.rate"]');
+    f.querySelector('[data-rlv]').value='7.3'; f.querySelector('[data-rlfrom]').value='2026-12-01'; f.querySelector('[data-rlsrc]').value='Notice (made up)';
+    document.querySelector('#setp [data-act="rlSave"]').click();
+    const t=document.querySelector('#setp').innerText, used=rule('ppf.rate')===7.3&&rule('ppf.rate','2026-11-01')===7.1, shown=t.includes('7.3% a year')&&t.includes('Edited by you')&&t.includes('Roots’ value: 7.1% a year')&&rlSum().mine===1;
+    const undo=[...document.querySelectorAll('#toasts .toast .lnk')].at(-1); undo.click(); const back=rule('ppf.rate')===7.1&&!rlOwn('ppf.rate').length;
+    state.rules={'ppf.rate':[{value:7.3,from:'2026-12-01',by:'you'}]}; render(); document.querySelector('#setp [data-act="rlEd"][data-k="ppf.rate"]').click(); document.querySelector('#setp [data-act="rlReset"]').click();
+    const reset=rule('ppf.rate')===7.1&&!state.rules['ppf.rate']; stClose();
+    return JSON.stringify({ok:used&&shown&&back&&reset,why:[used,shown,back,reset].join(',')})`);
+  await check('rules: Save with no change only notes the check; adding a to-check value in force makes rule() use it; proposed is listed, not used', `${S} rlUi={f:'all',ed:'',q:false,file:null,done:null}; stOpen('rules');
+    document.querySelector('#setp [data-act="rlEd"][data-k="nsc.rate"]').click(); document.querySelector('#setp .rl-ed [data-rlchk]').value='2026-12-10'; document.querySelector('#setp [data-act="rlSave"]').click();
+    const chk=!rlOwn('nsc.rate').length&&state.rulesMeta['nsc.rate'].checked==='2026-12-10';
+    document.querySelector('#setp [data-act="rlEd"][data-k="tax.cess"]').click(); document.querySelector('#setp .rl-ed [data-rlv]').value='4'; document.querySelector('#setp [data-act="rlSave"]').click();
+    const cess=rule('tax.cess')===4&&document.querySelector('#setp').innerText.includes('4% of the tax');
+    document.querySelector('#setp [data-act="rlEd"][data-k="pf.rate"]').click(); const f=document.querySelector('#setp .rl-ed'); f.querySelector('[data-rlv]').value='8.4'; f.querySelector('[data-rlfrom]').value='2026-04-01'; f.querySelector('[data-rlst]').value='proposed'; document.querySelector('#setp [data-act="rlSave"]').click();
+    const prop=rule('pf.rate')===8.25&&rlRow('pf.rate').next.length===1&&document.querySelector('#setp').innerText.includes('Proposed, from 1 Apr 2026: 8.4% a year');
+    const bad=(()=>{document.querySelector('#setp [data-act="rlEd"][data-k="ded.123"]').click(); document.querySelector('#setp .rl-ed [data-rlv]').value='lots'; const b=rlSnap(); document.querySelector('#setp [data-act="rlSave"]').click(); return rlSnap()===b&&!!document.querySelector('#setp .rl-ed')})();
+    stClose(); state.rules={}; state.rulesMeta={};
+    return JSON.stringify({ok:chk&&cess&&prop&&bad,why:[chk,cess,prop,bad].join(',')})`);
+  await check('rules: on 5 Jan 2027 the quarter is due (India rules, Home strip); typing the rates clears it, Undo brings it back', `${S} ${JAN} try{ rlUi={f:'all',ed:'',q:false,file:null,done:null};
+    const Q=rlQDue(); tab='dash'; render(); const home=document.getElementById('main').innerText.includes('Small-savings rates for Jan–Mar 2027 are due');
+    stOpen('rules'); const t=document.querySelector('#setp').innerText, page=t.includes('A new quarter started on 1 Jan 2027')&&t.includes('Oct–Dec 2026 rates')&&t.includes('May be out of date')&&rule('ppf.rate')===7.1;
+    document.querySelector('#setp [data-act="rlQ"]').click(); const ins=[...document.querySelectorAll('#setp [data-rlqv]')]; ins[0].value='7.25'; document.querySelector('#setp [data-act="rlQSave"]').click();
+    const done=!rlQDue()&&rule('ppf.rate')===7.25&&rule('ppf.rate','2026-12-01')===7.1&&rlOwn('nsc.rate')[0].till==='2027-03-31'&&!document.querySelector('#setp').innerText.includes('A new quarter started');
+    [...document.querySelectorAll('#toasts .toast .lnk')].at(-1).click(); const again=!!rlQDue();
+    stClose(); return JSON.stringify({ok:Q&&Q.keys.length===6&&home&&page&&done&&again,why:[!!Q,home,page,done,again].join(',')}) }finally{${BACK} state.rules={}; state.rulesMeta={}}`);
+  await check('rules: after Budget day the tax rules are due for a check; “We checked them” clears it; today nothing is due', `${S} const now=!rlQDue()&&!rlBDue(); ${FEB} try{ rlUi={f:'all',ed:'',q:false,file:null,done:null};
+    const B=rlBDue(); stOpen('rules'); const t=document.querySelector('#setp').innerText, page=t.includes('Budget 2027 was on 1 Feb.')&&t.includes('Due for a check');
+    document.querySelector('#setp [data-act="rlF"][data-f="due"]').click(); const n=document.querySelectorAll('#setp .rl-r').length;
+    document.querySelector('#setp [data-act="rlBOk"]').click(); const clear=!rlBDue();
+    stClose(); return JSON.stringify({ok:now&&B&&B.feb&&B.yr===2027&&page&&n>=B.rows.length&&clear,why:(B&&B.rows.length)+' rules due, '+n+' shown'}) }finally{${BACK} state.rules={}; state.rulesMeta={}}`);
+  await check('rules: the made-up JSON rules file shows 6 changes and 5 the same; Use applies them (dated, from the file); Undo puts all back', `${S} ${JAN} try{ rlUi={f:'all',ed:'',q:false,file:null,done:null}; state.rules={}; state.rulesMeta={};
+    const txt=${fx('rules-madeup-2027-q1.json')}, before=rlSnap(); await impLoad(new File([txt],'rules-madeup-2027-q1.json',{type:'application/json'}));
+    const t=document.querySelector('#setp').innerText, prev=stg.open&&stg.tab==='rules'&&t.includes('Open a rules file · rules-madeup-2027-q1.json')&&t.includes('5 rules the same.')&&t.includes('Use these 6 changes')&&t.includes('nothing was fetched')&&document.querySelectorAll('#setp .rl-dt tbody tr').length===6;
+    document.querySelector('#setp [data-act="rlFileGo"]').click();
+    const ap=rule('ppf.rate')===7&&rule('pomis.rate')===7.3&&rule('ppf.rate','2026-12-01')===7.1&&!rlQDue()&&rlRow('ppf.rate').file&&document.querySelector('#setp').innerText.includes('From a rules file')&&document.querySelector('#setp').innerText.includes('6 rules changed');
+    document.querySelector('#setp [data-act="rlUndo"]').click(); const undone=rlSnap()===before&&rule('ppf.rate')===7.1;
+    stClose(); return JSON.stringify({ok:prev&&ap&&undone,why:[prev,ap,undone].join(',')}) }finally{${BACK} state.rules={}; state.rulesMeta={}}`);
+  await check('rules: the CSV rules file reads the same as the JSON one; the export reads back with no changes', `${S} ${JAN} try{
+    const a=rlDiff(rlParse(${fx('rules-madeup-2027-q1.csv')},'x.csv')), b=rlDiff(rlParse(${fx('rules-madeup-2027-q1.json')},'x.json'));
+    const same=a.ch.length===6&&a.same.length===5&&JSON.stringify(a.ch.map(x=>[x.key,x.value,x.from,x.till]))===JSON.stringify(b.ch.map(x=>[x.key,x.value,x.from,x.till]));
+    state.rules={'ppf.rate':[{value:7.2,from:'2026-12-01',by:'you',source:'Typed by you',checked:'2026-12-02'}]}; const ex=rlExportText(), P=rlParse(ex,'e.json'), d=rlDiff(P);
+    return JSON.stringify({ok:same&&rlIs(ex)&&!d.ch.length&&!P.bad.length&&!ex.includes(state.members[0].name),why:a.ch.length+' / '+a.same.length+' · export '+P.rows.length+' rows'}) }finally{${BACK} state.rules={}; state.rulesMeta={}}`);
+  await check('rules: a broken rules file leaves out unknown rules, wrong forms, bad dates and statuses, and says so', `${S}
+    const P=rlParse(${fx('rules-madeup-broken.json')},'b.json'), d=rlDiff(P); rlUi={f:'all',ed:'',q:false,file:{P},done:null}; stOpen('rules'); const t=document.querySelector('#setp').innerText; stClose(); rlUi.file=null;
+    const ok=P.bad.length===4&&d.ch.length===2&&d.same.length===1&&t.includes('4 lines were left out')&&t.includes('not a rule this Roots knows');
+    return JSON.stringify({ok,why:P.bad.map(b=>b.key+': '+b.why).join('; ')+' · '+d.ch.length+' changes'})`);
+  await check('rules: files that are not rules files go on to the statement import untouched; a JSON that only looks similar is refused', `${S} rlUi={f:'all',ed:'',q:false,file:null,done:null};
+    const csv=!rlIs('Stock Name,ISIN,Quantity\\nAAA,INE000A01001,1'), js=!rlIs('{"roots":"other","rules":[]}');
+    imp=null; await impLoad(new File(['Stock Name,ISIN,Quantity,Average buy price,Buy value,Closing price,Closing value,Unrealised P&L\\nAAA LTD,INE000A01001,10,100,1000,150,1500,500\\n'],'groww-stocks.csv',{type:'text/csv'}));
+    const went=!!imp&&!rlUi.file&&!stg.open; imp=null; render();
+    await rlLoad(new File(['{"roots":"other"}'],'x.json')); const err=rlUi.file&&rlUi.file.err&&document.querySelector('#setp').innerText.includes('This is not a Roots rules file'); stClose(); rlUi.file=null;
+    return JSON.stringify({ok:csv&&js&&went&&err,why:[csv,js,went,err].join(',')})`);
+  await check('rules: reachable from Your plan and What Roots assumes; an empty family sees the page with no broken figures', `${S}
+    tab='needs'; sub.needs='plan'; render(); const yp=!!document.querySelector('#main .rl-yp [data-sact="open"][data-k="rules"]');
+    sub.needs='assume'; render(); const as=!!document.querySelector('#main .rl-as [data-sact="open"][data-k="rules"]');
+    document.querySelector('#main .rl-as [data-k="rules"]').click(); const open=stg.open&&stg.tab==='rules'; stClose();
+    state=defaults(); state.sample=false; tab='dash'; render(); stOpen('rules'); ${BAD} const empty=!broken&&document.querySelectorAll('#setp .rl-r').length===rlKeys().length&&!document.getElementById('main').innerText.includes('Small-savings rates'); stClose();
+    return JSON.stringify({ok:yp&&as&&open&&empty,why:[yp,as,open,empty].join(',')})`);
+  }
+  /* ---- p3-rules end ---- */
 
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
