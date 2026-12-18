@@ -122,7 +122,11 @@ Delete the script afterwards.
 - Automatic locking (idle, window hidden, screen lock, sleep) runs in release builds only (`AUTOLOCK` in
   `desktop/privacy.js`). Builds for this Mac open once and stay open (owner's decision, Dec 2026); "Lock now" still
   locks and the data on disk stays encrypted. `signin-smoke.js` sets `ROOTS_AUTOLOCK=1` to test the locking.
-- Model output is escaped and can only produce `GO:` (open a page) and `DO: whatif` actions.
+- Model output is escaped and can only produce `GO:` (open a page), `DO: whatif` and `DO: change` proposals. A change is only a
+  proposal from a short list (a holding's value or date, add a goal, set a reminder date): Roots checks every amount, year and
+  date against the family's own last message and runs the never-names check on every word it would save; nothing changes until
+  the family clicks Approve (a spoken "yes" never approves), and each approved change has Undo and is listed in Settings ›
+  Ask Roots. `ask-smoke.js` tests the parsing with fake model text, no model needed (`p3-files`).
 - Excel and PDF exports keep their "this file is not locked" warning.
 - Policy PDFs: encrypted (AES-GCM) with `state.docKey`, which lives inside the record, so they are as locked as the record;
   the viewer is a sandboxed window fed from memory over `rootsdoc://` (the page itself cannot fetch it); "Save a copy" says

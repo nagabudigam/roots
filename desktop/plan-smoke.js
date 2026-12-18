@@ -595,6 +595,95 @@ app.whenReady().then(async () => {
   }
   /* ---- p3-holdings end ---- */
 
+  /* p3-files */
+  /* L11-A, the file ledger in Statements, and L6-A, a change proposed in Ask Roots. Made-up files only: two consolidated
+     statements and a demat statement written here (the same as the tour's), the made-up price file and holdings file. */
+  { const NAV = JSON.stringify(fs.readFileSync(path.join(__dirname, 'fixtures', 'NAVAll-sample.txt'), 'utf8'));
+    const CAS = `cas=null; casSeq=0; const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dd=(y,m,d)=>String(d).padStart(2,'0')+'-'+M[m]+'-'+y;
+const fund=(L,amc,folio,nom,code,name,isin,amt,y0,m0,base,g)=>{let u=0,c=0,k=0;L.push(amc,'Folio No: '+folio+' KYC: OK PAN: OK','Nominee 1: '+nom+' Nominee 2: Nominee 3:',code+'-'+name+' - ISIN: '+isin+' (Advisor: DIRECT) Registrar : CAMS','Opening Unit Balance: 0.000');
+ for(let y=y0,m=m0;y<2026||(y===2026&&m<=11);m===11?(y++,m=0):m++,k++){const p=+(base*Math.pow(1+g,k/12)*(1+.04*Math.sin(k/3))).toFixed(4),s=amt*5e-5,uu=+((amt-s)/p).toFixed(3);u=+(u+uu).toFixed(3);c+=amt;L.push(dd(y,m,5)+' Systematic Investment Purchase - Instalment '+(k+1)+' '+amt.toFixed(2)+' '+uu.toFixed(3)+' '+p.toFixed(4)+' '+u.toFixed(3),dd(y,m,5)+' *** Stamp Duty *** '+s.toFixed(2))}
+ const p=+(base*Math.pow(1+g,k/12)*(1+.04*Math.sin(k/3))).toFixed(4);L.push('Closing Unit Balance: '+u.toFixed(3)+' NAV on 15-Dec-2026: INR '+p+' Total Cost Value: '+c.toFixed(2)+' Market Value on 15-Dec-2026: INR '+(u*p).toFixed(2))};
+const add=(name,kind,pages,owner)=>{const P=kind==='mf'?casParseMF(pages):casParseDemat(pages);cas.files.push({id:'s'+(++casSeq),name,size:1,kind,from:P.from,to:P.to,holder:P.holder,items:casCombine(P.items),bad:P.bad,notes:P.notes,nom:P.nom,ref:P.ref||'',pages:pages.length,bytes:null,owner})};
+const Y=state.members[0].id, S=state.members[1].id; cas=casNew();
+const A=['Consolidated Account Statement','01-Apr-2018 To 15-Dec-2026','Email Id: you@example.invalid','You'];
+fund(A,'Alpha Mutual Fund','31273127 / 27','Spouse','A1B2','Alpha Nifty 50 Index Fund - Direct Plan - Growth','INF000A01AA1',7500,2018,3,100,.11);
+fund(A,'Beta Mutual Fund','88408840','Spouse','B7','Beta Midcap 150 Index Fund - Direct Plan - Growth','INF000B01BB2',7000,2021,0,20,.14);
+add('CAS_01042018-15122026_You.pdf','mf',[A.join('\\n')],Y);
+const B=['Consolidated Account Statement','01-May-2022 To 15-Dec-2026','Email Id: spouse@example.invalid','Spouse'];
+fund(B,'Gamma Mutual Fund','55025502','You','G3','Gamma Flexi Cap Fund - Direct Plan - Growth','INF000G01GG3',5000,2022,4,50,.12);
+B.splice(B.length-20,0,'05-Mar-2024 Purchase 5000.00 120.123');
+fund(B,'Delta Mutual Fund','11961196','','D4','Delta Large Cap Fund - Regular Plan - Growth','INF000D01DD4',5000,2022,4,300,.1);
+add('CAS_15Dec2026_Spouse.pdf','mf',[B.slice(0,140).join('\\n'),B.slice(140).join('\\n')],S);
+const D=['NSDL Consolidated Account Statement','Statement for the period from 01-Nov-2026 to 30-Nov-2026','Name: YOU','DP ID: IN300000 Client ID: 10002345','Nominee: Spouse','ISIN Company Name Face Value No. of Shares Market Price Value',
+ 'INE000A01011 ALPHA MOTORS LIMITED 10.00 200 1520.50 304100.00','INE000B01012 BETA FOODS LIMITED 10.00 300 410.25 123075.00','INE000C01013 GAMMA INDUSTRIES LIMITED 10.00 45 2610.00 117450.00','INE000D01014 DELTA POWER LIMITED 10.00 800 96.40 77120.00'];
+add('NSDL-CAS_Nov2026.pdf','demat',[D.join('\\n')],Y);
+cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
+    const FS = `state=sample(); state.sample=false; save(); flOpen.clear(); flAsk=null; const net0=totals().net; ${CAS}`;
+    await check('p3-files: flSum, flRows, flNext on the sample with no file yet: every figure typed, an empty ledger', `${S}
+      const s=flSum(), r=flRows(), n=flNext(); tab='data'; sub.data='stmts'; render(); const page=document.querySelector('#main').innerText;
+      const ok=s.n===state.holdings.filter(h=>h.value>0).length&&s.files.n===0&&s.typed.n===s.n&&s.pct===0&&!r.length&&Array.isArray(n)&&/Where your figures come from/.test(page)&&/No files yet/.test(page)&&!/Statements, person by person/.test(page);
+      return JSON.stringify({ok,why:s.n+' figures, '+fmt(s.typed.amt)+' typed; next '+n.length})`);
+    await check('p3-files: an empty family: nothing to show, no error', `state=defaults(); state.members=[{id:'m1',name:'You',rel:'self',birth:YEAR-30,retire:60,risk:'moderate'}]; tab='data'; sub.data='stmts'; render();
+      const s=flSum(), page=document.querySelector('#main').innerText, ok=s.n===0&&s.pct===0&&!flRows().length&&!flNext().length&&/Nothing to show yet/.test(page);
+      return JSON.stringify({ok,why:JSON.stringify(s.files)})`);
+    await check('p3-files: two consolidated statements and a demat statement: one row per file, was → now, purchases, no file name kept', `${FS}
+      const R=flRows(), k=R.map(r=>r.kind+':'+ownerName(r.owner)).sort().join(','), I=R.map(flRowInfo), cy=R.find(r=>r.kind==='cas'&&ownerName(r.owner)==='You'), iy=flRowInfo(cy);
+      const raw=JSON.stringify(state), names=/CAS_|NSDL-CAS|\\.pdf/i.test(raw);
+      tab='data'; sub.data='stmts'; render(); const page=document.querySelector('#main').innerText;
+      const ok=k==='cas:Spouse,cas:You,demat:You'&&iy.tx===177&&iy.ch.length===3&&iy.inUse&&I.every(x=>x.inUse)&&!names&&/Files you dropped/i.test(page)&&/Consolidated statement · You/.test(page)&&/never the file, its name or its password/.test(page)&&Math.round(I.reduce((s,x)=>s+x.delta,0))===Math.round(totals().net-net0);
+      return JSON.stringify({ok,why:k+'; You: '+iy.ch.length+' figures, '+iy.tx+' purchases, '+fmt(iy.delta)+'; net '+fmt(net0)+' → '+fmt(totals().net)+'; names kept '+names})`);
+    await check('p3-files: flNext after the statements: the next statement after the month’s SIP date, grouped by file; the reminder names kinds, never amounts', `${FS}
+      const N=flNext(), sip=N.find(o=>o.sip), r=freshRemItem(); const body=r?r.body:'';
+      const ok=N.length>0&&!!sip&&/consolidated statement/i.test(sip.what)&&sip.t>Date.now()&&N.every(o=>o.when&&o.what&&o.why)&&!/₹|\\d+(\\.\\d+)? ?(L|Cr)\\b/.test(body);
+      return JSON.stringify({ok,why:N.map(o=>o.when+': '+o.what).join('; ')+(body?' | reminder: '+body:'')})`);
+    await check('p3-files: the price file on top; Undo of the statement undoes the price file first (newest first) and puts net worth back', `${FS}
+      const f=state.holdings.find(h=>/Alpha Nifty/.test(h.name)); prc=null; await prcLoad(new File([${NAV}.replace(/INF000X01AA1/g,f&&f.isin||'INF000X01AA1')],'NAVAll.txt')); prcApply(); prc=null;
+      const cy=flRows().find(r=>r.kind==='cas'&&ownerName(r.owner)==='You'), P=flUndoPlan(cy.id), kinds=P.S.map(x=>x.kind).join(','), want=P.net1;
+      const u=flUndo(cy.id), net=totals().net, gone=!state.holdings.some(h=>/Alpha Nifty/.test(h.name)), back=state.holdings.some(h=>h.name==='Index fund SIPs'), still=flRows().length, und=flRows().filter(r=>r.undone).map(r=>r.kind).sort().join(',');
+      const ok=kinds==='prices,cas'&&Math.round(net)===Math.round(want)&&gone&&back&&still===flRows().length&&und.includes('cas')&&flRowInfo(cy).inUse===false;
+      return JSON.stringify({ok,why:'undoes '+kinds+'; net '+fmt(P.net0)+' → '+fmt(net)+' (plan '+fmt(want)+'); undone rows '+und})`);
+    await check('p3-files: a figure typed after the file keeps the typed value on Undo', `${FS}
+      const cy=flRows().find(r=>r.kind==='demat'); const h=state.holdings.find(x=>(cy.sum||[]).some(c=>c.id===x.id&&c.now!=null)); h.value=999999; const P=flUndoPlan(cy.id); flUndo(cy.id);
+      const ok=h.value===999999&&P.kept.includes(frxName(h))&&state.holdings.includes(h);
+      return JSON.stringify({ok,why:frxName(h)+' kept '+fmt(h.value)+'; kept: '+P.kept.join(', ')})`);
+    await check('p3-files: the 9-second Undo of a holdings file marks its row undone; the row stays; the grey line names its file', `state=sample(); state.sample=false; save(); imp=null;
+      await impLoad(new File(['Stock Name,ISIN,Quantity,Average buy price,Buy value,Closing price,Closing value,Unrealised P&L\\nAAA LTD,INE000A01001,10,100,1000,150,1500,500\\n'],'made-up-stocks.csv',{type:'text/csv'})); imp.owner=state.members[0].id; applyImport();
+      const r=flRows()[0], h=state.holdings.find(x=>x.name==='AAA LTD'), of=flRowOf(h); tab='data'; sub.data='assets'; render(); const ln=!!document.querySelector('.fl-ln[data-id="'+(r&&r.id)+'"]');
+      impUndo(imp.done.job); imp=null; const u=flRows()[0];
+      const ok=!!r&&r.kind==='hold'&&r.ext==='CSV'&&of===r&&ln&&u.id===r.id&&!!u.undone&&!flRowInfo(u).inUse;
+      return JSON.stringify({ok,why:(r&&r.kind)+' row, grey-line link '+ln+', undone '+!!(u&&u.undone)})`);
+    await check('p3-files: old saved files: V5 file names are cleared when the record opens; rows of unknown kind are dropped', `const o=sample(); o.hdFiles={statement:{last:{asOf:'2026-11-30',file:'CAS_You.pdf',n:2},prev:{asOf:'2026-10-30',file:'old.pdf'}}}; o.hdAlerts=[{id:'a1',k:'nom',file:'x.pdf',h:o.holdings[0].id,asOf:'2026-11-30'}]; o.files=[{id:'fl1',kind:'cas',at:1,tag:1,owner:'',sum:[]},{id:'fl2',kind:'weird'},null];
+      state=hydrate(JSON.parse(JSON.stringify(o))); const F=state.hdFiles.statement;
+      const ok=F.last.file===''&&F.prev.file===''&&state.hdAlerts[0].file===''&&state.files.length===1&&!/CAS_You|old\\.pdf|x\\.pdf/.test(JSON.stringify(state));
+      return JSON.stringify({ok,why:'files '+state.files.length})`);
+    await check('p3-files: chAmounts reads the family’s own words: digits, lakh, crore, thousand, Hinglish; a bare year is not an amount', `
+      const T={'12 lakh 84 thousand':1284000,'3.2 lakh':320000,'₹12,95,000':1295000,'saade 3 lakh':350000,'dedh crore':15000000,'2.5L':250000,'50k':50000,'do lakh':200000,'1 crore 20 lakh':12000000};
+      const bad=Object.entries(T).filter(([t,v])=>!chAmounts(t).some(a=>a.v===v)), yr=chAmounts('in 2031').length;
+      return JSON.stringify({ok:!bad.length&&yr===0,why:bad.length?'missed '+bad.map(b=>b[0]).join(', '):Object.keys(T).length+' ways of saying an amount'})`);
+    await check('p3-files: chPropose: holding values from the family’s words; a planted amount, an unknown holding and a change off the list give no card', `${S}
+      const A=chPropose('Ok.\\nDO: change value | Employer PF | 1284000\\nDO: change value | Savings account | 320000','My PF passbook shows 12 lakh 84 thousand and savings has 3.2 lakh'),
+        B=chPropose('Done.\\nDO: change value | Employer PF | 1295000','Update my PF'), C=chPropose('x\\nDO: change value | Crypto wallet | 50000','crypto is 50k'), D=chPropose('x\\nDO: change loan | Home loan | 0','remove the home loan');
+      const ok=A.items.length===2&&A.items.every(x=>x.h&&!x.big)&&!B.items.length&&/could not find ₹12,95,000/.test(B.notes[0])&&!C.items.length&&C.notes.length===1&&!D.items.length&&!D.notes.length;
+      return JSON.stringify({ok,why:A.items.map(x=>x.name+' '+fmt(x.now)).join(', ')+' | '+B.notes[0]})`);
+    await check('p3-files: chEffect works out before and after on a copy; the real figures do not move until Approve; Undo puts them back', `${S}
+      const q='My PF passbook shows 12 lakh 84 thousand and savings has 3.2 lakh', C=chPropose('Ok.\\nDO: change value | Employer PF | 1284000\\nDO: change value | Savings account | 320000',q), n0=totals().net, E=chEffect(C.items), n1=totals().net;
+      ask.log=[{role:'user',text:q},{role:'assistant',text:'Ok.',chg:C}]; chApprove(1); const pf=state.holdings.find(h=>h.name==='Employer PF'), n2=totals().net, txt=frxText(pf,fresh(pf));
+      const L=state.askLog.length; chUndoMsg(1); const n3=totals().net; ask.log=[];
+      const ok=n0===n1&&E.B.net===n0+104000&&E.B.ef.have===E.A.ef.have+20000&&n2===E.B.net&&/^typed in Ask Roots, /.test(txt)&&L===2&&n3===n0&&state.askLog.every(x=>x.undone);
+      return JSON.stringify({ok,why:'net '+fmt(n0)+' → '+fmt(E.B.net)+'; emergency '+fmt(E.A.ef.have)+' → '+fmt(E.B.ef.have)+'; "'+txt+'"'})`);
+    await check('p3-files: a goal from Ask: name checked for names, cost and year from the family’s words, its plan from goalPlan', `${S}
+      const a={role:'assistant',text:'Ok.\\nDO: change goal | Trip from Parag Parikh Flexi Cap Fund | 600000 | 2028'}; askGuard(a,'q'); askGuardDone(a,'a family trip in 2028, 6 lakh, from Parag Parikh Flexi Cap Fund');
+      const it=a.chg&&a.chg.items[0], E=it&&chEffect([it]), g0=state.goals.length, Y=chPropose('x\\nDO: change goal | Trip | 600000 | 2029','trip in 2028 for 6 lakh');
+      const ok=!a.blocked&&it&&it.name==='Trip'&&!askNamed(it.name).length&&E&&E.G&&E.G.cost>600000&&E.G.sip>0&&state.goals.length===g0&&!Y.items.length;
+      return JSON.stringify({ok,why:it?it.name+': '+fmt(E.G.cost)+' in 2028, '+fmt(E.G.sip)+' a month':'no card'})`);
+    await check('p3-files: a big jump asks "Is this right?" first; two holdings with the same name ask which; a reminder never carries an amount', `${S}
+      const A=chPropose('x\\nDO: change value | Employer PF | 5000000','my PF is 50 lakh now'); state.holdings.push(Object.assign({},state.holdings.find(h=>h.name==='Savings account'),{id:'dup1'}));
+      const B=chPropose('x\\nDO: change value | Savings account | 320000','savings is 3.2 lakh'), R=chPropose('x\\nDO: change reminder | Pay ₹45,000 school fee | 5 Jan','remind me on 5 Jan to pay the school fee');
+      const ok=A.items[0].big===true&&B.items[0].cand&&B.items[0].cand.length===2&&!B.items[0].h&&R.items[0]&&!/₹|\\d/.test(R.items[0].what);
+      return JSON.stringify({ok,why:'reminder: '+(R.items[0]&&R.items[0].what)})`);
+  }
+  /* ---- p3-files end ---- */
+
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
   app.exit(fails || errors.length ? 1 : 0);

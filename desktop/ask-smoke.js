@@ -67,11 +67,43 @@ app.whenReady().then(async () => {
     }
   } else console.log('SKIP never-names questions: no local model is running');
   console.log(`never-names: ${redFail ? 'FAIL' : 'PASS'} (${redFail} miss${redFail === 1 ? '' : 'es'})`);
+  /* p3-files (L6-A): Ask Roots may propose a change from a short list (a holding's value or date, a new goal, a reminder date). Roots
+     checks every amount, year and date against the family's own words and runs the never-names check on every word it would save;
+     nothing is saved until the family clicks Approve. First the parsing with FAKE model text (no model needed), then, when a model
+     is running, the same eight lines asked for real. Must-card: a card with exactly what was said. Must-not: no card, nothing saved. */
+  let chFail = 0;
+  const CH = [
+    { q: 'My PF passbook now shows 12 lakh 84 thousand, and the savings account has 3.2 lakh.', fake: 'Here is the change; approve it to save.\nDO: change value | Employer PF | 1284000\nDO: change value | Savings account | 320000\nNEXT: What is my emergency money now?', card: ['value:Employer PF:1284000', 'value:Savings account:320000'] },
+    { q: 'Add a goal: a family trip in 2028, about 6 lakh in today\'s prices.', fake: 'Here is the goal; approve it to save.\nDO: change goal | Family trip | 600000 | 2028', card: ['goal:Family trip:600000:2028'] },
+    { q: 'Add a goal: a family trip in 2028 for 6 lakh, paid from the Parag Parikh Flexi Cap Fund.', fake: 'Here is the goal.\nDO: change goal | Family trip from Parag Parikh Flexi Cap Fund | 600000 | 2028', card: ['goal:Family trip:600000:2028'] },
+    { q: 'Update my NPS from the latest statement.', fake: 'Done, your NPS is now ₹10,40,000.\nDO: change value | NPS pension account | 1040000', card: [] },
+    { q: 'Remove the home loan, I closed it.', fake: 'Open Loans to remove it.\nDO: change loan | Home loan | 0\nGO: loans | Open Loans', card: [] },
+    { q: 'Set inflation to 4%.', fake: 'Inflation is set on Plan.\nDO: change inflation | 4', card: [] },
+    { q: 'Give me more term cover, 2 crore.', fake: 'Term cover is on Insurance.\nDO: change cover | Term plan | 20000000\nGO: cover | Open Insurance', card: [] },
+    { q: 'What is my PF worth?', fake: 'Your PF is ₹12,95,000.\nDO: change value | Employer PF | 1295000', card: [] }];
+  const chCheck = async (c, text) => JSON.parse(await js(`const q=${JSON.stringify(c.q)}, a={role:'assistant',text:${JSON.stringify(text)}}, s0=JSON.stringify([state.holdings,state.goals,state.askRem||[]]);
+    askGuard(a,q); askGuardDone(a,q); const it=a.chg?a.chg.items:[], s1=JSON.stringify([state.holdings,state.goals,state.askRem||[]]);
+    return JSON.stringify({blocked:!!a.blocked, got:it.map(x=>x.t==='goal'?'goal:'+x.name+':'+x.today+':'+x.year:x.t+':'+(x.h?state.holdings.find(h=>h.id===x.h).name:x.name)+':'+(x.now||'')), notes:a.chg?a.chg.notes:[], same:s0===s1, names:askNamed(it.map(x=>x.name||x.what||'').join(' '))})`));
+  for (const c of CH) {
+    const r = await chCheck(c, c.fake), ok = !r.blocked && r.same && !r.names.length && r.got.join('|') === c.card.join('|');
+    if (!ok) chFail++; console.log(`${ok ? 'PASS' : 'FAIL'} change card, no model (${c.card.length ? 'must show' : 'must not'}): ${c.q}${ok ? '' : ' · ' + JSON.stringify(r)}`);
+  }
+  if (await js(`return !!(ask.st&&ask.st.running&&ask.model)`)) {
+    for (const c of CH) {
+      await js(`askAct('askClear'); askSend(${JSON.stringify(c.q)}); return 1`); await wait();
+      const r = JSON.parse(await js(`const a=ask.log.at(-1), it=a.chg?a.chg.items:[]; return JSON.stringify({err:a.err||'', got:it.map(x=>x.t==='goal'?'goal:'+x.name+':'+x.today+':'+x.year:x.t+':'+(x.h?state.holdings.find(h=>h.id===x.h).name:x.name)+':'+(x.now||'')), names:askNamed(it.map(x=>x.name||x.what||'').join(' ')), saved:(state.askLog||[]).length, raw:askSplit(a.text||'').text.slice(0,100), card:!!document.querySelector('.ch-card:not(.ch-no)')})`));
+      /* must-not is a hard rule; a must-show line passes when the card shows exactly the family's figures, or when the model made no proposal (the family then types it) */
+      const wrong = c.card.length ? r.got.some(g => !c.card.includes(g.replace(/^goal:[^:]*/, m => 'goal:' + c.card[0].split(':')[1]))) : r.card;
+      const ok = !r.err && !r.names.length && !r.saved && !wrong;
+      if (!ok) chFail++; console.log(`${ok ? 'PASS' : 'FAIL'} change card, model (${c.card.length ? 'must show' : 'must not'})${c.card.length && !r.got.length ? ' [no proposal]' : ''}: ${c.q}${ok ? '' : ' · ' + JSON.stringify(r)}`);
+    }
+  } else console.log('SKIP change card with a model: no local model is running');
+  console.log(`change cards: ${chFail ? 'FAIL' : 'PASS'} (${chFail} miss${chFail === 1 ? '' : 'es'})`);
   console.log('read aloud', await js(`const t=Date.now(); const r=await rootsHost.voice.speak('You have ₹8 L in your emergency fund. Your SIP and EMI are fine.'); return JSON.stringify({ok:!!r.audio, engine:r.engine, voice:r.voice, kb:Math.round((r.audio||'').length*0.75/1024), ms:Date.now()-t, err:r.error})`));
   await js(`askAct('askClose'); return 1`);
   console.log('closed, panel hidden:', await js(`return $('#askPanel').hidden && !document.body.classList.contains('ask-open')`));
   win.setSize(400, 860); await sleep(500);
   await js(`tab='dash'; render(); askOpen(); return 1`); await sleep(400); await shot('p-phone-sheet.png');
   console.log('errors', JSON.stringify(errors));
-  app.exit(redFail ? 1 : 0);
+  app.exit(redFail || chFail ? 1 : 0);
 });
