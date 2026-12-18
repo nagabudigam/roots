@@ -5533,7 +5533,7 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 .pl-entry>.ic{flex:none;width:16px;height:16px;margin-top:2px;color:var(--accent)}
 .cr-ps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0 12px}
 .cr-p{border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-width:0}
-.cr-ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap} .cr-ph b{font-size:15px} .cr-ph .ck-tag{margin:0;display:inline-flex;align-items:center;gap:4px} .cr-ph .ck-tag .ic{width:12px;height:12px} .cr-ph .btn{margin-left:auto}
+.cr-ph{display:flex;align-items:center;gap:8px} .cr-ph b{font-size:15px;min-width:0;overflow-wrap:anywhere} .cr-ph .ck-tag,.cr-ph .btn{flex:none} .cr-ph .ck-tag{margin:0;display:inline-flex;align-items:center;gap:4px} .cr-ph .ck-tag .ic{width:12px;height:12px} .cr-ph .btn{margin-left:auto}
 .cr-n{margin:8px 0 0;font-size:14px;color:var(--text2)} .cr-n b{font-size:28px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;margin-right:2px}
 .cr-from{margin:2px 0 0}
 .cr-bar{position:relative;height:10px;border-radius:6px;margin:12px 0 4px;background:var(--wash)} .cr-bar i{position:absolute;top:0;bottom:0}
@@ -5558,6 +5558,9 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 .cr-btns{display:flex;justify-content:flex-end;gap:8px;margin:12px 0 0}
 .cr-rv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:12px 0 4px;border:1px solid var(--border);border-radius:12px;font-size:14px;line-height:1.45}
 .cr-rv>.ic{flex:none;width:16px;height:16px;color:var(--text2)} .cr-rv>span:nth-child(2){flex:1 1 280px;min-width:0} .cr-rvb{display:flex;gap:8px;align-items:center;margin-left:auto}
+.pl-none{text-align:center;padding:28px 16px} .pl-none .sub{margin:0 auto;max-width:560px} .pl-none-b{margin:14px 0 0}
+.pl-none h2{text-align:center}
+.cr-t td:first-child{min-width:9.5em} @media (max-width:560px){.cr-t td:first-child{min-width:7em} .cr-t td:nth-child(2){white-space:normal;min-width:4.5em} .cr-t th{white-space:normal!important;word-break:normal}}
 @media (max-width:700px){.pl-two{grid-template-columns:1fr} .pl-ans{font-size:15px}}
 /* p3-loan css end */
 </style>
@@ -17372,7 +17375,7 @@ if(typeof OB_KINDS!=='undefined'){const s=OB_KINDS.find(z=>z[0]==='other'); if(s
    date of the review's "Still right"; state.creditQuote = {loan, rate} (the rate a lender quoted, typed by the family). */
 const PL_DEF=10000, CR_SRC={free:'Free yearly report',app:'A banking or money app',lender:'A lender’s letter',other:'Somewhere else'};
 let crEdit=null, crErr='';
-const plMon=n=>new Date(YEAR,NOW.getMonth()+n,1).toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+const plMon=n=>{const d=new Date(YEAR,NOW.getMonth()+n,1); return FL_MO[d.getMonth()]+' '+d.getFullYear()};
 const plPct=r=>`${+(+r).toFixed(2)}%`;
 /* loans the comparison can work on: money still owed, a rate, an EMI that ends the loan (cards and one-go loans are left out) */
 function plLoans(){
@@ -17401,35 +17404,48 @@ function plYears(B,R,pay,months){
   for(let n=0;n<months&&b>0.5;n++){const i=b*r; Y[Math.floor(n/12)]=(Y[Math.floor(n/12)]||0)+i; b=b+i-Math.min(pay,b+i)}
   return Y;
 }
-const plFV=(m,n,g)=>{const i=Math.pow(1+g/100,1/12)-1; return n>0?(i?m*(Math.pow(1+i,n)-1)/i:m*n):0};
-/* D3-A: the one owner of the figures. o = {loan, extra, regime, growth}; missing ones come from state.prepay and Growth. */
+/* the loan month by month at a payment: months, interest and what is paid each month (the last one is smaller) */
+function plSim(B,R,pay){
+  const r=R/1200, P=[]; let b=B, I=0;
+  for(let k=0;k<1200&&b>0.5;k++){const i=b*r, p=Math.min(pay,b+i); I+=i; b=b+i-p; P.push(p)}
+  return {n:P.length,interest:Math.round(I),pays:P,ends:b<=0.5};
+}
+/* D3-A: the one owner of the figures. o = {loan, extra, regime, growth}; missing ones come from state.prepay and Growth.
+   Both paths spend the same EMI + extra every month until the loan's original last month: on one path the loan takes the EMI and
+   the extra goes into index funds; on the other the loan takes it all, and whatever is left over (part of the last EMI month,
+   then everything) goes into the same funds. Each month's money is taxed as long-term (held more than 12 months) or short-term. */
 function prepayPlan(o){
   if(!state) return null; o=o||{}; const P=state.prepay&&typeof state.prepay==='object'?state.prepay:{}, L=plLoans();
   if(!L.length) return {none:true,loans:0};
   const l=L.find(x=>x.id===(o.loan!=null?o.loan:P.loan))||L[0], X=Math.max(0,Math.round(+(o.extra!=null?o.extra:P.extra!=null?P.extra:PL_DEF)||0));
   const home=l.type==='home', regime=home&&(o.regime||P.regime)==='old'?'old':'new';
   const g=+(o.growth!=null?o.growth:(state.levers.returns||{}).eqmf)||10, poor=Math.max(0,g-4), good=g+2;
-  const E=+l.emi, B=+l.balance, R=+l.rate, lr=+rule('ltcg.rate')||0, lim=+rule('ltcg.limit')||0;
-  const a=loanInfo(l), b=loanInfo(Object.assign({},l,{emi:E+X})), n0=a.n, n1=b.n, freed=n0-n1;
-  const taxed=(w,put)=>w-Math.max(0,w-put-lim)*lr/100;
+  const E=+l.emi, B=+l.balance, R=+l.rate, lr=+rule('ltcg.rate')||0, lim=+rule('ltcg.limit')||0, sr=+rule('stcg.rate')||0;
+  const a=plSim(B,R,E), b=plSim(B,R,E+X), n0=a.n, n1=b.n, freed=n0-n1;
+  /* money into funds each month on each path, months 0 … n0-1 */
+  const cInv=[], cPre=[]; for(let k=0;k<n0;k++){cInv.push(E+X-(a.pays[k]||0)); cPre.push(E+X-(b.pays[k]||0))}
+  const fund=(C,q)=>{const i=Math.pow(1+q/100,1/12)-1; let w=0, put=0, lg=0, sg=0;
+    C.forEach((c,k)=>{if(c<=0) return; const h=n0-1-k, v=c*Math.pow(1+i,h); w+=v; put+=c; if(h>12) lg+=v-c; else sg+=v-c});
+    const tax=Math.max(0,lg-lim)*lr/100+Math.max(0,sg)*sr/100; return {worth:w,put,after:w-tax,tax,short:sg}};
   /* old regime, a home you live in: the interest relief paying early gives up, per person who pays, year by year */
   let relief=null;
   if(regime==='old'){const cap=+rule('ded.homeInt')||0, Y0=plYears(B,R,E,n0), Y1=plYears(B,R,E+X,n0), who=plPayers(l).map(p=>Object.assign(p,plOldRate(p.id)||{eff:0}));
     let lost=0; for(let y=0;y<Y0.length;y++) for(const p of who){const d0=Math.min(cap,(Y0[y]||0)*p.share), d1=Math.min(cap,(Y1[y]||0)*p.share); lost+=(d0-d1)*(p.eff||0)/100}
     relief={lost:Math.round(lost),cap,who:who.map(p=>({id:p.id,share:p.share,rate:p.rate,eff:p.eff}))}}
   const lost=relief?relief.lost:0;
-  const side=q=>{const iw=plFV(X,n0,q), pw=plFV(E+X,freed,q), iput=X*n0, pput=(E+X)*freed;
-    return {inv:{worth:iw,put:iput,after:taxed(iw,iput)+lost},pre:{worth:pw,put:pput,after:taxed(pw,pput)}}};
-  const S=side(g), Sp=side(poor), Sg=side(good), diff=S.inv.after-S.pre.after;
-  let be=null; {const f=q=>{const s=side(q); return s.inv.after-s.pre.after}; let lo=0, hi=40; if(X>0&&f(lo)<0&&f(hi)>0){for(let i=0;i<60;i++){const m=(lo+hi)/2; if(f(m)<0) lo=m; else hi=m} be=Math.round((lo+hi)*5)/10} else if(X>0&&f(lo)>=0) be=0}
-  const tie=Math.max(25000,.05*Math.max(S.pre.after,S.inv.after)), verdict=!X?'none':Math.abs(diff)<=tie?'tie':diff>0?'invest':'prepay';
-  return {l,X,home,regime,g,poor,good,emi:E,
+  const side=q=>{const iv=fund(cInv,q), pr=fund(cPre,q); return {inv:Object.assign(iv,{total:iv.after+lost}),pre:pr}};
+  const S=side(g), Sp=side(poor), Sg=side(good), diff=S.inv.total-S.pre.after;
+  let be=null; {const f=q=>{const s=side(q); return s.inv.total-s.pre.after}; let lo=0, hi=40; if(X>0&&f(lo)<0&&f(hi)>0){for(let i=0;i<60;i++){const m=(lo+hi)/2; if(f(m)<0) lo=m; else hi=m} be=Math.round((lo+hi)*5)/10} else if(X>0&&f(lo)>=0) be=0}
+  /* close to a tie: within ₹10,000 or 2% of the larger figure; a costly loan that paying early wins is never called a tie */
+  const costly=typeof COSTLY==='function'&&COSTLY(l), tie=Math.max(10000,.02*Math.max(S.pre.after,S.inv.total));
+  const verdict=!X?'none':Math.abs(diff)<=tie&&!(costly&&diff<0)?'tie':diff>0?'invest':'prepay';
+  return {l,X,home,regime,g,poor,good,emi:E,costly,tieBand:Math.round(tie),
     base:{n:n0,interest:a.interest,end:plMon(n0)},
     pre:{n:n1,interest:b.interest,end:plMon(n1),saved:Math.max(0,a.interest-b.interest),sooner:Math.max(0,freed),sure:Math.max(0,a.interest-b.interest-lost),
       freedPay:E+X,worth:S.pre.worth,put:S.pre.put,after:S.pre.after,poor:Sp.pre.after,good:Sg.pre.after},
-    inv:{put:S.inv.put,worth:S.inv.worth,after:S.inv.after,poor:Sp.inv.after,good:Sg.inv.after,poorWorth:Sp.inv.worth},
-    diff,diffPoor:Sp.inv.after-Sp.pre.after,diffGood:Sg.inv.after-Sg.pre.after,be,verdict,relief,
-    tax:{rate:lr,limit:lim},loans:L.length};
+    inv:{put:S.inv.put,worth:S.inv.worth,after:S.inv.after,total:S.inv.total,poor:Sp.inv.total,good:Sg.inv.total,poorWorth:Sp.inv.worth,short:S.inv.short},
+    diff,diffPoor:Sp.inv.total-Sp.pre.after,diffGood:Sg.inv.total-Sg.pre.after,be,verdict,relief,
+    tax:{rate:lr,limit:lim,st:sr},loans:L.length};
 }
 /* the money box first: Your plan's "Protect first" cells that are not in place, and what is still free after Your plan */
 function plBox(){
@@ -17441,21 +17457,31 @@ function plBox(){
 /* ---- L12-A: credit scores ---- */
 function crList(){return (Array.isArray(state&&state.credit)?state.credit:[]).filter(x=>x&&typeof x==='object'&&member(x.who)&&+x.score>=300&&+x.score<=900&&isFinite(dayMs(x.d)))}
 const crBand=s=>s>=750?{t:'Good',k:'ok'}:s>=700?{t:'Fair',k:'mid'}:{t:'Low',k:'bad'};
-const crDay=d=>new Date(dayMs(d)).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-const crShort=d=>{const t=new Date(dayMs(d)); return t.toLocaleDateString('en-IN',{day:'numeric',month:'short',...(t.getFullYear()!==NOW.getFullYear()?{year:'numeric'}:{})})};
+const crDay=d=>{const t=new Date(dayMs(d)); return `${t.getDate()} ${FL_MO[t.getMonth()]} ${t.getFullYear()}`};
+const crShort=d=>{const t=new Date(dayMs(d)); return `${t.getDate()} ${FL_MO[t.getMonth()]}${t.getFullYear()!==NOW.getFullYear()?' '+t.getFullYear():''}`};
+/* "your 782" for the member called You, "Priya’s 782" for others */
+const crPoss=m=>/^you$/i.test(String(m&&m.name||'').trim())?'your':esc(m.name)+'’s';
+/* grown-ups who can hold a score: not a child, and 18 or over when a birth year is known */
+const crGrown=()=>state.members.filter(m=>m&&m.rel!=='child'&&!(m.birth&&YEAR-m.birth<18));
 /* loans in Roots that a person is on: theirs, split with them, or shared with no split (an earner's) */
 function crLoansOf(id){return state.loans.filter(l=>l&&l.balance>0&&(l.owner===id||(l.split&&+l.split[id]>0)||(!member(l.owner)&&!(l.split&&Object.keys(l.split).some(k=>member(k)&&+l.split[k]>0))&&working(member(id)||{})))).length}
 /* the one owner of the score figures */
 function creditScores(){
-  if(!state) return null; const L=crList(), ppl=adults().filter(m=>m.rel!=='child');
+  if(!state) return null; const L=crList(), G=crGrown();
+  /* one tile per borrower, plus anyone with a typed score; with no borrower and nothing typed, the earners (so a score can be added before a loan) */
+  let ppl=G.filter(m=>crLoansOf(m.id)>0||L.some(x=>x.who===m.id)); if(!ppl.length) ppl=G.filter(m=>working(m)); if(!ppl.length) ppl=adults().filter(m=>m.rel!=='child');
   const people=ppl.map(m=>{const mine=L.filter(x=>x.who===m.id).sort((a,b)=>dayMs(a.d)-dayMs(b.d)||(dayMs(a.at)||0)-(dayMs(b.at)||0)), last=mine[mine.length-1]||null, prev=mine.length>1?mine[mine.length-2]:null;
     const f=last?fresh({cls:'other',src:{how:'typed',at:isoOf(dayMs(last.d))}}):null, inR=crLoansOf(m.id), rep=last&&last.loans!=null&&last.loans!==''&&isFinite(+last.loans)?+last.loans:null;
     return {m,last,prev,score:last?+last.score:null,band:last?crBand(+last.score):null,fall:last&&prev&&+prev.score-+last.score>=30?+prev.score-+last.score:0,
       fresh:f,old:!!f&&f.word==='old',loansRoots:inR,loansReport:rep,match:rep===null?null:rep===inR}});
-  const typed=people.filter(p=>p.last), low=typed.length?typed.reduce((a,p)=>p.score<a.score?p:a):null, latest=typed.length?typed.map(p=>p.last.d).sort().pop():null;
-  const status=!typed.length?{t:'Not typed',k:'na'}:typed.every(p=>p.old)?{t:'Old',k:'na'}:low.band;
-  const line=!typed.length?'not typed yet':`${listAnd(typed.map(p=>String(p.score)))} · report of ${crShort(latest)}`;
-  return {people,typed:typed.length,low,latest,status,line,falls:typed.filter(p=>p.fall)};
+  const typed=people.filter(p=>p.last), cur=typed.filter(p=>!p.old), low=cur.length?cur.reduce((a,p)=>p.score<a.score?p:a):null, latest=typed.length?typed.map(p=>p.last.d).sort().pop():null;
+  const status=!typed.length?{t:'Not typed',k:'na'}:!cur.length?{t:'Old',k:'na'}:low.band;
+  /* one report date for all, or each score with its own date (an old one says so) */
+  const oneDay=typed.length&&typed.every(p=>p.last.d===typed[0].last.d);
+  const line=!typed.length?'not typed yet':oneDay?`${listAnd(typed.map(p=>String(p.score)))} · report of ${crShort(latest)}${typed[0].old?' · old':''}`
+    :listAnd(typed.map(p=>`${p.score} (${crShort(p.last.d)}${p.old?', old':''})`));
+  const words=!typed.length?'':oneDay?`${listAnd(typed.map(p=>String(p.score)))} typed from the report of ${crDay(latest)}`:`${line}, each typed from its own report`;
+  return {people,grown:G,typed:typed.length,low,latest,oneDay,status,line,words,falls:typed.filter(p=>p.fall)};
 }
 /* the same EMI at a rate a lender quotes: months, last EMI and interest, from loanInfo */
 function creditRate(l,rate){
@@ -17468,7 +17494,8 @@ function creditNewLoan(){
   if(!state) return null;
   const g=state.goals.filter(g=>g&&g.year>=YEAR&&g.year<=YEAR+10&&g.today>0&&(g.kind==='car'||/\b(car|bike|scooter|vehicle)\b/i.test(g.name||''))).sort((a,b)=>a.year-b.year)[0]||null;
   let p=null; try{p=g?goalPlan(g):null}catch(e){}
-  const amt=p&&p.cost>0?Math.max(LAKH,Math.round(p.cost*2/3/LAKH)*LAKH):10*LAKH, n=60;
+  if(!g) return {g:null,amt:0,months:0,sip:0,per:0,emi:0,now:null,then:null};
+  const amt=p&&p.cost>0?Math.max(LAKH,Math.round(p.cost*2/3/LAKH)*LAKH):Math.max(LAKH,Math.round(g.today*2/3/LAKH)*LAKH), n=60;
   const emi=r=>{const i=r/1200; return amt*i/(1-Math.pow(1+i,-n))}, int=r=>emi(r)*n-amt, per=(int(11)-int(9))/2;
   const d=debtStats(), now=d.income?d.pay*12/d.income:null, then=d.income?(d.pay+emi(10))*12/d.income:null;
   return {g,amt,months:n,sip:p?Math.round(p.sip||0):0,per:Math.round(per/1000)*1000,emi:Math.round(emi(10)),now,then};
@@ -17480,7 +17507,7 @@ function crLoan(){const L=plLoans(); return L[0]||null}
 function plSeg(k,v,opts){return `<span class="seg pl-seg" role="group">${opts.map(([x,l])=>`<button type="button" data-act="plSet" data-k="${k}" data-v="${x}" class="${v===x?'on':''}" aria-pressed="${v===x}">${l}</button>`).join('')}</span>`}
 function plView(){
   const Pp=prepayPlan();
-  if(!Pp||Pp.none) return `<div class="pl">${emptyCard('No loan to compare yet',state.loans.some(l=>l.balance>0)?'This compares paying a loan early with investing the same money. It needs a loan with its interest rate and EMI: open the loan in Your loans and add them.':'This compares paying a loan early with investing the same money. Add a loan with its interest rate and EMI in Your loans first.')}</div>`;
+  if(!Pp||Pp.none) return `<div class="pl"><div class="card pl-none"><h2>No loan to compare yet</h2><p class="sub">${state.loans.some(l=>l.balance>0)?'This compares paying a loan early with investing the same money. It needs a loan with its interest rate and EMI: open the loan in Your loans and add them.':'This compares paying a loan early with investing the same money. Add a loan with its interest rate and EMI in Your loans first.'}</p><p class="pl-none-b"><button class="btn primary" data-tab="data" data-sub="loans">Open Your loans</button></p></div></div>`;
   const p=Pp, l=p.l, nm=esc(l.name||LOAN_TYPES[l.type]||'Loan'), bx=plBox(), L=plLoans();
   /* 1. the money box */
   const hot=state.loans.filter(x=>x&&x.balance>0&&x.id!==l.id&&typeof COSTLY==='function'&&COSTLY(x)).sort((a,b)=>(b.rate||0)-(a.rate||0));
@@ -17500,9 +17527,9 @@ function plView(){
   if(!p.X) return `<div class="pl">${box}<div class="card pl-calc"><h2>Pay off ${p.home?'the home loan':'this loan'} early, or invest?</h2>${inputs}<p class="sub" style="margin:12px 0 0">Type an amount you could pay each month on top of the EMI to see both choices.</p></div></div>`;
   /* 3. the answer in one sentence */
   const k1=v=>Math.round(v/1000)*1000, ahead=k1(Math.abs(p.diff)), poorB=p.diffPoor<0?`, but ${fmt(k1(-p.diffPoor))} behind if markets are poor`:'';
-  const head=p.verdict==='tie'?`On your figures it is <b>close to a tie</b>.`:p.verdict==='invest'?`On your figures <b>investing is likely ahead</b>, though not certain.`:`On your figures <b>paying early comes out ahead</b>, and it is certain.`;
+  const head=p.verdict==='tie'?`On your figures it is <b>close to a tie</b>.`:p.verdict==='invest'?`On your figures <b>investing is likely ahead</b>, though not certain.`:`On your figures <b>paying early likely comes out ahead</b>. The interest it saves is certain; what investing would earn is not.`;
   const s1=`Paying ${fmt(p.X)} extra each month ends the loan in ${p.pre.end} instead of ${p.base.end} and saves ${fmt(p.pre.saved)} of interest, for certain${p.regime==='old'&&p.relief&&p.relief.lost>0?` (${fmt(p.pre.sure)} after the tax relief it gives up)`:''}.`;
-  const s2=p.diff>=0?`Investing it instead likely leaves you about ${fmt(ahead)} ahead by ${p.base.end}${poorB}.`:`Investing it instead likely leaves you about ${fmt(ahead)} behind by ${p.base.end}${p.diffGood>0?`, and ${fmt(k1(p.diffGood))} ahead only if markets are good`:''}.`;
+  const s2=ahead<1000?`Investing it instead likely ends about the same by ${p.base.end}${poorB}.`:p.diff>=0?`Investing it instead likely leaves you about ${fmt(ahead)} ahead by ${p.base.end}${poorB}.`:`Investing it instead likely leaves you about ${fmt(ahead)} behind by ${p.base.end}${p.diffGood>0?`, and ${fmt(k1(p.diffGood))} ahead only if markets are good`:''}.`;
   const answer=`<p class="pl-ans">${head} ${s1} ${s2}</p>`;
   /* 4. the two sides */
   const kv=(k,v,s)=>`<div class="pl-kv"><span>${k}</span><b>${v}</b>${s?`<small>${s}</small>`:''}</div>`;
@@ -17514,22 +17541,23 @@ function plView(){
     <p class="hint">After ${p.pre.end} the freed ${fmt(p.pre.freedPay)} a month (the EMI and the extra) goes into index funds.</p></div>`;
   const inv=`<div class="pl-side"><h3>Invest in index funds <span class="pl-tag lk">Likely</span></h3>
     ${kv(`By ${p.base.end}`,fmt(p.inv.worth),'')}
-    ${kv('After tax, if all taken out then',fmt(p.inv.after),p.regime==='old'&&p.relief&&p.relief.lost?`with the ${fmt(p.relief.lost)} of tax relief kept`:'')}
-    ${kv(`Poor markets (${p.poor}% a year)`,fmt(p.inv.poor),'after tax')}
-    ${kv(`Good markets (${p.good}% a year)`,fmt(p.inv.good),'after tax')}
+    ${kv('After tax, if all taken out then',fmt(p.inv.after),p.inv.short>0?'the last 12 months of money is taxed as short-term':'')}
+    ${p.relief&&p.relief.lost?kv('Plus the tax relief kept (Old regime)',fmt(p.relief.lost),`so ${fmt(p.inv.total)} in all`):''}
+    ${kv(`Poor markets (${p.poor}% a year)`,fmt(p.inv.poor),p.relief&&p.relief.lost?'after tax, with the relief kept':'after tax')}
+    ${kv(`Good markets (${p.good}% a year)`,fmt(p.inv.good),p.relief&&p.relief.lost?'after tax, with the relief kept':'after tax')}
     <p class="hint">${fmt(p.inv.put)} put in over ${p.base.n} months.</p></div>`;
   const beL=p.be===null?`Paying early stays ahead even if index funds grow 40% a year.`:p.be===0?`Investing comes out ahead even with no growth at all, because of the tax relief kept.`:`Investing comes out ahead only if index funds grow more than <b>${p.be}% a year</b> after tax. Roots’ setting for them is ${p.g}%.`;
-  const costly=typeof COSTLY==='function'&&COSTLY(l)?`<p class="pl-note">${ic('alert')}<span>This is a costly loan (${plPct(l.rate)}). The book’s rule: pay costly loans off before investing more.</span></p>`:'';
+  const costly=p.costly?`<p class="pl-note">${ic('alert')}<span>This is a costly loan (${plPct(l.rate)}). The book’s rule: pay costly loans off before investing more.</span></p>`:'';
   const cess=(plOldRate(plPayers(l)[0]&&plPayers(l)[0].id)||{}).cess;
   const tax=p.home?(p.regime==='new'?`New regime (picked above): no tax relief on home-loan interest, so the ${plPct(l.rate)} is the real saving. Old regime: interest on a home you live in can lower tax, up to ${fmt(rule('ded.homeInt')||0)} a year for each person who pays it.`
       :`Old regime (picked above): interest on a home you live in lowers tax, up to ${fmt(p.relief?p.relief.cap:0)} a year for each person who pays it. Paying early gives up about ${fmt(p.relief?p.relief.lost:0)} of that relief${p.relief&&p.relief.who.length?` (at ${listAnd([...new Set(p.relief.who.map(w=>w.rate+'%'))])}${cess!=null?` plus ${cess}% cess`:''})`:''}, so the sure saving is nearer ${fmt(p.pre.sure)}, and investing looks better.`)
     :`No tax relief on the interest of this kind of loan, so the ${plPct(l.rate)} is the real saving.`;
   const how=`<details class="pl-how"><summary>How this is worked out</summary><ul>
-    <li>The loan: ${fmt(l.balance)} at ${plPct(l.rate)} with an EMI of ${fmt(p.emi)} ends in ${p.base.n} months (${p.base.end}); with ${fmt(p.emi+p.X)} a month, in ${p.pre.n} months (${p.pre.end}). Interest is counted the way the Loans page counts it: months × EMI − what is owed.</li>
-    <li>Investing: ${fmt(p.X)} a month for ${p.base.n} months, growing ${p.g}% a year (Growth’s setting for equity funds); poor and good markets are a steady ${p.poor}% and ${p.good}% a year on both sides.</li>
-    <li>Paying early: after the last EMI, the whole ${fmt(p.pre.freedPay)} a month goes into the same funds until ${p.base.end}.</li>
-    <li>Tax on funds: ${p.tax.rate}% on long-term gains above ${fmt(p.tax.limit)}, as if everything were taken out in ${p.base.end.slice(-4)}, from the rules table.</li>
-    <li>Paying early and investing are judged “close to a tie” when they end within ${fmt(Math.max(25000,Math.round(.05*Math.max(p.pre.after,p.inv.after))))} of each other.</li></ul></details>`;
+    <li>The loan: ${fmt(l.balance)} at ${plPct(l.rate)} with an EMI of ${fmt(p.emi)} ends in ${p.base.n} months (${p.base.end}); with ${fmt(p.emi+p.X)} a month, in ${p.pre.n} months (${p.pre.end}). Interest is counted month by month, with the last EMI only what is left to pay.</li>
+    <li>Both choices spend the same ${fmt(p.emi+p.X)} a month until ${p.base.end}. Investing: the ${fmt(p.X)} goes into index funds every month, growing ${p.g}% a year (Growth’s setting for equity funds); poor and good markets are a steady ${p.poor}% and ${p.good}% a year on both sides.</li>
+    <li>Paying early: whatever the loan does not take (part of its last month, then the whole ${fmt(p.pre.freedPay)}) goes into the same funds until ${p.base.end}.</li>
+    <li>Tax on funds, as if everything were taken out in ${p.base.end.slice(-4)}: money held more than 12 months pays ${p.tax.rate}% on gains above ${fmt(p.tax.limit)}; money held 12 months or less pays ${p.tax.st}% on its gains. From the rules table.</li>
+    <li>Paying early and investing are judged “close to a tie” when they end within ${fmt(p.tieBand)} of each other (₹10,000 or 2% of the larger figure)${p.costly?'; a costly loan is never called a tie when paying it early comes out ahead':''}.</li></ul></details>`;
   const calc=`<div class="card pl-calc"><h2>Pay off ${p.home?'the home loan':'this loan'} early, or invest?</h2>${inputs}${answer}${costly}<div class="pl-two">${pre}${inv}</div>
     <p class="pl-be">${beL}</p>
     <p class="pl-tax">${ic('file')}<span><b>Tax: to check with a CA.</b> ${tax} As of FY 2026-27.</span></p>
@@ -17542,10 +17570,11 @@ function crBar(s){const at=v=>((v-300)/600*100).toFixed(1)+'%';
   return `<div class="cr-bar" role="img" aria-label="${s?`Score ${s} on a scale from 300 to 900`:'Scale from 300 to 900'}"><i class="l" style="left:0;width:${at(700)}"></i><i class="f" style="left:${at(700)};width:${(50/600*100).toFixed(1)}%"></i><i class="g" style="left:${at(750)};right:0"></i>${s?`<span class="cr-you" style="left:${at(s)}"></span>`:''}</div><div class="cr-ax"><span style="left:0">300</span><span style="left:${at(700)}">700</span><span style="left:${at(750)}">750</span><span style="left:100%">900</span></div>`}
 function crForm(){
   const C=creditScores(), who=crEdit&&crEdit.who||(C.people[0]&&C.people[0].m.id), p=C.people.find(x=>x.m.id===who), x=crEdit&&crEdit.x||{};
+  if(!C.grown.some(m=>m.id===who)) C.grown.unshift(member(who)||{id:who,name:'?'});
   const v=k=>x[k]!=null?x[k]:p&&p.last&&!crEdit.fresh?p.last[k]:'';
   return `<div class="cr-form" role="group" aria-label="Your credit score">
     <h3>${p&&p.last?'Change':'Add'} a credit score</h3><p class="hint" style="margin:0 0 8px">A three-digit number from 300 to 900 that lenders read before a loan or a card. Type it from your report; Roots does not fetch it.</p>
-    <div class="fld"><label>Whose<select data-cr="who">${C.people.map(q=>`<option value="${esc(q.m.id)}"${q.m.id===who?' selected':''}>${esc(q.m.name)}</option>`).join('')}</select></label>
+    <div class="fld"><label>Whose<select data-cr="who">${C.grown.map(q=>({m:q})).map(q=>`<option value="${esc(q.m.id)}"${q.m.id===who?' selected':''}>${esc(q.m.name)}</option>`).join('')}</select></label>
       <label>Score<input data-cr="score" inputmode="numeric" maxlength="3" value="${esc(v('score'))}" placeholder="e.g. 761"></label>
       <label>Date on the report<input data-cr="d" type="date" value="${esc(v('d'))}" max="${isoOf(Date.now())}"></label>
       <label>Where it came from<select data-cr="src">${Object.entries(CR_SRC).map(([k,t])=>`<option value="${k}"${(v('src')||'free')===k?' selected':''}>${t}</option>`).join('')}</select></label>
@@ -17566,24 +17595,28 @@ function crFold(){
   const l=crLoan(), typed=sc.filter(p=>p.last), q=state.creditQuote&&typeof state.creditQuote==='object'?state.creditQuote:{}, qr=l&&q.loan===l.id&&+q.rate>0?+q.rate:null, cr=l&&qr?creditRate(l,qr):null;
   const onIt=l?plPayers(l).map(x=>C.people.find(p=>p.m.id===x.id)).filter(p=>p&&p.last):[], lowOn=onIt.length?onIt.reduce((a,b)=>b.score<a.score?b:a):null;
   const lnm=l?esc(String(LOAN_TYPES[l.type]||'loan').toLowerCase()):'';
-  const intro=l?`${typed.length?(typed.every(p=>p.score>=750)?`${typed.length>1?'Both of you are':esc(typed[0].m.name)+' is'} at 750 or above, which lenders generally treat as good.`:`${listAnd(typed.filter(p=>p.score<750).map(p=>esc(p.m.name)))} ${typed.filter(p=>p.score<750).length>1?'are':'is'} under 750, the line lenders generally treat as good.`)+' ':''}${onIt.length>1?`Your ${lnm} is in ${onIt.length===2?'both':'several'} names, so a lender looks at each score; ${esc(lowOn.m.name)}’s ${lowOn.score} is the lower one. `:''}Your ${lnm} is at <b>${plPct(l.rate)}</b>.`:'';
+  const cap=t=>t.charAt(0).toUpperCase()+t.slice(1), nmIs=p=>/^you$/i.test(String(p.m.name).trim())?'You are':esc(p.m.name)+' is', under=typed.filter(p=>p.score<750), olds=typed.filter(p=>p.old);
+  const all=typed.length===1?nmIs(typed[0]):typed.length===2?'Both of you are':`All ${typed.length} of you are`;
+  const intro=l?`${typed.length?(!under.length?`${all} at 750 or above, which lenders generally treat as good.`:`${listAnd(under.map(p=>/^you$/i.test(String(p.m.name).trim())?'You':esc(p.m.name)))} ${under.length>1||/^you$/i.test(String(under[0].m.name).trim())?'are':'is'} under 750, the line lenders generally treat as good.`)
+      +(olds.length?` ${cap(olds.length===typed.length?(typed.length>1?'these scores come':'this score comes'):`${listAnd(olds.map(p=>crPoss(p.m)))} score${olds.length>1?'s come':' comes'}`)} from a report over 200 days old, so today’s may differ.`:'')+' ':''}${onIt.length>1?`Your ${lnm} is in ${onIt.length===2?'both':'several'} names, so a lender looks at each score; ${crPoss(lowOn.m)} ${lowOn.score} is the ${onIt.length===2?'lower':'lowest'} one. `:''}Your ${lnm} is at <b>${plPct(l.rate)}</b>.`:'';
   const tbl=cr?`<div class="yp-tw"><table class="own-t cr-t"><thead><tr><th>Same EMI, ${fmt(l.emi)}</th><th>Last EMI</th><th class="r">Interest left to pay</th></tr></thead><tbody>
       <tr><td>At ${plPct(cr.now.rate)}, as now</td><td>${cr.now.end}</td><td class="r">${fmt(cr.now.interest)}</td></tr>
       <tr><td>At ${plPct(cr.at.rate)}</td><td>${cr.at.end}</td><td class="r">${fmt(cr.at.interest)}</td></tr></tbody>
-      <tfoot><tr><td>${cr.less>=0?'Less':'More'} interest, if rates stay as they are</td><td>${cr.sooner>0?dur(cr.sooner)+' sooner':cr.sooner<0?dur(-cr.sooner)+' later':'the same'}</td><td class="r"><b>${fmt(Math.abs(cr.less))}</b></td></tr></tfoot></table></div>
+      <tfoot><tr><td>${cr.less>=0?'Less':'More'} interest</td><td>${cr.sooner>0?dur(cr.sooner)+' sooner':cr.sooner<0?dur(-cr.sooner)+' later':'the same'}</td><td class="r"><b>${fmt(Math.abs(cr.less))}</b></td></tr></tfoot></table></div>
+    <p class="hint" style="margin:4px 0 0">If rates stay as they are.</p>
     ${cr.less>0?`<p class="sub cr-step"><b>One step:</b> ask the lender who gave your ${lnm} what rate it gives a new ${lnm} to someone with your scores today. If it is lower, ask to move your loan to it. There is usually a one-time fee: compare it with ${fmt(cr.less)}, remembering that the saving comes over the years left and the fee is paid now. Keep the EMI as it is, so the loan ends sooner.</p>`:'<p class="sub cr-step">That rate is not lower than what you pay now, so moving would not save interest.</p>'}`:'';
   const quote=l?`<div class="cr-home"><h4>What it means for your ${lnm}</h4><p class="sub">${intro}</p>
-    <div class="cr-q"><label>If a lender offers you <input data-cr="quote" inputmode="decimal" maxlength="5" value="${qr!=null?qr:''}" placeholder="e.g. ${Math.max(1,+l.rate-.25)}" aria-label="A rate a lender quotes, % a year"> %</label><span class="hint">type the rate it quotes for your scores today; Roots never assumes one</span></div>
+    <div class="cr-q"><label>If a lender offers you <input data-cr="quote" inputmode="decimal" maxlength="5" value="${qr!=null?qr:''}" aria-label="A rate a lender quotes, % a year"> %</label><span class="hint">type the rate it quotes for your scores today; Roots never assumes one</span></div>
     ${tbl}${cr&&cr.less>0?`<p class="hint">A lower rate also changes the pay-early-or-invest answer: paying the loan early then “earns” ${plPct(cr.at.rate)} for sure, not ${plPct(cr.now.rate)}. <a href="#" data-tab="data" data-sub="prepay">Pay early, or invest? ›</a></p>`:''}</div>`:'';
   /* any new loan */
-  const N=creditNewLoan(), ti=N&&N.now, newL=N?`<div class="cr-new"><h4>And for any new loan</h4><p class="sub">${N.g?`Your plan saves for “${esc(N.g.name||'the goal')}” in ${N.g.year}${N.sip?` (${fmt(N.sip)} a month)`:''}, so no new loan is planned. If you borrow ${fmt(N.amt)} of it over 5 years`:`No new loan is planned. If you ever borrow ${fmt(N.amt)} over 5 years`}, each 1 point of rate costs about <b>${fmt(N.per)}</b> more in interest, so a good score is worth rupees then.${ti!=null&&N.then!=null?` Your EMIs would go from ${pct(ti)} to about ${pct(N.then)} of today’s take-home${N.then<=.3?': still under 30%':N.then<=.4?': over 30%, the book’s line':': over 40%, which is stretched'}.`:''}</p></div>`:'';
+  const N=creditNewLoan(), ti=N&&N.now, newL=N?`<div class="cr-new"><h4>And for any new loan</h4><p class="sub">${N.g?`Your plan saves for “${esc(N.g.name||'the goal')}” in ${N.g.year}${N.sip?` (${fmt(N.sip)} a month)`:''}, so no new loan is planned. If you borrow ${fmt(N.amt)} of it over 5 years, each 1 point of rate costs about <b>${fmt(N.per)}</b> more in interest, so a good score is worth rupees then.${ti!=null&&N.then!=null?` Your EMIs would go from ${pct(ti)} to about ${pct(N.then)} of today’s take-home${N.then<=.3?': still under 30%':N.then<=.4?': over 30%, the book’s line':': over 40%, which is stretched'}.`:''}`:`No car, bike or other goal in Your plan needs a loan. A good score matters only if you ever borrow: then each point of rate lenders add for a lower score means more interest every year of the loan.`}</p></div>`:'';
   /* the habits */
   const d=debtStats(), tiN=d.toIncome, rep=typed.filter(p=>p.loansReport!=null), mism=rep.filter(p=>!p.match);
   const hab=[[null,'Pay every EMI and card bill in full, on time.','This counts most. Roots cannot see your payments; an auto-debit on salary day keeps each EMI on time.'],
     [tiN===null?null:tiN<=.3,'Keep EMIs under 30% of take-home pay.',tiN===null?'Add each earner’s take-home pay to see yours.':`Yours are ${pct(tiN)}.`],
     [null,'Use under 30% of each card’s limit.','Roots does not know your card limits. Pay the card in full each month, even before the due date in a big month.'],
     [null,'Apply for loans and cards rarely.','Each application is a check by a lender, and several close together lower the score. Checking your own score never does.'],
-    [rep.length?!mism.length:null,'Loans on the report match Roots',rep.length?(mism.length?mism.map(p=>`${esc(p.m.name)}’s report lists ${p.loansReport}; Roots has ${p.loansRoots}`).join('; ')+'. A loan you closed that still shows open can pull the score down: ask that lender to correct it.':`(${listAnd([...new Set(rep.map(p=>String(p.loansRoots)))])}${rep.length>1&&new Set(rep.map(p=>p.loansRoots)).size===1?' each':''}). Roots checked only the number of loans.`):'Type how many loans each report lists, and Roots compares it with Loans.'],
+    [rep.length?!mism.length:null,rep.length?(mism.length?'Loans on the report do not match Roots.':'Loans on the report match Roots.'):'Loans on the report match yours.',rep.length?(mism.length?mism.map(p=>`${esc(p.m.name)}’s report lists ${p.loansReport}; Roots has ${p.loansRoots}`).join('; ')+'. A loan you closed that still shows open can pull the score down: ask that lender to correct it.':`(${listAnd([...new Set(rep.map(p=>String(p.loansRoots)))])}${rep.length>1&&new Set(rep.map(p=>p.loansRoots)).size===1?' each':''}). Roots checked only the number of loans.`):'Type how many loans each report lists, and Roots compares it with Loans.'],
     [null,'Check the report once a year for mistakes.','Look at each balance, any late-payment mark and any application you did not make. A loan you closed that still shows open, or one that is not yours, can pull the score down: ask that lender to correct it.']];
   const habits=`<div class="cr-hab"><h4>What moves a score, and where you stand</h4>${hab.map(([ok,t,s],i)=>`<div class="cr-h"><span class="cr-hi ${ok===true?'ok':ok===false?'bad':''}">${ok===true?ic('check'):ok===false?ic('alert'):i+1}</span><span><b>${t}</b> ${s}</span></div>`).join('')}
     <p class="hint">A score matters only when you borrow. Roots never suggests a card or a loan to raise it.</p></div>`;
@@ -17616,7 +17649,7 @@ try{ASK_GO.prepay=['data','prepay']; ASK_GO_NAME.prepay='Loans · Pay early or i
 function crReviewLine(){
   if(!state) return ''; const C=creditScores(); if(!C||!C.people.length||(!state.loans.some(l=>l.balance>0)&&!C.typed)) return '';
   const chk=state.creditChk===isoOf(Date.now());
-  return `<div class="cr-rv">${ic(ICONS.gauge?'gauge':'star')}<span><b>Credit scores:</b> ${C.typed?`${esc(listAnd(C.people.filter(p=>p.last).map(p=>String(p.score))))} typed from the report of ${crDay(C.latest)} · a fresh report shows your latest payments`:'not typed yet · type them from the free yearly report, so Roots can show what they mean for your loans'}</span><span class="cr-rvb">${chk?'<span class="hint">Checked today</span>':C.typed?'<button class="btn sm" data-act="crStill">Still right</button>':''}<button class="btn sm" data-act="crGo">${C.typed?'Update':'Add'}</button></span></div>`;
+  return `<div class="cr-rv">${ic(ICONS.gauge?'gauge':'star')}<span><b>Credit scores:</b> ${C.typed?`${esc(C.words)} · a fresh report shows your latest payments`:'not typed yet · type them from the free yearly report, so Roots can show what they mean for your loans'}</span><span class="cr-rvb">${chk?'<span class="hint">Checked today</span>':C.typed?'<button class="btn sm" data-act="crStill">Still right</button>':''}<button class="btn sm" data-act="crGo">${C.typed?'Update':'Add'}</button></span></div>`;
 }
 {const o=j6Housekeeping; j6Housekeeping=function(){const h=o.apply(this,arguments); try{return crReviewLine()+h}catch(e){console.error(e); return h}}}
 /* events */
