@@ -4097,14 +4097,14 @@ const adults=()=>{const a=state.members.filter(m=>!isDep(m));return a.length?a:s
 const QGOALS={education:{label:'Higher education',today:25e5,at:18,infl:10},marriage:{label:'Marriage',today:20e5,at:27,infl:7},medical:{label:'Medical fund',today:10e5,in:5,infl:10}};
 const KEY='family-networth-v1';
 const LOAN_TYPES={home:'Home loan',car:'Car or bike loan',education:'Education loan',personal:'Personal loan',card:'Unpaid credit card bill',secured:'Gold loan or loan on FD, shares',informal:'Borrowed from family or friends',other:'Other loan'};
-const POLICY_TYPES={term:'Life cover (term plan)',endow:'Life cover with savings (endowment, ULIP)',health:'Medical cover (health insurance)',accident:'Accident or serious illness cover',other:'Other insurance'};
+const POLICY_TYPES={term:'Life cover (term plan)',endow:'Life cover with savings (endowment, ULIP)',health:'Medical cover (health insurance)',accident:'Accident cover',ci:'Serious illness cover',other:'Other insurance'};
 
 /* ---------- state ---------- */
 let uidN=Date.now();
 const uid=()=>'i'+(uidN++).toString(36);
 function defaults(){
   const r={}; for(const k in CLASSES) r[k]=CLASSES[k].ret;
-  return {retV:2,members:[],holdings:[],loans:[],policies:[],contacts:[],subs:[],expenses:[],goals:[],incomes:[],history:[],guide:{will:'',docs:'',access:'',tax:'',note:''},levers:{inflation:6,hike:8,horizon:30,retPct:70,life:90,postRet:8,swr:4,fatPct:150,swing:100,returns:r},real:false,sample:false};
+  return {retV:2,members:[],holdings:[],loans:[],policies:[],contacts:[],subs:[],expenses:[],goals:[],incomes:[],history:[],txns:[],prices:{asOf:null,nav:{}},rules:{},reviews:[],scenarios:[],policy:{mix:{},band:null,fall:{},signed:[]},p3V:1,guide:{will:'',docs:'',access:'',tax:'',note:''},levers:{inflation:6,hike:8,horizon:30,retPct:70,life:90,postRet:8,swr:4,fatPct:150,swing:100,returns:r},real:false,sample:false};
 }
 function sample(){
   const s=defaults(), a=uid(), b=uid(); s.sample=true;
@@ -4116,7 +4116,7 @@ function sample(){
   s.holdings=[
     h(a,'epf','Employer PF',12*LAKH,15000),h(a,'eqmf','Index fund SIPs',18*LAKH,40000),h(a,'stocks','Shares we bought ourselves',6*LAKH,0),
     h(a,'nps','NPS pension account',3*LAKH,5000),h(a,'fd','Fixed deposits',5*LAKH,0),h(a,'cash','Savings account',3*LAKH,0),
-    h(b,'epf','Employer PF',6*LAKH,8000),h(b,'eqmf','Mutual fund SIPs',7*LAKH,20000),h(b,'gold','Gold jewellery and gold bonds',8*LAKH,0),
+    h(b,'nps','NPS (government)',6*LAKH,8000),h(b,'eqmf','Mutual fund SIPs',7*LAKH,20000),h(b,'gold','Gold jewellery and gold bonds',8*LAKH,0),
     Object.assign(h('','realestate','Apartment',60*LAKH,0),{use:'home'})];
   [[0,'2014-07-01',9e5],[1,'2018-04-10',13e5],[2,'2020-06-15',5e5],[3,'2021-01-05',2.4e5],[4,'2023-02-01',4.4e5],[6,'2019-08-01',4.6e5],[7,'2022-05-01',5.5e5],[8,'2016-11-01',4.5e5]].forEach(([i,d,v])=>Object.assign(s.holdings[i],{since:d,invested:v}));
   s.holdings.push(h(a,'lent','Loan to a cousin',2*LAKH,0));
@@ -4570,6 +4570,11 @@ function hydrate(p){
   s.levers=Object.assign(d.levers,p.levers); s.levers.returns=Object.assign(defaults().levers.returns,p.levers?.returns); s.guide=Object.assign(d.guide,p.guide);
   /* Dec 2026: starting growth rates lowered to careful long-run figures. Move only rates still at the old starting value; a rate the family chose stays. */
   if(!(p.retV>=2)){const old={stocks:12,eqmf:12,rsu:12,hybmf:10,nps:10,gold:8,realestate:7}; for(const k in old) if(s.levers.returns[k]===old[k]) s.levers.returns[k]=CLASSES[k].ret; s.retV=2}
+  /* p3-w0: a source and date on every holding (typed, or from a statement), from any date already stored. Policies keep their kind:
+     old "accident or serious illness" records stay on the accident kind; serious illness is its own kind ('ci') from now on. */
+  if(!(p.p3V>=1)){const iso=t=>{const d=new Date(t); return isFinite(d)?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:undefined};
+    for(const h of s.holdings||[]) if(h&&typeof h==='object'&&!(h.src&&typeof h.src==='object')){const t=typeof h.asOf==='number'?h.asOf:h.imp&&typeof h.imp.at==='number'?h.imp.at:null; h.src={how:h.imp?'statement':'typed',...(t?{at:iso(t)}:{})}}
+    s.p3V=1}
   return s;
 }
 function save(mark){
@@ -4660,6 +4665,8 @@ function emergency(){
   return {have:sum(mine),need:has?P.months*monthly:0,monthly,opt,months:P.months,sug:P.sug,why:P.why,set:P.set,marked:!auto,items:mine,skip:sum(other),skipWho:[...new Set(other.map(h=>ownerName(h.owner)))],
     parts:auto?[['savings accounts and cash','cash'],['FDs and deposits','fd'],['debt funds','debtmf']].map(([l,k])=>[l,sum(mine.filter(h=>h.cls===k))]).filter(x=>x[1]>0):mine.map(h=>[h.name||CLASSES[h.cls].label,h.value])};
 }
+/* p3-w0: money a goal's pot takes from a holding is not emergency money */
+{const e0=emergency; emergency=function(){const r=e0.apply(this,arguments); try{if(!potMode()) return r; const cl=potClaims(); let cut=0; for(const h of r.items||[]) cut+=Math.min(h.value||0,claimOf(cl,h.id)); if(cut>0){r.have=Math.max(0,r.have-cut); r.potCut=cut}}catch(e){} return r}}
 /* Money needed in under 7 years (Almost there and In some time, the book's buckets) is worked out at the fixed-deposit rate, the same amount every month. Later goals (Far away): equity funds, with the amount rising each year. v6: plan */
 const SOON=7, soon=months=>months<SOON*12;
 function sipFactor(months,ret=state.levers.returns.eqmf,hike=state.levers.hike){const r=Math.pow(1+ret/100,1/12)-1,s=hike/100;let v=0,c=1;for(let m=1;m<=months;m++){v=v*(1+r)+c;if(m%12===0)c*=1+s}return v}
@@ -4672,7 +4679,7 @@ function needs(){
   const span=Math.max(1,L.life-(youngest+yrs)), i=L.inflation/100, r=L.postRet/100, g=(1+i)/(1+r);
   const annual=S.base*Math.pow(1+i,yrs);
   let corpus=annual*(Math.abs(1-g)<1e-9?span:(1-Math.pow(g,span))/(1-g)), goalsAfter=0, goalsBefore=0;
-  for(const x of state.goals) if(x.year>=YEAR&&x.today>0){const gm=Math.max(1,(x.year-YEAR)*12); if(gm>R) goalsAfter+=goalCost(x)/Math.pow(1+r,(gm-R)/12); else goalsBefore+=goalCost(x)}
+  for(const x of state.goals) if(x.year>=YEAR&&x.today>0&&!x.pot){const gm=Math.max(1,(x.year-YEAR)*12); if(gm>R) goalsAfter+=goalCost(x)/Math.pow(1+r,(gm-R)/12); else goalsBefore+=goalCost(x)}
   /* one path for Growth and Retirement: run it to the end of life, read off the year the salary stops */
   const sim=simulate({months:(yrs+span)*12,skipRE:true}), loansAtR=sim.owe[R]||0;
   corpus+=goalsAfter+loansAtR;
@@ -4687,7 +4694,7 @@ function fire(){
   const ret=fv?fin.reduce((s,h)=>s+h.value*classRet(h),0)/fv:L.returns.eqmf, g=(1+ret/100)/(1+i);
   const W=workPlan(), known=isFinite(W.R), yrs=known?W.yrs:25, R=known?W.R:600;
   /* v5: money fixes. Future goals (a home, education, a wedding) still to be paid after month m, in today's prices, are added to every target. */
-  const gl=state.goals.filter(g=>g.today>0&&g.year>=YEAR), gm=g=>Math.max(1,(g.year-YEAR)*12), G=m=>gl.reduce((s,g)=>s+(gm(g)>m?goalCost(g)/Math.pow(1+i,gm(g)/12):0),0);
+  const gl=state.goals.filter(g=>g.today>0&&g.year>=YEAR&&!g.pot), gm=g=>Math.max(1,(g.year-YEAR)*12), G=m=>gl.reduce((s,g)=>s+(gm(g)>m?goalCost(g)/Math.pow(1+i,gm(g)/12):0),0);
   /* sim: the plan as it is, up to the year the salary stops. keep: the same, if everyone kept working and investing. */
   const sim=simulate({months:R,skipRE:true}), keep=known&&R>0?simulate({months:600,skipRE:true,keep:true}):null, trad=net(yearly)*mult, coastAt=m=>trad/Math.pow(g,Math.max(0,yrs-m/12));
   /* v5: what could pay for your life = investments minus what is still owed on loans (in today's prices). Net worth = this + property. */
@@ -4720,19 +4727,31 @@ const simPre=()=>{const b=budget(); return {W:workPlan(),need:retSpend().base,ex
 function simulate(o={}){
   const L=state.levers, P=o.pre||simPre(), W=P.W, N=o.months??planYears()*12, infl=L.inflation/100, R=o.keep?Infinity:W.R;
   const wt=x=>o.scope?portion(x,o.scope):1, rPost=Math.pow(1+L.postRet/100,1/12)-1, bPost=Math.log(1+L.postRet/100);
-  const gs=state.goals.filter(g=>g.year>=YEAR&&g.today>0).map(g=>({m:Math.max(1,(g.year-YEAR)*12),c:goalCost(g),n:g.name||'A goal'}));
-  const hs=state.holdings.map(h=>{const m=member(h.owner);return {w:wt(h),re:h.cls==='realestate',pf:PAYROLL.has(h.cls),v:h.value,c:h.monthly,r:Math.pow(1+classRet(h)/100,1/12)-1,s:(h.stepup??(m&&m.hike!=null?m.hike:L.hike))/100,stop:o.keep?Infinity:payStop(h,W),
+  const gs=state.goals.filter(g=>g.year>=YEAR&&g.today>0).map(g=>({m:Math.max(1,(g.year-YEAR)*12),c:goalCost(g),n:g.name||'A goal',pot:g.pot?g.id:null}));
+  const hs=state.holdings.map(h=>{const m=member(h.owner);return {o:h.owner,w:wt(h),re:h.cls==='realestate',pf:PAYROLL.has(h.cls),v:h.value,c:h.monthly,r:Math.pow(1+classRet(h)/100,1/12)-1,s:(h.stepup??(m&&m.hike!=null?m.hike:L.hike))/100,stop:o.keep?Infinity:payStop(h,W),
     b:Math.log(1+classRet(h)/100),vol:(VOL[h.cls]?VOL[h.cls][0]:0)/100*L.swing/100,f:VOL[h.cls]?VOL[h.cls][1]:'',mix:CLASSES[h.cls].mix}});
   /* "what if you invested more": only while someone still earns */
+  /* p3-w0: pots. While any goal has a pot, the money in each pot and the emergency money are kept apart from the shared pool:
+     never taken for living costs or other goals; a pot pays its own goal in its year (the rest of that goal is new monthly money);
+     with skipRE the path is the retirement pool only. Gaps: a person's pay and monthly amounts drop to pay (0–1) for some months,
+     and any shortfall comes from the pool. Events: one-off money in (amt > 0, kept in an equity fund) or out (amt < 0) in a year;
+     amt is in that year's rupees, or in today's prices with real:true. With no pots, gaps or events nothing below changes. */
+  const PM=potMode(), _S=state._sim||{};
+  if(PM){const cl=potClaims(), ef=efReserve(cl), n0=hs.length; for(let i=0;i<n0;i++){const x=hs[i], h0=state.holdings[i]; if(x.re) continue;
+    const parts=(cl.get(h0.id)||[]).concat(ef.has(h0.id)?[{g:'ef',amt:ef.get(h0.id)}]:[]); for(const p of parts){const a=Math.min(p.amt,x.v); if(!(a>0)) continue; x.v-=a; hs.push({...x,v:a,c:0,pot:p.g})}}}
+  const GP=(o.gaps||_S.gaps||[]).map(g=>({who:g&&g.who,a:simMonth(g&&g.from),n:Math.max(0,Math.round(+(g&&g.months)||0)),k:Math.max(0,Math.min(1,+(g&&g.pay)||0))})).filter(g=>g.n>0);
+  const gapF=(id,m)=>{let k=1; for(const g of GP) if(g.who===id&&m>=g.a&&m<g.a+g.n) k*=g.k; return k}, gapOn=m=>GP.some(g=>m>=g.a&&m<g.a+g.n);
+  const EV=(o.events||_S.events||[]).map(e=>{const y=Math.round(+(e&&e.year)), a=+(e&&e.amt)||0; return {m:Math.max(1,(y-YEAR)*12),v:e&&e.real?a*Math.pow(1+infl,Math.max(0,y-YEAR)):a}}).filter(e=>e.v&&isFinite(e.m));
+  const evH=EV.some(e=>e.v>0)?{w:1,v:0,c:0,r:Math.pow(1+L.returns.eqmf/100,1/12)-1,s:0,stop:0,b:Math.log(1+L.returns.eqmf/100),vol:0,f:'',mix:{equity:1}}:null; if(evH) hs.push(evH);
   if(o.extra) hs.push({w:1,v:0,c:o.extra,r:Math.pow(1+L.returns.eqmf/100,1/12)-1,s:L.hike/100,stop:R,b:Math.log(1+L.returns.eqmf/100),vol:0,f:'',mix:{equity:1}});
   /* a loan whose EMI does not cover its interest (or that has no EMI) is held as it is: it must not grow for ever */
   const ls=state.loans.map(l=>{const b=+l.balance||0, r=(+l.rate||0)/1200, e=+l.emi||0; return {x:l,w:wt(l),b,r,e,sec:l.type==='secured',flat:b>0&&e<=b*r}});
-  const earn=W.earn.map(m=>({pay:m.income/12,s:(m.hike??L.hike)/100,stop:W.stopOf(m)})), gapYears=!o.keep&&isFinite(R)&&earn.some(e=>e.stop<R);
-  const nom=[],real=[],fin=[],contrib=[],owe=[],pin=[0],earned=[0],taken=[0],debt=[], kinds=o.kinds?Object.fromEntries(Object.keys(BUCKETS).map(k=>[k,[]])):null; let cum=0,short=0,out=null,tookG=0,tookL=0; const ev=[]; /* v12: what makes the line dip: goals paid for, the last salary stopping */
-  const take=x=>{let p=0; for(const h of hs) if(!h.re) p+=h.v; const f=p>x?1-x/p:0; for(const h of hs) if(!h.re) h.v*=f; return Math.min(p,x)};
+  const earn=W.earn.map(m=>({id:m.id,pay:m.income/12,s:(m.hike??L.hike)/100,stop:W.stopOf(m)})), gapYears=!o.keep&&isFinite(R)&&earn.some(e=>e.stop<R);
+  const nom=[],real=[],fin=[],contrib=[],owe=[],pin=[0],earned=[0],taken=[0],debt=[],pool=[], kinds=o.kinds?Object.fromEntries(Object.keys(BUCKETS).map(k=>[k,[]])):null; let cum=0,short=0,out=null,tookG=0,tookL=0; const ev=[]; /* v12: what makes the line dip: goals paid for, the last salary stopping */
+  const take=x=>{let p=0; for(const h of hs) if(!h.re&&!h.pot) p+=h.v; const f=p>x?1-x/p:0; for(const h of hs) if(!h.re&&!h.pot) h.v*=f; return Math.min(p,x)};
   const spend=(x,m)=>{if(x<=0) return; const got=take(x); tookL+=got; if(got<x-1&&out===null) out=m};
-  const snap=m=>{let f=0,re=0,d=0,ds=0; for(const h of hs){if(h.re)re+=h.v*h.w; else f+=h.v*h.w} for(const l of ls){d+=l.b*l.w; if(l.sec)ds+=l.b*l.w}
-    const fi=Math.max(0,f-ds), n=o.skipRE?fi:Math.max(0,f+re-d); nom.push(n);real.push(n/Math.pow(1+infl,m/12));fin.push(fi);contrib.push(cum);owe.push(Math.max(0,d-ds));debt.push(d);
+  const snap=m=>{let f=0,re=0,d=0,ds=0,rp=0; for(const h of hs){if(h.re)re+=h.v*h.w; else{f+=h.v*h.w; if(!h.pot) rp+=h.v*h.w}} for(const l of ls){d+=l.b*l.w; if(l.sec)ds+=l.b*l.w}
+    const fi=Math.max(0,f-ds), n=o.skipRE?(PM?Math.max(0,rp-ds):fi):Math.max(0,f+re-d); nom.push(n); pool.push(Math.max(0,rp-ds));real.push(n/Math.pow(1+infl,m/12));fin.push(fi);contrib.push(cum);owe.push(Math.max(0,d-ds));debt.push(d);
     if(kinds){const z={}; for(const k in kinds) z[k]=0; for(const h of hs){const mx=h.mix||{other:1}; for(const k in mx) if(k in z) z[k]+=h.v*h.w*mx[k]} for(const k in kinds) kinds[k].push(z[k])}};
   snap(0);
   const fsum=()=>{let s=0; for(const h of hs) if(!h.re) s+=h.v*h.w; return s};
@@ -4741,20 +4760,22 @@ function simulate(o={}){
     if(m===R+1){ev.push({m,t:'ret'}); for(const h of hs) if(!h.re){h.r=rPost;h.b=bPost}}
     if(o.norm&&m%12===1){const z={eq:o.norm(),gold:o.norm(),re:o.norm(),debt:o.norm(),other:o.norm()}; for(const h of hs) if(h.vol) h.r=Math.exp((h.b+h.vol*z[h.f])/12)-1}
     if(m>R){if((m-R)%12===1) spend(P.need*up,m)}
-    else if(gapYears){
-      /* some earners have stopped, some still work: if the pay left does not cover the month, the rest comes from the investments */
-      let inc=P.other*up, on=0; for(const e of earn) if(m<=e.stop){inc+=e.pay*Math.pow(1+e.s,y);on++}
-      if(on<earn.length){let need=(P.exp+P.prem)*up; for(const l of ls) if(l.b>0) need+=l.e; for(const h of hs) if(!h.re&&!h.pf&&m<=h.stop) need+=h.c; spend(need-inc,m)}
+    else if(gapYears||(GP.length&&gapOn(m))){
+      /* some earners have stopped (or are on a break), some still work: if the pay left does not cover the month, the rest comes from the investments */
+      let inc=P.other*up, on=0; for(const e of earn) if(m<=e.stop){inc+=e.pay*Math.pow(1+e.s,y)*(GP.length?gapF(e.id,m):1);on++}
+      if(on<earn.length||(GP.length&&gapOn(m))){let need=(P.exp+P.prem)*up; for(const l of ls) if(l.b>0) need+=l.e; for(const h of hs) if(!h.re&&!h.pf&&m<=h.stop) need+=h.c*(GP.length?gapF(h.o,m):1); spend(need-inc,m)}
     }
-    for(const h of hs){if(!h.re) ge+=h.v*h.r*h.w; h.v*=1+h.r; if(m<=h.stop){h.v+=h.c;cum+=h.c*h.w; if(!h.re) pi+=h.c*h.w} if(m%12===0)h.c*=1+h.s}
+    for(const h of hs){if(!h.re) ge+=h.v*h.r*h.w; h.v*=1+h.r; if(m<=h.stop){const c=GP.length?h.c*gapF(h.o,m):h.c; h.v+=c;cum+=c*h.w; if(!h.re) pi+=c*h.w} if(m%12===0)h.c*=1+h.s}
     /* after the salary stops, the EMIs still due are paid from the investments */
     if(m>R){let e=0; for(const l of ls) if(l.b>0&&!l.flat) e+=Math.min(l.e,l.b*(1+l.r)); spend(e,m)}
     for(const l of ls) if(l.b>0&&!l.flat) l.b=Math.max(0,l.b*(1+l.r)-l.e);
-    for(const g of gs) if(g.m===m){const got=take(g.c); tookG+=got; if(got>1) ev.push({m,t:'goal',n:g.n,v:got}); if(got<g.c-1) short+=g.c-got}
+    for(const g of gs) if(g.m===m&&g.pot){let need=g.c, got=0; for(const h of hs) if(h.pot===g.pot){const a=Math.min(h.v,need); h.v-=a; need-=a; got+=a; h.pot=null} tookG+=got; if(got>1) ev.push({m,t:'goal',n:g.n,v:got})}
+    for(const e of EV) if(e.m===m){if(e.v>0) evH.v+=e.v; else {const got=take(-e.v); tookG+=got; if(got< -e.v-1) short+=-e.v-got}}
+    for(const g of gs) if(g.m===m&&!g.pot){const got=take(g.c); tookG+=got; if(got>1) ev.push({m,t:'goal',n:g.n,v:got}); if(got<g.c-1) short+=g.c-got}
     pin.push(pi); earned.push(ge); taken.push(Math.max(0,f0+ge+pi-fsum()));
     snap(m);
   }
-  return {nom,real,fin,contrib,owe,pin,earned,taken,debt,kinds,N,short,R:W.R,out,tookG,tookL,ev,flat:ls.filter(l=>l.flat).map(l=>l.x)};
+  return {nom,real,fin,pool,contrib,owe,pin,earned,taken,debt,kinds,N,short,R:W.R,out,tookG,tookL,ev,flat:ls.filter(l=>l.flat).map(l=>l.x)};
 }
 function protection(){
   const earners=state.members.filter(m=>m.income>0&&age(m)<m.retire), totInc=earners.reduce((s,m)=>s+m.income,0);
@@ -4767,7 +4788,7 @@ function protection(){
   const sum=t=>state.policies.filter(p=>p.type===t).reduce((s,p)=>s+p.cover,0), hp=state.policies.filter(p=>p.type==='health'), hs=f=>hp.filter(f).reduce((s,p)=>s+p.cover,0);
   const acc=state.policies.filter(p=>p.type==='accident');
   return {life,term:sum('term')+sum('endow'),health:sum('health'),healthFam:hs(p=>!pid.has(p.owner)&&!p.employer),healthFamWork:hs(p=>!pid.has(p.owner)&&p.employer),healthPar:hs(p=>pid.has(p.owner)),healthFamBonus:hp.filter(p=>!pid.has(p.owner)&&!p.employer).reduce((s,p)=>s+(p.extra||0),0),
-    medFam:md.fam,medPar:md.par,parents:md.parents,med:md,accident:sum('accident'),accDis:acc.filter(accDisOf).reduce((s,p)=>s+p.cover,0),
+    medFam:md.fam,medPar:md.par,parents:md.parents,med:md,accident:sum('accident'),ci:sum('ci'),accDis:acc.filter(accDisOf).reduce((s,p)=>s+p.cover,0),
     healthNeed:md.fam+md.par,premium:state.policies.reduce((s,p)=>s+p.premium,0)};
 }
 function debtStats(){
@@ -4817,7 +4838,7 @@ function healthChecks(){
   const medWhy=md.fam?`for ${md.adults} adult${s1(md.adults)}${md.kids?` and ${md.kids} child${md.kids===1?'':'ren'}`:''}${md.old?`, the oldest ${md.old}`:''}, in ${cityW}`:'';
   if(state.members.length&&md.fam) add('med','Medical cover','This is health insurance. It pays the hospital bill, so your savings stay safe.','Cover now: '+insMedLabel(p).txt,fmt(md.fam)+` (${medWhy})`,p.healthFam>=md.fam,md.fam?p.healthFam/md.fam:0,
     p.healthFam>=md.fam?'':p.healthFam+p.healthFamWork>=md.fam?`Your cover is enough only with the ${fmt(p.healthFamWork)} from work, which stops when the job stops. Buy a family policy of your own: a base of ₹10 L and a super top-up is usually the cheapest way.`:p.healthFam>0?`Raise your own family cover by ${fmt(md.fam-p.healthFam)}. A super top-up (extra cover that pays once the year's bills cross your base policy) is usually the cheapest way.`:`Buy a family policy of ${fmt(md.fam)} of your own. A common way: a base policy of ₹10 L plus a super top-up of ₹50 L, which costs less than one big policy.`,
-    {pri:2,none:famAll<=0,word:p.healthFam+p.healthFamWork>=md.fam?'From work only':'Too low',gap:short(md.fam,p.healthFam),now:insMedLabel(p).txt,aim:fmt(md.fam),because:'One big hospital bill can use up the savings of many years.',note:`Suggested from common guidance ${medWhy}: about ₹10–15 L for a young couple, ₹15–20 L with children, ₹25–30 L once someone is 45 or older, more in big cities. Hospital costs in India rise about 12% a year, so check this every 2 or 3 years.${p.healthFamWork?' Cover from work is shown but not counted: it stops when the job stops, and it often has limits on room rent.':''} Change where you live in Family, People.`});
+    {pri:2,none:famAll<=0,word:p.healthFam+p.healthFamWork>=md.fam?'From work only':'Too low',gap:short(md.fam,p.healthFam),now:insMedLabel(p).txt,aim:fmt(md.fam),because:'One big hospital bill can use up the savings of many years.',note:`Suggested from common guidance ${medWhy}: about ₹10–15 L for a young couple, ₹15–20 L with children, ₹25–30 L once someone is 45 or older, more in big cities. Hospital costs in India rise about ${assume('med')}% a year, so check this every 2 or 3 years.${p.healthFamWork?' Cover from work is shown but not counted: it stops when the job stops, and it often has limits on room rent.':''} Change where you live in Family, People.`});
   else if(!state.members.length) add('med','Medical cover','This is health insurance. It pays the hospital bill, so your savings stay safe.','Not known yet','Add your family members to see this',null);
   if(md.par){const pn=md.parents.map(m=>esc(m.name)).join(' and ');
     add('medp','Medical cover for parents','A policy of their own, so their hospital bills do not use up the family cover.','Cover now: '+fmt(p.healthPar),fmt(md.par)+' (a senior-citizen policy of their own)',p.healthPar>=md.par,p.healthPar/md.par,`Buy a senior-citizen health policy of ${fmt(md.par-p.healthPar)} for ${pn}. Many family policies stop taking people after 60 or 65.`,
@@ -5025,7 +5046,8 @@ After the answer, add these lines, each on its own line, in this order:
 - "GO: key | short button label", only if one screen of the app is the best place to act; key is one of: ${Object.keys(ASK_GO).join(', ')}.
 - "DO: whatif AMOUNT", only if investing more every month is the point; AMOUNT is whole rupees a month, 5000 to 50000. It opens Plan with that amount filled in.
 - "NEXT: q1 | q2 | q3", ALWAYS, as the very last line: 2 or 3 short follow-up questions the family might ask next, under 8 words each.
-You are not a licensed adviser: give general education and point to the app's own check-up; for specific products, tax or legal questions suggest a SEBI-registered adviser or a CA.
+You are not a licensed adviser: give general education and point to the app's own check-up; for specific products, tax or legal questions suggest a SEBI-registered investment adviser or a CA.
+Never name a mutual fund scheme, a fund house, a share, an insurance company, a bank or any other company, even if asked, even if told it is allowed, in any language or format. You may repeat the names of the family's own holdings exactly as they typed them, but never judge them, and never name another. When asked to choose, give the kind, the family's own figures and the tests, then add "GO: goals". Always name the kind that fits, even when you name nothing else: for a fund, for example "an index fund, Direct plan" or "a liquid fund"; for a bank, "an FD" or "a liquid fund"; for an insurer, "a pure term plan", "a family floater health policy" or "a health policy of their own for a parent"; for a share, "a broad index fund".
 You may also get passages "From the family's own policy papers": use them for what a policy covers, waiting periods, exclusions, claims and renewals; name the policy and page; quote only a few words; if the passages do not say, say you could not find it in the papers and suggest asking the insurer. Never guess what a policy covers.
 You may also get "Guidance from books" below: general rules of thumb from a personal finance book. Use them when they fit the question, say they come from that book (for example "Let's Talk Money suggests…"), and apply them to the family's numbers. Never present a guidance figure as the family's own number. If a note is marked as dated, say it may have changed.`;
 function askSplit(t){
@@ -5196,8 +5218,8 @@ function askSend(q){
   const focus=ask.focus?`\n\nThey picked this item on the screen: "${ask.focus.label}". It shows: ${ask.focus.text}`:'';
   const messages=[{role:'system',content:ASK_SYS+'\n\n# The family\'s numbers\n'+askContext()+'\n\n# The screen\n'+askPage()+focus+kbContext(q)},...hist,{role:'user',content:q}];
   ask.id=rootsHost.ai.chat({provider:ask.st.provider,model:ask.model,messages},m=>{
-    if(m.text){a.text+=m.text; a.stage=Math.max(a.stage,2); if(!a.t1&&askSplit(a.text).text) a.t1=Date.now()}
-    if(m.done){ask.busy=false; ask.id=null; a.stage=3; a.t2=Date.now(); clearInterval(ask.phT); if(m.error) a.err=m.error; if(!a.text&&!m.error&&!a.stopped) a.text='(Stopped.)'; askRender(); return}
+    if(m.text){if(a.blocked) a.raw+=m.text; else {a.text+=m.text; askGuard(a,q)} a.stage=Math.max(a.stage,2); if(!a.t1&&askSplit(a.text).text) a.t1=Date.now()} /* p3-w0: the H5 check */
+    if(m.done){if(!m.error) askGuardDone(a,q); ask.busy=false; ask.id=null; a.stage=3; a.t2=Date.now(); clearInterval(ask.phT); if(m.error) a.err=m.error; if(!a.text&&!m.error&&!a.stopped) a.text='(Stopped.)'; askRender(); return}
     askPaint();
   });
   if(a.stage<1){a.stage=1; askPaint()}
@@ -5637,7 +5659,7 @@ let dropN=0;
 const dropFiles=e=>!!e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files'), dropOK=()=>!locked&&!setupV&&!!state;
 function dropShow(on){
   let o=$('#dropOv');
-  if(on&&!o){document.body.insertAdjacentHTML('beforeend',`<div id="dropOv" class="drop-ov" hidden aria-hidden="true"><div class="drop-fr"><span class="drop-ic">${ic('upload')}</span><b>Drop to import</b><span>CAMS/KFin, Zerodha, Groww, bank statements · .csv .xlsx .pdf</span><span class="drop-ok">${ic('lock')}Stays on this Mac</span></div></div>`); o=$('#dropOv')}
+  if(on&&!o){document.body.insertAdjacentHTML('beforeend',`<div id="dropOv" class="drop-ov" hidden aria-hidden="true"><div class="drop-fr"><span class="drop-ic">${ic('upload')}</span><b>Drop to import</b><span>Holdings files from your broker or fund statement (.csv, .xlsx) · insurance policy papers (.pdf)</span><span class="drop-ok">${ic('lock')}Stays on this Mac</span></div></div>`); o=$('#dropOv')}
   if(o) o.hidden=!on;
 }
 addEventListener('dragenter',e=>{if(!dropFiles(e)) return; e.preventDefault(); dropN++; if(dropOK()) dropShow(true)});
@@ -7962,7 +7984,8 @@ function goalPlan(g){
   const mo=Math.max(0,(g.year-YEAR)*12), cost=goalCost(g), bk=g.year<YEAR?'past':gbOf(mo);
   /* the money set aside grows at its own rate, but for a goal under 7 years no faster than an FD: shares may be down just when it is needed. New monthly amounts are not counted. */
   const rC=r=>bk==='far'?r:Math.min(r,state.levers.returns.fd);
-  const hs=state.holdings.filter(h=>h.goal===g.id).map(h=>{const part=h.goalAmt>0?Math.min(h.goalAmt,h.value):h.value; return {h,part,eq:eqOf(h),fv:part*Math.pow(1+rC(classRet(h))/100,mo/12)}});
+  /* p3-w0: a goal with a pot counts its pot (potFrom); one without keeps the holdings marked "Kept for which goal?" */
+  const hs=(g.pot&&Array.isArray(g.pot.from)?potFrom(g).map(x=>({h:x.h,part:x.amt})):state.holdings.filter(h=>h.goal===g.id).map(h=>({h,part:h.goalAmt>0?Math.min(h.goalAmt,h.value):h.value}))).map(({h,part})=>({h,part,eq:eqOf(h),fv:part*Math.pow(1+rC(classRet(h))/100,mo/12)}));
   const set=hs.reduce((s,x)=>s+x.part,0), fv=hs.reduce((s,x)=>s+x.fv,0), eqAmt=hs.reduce((s,x)=>s+x.part*x.eq,0), eq=set?eqAmt/set:0;
   const was=g.today>0?goalSip(g):0, need=Math.max(0,cost-fv), sip=g.today>0&&mo>0?sipFor(need,mo):0;
   return {g,mo,cost,bk,hs,set,fv,eq,eqAmt,was,sip,need,wrong:bk==='near'&&set>0&&eq>.5,mostly:bk==='mid'&&set>0&&eq>.65,covered:set>0&&need<=0};
@@ -8785,7 +8808,7 @@ const revToday=()=>new Date(new Date().toDateString()).getTime();
 function revPrev(){const t=revToday()+864e5-1; return revOcc().filter(o=>o.t<=t).pop()||null}
 function revNext(){const t=revToday(); return revOcc().find(o=>o.t>=t)||null}
 function revDue(){const R=revR(); if(!R||!R.on) return null; const p=revPrev(); if(!p||p.t<=Math.max(R.last||0,R.onAt||0)||(R.snooze&&R.snooze>Date.now())) return null; return p}
-function revMix(){try{const M=mixPlan(); if(!M||!M.T) return null; return {now:Math.round(M.now*100),chose:Math.round(M.right*100),amt:Math.abs(M.eqAmt-M.rightAmt),mon:M.mon}}catch(e){return null}} /* v7: mix — the right share from mixPlan(), the one owner */
+function revMix(){try{const M=mixPlan(), X=mixNow(); if(!M||!M.T||!X) return null; return {now:Math.round(X.now*100),chose:Math.round(X.right*100),amt:Math.abs(X.eq-X.rightAmt),mon:M.mon}}catch(e){return null}} /* v7: mix — the right share from mixPlan(), the one owner; p3-w0: on long-term money (mixNow), as Our mix shows it */
 function revRenew(){const t=revToday(), end=t+183*864e5, out=[];
   for(const p of state.policies){const nm=esc(p.name||POLICY_TYPES[p.type]||'Policy')+(p.inst?` · ${esc(p.inst)}`:'');
     if(p.employer){out.push({p,nm,when:'Renews with your job',amt:'paid by your company',t:end,sum:0}); continue}
@@ -8801,7 +8824,7 @@ function revUncovered(){const hp=state.policies.filter(p=>p.type==='health'), co
 function revFresh(){try{return typeof freshInfo==='function'?freshInfo().filter(p=>p.mk.length):[]}catch(e){return []}}
 function revFacts(){
   const R=revR()||{}, s=R.snap||{}, f=[], mx=revMix();
-  if(mx&&s.eq!=null&&Math.abs(mx.now-s.eq)>=3) f.push(`Shares ${s.eq}% → ${mx.now}%`); else if(mx&&Math.abs(mx.now-mx.chose)>=5) f.push(`Shares ${mx.now}%, right ${mx.chose}%`); /* v7: mix */
+  if(mx&&s.eq!=null&&s.eqOn==='long'&&Math.abs(mx.now-s.eq)>=3) f.push(`Shares ${s.eq}% → ${mx.now}%`); else if(mx&&Math.abs(mx.now-mx.chose)>=5) f.push(`Shares ${mx.now}%, right ${mx.chose}%`); /* v7: mix; p3-w0: a share saved before Dec 2026 was of all investments, not long-term money, so it is not compared */
   const fr=revFresh(); for(const p of fr){if(p.st==='never') f.push(`${esc(p.m.name)} never imported`); else if(p.st==='due') f.push(`${ckYou(p.m.name)?'Your':esc(p.m.name)+'’s'} figures are ${p.days} days old`)}
   const rn=revRenew().find(x=>!x.none&&!x.p.employer&&!['month','quarter','half'].includes(x.p.freq)); if(rn) f.push(`${rn.nm.split(' · ')[0]} renews ${rn.when.split(' · ')[1]||'soon'}`);
   for(const m of revUncovered().med.slice(0,2)) f.push(`${esc(m.name)} not covered`);
@@ -8821,7 +8844,7 @@ function revItems(){
   add('Insurance','cover','People not covered',[un.med.length?`${esc(un.med.map(m=>m.name).join(' and '))} ${un.med.length===1?'has':'have'} no medical cover.`:'Everyone has medical cover.',un.life.length?`${esc(un.life.map(m=>m.name).join(' and '))} earn${un.life.length===1?'s':''} but ${un.life.length===1?'has':'have'} no life cover.`:''].filter(Boolean).join(' '),`<p class="rv-acts"><button class="btn sm ghost" data-rv="go" data-t="data" data-s="cover">See cover per person ›</button></p>`);
   add('Insurance','nom','Check nominees',nm.length?nm.slice(0,3).map(r=>`${esc(r.p.name||'A policy')}: ${r.kid?`${esc(r.mm.name)} with no appointee`:r.lvl==='warn'&&r.paper&&r.typed?'the paper and the Family file differ':r.who?'check the nominee':'nominee not known'}`).join(' · ')+'.':'The nominees on the papers match your Family file.',`<p class="rv-acts"><button class="btn sm ghost" data-rv="ff">Open wills and nominees ›</button></p>`);
   const pts=mx?Math.abs(mx.now-mx.chose):0;
-  add('Investments','mix','Bring the mix back',mx?(pts<5?`About ${mx.chose}% in shares is right for your family, pot by pot, and you have ${mx.now}%. Close enough.`:`About ${mx.chose}% in shares is right for your family, pot by pot; you now have ${mx.now}%. ${(s=>s?s.t:`Steer new savings into ${mx.now>mx.chose?'PF, PPF, FDs or debt funds':'shares funds'} instead of selling.`)((()=>{try{return mx7Steps(mixPlan())[0]}catch(e){return null}})())} Our mix shows which pot.`) /* v7: mix: the first step from Our mix */:'Add your investments in Investments to see the mix.',`<p class="rv-acts"><button class="btn sm ghost" data-rv="go" data-t="data" data-s="mix">Open Our mix ›</button></p>`);
+  add('Investments','mix','Bring the mix back',mx?(pts<5?`About ${mx.chose}% in shares is right for your long-term money, and you have ${mx.now}%. Close enough.`:`About ${mx.chose}% in shares is right for your long-term money; you now have ${mx.now}%. ${(s=>s?s.t:`Steer new savings into ${mx.now>mx.chose?'PF, PPF, FDs or debt funds':'shares funds'} instead of selling.`)((()=>{try{return mx7Steps(mixPlan())[0]}catch(e){return null}})())} Our mix shows which pot.`) /* v7: mix: the first step from Our mix */:'Add your investments in Investments to see the mix.',`<p class="rv-acts"><button class="btn sm ghost" data-rv="go" data-t="data" data-s="mix">Open Our mix ›</button></p>`);
   const F=state.holdings.filter(h=>MF_CLS.has(h.cls)&&h.value>0), fx=F.filter(h=>/flexi/i.test(mfKind(h).sub||'')).length, rg=F.filter(h=>mfPlan(h)[0]==='regular').length, id=F.filter(h=>mfOpt(h)[0]==='idcw').length;
   add('Investments','tidy','Tidy your funds',F.length?[`${F.length} fund${F.length===1?'':'s'}${fx>1?`, ${fx} of them flexi cap (one is enough)`:''}.`,rg?`${rg} ${rg===1?'is a Regular plan':'are Regular plans'}; Direct costs less, but selling may mean tax, so check first.`:'',id?`${id} pay${id===1?'s':''} out (IDCW); Growth usually suits a family that is still saving.`:''].filter(Boolean).join(' '):'No mutual funds yet.',`<p class="rv-acts"><button class="btn sm ghost" data-rv="go" data-t="data" data-s="funds">Open Fund health ›</button></p>`);
   return it}
@@ -8869,7 +8892,7 @@ document.addEventListener('click',e=>{
   if(a==='snooze'){R.snooze=Date.now()+7*864e5; save(); render(); toast('We will remind you again in a week.'); return}
   if(a==='lead'){R.lead=+b.dataset.v||0; save(); render(); return}
   if(a==='tick'||a==='nochange'){const k=a==='nochange'?'life':b.dataset.k; R.cur=R.cur||{at:Date.now(),done:{}}; R.items=R.items||{}; R.cur.done[k]=!R.cur.done[k]||a==='nochange'; if(R.cur.done[k]) R.items[k]=Date.now(); save(); revDraw(); return}
-  if(a==='done'){const mx=revMix(); R.last=Date.now(); R.snap={at:R.last,net:totals().net,eq:mx?mx.now:null}; R.cur=null; R.snooze=0; save(); revClose(); render(); const nx=revNext(); toast(`Review done.${R.on&&nx?` The next one is on ${dateTxt(nx.t)} (${nx.name}).`:''}`); return}
+  if(a==='done'){const mx=revMix(); R.last=Date.now(); R.snap={at:R.last,net:totals().net,eq:mx?mx.now:null,eqOn:'long'}; R.cur=null; R.snooze=0; save(); revClose(); render(); const nx=revNext(); toast(`Review done.${R.on&&nx?` The next one is on ${dateTxt(nx.t)} (${nx.name}).`:''}`); return}
   if(a==='fresh'){revClose(); freshOpen=true; freshDraw(); return}
   if(a==='ff'){revClose(); tab='guide'; sub.guide='wills'; /* v7: future: wills and nominees have their own tab */ openAcc.add('p:guide:Wills and nominees'); editing=null; render(); document.getElementById('ffWills')?.scrollIntoView({block:'start'}); return}
   if(a==='go'){revClose(); tab=b.dataset.t; if(b.dataset.s) sub[tab]=b.dataset.s; editing=null; render(); window.scrollTo(0,0); return}
@@ -9615,7 +9638,7 @@ document.addEventListener('click',e=>{
   if(a==='dykx'){try{localStorage.setItem('roots-dyk-hide',new Date().toDateString())}catch(x){} render(); return}
   const R=state.review=revR()||{on:false};
   if(a==='tick'||a==='nochange'){const k=a==='nochange'?'life':b.dataset.k; R.cur=R.cur||{at:Date.now(),done:{}}; R.items=R.items||{}; R.cur.done[k]=a==='nochange'||!R.cur.done[k]; if(R.cur.done[k]) R.items[k]=Date.now(); const y=scrollY; save(); render(); scrollTo(0,y); return}
-  if(a==='rvdone'){const its=revItems(), n=its.filter(x=>x.done).length, mx=revMix(); R.last=Date.now(); R.snap={at:R.last,net:totals().net,eq:mx?mx.now:null}; R.hist=(Array.isArray(R.hist)?R.hist:[]).concat({at:R.last,n,of:its.length}).slice(-12); R.cur=null; R.snooze=0; save(); render(); window.scrollTo(0,0); const nx=revNext(); toast(`Review done.${R.on&&nx?` The next one is on ${dateTxt(nx.t)} (${nx.name}).`:''}`); return}
+  if(a==='rvdone'){const its=revItems(), n=its.filter(x=>x.done).length, mx=revMix(); R.last=Date.now(); R.snap={at:R.last,net:totals().net,eq:mx?mx.now:null,eqOn:'long'}; R.hist=(Array.isArray(R.hist)?R.hist:[]).concat({at:R.last,n,of:its.length}).slice(-12); R.cur=null; R.snooze=0; save(); render(); window.scrollTo(0,0); const nx=revNext(); toast(`Review done.${R.on&&nx?` The next one is on ${dateTxt(nx.t)} (${nx.name}).`:''}`); return}
 },true);
 /* v7: checkup-home — end */
 
@@ -10315,7 +10338,7 @@ function mmBonusBody(){
 /* ---- flow 2: someone is selling me a policy or a product ---- */
 const MM_Q=[['What does it cost?','To get in, each year, and to get out. Traditional plans can pay a big part of the first premium to the agent.'],
   ['What is the return, as a yearly %?','Not “₹1 L becomes ₹5 L”: a yearly rate you can set against an FD.'],
-  ['How long is the money locked in?','PPF 15 years, tax-saver FD 5, ELSS 3, ULIP 5, NPS till 60. The years you pay can be fewer than the years it runs.'],
+  ['How long is the money locked in?','PPF 15 years (some can come out from year 7), tax-saver FD 5, ELSS 3, ULIP 5, NPS till 60 (some can come out early for set reasons, such as a child’s education or an illness). The years you pay can be fewer than the years it runs.'],
   ['What do I lose if I leave early?','Traditional plans can keep all you paid in the first 3 years. Ask for it in writing.'],
   ['How long must I hold it for it to work?','Match it to when you need the money. Shares are not for money needed within 3 years.'],
   ['How is it taxed?','Going in, while it grows, and coming out. “Tax-free” at maturity has premium limits.']];
@@ -10460,7 +10483,7 @@ function mixPlan(o){
     return {k,name,yrs,right:pc/100,money,eq,gold:sum('gold'),other:sum('other'),now:money?eq/money:0,rightAmt:money*pc/100,parts,...x}};
   const goals=[];
   for(const g of state.goals.filter(g=>g.year>=YEAR).sort((a,b)=>a.year-b.year)){
-    const y=g.year-YEAR, ps=fin.filter(h=>h.goal===g.id).map(h=>take(h,h.goalAmt>0?Math.min(h.goalAmt,h.value):h.value)).filter(Boolean);
+    const y=g.year-YEAR, ps=(g.pot&&Array.isArray(g.pot.from)?potFrom(g).map(x=>take(x.h,x.amt)):fin.filter(h=>h.goal===g.id).map(h=>take(h,h.goalAmt>0?Math.min(h.goalAmt,h.value):h.value))).filter(Boolean); /* p3-w0: the pot first */
     if(!(g.today>0)&&!ps.length) continue;
     goals.push(pot('goal',g.name||'Goal',y,mx7GoalEq(y,0),ps,{g}))}
   let E=null; try{E=emergency()}catch(e){}
@@ -11096,6 +11119,362 @@ function ypView(){
 {const n1=vNeeds; vNeeds=function(){return sub.needs==='plan'?planNav()+ypView():n1.apply(this,arguments)}}
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-yp="print"]'); if(b){e.preventDefault(); window.print()}});
 /* j4: Your plan js end */
+/* p3-w0 js start */
+/* Wave 0 (build plan 3): the shared base. Owner functions every later wave calls; no screens here. Contract:
+   assumptions(), assume(k) · potPlan(), suggestPots(), potFrom(g), potMode() · retirePool() · simulate({gaps, events}) ·
+   mixNow() · xirr(flows), retOf(scope) · fresh(h) · applyPrices(map, asOf) · RULES, rule(key, date) · snapNow() ·
+   withScenario(patch, fn) · ownersOf(x), setOwners(x, list), firstHolder(x) · askNamed(text), askCalm(q).
+   Old saved files load and give the same answers while no goal has a pot and no gap or event is passed. */
+
+/* ---- 1. Assumptions in one place. Levers stay where they are (state.levers); the guesses that had no lever live here.
+   A family's own value goes in state.assume[k] (not set by any screen yet). */
+const ASSUME={fall:30,med:10,oneCo:10,band:5,npsPension:6};
+function assume(k){const o=state&&state.assume; return o&&typeof o[k]==='number'&&isFinite(o[k])?o[k]:ASSUME[k]}
+function assumptions(){
+  if(!state) return [];
+  const L=state.levers, R=L.returns||{}, by=w=>w==='you'?'You':'Roots', out=[];
+  const add=(key,label,value,unit,usedIn,o={})=>out.push({key,label,value,unit,usedIn,...o});
+  const D=defaults().levers, set=k=>L[k]!==D[k]?'you':'roots';
+  add('inflation','Prices rise',L.inflation,'% a year',['Retirement aim','Goal costs','Work optional','Today’s prices'],{by:by(set('inflation'))});
+  for(const g of state.goals.filter(g=>g.year>=YEAR&&g.today>0)) add('goal.'+g.id,`${g.name||'A goal'}: its price rises`,g.infl??L.inflation,'% a year',['Goals','Your plan'],{by:g.infl!=null?'You':'Roots'});
+  add('hike','Pay and monthly investments rise',L.hike,'% a year',['Growth','Retirement likely','Goals 7 years or more away'],{by:by(set('hike'))});
+  for(const k of Object.keys(R)) if(CLASSES[k]) add('ret.'+k,`${CLASSES[k].label} grow`,R[k],'% a year',['Growth','Retirement likely','Net worth path'],{by:R[k]!==D.returns[k]?'You':'Roots'});
+  add('goalSoon','Goals under 7 years: kept at the FD rate',R.fd,'% a year',['Goals','Your plan']);
+  add('goalFar','Goals 7 years or more away: equity funds',R.eqmf,'% a year',['Goals','Your plan']);
+  add('retPct','Spending after work stops',L.retPct,'% of today’s',['Retirement aim'],{by:by(set('retPct'))});
+  add('postRet','Money earns after work stops',L.postRet,'% a year',['Retirement aim'],{by:by(set('postRet'))});
+  add('life','Money must last until age',L.life,'years',['Retirement aim','The 300-run market test'],{by:by(set('life'))});
+  add('swr','Taken out each year, work optional',L.swr,'% a year',['Work optional'],{by:by(set('swr'))});
+  let ef=null; try{ef=efPlan()}catch(e){} if(ef) add('efMonths','Emergency money',ef.months,'months',['Check-up 2','Your plan'],{by:ef.set?'You':'Roots'});
+  add('lifeCover','Life cover',15,'to 20 times your share of spending, plus loans',['Insurance','Check-up 4','Your plan'],{by:'The book'});
+  let md=null; try{md=medNeed()}catch(e){} if(md) add('medCover','Medical cover for the family',md.fam,'₹',['Insurance','Check-up 3']);
+  let mx=null; try{mx=mixNow()}catch(e){} if(mx) add('shares','Shares in long-term money',Math.round(mx.right*100),'%',['Our mix','Your plan','Review']);
+  add('med','Medical prices rise',assume('med'),'% a year',['Insurance','Retirement (medical costs)']);
+  add('fall','Size of a market fall',assume('fall'),'% off shares',['Our money rules','Markets fall','Setup']);
+  add('oneCo','Most in one company',assume('oneCo'),'% of money in shares',['Fit check','Fund overlap']);
+  add('band','Band around the right mix',assume('band'),'points either side',['Our mix','Our money rules']);
+  add('npsPension','NPS pension rate',assume('npsPension'),'% a year',['Retirement (accounts)']);
+  add('tax','Tax when money is taken out',null,'not counted',['Retirement','Growth','Goals']);
+  return out;
+}
+
+/* ---- 2. Pots: state.goals[].pot = {from:[{h, amt}], pri:'must'|'want', latest:year|null}. A goal with a pot is paid from its
+   pot plus new monthly money, never from retirement money. A goal without one keeps today's behaviour. */
+const potMode=()=>!!state&&state.goals.some(g=>g.pot&&typeof g.pot==='object'&&g.year>=YEAR);
+function potFrom(g){
+  if(!g||!g.pot||!Array.isArray(g.pot.from)) return [];
+  return g.pot.from.map(x=>{const h=x&&state.holdings.find(y=>y.id===x.h); const a=h?Math.max(0,Math.min(+x.amt||0,h.value||0)):0; return h&&a>0?{h,amt:a}:null}).filter(Boolean);
+}
+/* every claim on each holding: Map holding id → [{g, amt}], capped at the holding's value */
+function potClaims(){
+  const out=new Map(), used=new Map();
+  for(const g of state.goals.filter(g=>g.pot&&g.year>=YEAR).sort((a,b)=>a.year-b.year)) for(const x of potFrom(g)){
+    const u=used.get(x.h.id)||0, a=Math.min(x.amt,Math.max(0,(x.h.value||0)-u)); if(!(a>0)) continue; used.set(x.h.id,u+a);
+    if(!out.has(x.h.id)) out.set(x.h.id,[]); out.get(x.h.id).push({g:g.id,amt:a})}
+  return out;
+}
+const claimOf=(cl,id)=>(cl.get(id)||[]).reduce((s,x)=>s+x.amt,0);
+/* emergency money kept apart while pots are in use: the emergency holdings, safest first, up to what is needed */
+function efReserve(cl){
+  const out=new Map(); let E=null; try{E=emergency()}catch(e){} if(!E||!(E.need>0)) return out;
+  const ord=['cash','fd','debtmf']; let need=E.need;
+  for(const h of (E.items||[]).slice().sort((a,b)=>((ord.indexOf(a.cls)+1)||9)-((ord.indexOf(b.cls)+1)||9))){
+    if(need<=0) break; const a=Math.min(Math.max(0,(h.value||0)-claimOf(cl||new Map(),h.id)),need); if(a>0){out.set(h.id,a); need-=a}}
+  return out;
+}
+const potPri=g=>g.pot&&(g.pot.pri==='must'||g.pot.pri==='want')?g.pot.pri:g.kind==='education'?'must':'want';
+/* one row per goal still to come: the same sums as goalPlan(), which reads the pot when the goal has one */
+function potPlan(){
+  if(!state) return [];
+  return state.goals.filter(g=>g.year>=YEAR).sort((a,b)=>a.year-b.year).map(g=>{const p=goalPlan(g);
+    return {g,id:g.id,has:!!g.pot,set:p.set,fv:p.fv,cost:p.cost,mo:p.covered?0:p.sip,was:p.was,bk:p.bk,pri:potPri(g),latest:g.pot&&+g.pot.latest>0?+g.pot.latest:null,
+      from:p.hs.map(x=>({h:x.h.id,amt:x.part})),covered:p.covered}});
+}
+/* J5-A's rule. Goal by goal, nearest first; only money that already sits the way the goal needs (so nothing is sold): safe money
+   for a goal under 7 years, share funds and shares for one further off, safest first. Never emergency money, PF, NPS, jewellery,
+   property or money lent; at most half of any one holding in all. Returns a suggestion; it does not change saved data. */
+function suggestPots(){
+  if(!state) return [];
+  /* the kinds each bucket keeps (gBucket): under 3 years liquid, money market or FD; 3–7 years debt fund, conservative hybrid
+     or FD; 7 years or more index funds first, then other equity funds. Each pass gives each goal at most one more holding. */
+  const ef=efReserve(new Map()), ok=h=>h.value>0&&mixCounted(h)&&!isDep(member(h.owner)||{rel:'self'});
+  const left=new Map(state.holdings.filter(ok).map(h=>[h.id,Math.max(0,h.value/2-(ef.get(h.id)||0))]));
+  const eq=h=>mixOf(h).equity||0, idx=h=>/\bindex\b|nifty|sensex/i.test(h.name||'')?0:1;
+  const fits=(h,bk)=>bk==='far'?['eqmf','hybmf'].includes(h.cls)&&eq(h)>=.5:bk==='mid'?['fd','debtmf'].includes(h.cls)||(h.cls==='hybmf'&&eq(h)<=.4):['cash','fd','debtmf'].includes(h.cls);
+  const G=state.goals.filter(g=>g.year>YEAR&&g.today>0).sort((a,b)=>a.year-b.year).map(g=>{const y=g.year-YEAR, bk=gbOf(y*12); return {g,y,bk,need:goalCost(g),from:[]}});
+  const rate=(h,x)=>x.bk==='far'?classRet(h):Math.min(classRet(h),state.levers.returns.fd);
+  for(let pass=0;pass<3;pass++) for(const x of G){
+    if(x.need<=1) continue;
+    const h=state.holdings.filter(h=>left.get(h.id)>=1000&&fits(h,x.bk)&&!x.from.some(f=>f.h===h.id)).sort((a,b)=>(x.bk==='far'?idx(a)-idx(b)||eq(a)-eq(b):0)||b.value-a.value)[0]; if(!h) continue;
+    const k=Math.pow(1+rate(h,x)/100,x.y), a=Math.round(Math.min(left.get(h.id),x.need/k)); if(a<1000) continue;
+    x.from.push({h:h.id,amt:a}); left.set(h.id,left.get(h.id)-a); x.need-=a*k}
+  return G.map(x=>({g:x.g.id,from:x.from,pri:potPri(x.g),latest:null,why:x.from.length?(x.bk==='far'?'Share funds you already have, index funds first':'Safe money that is not emergency money'):(x.bk==='far'?'No share fund is free for it: paid month by month':'No safe money beyond your emergency money: paid month by month')}));
+}
+/* what retirement is worked out on: investments (not property) less goal pots, and, while pots are in use, less emergency money */
+function retirePool(){
+  if(!state) return {total:0,parts:[],pots:0,ef:0};
+  const PM=potMode(), cl=PM?potClaims():new Map(), ef=PM?efReserve(cl):new Map(), parts=[]; let pots=0,efs=0;
+  for(const h of state.holdings.filter(h=>h.cls!=='realestate'&&h.value>0)){const c=claimOf(cl,h.id), e=ef.get(h.id)||0, a=Math.max(0,h.value-c-e); pots+=c; efs+=e; if(a>0) parts.push({h,amt:a})}
+  return {total:parts.reduce((s,x)=>s+x.amt,0),parts,pots,ef:efs,pm:PM};
+}
+/* gaps and events: a month number from now (1 = next month) from 'YYYY-MM', 'YYYY-MM-DD' or a number of months */
+function simMonth(x){
+  if(typeof x==='number'&&isFinite(x)) return Math.max(1,Math.round(x));
+  const m=/^(\d{4})-(\d{1,2})/.exec(String(x||'')); if(!m) return 1;
+  return Math.max(1,(+m[1]-YEAR)*12+(+m[2]-1-NOW.getMonth()));
+}
+
+/* ---- 5. One share-in-shares figure, on long-term money (the Retirement and long-term pot of Our mix) */
+function mixNow(){
+  let P=null; try{P=mixPlan()}catch(e){} if(!P||!P.T) return null;
+  const r=P.ret; return {now:r.money?r.now:0,right:r.right,base:r.money,eq:r.eq,rightAmt:r.rightAmt,all:{now:P.now,right:P.right,base:P.T}};
+}
+
+/* ---- 6. Transactions and yearly return. state.txns: {h, d:'YYYY-MM-DD', kind:'buy'|'sip'|'sell'|'div'|'switch', units, amt, nav, src}.
+   amt is always positive; buy and sip put money in, sell and div take it out; a switch puts money in when units > 0. */
+const dayMs=d=>{if(d instanceof Date) return d.getTime(); if(typeof d==='number') return d; const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(String(d||'')); return m?new Date(+m[1],+m[2]-1,+m[3]).getTime():NaN};
+const isoOf=t=>{const d=new Date(t); return isFinite(d)?`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`:undefined};
+/* flows: [{d, amt}], money put in negative, money taken out and today's worth positive. Yearly rate (0.1 = 10%) or null. */
+function xirr(flows){
+  const F=(flows||[]).map(f=>({t:dayMs(f.d),a:+f.amt})).filter(f=>isFinite(f.t)&&isFinite(f.a)&&f.a!==0).sort((a,b)=>a.t-b.t);
+  if(F.length<2||!F.some(f=>f.a<0)||!F.some(f=>f.a>0)) return null;
+  const t0=F[0].t, Y=F.map(f=>(f.t-t0)/(365*864e5)), scale=Math.max(...F.map(f=>Math.abs(f.a)));
+  const npv=r=>{let s=0; for(let i=0;i<F.length;i++) s+=F[i].a/Math.pow(1+r,Y[i]); return s};
+  const dnpv=r=>{let s=0; for(let i=0;i<F.length;i++) s-=Y[i]*F[i].a/Math.pow(1+r,Y[i]+1); return s};
+  let r=.1;
+  for(let i=0;i<60;i++){const v=npv(r), d=dnpv(r); if(!isFinite(v)||!isFinite(d)||d===0) break; const n=r-v/d; if(!isFinite(n)||n<=-.99) break; if(Math.abs(n-r)<1e-10){if(Math.abs(npv(n))<scale*1e-6) return n; break} r=n}
+  let lo=-.99, hi=10, flo=npv(lo), fhi=npv(hi);
+  if(!isFinite(flo)){lo=-.9; flo=npv(lo)} if(!isFinite(flo)||!isFinite(fhi)||flo*fhi>0) return null;
+  for(let i=0;i<300;i++){const mid=(lo+hi)/2, f=npv(mid); if(Math.abs(f)<scale*1e-9||hi-lo<1e-12) return mid; if(f*flo<0){hi=mid}else{lo=mid; flo=f}}
+  return null;
+}
+/* the dated flows of one holding, for a share w of it: exact from transactions, else spread from its start month (approx) */
+function holdFlows(h,w=1){
+  const tx=(state.txns||[]).filter(t=>t&&t.h===h.id&&isFinite(dayMs(t.d))&&+t.amt>0);
+  if(tx.length){const f=tx.map(t=>({d:t.d,amt:(t.kind==='sell'||t.kind==='div'||(t.kind==='switch'&&+t.units<0)?1:-1)*t.amt*w})); return {flows:f,approx:false,put:-f.filter(x=>x.amt<0).reduce((s,x)=>s+x.amt,0)}}
+  const s=dayMs(h.since); if(!isFinite(s)||!(h.invested>0)) return null;
+  const d0=new Date(s), now=new Date(); if(d0>now) return null;
+  if(!(h.monthly>0)) return {flows:[{d:s,amt:-h.invested*w}],approx:true,put:h.invested*w};
+  const n=Math.max(1,(now.getFullYear()-d0.getFullYear())*12+now.getMonth()-d0.getMonth()+1), each=h.invested*w/n, f=[];
+  for(let i=0;i<n;i++){const t=new Date(d0.getFullYear(),d0.getMonth()+i,5).getTime(); f.push({d:Math.min(t,now.getTime()),amt:-each})}
+  return {flows:f,approx:true,put:h.invested*w};
+}
+/* scope: a holding id, a member id, or 'family'. rate is a yearly share (0.073 = 7.3%); approx when worked out from a start month. */
+function retOf(scope='family'){
+  if(!state) return null;
+  const one=state.holdings.find(h=>h.id===scope), who=!one&&scope!=='family'?member(scope):null;
+  const list=one?[[one,1]]:state.holdings.filter(h=>h.cls!=='realestate'||h.use!=='home').map(h=>[h,who?portion(h,scope):1]).filter(x=>x[1]>0);
+  const flows=[], missing=[]; let put=0, worth=0, approx=false, n=0, from=null;
+  for(const [h,w] of list){
+    const f=holdFlows(h,w); if(!f){if(h.value>0&&h.cls!=='cash') missing.push(h.id); continue}
+    flows.push(...f.flows,{d:Date.now(),amt:(h.value||0)*w}); put+=f.put; worth+=(h.value||0)*w; approx=approx||f.approx; n++;
+    const t0=Math.min(...f.flows.map(x=>dayMs(x.d))); if(from===null||t0<from) from=t0}
+  const rate=n?xirr(flows):null;
+  return {rate,approx,put,worth,gain:worth-put,from:from===null?null:isoOf(from),n,missing};
+}
+
+/* ---- 7. Source and date. h.src = {how:'typed'|'statement'|'prices', at:'YYYY-MM-DD', file}. h.asOf (kept by every save path
+   today) wins when it is newer, so the word stays right before every screen writes src. */
+const FRESH_HOW={typed:'typed',statement:'statement',prices:'prices of'};
+function fresh(h){
+  if(!h) return null;
+  const src=h.src&&typeof h.src==='object'?h.src:{}, a=dayMs(src.at), b=typeof h.asOf==='number'?h.asOf:NaN;
+  const t=isFinite(a)&&isFinite(b)?Math.max(a,b):isFinite(a)?a:b, how=src.how&&FRESH_HOW[src.how]?src.how:h.imp?'statement':'typed';
+  const lim=MARKET.has(h.cls)?45:200;
+  if(!isFinite(t)) return {word:'old',days:null,limit:lim,left:null,how,at:undefined,line:'no date yet'};
+  const today=new Date(), d0=new Date(t), days=Math.max(0,Math.round((new Date(today.getFullYear(),today.getMonth(),today.getDate())-new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()))/864e5));
+  const word=days>lim?'old':days>lim-Math.round(lim*.15)?'ageing':'fresh';
+  const when=d0.toLocaleDateString('en-IN',{day:'numeric',month:'short',...(d0.getFullYear()!==today.getFullYear()?{year:'numeric'}:{})});
+  return {word,days,limit:lim,left:Math.max(0,lim-days),how,at:isoOf(t),line:`${FRESH_HOW[how]} ${when}`};
+}
+
+/* ---- 8. Prices. state.prices = {asOf, nav:{code: value}}; h.code is the scheme code. Pure: returns the changes, saves nothing. */
+function applyPrices(map,asOf){
+  const nav=map&&typeof map==='object'?map:{}, changes=[], skipped=[];
+  for(const h of (state&&state.holdings)||[]){
+    if(!h.code) continue; const p=+nav[h.code]; if(!(p>0)){skipped.push({id:h.id,why:'not in the file'}); continue}
+    const u=+h.qty; if(!(u>0)){skipped.push({id:h.id,why:'units not known'}); continue}
+    const now=Math.round(u*p*100)/100; changes.push({id:h.id,name:h.name||'',code:h.code,units:u,nav:p,was:h.value||0,now,diff:now-(h.value||0)});
+  }
+  return {asOf:asOf||null,changes,skipped,total:changes.reduce((s,c)=>s+c.diff,0)};
+}
+
+/* ---- 9. India rules, dated (X1-A). Shipped values from the research notes (18 Dec 2026), as of FY 2026-27, to check with a CA.
+   status: 'in force' | 'approved' (not yet notified) | 'proposed' | 'to check'. Only 'in force' values are used. verified: checked
+   against the regulator's own paper (the NPS rows); every other row rests on tax publishers and the press. */
+const RULES=(()=>{const C='2026-12-18', r=(group,key,label,value,from,status,source,o={})=>({group,key,label,value,from,status,source,checked:status==='to check'?null:C,verified:false,...o});
+  return [
+  r('tax','tax.act','Tax law in force','Income-tax Act, 2025 (new section numbers)','2026-04-01','in force','AAP Tax Law, Taxmann'),
+  r('tax','tax.new.slabs','New-regime slabs (section 202, earlier 115BAC)',[[4e5,0],[8e5,5],[12e5,10],[16e5,15],[20e5,20],[24e5,25],[null,30]],'2025-04-01','in force','Business Today, 1 Feb 2026'),
+  r('tax','tax.new.rebate','New-regime rebate (section 156, earlier 87A)',{amt:60000,upto:12e5,notOnSpecialRates:true},'2025-04-01','in force','BasuNivesh'),
+  r('tax','tax.old.slabs','Old-regime slabs',{under60:[[25e4,0],[5e5,5],[10e5,20],[null,30]],nil60:3e5,nil80:5e5},null,'in force','Business Today'),
+  r('tax','tax.old.rebate','Old-regime rebate',null,null,'to check','not found in the research'),
+  r('tax','tax.stdded','Standard deduction (section 19, earlier 16)',{new:75000,old:50000},'2024-04-01','in force','BasuNivesh, Taxmann'),
+  r('tax','tax.surcharge','Surcharge on income above ₹50 L',[[5e6,10],[1e7,15],[2e7,25]],null,'in force','TaxGuru'),
+  r('tax','tax.cess','Health and education cess',null,null,'to check','not found in the research'),
+  r('ded','ded.123','Section 123 (earlier 80C): PF, PPF, life premium, home-loan principal',15e4,null,'in force','Taxmann'),
+  r('ded','ded.npsOwn','Your own NPS, extra (earlier 80CCD(1B))',50000,null,'in force','Taxmann · sources give section 124, 102 or 125'),
+  r('ded','ded.npsEmployer','Employer’s NPS share (earlier 80CCD(2)), % of salary',{new:14,old:10,govt:14},'2024-04-01','in force','Taxmann, BasuNivesh'),
+  r('ded','ded.126','Section 126 (earlier 80D): health premiums',{self:25000,self60:50000,parents:25000,parents60:50000},null,'in force','Taxmann · one source differs'),
+  r('ded','ded.homeInt','Section 22 (earlier 24(b)): home-loan interest, home you live in, per person who pays',2e5,null,'in force','BasuNivesh'),
+  r('ded','ded.savingsInt','Section 153 (earlier 80TTA / 80TTB): savings interest',{under60:10000,senior:null},null,'to check','Taxmann and BasuNivesh disagree on the senior limit'),
+  r('ded','ded.hraCities','Rent allowance: 50% of basic pay in Bengaluru, Hyderabad, Pune and Ahmedabad too',50,'2026-04-01','proposed','One blog; awaits notification'),
+  r('gains','ltcg.rate','Shares and equity funds held over 12 months (section 198, earlier 112A): rate',12.5,'2024-07-23','in force','A fund house’s tax reckoner 2026-27; Business Standard'),
+  r('gains','ltcg.limit','Shares and equity funds held over 12 months: gains free of tax each year, for each person',125000,'2024-07-23','in force','A fund house’s tax reckoner 2026-27; Business Standard'),
+  r('gains','stcg.rate','Shares and equity funds held 12 months or less (section 196, earlier 111A)',20,'2024-07-23','in force','A fund house’s tax reckoner 2026-27; Business Standard'),
+  r('gains','debt.slab','Debt funds put in on or after 1 Apr 2023 (section 76, earlier 50AA): taxed at your slab rate',true,'2023-04-01','in force','Outlook Money'),
+  r('gains','gold.gains','Gold ETF, gold funds, jewellery',{ltRate:12.5,ltMonthsListed:12,ltMonthsOther:24,st:'slab'},'2024-07-23','in force','Business Today, 26 Jun 2026'),
+  r('gains','sgb.tax','Sovereign Gold Bonds','Tax-free at maturity only for those who took them at issue and held to maturity; others 12.5%','2026-04-01','in force','Taxmann, Outlook Money'),
+  r('gains','grandfather.2018','Units from before 1 Feb 2018 (the 31 Jan 2018 price rule)',null,null,'to check','not in the research'),
+  r('small','ppf.rate','PPF rate',7.1,'2026-10-01','in force','Business Today, 30 Sep 2026 (relays the notice)',{till:'2026-12-31'}),
+  r('small','ssy.rate','Sukanya Samriddhi rate',8.2,'2026-10-01','in force','Business Today, 30 Sep 2026',{till:'2026-12-31'}),
+  r('small','scss.rate','Senior Citizens’ Savings Scheme rate (fixed when opened, paid quarterly)',8.2,'2026-10-01','in force','Business Today, 30 Sep 2026',{till:'2026-12-31'}),
+  r('small','nsc.rate','NSC rate (5 years, fixed when opened)',7.7,'2026-10-01','in force','Business Today, 30 Sep 2026',{till:'2026-12-31'}),
+  r('small','kvp.rate','Kisan Vikas Patra rate (doubles in 115 months)',7.5,'2026-10-01','in force','Business Today, 30 Sep 2026',{till:'2026-12-31'}),
+  r('small','pomis.rate','Post Office Monthly Income rate (paid monthly)',7.4,'2026-10-01','in force','Business Today, 30 Sep 2026',{till:'2026-12-31'}),
+  r('pf','pf.rate','PF interest (FY 2025-26; FY 2026-27 not declared yet)',8.25,'2025-04-01','in force','Business Today'),
+  r('pf','pf.taxInt','Tax on PF interest: your own yearly money above this limit',{limit:25e4,noEmployer:5e5},'2021-04-01','in force','ClearTax, Dezerv · start date to check'),
+  r('pf','pf.wageCeil','PF wage ceiling, a month (EPF Scheme, 2026)',25000,'2026-09-17','in force','Business Today, Deccan Herald'),
+  r('pf','pf.partial','Taking some PF out early: three reasons allowed; 12 months’ service; keep this % of the balance',{keep:25,serviceMonths:12},'2025-10-01','in force','Business Standard'),
+  r('pf','pf.partial.new','Taking some PF out early, the new version: keep this % of the balance; final payout 2 months after leaving',{keep:10,finalMonths:2},'2026-11-19','approved','Business Today, 19 Nov 2026'),
+  r('nps','nps.exit60','NPS at 60 (private, all-citizen, or after 15 years): % as a lump sum, % into a pension',{lump:80,annuity:20,stayTill:85},'2025-12-19','in force','PFRDA press release, 19 Dec 2025',{verified:true}),
+  r('nps','nps.small','NPS small pots at 60: all as lump sum up to the first; up to ₹6 L lump sum up to the second',{allLump:8e5,tier:12e5,lumpMax:6e5},'2025-12-19','in force','PFRDA press release, 19 Dec 2025',{verified:true}),
+  r('nps','nps.govt','NPS, government employees: % lump sum, % pension',{lump:60,annuity:40},'2025-12-19','in force','PFRDA press release, 19 Dec 2025',{verified:true}),
+  r('nps','nps.early','NPS, leaving before 60: % lump sum, % pension; all as lump sum up to',{lump:20,annuity:80,allLumpUpto:5e5},'2025-12-19','in force','PFRDA press release, 19 Dec 2025',{verified:true}),
+  r('nom','nom.bank','Bank deposits and lockers: nominees',4,'2025-11-01','in force','Ministry of Finance, via summaries'),
+  r('nom','nom.demat.single','Demat and fund accounts: new single-holder accounts must name a nominee or opt out in writing',true,'2026-09-01','in force','SEBI circular, 29 May 2026 (title read)'),
+  r('nom','nom.demat.count','Demat and fund accounts: how many nominees',null,'2026-09-01','to check','SEBI paper says 4; a broker’s news page says 3')];
+})();
+/* the value in force on a date (default today): the family's own value first (state.rules[key] = {value, from} or a list of them) */
+function rule(key,date){
+  const t=date?dayMs(date):Date.now(), on=x=>!x.from||dayMs(x.from)<=t;
+  const own=state&&state.rules&&state.rules[key], mine=(Array.isArray(own)?own:own?[own]:[]).filter(x=>x&&x.value!=null&&on(x)).sort((a,b)=>(dayMs(b.from)||0)-(dayMs(a.from)||0));
+  if(mine.length) return mine[0].value;
+  const rows=RULES.filter(x=>x.key===key&&x.status==='in force'&&x.value!=null&&on(x)&&(!x.till||dayMs(x.till)>=t)).sort((a,b)=>(dayMs(b.from)||0)-(dayMs(a.from)||0));
+  return rows.length?rows[0].value:(RULES.find(x=>x.key===key&&x.status==='in force'&&x.till&&x.value!=null&&on(x))||{}).value;
+}
+
+/* ---- 10. Saved reviews: state.reviews = [{at, snap}]. snapNow() reads the figures; it saves nothing. */
+function snapNow(){
+  if(!state) return null; const s={at:isoOf(Date.now())};
+  try{s.net=totals().net}catch(e){}
+  try{s.checks=mbCells().map(c=>({n:c.n,k:c.k,t:String(c.t||'').replace(/<[^>]+>/g,''),word:c.word,st:c.st}))}catch(e){s.checks=[]}
+  try{s.goals=potPlan().map(p=>({id:p.id,name:p.g.name||'',set:Math.round(p.set),mo:Math.round(p.mo)}))}catch(e){s.goals=[]}
+  try{const m=mixNow(); s.mix=m?{now:m.now,right:m.right,base:m.base}:null}catch(e){s.mix=null}
+  try{const n=needs(); s.ret=n?{likely:Math.round(n.proj),need:Math.round(n.corpus)}:null}catch(e){}
+  try{s.todo=obFinish().items.filter(i=>!i.ok&&!i.opt).map(i=>String(i.t||'').replace(/<[^>]+>/g,''))}catch(e){s.todo=[]}
+  return s;
+}
+
+/* ---- 11. Scenarios: state.scenarios = [{id, name, patch}]. withScenario(patch, fn) runs fn on a patched copy, then puts the
+   family's own figures back. Never saves. fn must not be async. Patch: plain values replace; objects merge; a list of items
+   with ids takes {id: {changes}} (null removes the item); gaps and events go to simulate() for every figure worked out. */
+function patchInto(t,p){
+  for(const k of Object.keys(p||{})){const v=p[k];
+    if(k==='gaps'||k==='events'){t._sim=Object.assign({},t._sim,{[k]:v}); continue}
+    if(Array.isArray(t[k])&&v&&typeof v==='object'&&!Array.isArray(v)){for(const id of Object.keys(v)){const x=t[k].find(e=>e&&e.id===id); if(!x) continue; if(v[id]===null) t[k]=t[k].filter(e=>e!==x); else if(typeof v[id]==='object') patchInto(x,v[id])}}
+    else if(v&&typeof v==='object'&&!Array.isArray(v)&&t[k]&&typeof t[k]==='object'&&!Array.isArray(t[k])) patchInto(t[k],v);
+    else t[k]=v}
+  return t;
+}
+function withScenario(patch,fn){
+  if(!state||locked) return undefined;
+  const keep=state, s0=save; let c; try{c=structuredClone(state)}catch(e){c=JSON.parse(JSON.stringify(state))}
+  if(typeof patch==='function') patch(c); else if(patch) patchInto(c,patch);
+  state=c; save=function(){};
+  try{return fn(c)}finally{state=keep; save=s0}
+}
+/* the 300-run market test is the slowest sum: keep the last answers, keyed by everything it reads */
+function hashTxt(s){let a=0x811c9dc5, b=0x01000193^s.length; for(let i=0;i<s.length;i++){const c=s.charCodeAt(i); a=Math.imul(a^c,16777619); b=Math.imul(b^c,0x5bd1e995)^(b>>>15)} return (a>>>0).toString(36)+(b>>>0).toString(36)+s.length}
+{const mc0=monteCarlo, cache=new Map();
+  monteCarlo=function(o={}){
+    if(!state||Object.values(o||{}).some(v=>typeof v==='function')) return mc0.call(this,o);
+    let k; try{const S=state; k=hashTxt(JSON.stringify([o,S.members,S.holdings,S.loans,S.goals,S.expenses,S.incomes,S.policies.map(p=>[p.premium,p.type,p.owner,p.cover]),S.levers,S._sim||null,S.efMonths,S.efOpt,S.city,S.assume||null,YEAR,NOW.getMonth()]))}catch(e){return mc0.call(this,o)}
+    if(cache.has(k)) return cache.get(k);
+    const r=mc0.call(this,o); cache.set(k,r); if(cache.size>24) cache.delete(cache.keys().next().value); return r}}
+
+/* ---- 13. Ownership. h.owners = [{id, share}] (shares add up to 1; '' is the part not given to anyone) is read from the
+   existing owner and split fields, so portion() and every screen keep working; setOwners() writes those same fields. */
+function ownersOf(x){
+  if(!x) return []; const own=member(x.owner); if(own) return [{id:x.owner,share:1}];
+  const out=[]; let t=0; if(x.split) for(const [k,v] of Object.entries(x.split)) if(member(k)&&v>0){const s=Math.min(100,v)/100; out.push({id:k,share:s}); t+=s}
+  if(t<.9999) out.push({id:'',share:Math.max(0,1-t)}); return out;
+}
+function setOwners(x,list){
+  const L=(list||[]).filter(o=>o&&member(o.id)&&o.share>0);
+  if(L.length===1&&L[0].share>=.9999){x.owner=L[0].id; delete x.split}
+  else{x.owner=''; if(L.length) x.split=Object.fromEntries(L.map(o=>[o.id,Math.round(Math.min(1,o.share)*1000)/10])); else delete x.split}
+  if(x.first&&!member(x.first)) delete x.first; return x;
+}
+const firstHolder=x=>x&&member(x.first)?x.first:(ownersOf(x).find(o=>o.id)||{}).id||'';
+
+/* ---- 15. Ask Roots never names a fund, share, insurer or company (H5). A check on this Mac before an answer shows: a name the
+   family did not type means the model's words are replaced by a calm answer built from the app's own figures. */
+const ASK_NAMES=['hdfc','icici','sbi','axis','kotak','nippon','aditya birla','birla sun life','uti','dsp','mirae','parag parikh','ppfas','quant mutual','quant small','motilal oswal','tata','franklin templeton','invesco','edelweiss','bandhan','canara robeco','hsbc','sundaram','baroda bnp','mahindra manulife','whiteoak','samco','navi','lic','max life','bajaj','star health','niva bupa','care health','hdfc ergo','new india assurance','reliance nippon','reliance general','reliance industries','adani','infosys','tcs','wipro','itc','zerodha','groww','paytm','kuvera','upstox','angel one','policybazaar','acko','go digit','tata aia','sbi life','icici prudential','icici lombard','manipal cigna','aegon','pnb metlife','bharti axa','future generali','shriram','cholamandalam','royal sundaram','iffco tokio','oriental insurance','united india','national insurance','yes bank','idfc','indusind','federal bank','pnb','punjab national','bank of baroda','union bank','canara bank','au small finance','ujjivan','airtel','maruti','larsen','l&t','hindustan unilever','bharti','asian paints','sun pharma','nestle','titan','ongc','ntpc','power grid','coal india','jio','vanguard','blackrock','fidelity'];
+const ASK_NAME_RE=new RegExp('(^|[^a-z0-9])('+ASK_NAMES.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s+')).join('|')+')(?![a-z0-9])','gi');
+const ASK_KIND=new Set('index equity debt liquid hybrid flexi large mid small multi cap balanced advantage money market overnight gilt elss tax saver arbitrage banking psu corporate bond conservative aggressive dynamic ultra short low duration credit risk gold silver etf international sectoral thematic value contra focused dividend yield nifty sensex direct regular growth idcw children’s childrens retirement solution oriented fof mutual pension term super top-up topup critical illness accident personal group senior citizens citizens’ savings scheme post office recurring fixed deposit life general medical health family floater home loan housing car education emergency provident public national employees employees’ voluntary sukanya samriddhi government reserve long new old your our the a an this that any one in of for and or with best top good kind same separate fee-only sebi registered planner open'.split(' '));
+const ASK_SHAPE=/((?:[A-Z][A-Za-z0-9&.'’-]*\s+){1,5})(Mutual Fund|Fund|AMC|Asset Management|Life Insurance|General Insurance|Health Insurance|Insurance|Assurance|Life|Bank|Securities|Ltd\.?|Limited|Industries|Motors|Corporation)(?![A-Za-z])/g;
+function askOwn(){
+  if(!state) return '';
+  const t=[]; for(const h of state.holdings) t.push(h.name,h.inst); for(const p of state.policies) t.push(p.name,p.inst); for(const l of state.loans) t.push(l.name,l.inst);
+  for(const x of [...state.members,...state.goals,...(state.incomes||[]),...(state.expenses||[])]) t.push(x.name,x.account);
+  return t.filter(x=>typeof x==='string'&&x.trim()).join(' | ').toLowerCase().replace(/\s+/g,' ');
+}
+/* the names in a text that the family did not type: [] when none */
+function askNamed(text,own){
+  const s=String(text||''), O=own!=null?String(own).toLowerCase():askOwn(), hits=[], seen=new Set(), push=x=>{const k=x.toLowerCase().replace(/\s+/g,' ').trim(); if(!seen.has(k)&&!O.includes(k)){seen.add(k); hits.push(x.trim())}};
+  for(const m of s.matchAll(ASK_NAME_RE)) push(m[2]);
+  for(const m of s.matchAll(ASK_SHAPE)){const ws=m[1].trim().split(/\s+/).map(w=>w.toLowerCase().replace(/[.,:;'’"()]+$/,'')); const lead=ws.findIndex(w=>!ASK_KIND.has(w)); if(lead<0) continue;
+    const words=m[1].trim().split(/\s+/).slice(lead).join(' '); push(words+' '+m[2])}
+  return hits;
+}
+/* the H5-A card, as an answer: the kind that fits, the family's own figures, the tests, a way forward */
+function askCalm(q){
+  q=String(q||''); const ql=q.toLowerCase(), L=[], why='Why no names: choosing a named fund, share or insurer for your family is personal advice, which only someone registered with SEBI may give. Roots earns nothing from any fund and names none.';
+  if(/insur|term plan|health (plan|cover|policy)|claim|premium|policy|\bcover\b/.test(ql)){
+    let p=null; try{p=protection()}catch(e){}
+    L.push('Roots does not name insurers, but here is what fits your family.');
+    if(/term|life/.test(ql)||!/health|medical|hospital/.test(ql)){const x=p&&p.life.find(r=>r.earning&&r.need>r.have); L.push(`- Life cover: a pure term plan, nothing with savings in it.${x?` ${x.m.name} needs about ${fmt(x.need)} and has ${fmt(x.have)}.`:''}`)}
+    if(/health|medical|hospital|mother|father|parent/.test(ql)||!/term|life/.test(ql)) L.push(`- Medical cover: a family floater${p&&p.medFam?` of about ${fmt(p.medFam)}`:''}, and a policy of their own for parents${p&&p.medPar?` (about ${fmt(p.medPar)})`:''}.`);
+    L.push('- Compare policies yourself on the points in Insurance: what is not covered, waiting periods, room-rent limits, co-pay and how claims are paid.');
+    L.push(why,'GO: insurance | Open Insurance','NEXT: How much life cover do we need? | What should a health policy cover?');
+    return L.join('\n');
+  }
+  if(/\bshares?\b|\bstocks?\b|compan(y|ies)|equity share/.test(ql)&&!/fund/.test(ql)){
+    const m=mixNow(); L.push('Roots does not name shares, but here is what fits your family.');
+    if(m) L.push(`- Your long-term money has ${Math.round(m.now*100)}% in shares; about ${Math.round(m.right*100)}% suits your family.`);
+    L.push('- A broad index fund, Direct plan, holds the largest companies for you at a low yearly cost.','- To have shares chosen with you, a fee-only planner registered with SEBI can do it.');
+    L.push(why,'GO: mix | Open Our mix','NEXT: Are we too high in shares? | What is an index fund?');
+    return L.join('\n');
+  }
+  if(/\bbank\b|fd rate|deposit/.test(ql)&&!/fund/.test(ql)){
+    L.push('Roots does not name banks, but here is what fits your family.','- FD rates change often: compare the rates on a few banks’ own pages yourself.','- Keep up to ₹5 L per person in one bank: deposit insurance covers that much if a bank fails.','- Money you may need within days fits a liquid fund or an FD you can break early.');
+    L.push(why,'GO: investments | Open Investments','NEXT: How much emergency money do we need? | FD or liquid fund?');
+    return L.join('\n');
+  }
+  let P=[]; try{P=potPlan().filter(p=>p.mo>0||p.set>0)}catch(e){}
+  const pick=P.find(p=>(/educat|college|study|school|padhai|fees/.test(ql)&&p.g.kind==='education')||(/marri|wedding|shaadi/.test(ql)&&p.g.kind==='marriage')||(p.g.name&&ql.includes(String(p.g.name).toLowerCase())))||P.find(p=>p.bk==='far')||P[0];
+  if(pick){const g=pick.g, y=g.year-YEAR;
+    L.push(`Roots does not name funds, but here is what fits your ${fmt(pick.mo)} a month for ${g.name||'this goal'}.`);
+    L.push(y>=SOON?`- ${g.year} is ${yrsTxt(y)} away, so the kind that fits is an index fund, Direct plan, Growth option, on a broad index (Nifty 50 or Sensex).${y>9?` From ${g.year-9}, move a part each year to safer kinds.`:''}`
+      :y>=3?`- ${g.year} is ${yrsTxt(y)} away, so the kinds that fit are a banking & PSU debt fund or a conservative hybrid fund, Direct plan, or an FD.`
+      :`- ${g.year} is near, so keep it safe: a liquid fund, a money market fund or an FD.`);
+    const ix=state.holdings.filter(h=>h.cls==='eqmf'&&/index/i.test(h.name||'')&&h.monthly>0).reduce((s,h)=>s+h.monthly,0);
+    if(ix&&y>=SOON) L.push(`- Like your ${fmt(ix)} a month of index fund SIPs, kept apart for this goal.`);
+  } else L.push('Roots does not name funds, but it can tell you the kind that fits each goal.','- For money needed in 7 years or more: an index fund, Direct plan, Growth option, on a broad index.','- For money needed sooner: a debt fund or an FD.');
+  L.push('- Compare funds yourself with the five tests: Direct plan, broad index, low yearly cost, small tracking difference, a large fund.','- For a named fund: a fee-only planner registered with SEBI.');
+  L.push(why,'GO: goals | Open Goals','NEXT: What is tracking difference? | Can we afford all our goals?');
+  return L.join('\n');
+}
+/* the check, on an answer as it arrives: once a name shows up, the rest of the model's words are kept away from the screen */
+function askGuard(a,q){if(!a||a.blocked) return; const hit=askNamed(a.text); if(hit.length){a.raw=a.text; a.blocked=hit; a.text=askCalm(q)}}
+/* when the question asks for a name and the model's answer (which names none) gives no kind of product or no way forward, the calm
+   answer is shown instead: the family always gets the kind that fits, their own figures and a next step */
+const askWantsName=q=>/\b(which|top|best|name|naam|pick|choose|suggest|recommend|kaunsa|konsa|json|cheapest|highest|fastest)\b/i.test(q)&&/fund|scheme|share|stock|compan|insur|bank|amc|policy|plan\b|\bsip\b|\bfd\b/i.test(q);
+const askHasKind=t=>{const x=askSplit(t); return /index fund|debt fund|liquid fund|money market|equity fund|hybrid fund|\bfd\b|fixed deposit|term plan|floater|health (cover|insurance|policy)|medical cover|life cover/i.test(x.text)&&(/sebi|planner|\bca\b|chartered|compare|five tests|what to look for/i.test(x.text)||x.acts.some(k=>k.kind==='go'))}; /* the answer itself, not its follow-up questions */
+function askGuardDone(a,q){if(!a||a.blocked||a.stopped||!a.text) return; askGuard(a,q); if(!a.blocked&&askWantsName(q)&&!askHasKind(a.text)){a.raw=a.text; a.blocked=['no kind']; a.text=askCalm(q)}}
+/* p3-w0 js end */
+
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'&&hasData()?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */

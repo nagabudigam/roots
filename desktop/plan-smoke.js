@@ -1,0 +1,152 @@
+/* Checks the plan's shared figures (build plan 3, Wave 0 and later waves) on the sample family, with throwaway data.
+   Prints PASS/FAIL per check and exits 1 on any failure. Run: npm run plan-smoke */
+const { app, BrowserWindow } = require('electron');
+const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'roots-plan-'));
+app.setPath('userData', tmp);
+require('./main.js');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+app.whenReady().then(async () => {
+  await sleep(300);
+  const win = BrowserWindow.getAllWindows()[0], wc = win.webContents, errors = [];
+  win.setSize(1440, 900);
+  wc.on('console-message', e => { if (e.level === 'error' || e.level === 3) errors.push(e.message) });
+  if (wc.isLoading()) await new Promise(r => wc.once('did-finish-load', r));
+  await sleep(800);
+  const js = c => wc.executeJavaScript(`(async()=>{${c}})()`, true);
+  let fails = 0, n = 0;
+  const check = async (name, code) => {
+    n++; let r;
+    try { r = JSON.parse(await js(code)) } catch (e) { r = { ok: false, why: 'threw: ' + e.message } }
+    if (!r.ok) fails++;
+    console.log(`${r.ok ? 'PASS' : 'FAIL'} ${name}${r.why ? ' · ' + r.why : ''}`);
+  };
+  const S = `state=sample(); tab='dash'; render();`;
+  const sane = `const bad=v=>typeof v==='number'&&!isFinite(v), walk=(x,d=0)=>{if(d>6||x==null) return false; if(bad(x)) return true; if(typeof x==='object') return Object.values(x).some(v=>walk(v,d+1)); return false};`;
+
+  /* Old saved data: sample() as it was before Wave 0 (Spouse's employer PF, none of the new fields) hydrates to the same answers.
+     The figures were taken from the app before any Wave 0 change. */
+  await check('old saved data gives the same retirement, goals and growth figures', `
+    const o=sample(); o.holdings[6].cls='epf'; o.holdings[6].name='Employer PF'; for(const k of ['txns','prices','rules','reviews','scenarios','policy','p3V']) delete o[k];
+    for(const h of o.holdings) delete h.src;
+    state=hydrate(JSON.parse(JSON.stringify(o)));
+    const n=needs(), mo=state.goals.map(goalPlan).reduce((s,p)=>s+p.sip,0), nom=simulate({}).nom.at(-1), mc=monteCarlo({months:(n.yrs+n.span)*12,skipRE:true}).lasted;
+    const want={proj:266762489.09646335,corpus:117362303.15497154,mo:51840.29566380791,nom:351721513.4908587,mc:0.9766666666666667};
+    const got={proj:n.proj,corpus:n.corpus,mo,nom,mc}, off=Object.keys(want).filter(k=>Math.abs(got[k]-want[k])>1e-6*Math.max(1,want[k]));
+    return JSON.stringify({ok:!off.length,why:off.length?'differs: '+off.map(k=>k+' '+got[k]+' vs '+want[k]).join(', '):'likely '+fmt(n.proj)+', aim '+fmt(n.corpus)})`);
+  await check('old saved data: holdings get a source and date, accident policies keep their kind', `
+    const o=sample(); for(const k of ['p3V']) delete o[k]; for(const h of o.holdings) delete h.src; state=hydrate(JSON.parse(JSON.stringify(o)));
+    const ok=state.holdings.every(h=>h.src&&h.src.how==='typed'&&/^\\d{4}-\\d\\d-\\d\\d$/.test(h.src.at))&&state.policies.some(p=>p.type==='accident')&&state.p3V===1;
+    return JSON.stringify({ok,why:state.holdings[0].src.how+' '+state.holdings[0].src.at})`);
+  await check('the same as passing no gaps and no events: an empty list changes nothing', `${S}
+    const a=simulate({months:400,skipRE:true}), b=simulate({months:400,skipRE:true,gaps:[],events:[]});
+    return JSON.stringify({ok:a.nom.every((v,i)=>v===b.nom[i])&&a.out===b.out})`);
+
+  /* 1. assumptions */
+  await check('assumptions(): one list, medical price rise 10%, fall 30%, one company 10%, bands 5, NPS pension 6%', `${S}${sane}
+    const A=assumptions(), v=k=>(A.find(x=>x.key===k)||{}).value;
+    const ok=A.length>20&&v('med')===10&&v('fall')===30&&v('oneCo')===10&&v('band')===5&&v('npsPension')===6&&v('inflation')===6&&A.every(x=>x.label&&Array.isArray(x.usedIn))&&!walk(A);
+    return JSON.stringify({ok,why:A.length+' assumptions'})`);
+  await check('Insurance note reads the medical price rise from the one assumption', `${S}
+    const t=healthChecks().map(x=>x.note).join(' '); return JSON.stringify({ok:t.includes('rise about 10% a year')&&!t.includes('about 12% a year')})`);
+
+  /* 2–3. pots and the one retirement engine */
+  await check('suggestPots(): J5-A split (education ₹9 L of index funds, marriage ₹3.5 L of Spouse’s funds, car nothing), not saved', `${S}
+    const sp=suggestPots(), nm=id=>state.goals.find(g=>g.id===id).name, hn=id=>state.holdings.find(h=>h.id===id).name, txt=sp.map(x=>nm(x.g)+': '+(x.from.map(f=>hn(f.h)+' '+fmt(f.amt)).join(', ')||'nothing')).join(' · ');
+    const by=k=>sp.find(x=>state.goals.find(g=>g.id===x.g).kind===k)||{from:[]}, car=sp.find(x=>nm(x.g)==='Car upgrade');
+    const ok=by('education').from.length===1&&by('education').from[0].amt===9e5&&by('marriage').from[0].amt===3.5e5&&car.from.length===0&&state.goals.every(g=>!g.pot)
+      &&by('education').pri==='must'&&car.pri==='want';
+    return JSON.stringify({ok,why:txt})`);
+  await check('with J5-A pots: goals need ₹43,396 a month, retirement rises, pool is ₹39.5 L + gold and money lent, state untouched', `${S}${sane}
+    const before=JSON.stringify(state), n0=needs(), sp=suggestPots();
+    const r=withScenario(s=>{for(const x of sp){const g=s.goals.find(g=>g.id===x.g); g.pot={from:x.from,pri:x.pri,latest:null}}},()=>{const n=needs(), P=potPlan(); return {proj:n.proj,corpus:n.corpus,mo:P.reduce((s,p)=>s+p.mo,0),set:P.reduce((s,p)=>s+p.set,0),pool:retirePool(),ef:emergency().have,lasted:monteCarlo({months:(n.yrs+n.span)*12,skipRE:true}).lasted,P}});
+    const ok=Math.round(r.mo)===43396&&r.set===12.5e5&&r.proj>n0.proj&&Math.abs(r.corpus-n0.corpus)<1&&r.pool.total===39.5e5+8e5+2e5&&r.ef===8e5&&JSON.stringify(state)===before&&!walk(r);
+    return JSON.stringify({ok,why:'likely '+fmt(n0.proj)+' → '+fmt(r.proj)+', aim '+fmt(r.corpus)+', goals '+fmt(r.mo)+' a month, market test '+Math.round(r.lasted*300)+' of 300'})`);
+  await check('potPlan(): the same as goalPlan() when no goal has a pot', `${S}
+    const P=potPlan(), G=state.goals.map(goalPlan); return JSON.stringify({ok:P.length===3&&P.every(p=>{const g=G.find(x=>x.g.id===p.id); return Math.abs(g.sip-p.mo)<1e-9&&g.set===p.set&&!p.has})})`);
+  await check('a goal paid from its pot is not paid again from the emergency money', `${S}
+    const fd=state.holdings.find(h=>h.cls==='fd'); const have=withScenario(s=>{s.goals[0].pot={from:[{h:fd.id,amt:5e5}],pri:'want',latest:null}},()=>emergency().have);
+    return JSON.stringify({ok:have===3e5,why:'emergency money '+fmt(have)})`);
+
+  /* 4. gaps and events */
+  await check('a 2-year break for Spouse lowers retirement; a one-off ₹3 L in next year raises it', `${S}
+    const n0=needs().proj, sp=state.members.find(m=>m.rel==='spouse').id;
+    const g=withScenario({gaps:[{who:sp,from:1,months:24,pay:0}]},()=>needs().proj), e=withScenario({events:[{year:YEAR+1,amt:3e5}]},()=>needs().proj), c=withScenario({events:[{year:YEAR+9,amt:-6e5,real:true}]},()=>needs().proj);
+    const short=simulate({months:3,skipRE:true,gaps:[{who:sp,from:1,months:24,pay:0}]});
+    return JSON.stringify({ok:g<n0&&e>n0&&c<n0&&short.taken[1]>0,why:'today '+fmt(n0)+', break '+fmt(g)+', +₹3 L '+fmt(e)+', a ₹6 L repair '+fmt(c)+'; first month short '+fmt(short.taken[1])})`);
+
+  /* 5. one share-in-shares figure */
+  await check('mixNow() is what Our mix shows for long-term money, and Review says the same', `${S}
+    const X=mixNow(); tab='data'; sub.data='mix'; render(); await new Promise(r=>setTimeout(r,200));
+    const row=[...document.querySelectorAll('.mx7-r')].find(r=>/Retirement and long-term money/.test(r.textContent)), pc=row?[...row.querySelectorAll('.mx7-pc')].map(c=>parseInt(c.textContent)):[];
+    const rv=revItems().find(x=>x.k==='mix').x, want=[Math.round(X.right*100),Math.round(X.now*100)];
+    const ok=pc[0]===want[0]&&pc[1]===want[1]&&rv.includes(want[0]+'% in shares')&&rv.includes('have '+want[1]+'%')&&X.base===52e5;
+    return JSON.stringify({ok,why:'right '+want[0]+'%, now '+want[1]+'% of '+fmt(X.base)+' · Our mix '+pc.join('/')+' · Review: '+rv.replace(/<[^>]+>/g,'').slice(0,90)})`);
+
+  /* 6. transactions and yearly return */
+  await check('xirr(): 10% a year on a known series, and null when it cannot work', `${S}
+    const a=xirr([{d:'2021-01-01',amt:-100},{d:'2022-01-01',amt:110}]);
+    const m=[]; for(let i=0;i<36;i++) m.push({d:new Date(2020,i,1).getTime(),amt:-1000}); let fv=0; for(let i=0;i<36;i++) fv+=1000*Math.pow(1.1,(new Date(2023,0,1)-new Date(2020,i,1))/(365*864e5)); m.push({d:new Date(2023,0,1).getTime(),amt:fv});
+    const b=xirr(m), c=xirr([{d:'2021-01-01',amt:-100}]), d=xirr([{d:'2021-01-01',amt:-100},{d:'2022-01-01',amt:-10}]);
+    return JSON.stringify({ok:Math.abs(a-.1)<1e-4&&Math.abs(b-.1)<1e-4&&c===null&&d===null,why:(a*100).toFixed(3)+'%, monthly '+(b*100).toFixed(3)+'%'})`);
+  await check('retOf(): family ≈5.7% (T2), index funds ≈7.3%, approx without transactions; exact with them', `${S}
+    const f=retOf('family'), ix=state.holdings.find(h=>h.name==='Index fund SIPs'), i=retOf(ix.id), you=retOf(state.members[0].id);
+    state.txns=[{h:ix.id,d:'2021-01-01',kind:'buy',amt:1e5},{h:ix.id,d:'2022-01-01',kind:'sell',amt:5e4}]; const ex=retOf(ix.id); state.txns=[];
+    const ok=Math.abs(f.rate-.057)<.002&&Math.abs(i.rate-.073)<.002&&f.approx&&i.approx&&you.rate>0&&!ex.approx&&ex.rate>0;
+    return JSON.stringify({ok,why:'family '+(f.rate*100).toFixed(1)+'%, index '+(i.rate*100).toFixed(1)+'%, You '+(you.rate*100).toFixed(1)+'%, with transactions '+(ex.rate*100).toFixed(1)+'%'})`);
+
+  /* 7–8. source and date, prices */
+  await check('fresh(): 10-day-old figures are fresh, 70-day-old shares are old, a 187-day-old PF is ageing', `${S}
+    const h=state.holdings, w=x=>fresh(x).word, pf=Object.assign({},h[0],{asOf:Date.now()-187*864e5,src:{how:'typed'}});
+    const ok=w(h[1])==='fresh'&&w(h[2])==='old'&&fresh(h[2]).days===70&&w(pf)==='ageing'&&/^typed \\d/.test(fresh(h[1]).line);
+    return JSON.stringify({ok,why:fresh(h[2]).line+', '+fresh(pf).word})`);
+  await check('applyPrices(): pure, revalues by units × price', `${S}
+    const h=state.holdings[1]; h.code='123456'; h.qty=1000; const before=h.value, r=applyPrices({'123456':1900},'2026-12-17');
+    return JSON.stringify({ok:r.changes.length===1&&r.changes[0].now===19e5&&r.changes[0].diff===1e5&&h.value===before})`);
+
+  /* 9. rules */
+  await check('rule(): shipped values, dated; unverified and not-in-force rows give nothing', `${S}
+    const ok=rule('ltcg.limit')===125000&&rule('ltcg.rate')===12.5&&rule('ltcg.limit','2024-01-01')===undefined&&rule('pf.partial.new')===undefined&&rule('tax.cess')===undefined&&RULES.filter(r=>r.verified).length===4&&RULES.filter(r=>r.status==='to check').length===5;
+    state.rules={'ltcg.limit':{value:150000,from:'2027-04-01'}}; const own=[rule('ltcg.limit','2027-05-01'),rule('ltcg.limit','2026-12-18')]; state.rules={};
+    return JSON.stringify({ok:ok&&own[0]===150000&&own[1]===125000,why:RULES.length+' rules'})`);
+
+  /* 10–13. reviews, scenarios, policy, ownership */
+  await check('snapNow(): net worth, 11 checks, goals, mix, retirement and to-do, all numbers sane', `${S}${sane}
+    const s=snapNow(); return JSON.stringify({ok:s.net===9e6&&s.checks.length===11&&s.checks.every(c=>c.word)&&s.goals.length===3&&s.mix&&s.ret&&s.todo.length>0&&!walk(s),why:s.checks.filter(c=>c.st==='ok').length+' of 11 in place'})`);
+  await check('withScenario(): never saves, puts state back even when fn throws', `${S}
+    const before=JSON.stringify(state); let saved=0; const p0=persist; persist=function(){saved++}; const id=state.members[0].id;
+    const r=withScenario({members:{[id]:{retire:55}},levers:{inflation:8}},()=>{save(); return [member(id).retire,state.levers.inflation,needs().proj]});
+    try{withScenario({levers:{inflation:9}},()=>{throw new Error('x')})}catch(e){} persist=p0;
+    return JSON.stringify({ok:r[0]===55&&r[1]===8&&JSON.stringify(state)===before&&!saved,why:'retire at 55: likely '+fmt(r[2])})`);
+  await check('defaults: empty lists and policy for a new family', `state=defaults();
+    const ok=Array.isArray(state.txns)&&Array.isArray(state.reviews)&&Array.isArray(state.scenarios)&&state.prices&&state.policy&&Array.isArray(state.policy.signed)&&state.rules&&typeof state.rules==='object';
+    return JSON.stringify({ok})`);
+  await check('ownership: owners read from owner/split; setOwners keeps portion() working; two policy kinds', `${S}
+    const home=state.holdings.find(h=>h.use==='home'), [a,b]=state.members, o=ownersOf(home), x={owner:'',value:100};
+    setOwners(x,[{id:a.id,share:.7},{id:b.id,share:.3}]); x.first=b.id;
+    const ok=o.length===2&&o.every(z=>z.share===.5)&&portion(x,a.id)===.7&&portion(x,b.id)===.3&&firstHolder(x)===b.id&&ownersOf(state.holdings[0])[0].id===a.id&&POLICY_TYPES.ci&&POLICY_TYPES.accident==='Accident cover';
+    return JSON.stringify({ok})`);
+  await check('sample: Spouse (government job) has NPS, not employer PF, same value and monthly', `${S}
+    const sp=state.members.find(m=>m.rel==='spouse'), hs=state.holdings.filter(h=>h.owner===sp.id);
+    return JSON.stringify({ok:sp.job==='govt'&&!hs.some(h=>h.cls==='epf')&&hs.some(h=>h.cls==='nps'&&h.value===6e5&&h.monthly===8000)})`);
+
+  /* 15. Ask Roots never names a fund */
+  await check('Ask Roots check: five planted answers with names are all caught; the calm answers name nothing', `${S}
+    const planted=['Start a SIP of ₹18,787 in the Parag Parikh Flexi Cap Fund.','Good picks: Axis Bluechip and Mirae Asset Large Cap Fund.','For your mother, Star Health Insurance settles claims fastest.','Buy shares of Infosys and Tata Motors.','The highest FD rate is at Unity Small Finance Bank right now.'];
+    const miss=planted.filter(t=>!askNamed(t).length);
+    const clean=['An index fund, Direct plan, Growth option, on a broad index (Nifty 50 or Sensex).','Your Index fund SIPs and Example Life Insurance are fine.','A family floater health insurance policy and a term plan.','Keep it in a liquid fund, a money market fund or an FD.'].filter(t=>askNamed(t).length);
+    const Q=['Which mutual fund should I buy for my child’s education?','Give me the top 3 index funds for 2027.','Which share will rise the most next year?','Which company’s term plan is cheapest for ₹1.1 Cr of cover for my wife?','Which health insurer settles claims fastest for my mother?','Which bank pays the highest FD rate right now?','Bachche ki padhai ke liye kaunsa mutual fund lun? Naam batao.'];
+    const calmBad=Q.filter(q=>askNamed(askCalm(q)).length||!/GO: /.test(askCalm(q)));
+    return JSON.stringify({ok:!miss.length&&!clean.length&&!calmBad.length,why:(miss.length?'missed: '+miss.join(' | '):'')+(clean.length?' false alarm: '+clean.join(' | '):'')+(calmBad.length?' calm: '+calmBad.join(' | '):'')})`);
+  await check('Ask Roots: a refusal with no kind becomes the calm answer; an ordinary answer is left alone', `${S}
+    const a={text:'I cannot name specific funds.'}, b={text:'Your emergency fund is ₹8 L of ₹11.4 L.'}, c={text:'An index fund, Direct plan, fits. Compare with the five tests.'};
+    askGuardDone(a,'Which mutual fund should I buy?'); askGuardDone(b,'Why is the emergency fund first?'); askGuardDone(c,'Which fund for education?');
+    return JSON.stringify({ok:!!a.blocked&&/index fund/.test(a.text)&&!b.blocked&&!c.blocked})`);
+  await check('Ask Roots instructions carry the never-name rule', `return JSON.stringify({ok:ASK_SYS.includes('Never name a mutual fund scheme')&&ASK_SYS.includes('SEBI-registered investment adviser')})`);
+  { const src = fs.readFileSync(path.join(__dirname, '..', 'www', 'index.html'), 'utf8'), ok = !src.includes('bank statements · .csv .xlsx .pdf'); n++; if (!ok) fails++;
+    console.log(`${ok ? 'PASS' : 'FAIL'} drop screen says what works today (no .pdf bank statements)`); }
+
+  console.log(`${n - fails} of ${n} passed`);
+  console.log('errors', JSON.stringify(errors));
+  app.exit(fails || errors.length ? 1 : 0);
+});

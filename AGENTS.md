@@ -83,7 +83,8 @@ npm run smoke                         # boot, legacy lock, network blocked, sign
 npm run signin-smoke                  # sign-in v2 end to end: PASS/FAIL lines, exit 1 on failure
 npm run import-smoke                  # statement import: made-up broker files + ~30 broken ones, two people, re-imports, undo
 npm run insurance-smoke               # policy PDFs: made-up papers, fields, encrypted store, viewer, Ask passages (AI=1 adds the model step)
-npm run ask-smoke                     # Ask Roots on every page (needs Ollama/LM Studio running)
+npm run ask-smoke                     # Ask Roots on every page (needs Ollama/LM Studio running); also the never-names test
+npm run plan-smoke                    # the shared plan figures (pots, retirement, mix, returns, rules) on the sample family
 npm run build                         # Roots.app + dist/Roots arm64.dmg (ad-hoc signed)
 npm run install-app                   # build, then replace /Applications/Roots.app in place (install.sh)
 ```
