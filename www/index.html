@@ -4304,7 +4304,7 @@ body.b3-calm .nw-up.dn{background:var(--surface2);color:var(--text)}
 .cas-ok{color:var(--tl-green);font-weight:600;white-space:nowrap}.cas-ok .ic{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
 .cas-info{margin:8px 0 0;padding-left:20px;font-size:13.5px;line-height:1.5;color:var(--text2)}.cas-info li{margin:0 0 4px}
 .cas-who{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}.cas-who h3{margin:0;font-size:17px}.cas-who .hint{margin:0}
-.cas-own{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;margin:0 0 10px}
+.cas-own{display:block;font-size:14px;margin:0 0 10px;line-height:1.5}.cas-own select{display:block;margin-top:6px;max-width:320px}
 .cas-tw{overflow-x:auto}
 .cas-t{font-size:13.5px}.cas-t th.r,.cas-t td.r{text-align:right;white-space:nowrap}
 .cas-t td.nm{min-width:220px}.cas-nw{display:flex;align-items:flex-start;gap:6px}
@@ -4332,7 +4332,7 @@ body.b3-calm .nw-up.dn{background:var(--surface2);color:var(--text)}
 .cas-di{flex:none;width:40px;height:40px;border-radius:12px;background:var(--surface2);display:flex;align-items:center;justify-content:center}.cas-di .ic{width:20px;height:20px}
 .cas-dt{flex:1;min-width:240px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.45}.cas-dt>span:not(.hint){color:var(--text2)}.cas-dt .hint{margin:0}.cas-dt .hint .ic{width:13px;height:13px;vertical-align:-2px}
 .cas-how{margin-top:4px}.cas-how ol{margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.55;color:var(--text2)}
-@media (max-width:640px){.cas-t th:nth-child(2),.cas-t td:nth-child(2):not([colspan]),.cas-t th:nth-child(4),.cas-t td:nth-child(4):not([colspan]),.cas-t th:nth-child(5),.cas-t td:nth-child(5):not([colspan]){display:none}.cas-t td.nm{min-width:150px}.cas-head h2{font-size:19px}}
+@media (max-width:640px){.cas-chip{white-space:normal}.cas-to{max-width:110px}.cas-t th:nth-child(6),.cas-t td:nth-child(6):not([colspan]),.cas-t th:nth-child(2),.cas-t td:nth-child(2):not([colspan]),.cas-t th:nth-child(4),.cas-t td:nth-child(4):not([colspan]),.cas-t th:nth-child(5),.cas-t td:nth-child(5):not([colspan]){display:none}.cas-t td.nm{min-width:150px}.cas-head h2{font-size:19px}}
 /* p3-fix1 css: the review's Save as PDF. Buttons are hidden in print, so the tick column goes and the text keeps its width;
    long cards break between rows instead of jumping whole to the next page (which left a page with only a heading). */
 @media print{
@@ -13452,7 +13452,7 @@ function casCheck(c){
   const L=[];
   for(const Q of c.q){const a=cas.ans[Q.id], n=Q.items.length;
     L.push(`<div class="cas-need"><span class="cas-n">${L.length+1}</span><span class="cas-nt"><b>${casWho(Q.owner)} ${n===1?'fund':n+' funds'}</b> (${fmt(Q.sum)}) look like the line you typed in, “${esc(Q.h.name||'')} ${fmt(Q.h.value)}”. Put ${n===1?'it':'the '+n+' funds'} in its place?${a?` <span class="cas-ok">${ic('check')}${a==='replace'?'Roots will put them in its place.':'Roots will keep both.'}</span>`:''}</span>
-      <span class="cas-nb"><button class="btn${a==='replace'?' on':''}${a?'':' primary'}" data-act="casAns" data-q="${Q.id}" data-v="replace">Put ${n===1?'it':'them'} in its place</button><button class="btn${a==='keep'?' on':''}" data-act="casAns" data-q="${Q.id}" data-v="keep">Keep both</button></span></div>`)}
+      <span class="cas-nb"><button class="btn${a==='replace'?' on':''}" data-act="casAns" data-q="${Q.id}" data-v="replace">Put ${n===1?'it':'them'} in its place</button><button class="btn${a==='keep'?' on':''}" data-act="casAns" data-q="${Q.id}" data-v="keep">Keep both</button></span></div>`)}
   for(const f of cas.files){if(f.owner!=null&&member(f.owner)) continue;
     L.push(`<div class="cas-need"><span class="cas-n">${L.length+1}</span><span class="cas-nt"><b>Whose is ${esc(f.name)}?</b> ${f.holder?`It is in the name of <b>${esc(f.holder)}</b>, which does not clearly fit one person in your family.`:'Roots could not find a name on it.'} Choose the person below.</span></div>`)}
   for(const f of cas.files){if(!f.bad.length) continue; const b=f.bad, pg=b[0].pg, whose=f.owner!=null&&member(f.owner)?casWho(f.owner)+' statement':esc(f.name);
@@ -13509,9 +13509,10 @@ function casDrop(){
 }
 /* Investments › Statements: the drop card, then the review in place of today's quiet import */
 {const o=shStmts; shStmts=function(){let h=o.apply(this,arguments); try{
+  if(!cas) h=h.replace(/<button class="btn primary" data-act="impPick">[\s\S]*?<\/button>/,'');
+  h=h.replace('brought in from a statement file (Excel or CSV from Groww, Zerodha, CAMS, KFintech or another app)','brought in from a statement: the PDF from CAMS and KFintech or NSDL/CDSL, or an Excel or CSV file from a broker or fund app');
   const i=h.indexOf('id="impFile"'), j=i<0?-1:h.indexOf('</div>',i);
   const add=cas?casCard():casDrop();
-  if(!cas) h=h.replace(/<button class="btn primary" data-act="impPick">[\s\S]*?<\/button>/,'');
   if(j>=0) h=h.slice(0,j+6)+add+h.slice(j+6); else h=add+h;
 }catch(e){console.error(e)} return h}}
 /* the setup's papers step shows the review too */
