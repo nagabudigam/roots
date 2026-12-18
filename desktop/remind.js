@@ -15,8 +15,18 @@ const dayKey = t => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.
 const midnight = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
 /* Whole calendar days from today to the due day (0 = today, negative = past). */
 const daysUntil = (due, now = Date.now()) => Math.round((midnight(due) - midnight(now)) / DAY);
-/* No amounts in a notification, even if one slipped into the text. */
-const clean = s => String(s == null ? '' : s).replace(/(₹|\bRs\.?|\bINR)\s*[\d.,]+\s*(L|Cr|lakh|lakhs|crore|crores|k)?\b/gi, '').replace(/\s{2,}/g, ' ').trim().slice(0, 160);
+/* No amounts in a notification, even if one slipped into the text.
+   Takes out "₹45,000", "Rs 5 L", "5 lakh", "dedh lakh", "2.5 crore", "50k", "45,000" and any number of 5 or more digits.
+   A 4-digit number stays (it is most often a year); the page takes those out of the reminders the family wrote itself. */
+const AMT_WORD = 'a|an|one|two|three|four|five|six|seven|eight|nine|ten|twenty|fifty|ek|do|teen|char|chaar|paanch|panch|chhe|saat|aath|nau|das|bees|pachas|dedh|derh|dhai|adhai|half\\s+a';
+const AMT_UNIT = new RegExp(`(?:\\b(?:saade|sade|saadhe|sava|savaa|paune)\\s+)?(?:\\b\\d[\\d,.]*\\s*(?:lakhs?|lacs?|crores?|cr|karod|karor|thousands?|hazaa?r|hajar|k|l)|\\b(?:${AMT_WORD})\\s+(?:lakhs?|lacs?|crores?|karod|karor|thousand|hazaa?r|hajar))\\b(?:\\s+(?:and\\s+)?a\\s+half)?`, 'gi');
+const clean = s => {
+  const a = String(s == null ? '' : s), b = a.replace(/(₹|\bRs\.?|\bINR)\s*[\d.,]+\s*(L|Cr|lakh|lakhs|crore|crores|k)?\b/gi, '\u0000')
+    .replace(AMT_UNIT, '\u0000').replace(/\b\d{1,3}(?:,\d{2,3})+(?:\.\d+)?\b|\b\d{5,}(?:\.\d+)?\b/g, '\u0000');
+  /* "Renew the FD of 5 lakh" → "Renew the FD", not "Renew the FD of" */
+  return b.replace(/\s+(?:of|for|worth|about)\s*\u0000/gi, '\u0000').replace(/\u0000/g, ' ')
+    .replace(/\s+([,.;:)])/g, '$1').replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').trim().slice(0, 160);
+};
 const whenText = d => d === 0 ? 'today' : d === 1 ? 'tomorrow' : `in ${d} days`;
 
 function logFile() { const d = path.join(app.getPath('userData'), 'Roots data'); fs.mkdirSync(d, { recursive: true, mode: 0o700 }); return path.join(d, 'reminded.json'); }
