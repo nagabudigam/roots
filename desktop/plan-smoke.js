@@ -395,7 +395,7 @@ app.whenReady().then(async () => {
     stClose(); return JSON.stringify({ok:now&&B&&B.feb&&B.yr===2027&&page&&n>=B.rows.length&&clear,why:(B&&B.rows.length)+' rules due, '+n+' shown'}) }finally{${BACK} state.rules={}; state.rulesMeta={}}`);
   await check('rules: the made-up JSON rules file shows 6 changes and 5 the same; Use applies them (dated, from the file); Undo puts all back', `${S} ${JAN} try{ rlUi={f:'all',ed:'',q:false,file:null,done:null}; state.rules={}; state.rulesMeta={};
     const txt=${fx('rules-madeup-2027-q1.json')}, before=rlSnap(); await impLoad(new File([txt],'rules-madeup-2027-q1.json',{type:'application/json'}));
-    const t=document.querySelector('#setp').innerText, prev=stg.open&&stg.tab==='rules'&&t.includes('Open a rules file · rules-madeup-2027-q1.json')&&t.includes('5 rules the same.')&&t.includes('Use these 6 changes')&&t.includes('nothing was fetched')&&document.querySelectorAll('#setp .rl-dt tbody tr').length===6;
+    const t=document.querySelector('#setp').innerText, prev=stg.open&&stg.tab==='rules'&&t.includes('Rules file · rules-madeup-2027-q1.json')&&t.includes('5 rules in the file are the same as here.')&&t.includes('Use these 6 changes')&&t.includes('nothing was fetched')&&document.querySelectorAll('#setp .rl-dt tbody tr').length===6;
     document.querySelector('#setp [data-act="rlFileGo"]').click();
     const ap=rule('ppf.rate')===7&&rule('pomis.rate')===7.3&&rule('ppf.rate','2026-12-01')===7.1&&!rlQDue()&&rlRow('ppf.rate').file&&document.querySelector('#setp').innerText.includes('From a rules file')&&document.querySelector('#setp').innerText.includes('6 rules changed');
     document.querySelector('#setp [data-act="rlUndo"]').click(); const undone=rlSnap()===before&&rule('ppf.rate')===7.1;
