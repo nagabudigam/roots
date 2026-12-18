@@ -4568,6 +4568,57 @@ body.b3-calm .nw-up.dn{background:var(--surface2);color:var(--text)}
 .in-goto .ic{flex:none}
 .in-bad p{margin:0;font-size:13.5px}
 @media (max-width:640px){.in-need{grid-template-columns:24px 1fr}.in-ob{grid-column:2;justify-content:flex-start}.in-t{font-size:13px}.in-t td{padding:7px 5px}.in-h{margin-right:30px}.in-kpi b{font-size:18px}}
+/* p3-ui-shell css start */
+/* Home: the side column (next step + four tiles) starts and ends with the net worth card; the tiles take the extra
+   height between their title and their figure, so the four figures and notes still line up in each row */
+body[data-sec=home] .hm-top.hm-top-h{align-items:stretch}
+body[data-sec=home] .hm-top.hm-top-h>.hm-side{position:static!important}
+body[data-sec=home] .hm-side>.hm-k4{flex:2 1 auto;align-content:stretch}
+body[data-sec=home] .hm-side>.hm-next{flex:1 1 auto;display:flex;flex-direction:column}
+body[data-sec=home] .hm-side>.hm-next>.mb-next{flex:1 1 auto;display:flex;flex-direction:column}
+body[data-sec=home] .hm-side>.hm-next .mb-btns{margin-top:auto;padding-top:14px}
+/* Home tiles: icon above the title, so every title fits on one line; title, figure, bar and note sit on shared rows */
+body[data-sec=home] .hm-k4>.kpi .l{flex-direction:column;align-items:flex-start;gap:8px;min-height:0!important;line-height:1.3}
+@supports (grid-template-rows:subgrid){
+  body[data-sec=home] .hm-k4{grid-template-rows:none;grid-auto-rows:auto minmax(0,1fr) auto auto}
+  body[data-sec=home] .hm-k4>.kpi{display:grid!important;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:stretch}
+  body[data-sec=home] .hm-k4>.kpi>.l{grid-row:1}
+  body[data-sec=home] .hm-k4>.kpi>.kv{grid-row:2;align-self:end;margin-top:12px}
+  body[data-sec=home] .hm-k4>.kpi>.hm-bar{grid-row:3}
+  body[data-sec=home] .hm-k4>.kpi>.n{grid-row:4;align-self:start}
+}
+/* Family file bar: a clear track, and a low count still shows as a short bar, never a dot */
+body[data-sec=home] .hm-k4 .hm-bar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--text) 14%,transparent)}
+body[data-sec=home] .hm-k4 .hm-bar i{min-width:16px;border-radius:4px}
+body[data-sec=home] .hm-k4 .hm-bar i[style*="width:0%"]{min-width:0}
+/* Net worth card: "Each crore" and "Why the line dips" get their own line, so their pills start together and never
+   leave one pill alone on a second row; the boxes under the chart never cut a name short */
+.nw-ms>.nw-ms-h{flex:1 0 100%;margin:0}
+.nw-chip em{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+/* Page header: a long name in the person switcher shows in full when there is room */
+@media (min-width:1100px){:is(.pg-h,.pn-scope) .scope .sh-nm{max-width:16em!important}}
+/* Drop overlay: the list of files reads as a short paragraph, not one line across the window */
+.drop-fr>span:not(.drop-ic):not(.drop-ok){max-width:52ch;text-wrap:balance;line-height:1.45}
+/* Narrow window: the last card clears the floating Ask button and the bottom bar */
+@media (max-width:899px){#main{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}}
+/* Narrow window: the bottom bar scrolls on purpose; a soft edge shows there is more, and the page you are on is in view */
+@media (max-width:899px){
+  :is(#nav,#main .subnav).p3-fr{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+  :is(#nav,#main .subnav).p3-fl{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent)}
+  :is(#nav,#main .subnav).p3-fl.p3-fr{-webkit-mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+}
+/* Folded rows: a heading that only repeats the row's own title is hidden */
+#main details.fold>.in .p3-dup{display:none}
+/* Toasts: the Undo link is a link (blue), readable on the dark toast in light mode and on the light toast in dark mode */
+#toasts .toast .lnk{color:#5aa9ff!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #toasts .toast .lnk{color:#0057c8!important}}
+:root[data-theme="dark"] #toasts .toast .lnk{color:#0057c8!important}
+/* "Why the line dips" with a long goal name: the pill becomes a rounded box, number at the top, so it does not turn into a lozenge */
+.nw-dips .nw-dp{border-radius:14px;align-items:flex-start;padding-top:5px;padding-bottom:5px;line-height:1.4}
+.nw-dips .nw-dp i{margin-top:1px}
+/* Tiles everywhere: a note never ends with one word alone on its last line */
+.kpi .n{text-wrap:pretty}
+/* p3-ui-shell css end */
 </style>
 </head>
 <body>
@@ -7924,8 +7975,8 @@ function nwDraw(){
   /* v12: number each dip (a goal paid for, the salary stopping) and say why under the chart */
   const dips=[]; if(k==='net'&&sim.ev){const byM=new Map(); for(const e of sim.ev){if(e.m>M||e.m<1) continue; if(!byM.has(e.m)) byM.set(e.m,[]); byM.get(e.m).push(e)}
     for(const [m,es] of [...byM].sort((a,b)=>a[0]-b[0])) dips.push({m,es,i:dips.length+1})}
-  for(const d of dips){const cx=X(d.m), cy=Math.min(B-10,Y(ser[d.m])+16);
-    g+=`<g class="nw-dip"><line x1="${cx}" x2="${cx}" y1="${Y(ser[d.m])+3}" y2="${cy-8}" stroke="var(--tl-amber,#c77700)" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="8" fill="var(--tl-amber,#c77700)" stroke="var(--surface)" stroke-width="1.5"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${d.i}</text><title>${d.es.map(e=>e.t==='ret'?'The last salary stops: living costs now come from your investments':esc(e.n)+': '+fmt(e.v)+' taken out').join('; ')}</title></g>`}
+  for(const d of dips){const cx=X(d.m), cy=Math.min(B-9,Y(ser[d.m])); /* p3-ui-shell: the number sits on the dip itself */
+    g+=`<g class="nw-dip"><circle cx="${cx}" cy="${cy}" r="8" fill="var(--tl-amber,#c77700)" stroke="var(--surface)" stroke-width="1.5"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${d.i}</text><title>${d.es.map(e=>e.t==='ret'?'The last salary stops: living costs now come from your investments':esc(e.n)+': '+fmt(e.v)+' taken out').join('; ')}</title></g>`}
   const up=k==='loan'||Y(fut[0].v)>B-30?-14:24;
   g+=`<circle cx="${X(0)}" cy="${Y(fut[0].v)}" r="6" fill="${col}" stroke="var(--surface)" stroke-width="3"/>${Y(fut[0].v)>B-30&&k!=='loan'?`<text x="${X(0)}" y="${H-8}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Today</text>`:`<text x="${X(0)+12}" y="${Y(fut[0].v)+(Y(fut[0].v)>B-30?-14:up)}" font-size="13" font-weight="650" fill="var(--text)" ${halo}>Today ${fmt(fut[0].v)}</text>`}`; /* v9 N2: near the bottom, "Today" goes on the year row so the rising line never crosses it */
   const e=fut[M]; g+=`<circle cx="${X(M)}" cy="${Y(e.v)}" r="5" fill="${col}" stroke="var(--surface)" stroke-width="2"/><text x="${X(M)-10}" y="${Y(e.v)+(e.v<fut[0].v?24:-12)}" text-anchor="end" font-size="13" font-weight="650" fill="var(--text)" ${halo}>${e.v>0.5?fmt(e.v):'₹0'} in ${yr}</text>`;
@@ -15742,6 +15793,57 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 },true);
 /* p3-imports js end */
 
+/* p3-ui-shell js start */
+/* Home: the next-step card and the money box name the goal cells by what they are ("Goals 3 to 7 years away"), not by
+   the book's bucket name alone ("In some time"); the Check-up ladder keeps its own headings */
+const P3S_GOALT={near:'Goals under 3 years away',mid:'Goals 3 to 7 years away',far:'Goals 7 or more years away'};
+function p3sGoalS(S){
+  if(!S||!S.C) return S;
+  const C=S.C.map(c=>P3S_GOALT[c.k]?{...c,t:P3S_GOALT[c.k]}:c), nx=S.next?C.find(c=>c.k===S.next.k)||S.next:S.next;
+  return {...S,C,next:nx};
+}
+{const h0=hmNext; hmNext=function(S){return h0.call(this,p3sGoalS(S))}}
+{const b0=hmBox; hmBox=function(S){return b0.call(this,p3sGoalS(S))}}
+/* Home tile: a title that fits on one line beside the other three */
+{const r0=vDash; vDash=function(){const v=r0.apply(this,arguments); return typeof v==='string'?v.replace('<div class="l">'+ic('wallet')+'You invest every month</div>','<div class="l">'+ic('wallet')+'You invest monthly</div>'):v}}
+/* Net worth card: the boxes under the chart sit in even rows (4 + 4, not 5 + 3), wide enough for every name */
+{const d0=nwDraw; nwDraw=function(){const v=d0.apply(this,arguments);
+  try{const box=document.querySelector('#nwChart'), ch=box&&box.closest('.nw')&&box.closest('.nw').querySelector('.nw-chips');
+    if(ch){const n=ch.children.length, w=ch.clientWidth, gap=8, mw=124;
+      if(n&&w){const max=Math.max(1,Math.floor((w+gap)/(mw+gap))), rows=Math.ceil(n/max), cols=Math.ceil(n/rows);
+        ch.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`}}}catch(e){console.error(e)}
+  return v}}
+/* Narrow window: the bottom bar and a page's sub-tabs scroll sideways when they do not fit; the item you are on is
+   brought into view, and a soft edge shows on the side that has more */
+function p3sEdge(n){
+  if(!n) return;
+  const sc=n.scrollWidth>n.clientWidth+2&&getComputedStyle(n).overflowX!=='visible';
+  n.classList.toggle('p3-fl',sc&&n.scrollLeft>4); n.classList.toggle('p3-fr',sc&&n.scrollLeft+n.clientWidth<n.scrollWidth-4);
+  if(sc&&!n.dataset.p3s){n.dataset.p3s='1'; n.addEventListener('scroll',()=>p3sEdge(n),{passive:true})}
+}
+function p3sNavEdge(){
+  for(const n of document.querySelectorAll('#nav,#main .subnav')){
+    if(n.scrollWidth>n.clientWidth+2&&getComputedStyle(n).overflowX!=='visible'){const on=n.querySelector('button.on,[aria-current="page"],[aria-selected="true"]');
+      if(on&&!n.dataset.p3c){const a=on.offsetLeft, b=a+on.offsetWidth; if(a<n.scrollLeft||b>n.scrollLeft+n.clientWidth) n.scrollLeft=Math.max(0,a-(n.clientWidth-on.offsetWidth)/2)}}
+    p3sEdge(n)}
+}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{p3sNavEdge()}catch(e){console.error(e)} return v}}
+addEventListener('resize',()=>{try{p3sNavEdge()}catch(e){}});
+/* Folded rows: when an open row's card starts with the same heading as the row itself, that second heading is hidden
+   (it said the same thing twice, one line apart) */
+function p3sFoldDup(root){
+  for(const d of (root||document).querySelectorAll('#main details.fold')){
+    const t=d.querySelector(':scope>summary .ft>b'), inn=d.querySelector(':scope>.in'); if(!t||!inn) continue;
+    const a=inn.firstElementChild, h=a&&(/^H[23]$/.test(a.tagName)?a:a.firstElementChild&&/^H[23]$/.test(a.firstElementChild.tagName)?a.firstElementChild:null);
+    if(h&&h.textContent.trim().toLowerCase()===t.textContent.trim().toLowerCase()) h.classList.add('p3-dup');
+  }
+}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{p3sFoldDup()}catch(e){console.error(e)} return v}}
+/* Drop overlay: a file kind and its endings never split across two lines, and no line starts with "·" */
+{const d0=dropShow; dropShow=function(on){const v=d0.apply(this,arguments);
+  try{const sp=document.querySelector('#dropOv .drop-fr>span:not(.drop-ic):not(.drop-ok)'); if(sp&&!sp.dataset.p3s){sp.dataset.p3s='1'; sp.textContent=sp.textContent.replace(/\(([^)]*)\)/g,m=>m.replace(/ /g,'\u00a0')).replace(/ · /g,'\u00a0· ')}}catch(e){console.error(e)}
+  return v}}
+/* p3-ui-shell js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'&&hasData()?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
@@ -16207,7 +16309,7 @@ function vDash(){
   const bar=scopeBar(), HS=SH(), LS=SL(), t=totals(HS,LS), b=byBucket(HS), tot=t.assets||1, fam=totals();
   if(!hasData()) return `<div class="hero"><div class="l">Welcome</div><div class="v" style="font-size:28px">All your family's money, in one place</div><div class="n">See your net worth: what you own minus what you owe. Everything you enter stays on this Mac.</div></div>
     <div class="card"><h2>Start here</h2><p class="sub">Import the statement file (Excel or CSV) from your broker or mutual fund app. Or type things in yourself.</p><div class="row welcome"><button class="btn primary" data-act="impStart">${ic('upload')}Import statement</button><button class="btn" data-tab="data" data-sub="people">${ic('plus')}Start with your family</button><button class="btn" data-act="import">${ic('file')}I have a backup file</button><button class="btn" data-act="sample">${ic('eye')}See a sample family</button></div>
-    <ol class="steps vsteps" style="margin-top:20px"><li><b>Add what you own.</b> <span class="hint">Upload a statement from Groww or a similar app. Or type in your property, gold, PF, FDs and the rest.</span></li><li><b>Add your family.</b> <span class="hint">Say who owns what, and who depends on whom.</span></li><li><b>See the whole picture.</b> <span class="hint">Your net worth, when you will reach each crore, and what to fix first.</span></li></ol></div>`;
+    <ol class="steps vsteps" style="margin-top:20px"><li><b>Add what you own.</b> <span class="hint">Upload the statement file from your broker or fund app. Or type in your property, gold, PF, FDs and the rest.</span></li><li><b>Add your family.</b> <span class="hint">Say who owns what, and who depends on whom.</span></li><li><b>See the whole picture.</b> <span class="hint">Your net worth, when you will reach each crore, and what to fix first.</span></li></ol></div>`;
   const cur=ymOf(new Date()), past=state.history.filter(x=>x.ym<cur), p=past.at(-1), d=p&&!scope?t.net-p.net:null, pts=scope?[]:[...past.map(x=>x.net),t.net];
   let spark=''; if(pts.length>=2){const lo=Math.min(...pts), r=(Math.max(...pts)-lo)||1;
     const P=pts.map((v,i)=>[(i/(pts.length-1)*300),(40-(v-lo)/r*34)]), L=P.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '), E=P.at(-1);
@@ -16269,7 +16371,7 @@ function histCard(){
   const narrow=innerWidth<640, W=narrow?380:760, H=narrow?200:220, m={l:narrow?46:58,r:narrow?8:16,t:12,b:26}, v=h.map(x=>x.net), lo=Math.min(0,...v), hi=Math.max(...v,1), step=niceStep(hi-lo,4), y0=Math.floor(lo/step)*step, y1=Math.ceil(hi/step)*step;
   const ix=ym=>{const [y,mo]=ym.split('-').map(Number);return y*12+mo}, a=ix(h[0].ym), span=Math.max(1,ix(h.at(-1).ym)-a);
   const X=x=>m.l+(W-m.l-m.r)*(ix(x.ym)-a)/span, Y=n=>H-m.b-(H-m.t-m.b)*(n-y0)/(y1-y0);
-  let g=''; for(let n=y0;n<=y1+1;n+=step) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(n)}" y2="${Y(n)}" stroke="${n===0?'var(--axis)':'var(--grid)'}"/><text x="${m.l-8}" y="${Y(n)+4}" text-anchor="end" font-size="11" fill="var(--text2)">${n===0?'0':fmt(n).replace('₹','')}</text>`;
+  let g=''; for(let n=y0;n<=y1+1;n+=step) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(n)}" y2="${Y(n)}" stroke="${n===0?'var(--axis)':'var(--grid)'}"/><text x="${m.l-8}" y="${Y(n)+4}" text-anchor="end" font-size="11" fill="var(--text2)">${n===0?'₹0':fmt(n)}</text>`; /* p3-ui-shell: ₹ on the axis, as on the net worth chart */
   const lab=[h[0],h.length>4?h[Math.floor(h.length/2)]:null,h.at(-1)].filter(Boolean);
   g+=lab.map((x,i)=>`<text x="${X(x)}" y="${H-7}" text-anchor="${i===0?'start':i===lab.length-1?'end':'middle'}" font-size="11" fill="var(--text2)">${mLabel(x.ym)}</text>`).join('');
   const first=h[0], last=h.at(-1), ch=last.net-first.net;
