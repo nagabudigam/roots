@@ -4288,6 +4288,36 @@ button.j6-ans:hover{filter:brightness(.96)}
 .b3-ck small{display:block;color:var(--text3);font-size:12.5px;margin-top:2px}
 body.b3-calm .nw-up.dn{background:var(--surface2);color:var(--text)}
 @media print{.h4-panel,.h4-how,.b3-card{display:none!important}}
+/* p3-returns css */
+.rt-card .rt-eye{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin:0 0 6px}
+.rt-hero{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.rt-hero b{font-size:40px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.rt-hero>span{color:var(--text2);font-size:14px}
+.rt-sub{color:var(--text2);font-size:14px;line-height:1.5;margin:6px 0 0}.rt-sub b{color:var(--text);font-variant-numeric:tabular-nums}
+.rt-ppl,.rt-sum4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.rt-ppl>div,.rt-sum4>div{background:var(--surface2);border-radius:12px;padding:9px 12px;font-size:13px;color:var(--text2);line-height:1.4;min-width:0}
+.rt-ppl b,.rt-sum4 b{display:block;font-size:17px;color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}
+.rt-card .rt-call{margin:12px 0 0;line-height:1.5}.rt-call .lnk,.rt-fine .lnk,.rt-t .lnk{font-size:inherit;padding:0 2px}
+.rt-fine{font-size:12.5px;color:var(--text3);line-height:1.5;margin:10px 0 0}
+.rt-fair{font-size:13.5px;color:var(--text2);line-height:1.5;margin:0 0 6px}.rt-fair b{color:var(--text)}
+.rt-ap{color:var(--text3);font-weight:500;margin-right:3px}.rt-hero .rt-ap{font-weight:400;margin-right:8px}
+.rt-v{font-weight:650;white-space:nowrap}.rt-mu{color:var(--text3);font-size:12.5px;white-space:normal}
+.own-t td.rt-c,.own-t th.rt-c{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.own-t td.rt-c{min-width:84px}.own-t .rt-ask{white-space:normal;text-align:right;padding:2px 0;font-size:12.5px;line-height:1.3}
+.rt-t{margin-top:12px}
+.rt-t td.ys{font-size:13px;color:var(--text2);min-width:170px;line-height:1.4}.rt-t td.ys b{display:block;color:var(--text);font-weight:600;font-size:13.5px}
+.rt-t .vs{font-size:13px;font-weight:650;white-space:nowrap;display:inline-block}
+.rt-t .vs small{display:block;font-weight:500;color:var(--text3);font-size:12px}
+.rt-t .vs.ah{color:var(--good)}.rt-t .vs.il{color:var(--text2)}.rt-t .vs.bh{color:var(--warn)}.rt-t .vs.ck{color:var(--text2)}
+.rt-t tr.has-why td{border-bottom:0;padding-bottom:3px}
+.rt-t tr.rt-why td{color:var(--text2);font-size:12.5px;line-height:1.45;padding:0 8px 10px 8px}.rt-t tr.rt-why b{color:var(--text);font-weight:600}
+.rt-t tr.gh td{background:var(--surface2);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);font-weight:700;padding:6px 8px}
+@media (max-width:640px){.rt-hero b{font-size:32px}
+.rt-t,.rt-t tbody{display:block}.rt-t thead,.rt-t .rt-w{display:none}
+.rt-t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;border-bottom:1px solid var(--border)}.rt-t tr.has-why{border-bottom:0}
+.rt-t tr td{border-bottom:0!important;padding:6px 4px;min-width:0}.rt-t tr.gh,.rt-t tr.rt-why{display:block}.rt-t tr.gh td,.rt-t tr.rt-why td{display:block}
+.rt-t td.nm{grid-column:1;grid-row:1}.rt-t td.rt-c{grid-column:2;grid-row:1;background:none!important}.rt-t td.ys{grid-column:1;grid-row:2;padding-top:0}.rt-t td.ys[colspan]{grid-column:1/-1}
+.rt-t td.rt-vc{grid-column:2;grid-row:2;text-align:right;padding-top:0}.rt-t .vs{white-space:normal}}
 /* p3-fix1 css: the review's Save as PDF. Buttons are hidden in print, so the tick column goes and the text keeps its width;
    long cards break between rows instead of jumping whole to the next page (which left a page with only a heading). */
 @media print{
@@ -11558,11 +11588,14 @@ function holdFlows(h,w=1){
   for(let i=0;i<n;i++){const t=new Date(d0.getFullYear(),d0.getMonth()+i,5).getTime(); f.push({d:Math.min(t,now.getTime()),amt:-each})}
   return {flows:f,approx:true,put:h.invested*w};
 }
+/* what counts in a person's or the family's yearly return: money put in to grow. Property, savings accounts (they earn interest only),
+   money lent and jewellery (retJewel, the same rule as retirement money) are left out, as the Holdings gain leaves them out (Wave 2). */
+function retIn(h){return !!h&&h.cls!=='realestate'&&h.cls!=='cash'&&h.cls!=='lent'&&!retJewel(h)}
 /* scope: a holding id, a member id, or 'family'. rate is a yearly share (0.073 = 7.3%); approx when worked out from a start month. */
 function retOf(scope='family'){
   if(!state) return null;
   const one=state.holdings.find(h=>h.id===scope), who=!one&&scope!=='family'?member(scope):null;
-  const list=one?[[one,1]]:state.holdings.filter(h=>h.cls!=='realestate'||h.use!=='home').map(h=>[h,who?portion(h,scope):1]).filter(x=>x[1]>0);
+  const list=one?[[one,1]]:state.holdings.filter(retIn).map(h=>[h,who?portion(h,scope):1]).filter(x=>x[1]>0);
   const flows=[], missing=[]; let put=0, worth=0, approx=false, n=0, from=null;
   for(const [h,w] of list){
     const f=holdFlows(h,w); if(!f){if(h.value>0&&h.cls!=='cash') missing.push(h.id); continue}
@@ -13021,6 +13054,198 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(b.dataset.b3==='start') try{toast(`The ${b3Policy().wait} days end on ${dateTxt(S.start+b3Policy().wait*864e5)}.`)}catch(x){}},true);
 document.addEventListener('change',e=>{const i=e.target; if(!i||!i.dataset||i.dataset.b3c==null||!state||locked) return; const n=+i.dataset.b3c, S=b3St(); if(n>=0&&n<4){S.chk[n]=i.checked?1:0; save()}},true);
 /* p3-trust js end */
+/* p3-returns js start */
+/* Wave 2 (T2-A, V1-A): the yearly return on Investments › Holdings, counting when each rupee went in.
+   · an "Each year" column in every kind's table (ownRow, ownTileFold wrapped), with "Add when you started to see this" for a typed
+     holding that has no start date or no "put in" (it opens the form at those fields);
+   · one card after the total line: the family's (or the chosen person's) yearly return, each person's, and an FD and prices beside it;
+   · one fold, "Each holding against its yardstick": the yardstick that is fair for each kind, the same rupees on the same dates put
+     into it, and ahead / in line / behind / to check, with a reason line under a holding that trails;
+   · Home's "Profit or loss so far" row and card add the same yearly figure.
+   Figures: retOf(), holdFlows(), xirr() (Wave 0); what counts in the family's and each person's figure is retIn(), next to retOf(). Yardsticks: the PF, PPF and Sukanya rates from rule(); an FD, post office or bond's own typed rate; Roots' own FD rate and
+   price rise (state.levers). Index and fund-average figures come from rule('yard.<key>') (a family value or a rules file; a list of
+   {value, from} gives one rate per period); Roots ships none, so funds and shares sit beside an FD and prices until it has them.
+   Never saves. Nothing runs at load except wrapping. */
+const RT_BAND=.5; /* within half a point a year counts as "in line" (V1-A) */
+const RT_YR=365*864e5;
+function rtNone(h){return retIn(h)?'':h.cls==='cash'?'int':h.cls==='lent'?'lent':h.cls==='realestate'?'prop':'jewel'}
+const rt1=x=>Math.sign(x)*Math.round(Math.abs(x)*10+1e-9)/10;
+const rtP=(r,ap)=>`${ap?'<span class="rt-ap" title="Worked out from the start month and the total you typed, as if spread evenly">≈</span>':''}${r<0?'−':''}${trim(Math.abs(rt1(r)))}%`;
+const rtPt=(r,ap)=>`${ap?'≈ ':''}${r<0?'−':''}${trim(Math.abs(rt1(r)))}%`;
+const rtPts=x=>{const v=Math.abs(rt1(x)); return trim(v)+(v===1?' point':' points')};
+/* growth of ₹1 from time t to now when the yardstick earns rateAt(date) % a year; null when a rate is missing */
+function rtGrow(t,rateAt){const now=Date.now(); if(!isFinite(t)) return null; let f=1, a=Math.min(t,now);
+  while(a<now){const d=new Date(a), b=Math.min(now,new Date(d.getFullYear()+1,0,1).getTime()), r=rateAt(a); if(r==null||!isFinite(r)) return null; f*=Math.pow(1+r/100,(b-a)/RT_YR); a=b}
+  return f}
+/* what the same rupees, on the same dates, would be worth today in the yardstick (flows as holdFlows gives them) */
+function rtSame(flows,rateAt){let v=0; for(const x of flows||[]){const g=rtGrow(dayMs(x.d),rateAt); if(g==null) return null; v+=-x.amt*g} return v}
+/* a market yardstick's yearly rate on a date, from rule('yard.<key>'): a number (% a year) or {rate} */
+function rtRule(key,t){const v=rule('yard.'+key,isoOf(t)), n=typeof v==='number'?v:typeof v==='string'&&v.trim()?+v:v&&typeof v==='object'&&v.rate!=null&&v.rate!==''?+v.rate:NaN; return isFinite(n)&&n>-100?n:null} /* empty or missing: no figure */
+const RT_IDX=[[/next\s*50|junior/i,'next50','The next 50 companies index'],[/small/i,'small','The small companies index'],[/mid/i,'mid','The mid-sized companies index'],
+  [/\b500\b|total|broad|multi/i,'broad','The broad market index'],[/sensex|\b30\b/i,'top30','The top 30 companies index'],[/\b100\b/,'top100','The top 100 companies index'],[/\b50\b|nifty|large/i,'top50','The top 50 companies index']];
+const rtIsIndex=h=>h.cls==='eqmf'&&(/\bindex\b|\betf\b|nifty|sensex/i.test(h.name||'')||/index/i.test(mfKind(h).sub||''));
+const rtOwnRate=h=>h.intRate!=null&&h.intRate!==''&&isFinite(+h.intRate)&&+h.intRate>0?+h.intRate:null;
+/* the fair yardstick for a holding's kind (V1's table). kind: 'mkt' (index or fund average), 'set' (a rate it earns), 'fd' (FD and prices) */
+function rtYard(h){
+  const L=state.levers, fd=+L.returns.fd, infl=+L.inflation, base={fd,infl};
+  const mkt=(key,name,sub)=>({...base,kind:'mkt',key,name,sub,has:rtRule(key,Date.now())!=null,at:t=>rtRule(key,t)});
+  const set=(name,sub,at,sr)=>({...base,kind:'set',name,sub,at,sr});
+  const fdY={...base,kind:'fd',name:`FD ${trim(fd)}% · prices ${trim(infl)}%`};
+  if(h.cls==='eqmf'&&rtIsIndex(h)){const s=String(h.name||'')+' '+(mfKind(h).sub||''), m=RT_IDX.find(x=>x[0].test(s.replace(/\bindex\b/ig,'')));
+    return m?mkt(m[1],m[2]):mkt('top50','The index it follows','most index funds follow the top 50 companies index')}
+  if(h.cls==='stocks'||h.cls==='rsu') return mkt('broad','The broad market index');
+  if(h.cls==='foreign') return mkt('abroad','A broad index of that country’s market');
+  if(MF_CLS.has(h.cls)){const k=mfKind(h).sub||''; return mkt('fund.'+(k||FUND_CAT[h.cls]||h.cls).toLowerCase().replace(/[^a-z0-9]+/g,'-'),'The average fund of the same kind',k||'kind of fund not known yet')}
+  const rr=(key,name)=>{const now=rule(key); if(!(+now>0)) return fdY; const row=RULES.find(x=>x.key===key&&x.status==='in force'), fy=row&&/FY \d{4}-\d\d/.exec(row.label);
+    return set(name,`${trim(+now)}%${fy?` (${fy[0]})`:''}`,t=>{const v=rule(key,isoOf(t)); return +v>0?+v:+now})};
+  if(h.cls==='epf') return rr('pf.rate','The PF rate');
+  if(h.cls==='ppf') return rr('ppf.rate','The PPF rate');
+  if(h.cls==='ssy') return rr('ssy.rate','The Sukanya Samriddhi rate');
+  const own=rtOwnRate(h);
+  if(h.cls==='fd') return own?set('Its own rate',`${trim(own)}% a year, as you typed`,()=>own):set('Its own rate',`${trim(fd)}%, Roots’ usual FD rate`,()=>fd,'typical');
+  if((h.cls==='post'||h.cls==='bonds')&&own) return set('Its own rate',`${trim(own)}% a year, as you typed`,()=>own);
+  return fdY;
+}
+/* one holding against its yardstick. st: 'int' | 'lent' | 'jewel' | 'prop' | 'ask' (no start date or put in) | 'ret' */
+function rtRow(h){
+  const no=rtNone(h); if(no) return {h,st:no};
+  const f=holdFlows(h), r=f?retOf(h.id):null; if(!f||!r||r.rate==null) return {h,st:'ask',why:f?'odd':'none'};
+  const y=rtYard(h), mine=r.rate*100, fdWay=y.kind==='fd'||(y.kind==='mkt'&&!y.has);
+  const sameFd=rtSame(f.flows,()=>y.fd), samePr=rtSame(f.flows,()=>y.infl);
+  let same=fdWay?sameFd:rtSame(f.flows,y.at), yr=fdWay?y.fd:null;
+  if(!fdWay&&same!=null){const x=xirr([...f.flows,{d:Date.now(),amt:same}]); yr=x==null?null:x*100}
+  if(!fdWay&&yr==null){same=sameFd; yr=y.fd}
+  const ys=y.kind==='set'?Math.round(yr*100)/100:rt1(yr), gap=rt1(rt1(mine)-ys), gapPr=rt1(rt1(mine)-y.infl);
+  let vs;
+  if(y.kind==='set') vs=Math.abs(gap)<=RT_BAND?'inline':'check';
+  else vs=gap>RT_BAND?'ahead':gap<-RT_BAND?'behind':'inline';
+  return {h,st:'ret',r,y,mine,yr,ys,gap,gapPr,vs,fdWay,same,sameFd,samePr,put:f.put,from:Math.min(...f.flows.map(x=>dayMs(x.d)))};
+}
+/* the yearly return for the page's scope (sc: '' | member id | 'joint'), on the holdings retIn() counts, optionally only some (ids):
+   retOf() for a person or the family; a kind's total or Shared money (which retOf has no scope for) from the same holdFlows() and
+   xirr(). Plus what the same rupees would be worth in an FD and with prices. */
+function rtOn(ids,sc){
+  if(!state) return null;
+  const who=member(sc)?sc:sc==='joint'?'joint':null, L=state.levers;
+  const pairs=state.holdings.filter(h=>retIn(h)&&(!ids||ids.has(h.id))).map(h=>[h,who?portion(h,who):1]).filter(x=>x[1]>0);
+  const fl=[], all=[]; let put=0, worth=0, approx=false, n=0, from=null;
+  for(const [h,w] of pairs){const f=holdFlows(h,w); if(!f) continue; fl.push(...f.flows); all.push(...f.flows,{d:Date.now(),amt:(h.value||0)*w}); put+=f.put; worth+=(h.value||0)*w; approx=approx||f.approx; n++;
+    const t0=Math.min(...f.flows.map(x=>dayMs(x.d))); if(from===null||t0<from) from=t0}
+  const r=!ids&&who!=='joint'?retOf(who||'family'):{rate:n?xirr(all):null,approx,put,worth,gain:worth-put,from:from===null?null:isoOf(from),n};
+  return r&&r.rate!=null?{...r,fdV:rtSame(fl,()=>+L.returns.fd),prV:rtSame(fl,()=>+L.inflation)}:r;
+}
+const rtFam=sc=>rtOn(null,sc);
+const rtNm=h=>esc((MF_CLS.has(h.cls)?mfName(h):h.name)||CLASSES[h.cls].label);
+const rtMon=t=>new Date(t).toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+/* the "Each year" cell in a kind's table */
+function rtCell(h){
+  const x=rtRow(h);
+  if(x.st==='int') return '<span class="rt-mu">earns interest only</span>';
+  if(x.st==='lent') return '<span class="rt-mu">lent, not invested</span>';
+  if(x.st==='jewel') return '<span class="rt-mu">kept for the family</span>';
+  if(x.st==='prop') return '';
+  if(x.st==='ask') return `<button class="lnk rt-ask" data-act="rtStart" data-id="${esc(h.id)}">${x.why==='odd'?'Check when you started':'Add when you started to see this'}</button>`;
+  return `<span class="rt-v">${rtP(x.mine,x.r.approx)}</span>`;
+}
+/* ---- the family card ---- */
+function rtCard(){
+  const sc=scope, R=rtFam(sc), all=SH().filter(h=>h.cls!=='realestate'), rows=all.map(rtRow), ask=rows.filter(x=>x.st==='ask');
+  if(!all.length) return '';
+  const nm=member(sc)?(member(sc).name.toLowerCase()==='you'?'Your':esc(member(sc).name)+'’s'):sc==='joint'?'Shared money’s':'Your family’s';
+  const askLn=ask.length?`<p class="rt-fine">${ask.length===1?`${rtNm(ask[0].h)} has`:`${ask.length} holdings have`} no start date or “put in” yet. <button class="lnk" data-act="rtStart" data-id="${esc(ask[0].h.id)}">Add when you started</button> to see ${ask.length===1?'its':'their'} yearly return.</p>`:'';
+  if(!R||R.rate==null) return `<div class="card rt-card"><div class="rt-eye">${nm} yearly return</div><p class="rt-sub">Roots works out a yearly return from when you started each investment and the total you put in. None of yours has both yet.</p>${askLn}</div>`;
+  const L=state.levers, fd=+L.returns.fd, infl=+L.inflation, me=rt1(R.rate*100), ap=R.approx;
+  const gain=R.worth-R.put, yr0=R.from?new Date(dayMs(R.from)).getFullYear():null;
+  let ppl='';
+  if(!sc){const P=state.members.filter(m=>!isDep(m)).map(m=>({m,r:rtFam(m.id)})).filter(p=>p.r&&p.r.n>0&&p.r.rate!=null); const J=rtFam('joint');
+    if(J&&J.n>0&&J.rate!=null) P.push({m:{name:'Shared'},r:J});
+    if(P.length>1) ppl=`<div class="rt-ppl">${P.map(p=>`<div><b>${rtP(p.r.rate*100,p.r.approx)}</b>${esc(p.m.name)} · ${fmt(p.r.put)} put in, worth ${fmt(p.r.worth)}</div>`).join('')}</div>`}
+  const vFd=me-fd, vPr=me-infl, band=RT_BAND;
+  const how=vFd>band&&vPr>band?'faster than both':vFd>=-band&&vFd<=band?'at about the pace of an FD':vPr>band?'faster than prices, but slower than an FD':vPr>=-band?'only about as fast as prices':(Math.max(-vFd,-vPr)<1.5?'a little slower than both':'slower than both');
+  const behind=rows.filter(x=>x.st==='ret'&&rt1(x.mine)<fd-band).map(x=>rtNm(x.h));
+  const list=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0]||'';
+  const call=`Set beside the yardsticks: an <b>FD at ${trim(fd)}%</b> would have made the same money, on the same dates, into <b>${R.fdV!=null?fmt(R.fdV):'—'}</b>; to keep up with prices rising <b>${trim(infl)}% a year</b> it needed to reach ${R.prV!=null?fmt(R.prV):'—'}. So far ${sc?'this money has':'your investments have'} grown ${how}.${behind.length?` The ${behind.length===1?'one':'ones'} behind an FD: ${list(behind)}.`:''} <a href="#" class="lnk" data-ownnote="returns-benchmarks" data-book="lets-talk-mutual-funds">Why a yearly return matters</a>`;
+  return `<div class="card rt-card"><div class="rt-eye">${nm} yearly return</div>
+    <div class="rt-hero"><b>${rtP(me,ap)}</b><span>a year, counting when each rupee went in</span></div>
+    <p class="rt-sub">Put in <b>${fmt(R.put)}</b> · worth now <b>${fmt(R.worth)}</b> · gain ${gain>=0?`<span class="own-up">▲ ${fmt(gain)}</span>`:`<span class="own-dn">▼ ${fmt(-gain)}</span>`} (${R.put>0?trim(Math.abs(rt1(gain/R.put*100))):'0'}% in all${yr0?', since '+yr0:''}) · ${R.n} ${R.n===1?'holding':'holdings'}</p>
+    ${ppl}<p class="callout rt-call">${call}</p>
+    <p class="rt-fine">${ap?`≈ means worked out from the month you typed for each start and the total put in, as if spread evenly. <a href="#" class="lnk" data-tab="data" data-sub="stmts">Bring in your statements</a> and it becomes exact, purchase by purchase. `:''}Jewellery, savings accounts and money lent are left out. A past return does not say what comes next.</p>${askLn}</div>`;
+}
+/* ---- V1-A: each holding against its yardstick ---- */
+const RT_GRP=[['eq','Funds and shares'],['safe','Safe and retirement money'],['other','Gold and other things'],['none','No yardstick shown']];
+const rtGrp=x=>x.st!=='ret'?'none':(CLASSES[x.h.cls]||{}).g==='eq'?'eq':['safe','ret'].includes((CLASSES[x.h.cls]||{}).g)?'safe':'other';
+function rtVs(x){
+  if(x.vs==='check'){const big=x.gap<-2; return `<span class="vs ck">? ${big?'A figure looks missing':'Check the figures'}<small>${x.r.approx?'≈ ':''}${rtPts(x.gap).replace(/ points?$/,'')} ${x.gap<0?'below':'above'} its rate</small></span>`}
+  const sm=x.fdWay?`of an FD; ${rtPts(x.gapPr).replace(/ points?$/,'')} ${x.gapPr>=0?'ahead of':'behind'} prices`:'';
+  if(x.vs==='inline') return `<span class="vs il">＝ In line<small>${x.y.kind==='set'?'earns its rate':x.gap<0&&rtIsIndex(x.h)&&!x.fdWay?rtPts(x.gap).replace(/ points?$/,'')+' behind: its cost':sm||'within half a point'}</small></span>`;
+  return `<span class="vs ${x.vs==='ahead'?'ah':'bh'}">${x.vs==='ahead'?'▲':'▼'} ${rtPts(x.gap)} ${x.vs==='ahead'?'ahead':'behind'}${sm?`<small>${sm}</small>`:''}</span>`;
+}
+function rtWhy(x){
+  const h=x.h, fix=`<a href="#" class="lnk" data-act="rtStart" data-id="${esc(h.id)}">Check the figures</a>`;
+  if(x.vs==='check'){
+    if(h.cls==='epf') return `PF earns the rate declared each year, so it cannot be this far from it. Something in Roots is likely not right: a withdrawal, an old PF moved in, or the “put in” total. ${fix} · <a href="#" class="lnk" data-tab="data" data-sub="stmts">Bring in the PF passbook</a>`;
+    const what=h.cls==='fd'?'An FD earns the rate printed on its receipt':'It earns a set rate';
+    return `${what}. ${rtPt(x.mine,x.r.approx)} means the start date or the amount put in is not what ${h.cls==='fd'?'the bank':'the scheme'} has${x.y.sr==='typical'?', or its rate is not Roots’ usual one: type it on the holding':''}. ${fix}`;
+  }
+  if(x.vs!=='behind') return '';
+  if(MF_CLS.has(h.cls)&&mfPlan(h)[0]==='regular') return `Part of it may be the Regular plan: it pays an agent about <b>${trim(mfGap(h))} point a year</b> more than the Direct plan of the same scheme, about ${fmt(mfExtra(h))} a year on ${fmt(h.value)}. <a href="#" class="lnk" data-tab="data" data-sub="funds">See Fund health ›</a>`;
+  if(['stocks','rsu'].includes(h.cls)) return `${!x.fdWay&&x.same!=null?`The same ${fmt(x.put)}, put into the broad market index on the same dates, would be worth about <b>${fmt(x.same)}</b>, ${fmt(x.same-h.value)} more. `:''}Over long periods most people who pick their own shares trail the market; the book starts with index funds for this reason. <a href="#" class="lnk" data-ownnote="index-etf-fof" data-book="lets-talk-mutual-funds">Why index funds come first</a>`;
+  if(Date.now()-x.from<3*RT_YR) return 'Held for under 3 years: too short to judge money that holds shares.';
+  return '';
+}
+function rtYsCell(x){
+  if(x.st==='ask') return `<td class="ys" colspan="2"><button class="lnk rt-ask" data-act="rtStart" data-id="${esc(x.h.id)}">${x.why==='odd'?'Check when you started':'Add when you started to see this'}</button></td>`;
+  if(x.st!=='ret') return `<td class="ys" colspan="2">${{int:'earns interest only',lent:'money lent: Roots does not judge it',jewel:'kept for the family: not counted',prop:''}[x.st]}</td>`;
+  const y=x.y, same=x.same!=null?fmt(x.same):'—';
+  const c=y.kind==='fd'?`<b>${esc(y.name)}</b>same money in an FD ${same}`
+    :y.kind==='set'?`<b>${esc(y.name)}</b>${esc(y.sub)}`
+    :x.fdWay?`<b>${esc(y.name)}</b>${y.sub?esc(y.sub)+'. ':''}Roots has no figures for it yet: beside an FD at ${trim(y.fd)}% for now, ${same}`
+    :`<b>${esc(y.name)}</b>${trim(rt1(x.ys))}% · same money ${same}`;
+  return `<td class="ys">${c}</td><td class="rt-vc">${rtVs(x)}</td>`;
+}
+function rtYardFold(){
+  const rows=SH().filter(h=>h.cls!=='realestate').map(rtRow); if(!rows.some(x=>x.st==='ret')) return '';
+  const R=rows.filter(x=>x.st==='ret'), by=k=>R.filter(x=>x.vs===k), A=by('ahead'), I=by('inline'), B=by('behind'), C=by('check');
+  const nms=a=>{const n=a.map(x=>rtNm(x.h)); return n.length>2?n.slice(0,2).join(', ')+' and '+(n.length-2)+' more':n.join(' and ')};
+  const fig=[[A,'ahead'],[I,'in line'],[B,'behind'],[C,'to check']].filter(p=>p[0].length).map(p=>p[0].length+' '+p[1]).join(' · ');
+  const st=C.length?{t:C.length+' to check',k:'na'}:B.length?{t:B.length+' behind',k:'mid'}:{t:'None behind',k:'ok'};
+  const fdWay=R.some(x=>x.fdWay), L=state.levers;
+  const lead=[B.length?`<b>${B.length} ${B.length===1?'trails':'trail'}</b> ${B.length===1?'its':'their'} yardstick: ${B.map(x=>`${rtNm(x.h)} (${rtPts(x.gap)} behind ${x.fdWay||x.y.kind==='fd'?'an FD':esc(x.y.name.replace(/^The /,'the '))})`).join(', ')}.`:'',
+    C.length?`<b>${C.length} ${C.length===1?'looks':'look'} wrong</b>: ${nms(C)} ${C.length===1?'earns':'earn'} a set rate, so a gap there means a figure is missing, not a bad year.`:''].filter(Boolean).join(' ');
+  const tiles=[[A,'ahead'],[I,'in line'],[B,'behind'],[C,'to check']].filter(p=>p[0].length).map(p=>`<div><b>${p[0].length} ${p[1]}</b>${nms(p[0])}</div>`).join('');
+  const tr=x=>{const w=x.st==='ret'?rtWhy(x):''; return `<tr data-edit="holdings:${esc(x.h.id)}" role="button" tabindex="0" title="Click to change it"${w?' class="has-why"':''}><td class="nm"><b>${rtNm(x.h)}</b><span>${esc(ownerName(x.h.owner))}${x.st==='ret'?' · since '+rtMon(x.from):''}</span></td><td class="r rt-w">${fmt(x.h.value)}</td><td class="r rt-c">${x.st==='ret'?`<span class="rt-v">${rtP(x.mine,x.r.approx)}</span>`:'<span class="rt-mu">—</span>'}</td>${rtYsCell(x)}</tr>${w?`<tr class="rt-why"><td colspan="5">${w}</td></tr>`:''}`};
+  const body=RT_GRP.map(([k,l])=>{const g=rows.filter(x=>rtGrp(x)===k&&x.st!=='prop'); return g.length?`<tr class="gh"><td colspan="5">${l}</td></tr>${g.map(tr).join('')}`:''}).join('');
+  const inner=`<p class="rt-fair"><b>A fair comparison</b> puts the same rupees, on the same dates, into something you could have had instead, and asks what they would be worth today. Each kind has its own: an index fund against the index it follows, shares you picked against the broad market, an active fund against the average fund of its kind, PF and FDs against the rate they earn. NPS, gold and other mixed money sit beside an FD and prices. A return set beside nothing tells you little.</p>
+    ${lead?`<p class="rt-sub">${lead}</p>`:''}<div class="rt-sum4">${tiles}</div>
+    <table class="own-t rt-t"><thead><tr><th>Holding</th><th class="r rt-w">Worth now</th><th class="r rt-c">Each year</th><th>Its yardstick</th><th>Against it</th></tr></thead><tbody>${body}</tbody></table>
+    <p class="rt-fine">Worked out on this Mac: the same rupees, on the same dates as yours, put into the yardstick. In line means within half a point a year. ${fdWay?`Roots has no index or fund-average figures yet, so funds and shares are set beside an FD at ${trim(+L.returns.fd)}% and prices rising ${trim(+L.inflation)}% a year for now. `:''}${R.some(x=>x.r.approx)?'≈ until statements bring in each purchase date. ':''}A past return does not say what comes next.</p>`;
+  return fold('rtys','Each holding against its yardstick',fig,st,inner,{icon:'scale'});
+}
+/* ---- wiring: Holdings ---- */
+{const o=ownRow; ownRow=function(h){let r=o.apply(this,arguments); try{const i=r.lastIndexOf('</tr>'); if(i>=0&&h&&h.cls!=='realestate') r=r.slice(0,i)+`<td class="r rt-c">${rtCell(h)}</td>`+r.slice(i)}catch(e){console.error(e)} return r}}
+{const o=ownTileFold; ownTileFold=function(t){let r=o.apply(this,arguments); try{if(!r) return r;
+  r=r.replace(/<\/th><\/tr><\/thead>/,'</th><th class="r rt-c" title="The yearly return, counting when each rupee went in">Each year</th></tr></thead>');
+  if(r.includes('</tr></tfoot>')){const ids=new Set(t.hs.map(h=>h.id)), R=rtOn(ids,scope); r=r.replace('</tr></tfoot>',`<td class="r rt-c">${R&&R.rate!=null?`<span class="rt-v">${rtP(R.rate*100,R.approx)}</span>`:''}</td></tr></tfoot>`)}
+  r=r.replace('This is the total gain since you bought, not the gain for each year. Something bought long ago will look better than something bought last year.','The gain is the total since you bought, so something bought long ago looks better than something bought last year. “Each year” is the yearly return, counting when each rupee went in, so old and new can be compared.');
+}catch(e){console.error(e)} return r}}
+{const o=ownHoldings; ownHoldings=function(){let r=o.apply(this,arguments); try{
+  const i=r.indexOf('<div class="own-tot">'), j=i<0?-1:r.indexOf('</div>',i); if(j<0) return r;
+  const f=rtYardFold(), add=rtCard()+(f?foldList([f]):''); r=r.slice(0,j+6)+add+r.slice(j+6);
+}catch(e){console.error(e)} return r}}
+/* ---- wiring: Home's "Profit or loss so far" row and card ---- */
+{const o=vDash; vDash=function(){let r=o.apply(this,arguments); try{
+  const i=r.indexOf('data-acc="f:dash/:gain"'), k=i<0?-1:r.indexOf('<span class="ft">',i), j=k<0?-1:r.indexOf('</span></span>',k); if(j<0) return r;
+  const R=rtFam(scope); if(R&&R.rate!=null) r=r.slice(0,j)+` · ${rtPt(R.rate*100,R.approx)} a year`+r.slice(j);
+}catch(e){console.error(e)} return r}}
+{const o=gainCard; gainCard=function(){let r=o.apply(this,arguments); try{if(!r) return r; const R=rtFam(scope); if(!R||R.rate==null) return r;
+  r=r.replace('</p><div class="scroll">',` Counting when each rupee went in, the ${R.n} ${R.n===1?'holding':'holdings'} Roots can judge (jewellery, savings accounts and money lent left out) grew <b>${rtP(R.rate*100,R.approx)} a year</b>, beside an FD at ${trim(+state.levers.returns.fd)}%. <a href="#" class="lnk" data-tab="data" data-sub="assets">See each one in Investments ›</a></p><div class="scroll">`)}catch(e){console.error(e)} return r}}
+/* the form's "Started on" says what it is used for now */
+{const o=fmField; fmField=function(list){const r=o.apply(this,arguments); try{if(list==='holdings'){const k=r.findIndex(g=>g&&g[0]==='since'); if(k>=0){r[k]=r[k].slice(); r[k][5]='When you first put money in. With “Total you put in”, it gives the yearly return and “Your investing journey”.'}}}catch(e){console.error(e)} return r}}
+/* "Add when you started": open the holding's form at "Total you put in" and "Started on" */
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act="rtStart"]'); if(!t||!state||locked) return; e.preventDefault(); e.stopPropagation();
+  const id=t.dataset.id, h=state.holdings.find(x=>x.id===id); if(!h) return; editing={list:'holdings',id}; render();
+  const f=document.querySelector(`[data-bind="holdings:${CSS.escape(id)}:${h.invested>0?'since':'invested'}"]`); if(f){f.scrollIntoView({block:'center'}); f.focus({preventScroll:true})}},true);
+/* p3-returns js end */
 
 /* p3-fix1 js start */
 /* Fixes after Wave 1 (build plan 3). Function declarations only, so nothing here is read before it is set at load. */

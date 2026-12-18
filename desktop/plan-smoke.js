@@ -91,6 +91,8 @@ app.whenReady().then(async () => {
     const m=[]; for(let i=0;i<36;i++) m.push({d:new Date(2020,i,1).getTime(),amt:-1000}); let fv=0; for(let i=0;i<36;i++) fv+=1000*Math.pow(1.1,(new Date(2023,0,1)-new Date(2020,i,1))/(365*864e5)); m.push({d:new Date(2023,0,1).getTime(),amt:fv});
     const b=xirr(m), c=xirr([{d:'2021-01-01',amt:-100}]), d=xirr([{d:'2021-01-01',amt:-100},{d:'2022-01-01',amt:-10}]);
     return JSON.stringify({ok:Math.abs(a-.1)<1e-4&&Math.abs(b-.1)<1e-4&&c===null&&d===null,why:(a*100).toFixed(3)+'%, monthly '+(b*100).toFixed(3)+'%'})`);
+  /* Wave 2 (p3-returns): retOf's family figure now counts only what retIn() counts (no jewellery, savings accounts or money lent), and
+     the sample's gold is two rows since fix 1, so the family is ≈5.75% (T2's mock said ≈5.7%, with its own gold figures). */
   await check('retOf(): family ≈5.7% (T2), index funds ≈7.3%, approx without transactions; exact with them', `${S}
     const f=retOf('family'), ix=state.holdings.find(h=>h.name==='Index fund SIPs'), i=retOf(ix.id), you=retOf(state.members[0].id);
     state.txns=[{h:ix.id,d:'2021-01-01',kind:'buy',amt:1e5},{h:ix.id,d:'2022-01-01',kind:'sell',amt:5e4}]; const ex=retOf(ix.id); state.txns=[];
@@ -419,6 +421,43 @@ app.whenReady().then(async () => {
     const big=(document.querySelector('.nw-v .tick')||{}).textContent, today=[...document.querySelectorAll('svg text')].map(t=>t.textContent).find(t=>/^Today /.test(t))||'', tile=(document.querySelector('.nw-n.nw-t')||{}).textContent;
     const f=fmt(totals().net), ok=big===f&&today==='Today '+f&&tile===f&&fmt(7935000+1e-6)===fmt(7935000-1e-6)&&fmt(7935000)===fmt(7934999.9999999);
     return JSON.stringify({ok,why:[big,today,tile].join(' | ')})`);
+
+  /* ---- p3-returns (Wave 2, T2-A + V1-A): yearly return column, family card, yardsticks ---- */
+  await check('p3-returns: family yearly return ≈5.75% from retOf(), on what retIn() counts (no jewellery, savings, money lent, property)', `${S}
+    const R=rtFam(''), f=retOf('family'), by=n=>state.holdings.find(h=>h.name===n), out=['Gold jewellery','Savings account','Loan to a cousin','Apartment'].every(n=>!retIn(by(n)));
+    const ok=Math.abs(R.rate-f.rate)<1e-6&&R.rate>.056&&R.rate<.059&&Math.abs(R.put-4580000)<1&&Math.abs(R.worth-6000000)<1&&R.n===8&&R.approx&&out&&retIn(by('Gold bonds (SGB)'))&&R.fdV>R.put&&R.prV>R.put;
+    return JSON.stringify({ok,why:'family '+(R.rate*100).toFixed(2)+'%, put '+fmt(R.put)+', worth '+fmt(R.worth)+', FD same money '+fmt(R.fdV)+', prices '+fmt(R.prV)+'; retOf family '+(f.rate*100).toFixed(2)+'%'})`);
+  await check('p3-returns: each person and each holding read retOf(); PF and the FD "to check" against their own rate, NPS ahead of an FD, shares behind', `${S}
+    const by=n=>rtRow(state.holdings.find(h=>h.name===n)), ix=by('Index fund SIPs'), pf=by('Employer PF'), fd=by('Fixed deposits'), nps=by('NPS pension account'), sh=by('Shares we bought ourselves');
+    const same=Math.abs(ix.mine/100-retOf(ix.h.id).rate)<1e-9, you=rtFam(state.members[0].id), sp=rtFam(state.members[1].id);
+    const ok=same&&pf.vs==='check'&&pf.ys===rule('pf.rate')&&fd.vs==='check'&&nps.vs==='ahead'&&sh.vs==='behind'&&sh.fdWay&&by('Gold jewellery').st==='jewel'&&by('Gold bonds (SGB)').st==='ret'&&by('Gold bonds (SGB)').vs==='ahead'&&by('Loan to a cousin').st==='lent'&&by('Savings account').st==='int'&&you.rate>0&&sp.rate>0;
+    return JSON.stringify({ok,why:'index '+rt1(ix.mine)+'%, PF '+rt1(pf.mine)+'% vs '+pf.ys+'%, FD '+rt1(fd.mine)+'%, You '+(you.rate*100).toFixed(1)+'%, Spouse '+(sp.rate*100).toFixed(1)+'%'})`);
+  await check('p3-returns: with a broad-market figure from rule() the shares are 7.6 points behind it (V1 mock) and the same ₹5 L would be about ₹9.5 L', `${S}
+    state.rules={'yard.broad':{value:'',from:'2000-01-01'},'yard.top50':{value:{rate:''},from:'2000-01-01'}}; const e1=rtRow(state.holdings.find(h=>h.cls==='stocks')), e2=rtRow(state.holdings.find(h=>h.name==='Index fund SIPs'));
+    if(!e1.fdWay||!e2.fdWay) return JSON.stringify({ok:false,why:'an empty yardstick value was used as a figure'});
+    state.rules={'yard.broad':{value:10.4,from:'2000-01-01'}}; const sh=rtRow(state.holdings.find(h=>h.cls==='stocks')); state.rules={};
+    const ok=!sh.fdWay&&sh.ys===10.4&&sh.gap===-7.6&&sh.vs==='behind'&&sh.same>9.3e5&&sh.same<9.8e5;
+    return JSON.stringify({ok,why:'gap '+sh.gap+', same money '+fmt(sh.same)})`);
+  await check('p3-returns: dated transactions make the return exact (no ≈); a Regular plan that trails gets its reason line', `${S}
+    const ix=state.holdings.find(h=>h.name==='Index fund SIPs'); state.txns=[{h:ix.id,d:'2020-01-10',kind:'buy',amt:1e6},{h:ix.id,d:'2022-01-10',kind:'buy',amt:3e5}];
+    const x=rtRow(ix), cell=rtCell(ix); state.txns=[];
+    const mf=state.holdings.find(h=>h.name==='Mutual fund SIPs'); mf.fundPlan='regular'; mf.value=5.6e5; const r=rtRow(mf), w=rtWhy(r);
+    const ok=!x.r.approx&&!cell.includes('≈')&&r.vs==='behind'&&/Regular plan/.test(w)&&/Fund health/.test(w);
+    return JSON.stringify({ok,why:'exact '+rt1(x.mine)+'%; regular '+rt1(r.mine)+'%'})`);
+  await check('p3-returns: Holdings shows the column in every kind, the card and the yardstick fold; a typed holding with no start asks for it and opens the form there', `${S}
+    tab='data'; sub.data='assets'; scope=''; render(); const m=document.getElementById('main'), t=m.textContent;
+    const cols=m.querySelectorAll('table.own-t:not(.rt-t) thead th.rt-c').length===m.querySelectorAll('table.own-t:not(.rt-t)').length;
+    const card=!!m.querySelector('.rt-card')&&t.includes('counting when each rupee went in')&&!!m.querySelector('[data-acc$=":rtys"]');
+    const h=state.holdings.find(x=>x.cls==='stocks'); delete h.since; delete h.invested; render(); const b=document.querySelector('[data-act="rtStart"]'); b.click();
+    const opened=editing&&editing.id===h.id&&/:invested$/.test((document.activeElement||{}).dataset?.bind||''); editing=null; render();
+    const mine=[...m.querySelectorAll('.rt-card,[data-acc$=":rtys"],.rt-c')].map(e=>e.textContent).join(' '), clean=!/NaN|undefined|Infinity|\\[object/.test(m.textContent)&&!/nifty|sensex|\\bbse\\b|\\bnse\\b/i.test(mine);
+    return JSON.stringify({ok:cols&&card&&!!b&&opened&&clean,why:[cols,card,!!b,opened,clean].join(',')})`);
+  await check('p3-returns: an index fund named by its index gets a plain yardstick name; Home and the empty family stay clean', `${S}
+    const ix=state.holdings.find(h=>h.name==='Index fund SIPs'); ix.name='Nifty Next 50 Index Fund'; const y=rtYard(ix);
+    tab='dash'; render(); const home=document.getElementById('main').innerHTML.includes(' a year')&&/Profit or loss so far[^<]*<\\/b><span>[^<]*a year/.test(document.getElementById('main').innerHTML);
+    state=defaults(); tab='data'; sub.data='assets'; render(); const empty=!document.querySelector('.rt-card')&&rtFam('')&&rtFam('').rate==null;
+    return JSON.stringify({ok:y.name==='The next 50 companies index'&&!/nifty/i.test(y.name+(y.sub||''))&&home&&empty,why:y.name+', home '+home+', empty '+empty})`);
+  /* p3-returns end */
 
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
