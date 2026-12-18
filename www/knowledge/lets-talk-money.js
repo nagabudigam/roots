@@ -23,6 +23,7 @@ window.ROOTS_KB.books.push({
   title: "Let's Talk Money",
   author: 'Monika Halan',
   year: 2018,
+  blurb: 'A plain-language guide for Indian families: build a money box in order, from cash flow and an emergency fund to insurance, investing by when you need the money, and a will.',
   topics: [
 
 { id: 'money-box', ch: 1, title: 'Think of your money as a box with cells', go: 'checkup',
