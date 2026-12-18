@@ -5504,6 +5504,69 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 /* Person pills: full first names at desktop widths */
 @media (min-width:600px){.scope .sh-nm{max-width:16em}}
 /* p3-lead-ui css end */
+/* p3-spend css */
+/* L7-A regular payments and checks; L8-A safe to spend, optional limits, what gives way. Scoped to .sp-* */
+.sp-hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;margin:0 0 6px}.sp-hd h2{margin:0}
+.sp-sp{flex:1}
+.sp-chk{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--grid)}
+.sp-hd+.sp-chk{border-top:0;padding-top:6px}
+.sp-ci{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--wash);color:var(--text2)}.sp-ci .ic{width:15px;height:15px}
+.sp-chk.warn .sp-ci{background:color-mix(in srgb,var(--tl-amber) 16%,var(--surface));color:var(--tl-amber)}
+.sp-chk.mid .sp-ci{background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--text2)}
+.sp-cb>b{display:block;font-size:14.5px;line-height:1.4}.sp-cb p{margin:3px 0 8px;font-size:13.5px;line-height:1.5;color:var(--text2)}.sp-cb p b{color:var(--text)}
+.sp-cr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.sp-acts{display:flex;flex-wrap:wrap;gap:6px}
+.sp-ln{font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px;padding:0}.sp-ln .ic{width:13px;height:13px}
+.sp-step{margin:8px 0 0!important;font-size:12.5px;color:var(--text2)}.sp-step b{color:var(--text)}
+.sp-more{margin:8px 0 0;padding-top:10px;border-top:1px solid var(--grid);font-size:13.5px;color:var(--text2)}
+.sp-seen .sub{margin:0 0 8px}
+.sp-t td.sp-day{white-space:nowrap;color:var(--text2);font-size:13px}
+.sp-t td.sp-ty{font-size:13px;color:var(--text2);min-width:150px}.sp-t td.sp-ty .in-chip{white-space:normal;text-align:left}
+.sp-t td.nm{min-width:170px}.sp-t td.nm span{max-width:340px}
+.sp-t small.sp-warn{display:block;font-size:11.5px;font-weight:600;color:var(--tl-amber)}
+.sp-up{color:var(--tl-amber);margin-right:3px}.sp-up .ic{width:12px;height:12px;vertical-align:-1px}
+.sp-t tr.sp-sub td{font-weight:600;font-size:13px;border-top:1px solid var(--axis)}
+.sp-nm{width:100%;max-width:220px;padding:4px 8px;font-size:13px;font-weight:600}
+.sp-hide{font-size:12px;padding:0;margin-left:8px;flex:none}
+.sp-nmw{display:flex!important;align-items:center;gap:0}.sp-nmw .sp-nm{flex:1 1 auto;min-width:0;max-width:260px}
+.sp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;font-size:13px}.sp-foot .lnk{font-size:13px;font-weight:600;padding:0}
+.sp-rem{display:inline-flex;align-items:center;gap:5px;color:var(--text2)}.sp-rem .ic{width:14px;height:14px}
+.sp-foot .seg button{min-height:28px;padding:2px 12px}
+.sp-pay{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 12px;margin:0 0 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.sp-pay>div{display:flex;flex-direction:column}.sp-pay>div b{font-size:15px;font-variant-numeric:tabular-nums}.sp-pay>div span{font-size:12.5px;color:var(--text2)}
+.sp-rvw{margin-top:10px}.sp-rv{align-items:center}.sp-rv>span:first-child{line-height:1.45}.sp-rv b{white-space:normal;text-align:left}
+.sp-dn{margin:10px 0 0}
+.sp-2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px 22px;align-items:start}
+.sp-wr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid var(--grid);font-size:13.5px}
+.sp-wr>span{display:flex;flex-direction:column;min-width:0}.sp-wr small{font-size:12px;color:var(--text3);line-height:1.4;margin-top:1px}
+.sp-wr b{font-weight:600}.sp-wr>span>b{font-weight:500}.sp-v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-wr.sp-short .sp-v{color:var(--tl-amber)}
+.sp-wr.sp-tot{border-bottom:0;border-top:1.5px solid var(--axis);margin-top:2px;padding-top:9px}.sp-wr.sp-tot>span>b{font-weight:600}.sp-wr.sp-tot .sp-v{font-size:17px}
+.sp-plan{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--wash)}
+.sp-plan .l{font-size:12.5px;color:var(--text2)}.sp-big{display:block;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;margin:2px 0 4px}
+.sp-plan p{margin:0 0 6px;font-size:13px;line-height:1.5;color:var(--text2)}.sp-plan p b{color:var(--text)}
+.sp-plan .sp-wr:last-child{border-bottom:0}
+.sp-lim{padding:10px 0;border-bottom:1px solid var(--grid)}
+.sp-lh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 6px;font-size:14px}
+.sp-bar{position:relative;height:8px;border-radius:6px;background:var(--wash);overflow:visible}
+.sp-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--s2,var(--accent));min-width:4px}
+.sp-bar i.warn{background:var(--tl-amber)}
+.sp-bar em{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--text);opacity:.7;border-radius:1px}
+.sp-lf{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--text2);margin-top:5px;font-variant-numeric:tabular-nums}
+.sp-all{display:flex;justify-content:space-between;gap:10px;padding:10px 0 4px;font-size:14px}.sp-all span{font-variant-numeric:tabular-nums;font-weight:600}
+.sp-warnb{display:flex;gap:10px;align-items:flex-start;margin:10px 0 4px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--tl-amber) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--tl-amber) 32%,var(--border))}
+.sp-warnb>.ic{width:16px;height:16px;color:var(--tl-amber);flex:none;margin-top:2px}.sp-warnb p{margin:0;font-size:13.5px;line-height:1.55}
+.sp-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.sp-type{margin-top:10px;padding:12px;border:1px dashed var(--border);border-radius:10px}
+.sp-tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px}.sp-tg label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--text2)}
+.sp-way{margin-top:12px}.sp-wt td{font-size:13px;line-height:1.45;vertical-align:top}.sp-wt td.r{font-weight:600}.sp-wt td:last-child{white-space:nowrap}
+.sp-er{display:grid;grid-template-columns:minmax(0,1fr) 150px auto 32px;gap:8px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--grid)}
+.sp-ra{display:flex;align-items:center;gap:4px;color:var(--text2)}.sp-ra input{text-align:right}
+.sp-lcb{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--text2);white-space:nowrap}.sp-lcb input{width:auto}
+.sp-er .x{width:28px;height:28px}.sp-er .x .ic{width:14px;height:14px}
+.sp-tot2{font-size:13px;color:var(--text2);margin:10px 0 0}.sp-tot2 b{color:var(--text)}.sp-tot2.sp-warn b{color:var(--tl-amber)}
+@media (max-width:760px){.sp-2{grid-template-columns:1fr}}
+@media (max-width:640px){.sp-chk{grid-template-columns:1fr}.sp-ci{display:none}.sp-er{grid-template-columns:1fr 120px 32px}.sp-er .sp-lcb{grid-column:1/-1;grid-row:2}.sp-t td.nm span{max-width:none}.sp-foot .sp-sp{display:none}}
+/* p3-spend css end */
 </style>
 </head>
 <body>
@@ -17302,6 +17365,477 @@ document.addEventListener('change',e=>{const i=e.target; if(i&&i.type==='date') 
 if(typeof OB_KINDS!=='undefined'){const s=OB_KINDS.find(z=>z[0]==='other'); if(s&&s[3]==='Chit fund, crypto, RSUs…') s[3]='Chit fund, crypto, RSUs and more'}
 /* p3-ui-forms js end */
 
+/* p3-spend js start */
+/* Build plan 3, Wave 3, area spend (Income & spending). Nothing here runs at load except wrapping.
+   L7-A: once a bank account's statements cover two or more whole months, I1-A's "Seen in your bank statement" card grows into a
+   month-by-month table of what repeats (what goes out on Money out, what comes in on Money in), with "Worth a look" above it on
+   Money out: an account Roots does not know, taken twice, a bill that went up, a new monthly charge. Roots keeps a small record per
+   payee (state.bankReg: a one-way key made from the line, the kind or the family's own name, the dates and amounts for the last
+   6 months), never the narration, never the file. A statement that covers several whole months keeps a summary for each of them
+   in state.bankSeen (I1-A kept only the last).
+   L8-A: what is safe to spend this month, in money-box order (spSafe); up to four limits on optional money (state.spLimits); each
+   month's total per kind of optional spending from a statement, or what the family types (state.spSpent, never the lines); and what
+   gives way when optional spending runs past the plan (spGiveWay).
+   Owner functions: spRegular(), spChecks(), spHealthAside(), spSafe(), spLimitsNow(), spGiveWay(). */
+const SP_KEEP=6;
+/* the kind of a regular payment, from a small list of payee patterns kept here and never shown. [pattern, name, group, varies] */
+const SP_KINDS=[
+  [/electric|power\s*(bill|supply|dist)|energy\s*bill|discom|bescom|msedcl|tneb|bses|cesc/i,'Electricity bill','bills',1],
+  [/broadband|fib(er|re)|wi-?fi|internet\s*(bill|service)|\bisp\b/i,'Broadband','bills'],
+  [/postpaid|prepaid|mobile\s*(bill|plan|recharge)|recharge|phone\s*(bill|plan)|airtel|\bjio\b|vodafone|bsnl/i,'Phone plan','bills'],
+  [/\blpg\b|gas\s*(cyl|book|refill)|cylinder|indane|bharat\s*gas|hp\s*gas/i,'Cooking gas cylinder','bills',1],
+  [/piped\s*gas|\bpng\b|gas\s*bill/i,'Piped gas','bills',1],
+  [/water\s*(bill|board|tax|charge)/i,'Water bill','bills',1],
+  [/maintenance|society|\brwa\b|apartment\s*assoc|owners?\s*assoc/i,'Society maintenance','bills'],
+  [/\bdth\b|cable\s*tv|tata\s*play|dish\s*tv|d2h/i,'TV subscription','bills'],
+  [/stream|netflix|prime\s*video|hotstar|spotify|youtube|zee5|sony\s*liv|\bott\b/i,'Streaming subscription','opt'],
+  [/\bgym\b|fitness|club\s*fee/i,'Gym or club','opt'],
+  [/house\s*rent|\brent\b/i,'Rent','bills'],
+  [/domestic\s*help|house\s*help|\bmaid\b|\bcook\b/i,'Domestic help','bills']];
+/* words that place a line of optional spending: eating out, trips and outings, shopping. Never shown; a company is never named. */
+const SP_OPT={eat:/restaurant|\bcafe|caf[eé]\b|food\s*(delivery|court)|dining|zomato|swiggy|eatery|bakery|pizza|biryani|dhaba|bistro/i,
+  trips:/travel|\btrip|holiday|railway|irctc|airline|flight|bus\s*ticket|hotel|resort|makemytrip|goibibo|movie|cinema|theatre|outing|tour/i,
+  shop:/online\s*shop|shopping|\bmall\b|cloth|apparel|fashion|footwear|amazon|flipkart|myntra|ajio|nykaa|electronics|gadget|\bstore\b|\bshop\b/i};
+const SP_NOTOPT=/grocer|kirana|supermarket|vegetable|\bmilk|dairy|pharma|chemist|medical|hospital|fuel|petrol|diesel|school|fees/i;
+const SP_GRP_OUT=[['bills','Bills'],['family','Family'],['loan','Loan and investing'],['other','Other money out']];
+const spYm=iso=>String(iso||'').slice(0,7);
+const spMonName=(ym,long)=>{const [y,m]=String(ym).split('-').map(Number); return new Date(y,m-1,1).toLocaleDateString('en-IN',{month:long?'long':'short'})};
+const spDim=ym=>{const [y,m]=String(ym).split('-').map(Number); return new Date(y,m,0).getDate()};
+const spDayTxt=n=>n>=28?'last day':n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
+const spShort=iso=>{const t=dayMs(iso); return isFinite(t)?new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):''};
+let spUi={more:false,edit:false,way:false,type:false,lim:null};
+
+/* ---- one bank line: its payee, its kind, whether it goes to the holder's own account ---- */
+function spSig(nar){
+  let s=String(nar||'').toLowerCase().replace(/[x*]{2,}\d+/g,' ').replace(/\d{5,}/g,' ').replace(/@\S+/g,' ');
+  s=s.replace(/\b(upi|imps|neft|rtgs|nach|ach|ecs|pos|debit|card|billpay|bbps|mmt|inb|ib|tpt|by|to|from|transfer|trf|txn|payment|dr|cr|d|c|ok\w*bank|okaxis|okicici|okhdfc|oksbi|ybl|paytm|ibl)\b/g,' ');
+  return s.replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(w=>w.length>1||/\d/.test(w)).slice(0,5).join(' ');
+}
+function spSelf(nar,holder){
+  const H=String(holder||'').toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/).filter(w=>w.length>1); if(!H.length) return null;
+  const n=' '+String(nar||'').toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ', full=H.every(w=>n.includes(' '+w+' ')), ini=H.length>1&&n.includes(' '+H.at(-1)+' ')&&n.includes(' '+H[0][0]+' ');
+  if(!full&&!ini&&!/\bown\s*(a\/?c|account)\b/i.test(nar)) return null;
+  const m=/[x*]{2,}(\d{3,8})/i.exec(nar)||/a\/?c\s*(?:no\.?)?\s*\d*?(\d{4})\b/i.exec(nar); return {end:m?m[1].slice(-4):''};
+}
+function spMem(nar){
+  const n=' '+String(nar||'').toLowerCase().replace(/[^a-z]+/g,' ')+' ';
+  for(const m of state.members) if(m.rel!=='self'){const w=String(m.name||'').trim().toLowerCase(); if(w.length>=3&&w!=='you'&&n.includes(' '+w+' ')) return m}
+  if(/ (mother|father|amma|appa|papa|mummy|maa|mom|dad) /.test(n)){const p=state.members.find(m=>m.rel==='parent'); if(p) return p}
+  return null;
+}
+/* each line of a statement, as Roots would keep it: a one-way key, a kind, the date and the amount (the narration is not kept) */
+function spLines(f,A){
+  const d=f.d, S=inBankSort(f), acct=d.acct||'', out=[];
+  for(const r of S.rows){const x=d.lines[r.i]; if(!x||!(x.amt>0)) continue; const nar=x.nar||'', cat=r.cat, self=spSelf(nar,d.holder), K=SP_KINDS.find(z=>z[0].test(nar));
+    let k, name='', g='', varies=0;
+    if(x.dir==='in'){
+      if(self){k='self:'+self.end; name='From yourself'; g='self'}
+      else if(cat==='salary'){k='sal'; name='Take-home pay'; g='pay'}
+      else if(cat==='income'&&r.id){k='inc:'+r.id; name=(state.incomes.find(y=>y.id===r.id)||{}).name||'Money in'; g='inc'}
+      else if(cat==='income'){k='int'; name='Bank interest'; g='int'}
+      else{k='in:'+spSig(nar); g='in'}}
+    else{
+      if(cat==='emi'){const l=state.loans.find(y=>y.id===r.id); k='emi:'+(r.id||spSig(nar)); name=(l&&l.name?l.name:'Loan')+' EMI'; g='loan'}
+      else if(cat==='sip'){k='sip'; name='SIPs'; g='loan'}
+      else if(cat==='nps'){k='nps'; name='NPS'; g='loan'}
+      else if(cat==='prem'){k='prem:'+(r.id||spSig(nar)); name='Insurance premium'; g='other'}
+      else if(cat==='card'){k='card'; name='Credit card bill'; g='other'; varies=1}
+      else if(self){k='self:'+self.end; name='To yourself'; g='self'}
+      else if(K){k='k:'+spSig(nar); name=K[1]; g=K[2]; varies=K[3]?1:0}
+      else{const m=spMem(nar);
+        if(m){k='mem:'+m.id; name='To '+String(m.name||'').trim(); g='family'}
+        else if(r.lab==='School'||/school|tuition|college/i.test(nar)||(cat==='must'&&r.id&&/school|tuition|college/i.test((state.expenses.find(y=>y.id===r.id)||{}).name||''))){k='k:'+spSig(nar); name='School'; g='family'}
+        else if(cat==='must'&&r.id){const e=state.expenses.find(y=>y.id===r.id); k='k:'+spSig(nar); name=e&&e.name||''; g='bills'}
+        else{k='o:'+spSig(nar); g='other'}}}
+    out.push({i:r.i,d:x.d,amt:Math.round(x.amt),dir:x.dir,k:hashTxt(acct+'|'+x.dir+'|'+k),name,g,varies,self:self?self.end:null,ask:cat==='ask',ans:A?A['b:'+f.id+':'+r.i]:undefined})}
+  return out;
+}
+/* whole calendar months inside a statement's dates */
+function spWholeIn(from,to){const a=dayMs(from), b=dayMs(to), out=[]; if(!isFinite(a)||!isFinite(b)) return out;
+  const s=new Date(a); let y=s.getFullYear(), m=s.getMonth(); if(s.getDate()>1){m++; if(m>11){m=0;y++}}
+  for(let i=0;i<36;i++){const last=new Date(y,m+1,0).getTime(); if(last>b+864e5-1) break; out.push(`${y}-${pad(m+1)}`); if(++m>11){m=0;y++}}
+  return out}
+/* the whole months Roots has a summary for, for one account (holding) */
+const spAk=x=>x&&x.acct?'a:'+x.acct:'h:'+(x&&x.h);
+function spWhole(ak,S){S=S||state; const B=(S.bankSeen||[]).filter(b=>b&&spAk(b)===ak&&b.ym); return [...new Set(B.filter(b=>b.whole!==false&&spWholeIn(b.from,b.to).includes(b.ym)).map(b=>b.ym))].sort()}
+/* one month's summary from a statement (I1-A's own sum, for another month of the same file) */
+function spMonthSum(f,ym){const d=f.d, [y,m]=ym.split('-').map(Number), a=new Date(y,m-1,1).getTime(), b=new Date(y,m,0).getTime();
+  const {s}=inBankSum({...f,d:{...d,from:a,to:b}}), L=d.lines.filter(x=>x.t>=a&&x.t<b+864e5); if(L.length) s.close=L.at(-1).bal; return s}
+/* fold one statement into a family record S (the real state, or a copy for the review): month summaries and the payee record */
+function spTake(S,f,h,A,at,allMonths){
+  const d=f.d, from=isoOf(d.from), to=isoOf(d.to), acct=d.acct||'', W=spWholeIn(from,to), seen=[];
+  if(!Array.isArray(S.bankSeen)) S.bankSeen=[]; if(!Array.isArray(S.bankReg)) S.bankReg=[];
+  const last=inMonth(d).ym;
+  for(const ym of W.concat(allMonths&&!W.includes(last)?[last]:[])){if(!allMonths&&ym===last) continue;
+    const e={at,h,acct,from,to,...spMonthSum(f,ym),whole:W.includes(ym)}; e.ym=ym; e.name=spMonName(ym,1);
+    seen.push(...S.bankSeen.filter(b=>b.h===h&&b.ym===ym)); S.bankSeen=S.bankSeen.filter(b=>!(b.h===h&&b.ym===ym)).concat([e])}
+  for(const b of S.bankSeen) if(b.at===at&&b.h===h&&b.whole==null) b.whole=W.includes(b.ym);
+  const L=spLines(f,A), R=S.bankReg, by=new Map();
+  for(const x of L){if(!by.has(x.k)) by.set(x.k,{x,hits:[]}); by.get(x.k).hits.push([x.d,x.amt])}
+  const ak=spAk({acct,h}); for(const r of R) if(spAk(r)===ak) r.hits=r.hits.filter(z=>z[0]<from||z[0]>to);
+  for(const [k,{x,hits}] of by){let r=R.find(y=>y.k===k);
+    if(!r){r={k,h,acct,dir:x.dir,name:x.name,g:x.g,hits:[]}; if(x.varies) r.varies=1; if(x.self!=null) r.self=x.self; R.push(r)}
+    r.h=h; r.acct=acct; if(x.name&&!r.lab) r.name=x.name; if(x.ans) r.ans=x.ans; if(x.ask) r.ask=1;
+    r.hits=r.hits.concat(hits).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)}
+  spPrune(S,ak);
+  return seen;
+}
+function spPrune(S,ak){
+  const R=S.bankReg||[], mine=R.filter(r=>spAk(r)===ak), newest=mine.reduce((m,r)=>r.hits.length&&r.hits.at(-1)[0]>m?r.hits.at(-1)[0]:m,''); if(!newest) return;
+  const n=new Date(dayMs(newest)), cut=isoOf(new Date(n.getFullYear(),n.getMonth()-(SP_KEEP-1),1)), stale=isoOf(dayMs(newest)-62*864e5);
+  for(const r of mine) r.hits=r.hits.filter(z=>z[0]>=cut);
+  S.bankReg=R.filter(r=>spAk(r)!==ak||(r.hits.length&&(r.name||r.lab||r.ans||r.hide||new Set(r.hits.map(z=>spYm(z[0]))).size>1||r.hits.at(-1)[0]>=stale)));
+}
+
+/* ---- L7-A: what repeats, account by account (owner function) ---- */
+function spRow(r,M){
+  const H=r.hits.filter(z=>M.includes(spYm(z[0]))), by={}; for(const z of H)(by[spYm(z[0])]=by[spYm(z[0])]||[]).push(z);
+  const inM=M.filter(m=>by[m]), dOf=m=>{const v=+by[m][0][0].slice(8,10); return v>=28?31:v}, need=Math.min(2,M.length);
+  let mon=false, day=null, gap=null, next=null;
+  if(inM.length>=need&&(r.dir==='out'||r.g!=='int')){const ds=inM.map(dOf).sort((a,b)=>a-b), med=ds[Math.floor((ds.length-1)/2)]; mon=ds.every(v=>Math.abs(v-med)<=4);
+    const am=inM.map(m=>by[m][0][1]); if(mon&&!r.varies&&Math.max(...am)/Math.min(...am)>1.35) mon=false; if(mon) day=med}
+  if(!mon&&r.hits.length>=2&&r.name&&['bills','opt','family'].includes(r.g)){const t=r.hits.map(z=>dayMs(z[0])), G=t.slice(1).map((v,i)=>Math.round((v-t[i])/864e5)), am=r.hits.map(z=>z[1]);
+    if(G.every(g=>g>=15)&&Math.max(...G)-Math.min(...G)<=7&&Math.max(...am)/Math.min(...am)<=1.35){gap=Math.round(G.reduce((a,b)=>a+b,0)/G.length); next=isoOf(t.at(-1)+gap*864e5)}}
+  if(!mon&&!gap&&r.g!=='int') return null;
+  if(r.g==='int'){const l=new Date(dayMs(r.hits.at(-1)[0])), q=Math.floor(l.getMonth()/3)*3+5; next=isoOf(new Date(l.getFullYear(),q+1,0))}
+  const lm=M.at(-1), L=by[lm]||[], tw=L.length>=2?L.find((z,i)=>L.some((w,j)=>j>i&&w[1]===z[1]&&Math.abs(dayMs(w[0])-dayMs(z[0]))<=3*864e5)):null;
+  const tw2=tw?L.find(w=>w!==tw&&w[1]===tw[1]):null, first=r.hits[0][0];
+  let up=null; if(mon&&!r.varies&&L.length&&!tw){const pr=M.slice(0,-1).filter(m=>by[m]).map(m=>by[m][0][1]); if(pr.length){const p=Math.max(...pr), v=L[0][1]; if(v-p>=Math.max(100,p*.1)) up={from:p,to:v,d:L[0][0],pr:M.slice(0,-1).filter(m=>by[m])}}}
+  const isNew=mon&&M.length>=3&&!by[M[0]]&&first>=M[1]+'-01'?M[1]:null;
+  const sum=m=>by[m]?by[m].reduce((s,z)=>s+z[1],0):null;
+  return {r,name:r.lab||(r.notMine?`To an account ending ${r.self||''}`:r.name)||'',g:r.g,dir:r.dir,mon,day,gap,next,by,cells:M.map(sum),last:L.length?L[0][1]:null,twice:tw?{a:tw[1],d1:tw[0],d2:tw2[0]}:null,up,isNew,varies:!!r.varies,yr:(L.length?L[0][1]:(H.at(-1)||[0,0])[1])*(mon?12:gap?Math.round(365/gap):1)};
+}
+function spRegular(){
+  const out={acc:[]}; if(!state) return out; const R=(state.bankReg||[]).filter(r=>r&&Array.isArray(r.hits)&&r.hits.length);
+  for(const ak of [...new Set(R.map(spAk))]){const M=spWhole(ak).slice(-3); if(M.length<2) continue;
+    const mine=R.filter(r=>spAk(r)===ak), h=(mine.find(r=>r.h)||{}).h, rows=mine.filter(r=>!r.hide).map(r=>spRow(r,M)).filter(Boolean), hid=mine.filter(r=>r.hide).map(r=>spRow(r,M)).filter(Boolean);
+    const seenNm={}; for(const x of rows.slice().sort((a,b)=>a.r.hits[0][0]<b.r.hits[0][0]?-1:1)) if(x.name&&!x.r.lab){const k=x.dir+x.name; if(seenNm[k]) x.name='Second '+x.name.replace(/^./,c=>c.toLowerCase()); seenNm[k]=1}
+    const hd=state.holdings.find(y=>y.id===h), acct=(mine.find(r=>r.acct)||{}).acct||'';
+    out.acc.push({ak,h,acct,hd,M,from:M[0]+'-01',to:M.at(-1)+'-'+pad(spDim(M.at(-1))),out:rows.filter(x=>x.dir==='out'),inn:rows.filter(x=>x.dir==='in'),hid})}
+  out.acc.sort((a,b)=>b.M.length-a.M.length||(a.to<b.to?1:-1));
+  return out;
+}
+/* which typed line a regular payment belongs to, and whether it matches */
+function spTyped(x){
+  const E=state.expenses, a=(x.g==='loan'?x.cells.filter(v=>v!=null).at(-1):x.last)??(x.cells.filter(v=>v!=null).at(-1)||0), near=(t,v)=>t>0&&v>0&&Math.abs(t-v)<=Math.max(5,t*.01);
+  const byName=re=>E.find(e=>re.test(e.name||'')), opt=E.find(e=>e.kind==='lifestyle'&&e.amount>0);
+  if(x.dir==='in'){
+    if(x.g==='pay'){const m=state.members.filter(m=>m.income>0).find(m=>near(m.income/12,a))||state.members.find(m=>m.rel==='self'&&m.income>0); return m?{lab:`${flPoss(m.name).replace(/^./,c=>c.toUpperCase())} take-home`,amt:m.income/12,ok:near(m.income/12,a)}:{lab:'Not typed'}}
+    if(x.g==='inc'){const i=state.incomes.find(y=>'Money in'!==x.name&&y.name===x.r.name)||state.incomes.find(y=>near(incMonthly(y),a)); return i?{lab:esc(i.name||'Money in'),amt:incMonthly(i),ok:near(incMonthly(i),a)}:{lab:'Not typed'}}
+    if(x.g==='int'){const v=(x.r.hits.reduce((s,z)=>s+z[1],0))/3; return {lab:`Not typed · about ${fmt(Math.round(v/10)*10)} a month`,none:1}}
+    if(x.g==='self') return {lab:'Moved, not earned'};
+    return {lab:'Not typed',none:1}}
+  if(x.g==='self') return {lab:'Moved, not spent'};
+  if(x.r.notMine&&x.r.ans) return {lab:x.r.ans==='spend'?'Spending':x.r.ans==='lent'?'Money lent':'Left out'};
+  if(x.g==='loan'){
+    if(/EMI$/.test(x.r.name)){const l=state.loans.find(l=>l.emi>0&&near(l.emi,a))||state.loans.find(l=>l.emi>0); return l?{lab:esc(l.name||'Loan'),amt:l.emi,ok:near(l.emi,a)}:{lab:'Not typed'}}
+    if(x.r.name==='NPS'){const n=state.holdings.find(h=>h.cls==='nps'&&h.monthly>0&&near(h.monthly,a))||state.holdings.find(h=>h.cls==='nps'&&h.monthly>0); return n?{lab:'NPS',amt:n.monthly,ok:near(n.monthly,a)}:{lab:'Not typed'}}
+    const own=x.r.h&&(state.holdings.find(y=>y.id===x.r.h)||{}).owner, L0=state.holdings.filter(h=>h.monthly>0&&MF_CLS.has(h.cls)), L1=L0.filter(h=>!own||h.owner===own), t1=L1.reduce((s,h)=>s+h.monthly,0), L=near(t1,a)||!near(L0.reduce((s,h)=>s+h.monthly,0),a)?L1:L0, t=L.reduce((s,h)=>s+h.monthly,0);
+    return t?{lab:L.length===1?esc(L[0].name||'SIP'):'SIPs you typed',amt:t,ok:near(t,a)}:{lab:'Not typed'}}
+  if(x.r.name==='Credit card bill') return {lab:'Spending'};
+  if(x.r.name==='Insurance premium'){const p=state.policies.find(p=>p.premium>0&&(near(p.premium,a)||near(p.premium/12,a))); return p?{lab:esc(p.name||'Policy'),amt:p.premium,ok:true}:{lab:'Insurance'}}
+  if(x.g==='opt') return opt?{lab:`${esc(opt.name)} · optional`}:{lab:'Optional spending'};
+  if(x.g==='family'){const e=E.find(e=>near(e.amount,a))||(x.r.name==='School'?byName(/school|fee|educat|tuition/i):byName(/support|parent|mother|father|family|medicine/i)); return e?{lab:esc(e.name||'Spending'),amt:e.amount,ok:near(e.amount,a)}:{lab:'Not typed'}}
+  if(x.g==='bills'){const util=/Electricity|Broadband|Phone|gas|Water|TV/i.test(x.r.name||''), e=util?byName(/utilit|electric|phone|internet|broadband|mobile|bills?\b/i):/maintenance|Rent|help/i.test(x.r.name||'')?(byName(/maintenance|society/i)||byName(/\brent\b|\bhelp\b|\bhouse\b/i)):E.find(e=>near(e.amount,a)); return e?{lab:esc(e.name||'Spending'),amt:e.amount,ok:!util&&near(e.amount,a)&&e.amount===a}:{lab:'Not typed'}}
+  return {lab:'Not placed'};
+}
+/* the four kinds of check, the one tied to a short money-box cell first (owner function) */
+function spChecks(R){
+  R=R||spRegular(); const C=[], done=state.bankChk||{}, ef=emergency(), efShort=ef.need>0&&ef.have<ef.need;
+  for(const A of R.acc){const lm=A.M.at(-1), mon=spMonName(lm,1);
+    for(const x of A.out){const r=x.r, key=k=>k+':'+r.k+':'+lm;
+      if(x.g==='self'&&x.mon&&!r.notMine){const end=r.self||'', known=end&&state.holdings.some(h=>String(h.ref||'').includes(end)||String(h.name||'').includes(end));
+        if(!known&&!done[key('acct')]) C.push({key:key('acct'),kind:'acct',x,A,rank:efShort?0:2,yr:x.last*12,ef:efShort?ef:null})}
+      if(r.notMine&&!r.ans&&x.mon) C.push({key:key('ask'),kind:'ask',x,A,rank:1,yr:x.last*12});
+      if(x.twice&&!done[key('twice')]) C.push({key:key('twice'),kind:'twice',x,A,rank:1,yr:x.twice.a,mon});
+      if(x.up&&!done[key('up')]) C.push({key:key('up'),kind:'up',x,A,rank:2,yr:(x.up.to-x.up.from)*12});
+      if(x.isNew&&!done[key('new')]) C.push({key:key('new'),kind:'new',x,A,rank:2,yr:x.last*12})}}
+  return C.sort((a,b)=>a.rank-b.rank||b.yr-a.yr);
+}
+function spNoteChip(id){
+  for(const b of (typeof lnBooks==='function'?lnBooks():[])){const t=(b.topics||[]).find(x=>x.id===id); if(t) return `<button class="lnk sp-ln" data-ownnote="${esc(id)}" data-book="${esc(b.id)}">${ic('book')}Learn · ${esc(t.title)}</button>`}
+  return '';
+}
+function spUtilAvg(A){const U=A.out.filter(x=>x.g==='bills'&&/Electricity|Broadband|Phone|gas|Water|TV/i.test(x.r.name||''));
+  let t=0; for(const x of U) for(const z of x.r.hits.filter(z=>A.M.includes(spYm(z[0])))) t+=z[1];
+  for(const x of U) if(x.twice) t-=x.twice.a; return U.length?t/A.M.length:0}
+function spCheckHtml(c){
+  const x=c.x, r=x.r, A=c.A, nm=esc(x.name||'This payment'), low=nm.replace(/^./,ch=>ch.toLowerCase()), act=(v,l,p)=>`<button class="btn sm${p?' primary':''}" data-act="spChk" data-k="${esc(c.key)}" data-v="${v}">${l}</button>`;
+  const step=t=>`<p class="sp-step"><b>Step:</b> ${t}</p>`;
+  if(c.kind==='acct'){const ms=A.M.filter((m,i)=>x.cells[i]!=null), tot=x.cells.reduce((s,v)=>s+(v||0),0), e=c.ef;
+    return {ic:'wallet',cls:'warn',h:`${fmt(x.last)} a month goes to an account Roots does not know`,
+      p:`${fmt(x.last)} on the ${spDayTxt(x.day)} of ${listAnd(ms.map(m=>spMonName(m,1)))}, <b>${fmt(tot)} so far</b>, to an account in your name${r.self?` ending ${esc(r.self)}`:''}. Roots has left it out of spending and no longer asks about it.${e?` Your emergency fund is ${fmt(e.have)} of ${fmt(e.need)}, <b>${fmt(e.need-e.have)} short</b>: if this account is savings, its balance may close the gap.`:''}`,
+      b:`<button class="btn sm primary" data-act="spAddAcct" data-k="${esc(r.k)}">${ic('plus')}Add this account</button>${act('notmine','It is not mine')}`,s:step(`add the account and its balance${e?', so the emergency fund counts it':''}.`),n:spNoteChip('emergency-fund')}}
+  if(c.kind==='ask') return {ic:'alert',cls:'warn',h:`${fmt(x.last)} a month to an account ending ${esc(r.self||'')}: what is it?`,p:'You said this account is not yours. Roots leaves it out until you say.',
+    b:[['spend','Spending'],['lent','Money lent'],['out','Leave out']].map(([v,l])=>`<button class="btn sm" data-act="spAns" data-k="${esc(r.k)}" data-v="${v}">${l}</button>`).join(''),s:'',n:''};
+  if(c.kind==='twice'){const t=x.twice, pm=A.M.slice(0,-1).filter((m,i)=>x.cells[i]!=null);
+    return {ic:'repeat',cls:'warn',h:`${nm} was taken twice in ${esc(c.mon)}`,p:`${fmt(t.a)} on ${spShort(t.d1)} and again ${fmt(t.a)} on ${spShort(t.d2)}, ${fmt(t.a*2)} in all.${pm.length?` In ${listAnd(pm.map(m=>spMonName(m,1)))} it was taken once.`:''} A second charge ${Math.round((dayMs(t.d2)-dayMs(t.d1))/864e5)<=1?'a day apart':'a few days apart'} is usually a mistake.`,
+      b:act('sorted','Mark as sorted',1)+act('right','Both were right'),s:step(`ask the provider to return ${fmt(t.a)}, or to set it against ${spMonName(isoOf(new Date(dayMs(A.M.at(-1)+'-15')+31*864e5)).slice(0,7),1)}’s bill.`),n:''}}
+  if(c.kind==='up'){const u=x.up, d=u.to-u.from, pc=Math.round(d/u.from*100), util=/Electricity|Broadband|Phone|gas|Water|TV/i.test(r.name||''), T=util?state.expenses.find(e=>/utilit|electric|phone|internet|broadband|mobile|bills?\b/i.test(e.name||'')):null, av=util?spUtilAvg(A):0;
+    return {ic:'trend',cls:'mid',h:`The ${low} went up by ${fmt(d)} a month`,p:`${fmt(u.from)} in ${listAnd(u.pr.map(m=>spMonName(m,1)))}, ${fmt(u.to)} on ${spShort(u.d)}: ${pc}% more, ${fmt(d*12)} a year.${T&&av?` Your bills for ${esc(String(T.name||'').toLowerCase())} come to about <b>${fmt(Math.round(av/10)*10)} a month</b>, ${av<=T.amount?'still inside':'more than'} the ${fmt(T.amount)} you typed.`:''}`,
+      b:act('noted','Noted',1),s:step(/Phone/.test(r.name||'')?'check that every number on the plan is still used, and whether a smaller plan of the same kind would do.':'look at the last bill for what changed, and whether a smaller plan of the same kind would do.'),n:spNoteChip('spending-limits')}}
+  if(c.kind==='new'){const o=state.expenses.find(e=>e.kind==='lifestyle'&&e.amount>0);
+    return {ic:'plus',cls:'mid',h:`A new monthly charge since ${spMonName(x.isNew,1)}: ${low}, ${fmt(x.last)} a month`,p:`Not seen before ${spMonName(x.isNew,1)}; ${fmt(x.last*12)} a year.${x.g==='opt'&&o?` It comes out of your ${fmt(o.amount)} of optional spending.`:''}`,
+      b:act('noted','Noted',1),s:step('if it is not used, stop it; if it is, it is a regular bill now.'),n:spNoteChip('spending-limits')}}
+  return null;
+}
+function spCheckLine(c){const x=c.x; return c.kind==='new'?`a new monthly charge since ${spMonName(x.isNew,1)}, ${esc(String(x.name).toLowerCase())}, ${fmt(x.last)} a month`:c.kind==='up'?`${esc(String(x.name).toLowerCase())} went up by ${fmt(x.up.to-x.up.from)} a month`:c.kind==='twice'?`${esc(String(x.name).toLowerCase())} taken twice`:c.kind==='acct'?`${fmt(x.last)} a month to an account Roots does not know`:`${fmt(x.last)} a month to an account ending ${esc(x.r.self||'')}`}
+function spSrc(A){return `from your ${A.hd?esc(String(A.hd.name||'savings account').replace(/^./,c=>c.toLowerCase())):'savings account'}${A.acct&&!(A.hd&&String(A.hd.name||'').includes(A.acct))?` ending ${esc(A.acct)}`:''} · statements ${frxDay(A.from)} to ${frxDay(A.to)}`}
+function spWorthCard(R,C){
+  if(!C.length) return '';
+  const full=C.slice(0,3), rest=C.slice(3), A=R.acc[0];
+  const one=c=>{const h=spCheckHtml(c); if(!h) return ''; return `<div class="sp-chk ${h.cls}"><span class="sp-ci">${ic(h.ic)}</span><div class="sp-cb"><b>${h.h}</b><p>${h.p}</p><div class="sp-cr"><span class="sp-acts">${h.b}</span>${h.n||''}</div>${h.s}</div></div>`};
+  return `<div class="card sp-worth"><div class="sp-hd"><h2>Worth a look · ${C.length}</h2><span class="in-mut">${spSrc(A)}</span></div>${full.map(one).join('')}
+    ${rest.length?(spUi.more?rest.map(one).join(''):`<p class="sp-more">+ ${rest.length} more: ${listAnd(rest.map(spCheckLine))} <button class="lnk" data-act="spMore">Open ›</button></p>`):''}</div>`;
+}
+function spCell(x,i,A){const v=x.cells[i]; if(v==null) return '<td class="r in-mut">—</td>';
+  const m=A.M[i], last=i===A.M.length-1, tw=last&&x.twice, up=last&&x.up;
+  return `<td class="r">${up?`<span class="sp-up" title="Went up">${ic('trend')}</span>`:''}${rs(v)}${tw?`<small class="sp-warn">${rs(x.twice.a)} twice</small>`:''}</td>`}
+function spNameCell(x){
+  const r=x.r, nm=x.name, notes=[];
+  if(x.varies&&x.dir==='out'&&x.mon) notes.push(r.name==='Credit card bill'?'varies month to month, so not checked for a rise; bills paid on the card are inside it, and Roots cannot see them':'varies month to month, so not checked for a rise');
+  if(x.gap) notes.push(`seen ${r.hits.length===2?'twice':r.hits.length+' times'}, about ${x.gap} days apart · next about ${spShort(x.next)}`);
+  if(x.isNew) notes.push(`new since ${spMonName(x.isNew,1)}`);
+  if(x.g==='self'&&r.self) notes.push(`account ending ${esc(r.self)}, in your name`);
+  if(x.g==='int') notes.push(`seen ${r.hits.length===1?'once':r.hits.length+' times'}; marked from the word “interest” in the line. Savings accounts usually pay every 3 months, so next perhaps about ${spShort(x.next)}. Counted as money in, not as pay`);
+  if(r.notMine) notes.push(`account ending ${esc(r.self||'')}, not yours`);
+  const input=(!nm||spUi.edit)?`<input class="sp-nm" data-spname="${esc(r.k)}" value="${esc(r.lab||'')}" placeholder="${nm?esc(nm):x.dir==='in'?'What is this money?':'What is this payment?'}" maxlength="40" aria-label="Name for this payment">`:'';
+  return `<td class="nm"><b class="sp-nmw">${input||esc(nm)}${spUi.edit?`<button class="lnk sp-hide" data-act="spHide" data-k="${esc(r.k)}">Hide</button>`:''}</b>${notes.length?`<span>${notes.join(' · ')}</span>`:''}</td>`}
+function spDayCell(x){return `<td class="sp-day">${x.gap?listAnd(x.r.hits.map(z=>spShort(z[0]))):x.g==='int'&&!x.mon?spShort(x.r.hits.at(-1)[0]):(x.mon&&x.day?(x.varies&&x.g!=='other'?'about ':'')+spDayTxt(x.day):'')}</td>`}
+function spTypedCell(x){const t=spTyped(x); return `<td class="sp-ty">${t.ok?`<span class="in-chip good">${ic('okc')}${t.lab} · ${rs(t.amt)}</span>`:`<span class="${t.none?'in-mut':''}">${t.lab}${t.amt&&x.g!=='bills'&&x.g!=='opt'?` · ${rs(t.amt)}`:''}</span>`}</td>`}
+function spOutCard(R){
+  const C=spChecks(R), A=R.acc[0], head=`<tr><th>Payment</th><th>Day</th>${A.M.map(m=>`<th class="r">${spMonName(m)}</th>`).join('')}<th>In your typed figures</th></tr>`, n=A.M.length+3;
+  const rowsOf=g=>A.out.filter(x=>g==='bills'?(x.g==='bills'||x.g==='opt'):g==='other'?(x.g==='other'||x.g==='self'):x.g===g).sort((a,b)=>(a.day||40)-(b.day||40));
+  let body='';
+  for(const [g,lab] of SP_GRP_OUT){const L=rowsOf(g); if(!L.length) continue;
+    body+=`<tr class="in-gh"><td colspan="${n}">${lab}</td></tr>`+L.map(x=>`<tr>${spNameCell(x)}${spDayCell(x)}${A.M.map((m,i)=>spCell(x,i,A)).join('')}${spTypedCell(x)}</tr>`).join('');
+    if(g==='bills'){const tot=A.M.map((m,i)=>L.reduce((s,x)=>s+(x.cells[i]||0),0)), small=L.every(x=>!x.cells.some(v=>v>=5000));
+      body+=`<tr class="sp-sub"><td>Bills</td><td></td>${tot.map(v=>`<td class="r">${rs(v)}</td>`).join('')}<td class="in-mut">${small?'all paid as small payments':''}</td></tr>`}}
+  const B=(state.bankSeen||[]).filter(b=>spAk(b)===A.ak&&b.ym===A.M.at(-1)), sp=B.reduce((s,b)=>s+(b.spend||0),0), typed=Math.round(budget().exp||0);
+  const others=(state.bankReg||[]).filter(r=>r.h!==A.h).length?'':'';
+  const tbl=`<div class="yp-tw"><table class="own-t in-t sp-t"><thead>${head}</thead><tbody>${body}</tbody>
+    <tfoot><tr><td colspan="${n-1}">All spending, ${esc(spMonName(A.M.at(-1),1))} <span class="in-mut">typed ${fmt(typed)} a month · seen ${fmt(sp)} from your account</span></td><td><span class="in-chip">${ic('check')}Your figure kept</span></td></tr></tfoot></table></div>`;
+  const nOut=A.out.length, hid=A.hid.length, rem=!!state.bankRemind, mac=!!(window.rootsHost&&rootsHost.setReminders);
+  const yr=A.out.some(x=>x.r.name==='Insurance premium')?'':` Payments seen once a year, like a yearly premium, need a year of statements${state.policies.some(p=>p.renewOn)?'; Insurance already knows each policy’s renewal date':''}.`;
+  const foot=`<p class="in-mut in-small">Roots keeps for each regular payment only its name (the kind, like “Phone plan”, or a name you give it), its day and the amount each month, for the last ${SP_KEEP} months. Not the statement lines, and not the statement file. Money coming in is on Money in.${yr}</p>
+    <div class="sp-foot"><button class="lnk" data-act="spEdit">${spUi.edit?'Done renaming':'Rename or hide a payment'}</button>${hid?` <span class="in-mut">· ${hid} hidden</span> <button class="lnk" data-act="spUnhide">Show them again</button>`:''}<span class="sp-sp"></span>
+      <span class="sp-rem">${ic('bell')}Reminders${mac?' on this Mac':''} for bills (names and days only, never an amount)</span><div class="seg" role="radiogroup" aria-label="Bill reminders">${[['on','On'],['off','Off']].map(([k,l])=>`<button role="radio" aria-checked="${(k==='on')===rem}" class="${(k==='on')===rem?'on':''}" data-act="spRem" data-v="${k}">${l}</button>`).join('')}</div></div>`;
+  const more=R.acc.length>1?`<p class="in-mut in-small">${R.acc.length-1} more account${R.acc.length>2?'s':''} with two or more months: ${R.acc.slice(1).map(a=>`${a.hd?esc(a.hd.name||'Savings account'):'Savings account'}${a.acct?' ending '+esc(a.acct):''} (${a.out.length} regular payments out)`).join(', ')}.</p>`:'';
+  return spWorthCard(R,C)+`<div class="card in-seen sp-seen"><h2>${ic('file')}Seen in your bank statements, ${spMonName(A.M[0])} to ${spMonName(A.M.at(-1))}</h2>
+    <p class="sub">${fmCnt(nOut,'regular payment','regular payments')} out · monthly ones seen in ${A.M.length===3?'2 or 3 of the 3 months':'both months'}, near the same day; others seen at least twice, about the same gap apart · ${spSrc(A)}</p>${tbl}${foot}${more}</div>`;
+}
+function spInCard(R){
+  const A=R.acc[0], n=A.M.length+3, head=`<tr><th>Money in</th><th>Day</th>${A.M.map(m=>`<th class="r">${spMonName(m)}</th>`).join('')}<th>In your typed figures</th></tr>`;
+  const L=A.inn.slice().sort((a,b)=>({pay:0,inc:1,int:2,self:3,in:4}[a.g]??5)-({pay:0,inc:1,int:2,self:3,in:4}[b.g]??5));
+  const pay=L.filter(x=>x.g==='pay'&&x.mon).sort((a,b)=>(b.last||0)-(a.last||0))[0], pt=pay?spTyped(pay):null, pm=pay?A.M.filter((m,i)=>pay.cells[i]!=null).length:0;
+  const pd=pay?`<div class="sp-pay"><span class="sp-ci">${ic('calendar')}</span><div><b>Payday</b><span>${pay.day>=28?'Last day of the month':'The '+spDayTxt(pay.day)+' of each month'}</span></div><div><b>${rs(pay.last)}</b><span>from your employer in ${pm===A.M.length?(pm===3?'all 3 months':'both months'):pm+' of '+A.M.length+' months'}</span></div><span class="sp-sp"></span>${pt&&pt.ok?`<span class="in-chip good">${ic('okc')}Matches ${fmt(pt.amt*12)} a year</span>`:pt&&pt.amt?`<span class="in-chip warn">${ic('alert')}You typed ${fmt(pt.amt)} a month</span>`:''}</div>`:'';
+  return `<div class="card in-seen sp-seen"><h2>${ic('file')}Seen in your bank statements, ${spMonName(A.M[0])} to ${spMonName(A.M.at(-1))}</h2><p class="sub">${fmCnt(L.length,'regular payment','regular payments')} in · ${spSrc(A)}</p>${pd}
+    ${L.length?`<div class="yp-tw"><table class="own-t in-t sp-t"><thead>${head}</thead><tbody>${L.map(x=>`<tr>${spNameCell(x)}${spDayCell(x)}${A.M.map((m,i)=>spCell(x,i,A)).join('')}${spTypedCell(x)}</tr>`).join('')}</tbody></table></div>`:''}
+    <p class="in-mut in-small">Payday is the largest money in from the same payer on about the same day, checked against the take-home you typed. Money going out is on Money out.</p></div>`;
+}
+
+/* ---- L8-A: what is safe to spend, and optional limits ---- */
+/* the health cover still to take, set aside before any optional spending (owner function). About, from the Insurance page's own price ranges */
+function spHealthAside(){
+  const z={mo:0,yr:0,parts:[]}; if(!state||!state.members.length) return z;
+  let P, hc; try{P=protection(); hc=healthChecks()}catch(e){return z}
+  const md=P.med||{}, med=hc.find(x=>x.key==='med'), mid=([a,b])=>Math.round((a+b)/2/500)*500, hp=state.policies.filter(p=>p.type==='health'&&!p.employer);
+  const bare=(md.parents||[]).filter(m=>!hp.some(p=>{try{return insMedWho(p).includes(m.id)}catch(e){return false}}));
+  if(bare.length){const old=Math.max(...bare.map(m=>age(m)).filter(isFinite),60), c=insSeniorCost(old), r=bare.length>1?c.map(x=>Math.round(x*1.7/1000)*1000):c;
+    z.parts.push({k:'par',t:`a policy of ${listAnd(bare.map(m=>esc(m.name)))}’s own`,yr:mid(r)})}
+  if(med&&med.ok===false){const o=md.old||40;
+    if(P.healthFam>0) z.parts.push({k:'top',t:'a top-up for the family',yr:mid(o<45?[3000,6000]:o<60?[6000,12000]:[12000,25000])});
+    else z.parts.push({k:'fam',t:'a family policy of your own',yr:mid(o<45?[15000,25000]:o<60?[25000,40000]:insSeniorCost(o))})}
+  z.yr=z.parts.reduce((s,x)=>s+x.yr,0); z.mo=Math.round(z.yr/12); return z;
+}
+/* safe to spend this month, in money-box order (owner function). Your plan's lines come off even if the goal SIPs have not started. */
+function spSafe(now){
+  if(!state||!state.members.length) return null; const b=budget(); if(!(b.income>0)||!(b.exp>0)) return null;
+  let P; try{P=ypLines()}catch(e){return null}
+  const H=spHealthAside(), sum=k=>P.L.filter(x=>x.k===k).reduce((s,x)=>s+x.need,0), d=now?new Date(now):new Date();
+  const safe=Math.round(b.income-b.ess-b.pay-b.prem-H.mo-b.invTake-P.need), planned=Math.round(b.life);
+  return {ym:ymOf(d),mon:d.toLocaleDateString('en-IN',{month:'long'}),take:Math.round(b.income),must:Math.round(b.ess),nMust:state.expenses.filter(e=>e.kind!=='lifestyle'&&e.amount>0).length,emi:Math.round(b.pay),prem:Math.round(b.prem),
+    health:H,sip:Math.round(b.invTake),plan:Math.round(P.need),lines:{ef:sum('ef'),life:sum('life'),goals:sum('goal'),ret:sum('ret'),nGoals:P.L.filter(x=>x.k==='goal').length},P,safe,planned,free:safe-planned,rem:Math.round(P.rem)};
+}
+function spLimitList(){const L=(state.spLimits||[]).filter(x=>x&&x.amt>0).slice(0,4); if(L.length) return L; const b=budget(); return b.life>0?[{id:'all',name:'All optional spending',amt:Math.round(b.life),all:1}]:[]}
+const spLump=l=>l.lump!=null?!!l.lump:/trip|travel|holiday|outing|gift|festival|vacation/i.test(l.name||'');
+function spGroupsOf(l,L){if(L.length===1) return Object.keys(SP_OPT); const n=String(l.name||'');
+  return Object.keys(SP_OPT).filter(k=>k==='eat'?/eat|food|dining|restaurant|meal/i.test(n):k==='trips'?/trip|travel|outing|holiday|movie|fun|entertain|vacation/i.test(n):/shop|cloth|gadget|buy|fashion/i.test(n))}
+/* each limit this month: spent, left, pace, and what it means for the plan (owner function) */
+function spLimitsNow(now){
+  const S=spSafe(now); if(!S) return null; const L=spLimitList(); if(!L.length) return {S,rows:[],rec:null};
+  const d=now?new Date(now):new Date(), ym=ymOf(d), dim=spDim(ym), rec=(state.spSpent||[]).find(x=>x&&x.ym===ym)||null;
+  const asOf=rec&&rec.asOf?Math.max(1,Math.min(dim,+String(rec.asOf).slice(8,10))):0, left=dim-asOf;
+  const grp=rec?Object.values(rec.acc||{}).reduce((t,a)=>{for(const k in a) t[k]=(t[k]||0)+a[k]; return t},{}):{};
+  const rows=L.map(l=>{const lump=spLump(l), typed=rec&&rec.typed&&rec.typed[l.id]!=null?+rec.typed[l.id]:null, gs=spGroupsOf(l,L);
+    const spent=rec?Math.round(typed!=null?typed:gs.reduce((s,k)=>s+(grp[k]||0),0)):null;
+    const proj=spent==null?null:lump?Math.max(spent,l.amt):asOf>0?Math.round(spent/asOf*dim):spent;
+    const st=spent==null?'none':spent>l.amt?'over':!lump&&proj>l.amt*1.02?'pace':spent>=.8*l.amt?'near':'ok';
+    const lf=spent==null?null:l.amt-spent;
+    return {l,lump,spent,proj,st,left:lf,perDay:lf>0&&left>0&&!lump?Math.round(lf/left):0,typed:typed!=null}});
+  const has=rows.some(r=>r.spent!=null), spent=rows.reduce((s,r)=>s+(r.spent||0),0), proj=rows.reduce((s,r)=>s+(r.proj||0),0);
+  const over=has?Math.max(0,proj-S.planned):0, inside=proj<=S.safe;
+  return {S,rows,rec,ym,dim,asOf,daysLeft:left,has,spent,proj,over,inside,freeAfter:S.free-over,src:rec?rec.src:''};
+}
+/* what gives way when optional spending runs past the plan, in money-box order (owner function) */
+function spGiveWay(S){
+  S=S||spSafe(); if(!S) return null; const rows=[], free=Math.max(0,S.free);
+  if(S.free<0) rows.push({k:'short',amt:0,t:`Your plan is already ${fmt(-S.free)} a month short of your ${fmt(S.planned)} for optional spending, so the first rupee over it already comes from the lines below.`,w:'Already short',st:'mid'});
+  else rows.push({k:'free',amt:free,t:`Nothing in Your plan. The money still free shrinks.${S.health.mo?` The ${fmt(S.health.mo)} for health cover is already set aside, so it is not touched.`:''}`,w:'Plan holds',st:'ok'});
+  const W=(S.P.GP||[]).filter(p=>!p.covered&&p.sip>0&&gPri(p.g)==='want').sort((a,b)=>b.g.year-a.g.year);
+  W.forEach((p,i)=>rows.push({k:'goal',amt:Math.round(p.sip),t:`${esc(p.g.name||'Goal')}, ${p.g.year} (would like): this month’s amount waits${i?', in part or in full':''}.${i?'':' The latest would-like waits first.'}`,w:'Held back this month',st:'mid'}));
+  const ef=emergency(), efOpen=ef.need>0&&ef.have<ef.need;
+  rows.push({k:'stop',amt:null,t:`The month runs short. Stop here: the extra is coming out of ${efOpen?'the emergency money you are still building':'your emergency money'}. Roots shows it as a watch-out on Home and in Check-up.`,w:'Stop',st:'bad'});
+  let c=0; for(const r of rows){r.from=c; if(r.amt!=null) c+=r.amt}
+  return {rows,total:c,never:['your life cover premium',S.health.mo?`the ${fmt(S.health.mo)} set aside for health cover`:'',S.lines.ef?`the ${fmt(S.lines.ef)} a month that builds emergency money`:'',...(S.P.GP||[]).filter(p=>!p.covered&&p.sip>0&&gPri(p.g)==='must').map(p=>`${esc(p.g.name||'Goal')} (must have)`),'the SIPs already running'].filter(Boolean)};
+}
+function spSafeCard(){
+  const S=spSafe(); if(!S) return '';
+  const r=(l,s,v,cls)=>`<div class="sp-wr${cls?' '+cls:''}"><span><b>${l}</b>${s?`<small>${s}</small>`:''}</span><b class="sp-v">${v}</b></div>`;
+  const H=S.health, ln=S.lines, gl=ln.goals?`${S.lines.nGoals===1?'one goal':S.lines.nGoals+' goals'} ${fmt(ln.goals)}`:'';
+  const pl=[ln.ef?`emergency money ${fmt(ln.ef)}`:'',ln.life?`life cover about ${fmt(ln.life)}`:'',gl,ln.ret?`retirement ${fmt(ln.ret)}`:''].filter(Boolean).join(' · ');
+  const wf=r('Take-home pay','',fmt(S.take))+r('Must-pay spending',`${fmCnt(S.nMust,'line','lines')}. No limit: these are the bills`,'− '+fmt(S.must))
+    +(S.emi?r('Loan EMIs','','− '+fmt(S.emi)):'')+(S.prem?r('Insurance premiums','','− '+fmt(S.prem)):'')
+    +(H.mo?r('Health cover still to take',`about, until you have quotes: ${listAnd(H.parts.map(p=>p.t))}, about ${fmt(H.yr)} a year`,'− '+fmt(H.mo)):'')
+    +(S.sip?r('SIPs already running','','− '+fmt(S.sip)):'')+(S.plan?r('Your plan’s lines',pl,'− '+fmt(S.plan)):'')
+    +r('Safe for optional spending','',S.safe<0?'− '+fmt(-S.safe):fmt(S.safe),'sp-tot'+(S.safe<S.planned?' short':''));
+  const LN=spLimitsNow(), sp=LN&&LN.has?LN.spent:null;
+  const side=S.planned>0?`<div class="sp-plan"><span class="l">Your plan for optional spending</span><b class="sp-big">${fmt(S.planned)}</b>
+      <p>${S.free>=0?`${H.mo?'With health cover set aside first, you':'You'} can spend up to <b>${fmt(Math.max(0,S.safe))}</b> before anything in Your plan waits.`:S.safe>0?`Only ${fmt(S.safe)} is safe, ${fmt(-S.free)} less than this. Optional spending has no room beyond what is planned: past ${fmt(S.safe)}, a line of Your plan waits.`:`Nothing is left for it: Your plan is ${fmt(-S.safe)} a month short even before any optional spending. Every rupee spent on optional things comes from a line of Your plan, the would-like goals first.`}</p>
+      ${sp!=null?r(`Spent, 1 to ${LN.asOf} ${esc(S.mon.slice(0,3))}`,'',fmt(sp))+r(`Left of your ${fmt(S.planned)}`,'',fmt(S.planned-sp)):''}${S.free<0?r('Short each month','',fmt(-S.free),'sp-short'):r(H.mo?'Still free, after health cover':'Still free','',fmt(S.free))}</div>`
+    :`<div class="sp-plan"><span class="l">No optional spending typed</span><p>Mark the costs you could cut in a tight month (eating out, travel, shopping) as optional in Money out. Then Roots shows how much of this is yours to spend.</p><button class="btn sm" data-tab="flow" data-sub="out">Open Money out</button></div>`;
+  const hn=H.mo?`<p class="in-mut in-small">The ${fmt(H.mo)} stays set aside until the health cover is taken: ${listAnd(H.parts.map(p=>p.t))}. Then it is a premium like the others. <a href="#" data-tab="sugg" data-sub="check">See health cover in Check-up</a></p>`:'';
+  return `<div class="card sp-safe" id="spSafe"><h2>What is safe to spend in ${esc(S.mon)}</h2><p class="sub">Taken in money-box order: what must be paid, then cover, your safety net and goals. Optional spending gets what is left.</p>
+    <div class="sp-2"><div class="sp-wf">${wf}</div>${side}</div>${hn}</div>`;
+}
+function spBar(x,LN){const l=x.l, w=Math.min(100,(x.spent||0)/l.amt*100), t=LN.asOf/LN.dim*100;
+  return `<div class="sp-bar" role="img" aria-label="${esc(l.name)}: ${fmt(x.spent||0)} of ${fmt(l.amt)}"><i class="${x.st==='over'||x.st==='pace'?'warn':''}" style="width:${w.toFixed(1)}%"></i>${!x.lump&&LN.asOf?`<em style="left:${t.toFixed(1)}%" title="Today"></em>`:''}</div>`}
+function spLimitsCard(){
+  const LN=spLimitsNow(); if(!LN||!LN.rows.length) return ''; const S=LN.S, mon=S.mon, real=(state.spLimits||[]).some(x=>x&&x.amt>0);
+  const st={over:['alertc','Over','bad'],pace:['alert','Over at this pace','mid'],near:['alert','Close to the limit','mid'],ok:['okc','Within','ok'],none:['clock','No figure yet','na']};
+  const src=LN.rec?(LN.src==='typed'?`Typed on ${spShort(LN.rec.at||LN.rec.asOf)}`:`Checked on ${spShort(LN.rec.asOf)} from your ${LN.rec.accts&&LN.rec.accts.length?`statement${LN.rec.accts.length>1?'s':''} (account${LN.rec.accts.length>1?'s':''} ending ${esc(LN.rec.accts.join(', '))})`:'statement'}`)+` · ${LN.asOf} of ${LN.dim} days gone${LN.rows.some(x=>!x.lump)?'. The thin line on each bar marks today':''}`:`No figures for ${esc(mon)} yet. Drop this month’s bank statement, or type what you have spent so far`;
+  const row=x=>{const s=st[x.st], l=x.l; return `<div class="sp-lim"><div class="sp-lh"><b>${esc(l.name)}</b><span class="in-mut">${fmt(l.amt)} a month${x.lump?' · comes in lumps, so no pace guess':''}</span><span class="sp-sp"></span>${x.spent!=null?`<span class="fst fst-${s[2]}">${ic(s[0])}${s[1]}</span>`:''}</div>
+    ${x.spent!=null?spBar(x,LN)+`<div class="sp-lf"><span>${fmt(x.spent)} spent${x.typed?' (typed)':''}</span><span>${x.left>=0?`${fmt(x.left)} left${x.perDay?` · about ${fmt(x.perDay)} a day`:''}`:`${fmt(-x.left)} over`}</span></div>`:''}</div>`};
+  const P=LN.rows.filter(x=>x.st==='pace'||x.st==='over'), lumpTxt=LN.rows.filter(x=>x.lump);
+  let warn='';
+  if(LN.has&&LN.over>0){const pl=P.filter(x=>!x.lump).map(x=>`${esc(String(x.l.name).toLowerCase())} reaches about ${fmt(Math.round(x.proj/100)*100)} (limit ${fmt(x.l.amt)})`);
+    const ins=LN.proj<=S.safe, day=LN.rows.filter(x=>x.perDay&&(x.st==='pace'||x.st==='near')).map(x=>`${esc(String(x.l.name).toLowerCase())} to about ${fmt(x.perDay)} a day`);
+    warn=`<div class="sp-warnb">${ic('alert')}<p><b>Before you go over.</b> ${pl.length?`At this pace, by ${spDim(LN.ym)} ${esc(mon.slice(0,3))} ${listAnd(pl)}. `:''}${lumpTxt.length?`With ${listAnd(lumpTxt.map(x=>esc(String(x.l.name).toLowerCase())))} counted at ${lumpTxt.length>1?'their':'its'} full ${fmt(lumpTxt.reduce((s,x)=>s+x.l.amt,0))}, since a lump may still come, all`:'All'} optional spending comes to about <b>${fmt(Math.round(LN.proj/100)*100)}</b>: about ${fmt(Math.round(LN.over/100)*100)} over your ${fmt(S.planned)}. `
+      +(S.safe<=0?`Your plan is already short before any optional spending, so ${spWaitTxt(LN.proj-S.safe,S)}.`:ins?`That is still inside the ${fmt(S.safe)} that is safe, so nothing in Your plan waits, but the ${fmt(S.free)} still free would fall to about ${fmt(Math.max(0,Math.round(LN.freeAfter/100)*100))}.`:`That is more than the ${fmt(Math.max(0,S.safe))} that is safe, so ${spWaitTxt(LN.proj-S.safe,S)}.`)
+      +(day.length&&LN.daysLeft>0?` One step: keep ${listAnd(day)} for the last ${LN.daysLeft} days.`:'')+`</p></div>`}
+  else if(LN.has) warn=`<p class="callout good">${ic('okc')}<span>At this pace all optional spending comes to about ${fmt(Math.round(LN.proj/100)*100)}, inside your ${fmt(S.planned)}.${LN.daysLeft>0?` ${LN.daysLeft} days to go.`:''}</span></p>`;
+  const GW=spUi.way?spGiveWayHtml(S):'';
+  const typeF=spUi.type?`<form class="sp-type" data-sptype="1" autocomplete="off"><p class="in-grp">What you have spent so far in ${esc(mon)}</p><div class="sp-tg">${LN.rows.map(x=>`<label>${esc(x.l.name)} (₹)<input name="${esc(x.l.id)}" inputmode="decimal" value="${x.spent!=null?grp(x.spent):''}" placeholder="0"></label>`).join('')}</div>
+      <p class="in-mut in-small">Add what went on a credit card too: a card bill shows only when it is paid.</p><p class="in-btns"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-act="spType">Cancel</button></p></form>`:'';
+  return `<div class="card sp-lims" id="spLims"><div class="sp-hd"><h2>Your optional limits</h2>${real?'':`<span class="in-mut">One limit for all of it. <a href="#" data-tab="flow" data-sub="out">Split it into up to four</a></span>`}</div><p class="sub">${src}.</p>
+    ${LN.rows.map(row).join('')}${LN.has?`<div class="sp-all"><b>All optional so far</b><span>${fmt(LN.spent)} of ${fmt(S.planned)}</span></div>`:''}${warn}
+    <p class="sp-btns"><button class="btn sm" data-act="spWay" aria-expanded="${spUi.way}">What gives way if it runs over</button><button class="btn sm" data-tab="flow" data-sub="out">Change a limit</button><button class="btn sm" data-act="spType">${ic('plus')}Type what you have spent so far</button><button class="btn sm" data-act="impPick">${ic('upload')}Drop a newer statement</button></p>${typeF}${GW}
+    <p class="in-mut in-small">${LN.src==='statement'?'Roots read the statement on this Mac and kept only the month’s total for each limit, not the lines. ':''}A line counts towards a limit when its description has words like restaurant, travel or shop; payments to a person are asked about when you drop the file. Spending on a credit card shows only when the card bill is paid.</p></div>`;
+}
+function spWaitTxt(over,S){const G=spGiveWay(S); let left=over, out=[];
+  for(const r of G.rows.filter(r=>r.k==='goal')){if(left<=0) break; out.push(r.t.split(',')[0]); left-=r.amt}
+  return left>0?`${out.length?listAnd(out)+(out.length>1?' are':' is')+' held back, and ':''}the month runs short: stop here`:`${listAnd(out)} ${out.length>1?'are':'is'} held back this month`}
+function spGiveWayHtml(S){const G=spGiveWay(S); if(!G) return '';
+  const mk=r=>`<tr><td class="r">${r.k==='short'?'From the first rupee':r.k==='free'?`Up to ${fmt(r.amt)}`:r.k==='stop'?`More than ${fmt(G.total)}`:`The next ${fmt(r.amt)}`}</td><td>${r.t}</td><td><span class="fst fst-${r.st}">${ic(r.st==='ok'?'okc':r.st==='mid'?'clock':'alertc')}${r.w}</span></td></tr>`;
+  return `<div class="sp-way"><p class="in-grp">What gives way when optional spending runs past your ${fmt(S.planned)}, in money-box order</p><div class="yp-tw"><table class="own-t in-t sp-wt"><thead><tr><th class="r">Over your ${fmt(S.planned)} by</th><th>What gives way</th><th></th></tr></thead><tbody>${G.rows.map(mk).join('')}</tbody></table></div>
+    <p class="in-mut in-small">Never moved to make room for spending: ${listAnd(G.never)}. If Spend-it runs dry, top it up from the Income account, never from Invest-it.</p></div>`}
+/* Money out: the optional line split into limits */
+function spLimitEdit(){
+  const b=budget(); if(!(b.life>0)) return '';
+  const opt=state.expenses.filter(e=>e.kind==='lifestyle'&&e.amount>0), D=spUi.lim||(spUi.lim={rows:(state.spLimits||[]).map(x=>({...x}))}), tot=D.rows.reduce((s,x)=>s+(parseAmt(String(x.amt??''))||0),0);
+  const row=(x,i)=>`<div class="sp-er"><input data-splim="${i}" data-f="name" value="${esc(x.name||'')}" placeholder="Eating out" maxlength="30" aria-label="Name of limit ${i+1}"><span class="sp-ra">₹<input data-splim="${i}" data-f="amt" inputmode="decimal" value="${x.amt?grp(+x.amt):''}" placeholder="10,000" aria-label="Limit ${i+1} a month"></span><label class="sp-lcb"><input type="checkbox" data-splim="${i}" data-f="lump"${spLump(x)?' checked':''}> comes in lumps</label><button class="x" data-act="spLimDel" data-i="${i}" aria-label="Remove this limit" title="Remove this limit">${ic('xclose')}</button></div>`;
+  const dirty=JSON.stringify(D.rows)!==JSON.stringify(state.spLimits||[]);
+  return `<div class="card sp-edit" id="spEdit"><h2>Optional spending, split into limits</h2><p class="sub">${listAnd(opt.map(e=>esc(e.name||'Optional')))} · optional · ${fmt(b.life)} a month. Split it into up to four limits, if you like. One limit for all of it works too.</p>
+    ${D.rows.map(row).join('')}<p class="sp-tot2${tot>b.life?' sp-warn':''}">${D.rows.length?`<b class="sp-tn">${fmt(tot)} of ${fmt(b.life)} shared out.</b>${tot>b.life?' That is more than your optional line: raise the line in the list above, or lower a limit.':''} `:'No limits yet, so one limit covers all of it. '}Must-pay lines get no limit: they are the bills, and Roots only checks them against the statement.</p>
+    <p class="in-btns">${D.rows.length<4?`<button class="btn" data-act="spLimAdd">${ic('plus')}Add a limit</button>`:''}<button class="btn primary" data-act="spLimSave"${dirty?'':' disabled'}>Save</button></p></div>`;
+}
+/* the optional spending of a statement's latest month, by kind (only these totals are kept) */
+function spOptOf(f){const d=f.d, ym=inMonth(d).ym, g={}; let n=0;
+  for(const x of d.lines) if(x.dir==='out'&&spYm(x.d)===ym&&!SP_NOTOPT.test(x.nar||'')&&!spSelf(x.nar,d.holder)){const k=Object.keys(SP_OPT).find(k=>SP_OPT[k].test(x.nar||'')); if(k){g[k]=(g[k]||0)+Math.round(x.amt); n++}}
+  return {ym,g,n,asOf:isoOf(d.to)}}
+function spTakeOpt(S,f){const o=spOptOf(f); if(!o.n) return; if(!Array.isArray(S.spSpent)) S.spSpent=[];
+  let r=S.spSpent.find(x=>x.ym===o.ym); if(!r){r={ym:o.ym,src:'statement',acc:{}}; S.spSpent.push(r)}
+  const a=f.d.acct||'?'; r.acc=r.acc||{}; r.acc[a]=o.g; r.accts=Object.keys(r.acc).filter(x=>x!=='?'); if(!r.typed||!Object.keys(r.typed).length) r.src='statement';
+  if(!r.asOf||o.asOf>r.asOf) r.asOf=o.asOf; S.spSpent=S.spSpent.sort((a,b)=>a.ym<b.ym?-1:1).slice(-SP_KEEP)}
+
+/* ---- wiring: the drop, the review, the pages ---- */
+{const o=inBankRows; inBankRows=function(r){const d=o.apply(this,arguments); try{if(d&&!d.err&&!d.holder){const top=r.rows.slice(0,r.hdr).map(x=>(x||[]).join(' ')).join('\n'); d.holder=((top.match(/(?:account\s+holder(?:\s+name)?|customer\s+name|account\s+name|^name)\s*[:\-,]?\s+([A-Za-z][A-Za-z .']{1,60}?)\s*$/im)||[])[1]||'').trim()}}catch(e){} return d}}
+{const o=inHold; inHold=function(f){const id=o.apply(this,arguments); try{const d=f&&f.d, h=id&&state.holdings.find(x=>x.id===id); if(h&&d&&d.kind==='bank'&&d.acct){const e=inEnd(h.ref); if(e.length>=4&&!e.endsWith(d.acct)&&!String(h.name||'').includes(d.acct)) return ''}}catch(e){} return id}}
+let spPend=null;
+{const o=inApply; inApply=function(){try{if(inx&&inx.files){const ok=inx.files.filter(f=>f.on&&!f.d.err); spPend=(inx.one>=0?[ok[inx.one]].filter(Boolean):ok).filter(f=>f.d.kind==='bank')}}catch(e){spPend=null} return o.apply(this,arguments)}}
+{const o=inSave; inSave=function(job){try{if(spPend&&spPend.length&&job){job.spReg=JSON.stringify(state.bankReg||[]); job.spSpent=JSON.stringify(state.spSpent||[]);
+  for(const f of spPend){const d=f.d, e=(state.bankSeen||[]).find(b=>b.at===job.at&&b.acct===(d.acct||'')&&b.from===isoOf(d.from)); if(!e) continue;
+    job.bankOut.push(...spTake(state,f,e.h,inx.ans,job.at,false)); spTakeOpt(state,f); job.spN=(job.spN||0)+1}}}catch(e){console.error(e)} spPend=null; return o.apply(this,arguments)}}
+{const o=inUndo; inUndo=function(job){try{if(job&&!job.undone&&job.spReg!=null){state.bankReg=JSON.parse(job.spReg); state.spSpent=JSON.parse(job.spSpent)}}catch(e){} return o.apply(this,arguments)}}
+/* a payment to the holder's own account is not asked about; nor one the family already answered on an earlier statement */
+{const o=inNeeds; inNeeds=function(){const N=o.apply(this,arguments); try{if(!inx||!inx.files) return N; const R=state.bankReg||[], memo={};
+  return N.filter(n=>{const m=/^b:([^:]+):(\d+)$/.exec(n.k); if(!m) return true; const f=inx.files.find(x=>x.id===m[1]); if(!f) return true;
+    const L=memo[f.id]||(memo[f.id]=spLines(f,null)), x=L.find(y=>y.i===+m[2]); if(!x) return true; const r=R.find(y=>y.k===x.k);
+    if(x.self!=null&&!(r&&r.notMine)){if(inx.ans[n.k]==null) inx.ans[n.k]='out'; return false}
+    if(r&&r.ans&&inx.ans[n.k]==null){inx.ans[n.k]=r.ans; return false}
+    return true})}catch(e){console.error(e)} return N}}
+/* the review after a drop says what repeats, from a copy of the record with this statement in it */
+function spReviewOf(f){
+  const id=f.h||'new', ak=spAk({acct:f.d.acct||'',h:id});
+  return withScenario(c=>{spTake(c,f,id,inx.ans,0,true)},()=>{const R=spRegular(), A=R.acc.find(a=>a.ak===ak); if(!A) return null; return {A,C:spChecks(R).filter(c=>c.A.ak===ak),self:A.out.filter(x=>x.g==='self')}});
+}
+{const o=inBankSec; inBankSec=function(f,who){let r=o.apply(this,arguments); try{
+  const d=f.d, own=d.lines.map((x,i)=>({x,i,s:x.dir==='out'?spSelf(x.nar,d.holder):null})).filter(z=>z.s), R=spReviewOf(f);
+  let add='';
+  if(own.length){const z=own.at(-1), sx=R&&R.self.find(s=>s.r.self===z.s.end), since=sx?spMonName(spYm(sx.r.hits[0][0]),1):'';
+    add+=`<div class="in-bk sp-rv"><span><b>To yourself, ${spShort(z.x.d)} · ${fmt(z.x.amt)}</b> <span class="in-mut">An account in your name${z.s.end?`, ending ${esc(z.s.end)}`:''}${sx&&sx.mon?`, every month since ${since}`:''}. Left out of spending.</span></span><span class="in-chip good">${ic('okc')}Not asked again</span></div>`}
+  if(R){const nOut=R.A.out.length, nIn=R.A.inn.length; add+=`<div class="in-bk sp-rv"><span><b>${fmCnt(nOut,'regular payment','regular payments')} out, ${nIn} in</b> <span class="in-mut">${R.C.length?`${R.C.length===1?'1 is':R.C.length+' are'} worth a look: ${listAnd([...new Set(R.C.map(c=>({acct:'an account Roots does not know',twice:'taken twice',up:'a bill that went up',new:'a new monthly charge',ask:'an account that is not yours'})[c.kind]))])}`:'nothing looks out of place'} · ${spMonName(R.A.M[0])} to ${spMonName(R.A.M.at(-1))}</span></span>${state.sample?'':'<span class="in-mut">on Money out once added</span>'}</div>`}
+  const o2=spOptOf(f); if(o2.n&&(state.spLimits||[]).length+budget().life>0) add+=`<div class="in-bk sp-rv"><span><b>Optional spending in ${spMonName(o2.ym,1)}: ${fmt(Object.values(o2.g).reduce((s,v)=>s+v,0))}</b> <span class="in-mut">${fmCnt(o2.n,'line','lines')} placed by words like restaurant, travel or shop · checked against your limits once added; only the totals are kept</span></span></div>`;
+  if(add){const i=r.indexOf('<div class="in-keep">'); const blk=`<div class="sp-rvw"><p class="in-grp">What repeats</p>${add}</div>`; r=i>=0?r.slice(0,i)+blk+r.slice(i):r+blk}
+}catch(e){console.error(e)} return r}}
+{const o=inDoneCard; inDoneCard=function(){let r=o.apply(this,arguments); try{const j=inx&&inx.done&&inx.done.job; if(j&&j.spN){const R=spRegular(), C=spChecks(R), LN=spLimitsNow();
+  const t=[R.acc.length?`${fmCnt(R.acc[0].out.length,'regular payment','regular payments')} out${C.length?`; ${C.length} worth a look`:''}. <a href="#" data-tab="flow" data-sub="out">Open Money out</a>`:'',
+    LN&&LN.has?`Your optional limits were checked: ${LN.rows.filter(x=>x.st==='pace'||x.st==='over').length?listAnd(LN.rows.filter(x=>x.st==='pace'||x.st==='over').map(x=>esc(String(x.l.name).toLowerCase())))+' over at this pace':'all within'}. <a href="#" data-tab="flow" data-sub="sum">Open Summary</a>`:''].filter(Boolean);
+  if(t.length){const i=r.indexOf('<p class="in-btns">'); const b=`<p class="hint sp-dn">${t.join(' ')}</p>`; r=i>=0?r.slice(0,i)+b+r.slice(i):r+b}}}catch(e){console.error(e)} return r}}
+{const o=inSeenCard; inSeenCard=function(out){try{const R=spRegular(); if(R.acc.length) return out?spOutCard(R):spInCard(R)}catch(e){console.error(e)} return o.apply(this,arguments)}}
+/* Summary: safe to spend and the limits, above the four rows. Money out: the limits editor under the expenses. */
+{const o=ioSummary; ioSummary=function(b){let r=o.apply(this,arguments); try{const add=spSafeCard()+spLimitsCard(); if(add){const i=r.indexOf('<div class="fold-l">'); r=i>=0?r.slice(0,i)+add+r.slice(i):r+add}}catch(e){console.error(e)} return r}}
+{const o=vNeeds; vNeeds=function(){let r=o.apply(this,arguments); try{if(!(sub.needs==='budget'&&sub.flow==='out')) spUi.lim=null; if(sub.needs==='budget'&&sub.flow==='out'&&r.startsWith(flowNav())){const c=spLimitEdit(); if(c){const k='Roots takes them from Loans, Insurance and Investments.</p>', i=r.indexOf(k); r=i>=0?r.slice(0,i+k.length)+c+r.slice(i+k.length):r+c}}}catch(e){console.error(e)} return r}}
+/* Your plan: the Still free tile points to what is safe to spend */
+{const o=ypView; ypView=function(){let r=o.apply(this,arguments); try{const S=spSafe(); if(S&&S.planned>0&&S.P.rem>0){const k='<span>Still free</span>', i=r.indexOf(k); if(i>=0){const j=r.indexOf('</small>',i); if(j>0) r=r.slice(0,j)+`<br>${S.health.mo?`${fmt(S.health.mo)} of it set aside for the health cover still to take · `:''}<a href="#" data-tab="flow" data-sub="sum" data-spgo="1">safe to spend ${fmt(Math.max(0,S.safe))} ›</a>`+r.slice(j)}}}catch(e){console.error(e)} return r}}
+/* bill reminders on this Mac: names and days, never an amount */
+{const o=shellReminders; shellReminders=function(){const out=o.apply(this,arguments); try{if(Array.isArray(out)&&state&&!locked&&state.bankRemind&&!state.remindOff){const R=spRegular(), n=new Date(), seen=new Set();
+  for(const A of R.acc) for(const x of A.out) if(x.mon&&x.day&&(x.g==='bills'||x.g==='opt'||x.g==='family')&&!seen.has(x.r.k)){seen.add(x.r.k);
+    for(const k of [0,1]){const y=n.getFullYear(), m=n.getMonth()+k, dim=new Date(y,m+1,0).getDate(), t=new Date(y,m,Math.min(x.day,dim),9).getTime(); if(t>=new Date(n.toDateString()).getTime()){out.push({id:`bill:${x.r.k}:${ymOf(new Date(t))}`,title:`${String(x.name||'A regular payment').slice(0,50)} is due`,body:'Open Roots to see your regular payments.',due:t,go:'flow.out',days:[1,0]}); break}}}
+  out.sort((a,b)=>a.due-b.due)}}catch(e){} return out}}
+document.addEventListener('input',e=>{const el=e.target; if(!el||!el.dataset||!state||locked) return;
+  if(el.dataset.splim!=null&&spUi.lim){const x=spUi.lim.rows[+el.dataset.splim]; if(!x) return; const f=el.dataset.f; if(f==='name') x.name=el.value.slice(0,30); else if(f==='amt') x.amt=parseAmt(el.value)||0;
+    const b=budget(), tot=spUi.lim.rows.reduce((s,y)=>s+(+y.amt||0),0), p=document.querySelector('.sp-tn'); if(p) p.textContent=`${fmt(tot)} of ${fmt(b.life)} shared out.`;
+    const s=document.querySelector('[data-act="spLimSave"]'); if(s) s.disabled=false}});
+document.addEventListener('change',e=>{const el=e.target; if(!el||!el.dataset||!state||locked) return;
+  if(el.dataset.splim!=null&&el.dataset.f==='lump'&&spUi.lim){const x=spUi.lim.rows[+el.dataset.splim]; if(x){x.lump=!!el.checked; const s=document.querySelector('[data-act="spLimSave"]'); if(s) s.disabled=false} return}
+  if(el.dataset.spname){const r=(state.bankReg||[]).find(y=>y.k===el.dataset.spname); if(!r) return; const was=r.lab; r.lab=String(el.value||'').replace(/[<>]/g,'').trim().slice(0,40); if(r.lab===was) return; save(); render(); toast(r.lab?'Name saved.':'Name cleared.',()=>{r.lab=was; save(); render()},6000)}});
+document.addEventListener('submit',e=>{const fm=e.target; if(!fm||!fm.dataset||!fm.dataset.sptype||!state||locked) return; e.preventDefault();
+  const LN=spLimitsNow(); if(!LN) return; if(!Array.isArray(state.spSpent)) state.spSpent=[]; const was=JSON.stringify(state.spSpent);
+  let r=state.spSpent.find(x=>x.ym===LN.ym); if(!r){r={ym:LN.ym,acc:{}}; state.spSpent.push(r)} r.typed={}; r.src='typed'; r.at=isoOf(Date.now()); r.asOf=isoOf(Date.now());
+  for(const x of LN.rows){const v=parseAmt(String((fm.elements[x.l.id]||{}).value||'')); if(v>=0&&String((fm.elements[x.l.id]||{}).value||'').trim()!=='') r.typed[x.l.id]=Math.round(v)}
+  state.spSpent=state.spSpent.slice(-SP_KEEP); spUi.type=false; save(); render(); toast('Spent so far saved.',()=>{state.spSpent=JSON.parse(was); save(); render()},6000)});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act]'); if(!t||!state||locked) return; const a=t.dataset.act; if(!/^sp[A-Z]/.test(a)) return;
+  e.preventDefault(); e.stopPropagation(); const chk=state.bankChk||(state.bankChk={});
+  if(a==='spMore'){spUi.more=!spUi.more; render(); return}
+  if(a==='spEdit'){spUi.edit=!spUi.edit; render(); return}
+  if(a==='spWay'){spUi.way=!spUi.way; render(); return}
+  if(a==='spType'){spUi.type=!spUi.type; render(); if(spUi.type) setTimeout(()=>{const i=document.querySelector('form[data-sptype] input'); if(i){i.focus(); i.scrollIntoView({block:'center'})}},0); return}
+  if(a==='spRem'){const was=!!state.bankRemind; state.bankRemind=t.dataset.v==='on'; if(was===state.bankRemind) return; save(); render(); try{shellSync()}catch(err){} toast(state.bankRemind?'Bill reminders on. They show the name and day, never an amount.':'Bill reminders off.'); return}
+  if(a==='spChk'){const k=t.dataset.k, v=t.dataset.v; if(v==='notmine'){const rk=k.split(':')[1], r=(state.bankReg||[]).find(y=>y.k===rk); if(r){r.notMine=1; delete r.ans}}
+    else chk[k]=v; save(); render(); toast(v==='notmine'?'Roots will ask what it is.':'Noted.',()=>{if(v==='notmine'){const r=(state.bankReg||[]).find(y=>y.k===k.split(':')[1]); if(r) delete r.notMine} else delete chk[k]; save(); render()},6000); return}
+  if(a==='spAns'){const r=(state.bankReg||[]).find(y=>y.k===t.dataset.k); if(!r) return; r.ans=t.dataset.v; save(); render(); toast('Saved. Roots will not ask again.',()=>{delete r.ans; save(); render()},6000); return}
+  if(a==='spHide'){const r=(state.bankReg||[]).find(y=>y.k===t.dataset.k); if(!r) return; r.hide=1; save(); render(); toast('Hidden from the table.',()=>{delete r.hide; save(); render()},6000); return}
+  if(a==='spUnhide'){for(const r of state.bankReg||[]) delete r.hide; save(); render(); return}
+  if(a==='spAddAcct'){const r=(state.bankReg||[]).find(y=>y.k===t.dataset.k); const hd=r&&state.holdings.find(y=>y.id===r.h), own=hd?hd.owner:(state.members.find(m=>m.rel==='self')||state.members[0]||{}).id;
+    draft={list:'holdings',x:Object.assign(fmNew('holdings',own),{cls:'cash',name:`Savings account${r&&r.self?' ending '+r.self:''}`,owner:own||'',ref:r&&r.self?'Account ending '+r.self:''}),t:new Set()}; editing={list:'holdings',id:draft.x.id}; render(); return}
+  if(a==='spLimAdd'){const D=spUi.lim||(spUi.lim={rows:(state.spLimits||[]).map(x=>({...x}))}); if(D.rows.length<4) D.rows.push({id:uid(),name:'',amt:0}); render(); const i=document.querySelectorAll('[data-splim][data-f="name"]'); if(i.length) i[i.length-1].focus(); return}
+  if(a==='spLimDel'){const D=spUi.lim; if(D){D.rows.splice(+t.dataset.i,1); render()} return}
+  if(a==='spLimSave'){const D=spUi.lim; if(!D) return; const rows=D.rows.map(x=>({id:x.id||uid(),name:String(x.name||'').trim().slice(0,30),amt:Math.round(+x.amt||0),...(x.lump!=null?{lump:!!x.lump}:{})}));
+    if(rows.some(x=>!x.name||!(x.amt>0))) return toast('Give each limit a name and an amount a month, like Eating out and 10,000.');
+    const was=state.spLimits; state.spLimits=rows; spUi.lim=null; save(); render(); toast(rows.length?'Limits saved. Summary checks them each month.':'Limits removed.',()=>{state.spLimits=was; save(); render()},6000); return}
+},true);
+/* p3-spend js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
