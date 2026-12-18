@@ -4568,6 +4568,45 @@ body.b3-calm .nw-up.dn{background:var(--surface2);color:var(--text)}
 .in-goto .ic{flex:none}
 .in-bad p{margin:0;font-size:13.5px}
 @media (max-width:640px){.in-need{grid-template-columns:24px 1fr}.in-ob{grid-column:2;justify-content:flex-start}.in-t{font-size:13px}.in-t td{padding:7px 5px}.in-h{margin-right:30px}.in-kpi b{font-size:18px}}
+/* p3-ui-checkup css */
+/* Build plan 3, UI audit, area checkup: Check-up (body[data-sec=check]: Money box, To do, Review, Life changes, Markets fell, a product
+   check). Page-scoped only; .fold, .btn, .ck-tag and the rest stay as the shell has them everywhere else. */
+/* a step's figure wraps to a second line instead of being cut off ("Mother h…", "Spou…", long names) */
+body[data-sec=check] #main .cu-r>summary .ft>span{white-space:normal;overflow:visible;text-overflow:clip}
+@media (max-width:560px){body[data-sec=check] #main .fold>summary .ft>span{white-space:normal;overflow:visible;text-overflow:clip}}
+/* To do: the step circle, the chip and "Fix ›" sit on the title's line, not floating in the middle of a three-line row */
+body[data-sec=check] .cu-todo .ob-fi{align-items:start}
+body[data-sec=check] .cu-todo .ob-fi>.ob-fm{padding-top:3px}
+body[data-sec=check] .cu-todo .ob-fi>svg{align-self:start;margin-top:3px}
+/* Review: "Half done" and "Not done" chips one width, so the promises line up */
+body[data-sec=check] .j6-pr>.j6-ans{min-width:78px;text-align:center}
+/* Review: the two side cards end together; Compare and with line up, and each select is wide enough for its date */
+body[data-sec=check] .j6-side{align-items:stretch}
+body[data-sec=check] .j6-cmp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center}
+body[data-sec=check] .j6-cmp label{display:contents}
+body[data-sec=check] .j6-cmp select{max-width:none;width:100%;min-width:0}
+/* Review › to-do list: "New" is a plain outline tag; blue stays for buttons, links and the current choice */
+body[data-sec=check] .ck-tag.j6-new{color:var(--text2);background:none;box-shadow:inset 0 0 0 1px var(--border)}
+/* Life changes: in each row of cards the figures, the steps, the button and the book chips start at the same height */
+body[data-sec=check] .mm-g>.mm-c{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:8px;align-content:start}
+body[data-sec=check] .mm-g>.mm-c>.mm-you{align-self:start}
+body[data-sec=check] .mm-g>.mm-c>.mm-ft{margin-top:0}
+/* Life changes: a long name in a tag wraps inside the card instead of running out of it */
+body[data-sec=check] .mm-top>div{min-width:0}
+body[data-sec=check] .mm-tg{white-space:normal;height:auto;min-height:20px;padding:2px 7px;line-height:1.35}
+/* Markets fell: the checkbox sits on the first line of a two-line item (the shared label:has(checkbox) rule centres it) */
+body[data-sec=check] .b3-ck label:has(>input[type=checkbox]){align-items:flex-start}
+@media (max-width:560px){
+  /* Review › to-do list: the "From your birthday" chip goes under the step, so the step keeps the width of the card */
+  body[data-sec=check] .j6-td{flex-wrap:wrap;row-gap:6px}
+  body[data-sec=check] .j6-td>.j6-what{flex:1 1 calc(100% - 32px)}
+  body[data-sec=check] .j6-td>.ck-tag{order:5;margin:0 0 0 32px}
+  body[data-sec=check] .j6-td>.j6-x{order:6;margin-left:auto}
+  body[data-sec=check] .j6-add{flex-wrap:wrap}
+  body[data-sec=check] .j6-add input{flex:1 1 100%}
+  /* the one main button on a card is a full 32 px to touch */
+  :root body[data-sec=check] #main :is(.mm-fr,.j6-hb,.j6-save,.j6-add) .btn.sm{min-height:32px!important}
+}
 </style>
 </head>
 <body>
@@ -10866,7 +10905,7 @@ function vLife(){
   let C=[]; try{C=mmCards()}catch(e){console.error(e)}
   return `<div class="mm-intro"><p>When life changes, the books say change the money box. Pick what happened: Roots shows the steps with your own figures.</p><span class="mm-from">${ic('book')}From the books</span></div>
     <div class="mm-g">${C.map(o=>mmCard(o,hi)).join('')}</div>
-    <p class="hint mm-foot">These are the books’ rules of thumb, shown with your figures, not advice made for your family. Roots never moves money: “Do it” opens the right page or lays out the steps.</p>`;
+    <p class="hint mm-foot">These are the books’ rules of thumb, shown with your figures, not advice made for your family. Roots never moves money: the button on each card opens the right page or lays out the steps.</p>`;
 }
 /* ---- flow 1: a bonus, a lump sum, an inheritance or a property sale ---- */
 function mmBonus(){
@@ -12155,7 +12194,7 @@ function j6Page(){
   const A=j6View(Ae), B=j6View(Be||j6Live()), live=B.live, nm=A?j6Short(A.name):'';
   const days=A?Math.max(0,Math.round(((live?revToday():new Date(new Date(B.at).toDateString()).getTime())-new Date(new Date(A.at).toDateString()).getTime())/864e5)):0;
   const nxTxt=nx?`next review ${dateTxt(nx.t)}${nx.name&&nx.name!=='Your second date'?` (${esc(nx.name)})`:''}`:'';
-  const head=`<div class="j6-head"><div><h2>${A?`Since your ${esc(j6Rv(A.name))}`:'Your first review: today’s figures'}</h2><span class="hint">${A?`${esc(j6Cap(j6Short(A.name))||'Last review')}, ${dateTxt(A.at)} → ${live?'today, '+dateTxt(now):esc(j6Short(B.name))+', '+dateTxt(B.at)} · ${days} day${days===1?'':'s'}`:`Today, ${dateTxt(now)}`}${live&&nxTxt?' · '+nxTxt:''}</span></div>
+  const head=`<div class="j6-head"><div><h2>${A?`Since ${esc(cuRvThe(A.name,'your'))}`:'Your first review: today’s figures'}</h2><span class="hint">${A?`${esc(j6Cap(j6Short(A.name))||'Last review')}, ${dateTxt(A.at)} → ${live?'today, '+dateTxt(now):esc(j6Short(B.name))+', '+dateTxt(B.at)} · ${days} day${days===1?'':'s'}`:`Today, ${dateTxt(now)}`}${live&&nxTxt?' · '+nxTxt:''}</span></div>
     <span class="j6-hb noprint">${due&&live?`<button class="btn sm" data-rv="snooze">Remind me next week</button>`:''}${!R.on&&live?`<button class="btn sm" data-sact="open" data-k="remind">${ic('bell')}Turn on the reminder</button>`:''}${!live?`<button class="btn sm" data-j6="today">Back to today</button>`:''}<button class="btn sm" data-j6="print">${ic('download')}Save as PDF</button></span></div>`;
   const first=!A?`<div class="callout j6-first">${ic('repeat')}<span>There is no saved review yet, so there is nothing to compare. These are today’s figures. Save this review at the end of the page: ${nx?`the next one, on ${dateTxt(nx.t)},`:'the next one'} puts these figures beside the new ones and checks the to-do list below.</span></div>`
     :A.legacy?`<p class="hint j6-leg">Your review on ${dateTxt(A.at)} kept only net worth and the share in shares. From the next review, every check, goal and to-do item is compared.</p>`:'';
@@ -12171,13 +12210,13 @@ function j6Page(){
   /* last time's list */
   let prom='';
   if(A&&!A.legacy){const J=j6Judged(A,B,live);
-    prom=`<div class="card j6-card"><h2>What you said you would do at ${esc(j6AtName(A.name))}</h2>${J.length?`<p class="sub">${live?'Roots judges each one from your figures. Tap one to correct it.':`As it stood at the ${esc(j6Rv(B.name))}.`}</p><div class="j6-prom">${J.map(p=>{const a=J6_ANS[p.ans];
+    prom=`<div class="card j6-card"><h2>What you said you would do at ${esc(j6AtName(A.name))}</h2>${J.length?`<p class="sub">${live?'Roots judges each one from your figures. Tap one to correct it.':`As it stood at ${esc(cuRvThe(B.name,'the'))}.`}</p><div class="j6-prom">${J.map(p=>{const a=J6_ANS[p.ans];
       const chip=a?(live?`<button class="ck-tag ck-${a[1]} j6-ans" data-j6="ans" data-k="${esc(p.k)}" aria-label="${esc(a[0])}. Change it">${p.ans==='done'?ic('check'):''}${a[0]}</button>`:`<span class="ck-tag ck-${a[1]} j6-ans">${p.ans==='done'?ic('check'):''}${a[0]}</span>`)
         :live?`<span class="j6-tick">${Object.entries(J6_ANS).map(([k,[l]])=>`<button class="btn sm" data-j6="set" data-k="${esc(p.k)}" data-v="${k}">${l}</button>`).join('')}</span>`:'<span class="ck-tag ck-na j6-ans">Not ticked</span>';
       return `<div class="j6-pr">${chip}<span class="j6-what"><b>${esc(p.t)}</b><span>${esc(p.sees)}${p.by==='you'&&p.auto?` You changed this; Roots saw: ${J6_ANS[p.auto][0].toLowerCase()}.`:''}</span></span></div>`}).join('')}</div>`
       :`<p class="sub" style="margin:0">Nothing was on the list at ${esc(j6AtName(A.name))}.</p>`}</div>`}
   /* the 11 checks */
-  const hasA=A&&A.inPlace!=null, at=A?esc(j6Cap(j6Short(A.name))):'';
+  const hasA=A&&A.inPlace!=null, at=A?esc(cuRvMid(j6Cap(j6Short(A.name)))):''; /* p3-ui-checkup: mid-sentence, “at your birthday” */
   const ck=`<div class="card j6-card"><h2>The ${B.keys.length||11} checks${hasA?', then and now':''}</h2>${B.keys.length?`<div class="j6-ck${hasA?'':' j6-one'}" role="table" aria-label="The money-box checks"><div class="j6-ckh" role="row"><span role="columnheader">Check</span>${hasA?`<span role="columnheader">At ${at||'last review'}</span><span aria-hidden="true"></span>`:''}<span role="columnheader">${live?'Now':esc(j6Cap(j6Short(B.name)))}</span><span role="columnheader">Your figure ${live?'now':'then'}</span></div>
     ${B.keys.map(k=>{const c=B.checks[k], p=hasA?A.checks[k]:null, turn=p&&p.st!=='ok'&&c.st==='ok', slip=p&&p.st==='ok'&&c.st!=='ok', same=p&&p.line&&p.line===c.line;
       return `<div class="j6-ckr${turn?' j6-turn':''}" role="row"><span class="j6-ckn" role="cell"><b>${c.n} · ${esc(c.t)}</b></span>${hasA?`<span class="j6-ckt" role="cell">${p?j6Chip(p.st,p.word):'<span class="hint">not kept</span>'}</span><span class="j6-ar" aria-hidden="true">→</span>`:''}<span class="j6-ckw" role="cell">${j6Chip(c.st,c.word)}${turn?'<span class="j6-sr"> turned green</span>':slip?'<span class="j6-sr"> slipped</span>':''}</span><span class="j6-ckf" role="cell">${esc(c.line)}${same&&c.st!=='ok'?', both times':''}</span></div>`}).join('')}</div>`:'<p class="hint">Add your family to see the checks.</p>'}</div>`;
@@ -12191,11 +12230,11 @@ function j6Page(){
   let todo='';
   if(live){const N=j6NewList(A,B), when=nx?` until ${dateTxt(nx.t)}`:'';
     todo=`<div class="card j6-card"><h2>Your to-do list${when}</h2><p class="sub">In money-box order.${A&&!A.legacy?` What was not done at ${esc(j6AtName(A.name))} is carried over and marked.`:' The next review checks each one.'}</p>
-      ${N.length?`<div class="j6-todo">${N.map((x,i)=>`<div class="j6-td"><span class="j6-n">${i+1}</span><span class="j6-what"><b>${esc(x.t)}</b>${x.s?`<span>${esc(x.s)}</span>`:''}</span>${x.from==='carried'?`<span class="ck-tag ck-${x.was==='not'?'mid':'na'}">From ${esc(j6Short(A.name))}</span>`:'<span class="ck-tag j6-new">New</span>'}${x.own?`<button class="j6-x noprint" data-j6="drop" data-k="${esc(x.k)}" aria-label="Take “${esc(x.t)}” off the list" title="Take off the list">${ic('x')}</button>`:''}</div>`).join('')}</div>`
+      ${N.length?`<div class="j6-todo">${N.map((x,i)=>`<div class="j6-td"><span class="j6-n">${i+1}</span><span class="j6-what"><b>${esc(x.t)}</b>${x.s?`<span>${esc(x.s)}</span>`:''}</span>${x.from==='carried'?`<span class="ck-tag ck-${x.was==='not'?'mid':'na'}">From ${esc(cuRvMid(j6Short(A.name)))}</span>`:'<span class="ck-tag j6-new">New</span>'}${x.own?`<button class="j6-x noprint" data-j6="drop" data-k="${esc(x.k)}" aria-label="Take “${esc(x.t)}” off the list" title="Take off the list">${ic('x')}</button>`:''}</div>`).join('')}</div>`
         :`<p class="cu-ok">${ic('okc')}<span>Every money-box step that can be checked is in place. Add a step of your own if there is something to do.</span></p>`}
       <div class="j6-add noprint"><input data-j6in maxlength="140" placeholder="A step of your own, e.g. Get term plan quotes for Spouse" aria-label="A step of your own"><button class="btn sm" data-j6="add">${ic('plus')}Add a step</button></div>
       ${j6Housekeeping()}
-      <div class="j6-save noprint"><span class="hint">Saving keeps this page as a snapshot on this Mac.${nx?` The ${esc(j6Rv(nx.name==='Your second date'?dateTxt(nx.t):nx.name))} compares with it.`:' The next review compares with it.'}</span><button class="btn primary" data-cu="rvdone">Save this review</button></div></div>`}
+      <div class="j6-save noprint"><span class="hint">Saving keeps this page as a snapshot on this Mac.${nx?` ${esc(j6Cap(cuRvThe(nx.name==='Your second date'?dateTxt(nx.t):nx.name,'the')))} compares with it.`:' The next review compares with it.'}</span><button class="btn primary" data-cu="rvdone">Save this review</button></div></div>`}
   else if(B.todo){todo=`<div class="card j6-card"><h2>The to-do list made at ${esc(j6AtName(B.name))}</h2>${B.todo.length?`<div class="j6-todo">${B.todo.map((x,i)=>`<div class="j6-td"><span class="j6-n">${i+1}</span><span class="j6-what"><b>${esc(x.t)}</b>${x.s?`<span>${esc(x.s)}</span>`:''}</span></div>`).join('')}</div>`:'<p class="sub" style="margin:0">Nothing was on the list.</p>'}</div>`}
   /* past reviews and the dates */
   const dates=revDates().map(d=>{const n2=revName(d), o=revOcc().find(x=>x.name===n2&&x.t>=revToday()); return `<div class="mb-lor"><span>${esc(n2)}</span><b>${o?dateTxt(o.t):''}</b></div>`}).join('');
@@ -13266,7 +13305,7 @@ function b3Page(){
     X.e.need>0?(X.e.eq<1?'Emergency money has no shares in it: leave it alone.':`Emergency money has ${fmt(X.e.eq)} in shares: move it to an FD or a liquid fund when prices are back.`):'',
     'Look at your goals first, not the news.','Do not take money out to “wait it out”.',`Move money between shares and safe kinds only if the mix is ${band} points or more off the right one, and work out the tax first.`].filter(Boolean);
   const s3=signed?`<div class="b3-sh"><h3>3 · Our money rules say</h3><span class="hint">signed ${pol.signed.length>1?'by both of you':''} ${esc(dateTxt(dayMs(pol.signed.at(-1).at)))}</span></div><ul class="b3-ul">${pol.rules.map(r=>`<li>${esc(r)}</li>`).join('')}<li>${def[0]}</li></ul>`
-    :`<div class="b3-sh"><h3>3 · What the books say</h3><span class="hint">Write your own in Our money rules when it comes</span></div><ul class="b3-ul">${def.map(r=>`<li>${r}</li>`).join('')}</ul>`;
+    :`<div class="b3-sh"><h3>3 · What the books say</h3></div><ul class="b3-ul">${def.map(r=>`<li>${r}</li>`).join('')}</ul>`;
   const ck=[`We have waited ${wait} days since we first thought of it.`,'Both of us agree.','Something real changed: a goal, its year, or the holding no longer fits its goal. Not a news story.','We worked out what leaving costs: exit load, tax, the yearly cost difference, and how many months it takes to earn that back.'];
   const end=S.start?S.start+wait*864e5:0;
   const startL=S.start?`Started ${dateTxt(S.start)}; the ${wait} days end on ${dateTxt(end)}. ${window.rootsHost?'Roots reminds you that day, without amounts.':''}`:`Press “Start the ${wait} days” and Roots ${window.rootsHost?'reminds you when they end, without amounts':'shows the date they end'}.`;
@@ -15741,6 +15780,26 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(a==='inLotWorth'){const D=inLotData(h); if(!D.known) return; const was={value:h.value,asOf:h.asOf,src:h.src}; h.value=Math.round(D.worth); h.asOf=Date.now(); h.src={how:'typed',at:isoOf(Date.now())}; save(); render(); toast(`Worth is now ${rs(D.worth)}.`,()=>{Object.assign(h,was); save(); render()},6000); return}
 },true);
 /* p3-imports js end */
+
+/* p3-ui-checkup js start */
+/* Build plan 3, UI audit, area checkup. Display only: no figure, rule or engine function changes.
+   cuRvMid / cuRvThe: a review date the family named "Your birthday" reads "at your birthday" and "Since your birthday review",
+   never "your Your birthday". Read j6Rv only when called (it is a const declared earlier in the file).
+   cuUiPass (after every render, Money box only): the Books scorecard joins "More checks" instead of a second "From the books"
+   heading under the books strip, and the rules-of-thumb line ends the page instead of sitting above the scorecard. */
+function cuRvMid(n){return String(n??'').replace(/^Your\s/,'your ')}
+function cuRvThe(n,art){const m=/^your\s+(.+)$/i.exec(String(n??'').trim()); return m?'your '+j6Rv(m[1]):art+' '+j6Rv(n)}
+function cuUiPass(){
+  if(!state||locked||tab!=='sugg'||(sub.sugg||'check')!=='check') return;
+  const m=document.getElementById('main'); if(!m) return;
+  const lab=[...m.querySelectorAll(':scope>.mb-g.cu-mg')], more=lab.find(x=>x.textContent.trim()==='More checks'), bk=lab.find(x=>x.textContent.trim()==='From the books');
+  if(bk){const box=bk.nextElementSibling, to=more&&more.nextElementSibling&&more.nextElementSibling.querySelector(':scope>.fold-l'), from=box&&box.matches('.cu-more')&&box.querySelector(':scope>.fold-l');
+    if(to&&from){while(from.firstChild) to.appendChild(from.firstChild); box.remove(); bk.remove()} else if(!more) bk.textContent='More checks'}
+  const dis=[...m.querySelectorAll(':scope>p.hint')].find(p=>/common rules of thumb, not advice/.test(p.textContent));
+  if(dis&&m.lastElementChild!==dis) m.appendChild(dis);
+}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{cuUiPass()}catch(e){console.error(e)} return v}}
+/* p3-ui-checkup js end */
 
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
