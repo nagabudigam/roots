@@ -87,7 +87,7 @@ const odd = [
   ['PDF', 'a.pdf', Buffer.from('%PDF-1.7 fake'), 'err'],
   ['old .xls (OLE)', 'a.xls', Buffer.from([0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1, 0, 0]), 'err'],
   ['HTML saved as .xls', 'a.xls', Buffer.from('<html><table><tr><td>x</td></tr></table></html>'), 'err'],
-  ['bank statement csv', 'bank.csv', csv('Date,Narration,Withdrawal,Deposit,Balance\n01/12/2026,UPI,100,,5000\n'), 'err'],
+  ['bank statement csv (read as a bank statement since I1-A; checked in the imports section)', 'bank.csv', csv('Date,Narration,Withdrawal,Deposit,Balance\n01/12/2026,UPI,100,,5000\n'), 'any'],
   ['csv with only headings', 'h.csv', csv('Stock Name,Quantity,Closing value\n'), 0],
   ['no workbook.xml (sheets found by name)', 'a.xlsx', xlsx([{ name: 'S', rows: okRows }], { noWorkbook: true }), 1],
   ['sheets listed in reverse order', 'a.xlsx', xlsx([{ name: 'Funds', rows: mfRows('Ravi Kumar', '2026-12-17', priMF) }, { name: 'Shares', rows: okRows }], { reverse: true }), 3],
@@ -340,6 +340,98 @@ async function main() {
     const pass = !res.threw && (want === 'err' ? !!res.err : want === 'any' ? true : !res.err && res.items === want) && (!cls || res.cls === cls);
     ok(pass, 'odd file: ' + label, res.threw || { err: res.err, items: res.items, bad: res.bad, cls: res.cls });
     await js(`render(); return 1`);
+  }
+
+  /* ---------- p3-imports (I1-A, I2-B): EPF passbook, NPS statement, bank statements, tradebook. Made-up files only:
+     desktop/fixtures/make-madeup.js writes them (the PDFs are made in memory here, so nothing binary is kept in git). ---------- */
+  {
+    const F = require('./fixtures/make-madeup.js'), b64 = n => Buffer.from(F.files[n] || n).toString('base64');
+    const file = (n, buf) => `new File([Uint8Array.from(atob('${buf ? Buffer.from(buf).toString('base64') : b64(n)}'),c=>c.charCodeAt(0))],${JSON.stringify(n)})`;
+    const H = n => `state.holdings.find(h=>h.name===${JSON.stringify(n)})`;
+    await js(`inx=null; inLot=null; imp=null; state=sample(); state.sample=false; state.onboard=null; save(); tab='data'; sub.data='assets'; render(); return 1`);
+    // 1. three PDFs dropped at once, first a PDF: the drop keeps all three and polPick passes them to one review
+    const files = ['epf-passbook-madeup.pdf', 'nps-statement-madeup.pdf', 'bank-statement-madeup.pdf'];
+    await js(`const fs=[${files.map(n => file(n)).join(',')}]; inDrop={at:Date.now(),files:fs,keys:fs.map(inFileKey)}; polPick(fs[0]);
+      for(let i=0;i<200&&!(inx&&inx.files&&inx.files.length===3);i++) await new Promise(r=>setTimeout(r,50)); return 1`);
+    let R = JSON.parse(await js(`return JSON.stringify({tab,sub:sub.data,pol:POL.step||'',files:inx.files.map(f=>({k:f.d.kind,err:f.d.err||'',h:f.h&&state.holdings.find(h=>h.id===f.h).name,v:f.d.value,put:f.d.put,mo:f.d.mo,eps:f.d.eps,uan:f.d.uan,ints:(f.d.int||[]).length,eq:f.d.eq,con:(f.d.con||[]).length,full:f.d.full,close:f.d.close,open:f.d.open,lines:(f.d.lines||[]).length,ok:f.d.ok,acct:f.d.acct,asOf:isoOf(f.d.asOf)}))})`));
+    const [E, N, B] = R.files;
+    ok(R.tab === 'data' && R.sub === 'stmts' && !R.pol, 'imports: three PDFs dropped together open one review in Statements, not Insurance', R);
+    ok(E.k === 'epf' && E.h === 'Employer PF' && E.v === 1200000 && E.put === 900000 && E.uan === '4321' && E.ints === 12 && E.mo === 15001 && E.eps === 2083 && E.asOf === '2026-11-30', 'EPF passbook: ₹12 L, put in ₹9 L, 12 years of interest, ₹15,001 a month, EPS ₹2,083, matched to Employer PF', E);
+    ok(N.k === 'nps' && N.h === 'NPS pension account' && N.v === 300000 && Math.abs(N.eq - .54) < 1e-9 && N.con === 48 && N.full, 'NPS statement: ₹3 L, 54% in shares, 48 contributions, matched by the ₹5,000 a month', N);
+    ok(B.k === 'bank' && B.h === 'Savings account' && B.close === 300000 && B.open === 341100 && B.lines === 53 && B.ok && B.acct === '2210', 'bank PDF: 53 lines, ₹3,41,100 → ₹3,00,000 adds up, account ending 2210', B);
+    R = JSON.parse(await js(`const f=inx.files.find(f=>f.d.kind==='bank'), s=inBankSum(f).s; return JSON.stringify({s,needs:inNeeds().map(n=>n.k.split(':')[0])})`));
+    ok(R.s.in === 201500 && R.s.spend === 120600 && R.s.inv === 45000 && R.s.emi === 45000 && R.s.prem === 14000 && R.s.out === 18000, 'bank: in ₹2,01,500, spending ₹1,20,600, invested ₹45,000, EMI, premium, ₹18,000 not placed', R.s);
+    ok(R.needs.join() === 'b,sp', 'bank: two checks, the ₹18,000 UPI payment and spending seen against typed', R.needs);
+    const txt = await js(`render(); return document.querySelector('#inReview').innerText`);
+    ok(/Here is what Roots found/.test(txt) && /₹18,00,000/.test(txt) && /Matches “Employer PF”/.test(txt) && /Shares \(scheme E\)/.test(txt) && /Spouse's account is not in Roots yet/.test(txt), 'review: values brought up to date ₹18,00,000, matches, scheme split, Spouse not yet in', txt.slice(0, 300));
+    ok(!/undefined|NaN|\[object/.test(txt), 'review: no broken words');
+    await shot('in-1-review'); if (OUT) { await js(`document.querySelector('#inReview .in-sec:nth-of-type(3)')?.scrollIntoView(); return 1`); await sleep(200); fs.writeFileSync(path.join(OUT, 'in-1b-review-bank.png'), (await wc.capturePage()).toPNG()) }
+    // 2. Add all, with the UPI payment answered "Money lent"
+    const k18 = await js(`return inNeeds().find(n=>n.k.startsWith('b:')).k`);
+    await js(`inx.ans[${JSON.stringify(k18)}]='lent'; document.querySelector('[data-act=inAdd]').click(); await new Promise(r=>setTimeout(r,80)); return 1`);
+    R = JSON.parse(await js(`const pf=${H('Employer PF')}, n=${H('NPS pension account')}, c=${H('Savings account')}; return JSON.stringify({pf:[pf.value,pf.invested,pf.src,pf.pf&&pf.pf.you,pf.pf&&pf.pf.er,pf.pf&&pf.pf.int.length],n:[n.value,n.invested,n.src,n.since,mixOf(n).equity],tx:state.txns.filter(t=>t.h===n.id&&t.imp).length,c:[c.value,c.ref],seen:(state.bankSeen||[]).map(b=>[b.ym,b.spend,b.lent,b.out,!!b.lines]),done:!!(inx&&inx.done)})`));
+    ok(R.pf[0] === 1200000 && R.pf[1] === 900000 && R.pf[2].how === 'statement' && R.pf[2].at === '2026-11-30' && R.pf[3] === 670000 && R.pf[4] === 530000 && R.pf[5] === 12, 'Add all: PF ₹12 L from statement 30 Nov, your share ₹6.7 L, employer’s ₹5.3 L, interest by year', R.pf);
+    ok(R.n[0] === 300000 && R.n[1] === 240000 && R.n[2].how === 'statement' && R.n[3] === '2021-01-10' && Math.abs(R.n[4] - .54) < 1e-9 && R.tx === 48, 'Add all: NPS ₹3 L, 48 contributions in state.txns, Our mix uses 54% in shares', R);
+    ok(R.c[0] === 300000 && R.c[1] === 'Account ending 2210' && R.seen.length === 1 && R.seen[0][0] === '2026-11' && R.seen[0][1] === 120600 && R.seen[0][2] === 18000 && R.seen[0][3] === 0 && !R.seen[0][4], 'Add all: savings ₹3 L, a November summary only (no lines), ₹18,000 kept as money lent', R);
+    ok(R.done, 'Add all: the done card shows');
+    await js(`render(); return 1`); await shot('in-2-done');
+    const io = await js(`tab='flow'; sub.flow='out'; render(); const c=document.querySelector('.in-seen'); return c?c.innerText:'NONE'`);
+    ok(/School fees/.test(io) && /seen ₹1,20,600/.test(io) && /Your figure kept/.test(io), 'Income & spending › Money out: seen amounts under the typed ones', io.slice(0, 200));
+    if (OUT) { await js(`window.scrollTo(0,0); return 1`); await sleep(200); fs.writeFileSync(path.join(OUT, 'in-3-money-out.png'), (await wc.capturePage()).toPNG()) }
+    const hl = await js(`tab='data'; sub.data='assets'; render(); return [...document.querySelectorAll('#main tr')].map(t=>t.textContent).filter(t=>/Employer PF|NPS pension/.test(t)).join(' | ')`);
+    ok(/your share ₹6\.7\s?L, employer’s ₹5\.3\s?L/.test(hl) && /54% in shares/.test(hl) && /statement 30 Nov/.test(hl), 'Holdings: PF parts, NPS split and “statement 30 Nov”', hl.slice(0, 300));
+    // 3. Undo takes the whole import back
+    await js(`inUndo(inx.done.job); return 1`);
+    R = JSON.parse(await js(`const pf=${H('Employer PF')}, n=${H('NPS pension account')}; return JSON.stringify({pf:[pf.value,pf.invested,!!pf.pf],n:[n.value,!!n.nps,mixOf(n).equity],tx:state.txns.length,seen:(state.bankSeen||[]).length})`));
+    ok(R.pf[0] === 1200000 && R.pf[1] === 900000 && !R.pf[2] && !R.n[1] && R.n[2] === .5 && R.tx === 0 && R.seen === 0, 'Undo: parts, transactions and the bank summary all go; NPS back to 50/50', R);
+    // 4. the bank statement as CSV, by Import statement
+    await js(`inx=null; await impLoad(${file('bank-statement-madeup.csv')}); return 1`);
+    R = JSON.parse(await js(`const f=inx&&inx.files[0]; return JSON.stringify(f?{k:f.d.kind,how:f.how,close:f.d.close,n:f.d.lines.length,ok:f.d.ok,spend:inBankSum(f).s.spend}:null)`));
+    ok(R && R.k === 'bank' && R.how === 'CSV' && R.close === 300000 && R.n === 53 && R.ok && R.spend === 120600, 'bank CSV: the same 53 lines and the same November', R);
+    // keep each line
+    await js(`inx.keep[inx.files[0].id]='lines'; document.querySelector('[data-act=inAdd]').click(); await new Promise(r=>setTimeout(r,60)); return 1`);
+    ok(await js(`return (state.bankSeen||[])[0]&&state.bankSeen[0].lines.length`) === 53, 'bank: "keep each line" keeps the 53 lines');
+    await js(`inUndo(inx.done.job); inx=null; return 1`);
+    // 5. a locked bank statement: password box, wrong password, right password; the password is never kept
+    await js(`await impLoad(${file('bank-statement-locked-madeup.pdf')}); render(); return 1`);
+    ok(await js(`return !!(inx&&inx.pw)&&!!document.querySelector('#inPw')`), 'locked PDF: the password box shows');
+    await shot('in-4-locked');
+    await js(`await inUnlock('wrong-one'); return 1`);
+    ok(/did not open/.test(await js(`return inx.pw&&inx.pw.err||''`)), 'locked PDF: a wrong password says so');
+    await js(`await inUnlock(${JSON.stringify(F.password)}); return 1`);
+    R = JSON.parse(await js(`const f=inx.files[0]; return JSON.stringify({pw:!!inx.pw,k:f&&f.d.kind,close:f&&f.d.close,kept:JSON.stringify(state).includes(${JSON.stringify(F.password)})||JSON.stringify(inx).includes(${JSON.stringify(F.password)})||Object.keys(localStorage).some(k=>String(localStorage.getItem(k)).includes(${JSON.stringify(F.password)}))})`));
+    ok(!R.pw && R.k === 'bank' && R.close === 300000 && !R.kept, 'locked PDF: opens with its password, read, and the password is kept nowhere', R);
+    await js(`inx=null; return 1`);
+    // 6. what is not ours passes on unchanged: a policy paper to Insurance, a contract note says plainly it is not read yet
+    await js(`polPick(${file('policy-madeup.pdf', F.policy())}); for(let i=0;i<100&&!POL.step;i++) await new Promise(r=>setTimeout(r,50)); return 1`);
+    ok(await js(`return !!POL.step&&!inx&&tab==='data'&&sub.data==='cover'`), 'policy paper: still goes to Insurance');
+    await js(`POL.step=''; POL.run++; inx=null; await impLoad(${file('contract-note-madeup.pdf')}); render(); return 1`);
+    ok(/cannot read contract notes yet/.test(await js(`return document.querySelector('#main .in-card')?.innerText||''`)), 'contract note: recognised, and said plainly that it is not read yet');
+    await js(`inx=null; return 1`);
+    // 7. I2-B: the tradebook fills Buying lots; the family types what is missing, a split, and today's prices
+    await js(`await impLoad(${file('tradebook-madeup.csv')}); return 1`);
+    R = JSON.parse(await js(`const f=inx.files[0]; return JSON.stringify({k:f.d.kind,n:f.d.trades.length,needs:inNeeds().map(n=>n.k.split(':')[0]),add:document.querySelector('[data-act=inAdd]')?.disabled})`));
+    ok(R.k === 'trade' && R.n === 6 && R.needs.join() === 'own,t', 'tradebook: 6 trades, asks whose, and lists the sale with no purchase', R);
+    await js(`const s=document.querySelector('[data-inown]'); s.value=state.members.find(m=>m.name==='You').id; s.dispatchEvent(new Event('change',{bubbles:true})); await new Promise(r=>setTimeout(r,30)); document.querySelector('[data-act=inAdd]').click(); await new Promise(r=>setTimeout(r,60)); return 1`);
+    R = JSON.parse(await js(`const h=${H('Shares we bought ourselves')}; return JSON.stringify({lot:inLot&&inLot.h===h.id,tx:state.txns.filter(t=>t.h===h.id&&t.src==='tradebook').length})`));
+    ok(R.lot && R.tx === 6, 'tradebook: 6 lots on “Shares we bought ourselves”, and its Buying lots page opens', R);
+    await js(`render(); return 1`); await shot('in-5-lots-from-file');
+    // type the sold share's purchase, the share from a closed account, the split, and what is held today
+    const typeLot = (sh, d, n, p) => js(`document.querySelector('[data-act=inLotNew]').click(); await new Promise(r=>setTimeout(r,20)); const f=document.querySelector('form[data-inlot]'); f.elements.sh.value=${JSON.stringify(sh)}; f.elements.d.value=${JSON.stringify(d)}; f.elements.n.value=${JSON.stringify(n)}; f.elements.p.value=${JSON.stringify(p)}; f.elements.sh.dispatchEvent(new Event('input',{bubbles:true})); f.requestSubmit(); await new Promise(r=>setTimeout(r,30)); return 1`);
+    await typeLot('SHAREE', '2020-06-18', '100', '400'); await typeLot('Share C', '2021-11-20', '60', '2000');
+    await js(`const h=${H('Shares we bought ourselves')}; h.shareNow={'INE000A01011':{qty:150,px:1300},'INE000B01019':{qty:80,px:1900},[impNorm('Share C')]:{qty:60,px:2100},'INE000D01017':{qty:200,px:635}}; save(); render(); return 1`);
+    ok(/your lots add up to 100; you hold 200/.test(await js(`return document.querySelector('#main').innerText`)), 'Buying lots: Share D, 100 in lots and 200 held, asks about a split');
+    await shot('in-6-split-ask');
+    await js(`document.querySelector('[data-act=inTell][data-how=split]').click(); await new Promise(r=>setTimeout(r,20)); const f=document.querySelector('form[data-intell]'); f.elements.d.value='2026-09-22'; f.requestSubmit(); await new Promise(r=>setTimeout(r,30)); return 1`);
+    R = JSON.parse(await js(`const h=${H('Shares we bought ourselves')}, D=inLotData(h), r=retOf(h.id), S=D.G.flatMap(g=>g.sold); return JSON.stringify({cost:Math.round(D.cost),worth:Math.round(D.worth),lt:Math.round(D.lt),st:Math.round(D.st),rate:r&&r.rate,approx:r&&r.approx,sold:S.map(s=>[Math.round(s.amt-s.cost),inFy(dayMs(s.sell.d))]),d:D.by['INE000D01017'].held})`));
+    ok(R.cost === 500000 && R.worth === 600000 && R.lt === 94000 && R.st === 6000 && R.d === 200, 'Buying lots: cost ₹5,00,000, worth ₹6,00,000, long-term ₹94,000, short-term ₹6,000, Share D 200 after the split', R);
+    ok(R.sold.length === 1 && R.sold[0][0] === 30000 && R.sold[0][1] === 'FY 2025-26', 'Buying lots: Share E sold, gain ₹30,000 taken in FY 2025-26', R.sold);
+    ok(R.rate !== null && !R.approx, 'Buying lots: the yearly return comes from the lots (retOf, no “≈”)', R);
+    const lp = await js(`render(); return document.querySelector('#main').innerText`);
+    ok(/same as “put in”/.test(lp) && /was ≈ 2\.8%/.test(lp) && /short-term till 11 Feb 2027/.test(lp) && /split 1 into 2 on 22 Sept? 2026/.test(lp) && !/undefined|NaN/.test(lp), 'Buying lots page: same as put in, was ≈ 2.8%, short-term till, the split shown', lp.slice(400, 1600));
+    await shot('in-7-lots'); if (OUT) { await js(`document.querySelector('.in-works')?.scrollIntoView(); return 1`); await sleep(200); fs.writeFileSync(path.join(OUT, 'in-8-lots-works.png'), (await wc.capturePage()).toPNG()) }
+    await js(`inLot=null; render(); return 1`);
+    ok(/Buying lots \(7\)/.test(await js(`return document.querySelector('#main').textContent`)), 'Holdings: the share row links to its 7 buying lots');
   }
   ok(errors.length === 0, 'no errors in the console', errors.slice(0, 5));
   console.log(fails ? `${fails} FAILED` : 'ALL PASSED'); app.exit(fails ? 1 : 0);
