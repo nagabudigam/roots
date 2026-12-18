@@ -5674,9 +5674,9 @@ const DETAILS={
 };
 const CLAIM={
   stocks:['The broker where the demat account is. A demat account is the account that holds the shares.','The death certificate, and the details of your own demat account.','The shares to be moved to your name. This is called transmission.','If there is no nominee, the legal heir can ask. Check with the broker which papers it needs.'],
-  eqmf:['Each fund house, or its registrar (CAMS or KFintech). The registrar is the office that keeps the fund records.','The death certificate, your KYC papers (identity and address proof) and proof of your bank account.','The fund units to be moved to your name. This is called transmission.','SIPs stop once the bank account they are paid from is frozen.'],
-  hybmf:['Each fund house, or its registrar (CAMS or KFintech). The registrar is the office that keeps the fund records.','The death certificate, your KYC papers (identity and address proof) and proof of your bank account.','The fund units to be moved to your name. This is called transmission.','The steps are the same for every kind of mutual fund.'],
-  debtmf:['Each fund house, or its registrar (CAMS or KFintech). The registrar is the office that keeps the fund records.','The death certificate, your KYC papers (identity and address proof) and proof of your bank account.','The fund units to be moved to your name. This is called transmission.','The steps are the same for every kind of mutual fund.'],
+  eqmf:['Each fund house, or its registrar. The registrar is the office that keeps the fund records.','The death certificate, your KYC papers (identity and address proof) and proof of your bank account.','The fund units to be moved to your name. This is called transmission.','SIPs stop once the bank account they are paid from is frozen.'],
+  hybmf:['Each fund house, or its registrar. The registrar is the office that keeps the fund records.','The death certificate, your KYC papers (identity and address proof) and proof of your bank account.','The fund units to be moved to your name. This is called transmission.','The steps are the same for every kind of mutual fund.'],
+  debtmf:['Each fund house, or its registrar. The registrar is the office that keeps the fund records.','The death certificate, your KYC papers (identity and address proof) and proof of your bank account.','The fund units to be moved to your name. This is called transmission.','The steps are the same for every kind of mutual fund.'],
   epf:['The HR department of the last employer, or the EPFO website.','The death certificate, the UAN (PF number), and the nominee\'s Aadhaar, PAN and a cancelled cheque.','Three things: the PF balance (Form 20), the family pension (Form 10D) and the life insurance that comes with PF, called EDLI (Form 5IF).','Form numbers can change. Confirm them with HR or EPFO.'],
   ppf:['The bank or post office branch where the PPF account is.','The death certificate, the PPF passbook if you have it, and the nominee\'s ID.','The death claim form, so that the money is paid to the nominee.','A nominee cannot continue the PPF account.'],
   ssy:['The post office or bank branch where the account is.','The passbook and the death certificate.','Whether the account should continue or be closed.','The account is in the girl child\'s name, so her guardian does this.'],
@@ -6434,7 +6434,7 @@ const needsNom=(list,x)=>list==='holdings'?!NEED[x.cls]:list==='policies'&&x.typ
 const nomOK=x=>x.nomStatus==='named'||x.nomStatus==='optout'||(!x.nomStatus&&hasTxt(x,'nominee'));
 const missing=(list,x)=>[...itemNeeds(list,x).filter(n=>!n[0].some(f=>hasTxt(x,f))).map(n=>n[1]),...(needsNom(list,x)&&!nomOK(x)?[x.nomStatus==='none'?'a nominee (none is added yet)':'whether a nominee is added']:[])];
 const complete=(list,x)=>!missing(list,x).length;
-const hasWill=()=>{const g=state.guide; return g.willStatus==='yes'&&hasTxt(g,'will')};
+const hasWill=()=>{const g=state.guide; if(g.willStatus==='yes'&&hasTxt(g,'will')) return true; /* p3-lead: each adult's own Will (Wills & nominees) counts too */ return (state.members||[]).some(m=>{if(isDep(m)) return false; const w=ffWill(m); return w.st==='yes'&&!!String(w.kept||'').trim()})};
 const kindOf=(list,x)=>list==='holdings'?CLASSES[x.cls].label+(subKind(x)?' · '+subKind(x):''):list==='loans'?(LOAN_TYPES[x.type]||'Other'):(POLICY_TYPES[x.type]||'Other insurance');
 const itemLabel=(list,x)=>x.name||kindOf(list,x);
 function healthChecks(){
@@ -10756,7 +10756,7 @@ function mbCells(){
       btn:`<button class="btn" data-tab="data" data-sub="prop">Open Property</button>`})}
   /* 11 will */
   {const ok=typeof hasWill==='function'&&!!hasWill(), ad=state.members.filter(m=>!isDep(m));
-    add({k:'will',n:11,t:'Will',s:'Will',st:ok?'ok':'none',word:ok?'':'Not done',line:ok?'Will noted in the Family file':'No Will noted yet'+(ad.length>1?' for '+listAnd(ad.map(m=>esc(m.name))):''),
+    add({k:'will',n:11,t:'Will',s:'Will',st:ok?'ok':'none',word:ok?'':'Not done',line:ok?(()=>{const no=ad.filter(m=>ffWill(m).st!=='yes'); return no.length&&ad.length>1?'Will noted · not yet for '+listAnd(no.map(m=>esc(m.name))):'Will noted in the Family file'})():'No Will noted yet'+(ad.length>1?' for '+listAnd(ad.map(m=>esc(m.name))):''),
       act:ok?'':'Make a Will for each adult with savings, and note in the Family file where it is kept. Roots can’t write one, but the Family file lists what to put in it.',why:'Without a Will, your family may wait many months to get the money.',q:'will',
       btn:`<button class="btn primary" data-tab="guide" data-sub="wills">Open Wills & nominees</button>`})}
   return C;
