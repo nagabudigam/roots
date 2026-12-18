@@ -7981,7 +7981,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-nwk],[data
 {const nwR0=render; render=function(){const v=nwR0.apply(this,arguments); try{nwDraw()}catch(e){console.error(e)} return v}}
 /* v5: learn. A reading screen over the book notes in www/knowledge/*.js: one card per topic, grouped by chapter.
    "See it in Roots" opens the screen where the family acts on it; "Ask Roots" asks the model on this Mac. */
-const LN_GUIDES={'lets-talk-money':'knowledge/lets-talk-money-guide.html','lets-talk-mutual-funds':'knowledge/lets-talk-mutual-funds-guide.html'};
+const LN_GUIDES={'lets-talk-money':'knowledge/lets-talk-money-guide.html','lets-talk-mutual-funds':'knowledge/lets-talk-mutual-funds-guide.html','psychology-of-money':'knowledge/psychology-of-money-guide.html','little-book-common-sense-investing':'knowledge/little-book-common-sense-investing-guide.html'};
 const lnQ={q:'',book:''};
 function lnBooks(){const k=window.ROOTS_KB; return k&&Array.isArray(k.books)?k.books:[]}
 function lnBook(){const bs=lnBooks(); return bs.find(b=>b.id===lnQ.book)||bs[0]}
@@ -9542,7 +9542,7 @@ function lnAlso(cell){const ts=kbTopics().filter(t=>t.book.url&&(t.book.tier==='
   return `<div class="ln-also"><span>Also in the library:</span>${pick.map(t=>`<button type="button" class="ln-also-c" data-lnwhy="${esc(t.id)}" title="${esc(t.book.title)} by ${esc(t.book.author)}">${esc(t.title)}<i>${esc(t.book.title)}</i></button>`).join('')}</div>`}
 function lnShelfOf(b){return !b.url?'full':LN_SHELVES.some(x=>x[0]===b.tier)?b.tier:'other'}
 function lnCard(b){const n=(b.topics||[]).length;
-  return `<button type="button" class="ln-card" data-lnlib="${esc(b.id)}"><b>${esc(b.title)}</b><span class="ln-au">${esc(b.author)}${b.year?' · '+b.year:''}</span>${b.blurb?`<span class="ln-bl">${esc(b.blurb)}</span>`:''}<small>${n} note${n===1?'':'s'}${b.url?'':' · read in full'}</small></button>`}
+  return `<button type="button" class="ln-card" data-lnlib="${esc(b.id)}"><b>${esc(b.title)}</b><span class="ln-au">${esc(b.author)}${b.year?' · '+b.year:''}</span>${b.blurb?`<span class="ln-bl">${esc(b.blurb)}</span>`:''}<small>${n} note${n===1?'':'s'}${b.url?'':' · read in full'}${LN_GUIDES[b.id]?' · illustrated guide':''}</small></button>`}
 function lnShelves(){return LN_SHELVES.map(([k,l,d])=>{const bs=lnBooks().filter(b=>lnShelfOf(b)===k); if(!bs.length) return '';
   return `<section class="ln-shelf"><div class="ln-ch">${esc(l)} <b>· ${bs.length} book${bs.length===1?'':'s'}</b></div><p class="hint" style="margin:0 0 10px">${esc(d)}</p><div class="ln-grid">${bs.map(lnCard).join('')}</div></section>`}).join('')}
 function lnBookPage(b){
