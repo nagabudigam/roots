@@ -5921,6 +5921,186 @@ body[data-sec=plan] #needsOut .sc-rl a{text-decoration:none;font-weight:600;colo
 .cr-t td:first-child{min-width:9.5em} @media (max-width:560px){.cr-t td:first-child{min-width:7em} .cr-t td:nth-child(2){white-space:normal;min-width:4.5em} .cr-t th{white-space:normal!important;word-break:normal}}
 @media (max-width:700px){.pl-two{grid-template-columns:1fr} .pl-ans{font-size:15px}}
 /* p3-loan css end */
+/* p3-mix css */
+/* A1 · Our mix: five columns (pot, money, band, status, next month's money); the band bar; the "This month" line */
+.card.mx7 .p3mx-held{margin-left:auto}
+.card.mx7 .p3mx-held+.lnk{margin-left:8px;font-size:13px}
+.card.mx7 .mx7-hd{flex-wrap:wrap;row-gap:4px}
+.p3mx-month{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));font-size:14px;line-height:1.5}
+.p3mx-month .ic{flex:none;width:18px;height:18px;margin-top:2px;color:var(--accent)}
+.p3mx-r{display:grid;grid-template-columns:minmax(0,1.5fr) 70px minmax(150px,1fr) 126px minmax(0,1.5fr);gap:4px 14px;padding:11px 0;border-bottom:1px solid var(--border);align-items:start;font-variant-numeric:tabular-nums;font-size:14px}
+.p3mx-r.p3mx-h{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);font-weight:700;padding:6px 0;align-items:end}
+.p3mx-r .r{text-align:right}
+.p3mx-r .mx7-nm>b{display:block;font-weight:600}
+.p3mx-r .mx7-nm>span{display:block;font-size:12.5px;color:var(--text2);line-height:1.45;margin-top:2px}
+.p3mx-r>[role=cell]>small{display:block;font-size:12px;color:var(--text3);margin-top:2px;font-weight:500}
+.p3mx-r.sub .mx7-nm{padding-left:16px}
+.p3mx-r.sub .mx7-nm>b{font-weight:500;color:var(--text2)}
+.p3mx-r.sum{border-top:1.5px solid var(--axis);border-bottom:0;font-weight:600}
+.p3mx-nx{font-size:13px;line-height:1.45;color:var(--text2)}
+.p3mx-bc{display:flex;flex-direction:column;gap:4px;min-width:0}
+.p3mx-bt{font-size:12px;color:var(--text2);white-space:nowrap}
+.p3mx-band{position:relative;height:10px;border-radius:5px;background:color-mix(in srgb,var(--text) 9%,transparent)}
+.p3mx-band i{position:absolute;top:0;height:100%}
+.p3mx-band .bd{border-radius:5px;background:color-mix(in srgb,var(--s3) 45%,transparent)}
+.p3mx-band .rt{width:2px;margin-left:-1px;top:-3px;height:16px;background:var(--text);border-radius:1px}
+.p3mx-band .nw{width:12px;height:12px;top:-1px;margin-left:-6px;border-radius:50%;background:var(--s1);border:2px solid var(--surface);box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 25%,transparent)}
+.p3mx-band .nw.below,.p3mx-band .nw.above{background:var(--warn,#c2410c)}
+.p3mx-leg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:10px 0 4px;font-size:12px;color:var(--text2)}
+.p3mx-leg>span{display:inline-flex;align-items:center;gap:6px}
+.p3mx-leg i{display:inline-block;position:relative}
+.p3mx-leg .bd{width:22px;height:10px;border-radius:5px;background:color-mix(in srgb,var(--s3) 45%,transparent)}
+.p3mx-leg .rt{width:2px;height:14px;background:var(--text)}
+.p3mx-leg .nw{width:11px;height:11px;border-radius:50%;background:var(--s1)}
+@container (max-width:700px){
+  .p3mx-r.p3mx-h{display:none}
+  .p3mx-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px}
+  .p3mx-r>.mx7-nm{grid-column:1/-1}
+  .p3mx-r>.p3mx-bc,.p3mx-r>.p3mx-nx{grid-column:1/-1}
+  .p3mx-r>[data-l]{text-align:left}
+  .p3mx-r>[data-l]:empty{display:none}
+  .p3mx-r>[data-l]::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);font-weight:700;margin-bottom:2px}
+}
+@media (max-width:760px){
+  .p3mx-r.p3mx-h{display:none}
+  .p3mx-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px}
+  .p3mx-r>.mx7-nm,.p3mx-r>.p3mx-bc,.p3mx-r>.p3mx-nx{grid-column:1/-1}
+  .p3mx-r>[data-l]{text-align:left}
+  .p3mx-r>[data-l]:empty{display:none}
+  .p3mx-r>[data-l]::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);font-weight:700;margin-bottom:2px}
+}
+.p3mx-tx td>span,.p3mx-fit td>span:not(.mx7-st){display:block;font-size:12px;color:var(--text3)}
+.p3mx-fit td .mx7-st{white-space:nowrap}
+.p3mx-fit tr.has-why>td{border-bottom:0}
+.p3mx-fit tr.p3mx-why>td{padding-top:0;font-size:13px;line-height:1.5;color:var(--text2)}
+.p3mx-acts{white-space:nowrap}
+.p3mx-acts .lnk{font-size:13px}
+.p3mx-h3{font-size:15px;font-weight:600;margin:18px 0 8px}
+.p3mx-sps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.p3mx-sp{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:14px;background:var(--wash);min-width:0}
+.p3mx-sp .l{font-size:12px;color:var(--text2);font-weight:600}
+.p3mx-sp b{font-size:17px;font-weight:600}
+.p3mx-sp .s{font-size:12.5px;color:var(--text2);line-height:1.4}
+.p3mx-sp .mx7-st{margin-top:4px}
+/* A3 · Our money rules: the switch, the page as it prints, the worksheet and the tests */
+.mr-sw{margin:0 0 14px}
+.mr-sw .seg{display:inline-flex}
+.mr-sw .seg button{padding:0 14px;min-height:32px}
+.mr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.mr-bar .sp,.mr-edit .sp,.wl-hd .sp{flex:1}
+.mr-st{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text2)}
+.mr-st .ic{width:15px;height:15px;flex:none}
+.mr-edit{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--wash);margin:0 0 12px;font-size:13px}
+.mr-edit label{display:inline-flex;align-items:center;gap:8px}
+.mr-edit input,.mr-in{width:64px;padding:5px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:13px}
+.mr-in.w{width:100%;min-width:140px}
+.mr-edit .hint{flex-basis:100%;margin:0}
+.mr-sheet h2{margin:0}
+.mr-hd{display:flex;align-items:flex-start;gap:12px}
+.mr-hd .hint{margin:2px 0 0}
+.mr-lead{margin:12px 0 14px;font-size:14px;line-height:1.5}
+.mr-p{padding:12px 0;border-top:1px solid var(--border);font-size:14px;line-height:1.5;min-width:0}
+.mr-p h3{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;margin:0 0 8px}
+.mr-p h3>span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--text) 8%,transparent)}
+.mr-p ul{margin:0;padding-left:20px}
+.mr-p li{margin:3px 0}
+.mr-ck{list-style:none;padding-left:0!important}
+.mr-ck li{position:relative;padding-left:24px}
+.mr-ck li::before{content:'';position:absolute;left:0;top:3px;width:14px;height:14px;border:1.5px solid var(--text3);border-radius:4px}
+.mr-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+.mr-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.mr-k>div{padding:8px 10px;border-radius:12px;background:var(--wash)}
+.mr-k b{display:block;font-size:16px;font-weight:600}
+.mr-k span{font-size:12px;color:var(--text2);line-height:1.35;display:block}
+.mr-t td,.mr-x td{vertical-align:top}
+.mr-x td small,.mr-ix td small{display:block;font-size:12px;color:var(--text3);font-weight:400}
+.mr-sigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 28px;margin:22px 0 6px;padding-top:14px;border-top:1px solid var(--border)}
+.mr-sig{display:grid;grid-template-columns:minmax(0,1fr) 110px;column-gap:16px;font-size:12px;color:var(--text2)}
+.mr-sig .ln{display:block;height:34px;border-bottom:1.5px solid var(--text2)}
+.mr-sig>span:nth-child(2){grid-row:2;grid-column:1}
+.mr-sig>.ln.d{grid-row:1;grid-column:2}
+.mr-sig>span:nth-child(4){grid-row:2;grid-column:2}
+.mr-foot{font-size:12px;color:var(--text3);margin:12px 0 0;line-height:1.5}
+.mr-xf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 14px;align-items:end;margin:0 0 12px;font-size:13px}
+.mr-xf>label:nth-child(-n+2){grid-column:span 3}
+.mr-xf>label:nth-child(n+3){grid-column:span 2}
+.mr-xf label{display:flex;flex-direction:column;gap:4px;font-weight:600;color:var(--text2);min-width:0}
+.mr-xf label:nth-child(n+3){flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.mr-xf select{max-width:100%;padding:5px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:400}
+.mr-ix td{vertical-align:top}
+.mr-ix .mr-in.w{min-width:110px}
+@media (max-width:900px){.mr-two{grid-template-columns:minmax(0,1fr)}.mr-xf{grid-template-columns:minmax(0,1fr)}.mr-xf>label:nth-child(n){grid-column:auto}.mr-xf label:nth-child(n+3){flex-direction:row}}
+@media (max-width:560px){.mr-k{grid-template-columns:minmax(0,1fr)}}
+@media print{.mr-sheet{box-shadow:none!important;border:0!important;padding:0!important}.mr .fold-l,.mr-bar,.mr-edit,.mr-sw{display:none!important}.mr-two{grid-template-columns:1fr 1fr}.mr-sig .ln{height:40px}}
+/* L10 · Able and Willing: the Family card, the setup's two questions */
+.wl-hd{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px}
+.wl-hd h2{margin:0}
+.wl-hd .hint{display:block;margin-top:2px}
+.wl-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+.wl-c{padding:14px;border-radius:14px;background:var(--wash);min-width:0;font-size:13px;line-height:1.45}
+.wl-c .l{display:block;font-size:12px;font-weight:600;color:var(--text2)}
+.wl-c>b{display:block;font-size:20px;font-weight:600;margin:2px 0}
+.wl-c .s{display:block;font-size:12px;color:var(--text3)}
+.wl-c p{margin:8px 0 0;color:var(--text2)}
+.wl-ck{list-style:none;margin:10px 0 0;padding:0}
+.wl-ck li{display:flex;gap:6px;align-items:flex-start;margin:4px 0}
+.wl-ck .ic{flex:none;width:15px;height:15px;margin-top:1px}
+.wl-ck li.ok .ic{color:var(--good,#15803d)}
+.wl-ck li.no .ic{color:var(--warn,#c2410c)}
+.wl-t{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+.wl-t th{text-align:left;font-weight:600;color:var(--text2);padding:3px 6px 3px 0}
+.wl-t td{padding:4px 6px 4px 0;border-top:1px solid var(--border);vertical-align:top}
+.wl-t{table-layout:fixed}
+.wl-c table.wl-t th,.wl-c table.wl-t td{overflow-wrap:anywhere;white-space:normal;word-break:break-word}
+.wl-c table.wl-t th:first-child{width:30%}
+.wl-t td:first-child{color:var(--text2)}
+.wl-t small{display:block;color:var(--text3);font-size:11.5px}
+.wl-res{display:flex;gap:16px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid var(--border);margin:4px 0 0}
+.wl-res>b{font-size:30px;font-weight:600;flex:none}
+.wl-res p{margin:0;font-size:14px;line-height:1.5}
+.wl-note{margin:10px 0 0}
+.wl-fell{display:flex;gap:8px;align-items:flex-start}
+.wl-ed{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:14px;background:var(--wash);margin:10px 0}
+.wl-er{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;font-size:13px}
+.wl-er>b{flex-basis:100%}
+.wl-er label{display:flex;flex-direction:column;gap:3px;color:var(--text2);font-weight:600;font-size:12px}
+.wl-er select{padding:5px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:400;max-width:100%}
+.wl-ed>.hint{margin:0}
+.wl-two{margin-top:14px;padding:14px;border-radius:14px;border:1px solid var(--border);font-size:13.5px;line-height:1.5}
+.wl-two>b{display:block;font-size:14px}
+.wl-two p{margin:6px 0}
+.wl-o{display:flex;flex-direction:column;padding:8px 0;border-top:1px solid var(--border)}
+.wl-o span{color:var(--text2)}
+.wl-btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.wl-trs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.j2-opt.wl-tr .wl-fg{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:2px 10px;margin-top:8px;font-size:12px}
+.j2-opt.wl-tr .wl-fg i{font-style:normal;color:var(--text3)}
+.j2-opt.wl-tr .wl-fg em{font-style:normal;font-weight:600;color:var(--text);text-align:right}
+.mr-p .lnk,.wl-res .lnk,.p3mx-acts .lnk,.p3mx-fit .lnk,.mx7-hd>.lnk,.hint>.lnk{padding:0;min-height:0;height:auto;line-height:inherit;vertical-align:baseline;border:0;background:none}
+/* narrow: the fit and tax tables stack, one card per row, each value with its column name (like the pot rows) */
+@media (max-width:760px){
+  :is(.p3mx-fit,.p3mx-tx) thead{display:none}
+  :is(.p3mx-fit,.p3mx-tx),:is(.p3mx-fit,.p3mx-tx)>:is(tbody,tfoot),:is(.p3mx-fit,.p3mx-tx) td{display:block;width:auto}
+  :is(.p3mx-fit,.p3mx-tx) tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;padding:10px 0;border-bottom:1px solid var(--border)}
+  :is(.p3mx-fit,.p3mx-tx) td{padding:0!important;border:0!important;text-align:left!important;white-space:normal!important}
+  :is(.p3mx-fit,.p3mx-tx) td:first-child,.p3mx-fit tr.p3mx-why>td,.p3mx-fit tfoot td:last-child{grid-column:1/-1}
+  .p3mx-fit tr.has-why{border-bottom:0;padding-bottom:4px}
+  .p3mx-fit tr.p3mx-why{display:block;padding-top:0}
+  .p3mx-fit tfoot td:first-child{grid-column:auto;font-weight:600}
+  .p3mx-fit tfoot td:empty{display:none}
+  :is(.p3mx-fit,.p3mx-tx) td[data-l]::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);font-weight:700;margin-bottom:2px}
+  .p3mx-acts{white-space:normal}
+  .mr-ix td{padding-left:4px!important;padding-right:4px!important}
+  .mr-ix .mr-in,.mr-ix .mr-in.w{width:100%;min-width:0;max-width:72px}
+  .mr-ix .mr-in.w{max-width:none}
+  .mr-ix td:first-child{min-width:0;width:34%}
+}
+@media print{.mr .printonly{display:inline!important}}
+.own-tag.p3mx-fitm{display:inline-flex;align-items:center;gap:4px;white-space:normal}
+.own-tag.p3mx-fitm .ic{width:12px;height:12px;flex:none}
+.own-tag.p3mx-fitm.fst-ok .ic{color:var(--good,#15803d)}
+.own-tag.p3mx-fitm.fst-mid .ic{color:var(--warn,#c2410c)}
+/* p3-mix css end */
 </style>
 </head>
 <body>
@@ -19990,6 +20170,636 @@ document.addEventListener('keydown',e=>{const t=e.target; if(e.key!=='Enter'||!t
   if(t.dataset.pl==='extra'||t.dataset.cr==='quote'){e.preventDefault(); t.dispatchEvent(new Event('change',{bubbles:true}))}
   else if(t.closest&&t.closest('.cr-form')&&t.tagName==='INPUT'){e.preventDefault(); const b=document.querySelector('[data-act="crSave"]'); if(b) b.click()}});
 /* p3-loan js end */
+/* p3-mix js start */
+/* Wave 3 · mix (build plan 3). A1-A: each pot of money gets a band (its right share in shares, ± the band) and Our mix says where
+   this month's money goes; moving money comes last, with the tax in rupees. A2-A: does each holding fit the goal it is kept for,
+   and how spread out the money is (a fold on Holdings, a fold on Fund health). A3-A: Our money rules inside Your plan, drawn as the
+   page it prints, with two signature lines; the one home of the exit worksheet and the index fund tests. L10-A: Able (from the
+   figures) and Willing (the fall question plus two new setup questions per earner); the more careful one holds the mix. The Low /
+   Medium / High switch is gone from Our mix, the person's form and Check-up: mx7Risk() gives 0 and the answers cap the mix.
+   Owner functions (every screen and Ask Roots call these): mxBandPts(), mixBands(), mixMonth(P), mixMoveTax(), mixFit(), mixSpread(),
+   willOf(m), willFam(), ableNow(), mixRetAt(cap), mrRules(), mrExit(h). State (hydrate-proof, read with ||): m.lastFall, m.trade,
+   m.willPick, m.willAt; state.policy (Wave 0: fall.rules, fall.wait, signed, band) plus made, changed, printed, exit, idx.
+   Function declarations and lets only, so nothing here reads a later const at load. */
+let ypMode='goes', mrEdit=false, wlEdit=false;
+function mxBandPts(){const p=state&&state.policy; return p&&+p.band>=1&&+p.band<=20?Math.round(+p.band):assume('band')}
+function mxPc(x){return Math.round(x*100)+'%'}
+function mxPol(){if(!state.policy||typeof state.policy!=='object') state.policy={}; const P=state.policy; if(!P.fall||typeof P.fall!=='object') P.fall={}; return P}
+/* when a pot's right share changes, in words ("10% in 2027, 0% from 2028") */
+function mxGlide(p,we){
+  if(p.k==='ef') return 'never in shares';
+  if(p.k==='ret') return p.old?'all safe from now on':p.retired?`about 30% while ${we?'we are':'you are'} retired; all safe around 80`:`a point less each year; about 30% after ${we?'we':'you'} retire`;
+  const y0=p.g.year, pts=[]; let last=Math.round(p.right*100);
+  for(let yr=YEAR+1;yr<=y0;yr++){const v=mx7GoalEq(y0-yr,0); if(v!==last){pts.push([yr,v]); last=v}}
+  if(!pts.length) return last?'':'all safe until it is spent';
+  if(pts.length<=2) return pts.map(([yr,v])=>v===0?`0% from ${yr}`:`${v}% in ${yr}`).join(', ');
+  const z=pts.find(x=>x[1]===0); return `less each year from ${pts[0][0]}${z?`; all safe from ${z[0]}`:''}`;
+}
+/* the kind of place for the safe part of a pot, by years left (kinds only, never a fund) */
+function mxSafeKind(p){return p.k==='ef'?'the savings account, an FD or a liquid fund':p.k==='ret'?(p.retired?'an FD, a post office scheme or a banking & PSU debt fund':'a banking & PSU debt fund, PPF or an FD'):p.yrs<3?'an FD, a liquid or a money market fund':p.yrs<=7?'a banking & PSU debt fund or an FD':'a banking & PSU debt fund, PPF or an FD'}
+/* A1 · this month's money, pot by pot, from Your plan's lines (ypLines), split by each pot's right share */
+function mixMonth(P){
+  P=P||mixPlan(); const out={lines:[],safe:0,eq:0,total:0,by:{},flow:{},has:false}; if(!P) return out;
+  let Y=null; try{Y=ypLines()}catch(e){}
+  const potOf=g=>P.goals.find(x=>x.g&&x.g.id===g.id);
+  if(Y&&Y.S&&Y.S.inc>0){out.has=true;
+    const GL=Y.GP.filter(p=>!p.covered&&p.sip>0).map(p=>({...p}));
+    for(const x of Y.L){
+      if(x.k==='life') continue;
+      let pot=null, key=x.k, name=x.t, r=0;
+      if(x.k==='ef'){pot=P.ef; key='ef'; name='emergency'}
+      else if(x.k==='goal'){const gp=GL.find(q=>!q.used&&esc(q.g.name||'Goal')===x.t&&String(x.d||'').startsWith(String(q.g.year)))||GL.find(q=>!q.used); if(!gp) continue; gp.used=true; pot=potOf(gp.g); key='g:'+gp.g.id; name=String(gp.g.name||'goal').trim(); r=pot?pot.right:mx7GoalEq(gp.g.year-YEAR,0)/100}
+      else if(x.k==='ret'){pot=P.ret; key='ret'; name='retirement'; r=P.ret.right}
+      const give=Math.round(x.give||0), eq=Math.round(give*r), L={key,name,give,need:Math.round(x.need||0),eq,safe:give-eq,pot,r};
+      out.lines.push(L); out.by[key]=L; out.eq+=eq; out.safe+=give-eq; out.total+=give}
+  }
+  /* money already flowing in every month, by pot (SIPs, PF, NPS), counted by the part of each holding the pot holds */
+  for(const p of P.pots){let a=0,e=0; for(const x of p.parts){const h=x.h, mo=+h.monthly||0; if(!(mo>0)||!(h.value>0)) continue; const f=x.v/h.value; a+=mo*f; e+=mo*f*(mixOf(h).equity||0)} out.flow[p.k==='goal'?'g:'+p.g.id:p.k]={amt:Math.round(a),eq:Math.round(e)}}
+  return out;
+}
+/* A1 · the band of each pot and where it sits; the ONE owner of "inside / below / above the band" */
+function mixBands(){
+  const P=mixPlan(); if(!P||!P.T) return null;
+  const B=mxBandPts(), b=B/100, M=mixMonth(P);
+  const pots=P.pots.map(p=>{
+    const r=p.right, lo=Math.max(0,r-b), hi=Math.min(1,r+b), has=p.money>0, key=p.k==='goal'?'g:'+p.g.id:p.k;
+    const w=!has?'none':p.now<lo-1e-9?'below':p.now>hi+1e-9?'above':'in';
+    const st=w==='none'?{t:'Not started',k:'na'}:w==='in'?{t:'Inside',k:'ok'}:w==='below'?{t:'Below the band',k:'mid',ic:'trenddown'}:{t:'Above the band',k:'mid',ic:'arrowup'};
+    return {p,k:p.k,key,name:p.name,g:p.g||null,yrs:p.yrs,right:r,lo,hi,now:p.now,money:p.money,eq:p.eq,has,w,st,gap:has?p.rightAmt-p.eq:0,glide:mxGlide(p),next:M.by[key]||null,flow:M.flow[key]||{amt:0,eq:0}};
+  });
+  return {P,band:B,pots,month:M,out:pots.filter(x=>x.w==='below'||x.w==='above')};
+}
+/* "₹X to safe money (…) and ₹Y into shares (…)": the one line on top of Our mix */
+function mixMonthLine(B){
+  const M=B.month, n=B.out.length, out=B.out.map(x=>x.k==='ef'?'emergency money':x.k==='ret'?'retirement money':esc(x.name)+' '+x.g.year);
+  const band=n?`${n===1?'One pot is':n+' pots are'} outside ${n===1?'its':'their'} band (${listAnd(out)}): ${M.total?'new money goes to the short side first; moving money comes last.':'with no new money this month, each row says what to do, and moving money comes last.'}`:'Every pot is inside its band, so nothing needs to move.';
+  if(!M.has) return 'Add your take-home pay and monthly spending in Income & spending, and Roots shares out this month’s money pot by pot. '+band;
+  if(!M.total) return (M.lines.length?'Your free money is used up before the pots get any this month: see Your plan. ':'Nothing needs new money this month: the safety net and the goals are covered. ')+band;
+  const nm=L=>L.key==='ef'?'emergency':L.key==='ret'?'retirement':L.name, sf=M.lines.filter(L=>L.safe>0), eq=M.lines.filter(L=>L.eq>0);
+  const part=(a,f)=>a.length>1?` (${a.map(L=>`${fmt(L[f])} ${esc(nm(L))}`).join(', ')})`:a.length?` (${esc(nm(a[0]))})`:'';
+  const s=[M.safe>0?`put ${fmt(M.safe)} into safe money${part(sf,'safe')}`:'',M.eq>0?`${M.safe>0?'':'put '}${fmt(M.eq)} into shares, an index fund, Direct plan${part(eq,'eq')}`:''].filter(Boolean).join(' and ');
+  return `This month: ${s}. ${band}`;
+}
+/* A1 · when new money cannot bring a pot back inside its band within 12 months: what to move at the next look, bit by bit, and the
+   tax as a fact. One owner for Our mix's rows and Ask Roots. x is a mixBands() pot. Returns null when new money does it. */
+function mxLocked(h){return ['epf','ppf','nps','post','ssy'].includes(h&&h.cls)}
+function mixMoveStep(x){
+  if(!x||!x.has||(x.w!=='above'&&x.w!=='below')||x.k==='ef') return null;
+  const p=x.p, L=x.next, F=x.k==='ret'?x.flow:{amt:0,eq:0}, a=(L&&L.give>0?L.give:0)+(F.amt||0), e=(L&&L.give>0?L.eq:0)+(F.eq||0);
+  const edge=x.w==='above'?x.hi:x.lo, d=x.w==='above'?edge*a-e:e-edge*a, need=x.w==='above'?p.eq-edge*p.money:edge*p.money-p.eq;
+  const mo=d>0?Math.ceil(need/d):null; if(mo!=null&&mo<=12) return {fix:true,mo};
+  const want=Math.abs(p.eq-p.rightAmt), n=x.yrs>=2||x.k==='ret'?6:3;
+  if(x.w==='below'){const safe=p.parts.filter(q=>!mxLocked(q.h)&&q.v-q.eq>0).reduce((s,q)=>s+q.v-q.eq,0), amt=Math.min(want,safe);
+    return {fix:false,dir:'in',amt,n,mo:amt>0?amt/n:0,locked:amt<want-1e3}}
+  /* above: from the share holdings that can move (not PF, NPS or other locked schemes), oldest units first */
+  const T=mixMoveTax(), byH=new Map((T?T.rows:[]).map(r=>[r.h.id,r]));
+  const src=p.parts.filter(q=>q.eq>0&&!mxLocked(q.h)), can=src.reduce((s,q)=>s+q.eq,0), amt=Math.min(want,can);
+  if(!(amt>0)) return {fix:false,dir:'out',amt:0,n,mo:0,locked:true};
+  const ltBy={}; let st=0, known=true;
+  for(const q of src){const take=amt*q.eq/can, r=byH.get(q.h.id); if(!r||r.frac==null){known=false; continue}
+    const lt=Math.min(take,r.ltW||0), rest=Math.max(0,take-lt), o=r.owner||'_'; ltBy[o]=(ltBy[o]||0)+lt*r.frac; st+=rest*(r.stFrac||0)}
+  const lg=Object.values(ltBy).reduce((s,v)=>s+v,0), ltTax=Object.values(ltBy).reduce((s,v)=>s+Math.max(0,v-T.room)*T.rate/100,0), stTax=st*T.st/100;
+  return {fix:false,dir:'out',amt,n,mo:amt/n,ltGain:lg,stGain:st,tax:Math.round(ltTax+stTax),known,locked:amt<want-1e3,room:T.room}
+}
+/* the move step in words, for the row's "next month's money" cell */
+function mxMoveTxt(x,S){
+  if(!S||S.fix) return '';
+  const when=`New money cannot bring it back inside soon. At the next look, if it is still ${x.w}:`;
+  if(S.dir==='in') return S.amt>0?`${when} move ${fmt(S.amt)} from its safe part into shares (an index fund, Direct plan), about ${fmt(S.mo)} a month for ${S.n} months. Gains on FDs and debt funds are taxed at your slab.`:'Nothing to move: its safe part is PF, PPF or NPS, which stay put. New SIP money goes to shares until it is back inside.';
+  if(!(S.amt>0)) return 'Nothing to move: its shares are in PF or NPS, which stay put. New money goes to the safe side until it is back inside.';
+  const tx=!S.known?'Tax: needs what you put in, in Holdings.':S.tax>0?`Tax, as a fact: about ${fmt(S.tax)} on ${fmt(S.ltGain+S.stGain)} of gain, past ${fmt(S.room)} a year free for each person.`:`Tax, as a fact: ₹0, the gain (${fmt(S.ltGain)}) falls inside the ${fmt(S.room)} tax-free room, if there are no other gains that year.`;
+  return `${when} move ${fmt(S.amt)} to safe money (${mxSafeKind(x.p)}), about ${fmt(S.mo)} a month for ${S.n} months. ${tx}`;
+}
+/* the "next month's money" cell of one pot */
+function mxNextTxt(x){
+  const t=mxNext0(x), S=mixMoveStep(x); if(!S) return t;
+  if(S.fix) return `${t} Back inside in about ${S.mo} month${S.mo===1?'':'s'}.`;
+  return `${t.replace(/ ?(Send new money to the (safe side|shares) first[^.]*\.|Point new [^.]*\.)$/,'')} ${mxMoveTxt(x,S)}`.trim();
+}
+function mxNext0(x){
+  const L=x.next, p=x.p;
+  if(x.k==='ef'){if(!L) return p.need>0&&p.have>=p.need?'Nothing new: it is full.':'—'; const gap=Math.max(0,(p.need||0)-(p.have||0)), mo=L.give>0?Math.ceil(gap/L.give):0; return `${fmt(L.give)} to safe money: ${mxSafeKind(p)}.${mo?` ${mo} month${mo===1?'':'s'} to fill.`:''}`}
+  if(x.k==='ret'){const F=x.flow, fs=F.amt?F.eq/F.amt:0, toward=x.has&&((x.now<x.right&&fs>x.now)||(x.now>x.right&&fs<x.now));
+    const add=L&&L.give>0?`${fmt(L.give)}: ${fmt(L.eq)} in shares, ${fmt(L.safe)} safe. `:'';
+    if(!F.amt) return add||(x.w==='below'?'Send new money to shares first (an index fund, Direct plan).':x.w==='above'?'Send new money to the safe side first: PF, PPF, FDs or a debt fund.':'Nothing new.');
+    return `${add||'Nothing new. '}Today’s SIPs, PF and NPS already add ${fmt(F.amt)} a month, ${fmt(F.eq)} of it in shares${x.w==='in'&&!toward?', which keeps it close to '+mxPc(x.right):toward?`, so it moves toward ${mxPc(x.right)} by itself`:''}.${x.w==='below'&&!toward?' Point new SIP money at shares until it is back inside.':x.w==='above'&&!toward?' Point new money at the safe side until it is back inside.':''}`}
+  if(!L) return x.has?'Nothing new: the money set aside covers it.':'—';
+  if(!(L.give>0)) return `Waits: ${fmt(L.need)} a month once there is free money.`;
+  if(L.r<=0) return `${fmt(L.give)}, all safe: ${mxSafeKind(p)}.`;
+  if(L.r>=1) return `${fmt(L.give)}, all in shares.`;
+  const k=1/L.r, pr=Math.abs(k-Math.round(k))<.05&&Math.round(k)>1?` 1 part in ${Math.round(k)}.`:'';
+  return `${fmt(L.give)}: ${fmt(L.eq)} in shares, ${fmt(L.safe)} safe (${mxSafeKind(p)}).${pr}`;
+}
+/* A1 · if money ever has to move: the gain in each share holding, tax per ₹1 L moved past the tax-free room, dated rules */
+function mixMoveTax(){
+  if(!state) return null;
+  const rate=rule('ltcg.rate'), room=rule('ltcg.limit'), st=rule('stcg.rate'), TX=new Set(['stocks','eqmf','hybmf','rsu']);
+  /* the oldest units go out first (first in, first out, as the tax rules count them), so the figures use the long-term units' own
+     gain from the exit worksheet's split (mrExit); units under a year old are never inside the tax-free room */
+  const rows=state.holdings.filter(h=>TX.has(h.cls)&&h.value>0&&mixCounted(h)&&(mixOf(h).equity||0)>=.65).map(h=>{
+    const put=h.invested>0?+h.invested:null, gain=put!=null?h.value-put:null; let E=null; try{E=mrExit(h)}catch(e){}
+    const ltW=E&&E.ltG!=null?Math.max(0,E.ltW):null, f=ltW>0?Math.max(0,E.ltG/ltW):null, stW=E?Math.max(0,E.stW):0, stF=E&&stW>0?Math.max(0,E.stG/stW):0;
+    return {h,who:ownerName(h.owner),owner:h.owner,worth:h.value,put,gain,ltW,stW,frac:f,stFrac:stF,per1L:f!=null?Math.round(f*LAKH*rate/100):null}}).sort((a,b)=>b.worth-a.worth);
+  const byOwner={}; for(const r of rows) if(r.frac!=null&&r.ltW>0&&member(r.owner)&&!byOwner[r.owner]) byOwner[r.owner]=r;
+  const free=Object.values(byOwner).map(r=>({...r,amt:r.frac>0?Math.min(r.ltW,room/r.frac):r.ltW,all:!(r.frac>0)||room/r.frac>=r.ltW}));
+  return {rows,rate,room,st,free};
+}
+/* A2 · what kind of place a holding is, for the fit check */
+function mxKindOf(h){
+  const c=h.cls;
+  if(c==='cash') return 'cash';
+  if(['fd','bonds','post','ssy'].includes(c)) return 'fd';
+  if(['epf','ppf','nps'].includes(c)) return 'locked';
+  if(c==='debtmf'){const k=mx7FK(h); return k==='credit'?'credit':['liquid','overnight','mm','arb'].includes(k)?'cash':'fd'}
+  if(c==='hybmf'){const k=mx7FK(h); return ['cons','eqsav','arb'].includes(k)?'cons':'broad'}
+  if(c==='eqmf'||c==='foreign'){const k=mx7FK(h); return ['mid','small','sector','focused','value','divy','intl'].includes(k)||c==='foreign'?'risky':/\?$/.test(k)?'unknown':'broad'}
+  if(c==='stocks'||c==='rsu'||c==='crypto') return 'risky';
+  if(c==='gold'||c==='silver') return 'gold';
+  return 'other';
+}
+function mxKindName(h){const k=mxKindOf(h); if(MF_CLS.has(h.cls)){const f=FK7_L[mx7FK(h)]; return f&&!/kind not known/.test(f)?`A ${f.toLowerCase()}${/fund$/i.test(f)?'':' fund'}`.replace(/^A ([aeiou])/i,'An $1'):'A fund'} return k==='risky'&&h.cls==='stocks'?'Shares of single companies':(CLASSES[h.cls]||CLASSES.other).label}
+/* A2 · does each holding fit the pot it is kept for? one row per holding and pot (from mixPlan's pots) */
+/* the same kind as the subject of a sentence: "A mid cap fund earns", "Money in bank deposits earns" (the labels are plural) */
+function mxKindSubj(h){const n=mxKindName(h); return /^(A|An) /.test(n)?n:'Money in '+(/^[A-Z][a-z]/.test(n)?n.charAt(0).toLowerCase()+n.slice(1):n)}
+function mixFit(){
+  const P=mixPlan(); if(!P||!P.T) return null;
+  const R=state.levers&&state.levers.returns||{}, infl=state.levers&&state.levers.inflation||6, rows=[];
+  const ok=t=>({t:t||'Fits',k:'ok',ic:'okc'}), slow={t:'Safe, but slow',k:'na',ic:'clock'}, risky=y=>({t:`Too risky for ${yrsTxt(Math.max(1,y))}`,k:'mid',ic:'alert'}), unk={t:'Not checked',k:'na',ic:'clock'};
+  for(const p of P.pots) for(const x of p.parts){const h=x.h, k=mxKindOf(h), y=p.yrs; let fit=ok(), why='', mv=false;
+    if(p.k==='ret'){fit=k==='credit'?{t:'Not safe money',k:'mid',ic:'alert'}:ok(); if(k==='credit') why='It lends to weaker companies, so it does not count as the safe part. The band on Our mix judges this pot’s mix as a whole.'}
+    else if(p.k==='ef'){if(!['cash','fd'].includes(k)){fit=risky(1); why='Emergency money must be there on any day, at full value: a savings account, an FD or a liquid fund.'; mv=true}}
+    else{const gname=esc(p.name||'the goal'), gi=p.g&&p.g.infl!=null?p.g.infl:infl, rr=R[h.cls]!=null?R[h.cls]:(CLASSES[h.cls]||{}).ret;
+      const fall=`${mxKindSubj(h)} can fall by a third or more in a bad year and take years to come back.`;
+      const fits3=`Money needed ${y<3?'within 3 years sits all safe: a savings account, an FD, or a liquid or money market fund':`in 3 to 7 years sits mostly safe, about ${Math.round(p.right*100)}% in shares: a banking & PSU debt fund, a conservative hybrid fund or an FD`}.`;
+      const slowW=`${yrsTxt(y)} away. ${mxKindSubj(h)} earns about ${rr}% a year before tax; the cost of ${gname} rises about ${gi}% a year, so this money falls behind. For 7 years or more, the books start with index funds.`;
+      if(k==='locked'){fit={t:'Locked: mostly for retirement',k:'na',ic:'clock'}; why=`${h.cls==='nps'?'NPS allows some money out early for set reasons, under its rules.':h.cls==='epf'?'PF lets you take some out for education, marriage or illness, under its rules.':'PPF allows part withdrawals from its seventh year, under its rules.'} Count on it for ${gname} only after checking what you can take out and when.`}
+      else if(k==='credit'){fit={t:'Not safe money',k:'mid',ic:'alert'}; why='It lends to weaker companies, so it is not safe money for a goal. '+fits3; mv=true}
+      else if(y<3){if(['cash','fd'].includes(k)) fit=ok(); else if(k==='unknown'){fit=unk; why='Set its kind in Holdings to check it.'} else {fit=risky(y); why=`${yrsTxt(Math.max(1,y))} away. ${fall} ${fits3}`; mv=true}}
+      else if(y<=7){if(k==='fd'||k==='cons') fit=ok(); else if(k==='cash'){fit=slow; why=`${yrsTxt(y)} away. A savings account or liquid fund earns little; a banking & PSU debt fund or an FD fits ${y} years.`}
+        else if(k==='broad') fit=ok('Fits as the share part'); else if(k==='unknown'){fit=unk; why='Set its kind in Holdings to check it.'} else {fit=risky(y); why=`${yrsTxt(y)} away. ${fall} ${fits3}`; mv=true}}
+      else{if(['cash','fd','cons'].includes(k)){fit=slow; why=slowW} else fit=ok()}}
+    rows.push({h,p,pot:p.k==='goal'?'g:'+p.g.id:p.k,v:x.v,kind:k,fit,why,move:mv});
+  }
+  const bad=rows.filter(r=>r.fit.k!=='ok'&&r.fit.t!=='Not checked'), kept=rows.filter(r=>r.p.k==='goal');
+  const E=P.ef, knock=kept.some(r=>['cash','fd'].includes(r.kind))&&E.need>0&&E.money<E.need?`Money kept for a goal does not count as emergency money: emergency money is ${fmt(E.money)} of ${fmt(E.need)}.`:'';
+  return {P,rows,bad,kept,knock};
+}
+/* A2 · how spread out the family's money is: funds per kind, one fund house, the biggest holding, shares held directly */
+function mixSpread(){
+  const P=mixPlan(); if(!P||!P.T) return null;
+  const F=state.holdings.filter(h=>MF_CLS.has(h.cls)&&h.value>0&&mixCounted(h)), FT=F.reduce((s,h)=>s+h.value,0);
+  const sch=new Map(); for(const h of F){const k=mx7FK(h), key=String(mfName(h)||h.name||'').toLowerCase().replace(/\s+/g,' ').trim()+'|'+k, s=sch.get(key)||{k,v:0}; s.v+=h.value; sch.set(key,s)}
+  const kinds={}; for(const s of sch.values()) if(!/\?$/.test(s.k)) kinds[s.k]=(kinds[s.k]||0)+1;
+  const dup=Object.entries(kinds).filter(([,n])=>n>1).map(([k])=>FK7_L[k]||k), unknown=[...sch.values()].filter(s=>/\?$/.test(s.k)).length;
+  const per={n:sch.size,kinds:Object.keys(kinds).map(k=>FK7_L[k]||k),dup,unknown,st:!sch.size?{t:'No funds',k:'na'}:dup.length?{t:'Worth a look',k:'mid'}:unknown?{t:'Kinds not known',k:'na'}:{t:'Fine',k:'ok'}};
+  const hs={}; let named=0; for(const h of F){const n=String(h.inst||'').trim(); if(!n||/several|companies|many/i.test(n)) continue; named+=h.value; const k=n.toLowerCase(); hs[k]=hs[k]||{name:n,v:0}; hs[k].v+=h.value}
+  const top=Object.values(hs).sort((a,b)=>b.v-a.v)[0]||null;
+  const house=top&&FT?{name:top.name,v:top.v,share:top.v/FT,known:named/FT,st:top.v/FT>=.5&&Object.keys(hs).length>=1?{t:'Worth knowing',k:'na'}:{t:'Fine',k:'ok'}}:{name:'',v:0,share:0,known:0,st:{t:FT?'Not known':'No funds',k:'na'}};
+  const C=state.holdings.filter(h=>mixCounted(h)).sort((a,b)=>b.value-a.value), big=C[0], bk=big?mxKindOf(big):'', spread=big&&(bk==='broad'&&/index|nifty|sensex/i.test((FK7_L[mx7FK(big)]||'')+' '+big.name)||['locked','fd','cash'].includes(bk));
+  const biggest=big?{h:big,share:big.value/P.T,spread,st:big.value/P.T>=.3&&!spread?{t:'Worth a look',k:'mid'}:{t:'Fine',k:'ok'}}:null;
+  const S=state.holdings.filter(h=>h.cls==='stocks'&&h.value>0), ST=S.reduce((s,h)=>s+h.value,0), lim=assume('oneCo'), eqAll=P.eqAmt||0, cap=eqAll*lim/100, co=[];
+  for(const h of S){let D=null; try{D=typeof inLotData==='function'?inLotData(h):null}catch(e){}
+    if(D&&D.held&&D.held.length>1&&D.held.every(g=>g.worth!=null)) for(const g of D.held) co.push({name:g.name,v:g.worth});
+    else if(D&&D.held&&D.held.length===1&&!(S.length===1&&/shares|stocks|portfolio|demat/i.test(h.name||''))) co.push({name:D.held[0].name,v:h.value});
+    else if(S.length>1&&!/^(my |our )?(shares|stocks|equity|portfolio|demat)\b|bought ourselves|portfolio|demat/i.test(h.name||'')) co.push({name:h.name||'A share',v:h.value})}
+  const checked=co.length>0&&co.reduce((s,c)=>s+c.v,0)>=ST*.9, over=co.filter(c=>c.v>cap);
+  const direct=ST?{v:ST,share:ST/P.T,limit:lim,cap,co,checked,over,st:!checked?{t:'Not checked',k:'na'}:over.length?{t:`${over.length} above ${lim}%`,k:'mid'}:{t:'Fine',k:'ok'}}:null;
+  const all=[per.st,house.st,biggest&&biggest.st,direct&&direct.st].filter(Boolean), look=all.filter(s=>s.k==='mid').length;
+  return {FT,per,house,biggest,direct,look,P};
+}
+/* ---- L10 · Able and Willing ---- */
+function wlLv(l){return ({dates:{cap:null,t:'as the dates allow',s:'As the dates allow'},'50':{cap:50,t:'at most 50%',s:'Held at 50%'},'30':{cap:30,t:'at most 30%',s:'Held at 30%'}})[l]||null}
+function wlRank(l){return l==='30'?2:l==='50'?1:0}
+function wlWords(k,v){return ({fall:{stay:'keep investing',pause:'stop adding',safe:'move it somewhere safe'},last:{none:'was not investing then',kept:'kept SIPs going',more:'put more in',stopped:'stopped SIPs for a while',out:'took money out',dunno:'doesn’t remember'},trade:{dates:'as the dates allow','50':'in between (50%)','30':'steadier (30%)'},old:{conservative:'Low comfort, set earlier'}})[k][v]||''}
+/* one person's answers, the level each points to, and the level used (theirs if they agree or chose; the careful one meanwhile) */
+function willOf(m){
+  const FA={stay:'dates',pause:'50',safe:'30'}, LA={kept:'dates',more:'dates',stopped:'50',out:'30'}, A=[];
+  if(FA[m.fall]) A.push({k:'fall',v:m.fall,lv:FA[m.fall]}); else if(m.risk==='conservative') A.push({k:'old',v:'conservative',lv:'50'});
+  if(LA[m.lastFall]) A.push({k:'last',v:m.lastFall,lv:LA[m.lastFall]});
+  if(wlLv(m.trade)) A.push({k:'trade',v:m.trade,lv:m.trade});
+  const L=[...new Set(A.map(a=>a.lv))], agree=L.length<=1, pick=!agree&&L.includes(m.willPick)?m.willPick:null, careful=L.slice().sort((a,b)=>wlRank(b)-wlRank(a))[0]||null;
+  return {m,A,levels:L,agree,pick,open:!agree&&!pick,level:agree?(L[0]||null):(pick||careful),asked:m.willAt||null};
+}
+/* the family's level: the most careful earner's (J2's rule); cap in % or null for "as the dates allow" */
+function willFam(){
+  const E=state?adults():[], per=E.map(willOf), got=per.filter(w=>w.level), lv=got.length?got.map(w=>w.level).sort((a,b)=>wlRank(b)-wlRank(a))[0]:null;
+  const at=per.map(w=>w.asked).filter(Boolean).sort().at(-1)||null;
+  return {per,level:lv,cap:lv?wlLv(lv).cap:null,who:got.filter(w=>w.level===lv).map(w=>w.m),open:per.filter(w=>w.open),asked:at,any:got.length>0};
+}
+/* retirement likely if long-term money were held at cap% in shares (null = as today), on a copy that never saves */
+let wlRetMemo={};
+function mixRetAt(cap){
+  if(!state) return null;
+  let key=''; try{key=hashTxt(JSON.stringify([state.holdings,state.members,state.goals,state.levers,state.loans,state.expenses,state.incomes,cap]))}catch(e){}
+  if(key&&wlRetMemo[key]!==undefined) return wlRetMemo[key];
+  let n0=null; try{n0=needs()}catch(e){} if(!n0||!(n0.proj>0)) return null;
+  const v=cap==null?n0.proj:withScenario(null,()=>{
+    const P=mixPlan({cap:null}), r=P&&P.ret; if(!r||!r.money) return n0.proj;
+    const pure=r.parts.filter(p=>(mixOf(p.h).equity||0)>=.9&&p.v>0), eq=pure.reduce((s,p)=>s+p.v,0), cut=Math.min(eq,r.eq-r.money*cap/100); if(!(cut>0)||!eq) return n0.proj;
+    const f=cut/eq; let v=0,mo=0;
+    for(const p of pure){const h=state.holdings.find(y=>y.id===p.h.id); if(!h) continue; const dv=p.v*f, dm=(h.monthly||0)*(p.v/Math.max(1,h.value))*f; h.value-=dv; h.monthly=Math.max(0,(h.monthly||0)-dm); v+=dv; mo+=dm}
+    state.holdings.push({id:'wlsafe',owner:'',cls:'debtmf',name:'Safer money',value:v,monthly:mo});
+    const n=needs(); return n?n.proj:null});
+  const out={proj:v,aim:n0.corpus,base:n0.proj};
+  if(key){if(Object.keys(wlRetMemo).length>24) wlRetMemo={}; wlRetMemo[key]=out} return out;
+}
+/* what a fall shows. No level: today's fall on ALL the family's shares today (the same figure as Our money rules, part 3, and the
+   Family card). With a level (the setup's choice): the fall on long-term money if it were held at that level's share. */
+function wlFallAt(lv){
+  const f=assume('fall')/100;
+  if(lv===undefined){const P=mixPlan(); return P&&P.T?Math.round((P.eqAmt||0)*f):0}
+  const M=mixNow(); if(!M) return 0; return Math.round(M.base*wlPcAt(lv)/100*f)}
+/* the share in shares a level stands for: its cap, or the share the dates allow */
+function wlPcAt(lv){const c=wlLv(lv)&&wlLv(lv).cap; if(c!=null) return c; const P=mixPlan({cap:null}); return P?P.ret.byDate:66}
+/* Able: worked out from the figures, never asked. The dates set the ceiling; six checks say whether a fall could be ridden out */
+function ableNow(){
+  if(!state) return null; const P=mixPlan(); if(!P) return null;
+  const E=adults().filter(m=>m.income>0), S=mbSum(), inc=S.inc||0, C=[]; let hc=[]; try{hc=healthChecks()}catch(e){}
+  const H=k=>hc.find(x=>x.key===k);
+  const yrs=E.map(m=>Math.max(0,(m.retire||60)-age(m))).sort((a,b)=>a-b);
+  if(yrs.length) C.push({ok:yrs[0]>=10,t:`${listAnd([...new Set(yrs)].map(String))} year${yrs.length===1&&yrs[0]===1?'':'s'} before the money is needed`});
+  if(E.length){const J=E.map(m=>m.job||'salaried'), st=J.every(j=>j==='salaried'||j==='govt'); C.push({ok:st,t:st?`Steady pay: ${listAnd([...new Set(J.map(j=>j==='govt'?'a government job':'salaried'))])}`:`Pay that can stop or vary: ${listAnd(E.filter(m=>!['salaried','govt'].includes(m.job||'salaried')).map(m=>esc(m.name)))}`})}
+  const emi=H('emi'); if(state.loans.some(l=>l.emi>0)&&emi&&emi.ok!=null) C.push({ok:!!emi.ok,t:`EMIs ${emi.now||''}, ${emi.ok?'within':'above'} Check-up’s 30%`}); else if(!state.loans.some(l=>l.balance>0)) C.push({ok:true,t:'No EMIs to pay'});
+  const M=mixNow(); if(M&&M.eq>0&&inc>0){const mo=M.eq*assume('fall')/100/inc; C.push({ok:mo<=12,t:`A ${assume('fall')}% fall is about ${mo<1.5?'1 month':mo>=24?Math.round(mo/12)+' years':Math.round(mo)+' months'} of take-home pay`})}
+  const e=P.ef; if(e.need>0){const L=mixMonth(P).by.ef, mo=L&&L.give>0?Math.ceil((e.need-e.have)/L.give):0; C.push(e.have>=e.need?{ok:true,t:`Emergency money in place: ${fmt(e.need)}`}:{ok:false,t:`Emergency money ${fmt(e.need-e.have)} short${mo?`; filled in ${mo} month${mo===1?'':'s'}`:''}`})}
+  const life=H('life'), med=H('med'), lo=life&&life.ok===false, mo2=med&&med.ok===false; if(life||med) C.push({ok:!lo&&!mo2,t:!lo&&!mo2?'Life and health cover in place':`${lo&&mo2?'Life and health cover':lo?'Life cover':'Health cover'} short`});
+  return {ceil:P.ret.byDate,checks:C,P};
+}
+/* the ₹10 L trade-off, at Roots' own rates for index funds and debt funds, for 10 years */
+function wlTrade(){
+  const R=state.levers&&state.levers.returns||{}, eqR=(R.eqmf!=null?R.eqmf:10)/100, dR=(R.debtmf!=null?R.debtmf:7)/100, P=mixPlan(), d=P?P.ret.byDate:66, f=assume('fall')/100;
+  return [['30',30],['50',50],['dates',d]].map(([lv,pc])=>{const s=pc/100, r=s*eqR+(1-s)*dR; return {lv,pc,bad:10*LAKH*s*f,likely:10*LAKH*Math.pow(1+r,10),rate:r}});
+}
+/* ---- A3 · Our money rules: the figures the page and its print copy show ---- */
+function mrRules(){
+  if(!state) return null;
+  const B=mixBands(), Pol=state.policy&&typeof state.policy==='object'?state.policy:{}, f=Pol.fall&&typeof Pol.fall==='object'?Pol.fall:{};
+  const wait=+f.wait>=1&&+f.wait<=365?Math.round(+f.wait):30, nx=typeof revNext==='function'?revNext():null, D=typeof revDates==='function'?revDates():[];
+  const looks=D.map(d=>d.k==='diwali'?'Diwali':(()=>{const t=revAt(d,YEAR); return `${String(d.name||'').trim()||new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'long'})}`})());
+  const P=B&&B.P, eq=P?P.eqAmt:0, fl=assume('fall'), loss=wlFallAt(), net=totals().net;
+  const sip=state.holdings.filter(h=>h.monthly>0&&!PAYROLL.has(h.cls)&&(mixOf(h).equity||0)>0).reduce((s,h)=>s+h.monthly,0);
+  const signed=Array.isArray(Pol.signed)?Pol.signed.filter(s=>s&&s.at):[], changed=+Pol.changed||0;
+  return {B,P,wait,next:nx,looks,fall:{pc:fl,eq,after:eq-loss,loss,net,netAfter:net-loss,sip,ef:P?P.ef:null},signed,changed,printed:+Pol.printed||0,made:+Pol.made||0,
+    stale:signed.length&&changed>Math.max(...signed.map(s=>dayMs(s.at)||0)),adults:adults().filter(m=>!isDep(m))};
+}
+/* L10's line in part 3: what the answers say, and the share they hold */
+function wlRuleLine(){
+  const W=willFam(), M=mixNow(); if(!W.any||!M) return '';
+  const E=W.per, n=E.length, stay=E.filter(w=>w.A.some(a=>a.k==='fall'&&a.v==='stay')).length, kept=E.filter(w=>w.A.some(a=>a.k==='last'&&(a.v==='kept'||a.v==='more'))).length;
+  const said=n>1?(stay===n?'Both of us said we would keep investing':stay?'One of us said we would keep investing':''):stay?'We said we would keep investing':'';
+  const last=kept?`${said?', and ':''}${n>1?(kept===n?'both of us':'one of us'):'we'} kept the SIPs going through the 2020 fall`:'';
+  const head=(said||last)?`${said}${last}${W.asked?` (asked ${dateTxt(dayMs(W.asked))})`:''}. So l`:'L';
+  return `${head}ong-term money is held at about ${mxPc(M.right)} in shares${W.cap!=null?`, the most careful answer in the family`:''}. A ${assume('fall')}% fall today would show about ${fmt(wlFallAt())} less on ${n>1?'our':'my'} ${fmt(mixPlan().eqAmt)} in shares.`;
+}
+/* A3 · exit worksheet: what leaving a holding costs, and how soon a cheaper home for the money pays it back. The family types the
+   alternative and its cost; Roots does the arithmetic (as of FY 2026-27 · to check with a CA). */
+function mrExit(h,inp){
+  if(!h) return null; inp=inp||{};
+  const reg=MF_CLS.has(h.cls)&&mfPlan(h)[0]==='regular', fee=MF_CLS.has(h.cls)?mfFee(h)[0]:null;
+  const num=v=>{const x=parseFloat(String(v??'').replace('%','')); return isFinite(x)&&x>=0&&x<=10?x:null};
+  const load=num(inp.load), now=num(inp.now)!=null?num(inp.now):fee, next=num(inp.next)!=null?num(inp.next):reg?(FEE_TYP.direct[h.cls]??null):null;
+  const yr=365*864e5, t0=Date.now(), tx=(state.txns||[]).filter(t=>t&&t.h===h.id&&isFinite(dayMs(t.d))&&+t.amt>0&&(t.kind==='buy'||t.kind==='sip'));
+  let stC, stW, exact=false;
+  if(tx.length&&h.qty>0){const nav=h.value/h.qty, rec=tx.filter(t=>t0-dayMs(t.d)<yr); stC=rec.reduce((s,t)=>s+(+t.amt),0); stW=rec.reduce((s,t)=>s+(+t.units>0?+t.units*nav:+t.amt),0); exact=true}
+  else{let r=null; try{const o=retOf(h.id); r=o&&o.rate}catch(e){} if(r==null) r=((CLASSES[h.cls]||{}).ret||8)/100; stC=Math.min(h.invested>0?+h.invested:h.value,(+h.monthly||0)*12); stW=stC*(1+Math.max(0,r)/2)}
+  stW=Math.min(stW,h.value); const put=h.invested>0?+h.invested:null, ltC=put!=null?Math.max(0,put-stC):null, ltW=h.value-stW;
+  const stG=stW-stC, ltG=ltC!=null?ltW-ltC:null, eqT=(mixOf(h).equity||0)>=.65, room=rule('ltcg.limit'), lr=rule('ltcg.rate'), sr=rule('stcg.rate');
+  const stTax=eqT?Math.max(0,stG)*sr/100:null, ltTax=eqT&&ltG!=null?Math.max(0,ltG-room)*lr/100:null;
+  const loadAmt=load!=null?stW*load/100:null, diff=now!=null&&next!=null?Math.max(0,(now-next))*h.value/100:null;
+  /* in 12 months the units under a year old today are long-term too: all the gain is long-term, against one year's room (prices as today) */
+  const allG=ltG!=null?ltG+stG:null, lt12Tax=eqT&&allG!=null?Math.max(0,allG-room)*lr/100:null;
+  const moveNow=(loadAmt||0)+(stTax||0)+(ltTax||0), wait12=diff!=null||lt12Tax!=null?(diff||0)+(lt12Tax||0):null, be=diff>0?moveNow/(diff/12):null;
+  const oid=typeof firstHolder==='function'?firstHolder(h):h.owner, om=member(oid), you=!!(om&&obYou(om)), who=ownerName(oid);
+  return {h,reg,fee,load,now,next,to:inp.to!=null?String(inp.to):reg?'Direct plan of the same scheme':'',exact,stC,stW,ltC,ltW,stG,ltG,allG,eqT,room,lr,sr,stTax,ltTax,lt12Tax,loadAmt,diff,moveNow,wait12,be,who,whose:you?'your':esc(who)+'’s'};
+}
+/* ---- A1 · Our mix: the band bar, the rows, the "This month" line and the tax fold ---- */
+function mxBar(x){
+  const L=Math.round(x.lo*100), H=Math.round(x.hi*100), R=Math.round(x.right*100), N=Math.round(x.now*100);
+  return `<div class="p3mx-band" role="img" aria-label="Band ${L} to ${H}%, right ${R}%${x.has?`, now ${N}%`:', nothing in it yet'}"><i class="bd" style="left:${L}%;width:${Math.max(1,H-L)}%"></i><i class="rt" style="left:${R}%"></i>${x.has?`<i class="nw ${x.w}" style="left:${Math.max(0,Math.min(100,N))}%"></i>`:''}</div>`;
+}
+function mxRows(B){
+  const P=B.P, what=parts=>{const g={}; for(const p of parts){const h=p.h, n=h.cls==='gold'?(typeof GOLD_SHORT==='object'&&GOLD_SHORT[h.gtype]||'gold'):(MIX_SHORT[h.cls]||(CLASSES[h.cls]||CLASSES.other).label); g[n]=(g[n]||0)+p.v}
+    return Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,v])=>`${esc(n)} ${fmt(v)}`).join(', ')};
+  const row=(x,name,note,money,band,st,extra,next,cls='',bl='')=>`<div class="p3mx-r${cls}" role="row"><div class="mx7-nm" role="cell"><b>${name}</b>${note?`<span>${note}</span>`:''}</div><span class="r" role="cell" data-l="Money">${money}</span><div class="p3mx-bc" role="cell" data-l="${bl||`Band (± ${B.band} points)`}">${band}</div><span role="cell" data-l="Status">${st}${extra?`<small>${extra}</small>`:''}</span><span class="p3mx-nx" role="cell" data-l="Next month’s money">${next}</span></div>`;
+  const tag=s=>`<span class="mx7-st fst-${s.k}">${ic(s.ic||FOLD_ST[s.k]||'clock')}${esc(s.t)}</span>`;
+  const bandC=x=>`<span class="p3mx-bt">right ${x.k==='goal'&&x.yrs>10&&x.right>=1?'up to ':''}${mxPc(x.right)} · now ${x.has?mxPc(x.now):'—'}</span>${mxBar(x)}<span class="p3mx-bt">${Math.round(x.lo*100)}–${Math.round(x.hi*100)}%</span>`;
+  const out=[];
+  for(const x of B.pots){const p=x.p;
+    if(x.k==='ef'){const ex=p.need>0&&p.have<p.need?`${fmt(p.need-p.have)} short of ${fmt(p.need)}`:p.need>0?`enough for ${p.months} months`:'';
+      out.push(row(x,'Emergency money',`any day${p.money?' · '+what(p.parts):''}`,fmt(p.money),bandC(x),tag(x.st),ex,mxNextTxt(x)))}
+    else if(x.k==='goal'){const pc=Math.round(x.right*100), gl=x.glide;
+      out.push(row(x,`${esc(x.name)} · ${x.g.year}`,`${yrsTxt(Math.max(0,x.yrs))}${gl?` · ${x.yrs>10&&pc===100?'':pc+'% now, '}${gl}`:''}${p.money?' · '+what(p.parts):''}`,fmt(p.money),bandC(x),tag(x.st),!x.has&&x.next&&x.next.give>0?'starts on course':'',mxNextTxt(x)))}
+    else{const ex=x.has&&Math.abs(x.gap)>=1e3?`${fmt(Math.abs(x.gap))} ${x.gap>0?'under':'over'} ${mxPc(x.right)}`:'';
+      out.push(row(x,`Retirement and long-term money${p.retired?'':' · '+(YEAR+Math.max(0,p.yrs))}`,`${p.money?what(p.parts)+' · ':''}${x.glide}${p.cap!=null?` · held at ${p.cap}% by your answers about ups and downs`:''}`,fmt(p.money),bandC(x),tag(x.st),ex,mxNextTxt(x)))}}
+  const hdr=`<div class="p3mx-r p3mx-h" role="row"><span role="columnheader">Pot</span><span class="r" role="columnheader">Money</span><span role="columnheader">Band (± ${B.band} points)</span><span role="columnheader">Status</span><span role="columnheader">Next month’s money</span></div>`;
+  const sum=`<div class="p3mx-r sum" role="row"><div class="mx7-nm" role="cell"><b>Counted investments</b></div><span class="r" role="cell" data-l="Money">${fmt(P.T)}</span><div class="p3mx-bc" role="cell" data-l="In shares"><span class="p3mx-bt">right ${mxPc(P.right)} · now ${mxPc(P.now)}</span></div><span role="cell" data-l="Status"></span><span class="p3mx-nx" role="cell" data-l="This month">${B.month.total?`${fmt(B.month.safe)} safe · ${fmt(B.month.eq)} in shares`:''}</span></div>`;
+  if(P.gold>0){const gp=[]; for(const p of P.pots) for(const x of p.parts) if(x.gold>0) gp.push({...x,v:x.gold}); const gN=P.gold/P.T, gx={lo:0,hi:.1,right:.05,now:gN,has:true,w:gN>.1?'above':'in'};
+    out.push(row(gx,'of which gold and silver',`${what(gp)}. The books: 0–10% of your investments, as paper gold; jewellery is not an investment.`,fmt(P.gold),`<span class="p3mx-bt">0–10% of all · now ${mxPc(gN)}</span>${mxBar(gx).replace(/<i class="rt"[^>]*><\/i>/,'')}`,tag(gN<=.1?{t:'Within',k:'ok'}:{t:'Above 10%',k:'mid',ic:'arrowup'}),'',gN>.1?'Send new savings elsewhere; nothing needs to move.':'',' sub','0–10% of all'))}
+  return `<div class="mx7-t p3mx-t" role="table" aria-label="Each pot, with its band">${hdr}${out.join('')}${sum}</div>
+    <div class="p3mx-leg" aria-hidden="true"><span><i class="bd"></i>the band</span><span><i class="rt"></i>right share</span><span><i class="nw in"></i>where the money is now</span><span class="hint">A pot with nothing in it has no dot: its first money goes in at the right share.</span></div>${mx7Chips('mf-asset-allocation','reduce-choice-by-box','review-rebalance')}`;
+}
+function mxTaxFold(){
+  const T=mixMoveTax(); if(!T||!T.rows.length) return '';
+  const rows=T.rows.map(r=>`<tr><td><b>${esc(r.h.name||CLASSES[r.h.cls].label)}</b>${r.put!=null?`<span>put in ${fmt(r.put)}</span>`:''}</td><td data-l="Whose">${esc(r.who)}</td><td class="r" data-l="Worth">${fmt(r.worth)}</td><td class="r" data-l="Gain in it">${r.gain!=null?`${fmt(Math.max(0,r.gain))}${r.frac!=null?`<span>oldest units: ${Math.round(r.frac*100)}p of gain in each ₹1</span>`:''}`:'put in not known'}</td><td class="r" data-l="Tax on ₹1 L moved, past the room">${r.per1L!=null?'about '+fmt(r.per1L):'—'}</td></tr>`).join('');
+  const one=T.free[0], many=adults().filter(m=>!isDep(m)).length>1;
+  const free=`${many?'Each of you has':'You have'} ${fmt(T.room)} of long-term gains a year that are tax-free.${T.free.length?' '+T.free.map(f=>`${obYou(member(f.owner))?'You':esc(f.who)} could move ${f.all?`all ${fmt(f.amt)} of the units held over a year`:`about ${fmt(f.amt)} of the oldest units`} out of ${esc(f.h.name||'it')} this year and pay ₹0 tax`).join('; ')+', if there are no other gains that year. Units under a year old are taxed at '+T.st+'% of their gain.':''} Nothing needs to move today.`;
+  const inner=`<div class="yp-tw"><table class="own-t p3mx-tx"><thead><tr><th>Holding</th><th>Whose</th><th class="r">Worth</th><th class="r">Gain in it</th><th class="r">Tax on ₹1 L moved, past the tax-free room</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="sub" style="margin:10px 0 0">${free}</p>
+    <p class="mx7-dated">As of FY 2026-27 · to check with a CA. Shares and share funds held over a year: ${T.rate}% on gains above ${fmt(T.room)} a year for each person; held a year or less: ${T.st}%; plus cess. The oldest units go out first, as the tax rules count them; units under a year old are worked out from the monthly amount, the same way as the exit worksheet in Our money rules. The exact figure needs the date of each purchase, from your statement. ${mx7Chip('mf-tax')}</p>`;
+  const top=T.rows.find(r=>r.per1L!=null);
+  return fold('mxtax','If money ever has to move',top?`tax-free up to ${fmt(T.room)} of gains a year each; past that, about ${fmt(top.per1L)} per ₹1 L from ${esc(top.h.name||'the biggest')}`:'what moving would cost in tax','',inner,{icon:'coins'});
+}
+/* L10 · the line on top of Our mix, in place of the Low / Medium / High switch */
+function wlMixLine(){
+  const W=willFam();
+  if(!W.any) return `<span class="hint p3mx-held">No answers about ups and downs yet: Roots uses the share the dates allow.</span><button class="lnk noprint" data-act="wlGo">Answer three questions</button>`;
+  const nm=W.who.map(m=>obYou(m)?'you':esc(m.name)), all=W.per.length>1&&W.who.length===W.per.length;
+  return `<span class="hint p3mx-held">Held by your answers: <b>${wlLv(W.level).t}</b> · ${all?(W.per.length===2?'both of you':'all of you'):listAnd(nm)}${W.asked?', '+dateTxt(dayMs(W.asked)):''}</span><button class="lnk noprint" data-act="wlGo">Change the answers</button>`;
+}
+/* the older Our mix and Fund health lines said "selling"; Roots says "moving" (copy rules) */
+function mxNoSell(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n;
+  while((n=w.nextNode())){const t=n.nodeValue; if(!/sell|sold|July 2024 budget/i.test(t)) continue;
+    n.nodeValue=t.replace(/nothing needs selling/g,'nothing needs to move').replace(/ instead of selling/g,' first').replace(/nothing needs to be sold/g,'nothing needs to move').replace(/nothing sold/gi,'nothing moved').replace(/Jewellery is worn, not sold\./,'Jewellery is worn and kept for the family, not as an investment.')
+      .replace(/Moving old units means selling them, which can mean tax; rules as of the July 2024 budget, check before acting\./,'Moving old units out can mean tax: as of FY 2026-27 · to check with a CA. The exit worksheet in Our money rules works it out.')}
+}
+/* wrap Our mix: band rows and a "This month" line in place of the old table; the switch goes; steps say "new money first, moving last" */
+{const o=mx7Page; mx7Page=function(stage){
+  const r=o.apply(this,arguments);
+  try{const B=mixBands(); if(!B) return r; const M=mixNow();
+    const t=document.createElement('template'); t.innerHTML=r; const c=t.content, card=c.querySelector('.card.mx7'); if(!card) return r;
+    card.classList.add('p3mx');
+    const hd=card.querySelector(':scope>.mx7-hd'); if(hd){for(const x of hd.querySelectorAll(':scope>.seg,:scope>.hint')) x.remove(); hd.insertAdjacentHTML('beforeend',wlMixLine())}
+    const big=card.querySelector(':scope>.mx7-big'); if(big&&M) big.innerHTML=`Long-term money: about ${mxPc(M.right)} in shares is right <span>· you have ${mxPc(M.now)}</span>`;
+    const nx=typeof revNext==='function'?revNext():null, sub=card.querySelector(':scope>p.sub');
+    if(sub) sub.outerHTML=`<p class="sub">Each pot has a right share in shares, set by when its money is needed, and a band of ${B.band} points either side. Inside the band, leave it. Outside, new money goes first; moving money comes last. <span class="hint">Checked ${dateTxt(Date.now())}${nx?` · next review ${dateTxt(nx.t)}`:''}</span></p><div class="p3mx-month">${ic('coins')}<span>${mixMonthLine(B)}</span></div>`;
+    const tb=card.querySelector(':scope>.mx7-t'); if(tb) tb.outerHTML=mxRows(B)
+    const fl=c.querySelector('.fold-l'); if(fl) fl.insertAdjacentHTML('afterbegin',mxTaxFold());
+    for(const h of c.querySelectorAll('.card.mx7>h2')){h.textContent=h.textContent.replace(', with almost no selling',': new money first, moving last').replace(/^Nothing to change now$/,'Nothing to move: new money keeps each pot on course')}
+    for(const d of c.querySelectorAll('.card.mx7 .mx7-dated')) if(/July 2024 budget/.test(d.textContent)){const ch=d.querySelector('.mx7-bk'); d.innerHTML=`As of FY 2026-27 · to check with a CA: gains on share funds held over a year are taxed at ${rule('ltcg.rate')}% above ${fmt(rule('ltcg.limit'))} a year for each person, and at ${rule('stcg.rate')}% if held a year or less; debt funds put in from April 2023 are taxed at your slab. Moving money comes last: see “If money ever has to move”. `; if(ch) d.appendChild(ch)}
+    for(const x of c.querySelectorAll('[data-risk],[data-mxrisk],.riskctl')) (x.closest('.riskctl')||x).remove();
+    mxNoSell(c);
+    for(const p of c.querySelectorAll('p.hint')) if(/15 lower for Low comfort/.test(p.textContent)) p.textContent=p.textContent.replace(/ It is 15 lower for Low comfort and 10 higher for High comfort,/,'').replace(/ and the middle of their comfort settings/,'');
+    return t.innerHTML;
+  }catch(e){console.error(e); return r}}}
+/* the setup's answers cap the mix (willFam); the old comfort switch no longer moves it */
+{const o=mx7FallCap; mx7FallCap=function(){try{if(state) return willFam().cap}catch(e){console.error(e)} return o.apply(this,arguments)}}
+{const o=mx7Risk; mx7Risk=function(){return 0}}
+{const o=fx1CapTxt; fx1CapTxt=function(p){try{const W=willFam(), nm=W.who.map(m=>obYou(m)?'you':esc(m.name)); return `Held at ${p.cap}% by ${nm.length?listAnd(nm)+'’s':'your'} answers about ups and downs. <button class="lnk noprint" data-act="wlGo">Change the answers</button>`.replace('you’s','your')}catch(e){return o.apply(this,arguments)}}}
+{const o=j2SafeCost; j2SafeCost=function(m){try{const R=mixRetAt(30); return R?{base:R.base,safe:R.proj,cost:Math.max(0,R.base-R.proj)}:null}catch(e){return o.apply(this,arguments)}}}
+/* the person's form drops "Comfort with ups and downs": the answers in Family › People set it */
+{const o=fmField; fmField=function(list,x,f){if(list==='members'&&f&&f[0]==='risk') return []; return o.apply(this,arguments)}}
+/* Ask Roots: the bands, this month's money and the answers, in place of the Low / High line */
+{const o=mx7AskLines; mx7AskLines=function(){let s=o.apply(this,arguments); try{const B=mixBands(); if(!B) return s; const W=willFam();
+  s=s.replace(/ Low comfort would make it [^.]*\./,` The share is held ${W.level?wlLv(W.level).t:'as the dates allow'} by the family's answers about ups and downs (the most careful earner's answer counts).`);
+  const L=B.pots.map(x=>`- Band for ${x.k==='goal'?x.name+' '+x.g.year:x.name}: ${Math.round(x.lo*100)}–${Math.round(x.hi*100)}% in shares; ${x.st.t}${x.next&&x.next.give?`; next month ${fmt(x.next.give)} (${fmt(x.next.eq)} in shares)`:''}${(()=>{const S=mixMoveStep(x); return S&&!S.fix?'; '+mxMoveTxt(x,S):''})()}`);
+  return s+L.join('\n')+'\n- '+mixMonthLine(B).replace(/<[^>]+>/g,'')+'\n'}catch(e){return s}}}
+/* ---- A2 · Holdings: "Does each holding fit its goal?" and "How spread out is the money?" ---- */
+function mxSpreadHtml(S){
+  if(!S) return '';
+  const tile=(t,big,sub,st)=>`<div class="p3mx-sp"><span class="l">${t}</span><b>${big}</b><span class="s">${sub}</span><span class="mx7-st fst-${st.k}">${ic(st.k==='ok'?'okc':st.k==='mid'?'alert':'clock')}${esc(st.t)}</span></div>`;
+  const per=S.per, H=S.house, G=S.biggest, D=S.direct;
+  const t1=tile('Funds per kind',per.n?`${per.n} fund${per.n===1?'':'s'}, ${per.kinds.length} kind${per.kinds.length===1?'':'s'}`:'No funds',per.dup.length?`two or more of one kind: ${esc(per.dup.join(', ').toLowerCase())}`:per.unknown?`${per.unknown} of unknown kind`:per.n?'no two of one kind':'',per.st);
+  const t2=tile('One fund house',H.share?`${Math.round(H.share*100)}% of fund money`:'—',H.share?`${fmt(H.v)} of ${fmt(S.FT)} with ${esc(H.name)}`:S.FT?'type where each fund is kept, in Holdings':'',H.st);
+  const t3=G?tile('Biggest holding',`${Math.round(G.share*100)}% · ${fmt(G.h.value)}`,`${esc(G.h.name||CLASSES[G.h.cls].label)}${G.spread?(mxKindOf(G.h)==='broad'?', spread over many companies':', safe money'):''}`,G.st):'';
+  const t4=D?tile('Shares held directly',`${fmt(D.v)}${D.checked?` in ${D.co.length} compan${D.co.length===1?'y':'ies'}`:''}`,`${Math.round(D.share*100)}% of all investments. ${D.checked?(D.over.length?`Above ${D.limit}% of share money (${fmt(D.cap)}): ${esc(D.over.map(c=>c.name).join(', '))}`:`Each company under ${D.limit}% of share money (${fmt(D.cap)})`):'Roots cannot see how many companies'}`,D.st):'';
+  return `<div class="p3mx-sps">${t1}${t2}${t3}${t4}</div><p class="hint" style="margin:10px 0 0">Fund money is held for you by the fund’s trustee and custodian, not by the fund house itself, so one fund house is not a safety risk the way one bank would be. It matters more for active funds, which share one house’s way of choosing shares.${D?` For shares held directly, a common rule of thumb is no single company above ${D.limit}% of your share money (${fmt(D.cap)})${D.checked?'':': add each company’s buying lots to check'}.`:''}</p>`;
+}
+function mxFitFold(){
+  const F=mixFit(); if(!F) return '';
+  const nmH=h=>esc(h.name||CLASSES[h.cls].label), potN=r=>r.p.k==='goal'?`${esc(r.p.name)} · ${r.p.g.year}`:r.p.k==='ef'?'Emergency money':'Retirement and long-term';
+  const tr=r=>`<tr${r.why?' class="has-why"':''}><td><b>${nmH(r.h)}</b><span>${esc(mxKindName(r.h))}</span></td><td data-l="Whose">${esc(ownerName(r.h.owner))}</td><td class="r" data-l="Worth">${fmt(r.v)}</td><td data-l="Kept for">${potN(r)}</td><td data-l="Fits its goal?"><span class="mx7-st fst-${r.fit.k}">${ic(r.fit.ic)}${esc(r.fit.t)}</span></td></tr>`
+    +(r.why?`<tr class="p3mx-why"><td colspan="5">${r.why}${r.move?` <span class="p3mx-acts noprint"><button class="lnk" data-act="mxMove">Plan the move</button>${r.p.k==='goal'?` · <button class="lnk" data-act="mxUnkeep" data-h="${esc(r.h.id)}" data-g="${esc(r.p.g.id)}">Keep it for retirement instead</button>`:''}</span>`:r.fit.t==='Safe, but slow'&&r.p.k==='goal'?` <span class="p3mx-acts noprint"><button class="lnk" data-act="mxUnkeep" data-h="${esc(r.h.id)}" data-g="${esc(r.p.g.id)}">Keep it for emergencies or retirement instead</button></span>`:''}</td></tr>`:'');
+  const S=mixSpread(), n=F.bad.length;
+  const lead=!F.kept.length?'Nothing is kept for a goal yet, so every holding counts as emergency or long-term money. Choose the money for each goal in Goals, and Roots checks it here.':n?`${n===1?'1 holding does':n+' holdings do'} not fit ${n===1?'its':'their'} goal. Each row says why.`:'Every holding kept for a goal fits the years until it is needed.';
+  const reg=state.holdings.filter(h=>MF_CLS.has(h.cls)&&h.value>0&&mfPlan(h)[0]==='regular');
+  const inner=`<p class="sub" style="margin:0">${lead}${F.knock?' '+F.knock:''}</p><div class="yp-tw"><table class="own-t p3mx-fit"><thead><tr><th>Holding</th><th>Whose</th><th class="r">Worth</th><th>Kept for</th><th>Fits its goal?</th></tr></thead><tbody>${F.rows.map(tr).join('')}</tbody>
+    <tfoot><tr><td colspan="2">Counted investments</td><td class="r" data-l="Worth">${fmt(F.P.T)}</td><td colspan="2">${(()=>{const nc=state.holdings.filter(h=>h.value>0&&!mixCounted(h)); return nc.length?'Not counted: '+esc(listAnd(nc.map(h=>`${(h.name||CLASSES[h.cls].label)} ${fmt(h.value)}`))):''})()}</td></tr></tfoot></table></div>
+    ${reg.length?`<p class="hint" style="margin:8px 0 0">${reg.length===1?'1 fund is':reg.length+' funds are'} in a Regular plan, which pays an agent inside its yearly fee. The kind can still fit; the cost is in <a href="#" data-tab="data" data-sub="funds">Fund health ›</a> and what leaving costs in the <button class="lnk" data-act="mrExitGo" data-h="${esc(reg[0].id)}">exit worksheet</button>.</p>`:''}
+    <h3 class="p3mx-h3">How spread out is the family’s money?</h3>${mxSpreadHtml(S)}
+    <p class="hint" style="margin:8px 0 0">Roots judges kinds of place against the years until each goal, from the books’ rule; it never names a fund. ${mx7Chips('reduce-choice-by-box','mf-asset-allocation')}</p>`;
+  const st=n?{t:`${n} to look at`,k:'mid'}:S&&S.look?{t:`${S.look} to look at`,k:'mid'}:{t:F.kept.length?'All fit':'Nothing kept yet',k:F.kept.length?'ok':'na'};
+  return fold('mxfit','Does each holding fit its goal?',`${F.kept.length?fmCnt(F.kept.length,'holding','holdings')+' kept for a goal':'nothing kept for a goal yet'}${S?` · biggest holding ${Math.round((S.biggest&&S.biggest.share||0)*100)}%`:''}`,st,inner,{icon:'target'});
+}
+/* A2 · Holdings list: each holding kept for a goal says whether it fits, in its own row (the reason and the steps are in the fold) */
+function mxFitMarks(m){
+  const F=mixFit(); if(!F||!F.kept.length) return; const by={};
+  for(const r of F.kept) (by[r.h.id]=by[r.h.id]||[]).push(r);
+  for(const tr of m.querySelectorAll('.own-t tr[data-edit^="holdings:"]')){if(tr.closest('[data-acc$=":rtys"],[data-acc$=":mxfit"]')) continue; const L=by[tr.dataset.edit.slice(9)], sp=tr.querySelector('td.nm>span'); if(!L||!sp) continue;
+    sp.insertAdjacentHTML('beforeend',L.map(r=>`<span class="own-tag p3mx-fitm fst-${r.fit.k}" title="Does it fit its goal? See “Does each holding fit its goal?” below">${ic(r.fit.ic)}${esc(r.fit.t)} · ${esc(r.p.name||'goal')} ${r.p.g.year}</span>`).join(''))}
+}
+function mxSpreadFold(){
+  const S=mixSpread(); if(!S) return '';
+  const reg=state.holdings.filter(h=>MF_CLS.has(h.cls)&&h.value>0&&mfPlan(h)[0]==='regular');
+  return fold('mxspread','How spread out is the family’s money?',`${S.per.n} fund${S.per.n===1?'':'s'}${S.house.share?` · ${Math.round(S.house.share*100)}% with one fund house`:''}${S.biggest?` · biggest holding ${Math.round(S.biggest.share*100)}%`:''}`,S.look?{t:`${S.look} to look at`,k:'mid'}:{t:'Fine',k:'ok'},
+    mxSpreadHtml(S)+(reg.length?`<p class="hint" style="margin:8px 0 0">Leaving a Regular plan? Work out the cost first, in the <button class="lnk" data-act="mrExitGo" data-h="${esc(reg[0].id)}">exit worksheet</button> in Our money rules.</p>`:''),{icon:'pie'});
+}
+/* ---- A3 · Our money rules (Your plan) ---- */
+function mrSwitch(){return `<div class="mr-sw noprint" role="tablist" aria-label="Your plan views"><div class="seg">${[['goes','Where the money goes'],['rules','Our money rules']].map(([k,l])=>`<button role="tab" aria-selected="${ypMode===k}" class="${ypMode===k?'on':''}" data-act="ypMode" data-k="${k}">${l}</button>`).join('')}</div></div>`}
+function mrView(){
+  const R=mrRules(); if(!R) return '';
+  const day=t=>dateTxt(t), A=R.adults, two=A.length>1, we=two?'we':'I', We=two?'We':'I', our=two?'our':'my';
+  const pots=R.B?R.B.pots.map(x=>{const p=x.p, pc=Math.round(x.right*100), nm=x.k==='ef'?`Emergency money${p.need>0?` (${fmt(p.need)})`:''}`:x.k==='goal'?`${esc(x.name)}, ${x.g.year}`:'Retirement and long-term money';
+    return `<tr><td>${nm}</td><td class="r">${x.k==='goal'&&x.yrs>10&&pc===100?'up to ':''}${pc}%</td><td class="r">${Math.round(x.lo*100)}–${Math.round(x.hi*100)}%</td><td>${esc(mxGlide(p,true))}</td></tr>`}).join(''):'';
+  const F=R.fall, ef=F.ef, wl=wlRuleLine(), looks=R.looks.length?listAnd(R.looks):'twice a year';
+  const signs=(A.length?A:[{name:'You'}]).slice(0,4).map(m=>`<div class="mr-sig"><span class="ln"></span><span>${esc(m.name||'')}</span><span class="ln d"></span><span>Date</span></div>`).join('');
+  const st=R.stale?`${ic('alert')}Changed on ${day(R.changed)}, after it was signed: print it and sign again.`:R.signed.length?`${ic('okc')}Signed ${two&&R.signed.length>1?'by both of you ':''}on ${day(dayMs(R.signed.at(-1).at))}.`:R.printed?`${ic('clock')}Printed ${day(R.printed)}. Once ${two?'both of you have':'you have'} signed it, press “${two?'We':'I'} signed it”.`:`${ic('clock')}Not signed yet: save it as a PDF, print it and sign it.`;
+  const Pol=state.policy||{}, wait=R.wait;
+  const edit=mrEdit?`<div class="mr-edit noprint"><label>Wait before taking money out<input data-mre="wait" inputmode="numeric" maxlength="3" value="${wait}"> days</label><label>Band either side of each pot’s right share<input data-mre="band" inputmode="numeric" maxlength="2" value="${mxBandPts()}"> points</label><span class="sp"></span><button class="btn sm" data-act="mrEditX">Cancel</button><button class="btn sm primary" data-act="mrEditSave">Save the change</button><p class="hint">A changed rule asks ${two?'both of you':'you'} to sign again.</p></div>`:'';
+  const tools=`<div class="mr-bar noprint"><span class="mr-st">${st}</span><span class="sp"></span>${!mrEdit?'<button class="btn sm" data-act="mrEdit">Change a rule</button>':''}${(R.printed||R.stale)&&!(R.signed.length&&!R.stale)?`<button class="btn sm" data-act="mrSigned">${We} signed it</button>`:''}<button class="btn sm primary" data-act="mrPrint">${ic('file')}Save as PDF to sign</button></div>`;
+  const sheet=`<div class="card mr-sheet"><div class="mr-hd"><div><h2>Our money rules</h2><p class="hint">Made ${day(R.made||Date.now())}${R.next?` · next look ${day(R.next.t)}`:''}</p></div></div>
+    <p class="mr-lead">These are the rules ${we} agreed for ${our} family’s investments. ${We} read them before any change, and again in every fall.</p>
+    <div class="mr-p"><h3><span>1</span>How much of each pot is in shares</h3>${pots?`<div class="yp-tw"><table class="own-t mr-t"><thead><tr><th>Pot</th><th class="r">In shares</th><th class="r">Band</th><th>Changes</th></tr></thead><tbody>${pots}</tbody></table></div>`:`<p class="sub">Add your investments, and each pot’s share and band are filled in here.</p>`}</div>
+    <div class="mr-two"><div class="mr-p"><h3><span>2</span>When ${we} look, and what ${we} do</h3><ul><li>${We} look twice a year: ${esc(looks)}.</li><li>Inside the band, ${we} leave it.</li><li>Outside, new money goes to the short side first.</li><li>${We} move money only if it is still outside at the next look, and ${we} work out the tax first.</li></ul></div>
+    <div class="mr-p"><h3><span>3</span>If shares fall ${F.pc}%</h3>${F.eq>0?`<div class="mr-k"><div><b>${fmt(F.after)}</b><span>${our} shares, from ${fmt(F.eq)}</span></div><div><b>${fmt(F.loss)}</b><span>less on paper</span></div><div><b>${fmt(F.netAfter)}</b><span>net worth, from ${fmt(F.net)}</span></div></div>`:''}
+      <ul>${wl?`<li>${esc(wl)}</li>`:''}${F.sip?`<li>${We} keep every SIP going: ${fmt(F.sip)} a month.</li>`:`<li>${We} keep investing every month.</li>`}${ef&&ef.money>0?`<li>${ef.eq>=1?`Emergency money has ${fmt(ef.eq)} in shares; ${we} move it to safe money when prices are back.`:`Emergency money (${fmt(ef.money)}) has no shares in it; ${we} leave it alone.`}</li>`:''}<li>${We} look at ${our} goals first, not the news.</li></ul></div></div>
+    <div class="mr-two"><div class="mr-p"><h3><span>4</span>Before ${we} take money out of any investment</h3><ul class="mr-ck"><li>${We} have waited ${wait} days since ${we} first thought of it.</li>${two?'<li>Both of us agree.</li>':''}<li>Something real changed: a goal, its year, or the holding no longer fits its goal. Not a news story.</li><li>${We} filled in the <button class="lnk noprint" data-act="mrOpen" data-k="mrexit">exit worksheet</button><span class="printonly">exit worksheet</span>: exit load, tax, cost difference, months to break even.</li></ul></div>
+    <div class="mr-p"><h3><span>5</span>If ${we} choose an index fund</h3><p class="sub" style="margin:0 0 4px">${We} check it ${two?'ourselves':'myself'}, on its factsheet:</p><ul class="mr-ck"><li>Direct plan, Growth option</li><li>A broad index (Nifty 50 or Sensex)</li><li>A low yearly cost (expense ratio)</li><li>A small tracking difference over 1 and 3 years</li><li>A large fund, from a fund house with a range of index funds</li></ul><p class="noprint" style="margin:6px 0 0"><button class="lnk" data-act="mrOpen" data-k="mridx">Open the tests</button></p></div></div>
+    <div class="mr-sigs">${signs}</div>
+    <p class="mr-foot">Made with Roots on this Mac from the figures ${we} entered. Roots names kinds of investment, never a fund; it works out figures, it does not choose for ${two?'us':'me'}. Tax rules as of FY 2026-27 · to check with a CA.</p></div>`;
+  return `<div class="yp mr">${mrSwitch()}<div class="yp-ph">Our money rules</div>${tools}${edit}${sheet}${foldList([mrExitFold(),mrIdxFold()])}</div>`;
+}
+function mrExitFold(){
+  const Pol=state.policy||{}, X=Pol.exit&&typeof Pol.exit==='object'?Pol.exit:{}, H=state.holdings.filter(h=>MF_CLS.has(h.cls)&&h.value>0);
+  if(!H.length) return fold('mrexit','Exit worksheet','what leaving a fund costs, and how soon it pays back','',`<p class="sub" style="margin:0">No mutual funds yet. Once you add one, this works out what moving it would cost: exit load, tax, the yearly cost difference and the months to break even.</p>`,{icon:'scale',cls:'noprint'});
+  const h=H.find(x=>x.id===X.h)||H.find(x=>mfPlan(x)[0]==='regular')||H[0], E=mrExit(h,X.h===h.id?X:{});
+  const r=v=>v==null?'—':fmt(Math.round(v)), pcIn=(k,v,ph)=>`<input class="mr-in" data-mrx="${k}" inputmode="decimal" maxlength="5" value="${v==null?'':esc(String(v))}" placeholder="${ph}" aria-label="${k}">`;
+  const sel=`<select data-mrx="h" aria-label="Which fund">${H.map(x=>`<option value="${esc(x.id)}"${x===h?' selected':''}>${esc(x.name||CLASSES[x.cls].label)} · ${esc(ownerName(x.owner))}${mfPlan(x)[0]==='regular'?' · Regular':''}</option>`).join('')}</select>`;
+  const rows=[[`Exit load<small>${E.load!=null?`${E.load}% on ${fmt(E.stW)} of units under a year old`:'type the exit load from the scheme’s papers'}</small>`,r(E.loadAmt),'₹0'],
+    [`Tax on short-term gain<small>${E.eqT?`${fmt(Math.max(0,E.stG))} × ${E.sr}%`:'taxed at your slab: to check with a CA'}</small>`,E.eqT?r(E.stTax):'—',E.eqT?'₹0':'—'],
+    [`Tax on long-term gain<small>${E.ltG==null?'type what you put in, in Holdings':E.eqT?`now: ${fmt(Math.max(0,E.ltG))}${E.ltG<=E.room?`, inside ${E.whose} ${fmt(E.room)} room`:` past ${E.whose} ${fmt(E.room)} room, × ${E.lr}%`}; in 12 months all ${fmt(Math.max(0,E.allG))} of gain is long-term${E.allG<=E.room?', inside the room':`, × ${E.lr}% past the room`}`:'to check with a CA'}</small>`,E.eqT?r(E.ltTax):'—',E.eqT?r(E.lt12Tax):'—'],
+    [`Extra yearly cost while you wait<small>${E.diff!=null?`${trim(Math.max(0,E.now-E.next))} point × ${fmt(E.h.value)}`:'type both yearly costs'}</small>`,'—',r(E.diff)],
+    ['<b>Cost, all told</b>',`<b>${r(E.moveNow)}</b>`,`<b>${E.wait12!=null?r(E.wait12):'—'}</b>`]];
+  const verdict=E.diff>0?`The cheaper ${E.reg?'plan':'home'} saves ${fmt(E.diff)} a year (${fmt(E.diff/12)} a month), so moving now pays back its ${fmt(E.moveNow)} in about ${Math.max(1,Math.round(E.be))} month${Math.round(E.be)===1?'':'s'}. Waiting 12 months, with new SIPs going elsewhere, avoids the exit load and the short-term tax, but costs ${fmt(E.diff)} in fees meanwhile${E.lt12Tax>(E.ltTax||0)?`, and the gain that turns long-term adds ${fmt(E.lt12Tax-(E.ltTax||0))} of long-term tax`:''}: ${fmt(E.wait12)} against ${fmt(E.moveNow)} now, at today’s prices.`:'Type the yearly cost of where the money would go, and Roots shows how soon moving pays back.';
+  const inner=`<p class="sub" style="margin:0 0 10px">What leaving costs, and how soon a cheaper home for the money pays it back. You choose the alternative; Roots does the arithmetic.</p>
+    <div class="mr-xf"><label>Fund${sel}</label><label>Move it to<input class="mr-in w" data-mrx="to" maxlength="60" value="${esc(E.to)}" placeholder="type where it would go"></label>
+      <label>Exit load within a year${pcIn('load',E.load,'1')} %</label><label>Yearly cost now${pcIn('now',E.now,'1.5')} %</label><label>Yearly cost after${pcIn('next',E.next,'0.7')} %</label></div>
+    <div class="yp-tw"><table class="own-t mr-x"><thead><tr><th></th><th class="r">Move now</th><th class="r">Move in 12 months</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td class="r">${x[1]}</td><td class="r">${x[2]}</td></tr>`).join('')}</tbody></table></div>
+    <p class="sub" style="margin:10px 0 0">${verdict}</p>
+    <p class="mx7-dated">As of FY 2026-27 · to check with a CA: share funds held over a year, ${E.lr}% on gains above ${fmt(E.room)} a year for each person; a year or less, ${E.sr}%; plus cess. ${E.exact?'Gains from your statement’s purchase dates.':'Units under a year old are worked out from the monthly amount (about); a statement gives the exact dates.'} Typical yearly costs are Roots’ figures until you type the scheme’s own. Roots works out these figures; it does not choose for you.</p>`;
+  return fold('mrexit','Exit worksheet',`${esc(h.name||'')}${E.reg?' · Regular':''}${E.be!=null&&E.diff>0?` · pays back in about ${Math.max(1,Math.round(E.be))} months`:''}`,'',inner,{icon:'scale',cls:'noprint'});
+}
+function mrIdxFold(){
+  const Pol=state.policy||{}, I=Array.isArray(Pol.idx)?Pol.idx:[], v=(i,k)=>I[i]&&I[i][k]!=null?esc(String(I[i][k])):'';
+  const tx=(i,k,ph,w)=>`<input class="mr-in${w?' w':''}" data-mri="${i}:${k}" maxlength="${w?60:8}" value="${v(i,k)}" placeholder="${ph}" aria-label="${k} ${i+1}">`, ck=(i,k)=>`<input type="checkbox" data-mri="${i}:${k}"${I[i]&&I[i][k]?' checked':''} aria-label="${k} ${i+1}">`;
+  const T=[['Name<small>as you found it</small>',i=>tx(i,'name','type a name',1)],['Direct plan, Growth<small>no agent’s cut; nothing paid out</small>',i=>ck(i,'dg')],['Broad index<small>Nifty 50 or Sensex</small>',i=>ck(i,'broad')],['Expense ratio<small>yearly cost; lower is better</small>',i=>tx(i,'er','__')+' %'],['Tracking difference, 1 and 3 years<small>how far it trails its index; smaller is better</small>',i=>tx(i,'td','__')+' %'],['Fund size<small>larger is steadier</small>',i=>'₹ '+tx(i,'size','__')+' Cr'],['Fund house’s index range<small>runs several index funds, for some years</small>',i=>ck(i,'range')]];
+  const inner=`<p class="sub" style="margin:0 0 10px">Type the funds you are looking at, and their figures from each fund’s own factsheet. Roots never fills in a fund, and does not pick one.</p><div class="yp-tw"><table class="own-t mr-ix"><thead><tr><th>Test</th><th>Fund 1</th><th>Fund 2</th><th>Fund 3</th></tr></thead><tbody>${T.map(([l,f])=>`<tr><td>${l}</td>${[0,1,2].map(i=>`<td>${f(i)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="hint" style="margin:8px 0 0">Compare funds that follow the same index. These tests are for you to apply; Roots keeps what you type with your rules, on this Mac.</p>`;
+  return fold('mridx','Choosing an index fund: the tests',`${I.filter(x=>x&&String(x.name||'').trim()).length} of 3 typed`,'',inner,{icon:'list',cls:'noprint'});
+}
+{const o=ypView; ypView=function(){
+  if(!state||!state.members.length) return o.apply(this,arguments);
+  if(ypMode==='rules') return mrView();
+  const r=o.apply(this,arguments); return r.replace('<div class="yp">','<div class="yp">'+mrSwitch());
+}}
+/* ---- L10 · setup: two questions per earner after the fall question ---- */
+{const fi=OB_STEPS.findIndex(s=>s.k==='jfall'); if(fi>=0&&!OB_STEPS.some(s=>s.k==='jlast')){OB_STEPS.splice(fi+1,0,{k:'jlast',t:'The last fall',m:1},{k:'jtrade',t:'Ups and downs, per ₹10\u00a0L',m:1}); OB_K.splice(0,OB_K.length,...OB_STEPS.filter(s=>s.k).map(s=>s.k))}
+  const gp=J2_PARTS.find(p=>p[1].includes('jfall')); if(gp&&!gp[1].includes('jlast')) gp[1].push('jlast','jtrade')}
+function wlIdx(k){const E=obEarners(), o=state.onboard, f=k==='jlast'?'jli':'jti'; o[f]=Math.max(0,Math.min(E.length-1,+o[f]||0)); return {E,i:o[f],m:E[o[f]]}}
+function wlCalc(k,m){
+  const W=willOf(m), P=mixPlan(), d=P?P.ret.byDate:null;
+  if(k==='jlast'){if(!m.lastFall) return ''; if(m.lastFall==='none'||m.lastFall==='dunno') return `Roots counts this as no answer${m.fall?`; your answer about a fall (“${J2_FALL[m.fall][0]}”) stands`:''}. Roots asks again after the next fall it sees.`;
+    const lv={kept:'dates',more:'dates',stopped:'50',out:'30'}[m.lastFall], fa=W.A.find(a=>a.k==='fall');
+    if(fa&&fa.lv===lv) return `This matches what ${obYou(m)?'you':esc(obNm(m))} said a moment ago, “${J2_FALL[m.fall][0]}”. Roots holds your long-term money at ${lv==='dates'?`about the share the dates allow${d!=null?': '+d+'%':''}`:wlLv(lv).t}.`;
+    return fa?`This points a different way from “${J2_FALL[m.fall][0]}”. The next question helps; until ${obYou(m)?'you choose':esc(obNm(m))+' chooses'}, Roots uses the more careful one.`:`Roots holds long-term money ${wlLv(lv).t}.`}
+  if(k==='jtrade'){if(!W.levels.length) return ''; if(W.agree) return `${obYou(m)?'Your':esc(obNm(m))+'’s'} answers agree: Roots holds long-term money ${wlLv(W.level).t}${W.level==='dates'&&d!=null?`, about ${d}%`:''}.`; return wlPickHtml(m,W)}
+  return '';
+}
+function wlPickHtml(m,W){
+  const M=mixNow(), aim=(()=>{try{return needs().corpus}catch(e){return 0}})(), base=M?M.base:0;
+  const opt=lv=>{const R=mixRetAt(wlLv(lv).cap), f=wlFallAt(lv); return `<div class="wl-o"><b>${lv==='dates'?`As the dates allow: about ${wlPcAt('dates')}%`:wlLv(lv).s}</b><span>${lv==='dates'&&M?`Now ${mxPc(M.now)}. `:''}A fall of ${assume('fall')}% would show about ${fmt(f)} less on long-term money for a while.${R&&R.proj?` Retirement likely about ${fmt(R.proj)}.`:''}</span></div>`};
+  const all=W.levels.slice().sort((a,b)=>wlRank(a)-wlRank(b)), R=all.map(lv=>mixRetAt(wlLv(lv).cap)), ok=aim>0&&R.every(x=>x&&x.proj>=aim);
+  return `<div class="wl-two"><b>${obYou(m)?'Your':esc(obNm(m))+'’s'} answers point different ways</b><p>${W.A.filter(a=>a.k!=='old').map(a=>a.k==='fall'?`In a fall: ${wlWords('fall',a.v)}`:a.k==='last'?`Last fall: ${wlWords('last',a.v)}`:`Per ₹10 L: ${wlWords('trade',a.v)}`).join(' · ')}. For the family’s ${fmt(base)} of long-term money:</p>${all.map(opt).join('')}
+    ${ok?`<p>Both are above your retirement aim of ${fmt(aim)}. Which one do you mean?</p>`:'<p>Which one do you mean?</p>'}<div class="wl-btns">${all.map(lv=>`<button type="button" class="btn sm${m.willPick===lv?' primary':''}" data-ob="wlpick" data-v="${lv}" data-m="${esc(m.id)}">${lv==='dates'?'As the dates allow':'Hold it at '+wlLv(lv).cap+'%'}</button>`).join('')}</div>
+    ${W.pick?'':`<p class="hint">Until you choose, Roots uses the more careful one: ${wlLv(all.at(-1)).t}.</p>`}</div>`;
+}
+function wlBody(k){
+  const p=j2Part(k), e=`Part ${p.n} of ${p.of} · ${p.t}`, {E,i,m}=wlIdx(k), o=state.onboard, nm=obYou(m)?'you':esc(obNm(m));
+  const who=E.length>1?`<div class="j2-who">${obAv(m,1)}<b>${obYou(m)?'Your answer':esc(obNm(m))+'’s answer'}</b><span>${i+1} of ${E.length}</span></div>`:'';
+  const c=wlCalc(k,m), calc=`<div class="j2-calc" data-j2calc${c?'':' hidden'}>${c}</div>`, last=i>=E.length-1;
+  if(k==='jlast'){
+    const L=[['none','I was not investing in shares then','That’s fine. Roots asks again after the next fall it sees.'],['kept','I kept my SIPs going',''],['more','I put more in',''],['stopped','I stopped my SIPs for a while',''],['out','I took money out',''],['dunno','I don’t remember','']];
+    const opts=L.map(([v,t,s])=>`<button type="button" role="radio" aria-checked="${m.lastFall===v}" class="j2-opt${m.lastFall===v?' on':''}" data-ob="wllast" data-v="${v}" data-m="${esc(m.id)}"><b>${t}</b>${s?`<span>${s}</span>`:''}</button>`).join('');
+    return {e,h:`The last time shares fell hard, what did ${nm} do?`,w:'In March 2020 shares fell by nearly 40% in a few weeks, and were back by the end of that year. What you did then tells Roots more than any guess about the next fall.',
+      b:j2Shell(k,`${who}<div class="j2-opts wl-opts" role="radiogroup" aria-label="What you did in the last fall">${opts}</div>${calc}`),cont:last?'Next':'Next: '+esc(obNm(E[i+1]))};
+  }
+  const T=wlTrade(), opts=T.map(x=>`<button type="button" role="radio" aria-checked="${m.trade===x.lv}" class="j2-opt wl-tr${m.trade===x.lv?' on':''}" data-ob="wltrade" data-v="${x.lv}" data-m="${esc(m.id)}"><b>${x.lv==='30'?'Steadier':x.lv==='50'?'In between':'As the dates allow'}</b><span>${x.pc}% in shares${x.lv==='dates'?', for your ages':''}</span><span class="wl-fg"><i>A bad year, for a while</i><em>${fmt(x.bad)} less</em><i>Likely in 10 years</i><em>${fmt(x.likely)}</em></span></button>`).join('');
+  return {e,h:'For every ₹10 L of money you will not touch for 10 years or more, which would you rather have?',w:'Each choice shows both sides: how much a bad year could take off for a while, and what it is likely to grow to. Neither is right or wrong.',
+    b:j2Shell(k,`${who}<div class="j2-opts wl-trs" role="radiogroup" aria-label="The trade-off per ₹10 L">${opts}</div>${calc}<p class="ob-est">Worked at Roots’ own rates (index funds ${trim((state.levers.returns||{}).eqmf??10)}% a year, debt funds ${trim((state.levers.returns||{}).debtmf??7)}%) and a ${assume('fall')}% fall. You can change the answers any time in Family › People.</p>`),cont:last?'See your plan':'Next: '+esc(obNm(E[i+1]))};
+}
+{const b0=obBody; obBody=function(k){
+  if(k==='jlast'||k==='jtrade'){obNorm(state.onboard); return wlBody(k)}
+  const b=b0.apply(this,arguments); if(k==='jfall'&&b&&b.cont==='See your plan') b.cont='Next'; return b}}
+{const k0=j2Knows; j2Knows=function(k){let s=k0.apply(this,arguments); try{
+  const E=obEarners(), n=E.filter(m=>m.lastFall||m.trade).length, row=`<div class="j2-k${n?' ok':''}">${n?ic('check'):'<i></i>'}<span>${n?'Last fall and the trade-off: answered':'Last fall, and the trade-off'}</span></div>`;
+  s=s.replace(/(<details class="j2-why">|$)/,row+'$1');
+  if(k==='jlast'||k==='jtrade') s+=`<details class="j2-why"><summary>Why Roots asks this</summary><p>Roots sets the mix from two things: what your figures can take, and what you would do. These questions are the second part. Any answer can only make the mix safer than the dates allow, never riskier.</p></details>`;
+  }catch(e){} return s}}
+{const r0=j2Refresh; j2Refresh=function(){r0.apply(this,arguments); try{const o=state&&state.onboard; if(!o||!['jlast','jtrade'].includes(o.step)) return; const m=wlIdx(o.step).m, c=document.querySelector('[data-j2calc]'); if(c){const h=wlCalc(o.step,m); c.innerHTML=h; c.hidden=!h} const k=document.querySelector('.j2-knows'); if(k) k.innerHTML=j2Knows(o.step)}catch(e){console.error(e)}}}
+{const a0=obAct; obAct=async function(a,t){
+  const o=state&&state.onboard, d=t&&t.dataset||{};
+  if(!o) return a0.apply(this,arguments);
+  const st=o.step, now=isoOf(Date.now());
+  if(a==='j2fall'){const m=member(d.m); if(m) m.willAt=now}
+  if(a==='wllast'||a==='wltrade'||a==='wlpick'){const m=member(d.m); if(!m) return;
+    if(a==='wllast'&&['none','kept','more','stopped','out','dunno'].includes(d.v)) m.lastFall=d.v;
+    if(a==='wltrade'&&wlLv(d.v)) m.trade=d.v;
+    if(a==='wlpick'&&wlLv(d.v)) m.willPick=d.v;
+    m.willAt=now; save(); render(); return}
+  if((st==='jlast'||st==='jtrade')&&(a==='next'||a==='back')){const {E,i}=wlIdx(st), f=st==='jlast'?'jli':'jti';
+    if(a==='next'&&i<E.length-1){o[f]=i+1; save(); render(); window.scrollTo(0,0); return}
+    if(a==='back'&&i>0){o[f]=i-1; save(); render(); window.scrollTo(0,0); return}}
+  if(a==='go'&&(d.k==='jlast'||d.k==='jtrade')){o.jli=0; o.jti=0}
+  if(st==='jfall'&&a==='next'){o.jli=0}
+  if(st==='jlast'&&a==='next'){o.jti=0}
+  return a0.apply(this,arguments)}}
+/* ---- L10 · Family › People: one card, "Ups and downs: what we can take, and what we would do" ---- */
+function wlCard(){
+  if(!state||!state.members.length) return '';
+  const W=willFam(), A=ableNow(), M=mixNow(), E=W.per; if(!A) return '';
+  const two=E.length>1, aim=(()=>{try{return needs().corpus}catch(e){return 0}})(), Rd=mixRetAt(null), R30=mixRetAt(30);
+  const nxM=(()=>{try{const t=Date.now(); return revOcc().find(o=>o.t>t&&o.d.k!=='diwali')||revNext()}catch(e){return null}})();
+  const need=Rd&&Rd.proj&&aim?`<div class="wl-c"><span class="l">Need</span><b>${Rd.proj>=aim&&(!R30||R30.proj>=aim)?'Low':Rd.proj>=aim?'Some':'High'}</b><span class="s">how much growth retirement needs</span><p>Retirement aim ${fmt(aim)}. Likely ${fmt(Rd.proj)} as things are${R30&&R30.proj?`, and about ${fmt(R30.proj)} at 30% in shares`:''}. ${R30&&R30.proj>=aim?'Every level reaches the aim, so this choice is about comfort, not whether retirement works.':Rd.proj>=aim?'A careful level costs part of the margin: see the figures beside each choice.':'Retirement needs growth: a careful level makes the gap bigger.'} Goal money follows each goal’s date and is not changed by this.</p></div>`:'';
+  const able=`<div class="wl-c"><span class="l">Able · from your figures</span><b>up to ${A.ceil}%</b><span class="s">of long-term money in shares, by your ages and dates</span><ul class="wl-ck">${A.checks.map(c=>`<li class="${c.ok?'ok':'no'}">${ic(c.ok?'okc':'alert')}<span>${c.t}</span></li>`).join('')}</ul></div>`;
+  const cell=(w,k)=>{const a=w.A.find(x=>x.k===k)||(k==='fall'?w.A.find(x=>x.k==='old'):null); if(a) return esc(wlWords(a.k,a.v)); if(k==='last'&&wlWords('last',w.m.lastFall)) return `${esc(wlWords('last',w.m.lastFall))}<small>answered, not counted</small>`; return '<span class="hint">not asked</span>'};
+  const willT=`<table class="wl-t"><thead><tr><th></th>${E.map(w=>`<th>${esc(w.m.name||'')}</th>`).join('')}</tr></thead><tbody><tr><td>In a ${assume('fall')}% fall</td>${E.map(w=>`<td>${cell(w,'fall')}</td>`).join('')}</tr><tr><td>Last fall, 2020</td>${E.map(w=>`<td>${cell(w,'last')}</td>`).join('')}</tr><tr><td>Per ₹10 L</td>${E.map(w=>`<td>${cell(w,'trade')}${w.pick?'<small>chose after a second look</small>':w.open?'<small>answers point two ways</small>':''}</td>`).join('')}</tr></tbody></table>`;
+  const wsub=!W.any?'answer the three questions to set it':W.open.length?`${listAnd(W.open.map(w=>esc(w.m.name)))}: answers point two ways`:two?(E.every(w=>w.level===W.level)?(E.length===2?'both of you, answers agree':'all of you agree'):`the most careful answer: ${listAnd(W.who.map(m=>esc(m.name)))}`):'from your answers';
+  const will=`<div class="wl-c"><span class="l">Willing · from your answers</span><b>${W.level?wlLv(W.level).t:'not asked yet'}</b><span class="s">${wsub}</span>${willT}</div>`;
+  const pc=M?mxPc(M.right):'', f=wlFallAt(), net=totals().net, R=mrRules(), sg=R&&R.signed.length&&!R.stale, keep=state.holdings.some(h=>h.monthly>0&&mixCounted(h))?'keep every SIP going':'leave long-term money alone and look at your goals first';
+  const res=M?`<div class="wl-res"><b>${pc}</b><p>Roots holds about ${pc} of long-term money in shares (now ${mxPc(M.now)}, ${fmt(M.eq)}). If shares fell ${assume('fall')}% today, ${two?'the family’s':'your'} ${fmt(R?R.fall.eq:0)} in shares would show about ${fmt(f)} less for a while: net worth ${fmt(net-f)} instead of ${fmt(net)}. ${sg?`Your signed money rules say you ${keep}.`:`Our money rules write down what you would do (${keep}); ${R&&R.stale?'they changed after signing: sign again':'they are not signed yet'}.`} <button class="lnk" data-act="mrGo">Our money rules, part 3 ›</button></p></div>`:`<div class="wl-res"><p>Add your investments, and Roots shows the share it holds and what a fall would show in rupees.</p></div>`;
+  const bad=A.checks.filter(c=>!c.ok).length, M2=mixMonth(), efL=M2.by.ef;
+  const note=bad?`<p class="hint wl-note">The “!” lines do not lower the mix. They mean a fall that came with a lost job or a hospital bill could force you to take money out of shares at a low price. Your plan already sends new money there first${efL&&efL.give?`: ${fmt(efL.give)} a month to emergency money, then cover`:''}. <a href="#" data-tab="needs" data-sub="plan">Your plan ›</a></p>`:'';
+  let fell=''; try{const F=typeof b3Seen==='function'?b3Seen():null; if(F&&(!W.asked||F.at>dayMs(W.asked))) fell=`<p class="callout wl-fell">${ic('alert')}<span>Shares fell since you last answered. What you did this time counts more than any guess: answer again.</span></p>`}catch(e){}
+  const ed=wlEdit?wlEditHtml(E):'';
+  const cant=fold('wlcant','What these questions cannot tell','','',`<ul class="obs"><li>How anyone will feel in a fall they have not lived through. What you did last time counts for more than what you expect to do.</li><li>Falls have been deeper than ${assume('fall')}%: in 2008 shares fell by more than half.</li><li>How safe your job is, beyond the kind of work you typed.</li><li>This sets Roots’ rule-of-thumb mix and nothing else. It is not advice made for you; a SEBI-registered investment adviser does a fuller check.</li></ul>`,{icon:'bulb'});
+  return `<div class="card wl-card" id="wlCard"><div class="wl-hd"><div><h2>Ups and downs: what we can take, and what we would do</h2><span class="hint">${W.asked?`asked ${dateTxt(dayMs(W.asked))}${nxM?` · again at the ${dateTxt(nxM.t)} review`:''}`:'not asked yet: the answers live here, and setup asks them too'}</span></div><span class="sp"></span><button class="btn sm noprint" data-act="wlEdit">${wlEdit?'Close':W.any?'Change the answers':'Answer the questions'}</button></div>
+    <p class="sub">Two different things. What your figures can take decides how much a fall could hurt. What you would do decides whether you would stay with it. Roots uses the lower of the two.</p>${fell}${ed}
+    <div class="wl-cols">${need}${able}${will}</div>${res}${note}${foldList([cant])}</div>`;
+}
+function wlEditHtml(E){
+  const sel=(m,k,opts)=>`<select data-wl="${esc(m.id)}:${k}" aria-label="${esc(m.name)}: ${k}"><option value="">Not answered</option>${opts.map(([v,t])=>`<option value="${v}"${(k==='fall'?m.fall:k==='last'?m.lastFall:k==='trade'?m.trade:m.willPick)===v?' selected':''}>${t}</option>`).join('')}</select>`;
+  return `<div class="wl-ed noprint">${E.map(w=>{const m=w.m; return `<div class="wl-er"><b>${esc(m.name)}</b>
+    <label>If shares fell ${assume('fall')}%${sel(m,'fall',Object.keys(J2_FALL).map(v=>[v,J2_FALL[v][0]]))}</label>
+    <label>In the last big fall${sel(m,'last',[['none','Was not investing in shares then'],['kept','Kept SIPs going'],['more','Put more in'],['stopped','Stopped SIPs for a while'],['out','Took money out'],['dunno','Doesn’t remember']])}</label>
+    <label>Per ₹10 L for 10 years${sel(m,'trade',[['30','Steadier: 30% in shares'],['50','In between: 50%'],['dates','As the dates allow']])}</label>
+    ${w.levels.length>1?`<label>When answers differ, use${sel(m,'pick',w.levels.map(l=>[l,wlLv(l).s]))}</label>`:''}</div>`}).join('')}<p class="hint">Any answer can only make the mix safer than the dates allow, never riskier. The most careful earner’s answer holds the family’s mix.</p></div>`;
+}
+/* Family › People: the card goes under the people and "From the books"; Fund health and Holdings get their folds */
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{
+  if(!state||locked) return v; const m=$('#main'); if(!m) return v;
+  if(tab==='guide'&&sub.guide==='people'&&state.members.length&&!m.querySelector('#wlCard')){const at=m.querySelector(':scope>.fbk-one')||m.querySelector(':scope>.fam-city'); const h=wlCard(); if(h){if(at) at.insertAdjacentHTML('afterend',h); else m.insertAdjacentHTML('beforeend',h)}}
+  if(tab==='data'&&sub.data==='assets'&&!scope&&!m.querySelector('[data-acc$=":mxfit"]')){const y=m.querySelector('details.fold[data-acc$=":rtys"]'); const h=mxFitFold(); if(h){if(y) y.insertAdjacentHTML('afterend',h); else{const fb=m.querySelector(':scope>.fbk-one'); if(fb) fb.insertAdjacentHTML('beforebegin',foldList([h]))}}}
+  if(tab==='data'&&(sub.data==='funds'||sub.data==='mix')) mxNoSell(m);
+  if(tab==='data'&&sub.data==='assets'&&!m.querySelector('.p3mx-fitm')) mxFitMarks(m);
+  if(tab==='data'&&sub.data==='funds'&&!m.querySelector('[data-acc$=":mxspread"]')){const h=mxSpreadFold(); if(h){const fb=m.querySelector(':scope>.fbk-one'); if(fb) fb.insertAdjacentHTML('beforebegin',foldList([h])); else m.insertAdjacentHTML('beforeend',foldList([h]))}}
+  if(typeof foldBarSync==='function') foldBarSync();
+  }catch(e){console.error(e)} return v}}
+/* ---- events ---- */
+function mrOpenFold(k,id){
+  tab='needs'; sub.needs='plan'; ypMode='rules'; mrEdit=false;
+  if(k==='mrexit'&&id){const P=mxPol(); P.exit=Object.assign({},P.exit&&P.exit.h===id?P.exit:{},{h:id}); save()}
+  const f=foldId(k); openAcc.delete('x:'+f); openAcc.add(f); render();
+  setTimeout(()=>{const d=document.querySelector(`details.fold[data-acc="${f}"]`); if(d){d.open=true; d.scrollIntoView({block:'start'})}},60);
+}
+function mrOpenExit(id){mrOpenFold('mrexit',id)} /* for other pages (Fund health cost card, steps): open the one exit worksheet */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act]'); if(!b||!state||locked) return; const a=b.dataset.act;
+  if(!['ypMode','mrEdit','mrEditX','mrEditSave','mrPrint','mrSigned','mrOpen','mrExitGo','mrGo','wlGo','wlEdit','mxMove','mxUnkeep'].includes(a)) return; e.preventDefault(); e.stopPropagation();
+  if(a==='ypMode'){ypMode=b.dataset.k==='rules'?'rules':'goes'; mrEdit=false; render(); return}
+  if(a==='mrEdit'){mrEdit=true; render(); return}
+  if(a==='mrEditX'){mrEdit=false; render(); return}
+  if(a==='mrEditSave'){const w=parseInt(($('[data-mre="wait"]')||{}).value,10), bd=parseInt(($('[data-mre="band"]')||{}).value,10);
+    if(!(w>=1&&w<=90)) return toast('Type a wait from 1 to 90 days.'); if(!(bd>=2&&bd<=10)) return toast('Type a band from 2 to 10 points.');
+    const P=mxPol(), was=JSON.stringify(P); if(+P.fall.wait!==w||mxBandPts()!==bd){P.fall.wait=w; P.band=bd; P.changed=Date.now(); P.made=P.made||Date.now(); save(); mrEdit=false; render(); toast('Rule changed. Print it and sign again.',()=>{state.policy=JSON.parse(was); save(); render()})} else {mrEdit=false; render()} return}
+  if(a==='mrPrint'){const P=mxPol(); P.made=P.made||Date.now(); P.printed=Date.now(); save(); render(); setTimeout(()=>window.print(),80); return}
+  if(a==='mrSigned'){const P=mxPol(), R=mrRules(), at=isoOf(Date.now()), was=JSON.stringify(P);
+    P.signed=(R.adults.length?R.adults:[{id:'self'}]).map(m=>({who:m.id,at})); P.changed=0;
+    const F=R.fall; P.fall.rules=[wlRuleLine(),F.sip?`We keep every SIP going: ${fmt(F.sip)} a month.`:'',F.ef&&F.ef.money>0&&F.ef.eq<1?`Emergency money (${fmt(F.ef.money)}) has no shares in it; we leave it alone.`:'','We look at our goals first, not the news.'].filter(Boolean);
+    P.fall.wait=R.wait; save(); render(); toast('Signed date saved on this Mac.',()=>{state.policy=JSON.parse(was); save(); render()}); return}
+  if(a==='mrOpen'){const k=b.dataset.k; if(k==='mrexit'||k==='mridx') mrOpenFold(k); return}
+  if(a==='mrExitGo'){mrOpenExit(b.dataset.h); return}
+  if(a==='mrGo'){tab='needs'; sub.needs='plan'; ypMode='rules'; render(); window.scrollTo(0,0); return}
+  if(a==='wlGo'){tab='guide'; sub.guide='people'; wlEdit=true; render(); setTimeout(()=>{const c=document.getElementById('wlCard'); if(c) c.scrollIntoView({block:'start'})},60); return}
+  if(a==='wlEdit'){wlEdit=!wlEdit; render(); if(wlEdit) setTimeout(()=>{const c=document.getElementById('wlCard'); if(c) c.scrollIntoView({block:'nearest'})},60); return}
+  if(a==='mxMove'){tab='data'; sub.data='mix'; const f=foldId('mxtax'); openAcc.add(f); render(); setTimeout(()=>{const d=document.querySelector(`details.fold[data-acc="${f}"]`); if(d){d.open=true; d.scrollIntoView({block:'start'})}},60); return}
+  if(a==='mxUnkeep'){const g=state.goals.find(x=>x.id===b.dataset.g), h=state.holdings.find(x=>x.id===b.dataset.h); if(!g||!h) return; const was={pot:g.pot?JSON.parse(JSON.stringify(g.pot)):undefined,goal:h.goal,goalAmt:h.goalAmt};
+    if(g.pot&&Array.isArray(g.pot.from)) g.pot.from=g.pot.from.filter(x=>x.h!==h.id); if(h.goal===g.id){delete h.goal; delete h.goalAmt}
+    save(); render(); toast(`${h.name||'It'} is no longer kept for ${g.name||'the goal'}.`,()=>{if(was.pot!==undefined) g.pot=was.pot; if(was.goal!==undefined){h.goal=was.goal; if(was.goalAmt!==undefined) h.goalAmt=was.goalAmt} save(); render()}); return}
+},true);
+document.addEventListener('change',e=>{const el=e.target; if(!el||!el.dataset||!state||locked) return;
+  if(el.dataset.mrx){const P=mxPol(), k=el.dataset.mrx, H=state.holdings.find(h=>h.id===(P.exit&&P.exit.h))||null; if(!P.exit||typeof P.exit!=='object') P.exit={};
+    if(k==='h'){P.exit={h:el.value}; save(); render(); return}
+    if(!P.exit.h){const f=state.holdings.filter(h=>MF_CLS.has(h.cls)&&h.value>0), d=f.find(x=>mfPlan(x)[0]==='regular')||f[0]; if(d) P.exit.h=d.id}
+    if(k==='to') P.exit.to=String(el.value).slice(0,60); else {const v=parseFloat(String(el.value).replace('%','')); if(el.value===''){delete P.exit[k]} else if(!(v>=0&&v<=10)){toast('Type a figure from 0 to 10%.'); el.value=P.exit[k]??''; return} else P.exit[k]=Math.round(v*100)/100}
+    save(); render(); return}
+  if(el.dataset.mri){const [i,k]=el.dataset.mri.split(':'), P=mxPol(); if(!Array.isArray(P.idx)) P.idx=[{},{},{}]; while(P.idx.length<3) P.idx.push({}); const x=P.idx[+i]||(P.idx[+i]={});
+    if(el.type==='checkbox') x[k]=!!el.checked; else x[k]=String(el.value).slice(0,k==='name'?60:12); save(); return}
+  if(el.dataset.wl){const [id,k]=el.dataset.wl.split(':'), m=member(id); if(!m) return; const v=el.value;
+    if(k==='fall'){if(J2_FALL[v]){m.fall=v; m.risk=J2_FALL[v][2]} else {delete m.fall; if(m.risk==='conservative') m.risk='moderate'}}
+    if(k==='last'){if(v) m.lastFall=v; else delete m.lastFall}
+    if(k==='trade'){if(v) m.trade=v; else delete m.trade}
+    if(k==='pick'){if(v) m.willPick=v; else delete m.willPick}
+    m.willAt=isoOf(Date.now()); save(); render(); return}
+});
+/* p3-mix js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
