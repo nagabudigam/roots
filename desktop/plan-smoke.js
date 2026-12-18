@@ -600,7 +600,7 @@ app.whenReady().then(async () => {
   /* ---- p3-mix (Wave 3, A1-A, A2-A, A3-A, L10-A): Our mix bands and this month's money, does each holding fit its goal, spread,
      Our money rules with the exit worksheet and index-fund tests, Able and Willing. Made-up families: desktop/fixtures/mix-madeup.js ---- */
   { const FX = require('./fixtures/mix-madeup.js');
-    const BAD = `const junk=t=>/NaN|undefined|Infinity|\\[object/.test(t), words=t=>/\\b(buy|sell|best|recommended)\\b/i.test(t);`;
+    const BAD = `const junk=t=>/NaN|undefined|Infinity|\\[object/.test(t), words=t=>/\\b(buy|sell|selling|sold|best|recommended)\\b/i.test(t);`;
     await check('p3-mix: mixBands() on the sample: five pots, ±5 bands, retirement 61–71% with 65% inside, nothing outside', `${S}
       const B=mixBands(), r=B.pots.find(x=>x.k==='ret'), ef=B.pots.find(x=>x.k==='ef'), pc=v=>Math.round(v*100);
       const ok=B.band===5&&B.pots.length===5&&pc(r.right)===66&&pc(r.lo)===61&&pc(r.hi)===71&&pc(r.now)===65&&r.w==='in'&&ef.w==='in'&&pc(ef.hi)===5&&B.out.length===0&&B.pots.filter(x=>x.w==='none').length===3;
@@ -609,10 +609,23 @@ app.whenReady().then(async () => {
       const M=mixMonth(), Y=ypLines(), give=Y.L.filter(x=>x.k==='ef'||x.k==='goal').reduce((t,x)=>t+(x.give||0),0), car=state.goals.find(g=>g.name==='Car upgrade'), c=M.by['g:'+car.id];
       const ok=M.has&&Math.round(M.by.ef.safe)===35000&&Math.abs(M.safe+M.eq-M.total)<2&&Math.abs(M.total-give)<2&&c&&Math.round(c.give)===27826&&Math.round(c.eq)===5565&&Math.round(M.safe)===57261&&Math.round(M.eq)===29579;
       return JSON.stringify({ok,why:'safe '+fmt(M.safe)+', shares '+fmt(M.eq)+', of '+fmt(M.total)+' · '+mixMonthLine(mixBands()).slice(0,120)})`);
-    await check('p3-mix: mixMoveTax(): ₹1.25 L of gains free a year each, then about ₹3,472 per ₹1 L from the index fund (12.5% of the gain part)', `${S}
-      const T=mixMoveTax(), ix=T.rows.find(r=>r.h.name==='Index fund SIPs');
-      const ok=T.room===rule('ltcg.limit')&&T.rate===rule('ltcg.rate')&&!!ix&&Math.round(ix.per1L)===3472&&Math.round(ix.gain)===5e5;
-      return JSON.stringify({ok,why:T.rows.map(r=>r.h.name+' '+fmt(r.per1L)+' per ₹1 L').join(', ')})`);
+    await check('p3-mix: mixMoveTax(): oldest units first, from the exit worksheet’s split: the index fund’s long-term units carry 37p of gain per ₹1, so about ₹4,630 per ₹1 L and ₹3.37 L moves inside the ₹1.25 L room', `${S}
+      const T=mixMoveTax(), ix=T.rows.find(r=>r.h.name==='Index fund SIPs'), E=mrExit(ix.h), fr=T.free.find(f=>f.h===ix.h);
+      const ok=T.room===rule('ltcg.limit')&&T.rate===rule('ltcg.rate')&&Math.round(ix.gain)===5e5&&Math.abs(ix.frac-E.ltG/E.ltW)<1e-9&&Math.round(ix.per1L)===4630&&fr&&Math.abs(fr.amt*ix.frac-T.room)<2&&fr.amt<=E.ltW;
+      return JSON.stringify({ok,why:T.rows.map(r=>r.h.name+' '+fmt(r.per1L)+' per ₹1 L').join(', ')+'; free '+(fr&&fmt(fr.amt))})`);
+    await check('p3-mix: one fall figure everywhere: wlFallAt() is 30% of today’s shares (Our money rules part 3, the bullet under it, the Family card) on the sample and two made-up families', `${BAD}
+      const out=[]; for(const f of [()=>{state=sample()},()=>{${FX.single}},()=>{${FX.retired}}]){f(); const R=mrRules(), w=wlFallAt(), line=wlRuleLine();
+        tab='guide'; sub.guide='people'; render(); const c=(document.getElementById('wlCard')||{}).innerText||'';
+        out.push({ok:w===R.fall.loss&&Math.abs(w-R.fall.eq*.3)<1&&c.includes(fmt(w))&&(!line||line.includes(fmt(w))),w:fmt(w),eq:fmt(R.fall.eq)})}
+      return JSON.stringify({ok:out.every(o=>o.ok),why:out.map(o=>o.w+' of '+o.eq+(o.ok?'':' MISMATCH')).join(', ')})`);
+    await check('p3-mix: the exit worksheet’s 12-month column counts the units that turn long-term: sample index fund, long-term tax on all ₹5 L of gain', `${S}
+      const h=state.holdings.find(x=>x.name==='Index fund SIPs'), E=mrExit(h,{}), want=Math.max(0,E.ltG+E.stG-E.room)*E.lr/100;
+      const ok=Math.abs(E.lt12Tax-want)<1&&E.lt12Tax>E.ltTax&&Math.abs(E.wait12-E.lt12Tax)<1&&E.whose==='your';
+      return JSON.stringify({ok,why:'now '+fmt(E.ltTax)+', in 12 months '+fmt(E.lt12Tax)+' ('+E.whose+')'})`);
+    await check('p3-mix: mixMoveStep(): a pot new money cannot fix gets a move step with the tax as a fact (single family’s car: ₹2.4 L of a mid-cap fund); nothing on the sample; the This month line names pots outside their band even with no free money', `${S}
+      const B0=mixBands(), none=B0.pots.every(x=>mixMoveStep(x)===null); ${FX.single}; const B=mixBands(), car=B.pots.find(x=>x.k==='goal'&&x.name==='Car upgrade'), S2=mixMoveStep(car), line=mixMonthLine(B);
+      const ok=none&&car.w==='above'&&S2&&!S2.fix&&S2.dir==='out'&&Math.abs(S2.amt-(car.p.eq-car.p.rightAmt))<1&&S2.tax>=0&&/to safe money/.test(mxNextTxt(car))&&/outside their band/.test(line)&&line.includes('Car upgrade 2030')&&B.month.total===0;
+      return JSON.stringify({ok,why:'car move '+fmt(S2&&S2.amt)+', tax '+fmt(S2&&S2.tax)+' · '+line.slice(0,140)})`);
     await check('p3-mix: mixFit(): the sample keeps nothing for a goal (all fit); a made-up family with a mid-cap fund for a car in 4 years and an FD for education in 13 years gets two misfits', `${S}
       const F0=mixFit(); ${FX.single}; const F=mixFit(), bad=F.bad, mid=bad.find(r=>/Mid cap/.test(r.h.name)), fd=bad.find(r=>r.h.name==='Fixed deposits');
       const ok=F0.bad.length===0&&F0.kept.length===0&&F.kept.length===2&&bad.length===2&&mid&&/Too risky for 4 years/.test(mid.fit.t)&&mid.move&&fd&&fd.fit.t==='Safe, but slow'&&/13 years/.test(fd.why);
@@ -666,13 +679,13 @@ app.whenReady().then(async () => {
       const s1=state.onboard.step; clk('[data-ob=wltrade][data-v="50"]'); await W(30); clk('[data-ob=next]'); await W(40); clk('[data-ob=wltrade][data-v=dates]'); await W(30); clk('[data-ob=next]'); await W(60);
       const ok=you.lastFall==='kept'&&sp.lastFall==='out'&&s1==='jtrade'&&you.trade==='50'&&sp.trade==='dates'&&state.onboard.step==='box'&&willFam().cap===30;
       return JSON.stringify({ok,why:[you.lastFall,sp.lastFall,s1,you.trade,sp.trade,state.onboard.step,willFam().cap].join('/')})`);
-    await check('p3-mix: three families (sample, a made-up single earner, a made-up retired couple) and an empty one: every p3-mix screen renders with no NaN or stray words, and the figures never throw', `${BAD}
-      const fams=[()=>{state=sample()},()=>{${FX.single}},()=>{${FX.retired}},()=>{${FX.empty}}], out=[];
+    await check('p3-mix: four families (sample, a made-up single earner, a made-up retired couple, a made-up big family with long names) and an empty one: every p3-mix screen renders with no NaN or stray words, and the figures never throw', `${BAD}
+      const fams=[()=>{state=sample()},()=>{${FX.single}},()=>{${FX.retired}},()=>{${FX.big}},()=>{${FX.empty}}], out=[];
       for(const f of fams){f(); const r=[mixBands(),mixMonth(),mixMoveTax(),mixFit(),mixSpread(),willFam(),ableNow(),mrRules()];
         let t=''; for(const [tb,sb,m] of [['data','mix',''],['data','assets','mxfit'],['data','funds','mxspread'],['needs','plan','rules'],['guide','people','']]){
           tab=tb; sub[tb]=sb; ypMode=m==='rules'?'rules':'goes'; if(m&&m!=='rules') openAcc.add(foldId(m)); render(); t+=[...document.querySelectorAll('.p3mx-held,.p3mx-month,.p3mx-t,.p3mx-fit,.p3mx-sps,.p3mx-tx,.mr,#wlCard')].map(e=>e.innerText).join(' ')+' '}
         ypMode='goes'; out.push({bad:junk(t),w:words(t),n:r.filter(x=>x==null).length})}
-      const ok=out.every(o=>!o.bad&&!o.w)&&out.slice(0,3).every(o=>o.n===0);
+      const ok=out.every(o=>!o.bad&&!o.w)&&out.slice(0,4).every(o=>o.n===0);
       return JSON.stringify({ok,why:out.map(o=>(o.bad?'junk':'clean')+(o.w?'+words':'')+' '+o.n+' null').join(', ')})`);
   }
   /* ---- p3-mix end ---- */

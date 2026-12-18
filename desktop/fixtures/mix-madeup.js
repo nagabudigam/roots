@@ -2,6 +2,7 @@
    single: one earner with pay that varies, long names, a Regular plan, a mid-cap fund kept for a car 4 years away and an FD kept
            for education 13 years away (two misfits), three companies' shares, answers that point two ways.
    retired: a retired couple with big figures (about ₹4.6 Cr), one careful answer ("move it somewhere safe"), no EMIs.
+   big: big figures and long names (the sample × 30, five people, a small-cap fund kept for the car, a long goal name).
    empty: a family of one with nothing added yet.
    Used by plan-smoke.js and the screenshot steps (each string runs in the page). */
 const single = `(()=>{const s=sample(); s.sample=false;
@@ -31,5 +32,16 @@ const retired = `(()=>{const s=defaults(); s.sample=false; s.city='metro'; const
   s.policies=[{id:uid(),owner:'',type:'health',name:'Senior health policy',cover:15*LAKH,premium:95000}];
   s.goals=[{id:uid(),owner:'',kind:'education',name:'Grandchild’s school fund',today:10*LAKH,year:YEAR+8,infl:10}];
   state=hydrate(JSON.parse(JSON.stringify(s)));})()`;
+const big = `(()=>{const s=sample(); s.sample=false;
+  const N=['Sri Venkata Satya Suryanarayana Murthy Chakravarthula','Lakshmi Naga Venkata Prasanna Kumari Chakravarthula','Aditya Vikramaditya Chakravarthula','Mother'];
+  s.members.forEach((m,i)=>{m.name=N[i]||m.name; if(m.income) m.income*=6; m.fall=i===0?'stay':i===1?'pause':undefined; if(i===0){m.lastFall='more';m.trade='dates';m.willAt='2026-11-02'} if(i===1){m.lastFall='kept';m.trade='dates';m.willAt='2026-11-02'}});
+  const c2=uid(), f2=uid(); s.members.push({id:c2,name:'Bhuvaneshwari Sowmya Chakravarthula',rel:'child',birth:YEAR-15,retire:60,income:0},{id:f2,name:'Raghavendra Rao Chakravarthula Senior',rel:'parent',birth:YEAR-70,retire:60,income:0});
+  for(const h of s.holdings){h.value*=30; if(h.invested) h.invested*=30; if(h.monthly) h.monthly*=5}
+  s.holdings.push({id:uid(),owner:s.members[0].id,cls:'eqmf',name:'Small cap opportunities fund with a very long scheme name - Regular Plan - Growth',value:1.4*CR,invested:80*LAKH,monthly:100000,fundKind:'Small cap',fundPlan:'regular',inst:'Fund house E',since:'2021-03-01',stepup:null,ret:null,asOf:Date.now()-4*864e5});
+  for(const e of s.expenses) e.amount*=4; s.loans[0].balance*=5; s.loans[0].emi*=5;
+  for(const g of s.goals) g.today*=8;
+  s.goals.push({id:uid(),owner:c2,kind:'education',name:'Postgraduate studies abroad for Bhuvaneshwari at a university in another country',today:1.2*CR,year:YEAR+6,infl:10});
+  s.goals[0].pot={from:[{h:s.holdings.at(-1).id,amt:1*CR}],pri:'want'};
+  state=hydrate(JSON.parse(JSON.stringify(s)));})()`;
 const empty = `(()=>{const s=defaults(); s.sample=false; s.members=[{id:uid(),name:'You',rel:'self',birth:YEAR-30,retire:60,income:0}]; state=hydrate(JSON.parse(JSON.stringify(s)));})()`;
-module.exports = { single, retired, empty };
+module.exports = { single, retired, empty, big };
