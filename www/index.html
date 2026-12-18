@@ -5598,7 +5598,14 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 .ho-paper .ho-mos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .ho-paper .ho-mo h4{margin:0 0 4px;font-size:14px}
 .ho-paper .ho-cls{columns:2 300px;column-gap:20px}.ho-paper .ho-cl{break-inside:avoid;margin:0 0 12px}.ho-paper .ho-cl p{margin:2px 0}.ho-paper .ho-cl p span{color:var(--text2)}
-@media (max-width:820px){.ho-paper .ho-t thead{display:none}.ho-paper .ho-t tr{display:block;border-bottom:1px solid var(--grid);padding:6px 0}.ho-paper .ho-t td{display:block;border:0;padding:2px 0}.ho-paper .ho-t td:empty{display:none}.ho-paper .ho-page{padding:16px}}
+@media (max-width:820px){.ho-paper .ho-t thead{display:none}.ho-paper .ho-t tr{display:block;border-bottom:1px solid var(--grid);padding:6px 0}.ho-paper .ho-t td{display:block;border:0;padding:2px 0}.ho-paper .ho-t td:empty,.ho-paper .ho-t td.nil{display:none}.ho-paper .ho-page{padding:16px}
+  .ho-paper .ho-t td[data-l]::before{content:attr(data-l) ": ";color:var(--text2);font-size:12px}}
+.ho-paper .ho-mo tr.tot td{border-bottom:0;border-top:1px solid var(--axis)}
+/* the copy dialog scrolls: keep the scroll bar off the fields and buttons, and keep text from sliding under the close button */
+.ho-dlg>form.ho-f{padding-right:14px;margin-right:-12px}
+.ho-dlg .ov-x{background:linear-gradient(color-mix(in srgb,var(--text) 8%,transparent),color-mix(in srgb,var(--text) 8%,transparent)),var(--surface);box-shadow:0 0 0 6px var(--surface)}
+/* Settings › Backup & sharing: the read-only copy on its own row */
+.ho-ro{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--grid)}.ho-ro .btn .ic{width:15px;height:15px}.ho-ro .hint{font-size:13px}
 /* p3-handoffs css end */
 </style>
 </head>
@@ -17425,6 +17432,24 @@ function hoWho(id){const m=member(id); return m?esc(m.name):'Shared'}
 /* a typed account, folio or policy number: show only the last four digits of any long number ("ending 4321") */
 function hoMask(s){s=String(s||'').trim(); if(!s) return ''; return s.replace(/\d[\d\s-]{4,}\d/g,m=>{const d=m.replace(/\D/g,''); return d.length>4?'ending '+d.slice(-4):m}).replace(/\bending ending\b/gi,'ending')}
 function hoPoss(m){return m?(ckYou(m.name)?'your':esc(m.name)+'’s'):'the'}
+/* a brief is written by the family as "we": the placeholder name "You" reads "me" / "my" there */
+function hoWhoB(id){const m=member(id); return m?(ckYou(m.name)?'me':esc(m.name)):'Shared'}
+function hoPossB(m){return m?(ckYou(m.name)?'my':esc(m.name)+'’s'):'the'}
+/* join labels in a sentence: later ones start lower case (when they are Roots' own kind names), and a label that already
+   holds "and" is kept apart with semicolons ("bank savings and cash; money lent to others") */
+function hoJoin(a,low){a=a.map((s,i)=>low&&i?String(s).replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()):String(s)); return a.some(s=>/ and /.test(hoPlain(s)))?a.join('; '):listAnd(a)}
+/* who earns: adults with take-home pay still working */
+function hoEarners(){return state.members.filter(m=>working(m))}
+/* the password for a locked copy: a file that travels can be guessed at offline for as long as anyone likes, so words from
+   Roots' own 256-word list count 8 bits each and need six or more (48 bits; ~600 years at 600,000 PBKDF2 rounds on one GPU).
+   Anything else uses the app's usual score. Returns 0-4 like passScore. */
+const HO_WORDS=6;
+function hoPwScore(p){
+  const w=String(p||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if(w.length>=2&&w.every(x=>RWORDS.includes(x))) return w.length>=HO_WORDS+1?4:w.length>=HO_WORDS?3:2;
+  return passScore(p);
+}
+function hoMeter(p){const n=hoPwScore(p), w=String(p||'').trim().split(/\s+/).filter(Boolean); return `<div class="su-meter s${n}"><i></i><i></i><i></i><i></i></div><span class="su-mt">${!p?'Use six or more words':n<3&&w.length>=2&&w.length<HO_WORDS?`Add more words: ${HO_WORDS} or more`:SCORE_T[n]}</span>`}
 const HO_NEVER='passwords, PINs, OTPs, where the passwords are kept, and your own notes';
 
 /* ================= H1-A: briefs for the professional you need ================= */
@@ -17455,8 +17480,8 @@ function hoQDefault(who){
   if(who==='planner'){let P=null; try{P=ypLines()}catch(e){} const gl=P?P.L.filter(x=>x.k==='goal'):[];
     if(gl.length) Q.push(`Which kinds of scheme suit the money for ${listAnd(gl.slice(0,2).map(x=>hoPlain(x.t).toLowerCase()))}?`);
     Q.push('Are any of our funds on a Regular plan, and what would moving to Direct cost us?','Do our SIPs hold the same companies?')}
-  else if(who==='ca'){Q.push('Old or new regime, for each of us?'); if((state.incomes||[]).some(x=>x.type==='lent')) Q.push('How do we show the interest from money we lent?'); Q.push('Is any advance tax due by 15 March?')}
-  else{Q.push(`A Will for each of us${kids.length?`, naming one guardian for ${listAnd(kids.map(k=>k.name))} in both`:''}.`); for(const m of dep.slice(0,2)) Q.push(`Is anything needed in writing for ${m.name}’s care?`); Q.push('Do the nominees below match what the Wills will say?')}
+  else if(who==='ca'){const E=hoEarners(); Q.push(E.length>1?'Old or new regime, for each of us?':E.length?`Old or new regime for ${E[0].name}?`:'Do we need to file a return, and under which regime?'); if((state.incomes||[]).some(x=>x.type==='lent')) Q.push('How do we show the interest from money we lent?'); Q.push('Is any advance tax due by 15 March?')}
+  else{Q.push(`A Will for each of us${kids.length?`, naming one guardian for ${listAnd(kids.map(k=>k.name))} in both`:''}.`); for(const m of dep.slice(0,2)) Q.push(`Is anything needed in writing for ${m.name}’s care?`); Q.push('Do the nominees we have written match what the Wills will say?')}
   return Q.join('\n');
 }
 function hoQ(who){const q=state.hoQ&&typeof state.hoQ==='object'?state.hoQ[who]:null; return typeof q==='string'?q:hoQDefault(who)}
@@ -17474,8 +17499,11 @@ function hoBrief(who,ticks){
   if(who==='planner'){
     let P=null; try{P=ypLines()}catch(e){} const lines=P?P.L.filter(x=>x.k!=='life'):[], inv=lines.reduce((s,x)=>s+x.give,0), life=P?P.L.find(x=>x.k==='life'):null;
     if(on('about')) parts.push({h:'About us',html:about()});
-    if(on('plan')) parts.push({h:`What each rupee is for (Your plan, ${made})`,html:lines.length?tbl(['Job','#Each month','Until','Kind Roots works from'],lines.map(x=>[`${x.t}${x.give<x.need?` <span class="s">${fmt(x.need-x.give)} a month short</span>`:''}`,fmt(x.give),esc(String(hoPlain(x.d)).split(' · ')[0]),esc(x.keep)]))
-      +`<p><b>To place each month: ${fmt(inv)}</b>${life&&life.give>0?`, plus about ${fmt(life.give)} for a term plan`:''}.</p>`:'<p>Nothing needs a monthly amount in our plan yet.</p>'});
+    /* "Until": how long each line runs (the emergency fund: for N months; a goal: its year; retirement: the first of us to stop work) */
+    const retY=Math.min(...A.filter(m=>m.birth>0).map(m=>m.birth+(m.retire||60))), until=x=>{const seg=String(hoPlain(x.d)).split(' · ');
+      return x.k==='ef'?(seg.find(s=>/^for \d/.test(s))||'until it is full'):x.k==='goal'?seg[0]:x.k==='ret'&&isFinite(retY)?`until ${retY}`:''};
+    if(on('plan')) parts.push({h:`What each rupee is for (Your plan, ${made})`,html:lines.length?tbl(['Job','#Each month','Until','Kind Roots works from'],lines.map(x=>[`${x.t}${x.give<x.need?` <span class="s">${fmt(x.need-x.give)} a month short</span>`:''}`,fmt(x.give),esc(until(x))||'—',esc(x.keep)]))
+      +(inv>0?`<p><b>To place each month: ${fmt(inv)}</b>${life&&life.give>0?`, plus about ${fmt(life.give)} for a term plan`:''}.</p>`:`<p><b>Nothing is free to place each month yet</b>: after spending, EMIs, premiums and what we already invest, our pay is used up. The amounts above are what each job needs.</p>`):'<p>Nothing needs a monthly amount in our plan yet.</p>'});
     if(on('hold')){const K=Object.keys(CLASSES).map(k=>{const a=H.filter(h=>h.cls===k); return {k,a,v:a.reduce((s,h)=>s+h.value,0),m:a.reduce((s,h)=>s+(h.monthly||0),0)}}).filter(r=>r.a.length).sort((a,b)=>b.v-a.v);
       let mx=null; try{mx=mixNow()}catch(e){}
       parts.push({h:'What we hold, by kind',html:tbl(['What','#Worth','#Each month'],K.map(r=>[on('names')?r.a.map(h=>esc(itemLabel('holdings',h))+num(h)).join('<br>'):esc(CLASSES[r.k].label)+(r.a.length>1?` (${r.a.length})`:''),fmt(r.v),r.m?fmt(r.m):'—']))
@@ -17491,31 +17519,36 @@ function hoBrief(who,ticks){
       for(const l of L){if(!(l.rate>0&&l.emi>0)) continue; let b=l.balance, int=0; for(let i=0;i<12&&b>0;i++){const x=b*l.rate/1200; int+=x; b-=Math.max(0,l.emi-x)}
         const sp=l.split&&Object.keys(l.split).filter(k=>member(k)), each=sp&&sp.length?sp.map(k=>`${esc(member(k).name)} ${fmt(int*l.split[k]/100)}`).join(', '):'';
         R.push(`${esc(itemLabel('loans',l))} ${fmt(l.balance)} at ${l.rate}%: interest about ${fmt(int)} in the next 12 months${each?` (${each})`:''}.`)}
-      for(const h of H.filter(h=>h.cls==='nps'&&h.monthly>0)) R.push(`NPS: ${fmt(h.monthly*12)} a year put in (${hoWho(h.owner)}).`);
+      for(const h of H.filter(h=>h.cls==='nps'&&h.monthly>0)) R.push(`NPS: ${fmt(h.monthly*12)} a year put in (${hoWhoB(h.owner)}).`);
       const med=state.policies.filter(p=>p.type==='health'&&p.premium>0), life=state.policies.filter(p=>p.type!=='health'&&p.premium>0);
       if(med.length) R.push(`Medical cover premium ${fmt(med.reduce((s,p)=>s+p.premium,0))} a year.`); if(life.length) R.push(`Life cover premium ${fmt(life.reduce((s,p)=>s+p.premium,0))} a year.`);
       parts.push({h:'What may lower tax',html:R.length?`<ul>${R.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p>Nothing written in Roots.</p>'})}
+    /* the tick "Account and folio numbers": the accounts the CA needs certificates for, last four digits only */
+    if(on('nums')){const X=[...H,...L,...state.policies].filter(x=>hasTxt(x,'ref')), lst=x=>state.loans.includes(x)?'loans':state.policies.includes(x)?'policies':'holdings';
+      parts.push({h:'Accounts and folios',html:X.length?tbl(['','Kept with','Number','Whose'],X.map(x=>[esc(itemLabel(lst(x),x)),hasTxt(x,'inst')?esc(x.inst):'—',esc(hoMask(x.ref)),x.owner&&member(x.owner)?hoWhoB(x.owner):'Shared'])):'<p>No account or folio numbers are written in Roots yet.</p>'})}
     parts.push({h:'Gains this year',html:'<p>Not in this brief: Roots does not work out this year’s gains yet. Please ask each fund house and broker for the capital gains statement.</p>'});
   }else{
     if(on('us')){const noW=A.filter(m=>ffWill(m).st!=='yes'); parts.push({h:'Us',html:`<p>${state.members.map(m=>`${esc(m.name)} ${age(m)}${m.rel==='parent'||m.rel==='other'?', lives on our income':''}`).join(' · ')}. ${noW.length?`No Will noted for ${noW.length===A.length&&A.length>1?'either of us':listAnd(noW.map(m=>esc(m.name)))}.`:'A Will is noted for each of us.'}</p>`})}
     if(on('own')){const rows=[], shared=H.filter(h=>h.split&&Object.keys(h.split).filter(k=>member(k)).length>1), sl=L.filter(l=>l.split&&Object.keys(l.split).filter(k=>member(k)).length>1);
       const share=x=>Object.entries(x.split).filter(([k])=>member(k)).map(([,v])=>v).join('/');
       for(const h of shared) rows.push([`${nm(h)}, owned ${share(h)}`,fmt(h.value)]);
-      for(const m of A){const a=H.filter(h=>h.owner===m.id&&!shared.includes(h)); if(a.length) rows.push([`In ${hoPoss(m)} name: ${listAnd([...new Set(a.map(h=>nm(h)+(h.mode==='joint'?' (joint)':'')))])}`,fmt(a.reduce((s,h)=>s+h.value,0))])}
-      const rest=H.filter(h=>!shared.includes(h)&&!A.some(m=>m.id===h.owner)); if(rest.length) rows.push([`Others: ${listAnd([...new Set(rest.map(nm))])}`,fmt(rest.reduce((s,h)=>s+h.value,0))]);
-      for(const l of L) rows.push([`${esc(itemLabel('loans',l))}${sl.includes(l)?`, owed ${share(l)}`:` (${hoWho(l.owner)})`}`,'−'+fmt(l.balance)]);
+      for(const m of A){const a=H.filter(h=>h.owner===m.id&&!shared.includes(h)); if(a.length) rows.push([`In ${hoPossB(m)} name: ${hoJoin([...new Set(a.map(h=>nm(h)+(h.mode==='joint'?' (joint)':'')))],!on('names'))}`,fmt(a.reduce((s,h)=>s+h.value,0))])}
+      const rest=H.filter(h=>!shared.includes(h)&&!A.some(m=>m.id===h.owner)); if(rest.length) rows.push([`Others: ${hoJoin([...new Set(rest.map(nm))],!on('names'))}`,fmt(rest.reduce((s,h)=>s+h.value,0))]);
+      for(const l of L) rows.push([`${esc(itemLabel('loans',l))}${sl.includes(l)?`, owed ${share(l)}`:` (${hoWhoB(l.owner)})`}`,'−'+fmt(l.balance)]);
       const t=totals(); rows.push(['<b>Net worth</b>',`<b>${fmt(t.net)}</b>`]);
       parts.push({h:'What we own and owe (rounded)',html:tbl(['','#Value'],rows)})}
     if(on('noms')){const lc=state.policies.filter(p=>p.type==='term'||p.type==='endow'), named=[...H.filter(h=>hasTxt(h,'nominee')).map(h=>nm(h)),...state.policies.filter(p=>hasTxt(p,'nominee')).map(p=>esc(itemLabel('policies',p)))], nomBy=[...new Set([...H,...state.policies].filter(x=>hasTxt(x,'nominee')).map(x=>esc(x.nominee)))];
-      parts.push({h:'Life cover and nominees',html:`<p>${lc.length?'Life cover: '+lc.map(p=>`${fmt(p.cover)} on ${hoWho(p.owner)}`).join(', ')+'.':'No life cover written in Roots.'} ${named.length?`Nominees written so far: ${listAnd(named)} name ${listAnd(nomBy)}; the rest are not filled in.`:'No nominees are written in Roots yet.'}</p>`})}
+      parts.push({h:'Life cover and nominees',html:`<p>${lc.length?'Life cover: '+lc.map(p=>`${fmt(p.cover)} on ${hoWhoB(p.owner)}`).join(', ')+'.':'No life cover written in Roots.'} ${named.length?`Nominees written so far: ${hoJoin(named,!on('names'))} name ${listAnd(nomBy)}; the rest are not filled in.`:'No nominees are written in Roots yet.'}</p>`})}
     if(on('papers')){const g=state.guide||{}; const r=[['The Will',A.map(m=>{const w=ffWill(m); return w.kept?`${esc(m.name)}: ${esc(w.kept)}`:''}).filter(Boolean).join('; ')],['PAN, Aadhaar, property papers',esc(g.docs||'')]].filter(x=>x[1]);
       parts.push({h:'Where the papers are',html:r.length?tbl(['',''],r):'<p>Not written in Roots yet.</p>'})}
   }
   if(on('q')){const q=hoQ(who).split('\n').map(s=>s.trim()).filter(Boolean).slice(0,12); if(q.length) parts.push({h:'Our questions',html:`<ol>${q.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`})}
-  const ask=who==='planner'?'What we would like from you: help choosing named schemes, Direct plan, for the monthly amounts below. We are looking for a SEBI-registered investment adviser who charges us a fee and earns nothing from any fund.'
-    :who==='ca'?`What we would like from you: our income tax return for ${esc(fy)}, and whether the old or new regime suits each of us.`
+  let inv0=0; if(who==='planner'){try{inv0=ypLines().L.filter(x=>x.k!=='life').reduce((s,x)=>s+x.give,0)}catch(e){}}
+  const E=hoEarners();
+  const ask=who==='planner'?`What we would like from you: help choosing named schemes, Direct plan, ${inv0>0?'for the monthly amounts below':'for what we already hold; nothing is free to place each month yet'}. We are looking for a SEBI-registered investment adviser who charges us a fee and earns nothing from any fund.`
+    :who==='ca'?`What we would like from you: our income tax return for ${esc(fy)}, and whether the old or new regime suits ${E.length>1?'each of us':E.length?esc(E[0].name):'us'}.`
     :`What we would like from you: ${A.length>1?'a Will for each of us':'a Will'}${kids.length?', naming one guardian for '+listAnd(kids.map(k=>esc(k.name))):''}.`;
-  const notIn=[who!=='planner'||!on('nums')?'account numbers':'', 'PAN', who==='planner'&&!on('more')?'insurance, loans, the Will':'', who==='lawyer'&&!on('papers')?'where papers are kept':''].filter(Boolean);
+  const notIn=[who==='lawyer'||!on('nums')?'account numbers':'', 'PAN', who==='planner'&&!on('more')?'our insurance':'', who==='planner'&&!on('more')?'our loans':'', who==='planner'?'our Wills':'', who==='lawyer'&&!on('papers')?'where papers are kept':''].filter(Boolean);
   const foot=`${who==='ca'?`Rules as of ${esc(fy)} · to check with a CA. `:''}Not included: ${listAnd(notIn)}. Never in any brief: ${HO_NEVER}. Roots names kinds of investment, never a fund.${who==='planner'?' Before we share more, we check the registration number of a SEBI-registered investment adviser on the SEBI website.':''}`;
   return {who,title:P0.h,made,ask,parts,foot};
 }
@@ -17528,7 +17561,7 @@ function hoBriefDoc(B){return `<!DOCTYPE html><html lang="en-IN"><head><meta cha
 function hoHelpCard(){
   if(!state||!state.members.length) return '';
   let P=null; try{P=ypLines()}catch(e){} const inv=P?P.L.filter(x=>x.k!=='life').reduce((s,x)=>s+x.give,0):0, E=hoEvents(), kids=hoKids(), A=hoAdults(), fy=typeof rlFY==='function'?rlFY():'';
-  const line={planner:`To choose named funds, Direct plan${inv>0?`, for the ${fmt(inv)} a month this plan gives a job`:''}.`,ca:`Tax return for ${esc(fy)}, gains this year, old or new regime${A.length>1?' for each of you':''}.`,lawyer:`A Will${A.length>1?' for each of you':''}${kids.length?`, and a guardian for ${listAnd(kids.map(k=>esc(k.name)))}`:''}.`};
+  const line={planner:`To choose named funds, Direct plan${inv>0?`, for the ${fmt(inv)} a month this plan gives a job`:''}.`,ca:`Tax return for ${esc(fy)}, gains this year, old or new regime${hoEarners().length>1?' for each of you':''}.`,lawyer:`A Will${A.length>1?' for each of you':''}${kids.length?`, and a guardian for ${listAnd(kids.map(k=>esc(k.name)))}`:''}.`};
   const row=k=>{const ev=E.filter(e=>e.who.includes(k)); return `<div class="ho-pro"><span class="ho-pi">${ic(HO_PRO[k].ic)}</span><div><b>${HO_PRO[k].t}</b>${HO_PRO[k].s?` <span class="hint">· ${HO_PRO[k].s}</span>`:''}<span class="l">${line[k]}</span>${ev.length?`<span class="ho-evs">${ev.map(e=>`<span class="ho-ev">${ic('alert')}${e.t}</span>`).join('')}</span>`:''}</div><button class="btn sm" data-ho="brief" data-k="${k}">Make a brief</button></div>`};
   return `<div class="card ho-help noprint" id="hoHelp"><h2>Get help from a professional</h2><p class="sub">Roots works out the figures; these people decide with you. A brief carries only what that person needs, so the paid hour goes on the decision.</p>${['planner','ca','lawyer'].map(row).join('')}
     <p class="hint ho-fine">Roots names no person or firm and earns nothing from any. Before you share more, check the registration number of a SEBI-registered investment adviser on the SEBI website.</p></div>`;
@@ -17586,64 +17619,85 @@ function hoRows(){
     R.push({list:'loans',x:l,id:l.id,what:esc(itemLabel('loans',l)),amt:-l.balance,kept:hasTxt(l,'inst')?esc(l.inst):'',num:hasTxt(l,'ref')?esc(hoMask(l.ref)):'',whose:l.split&&Object.keys(l.split).filter(k=>member(k)).length>1?'Owed '+Object.entries(l.split).filter(([k])=>member(k)).map(([k,v])=>`${hoWho(k)} ${v}%`).join(', '):hoWho(l.owner),noms:'—',papers:'',gaps:g,rank:4})}
   return R.sort((a,b)=>(a.rank-b.rank)||(Math.abs(b.amt)-Math.abs(a.amt)));
 }
-/* money for the first months if this person is not there: {can, stopped, unknown, claim:[{t,amt}], pay, must, diff, lifeOn} */
+/* money for the first months if this person is not there:
+   {can, stopped, unknown, claim:[{t,amt,acc}], claimSure, pay, keep:[{t,amt}], stop:[{t,amt,pension}], must, diff, lifeOn}
+   Coming in after: the others' take-home pay, and the other income (state.incomes) that does not stop. What stops: this person's
+   pay, and income in their name that ends with them (a pension, their business, a bonus). Rent, interest and dividends in their
+   name go on once the heirs claim the asset. A pension in their name stops; a smaller family pension may follow (not assumed). */
 function hoFirstMonths(id){
   const m=member(id); if(!m) return null; const liq=state.holdings.filter(h=>HO_ACCT.has(h.cls)&&h.value>0), sum=a=>a.reduce((s,h)=>s+h.value,0);
   const mine=liq.filter(h=>h.owner===id), can=liq.filter(h=>h.owner!==id||h.mode==='joint'), stopped=mine.filter(h=>h.mode==='sole'||h.mode==='jointall'), unknown=mine.filter(h=>!h.mode);
-  const claim=[...state.policies.filter(p=>p.owner===id&&p.type!=='health'&&p.cover>0).map(p=>({t:esc(itemLabel('policies',p)),amt:p.cover})),
+  const claim=[...state.policies.filter(p=>p.owner===id&&p.type!=='health'&&p.cover>0).sort((a,b)=>(a.type==='accident')-(b.type==='accident')||b.cover-a.cover).map(p=>({t:esc(itemLabel('policies',p)),amt:p.cover,acc:p.type==='accident'})),
     ...state.holdings.filter(h=>h.owner===id&&h.value>0&&!HO_ACCT.has(h.cls)&&!['realestate','gold','silver','lent'].includes(h.cls)).sort((a,b)=>b.value-a.value).map(h=>({t:esc(itemLabel('holdings',h)),amt:h.value}))];
-  const b=budget(), pay=state.members.filter(x=>x.id!==id&&working(x)).reduce((s,x)=>s+x.income,0)/12, must=b.ess+b.pay;
-  const lifeOn=state.policies.filter(p=>p.owner===id&&(p.type==='term'||p.type==='endow')).reduce((s,p)=>s+p.cover,0);
-  return {m,can:sum(can),canL:can,stopped:sum(stopped),stoppedL:stopped,unknown:sum(unknown),unknownL:unknown,claim,pay:Math.round(pay),must:Math.round(must),diff:Math.round(pay-must),lifeOn,earner:working(m)};
+  const b=budget(), must=b.ess+b.pay, ENDS=['pension','business','bonus'], lbl=x=>esc(x.name||INCOME_TYPES[x.type]||'Income');
+  const keep=[...state.members.filter(x=>x.id!==id&&working(x)).map(x=>({t:`${ckYou(x.name)?'Your':esc(x.name)+'’s'} pay`,amt:x.income/12})),
+    ...(state.incomes||[]).filter(x=>incMonthly(x)>0&&!(x.owner===id&&ENDS.includes(x.type))).map(x=>({t:lbl(x),amt:incMonthly(x)}))];
+  const stop=[...(working(m)?[{t:`${ckYou(m.name)?'Your':esc(m.name)+'’s'} pay`,amt:m.income/12}]:[]),
+    ...(state.incomes||[]).filter(x=>incMonthly(x)>0&&x.owner===id&&ENDS.includes(x.type)).map(x=>({t:lbl(x),amt:incMonthly(x),pension:x.type==='pension'}))];
+  const pay=keep.reduce((s,x)=>s+x.amt,0), lifeOn=state.policies.filter(p=>p.owner===id&&(p.type==='term'||p.type==='endow')).reduce((s,p)=>s+p.cover,0);
+  return {m,can:sum(can),canL:can,stopped:sum(stopped),stoppedL:stopped,unknown:sum(unknown),unknownL:unknown,claim,claimSure:claim.filter(c=>!c.acc).reduce((s,c)=>s+c.amt,0),
+    keep,stop,pay:Math.round(pay),must:Math.round(must),diff:Math.round(pay-must),lifeOn,earner:working(m)};
 }
 /* the pack: {at, next, rows, gaps, calls, steps, months} */
 function hoPack(){
   const P=state.hoPack&&typeof state.hoPack==='object'?state.hoPack:{}, at=+P.at>0?+P.at:null, next=at?at+182*864e5:null, rows=hoRows();
   const cs=(state.contacts||[]).filter(c=>hasTxt(c,'name')||hasTxt(c,'phone'));
-  const calls=[...state.policies.filter(p=>p.type!=='health'&&p.cover>0).map(p=>`${esc(itemLabel('policies',p))} claim: ${hasTxt(p,'contact')?esc(p.contact):hasTxt(p,'inst')?esc(p.inst)+'’s helpline':'<span class="ho-gap">the insurer is not written</span>'}${hasTxt(p,'ref')?', '+esc(hoMask(p.ref)):''}.`),
+  /* a rider is claimed with the plan it rides on (same insurer), and an accident cover pays only on an accidental death */
+  const base=p=>state.policies.find(q=>q!==p&&q.via!=='rider'&&q.owner===p.owner&&(q.type==='term'||q.type==='endow'));
+  const calls=[...state.policies.filter(p=>p.type!=='health'&&p.cover>0).map(p=>{const acc=p.type==='accident'?' Only if the death was an accident.':'';
+      if(p.via==='rider'){const q=base(p); return `${esc(itemLabel('policies',p))}: claim it with the ${q?esc(itemLabel('policies',q)).toLowerCase():'plan it rides on'}, from the same insurer.${acc}`}
+      return `${esc(itemLabel('policies',p))} claim: ${hasTxt(p,'contact')?esc(p.contact):hasTxt(p,'inst')?esc(p.inst)+'’s helpline':'<span class="ho-gap">the insurer is not written</span>'}${hasTxt(p,'ref')?', '+esc(hoMask(p.ref)):''}.${acc}`}),
     ...state.holdings.filter(h=>h.cls==='epf'&&h.value>0).map(h=>`${esc(itemLabel('holdings',h))}: HR at ${hoPoss(member(h.owner))} office${hasTxt(h,'ref')?', '+esc(hoMask(h.ref)):''}.`)];
   const emi=state.loans.filter(l=>l.balance>0&&l.emi>0), life=state.policies.filter(p=>p.type==='term'||p.type==='endow');
   const steps=['Get 10 to 15 copies of the death certificate from the municipality or panchayat office.','Do not use the other’s ATM card or UPI. Keep their phone and SIM working: bank messages still come to it.',
     `Call ${life.length?'the insurer of the '+listAnd(life.slice(0,2).map(p=>esc(itemLabel('policies',p)).toLowerCase())):'the insurer of any life cover'} and the office (last salary, PF, group cover).`,
     `Take the certificate to each bank.${emi.length?` Keep paying the ${listAnd(emi.map(l=>fmt(l.emi)))} EMI${emi.length>1?'s':''}; ask if the loan had its own cover.`:''}`,
-    'After 30 days, claim each item, one at a time (page 3).'];
+    'After 30 days, claim each item, one at a time.'];
   const months=hoAdults().map(m=>hoFirstMonths(m.id)).filter(Boolean);
   const gaps=rows.reduce((s,r)=>s+r.gaps.length,0)+(cs.length?0:1)+hoAdults().filter(m=>ffWill(m).st!=='yes').length;
   return {at,next,rows,gaps,cs,calls,steps,months};
 }
 function hoMonthsHTML(F){
-  const nm=F.m.name, you=ckYou(nm), oth=hoAdults().filter(m=>m.id!==F.m.id), pw=oth.length===1?(ckYou(oth[0].name)?'Your':esc(oth[0].name)+'’s'):'The others’';
+  const nm=F.m.name, you=ckYou(nm);
   const r=(t,v,c)=>`<tr${c?` class="${c}"`:''}><td>${t}</td><td class="n">${v}</td></tr>`;
   return `<div class="ho-mo"><h4>If ${you?'you are':esc(nm)+' is'} not there</h4><table><tbody>
     ${r('Can use at once'+(F.canL.length?`: <span class="s">${F.canL.map(h=>esc(itemLabel('holdings',h))+(h.mode==='joint'?' (joint)':'')).join(', ')}</span>`:''),fmt(F.can))}
     ${F.stopped?r(`Stopped until claimed: <span class="s">${F.stoppedL.map(h=>esc(itemLabel('holdings',h))).join(', ')}</span>`,fmt(F.stopped)):''}
     ${F.unknown?r(`<span class="ho-gap">Single or joint not written: ${F.unknownL.map(h=>esc(itemLabel('holdings',h))).join(', ')}</span>`,fmt(F.unknown)):''}
-    ${F.claim.length?r(`To claim: <span class="s">${F.claim.slice(0,4).map(c=>c.t).join(', ')}</span>`,F.claim.slice(0,4).map(c=>fmt(c.amt)).join(' · ')):''}
+    ${F.claim.length?r(`To claim, after 30 days: <span class="s">${F.claim.map(c=>`${c.t} ${fmt(c.amt)}${c.acc?' (only if the death is an accident)':''}`).join(', ')}</span>`,fmt(F.claimSure)):''}
     ${F.earner&&!F.lifeOn?r(`Life cover on ${you?'you':esc(nm)}`,'<span class="ho-gap">none</span>'):''}
-    ${F.must>0&&oth.some(working)?r(`${pw} pay against must-pay costs and EMIs`,F.diff<0?`<b class="ho-short">${fmt(-F.diff)} a month short</b>`:`${fmt(F.diff)} a month over`):''}
+    ${F.stop.length?r(`Stops coming in each month: <span class="s">${F.stop.map(x=>x.t+' '+fmt(x.amt)+(x.pension?' (a smaller family pension may follow: ask the pension office)':'')).join(', ')}</span>`,fmt(F.stop.reduce((s,x)=>s+x.amt,0))):''}
+    ${F.must>0||F.pay>0?r(`Still coming in each month${F.keep.length?`: <span class="s">${F.keep.map(x=>x.t+' '+fmt(x.amt)).join(', ')}</span>`:''}`,F.pay>0?fmt(F.pay):'<span class="ho-gap">nothing</span>'):''}
+    ${F.must>0?r('Must-pay costs and EMIs each month',fmt(F.must)):''}
+    ${F.must>0?r('<b>Each month</b>',F.diff<0?`<b class="ho-short">${fmt(-F.diff)} short</b>`:`<b>${fmt(F.diff)} over</b>`,'tot'):''}
     </tbody></table></div>`;
 }
 /* the pages: the same HTML in the app (inside .ho-paper) and in the printed PDF */
 function hoPackPages(app){
   const K=hoPack(), made=hoDay(Date.now()), when=K.at?`Last refreshed ${hoDay(K.at)} · next by ${hoDay(K.next)}`:`Not refreshed yet · made ${made}`;
   const A=hoAdults(), pairs=A.length>1?listAnd(A.map(m=>esc(m.name))):A.length?esc(A[0].name):'your family', kept=hasTxt(state.guide||{},'docs')?esc(state.guide.docs):'';
-  const head=n=>`<p class="ho-pgh"><span>If one of us is not there</span><span>${when} · page ${n} of 3</span></p>`;
+  /* the running line names the part, not a page: on paper a part can run over two sheets, and the footer numbers the sheets */
+  const head=n=>`<p class="ho-pgh"><span>If one of us is not there · part ${n} of 3</span><span>${when}</span></p>`;
   const cell=(v,g)=>v||`<span class="ho-gap">${g||'not written'}</span>`;
   const nb=(r,on)=>on&&app&&r.noms!=='—'?` <button type="button" class="lnk noprint" data-ho="noms" data-l="${r.list}" data-k="${r.id}" aria-label="Nominees for ${r.what}">${r.noms?'Change':'Add'}</button>`:'';
-  const tr=(r,full,two)=>`<tr><td><b>${r.what}</b> <span class="s">${r.amt<0?'owed '+fmt(-r.amt):fmt(r.amt)+(r.amtW?' '+r.amtW:'')}</span></td><td>${cell(r.kept)}</td><td>${r.num||'—'}</td><td>${r.whose}</td><td>${r.noms==='—'?'—':cell(r.noms,'not written · up to 4')}${nb(r,two)}</td>${full?`<td>${r.papers||'—'}</td>`:''}</tr>`;
+  /* each cell carries its column name, shown before it when a narrow window stacks the cells; a bare "—" is hidden there */
+  const td=(l,v)=>`<td data-l="${l}"${v==='—'?' class="nil"':''}>${v}</td>`;
+  const tr=(r,full,two)=>`<tr><td><b>${r.what}</b> <span class="s">${r.amt<0?'owed '+fmt(-r.amt):fmt(r.amt)+(r.amtW?' '+r.amtW:'')}</span></td>${td('Kept with',cell(r.kept))}${td('Number',r.num||'—')}${td(r.list==='policies'?'Cover':'In whose name',r.whose)}${td('Nominees',(r.noms==='—'?'—':cell(r.noms,'not written · up to 4'))+nb(r,two))}${full?td('Papers',r.papers||'—'):''}</tr>`;
   const th=full=>`<thead><tr><th>What</th><th>Kept with</th><th>Number</th><th>In whose name</th><th>Nominees and shares</th>${full?'<th>Papers</th>':''}</tr></thead>`;
   const top=K.rows.slice(0,5), rest=K.rows.slice(5);
   const p1=`<section class="ho-page">${head(1)}<h2>If one of us is not there</h2><p class="ho-lead">For ${pairs}, from each other.${kept?` Papers: ${kept}.`:''} Never write passwords, PINs or OTPs here.</p>
-    <h3><i>1</i>Where everything is</h3>${K.rows.length?`<table class="ho-t">${th(true)}<tbody>${top.map(r=>tr(r,true)).join('')}</tbody></table>${rest.length?`<p class="s">and ${rest.length} more: ${listAnd(rest.slice(0,6).map(r=>r.what))}${rest.length>6?' and others':''}. Full list on page 2.</p>`:''}`:'<p class="ho-gap">Nothing added to Roots yet.</p>'}
+    <h3><i>1</i>Where everything is</h3>${K.rows.length?`<table class="ho-t">${th(true)}<tbody>${top.map(r=>tr(r,true)).join('')}</tbody></table>${rest.length?`<p class="s">and ${rest.length} more: ${listAnd(rest.slice(0,6).map(r=>r.what))}${rest.length>6?' and others':''}. The full list is under 5, Every item, with its nominees.</p>`:''}`:'<p class="ho-gap">Nothing added to Roots yet.</p>'}
     <h3><i>2</i>Who to call</h3>${K.cs.length?`<ul>${K.cs.slice(0,6).map(c=>`<li>${esc(c.role||'')}${hasTxt(c,'role')&&hasTxt(c,'name')?': ':''}${esc(c.name||'')}${hasTxt(c,'phone')?' · '+esc(c.phone):''}</li>`).join('')}</ul>`:'<p class="ho-gap">No one written yet. At the next refresh, add your CA and one relative you trust.</p>'}${K.calls.length?`<p>${K.calls.join(' ')}</p>`:''}
-    <h3><i>3</i>The first 30 days</h3><ol>${K.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <h3><i>3</i>The first 30 days</h3><ol>${K.steps.map((s,i)=>`<li>${s}${i===K.steps.length-1?' How: see 7, How to claim each kind of money.':''}</li>`).join('')}</ol>
     <h3><i>4</i>Money for the first months</h3>${K.months.length?`<div class="ho-mos">${K.months.map(hoMonthsHTML).join('')}</div>`:'<p class="s">Add your family in People first.</p>'}
     <p class="note">Made with Roots on this Mac, ${made}. Figures as you entered them. Rules differ between banks, offices and states: confirm each step with them. This paper is not locked; keep it with your important papers.</p></section>`;
   const p2=`<section class="ho-page">${head(2)}<h3><i>5</i>Every item, with its nominees</h3><p class="ho-lead">A nominee collects the money; the Will decides who keeps it. Banks allow up to four nominees for an account or deposit, all at once in shares or one after another (rule as of 1 Nov 2025, to check with the bank).</p>
     ${K.rows.length?`<table class="ho-t">${th(true)}<tbody>${K.rows.map(r=>tr(r,true,true)).join('')}</tbody></table>`:'<p class="ho-gap">Nothing added yet.</p>'}
     <h3><i>6</i>Wills and a guardian</h3><ul>${A.map(m=>{const w=ffWill(m); return `<li>${esc(m.name)}: ${w.st==='yes'?`Will written${w.yr?' in '+esc(String(w.yr)):''}${w.kept?', kept '+esc(w.kept):''}`:'<span class="ho-gap">no Will noted</span>'}</li>`}).join('')}${hoKids().map(k=>{const g=String((state.guide.guard||{})[k.id]||'').trim(); return `<li>Guardian for ${esc(k.name)}: ${g?esc(g):'<span class="ho-gap">not named</span>'}</li>`}).join('')}</ul></section>`;
   const used=Object.keys(CLASSES).filter(k=>state.holdings.some(h=>h.cls===k&&h.value>0)&&CLAIM[k]);
-  const claim=(t,c)=>`<div class="ho-cl"><b>${t}</b>${c[0]?`<p><span>Go to</span> ${c[0]}</p><p><span>Carry</span> ${c[1]}</p><p><span>Ask for</span> ${c[2]}</p>`:''}${c[3]?`<p class="s">${c[3]}</p>`:''}</div>`;
+  /* CLAIM is shared text; in the pack it reads after "Go to" (the/each in lower case) and names no company (the registrar's names are left out) */
+  const go=t=>String(t).replace(/\s*\((?:CAMS or KFintech|[A-Z][A-Za-z]+ or [A-Z][A-Za-z]+)\)/g,'').replace(/^(The|Each|A|An)\b/,w=>w.toLowerCase());
+  const claim=(t,c)=>`<div class="ho-cl"><b>${t}</b>${c[0]?`<p><span>${/^For /.test(c[0])?'Where':'Go to'}</span> ${/^For /.test(c[0])?c[0]:go(c[0])}</p><p><span>Carry</span> ${c[1]}</p><p><span>Ask for</span> ${c[2]}</p>`:''}${c[3]?`<p class="s">${c[3]}</p>`:''}</div>`;
   const p3=`<section class="ho-page">${head(3)}<h3><i>7</i>How to claim each kind of money</h3><p class="ho-lead">Only for what your family has. “You” means the nominee or the legal heir who is claiming. Forms and rules change, so confirm with each bank, office or company before you go.</p>
     <div class="ho-cls">${used.map(k=>claim(esc(CLASSES[k].label),CLAIM[k])).join('')}${state.policies.some(p=>p.type!=='health')?claim('Life cover and accident cover',['The insurance company, or its agent. Tell them as early as you can.','The original policy paper, the death certificate, and the nominee’s ID and bank details.','The death claim form.','']):''}${state.loans.some(l=>l.balance>0)?claim('Loans',['Each lender. Tell them early.','The death certificate and the loan account number.','Whether the loan had insurance that repays it, and how much is still to be repaid.','']):''}</div></section>`;
   return {K,when,html:p1+p2+p3};
@@ -17653,7 +17707,7 @@ function hoPackView(){
   const X=hoPackPages(true), K=X.K, due=K.next&&Date.now()>K.next;
   return `<div class="ho-pack"><div class="card ho-bar"><div><b>${K.at?`Last refreshed ${hoDay(K.at)}`:'Not refreshed yet'}</b><span class="hint">${K.at?`next by ${hoDay(K.next)}${due?' · due now':''}`:'Go through the gaps once, then Roots reminds you every six months'} · ${K.gaps?`<span class="ho-gapk">${K.gaps} gap${K.gaps===1?'':'s'} in orange</span>`:'no gaps'}</span></div>
     <button class="btn" data-ho="refresh">${ic('repeat')}Refresh now</button><button class="btn primary" data-ho="packpdf">${ic('file')}Print the pack</button></div>
-    <p class="hint ho-ptop">A few pages to print and keep with your important papers, for the person who may not be able to open Roots. Built from the Family file; nothing is typed twice. To write up to four nominees for an item, use Add or Change on page 2.</p>
+    <p class="hint ho-ptop">A few pages to print and keep with your important papers, for the person who may not be able to open Roots. Built from the Family file; nothing is typed twice. To write up to four nominees for an item, use Add or Change in part 2.</p>
     <div class="ho-paper">${X.html}</div></div>`;
 }
 /* the nominee editor (both options of H2): up to four names, with shares or in order */
@@ -17702,13 +17756,13 @@ async function hoPackPdf(){
     if(r&&r.ok){toast('Saved to '+esc(String(r.path||'').split('/').pop())+'. Print it and keep it with your papers.',()=>rootsHost.report.reveal&&rootsHost.report.reveal(),9000); const b=[...document.querySelectorAll('#toasts .toast[data-kind="undo"] .lnk')].pop(); if(b) b.textContent='Show in Finder'}
     else if(r&&!r.cancelled) toast('Could not make the PDF. '+esc(r.error||''))}catch(e){toast('Could not make the PDF. '+esc(e&&e.message||e))}
 }
-const HO_PACK_CSS=`.ho-page{break-before:page}.ho-page:first-child{break-before:auto}.ho-pgh{display:flex;justify-content:space-between;gap:12px;color:#6e6e73;font-size:8pt;border-bottom:1px solid #e5e5ea;padding-bottom:4px;margin:0 0 10px}.ho-page h2{font:700 18pt/1.15 -apple-system,'Helvetica Neue',sans-serif;margin:0 0 4px}.ho-page h3{font-size:11pt;margin:14px 0 5px}.ho-page h3 i{font-style:normal;display:inline-flex;width:17px;height:17px;border-radius:50%;background:#0071e3;color:#fff;font-size:8pt;align-items:center;justify-content:center;margin-right:7px;vertical-align:1px}.ho-lead{color:#6e6e73;margin:0 0 8px}.ho-gap{color:#c2410c;font-weight:600}.ho-short{color:#c2410c}.ho-t{table-layout:fixed}.ho-page .s{display:block;color:#6e6e73;font-size:8.3pt}.ho-mos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ho-mo h4{margin:0 0 4px;font-size:10pt}.ho-mo table td.n{white-space:nowrap}.ho-cls{columns:2;column-gap:16px}.ho-cl{break-inside:avoid;margin:0 0 10px}.ho-cl p{margin:2px 0}.ho-cl p span{color:#6e6e73}.ho-page ol,.ho-page ul{margin:0;padding-left:20px}.ho-page li{margin:2px 0}`;
+const HO_PACK_CSS=`.ho-page{break-before:page}.ho-page:first-child{break-before:auto}.ho-pgh{display:flex;justify-content:space-between;gap:12px;color:#6e6e73;font-size:8pt;border-bottom:1px solid #e5e5ea;padding-bottom:4px;margin:0 0 10px}.ho-page h2{font:700 18pt/1.15 -apple-system,'Helvetica Neue',sans-serif;margin:0 0 4px}.ho-page h3{font-size:11pt;margin:14px 0 5px}.ho-page h3 i{font-style:normal;display:inline-flex;width:17px;height:17px;border-radius:50%;background:#0071e3;color:#fff;font-size:8pt;align-items:center;justify-content:center;margin-right:7px;vertical-align:1px}.ho-lead{color:#6e6e73;margin:0 0 8px}.ho-gap{color:#c2410c;font-weight:600}.ho-short{color:#c2410c}.ho-t{table-layout:fixed}.ho-page .s{display:block;color:#6e6e73;font-size:8.3pt}.ho-mos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ho-mo{break-inside:avoid}.ho-mo h4{margin:0 0 4px;font-size:10pt;break-after:avoid}.ho-mo table td.n{white-space:nowrap}.ho-mo tr.tot td{border-top:1px solid #c7c7cc}.ho-page h3{break-after:avoid}.ho-mos{break-inside:avoid}.ho-cls{columns:2;column-gap:16px}.ho-cl{break-inside:avoid;margin:0 0 10px}.ho-cl p{margin:2px 0}.ho-cl p span{color:#6e6e73}.ho-page ol,.ho-page ul{margin:0;padding-left:20px}.ho-page li{margin:2px 0}`;
 
 /* ================= H3-B + L13-A: Make a read-only copy (one locked web page) ================= */
 /* [key, label, hint] for each kind; presets say which start ticked */
 function hoCopyParts(kind){
   const t=totals(), H=state.holdings.filter(h=>h.value>0), L=state.loans.filter(l=>l.balance>0); let P=null; try{P=ypLines()}catch(e){}
-  if(kind==='phone') return [['net','Net worth',`own ${fmt(t.assets)}, owe ${fmt(t.debt)}`],['next','Next step and this month’s money',P&&P.S.inc?`from Your plan: ${fmt(P.free)} free`:'from Your plan'],['missing','What is still missing','Check-up, in money-box order'],['goals','Goals and retirement','on track or not, and the monthly amount'],['fall','If shares fall','your money rules for a fall'],['first','If one of us passes away: first steps','holds where accounts are kept'],['items','Each holding, with its nominee',fmCnt(H.length,'holding','holdings')],['lines','Loans and insurance, line by line','']];
+  if(kind==='phone') return [['net','Net worth',`own ${fmt(t.assets)}, owe ${fmt(t.debt)}`],['next','Next step and this month’s money',P&&P.S.inc?`from Your plan: ${fmt(P.free)} free`:'from Your plan'],['missing','What is still missing','Check-up, in money-box order'],['goals','Goals and retirement','on track or not, and the monthly amount'],['fall','If shares fall','your money rules for a fall'],['first','If one of us passes away: first steps','what to do in the first 30 days'],['items','Each holding, with its nominee',fmCnt(H.length,'holding','holdings')],['lines','Loans and insurance, line by line','']];
   return [['about','About us','names and ages'],['flow','Income and spending',''],['inv','Investments, value and put in',`${fmCnt(H.length,'holding','holdings')}, ${fmt(H.reduce((s,h)=>s+h.value,0))}`],['loans','Loans',L.length?listAnd(L.slice(0,2).map(l=>esc(itemLabel('loans',l)).toLowerCase()+', '+fmt(l.balance))):'none'],['ins','Insurance','cover and premiums'],['plan','Goals, retirement and Your plan',''],['file','Family file','Wills, nominees, where papers are'],['nums','Account and folio numbers','last four digits only']];
 }
 function hoPreset(who,kind){
@@ -17732,9 +17786,9 @@ function hoCopyBody(){
     <p class="ho-st">3 · What goes in <span class="hint">(ticked for ${phone?'a phone':u.who==='ca'?'a CA':u.who==='spouse'?esc(hoForName('spouse')):'someone else'}; change any)</span></p>
     <div class="ho-tks">${P.map(([k,l,h])=>`<label class="ho-tk"><input type="checkbox" data-hoc="${k}" ${u.ticks[k]?'checked':''}><span><b>${l}</b>${h?`<span class="hint">${h}</span>`:''}</span></label>`).join('')}</div>
     <p class="ho-never">${ic('lock')}<span>Never${phone?' on a phone copy: account, folio and policy numbers,':':'} ${HO_NEVER}.</span></p>
-    <p class="ho-st">4 · Lock it</p><div class="ho-pw"><label>Password<input id="hoPw1" data-pw type="password" autocomplete="new-password" maxlength="200" data-meter="hoMeter"></label><label>Type it again<input id="hoPw2" data-pw type="password" autocomplete="new-password" maxlength="200"></label></div>
+    <p class="ho-st">4 · Lock it</p><div class="ho-pw"><label>Password<input id="hoPw1" data-pw type="password" autocomplete="new-password" maxlength="200"></label><label>Type it again<input id="hoPw2" data-pw type="password" autocomplete="new-password" maxlength="200"></label></div>
     <div id="hoMeter" class="ho-meter"></div>
-    <p class="hint">Roots uses this password once to lock the file, then forgets it. Tell it yourself, not in the same message as the file. Four ordinary words are easy to say and hard to guess. <button type="button" class="lnk" data-ho="words">Suggest four words</button></p>
+    <p class="hint">Roots uses this password once to lock the file, then forgets it. Tell it yourself, not in the same message as the file. The file can travel, so the password must be long: six or more ordinary words, picked at random, are easy to say and very hard to guess. <button type="button" class="lnk" data-ho="words">Suggest six words</button></p>
     <p class="hint ho-what">${ic('alert')}<span>Whoever has the file and the password can read what you ticked. ${phone?`On the phone it asks for the password each time, works without internet and changes nothing. It shows the date it was made, and turns amber after 3 months.${nx?` Make a new one at each review: next on ${hoDay(nx.t)}.`:''}`:'Printing it from the browser makes a copy that is not locked; the page says so.'} Some email services block web-page attachments: a pen drive or a shared folder works.</span></p>
     <p class="ho-fn">File: ${esc(hoFileName(u))}.html</p>
     ${phone?`<p class="hint">“Send to a phone…” saves the file, then opens this Mac’s Share menu. Keep it in the phone’s Files, or save it in a folder you share and open it on the phone, or copy it by cable. Roots itself sends nothing.</p>`:''}
@@ -17773,14 +17827,14 @@ function hoPhone(o){
   const on=k=>!!(o.ticks||{})[k], made=hoDay(Date.now()), t=totals(), parts=[], S=mbSum(), card=(h,b,c)=>{parts.push(h); return `<section class="c${c?' '+c:''}"><h2>${h}</h2>${b}</section>`};
   let P=null,n=null,PP=[]; try{P=ypLines()}catch(e){} try{n=needs()}catch(e){} try{PP=potPlan()}catch(e){}
   const H=state.holdings.filter(h=>h.value>0), fr=H.filter(h=>{try{return fresh(h).word==='fresh'}catch(e){return false}}).length;
-  let out='';
+  let out=''; const our=x=>String(x).replace(/\byour\b/g,'our').replace(/\bYour\b/g,'Our'); /* the phone is read by the other one: "our", not "your" */
   if(on('net')) out+=card('Net worth',`<p class="big">${fmt(t.net)}</p><p class="m">own ${fmt(t.assets)} · owe ${fmt(t.debt)}${H.length?` · ${fr===H.length?`all ${H.length} figures were fresh`:`${fr} of ${H.length} figures were fresh`}`:''}</p>`);
-  if(on('next')){const nx=S.next; out+=card('Next step',nx?`<p><b>${esc(nx.t)}${nx.gap?': '+hoTxt(nx.gap):''}.</b> ${hoTxt(nx.act||nx.line)}</p>`:'<p>Every essential is in place.</p>','nx');
+  if(on('next')){const nx=S.next; out+=card('Next step',nx?`<p><b>${esc(nx.t)}${nx.gap?': '+our(hoTxt(nx.gap)).replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()):''}.</b> ${our(hoTxt(nx.act||nx.line))}</p>`:'<p>Every essential is in place.</p>','nx');
     if(P&&P.S.inc){const b=budget(), r=(l,v,c)=>`<tr${c?` class="${c}"`:''}><td>${l}</td><td class="n">${v}</td></tr>`, med=S.C.find(c=>c.k==='med');
       out+=card('This month’s money',`<table>${r('Free after spending, EMIs, premiums and SIPs',`<b>${fmt(P.free)}</b>`)}${P.L.map(x=>r(`${x.t}${x.k==='goal'?', '+esc(String(hoPlain(x.d)).split(' · ')[0]):''}${x.rough?' (about)':''}`,fmt(x.give))).join('')}${r('Still free',`<b>${fmt(Math.max(0,P.rem))}</b>`,'tot')}</table>
-        ${med&&med.st!=='ok'&&med.st!=='na'&&P.rem>0?`<p class="m">Keep some for the health cover you still need${med.gap?` (${hoTxt(med.gap).toLowerCase()})`:''}.</p>`:''}<p class="m">Already going out: ${[b.pay?`loan EMIs ${fmt(b.pay)}`:'',b.prem?`insurance premiums ${fmt(b.prem)}`:'',b.invTake?`SIPs ${fmt(b.invTake)}`:''].filter(Boolean).join(', ')||'nothing'}.</p>`)}}
+        ${med&&med.st!=='ok'&&med.st!=='na'&&P.rem>0?`<p class="m">Keep some for the health cover you still need${med.gap?` (${our(hoTxt(med.gap)).replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase())})`:''}.</p>`:''}<p class="m">Already going out: ${[b.pay?`loan EMIs ${fmt(b.pay)}`:'',b.prem?`insurance premiums ${fmt(b.prem)}`:'',b.invTake?`SIPs ${fmt(b.invTake)}`:''].filter(Boolean).join(', ')||'nothing'}.</p>`)}}
   if(on('missing')){const M=S.C.filter(c=>c.st==='none'||c.st==='low'), ok=S.C.filter(c=>c.st==='ok').length;
-    out+=card('Still missing · in order',M.length?`<ol class="miss">${M.map(c=>`<li><span><b>${esc(c.t)}</b><span class="m">${hoTxt(c.gap||c.line)}</span></span><em class="w ${c.st}">${esc(c.word||'')}</em></li>`).join('')}</ol><p class="m">${ok} of ${S.C.length} checks in place. The rest are on the Mac, in Check-up.</p>`:`<p>Nothing missing: ${ok} of ${S.C.length} checks in place.</p>`)}
+    out+=card('Still missing · in order',M.length?`<ol class="miss">${M.map(c=>`<li><span><b>${esc(c.t)}</b><span class="m">${hoTxt(c.gap||c.line).replace(/\byour\b/g,'our').replace(/\bYour\b/g,'Our')}</span></span><em class="w ${c.st}">${esc(c.word||'')}</em></li>`).join('')}</ol><p class="m">${ok} of ${S.C.length} checks in place. The rest are on the Mac, in Check-up.</p>`:`<p>Nothing missing: ${ok} of ${S.C.length} checks in place.</p>`)}
   if(on('goals')){const R=[]; if(n&&n.corpus){const okR=n.proj>=n.corpus; R.push(`<li><span><b>Retirement</b><span class="m">likely about ${fmt(n.proj)}, aim ${fmt(n.corpus)}</span></span><em class="w ${okR?'ok':'low'}">${okR?'✓ On track':'! Short'}</em></li>`)}
     for(const p of PP.filter(p=>p.g.today>0)) R.push(`<li><span><b>${esc(p.g.name||'Goal')}, ${p.g.year}</b><span class="m">${p.set>0?fmt(p.set)+' set aside':'nothing set aside'}${p.mo>0?`; ${fmt(p.mo)} a month`:''}</span></span><em class="w ${p.covered?'ok':p.set>0?'mid':'low'}">${p.covered?'✓ Covered':p.set>0?'Started':'! Not started'}</em></li>`);
     const mo=PP.reduce((s,p)=>s+(p.mo||0),0); out+=card('Goals and retirement',R.length?`<ol class="miss g">${R.join('')}</ol>${mo>0?`<p class="m">The goals need ${fmt(mo)} a month.</p>`:''}`:'<p>No goals yet.</p>')}
@@ -17791,7 +17845,7 @@ function hoPhone(o){
   if(on('first')) out+=card('If one of us passes away: first steps',`<ol>${hoPack().steps.map(s=>`<li>${s}</li>`).join('')}</ol>`);
   if(on('items')) out+=card('Each holding, with its nominee',`<ul class="it">${hoRows().filter(r=>r.list==='holdings').map(r=>`<li><span><b>${r.what}</b><span class="m">${r.whose}${r.noms&&r.noms!=='—'?' · nominee '+r.noms:''}</span></span><span class="n">${fmt(r.amt)}</span></li>`).join('')}</ul>`);
   if(on('lines')) out+=card('Loans and insurance',`<ul class="it">${state.loans.filter(l=>l.balance>0).map(l=>`<li><span><b>${esc(itemLabel('loans',l))}</b><span class="m">${l.emi?fmt(l.emi)+' a month':''}</span></span><span class="n">${fmt(l.balance)} owed</span></li>`).join('')}${state.policies.map(p=>`<li><span><b>${esc(itemLabel('policies',p))}</b><span class="m">${p.owner&&member(p.owner)?'on '+hoWho(p.owner):'whole family'}${p.premium?' · '+fmt(p.premium)+' a year':''}</span></span><span class="n">${fmt(p.cover)} cover</span></li>`).join('')}</ul>`);
-  const who=hoForName(o.who), maker=(hoAdults().find(m=>m.rel==='self')||hoAdults()[0]||{name:'the family'}).name;
+  const who=hoForName(o.who), mk=(hoAdults().find(m=>m.rel==='self')||hoAdults()[0]), maker=mk&&!ckYou(mk.name)?mk.name:'the family';
   const body=`<header class="top"><b>Our money</b><span>read-only · made ${made}, <span data-ago>today</span></span></header>${out}
     <p class="ft"><button type="button" id="lkClose">Close and lock</button></p><p class="ft m">Read-only. To change anything, ask ${esc(maker)} to change it in Roots and make a new copy. A printed copy is not locked.</p>`;
   return {title:`Roots for ${who}’s phone`,css:HO_PHONE_CSS,body,parts};
@@ -17853,7 +17907,7 @@ async function hoLock(inner,pass,meta){
 <form id="lkForm" autocomplete="off"><input id="lkPw" type="password" autocomplete="off" aria-label="Password" placeholder="Password"><button id="lkGo" type="submit">Open</button></form><p id="lkMsg" role="status"></p>
 <div id="lkNo" hidden><p><b>This preview cannot open a locked copy.</b> Open this file in a web browser instead. On a phone, in Files, touch and hold the file, then choose Share and pick the browser.</p></div>
 <p class="m">It unlocks here, on this ${m.kind==='phone'?'phone':'computer'}, and needs no internet. Nothing is sent anywhere. It locks again when you close it.</p>
-<p class="m">What is inside: ${what?`</p><ul>${what}</ul><p class="m">`:''}figures as the family entered them, read-only. Whoever has this file and the password can read it. Nothing in it can be read until it is unlocked.</p></main>
+<p class="m">What is inside: ${what?`</p><ul>${what}</ul><p class="m">Figures as the family entered them, read-only.`:'figures as the family entered them, read-only.'} Whoever has this file and the password can read it. Nothing in it can be read until it is unlocked.</p></main>
 <script type="application/json" id="rootsBox">${JSON.stringify(box)}<\/script>
 <script>(${hoUnlockScript.toString()})();<\/script></body></html>`;
 }
@@ -17862,18 +17916,19 @@ let hoBusy=false;
 async function hoMake(share){
   if(hoBusy||!hoUI||hoUI.k!=='copy') return; const d=hoDlg(), a=d.querySelector('#hoPw1'), b=d.querySelector('#hoPw2'); let p=a?a.value:'';
   if(!p||p!==(b?b.value:'')){toast(p?'The two passwords are not the same. Type it again.':'Type a password to lock the copy.'); return}
-  if(passScore(p)<3){toast('Use a longer password: four ordinary words, or 12 or more letters and numbers.'); return}
+  if(hoPwScore(p)<3){toast('Use a longer password: six or more ordinary words, or 16 or more letters and numbers.'); return}
   const u=Object.assign({},hoUI), inner=u.kind==='phone'?hoPhone(u):hoFull(u), name=hoFileName(u), self=(hoAdults().find(m=>m.rel==='self')||hoAdults()[0]);
   if(a) a.value=''; if(b) b.value=''; hoBusy=true;
   try{
     toast('Locking the copy…',null,4000);
-    const html=await hoLock(inner,p,{who:hoForName(u.who),kind:u.kind,from:self?self.name:'the family'}); p='';
-    state.hoCopies=(Array.isArray(state.hoCopies)?state.hoCopies:[]).concat([{at:Date.now(),kind:u.kind,for:u.who}]).slice(-20); save();
+    const html=await hoLock(inner,p,{who:hoForName(u.who),kind:u.kind,from:self&&!ckYou(self.name)?self.name:'the family'}); p='';
+    /* the date is kept only once a file exists (not when the save dialog is cancelled) */
+    const note=()=>{if(!state) return; state.hoCopies=(Array.isArray(state.hoCopies)?state.hoCopies:[]).concat([{at:Date.now(),kind:u.kind,for:u.who}]).slice(-20); save()};
     d.close();
     if(window.rootsHost&&rootsHost.copy){const r=await rootsHost.copy.save(html,name,!!share);
-      if(r&&r.ok){toast(`Saved ${esc(String(r.path||'').split('/').pop())}. It is locked: tell the password yourself, not in the same message.${share&&!r.shared?' The Share menu did not open; use “Show in Finder” and share it from there.':''}`,()=>rootsHost.copy.reveal(),12000); const bb=[...document.querySelectorAll('#toasts .toast[data-kind="undo"] .lnk')].pop(); if(bb) bb.textContent='Show in Finder'}
+      if(r&&r.ok){note(); toast(`Saved ${esc(String(r.path||'').split('/').pop())}. It is locked: tell the password yourself, not in the same message.${share&&!r.shared?' The Share menu did not open; use “Show in Finder” and share it from there.':''}`,()=>rootsHost.copy.reveal(),12000); const bb=[...document.querySelectorAll('#toasts .toast[data-kind="undo"] .lnk')].pop(); if(bb) bb.textContent='Show in Finder'}
       else if(r&&!r.cancelled) toast('Could not save the copy. '+esc(r.error||''))}
-    else{const el=document.createElement('a'); el.href=URL.createObjectURL(new Blob([html],{type:'text/html'})); el.download=name+'.html'; document.body.appendChild(el); el.click(); el.remove(); setTimeout(()=>URL.revokeObjectURL(el.href),60000); toast('Saved. It is locked: tell the password yourself, not in the same message.',null,9000)}
+    else{const el=document.createElement('a'); el.href=URL.createObjectURL(new Blob([html],{type:'text/html'})); el.download=name+'.html'; document.body.appendChild(el); el.click(); el.remove(); setTimeout(()=>URL.revokeObjectURL(el.href),60000); note(); toast('Saved. It is locked: tell the password yourself, not in the same message.',null,9000)}
     render();
   }catch(e){toast('Could not make the copy. '+esc(e&&e.message||e))}
   finally{hoBusy=false; p=''}
@@ -17884,7 +17939,7 @@ function hoLastCopy(kind){const L=(Array.isArray(state&&state.hoCopies)?state.ho
 function hoDraw(){
   const d=hoDlg(); if(!hoUI){return} const y=(d.querySelector('.ho-f>div,.ho-cols')||{}).scrollTop||0, keep=[...d.querySelectorAll('input[data-pw]')].map(x=>x.value);
   d.innerHTML=hoUI.k==='brief'?hoBriefBody():hoUI.k==='copy'?hoCopyBody():hoUI.k==='noms'?hoNomBody():hoRefreshBody();
-  d.querySelectorAll('input[data-pw]').forEach((x,i)=>{if(keep[i]) x.value=keep[i]}); const m=d.querySelector('#hoMeter'), p=d.querySelector('#hoPw1'); if(m&&p) m.innerHTML=p.value?meter(p.value):'';
+  d.querySelectorAll('input[data-pw]').forEach((x,i)=>{if(keep[i]) x.value=keep[i]}); const m=d.querySelector('#hoMeter'), p=d.querySelector('#hoPw1'); if(m&&p) m.innerHTML=p.value?hoMeter(p.value):'';
   const s=d.querySelector('.ho-f>div,.ho-cols'); if(s) s.scrollTop=y; hoNomTot();
 }
 document.addEventListener('click',e=>{
@@ -17904,13 +17959,14 @@ document.addEventListener('click',e=>{
   if(a==='nomdel'&&hoUI){hoUI.rows.splice(+k,1); if(!hoUI.rows.length) hoUI.rows.push({n:'',share:100,hold:''}); return hoDraw()}
   if(a==='nomsave') return hoNomSave();
   if(a==='cset'&&hoUI&&hoUI.k==='copy'){hoUI[b.dataset.f]=k; hoUI.ticks=hoPreset(hoUI.who,hoUI.kind); return hoDraw()}
-  if(a==='words'){const w=recWords().slice(0,4).join(' '), d=hoDlg(); for(const x of d.querySelectorAll('input[data-pw]')){x.value=w; x.type='text'} const m=d.querySelector('#hoMeter'); if(m) m.innerHTML=meter(w); return}
+  if(a==='words'){const w=recWords().slice(0,HO_WORDS).join(' '), d=hoDlg(); for(const x of d.querySelectorAll('input[data-pw]')){x.value=w; x.type='text'} const m=d.querySelector('#hoMeter'); if(m) m.innerHTML=hoMeter(w); return}
   if(a==='make') return hoMake(k==='share');
 });
 document.addEventListener('change',e=>{const t=e.target; if(!hoUI||!t.dataset) return;
   if(t.dataset.hot&&hoUI.k==='brief'){hoUI.ticks[t.dataset.hot]=t.checked; hoDraw(); return}
   if(t.dataset.hoc&&hoUI.k==='copy'){hoUI.ticks[t.dataset.hoc]=t.checked; return}});
 document.addEventListener('input',e=>{const t=e.target; if(!hoUI||!t.dataset) return;
+  if(t.id==='hoPw1'){const m=document.getElementById('hoMeter'); if(m) m.innerHTML=t.value?hoMeter(t.value):''; return}
   if(t.dataset.hoq&&hoUI.k==='brief'){state.hoQ=state.hoQ&&typeof state.hoQ==='object'?state.hoQ:{}; state.hoQ[t.dataset.hoq]=String(t.value).slice(0,1200); save(); const pv=document.querySelector('#hoDlg .ho-prev'); if(pv) pv.innerHTML=hoBriefHTML(hoBrief(hoUI.who,hoUI.ticks)); return}
   if(t.dataset.hon&&hoUI.k==='noms'){const [i,f]=t.dataset.hon.split(':'); const r=hoUI.rows[+i]; if(!r) return; r[f]=f==='share'?String(t.value).replace(/\D/g,'').slice(0,3):String(t.value); if(f==='share') hoNomTot()}});
 document.addEventListener('change',e=>{const t=e.target; if(hoUI&&hoUI.k==='noms'&&t.dataset&&t.dataset.hon&&/:n$/.test(t.dataset.hon)) hoDraw()});
@@ -17924,8 +17980,10 @@ if(typeof SH_SUBS!=='undefined'&&SH_SUBS.fam&&!SH_SUBS.fam.some(x=>x[1]==='pack'
 {const o=vFamily; vFamily=function(){if(state&&sub.guide==='pack'){try{return shPills('fam')+hoPackView()}catch(e){console.error(e)}} let r=o.apply(this,arguments);
   try{if(state&&sub.guide==='file'){const m='<div class="card"><h2>People who can help</h2>', i=r.indexOf(m); if(i>=0){const j=r.indexOf('</p>',i); if(j>0) r=r.slice(0,j+4)+`<p class="hint ho-pl noprint">${ic('file')}<span>Need a short brief for your CA, a lawyer or a SEBI-registered investment adviser? <a href="#" data-tab="needs" data-sub="plan">Your plan › Get help</a> makes one with only what they need.</span></p>`+r.slice(j+4)}}}catch(e){console.error(e)} return r}}
 /* Settings › Backup & sharing: beside Send a copy */
-{const o=safeCards; safeCards=function(){const c=o.apply(this,arguments); try{if(c&&c.shareCard&&state&&!locked){const b='<button class="btn" data-tab="guide">Open the Family file</button>', L=hoLastCopy();
-  c.shareCard=c.shareCard.replace(b,`<button class="btn" data-ho="sheet">${ic('lock')}Make a read-only copy</button>`+b).replace('</ul>',`<li><b>To let someone only read</b> (your husband or wife on a phone, or your CA), make a read-only copy: one locked web page with only what you tick. It opens in any browser and never replaces anything.${L?` Your last copy was made ${esc(hoDay(L.at))}.`:''}</li></ul>`)}}catch(e){console.error(e)} return c}}
+/* its own row under the "Send a copy" hint, so that hint ("This copy has no password…") still reads as being about the backup file */
+{const o=safeCards; safeCards=function(){const c=o.apply(this,arguments); try{if(c&&c.shareCard&&state&&!locked){const L=hoLastCopy();
+  c.shareCard=c.shareCard.replace('</ul>',`<li><b>To let someone only read</b> (your husband or wife on a phone, or your CA), make a read-only copy: one locked web page with only what you tick. It opens in any browser and never replaces anything.</li></ul>`);
+  const j=c.shareCard.lastIndexOf('</div>'); if(j>0) c.shareCard=c.shareCard.slice(0,j)+`<div class="ho-ro"><button class="btn" data-ho="sheet">${ic('lock')}Make a read-only copy</button><span class="hint">Locked with its own password, read-only.${L?` Your last copy was made ${esc(hoDay(L.at))}.`:''}</span></div>`+c.shareCard.slice(j)}}catch(e){console.error(e)} return c}}
 /* the Export menu in each page title, and File › Make a Read-only Copy… */
 {const o=expBtn; expBtn=function(){const r=o.apply(this,arguments); return r.replace('<p class="hint">These files are not locked.',`<button role="menuitem" data-ho="sheet">${ic('lock')}<span>Read-only copy (locked)</span></button><p class="hint">The PDF and Excel files are not locked.`)}}
 if(window.rootsHost&&rootsHost.onCommand) rootsHost.onCommand(c=>{if(String(c)==='roCopy'&&state&&!locked&&!setupV) hoCopyOpen()});

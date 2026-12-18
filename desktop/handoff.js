@@ -27,8 +27,13 @@ function setup(getWin) {
     const win = getWin();
     if (!win || e.sender !== win.webContents) return { ok: false, error: 'Not allowed' };
     html = String(html || '');
-    /* only a locked copy made by Roots: it must carry the locked box and no plain figures can be checked here, so check the shape */
-    if (!html || html.length > MAX || !html.includes('id="rootsBox"')) return { ok: false, error: 'This is not a locked copy' };
+    /* only a locked copy made by Roots. The figures inside are encrypted, so check the shape: one web page that starts as Roots
+       makes it, carries exactly one locked box (AES-GCM, PBKDF2) and has nothing outside it that looks like an amount */
+    const box = /<script type="application\/json" id="rootsBox">(\{[^<]*\})<\/script>/.exec(html);
+    let ok = !!html && html.length <= MAX && /^<!DOCTYPE html>/.test(html) && !!box && (html.match(/id="rootsBox"/g) || []).length === 1;
+    if (ok) { try { const b = JSON.parse(box[1]); ok = b.app === 'roots-copy' && b.kdf === 'PBKDF2-SHA256' && b.i >= 100000 && typeof b.ct === 'string' && typeof b.iv === 'string' } catch (err) { ok = false } }
+    if (ok) ok = !/₹/.test(html.replace(box[0], ''));
+    if (!ok) return { ok: false, error: 'This is not a locked copy' };
     try {
       const r = await dialog.showSaveDialog(win, {
         title: 'Save the read-only copy',

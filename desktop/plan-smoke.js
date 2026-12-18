@@ -609,16 +609,31 @@ app.whenReady().then(async () => {
       &&!/Sealed envelope|locker 114/i.test(all)&&adv===advOk&&!/\\b(buy|sell|best|recommended)\\b/i.test(all);
     state=defaults(); let empty=''; try{empty=hoBriefText(hoBrief('ca',t('ca')))+hoBriefText(hoBrief('lawyer',{us:1,own:1,noms:1,q:1}))}catch(e){empty='threw '+e.message}
     return JSON.stringify({ok:ok&&!/threw|NaN|undefined/.test(empty),why:(pl.match(/To place each month[^\\n]*/)||[''])[0]+' · adviser '+adv+'/'+advOk})`);
-  await check('p3-handoffs: hoFirstMonths: if You are not there ₹5 L at once, ₹3 L stopped, ₹15,000 a month short; if Spouse is not there ₹8 L and ₹60,000 over', `${S}
+  await check('p3-handoffs: hoFirstMonths: if You are not there ₹5 L at once, ₹3 L stopped, ₹12,750 a month short (other income counted); if Spouse is not there ₹8 L and ₹62,250 over; the accident rider is not counted as sure', `${S}
     const [a,b]=state.members, Y=hoFirstMonths(a.id), P=hoFirstMonths(b.id);
-    const ok=Y.can===5e5&&Y.stopped===3e5&&Y.diff===-15000&&Y.claim[0].amt===1e7&&P.can===8e5&&P.diff===60000&&!P.lifeOn;
+    const ok=Y.can===5e5&&Y.stopped===3e5&&Y.diff===-12750&&Y.claim[0].amt===1e7&&Y.claim.some(c=>c.acc)&&Y.claimSure===Y.claim.filter(c=>!c.acc).reduce((s,c)=>s+c.amt,0)&&P.can===8e5&&P.diff===62250&&!P.lifeOn;
     state=defaults(); const K=hoPack();
     return JSON.stringify({ok:ok&&K.months.length===0&&K.rows.length===0,why:'You: '+fmt(Y.can)+' / '+fmt(Y.stopped)+' / '+Y.diff+'; Spouse: '+fmt(P.can)+' / '+P.diff})`);
+  await check('p3-handoffs: edge families: one earner shows the monthly gap with nothing coming in; a pension in the pensioner\'s name stops (family pension not assumed); a rider is no gap in Who to call', `${S}
+    const sp=state.members.find(m=>m.rel==='spouse'), me=state.members[0]; sp.income=0; state.incomes=[];
+    const F=hoFirstMonths(me.id), h1=hoMonthsHTML(F);
+    state=sample(); const A=state.members.filter(m=>!isDep(m)); A.forEach(m=>{m.income=0}); state.incomes=[{id:uid(),owner:A[0].id,type:'pension',name:'Pension',amount:55000,freq:'m'}];
+    const G=hoFirstMonths(A[0].id), G2=hoFirstMonths(A[1].id), h2=hoMonthsHTML(G);
+    state=sample(); const calls=hoPack().calls.join(' ');
+    const ok=F.pay===0&&F.diff===-F.must&&/Still coming in each month/.test(h1)&&/nothing/.test(h1)&&/short/.test(h1)
+      &&G.stop.length===1&&G.stop[0].pension&&G.pay===0&&/smaller family pension/.test(h2)&&G2.pay===55000
+      &&/Accident rider on term plan: claim it with the term plan/.test(calls)&&!/Accident rider[^.]*insurer is not written/.test(calls);
+    return JSON.stringify({ok,why:'one earner '+F.diff+'; pension '+G.diff+' / '+G2.diff})`);
+  await check('p3-handoffs: copy password: six suggested words pass, four do not; the CA brief carries account numbers only when ticked', `${S}
+    const w=recWords(), four=w.slice(0,4).join(' '), six=w.slice(0,6).join(' ');
+    const t=Object.fromEntries(hoBriefParts('ca').map(x=>[x[0],!!x[3]])), off=hoBriefText(hoBrief('ca',t)), on=hoBriefText(hoBrief('ca',{...t,nums:true}));
+    const ok=hoPwScore(four)<3&&hoPwScore(six)>=3&&hoPwScore('Ab3!long-pass-phrase-here')>=3&&!/ending 4321/.test(off)&&/Not included: account numbers/.test(off)&&/ending 4321/.test(on)&&!/Not included: account numbers/.test(on);
+    return JSON.stringify({ok,why:'four '+hoPwScore(four)+', six '+hoPwScore(six)})`);
   await check('p3-handoffs: Family › If one of us is not there: the pack page, gaps, refresh stamps a date, a six-month reminder with no amount', `${S}
     tab='guide'; sub.guide='pack'; render(); const page=document.querySelector('#main').innerText, pill=[...document.querySelectorAll('#main button,#main a')].some(x=>/If one of us is not there/.test(x.textContent));
     const K=hoPack(); document.querySelector('[data-ho=refresh]').click(); const dlg=document.querySelector('#hoDlg[open]'); document.querySelector('[data-ho=stamp]').click();
     const r=shellReminders().find(x=>/^ho-pack:/.test(x.id)), still=sub.guide==='pack'&&tab==='guide';
-    const ok=/Where everything is/.test(page)&&/Money for the first months/.test(page)&&/How to claim each kind of money/.test(page)&&/page 3 of 3/.test(page)&&pill&&!!dlg&&state.hoPack.at>0&&!!r&&!/₹|\\d+\\s*(L|Cr)\\b/.test(r.title+r.body)&&r.go==='guide.pack'&&still&&K.gaps>0;
+    const ok=/Where everything is/.test(page)&&/Money for the first months/.test(page)&&/How to claim each kind of money/.test(page)&&/part 3 of 3/.test(page)&&pill&&!!dlg&&state.hoPack.at>0&&!!r&&!/₹|\\d+\\s*(L|Cr)\\b/.test(r.title+r.body)&&r.go==='guide.pack'&&still&&K.gaps>0;
     return JSON.stringify({ok,why:K.rows.length+' items, '+K.gaps+' gaps; reminder '+(r&&new Date(r.due).toDateString())})`);
   await check('p3-handoffs: nominees: up to four with shares that must add to 100%; the old single name reads as 100%', `${S}
     const fd=state.holdings.find(h=>h.name==='Fixed deposits'), pf=state.holdings.find(h=>h.name==='Employer PF'); const old=hoNomTxt(pf);
@@ -655,8 +670,9 @@ app.whenReady().then(async () => {
     tab='needs'; sub.needs='plan'; render(); const card=!!document.querySelector('#hoHelp [data-ho=brief][data-k=lawyer]');
     stOpen('backup'); const set=!!document.querySelector('#setp [data-ho=sheet]'); stClose&&stClose(); expSet(true); const exp=!!document.querySelector('.exp-menu [data-ho=sheet]'); expSet(false);
     hoCopyOpen('ca'); const d=document.getElementById('hoDlg'), n0=(state.hoCopies||[]).length; d.querySelector('#hoPw1').value='short'; d.querySelector('#hoPw2').value='short'; await hoMake(false); const weak=(state.hoCopies||[]).length===n0&&d.open;
-    d.querySelector('#hoPw1').value='lotus garden river mango'; d.querySelector('#hoPw2').value='lotus garden river melon'; await hoMake(false); const diff=(state.hoCopies||[]).length===n0&&d.open; d.close();
-    return JSON.stringify({ok:card&&set&&exp&&weak&&diff,why:[card,set,exp,weak,diff].join('/')})`);
+    d.querySelector('#hoPw1').value='lotus garden river mango'; d.querySelector('#hoPw2').value='lotus garden river melon'; await hoMake(false); const diff=(state.hoCopies||[]).length===n0&&d.open;
+    d.querySelector('#hoPw1').value='lotus garden river mango'; d.querySelector('#hoPw2').value='lotus garden river mango'; await hoMake(false); const four=(state.hoCopies||[]).length===n0&&d.open; d.close();
+    return JSON.stringify({ok:card&&set&&exp&&weak&&diff&&four,why:[card,set,exp,weak,diff,four].join('/')})`);
   /* ---- p3-handoffs end ---- */
 
   console.log(`${n - fails} of ${n} passed`);
