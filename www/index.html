@@ -1885,6 +1885,8 @@ details.ln-tp[open]>summary span.ln-s{display:none}
 .ln-ok li::before{content:"";position:absolute;left:3px;top:5px;width:6px;height:11px;border:solid var(--good);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .ln-dated{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--tl-amber,#b26a00) 12%,transparent);color:var(--text2);font-size:14px}
 .ln-dated b{color:var(--text)}
+.ln-india{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent,#1b64be) 9%,transparent);color:var(--text2);font-size:14px}
+.ln-india b{color:var(--text)}
 .ln-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .ln-none{color:var(--text3);padding:20px 4px}
 .ln-src{margin:28px 0 0;color:var(--text3);font-size:13px;line-height:1.55}
@@ -2392,6 +2394,16 @@ body.ob-full #hdrTheme{display:none}
 .rv-lead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 @media (max-width:640px){.rv-ban{flex-wrap:wrap} .rv-ov{padding:0} .rv-sh{max-height:none;min-height:100%;border-radius:0} .rv-f{flex-wrap:wrap} .rv-it{grid-template-columns:24px minmax(0,1fr)} .rv-last{grid-column:2;text-align:left}}
 /* R13: Learn by money-box cell; "Why this matters" on a Check-up card */
+.ln-sel{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);max-width:260px}
+.ln-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:8px}
+.ln-card{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;cursor:pointer}
+.ln-card:hover{border-color:var(--text3)} .ln-card b{font-size:15px;line-height:1.3} .ln-au{font-size:13px;color:var(--text3)}
+.ln-card .ln-bl{font-size:13px;color:var(--text2);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ln-card small{font-size:12px;color:var(--text3);margin-top:auto;padding-top:4px}
+.ln-bkh h2{margin:10px 0 2px} .ln-bkh p{margin:8px 0 0;color:var(--text2);line-height:1.55}
+.ln-also{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 0;font-size:13px;color:var(--text3)}
+.ln-also-c{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:5px 12px;cursor:pointer;text-align:left}
+.ln-also-c i{font-style:normal;color:var(--text3);margin-left:6px}
 .lnc-intro{align-items:center;padding:12px 16px!important;gap:10px 16px} .lnc-intro .ln-q{margin:0;flex:1 1 260px;font-size:14px;padding:8px 12px}
 .lnc-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:0 1 auto} .lnc-top .seg{flex:0 0 auto}
 .lnc{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}
@@ -3099,6 +3111,7 @@ button.io-s:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .fbk-k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);padding-top:2px}
 .fbk-tax{display:block;margin-top:4px;font-size:12px;color:var(--text3)}
 .fbk-acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fbk-lib .fbk-chip{white-space:normal;text-align:left}
 .fbk-more{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 16px;border-top:1px solid var(--border);font-size:13px;color:var(--text2)}
 .fbk-wsu{margin:14px 0 0;border:1px solid var(--border);border-radius:12px;padding:10px 14px;background:var(--surface)}
 .fbk-wsu h4{display:flex;align-items:center;gap:7px;margin:0 0 4px;font-size:14px}
@@ -4590,6 +4603,9 @@ body.b3-calm .nw-up.dn{background:var(--surface2);color:var(--text)}
 
 <script src="knowledge/lets-talk-money.js"></script>
 <script src="knowledge/lets-talk-mutual-funds.js"></script>
+<script src="knowledge/psychology-of-money.js"></script>
+<script src="knowledge/little-book-common-sense-investing.js"></script>
+<script src="knowledge/library.js"></script>
 <script>
 /* ---------- constants ---------- */
 const BUCKETS={equity:{label:'Shares',c:'--s1'},debt:{label:'Fixed income',c:'--s2'},realestate:{label:'Property',c:'--s3'},gold:{label:'Gold and silver',c:'--s4'},cash:{label:'Cash',c:'--s5'},other:{label:'Other',c:'--s6'}};
@@ -7731,19 +7747,32 @@ function kbTopics(){const k=window.ROOTS_KB; return k&&Array.isArray(k.books)?k.
 function kbScreenKey(){for(const k in ASK_GO){const g=ASK_GO[k]; if(g[0]===tab&&(!g[1]||g[1]===sub[tab])) return k} return ''}
 function kbFind(q,n){
   const t=' '+String(q||'').toLowerCase().replace(/[^a-z0-9'+\- ]+/g,' ').replace(/\s+/g,' ')+' ', here=kbScreenKey(), words=t.trim().split(' ').filter(w=>w.length>3);
-  return kbTopics().map(x=>{
+  const hits=kbTopics().map(x=>{
     let s=0;
     for(const g of x.tags||[]) if(t.includes(' '+g+' ')||(g.length>5&&t.includes(g))) s+=g.includes(' ')?4:3;
     for(const w of words) if(x.title.toLowerCase().includes(w)) s+=1;
     if(s&&x.go&&x.go===here) s+=2;
+    if(s) s+=kbWeight(x.book);
     return {x,s};
   }).filter(o=>o.s>=3).sort((a,b)=>b.s-a.s).slice(0,n||3).map(o=>o.x);
+  return hits.length?hits:kbFindWords(t,n);
 }
+/* When no whole tag phrase matches: single words. A note needs two of the question's words (four letters or more,
+   compared on their first five letters, so "stocks" meets "stock") among its tag and title words. */
+const KB_STOP=new Set(['what','which','should','would','could','about','there','their','with','from','have','that','this','when','much','many','does','into','your','good','best','more','than','will','want','need','some','also','very']);
+function kbFindWords(t,n){
+  const st=w=>w.slice(0,5), qs=[...new Set(t.trim().split(' ').filter(w=>w.length>3&&!KB_STOP.has(w)).map(st))]; if(qs.length<2) return [];
+  return kbTopics().map(x=>{const ws=new Set((x.title+' '+(x.tags||[]).join(' ')).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>3).map(st)); const s=qs.filter(w=>ws.has(w)).length; return {x,s:s?s+kbWeight(x.book)*.5:0}})
+    .filter(o=>o.s>=2).sort((a,b)=>b.s-a.s).slice(0,n||3).map(o=>o.x)}
+/* Library books (www/knowledge/library.js) are Roots' notes from published book summaries: they count a little less than the
+   four books read in full, and the "other" shelf (business, careers) only when the question clearly asks for it. */
+function kbWeight(b){return !b||!b.url?1:b.tier==='core'?0:b.tier==='mind'?0:b.tier==='investing'?-1:-3}
 function kbText(x){
-  const L=[`## ${x.title} (from "${x.book.title}" by ${x.book.author}, ${x.book.year}${x.chl?', '+x.chl.toLowerCase():x.ch?', chapter '+x.ch:''})`,x.summary];
+  const L=[`## ${x.title} (from "${x.book.title}" by ${x.book.author}, ${x.book.year}${x.book.url?', key idea':x.chl?', '+x.chl.toLowerCase():x.ch?', chapter '+x.ch:''})`,x.summary];
   if(x.rules&&x.rules.length) L.push('Rules of thumb:',...x.rules.map(r=>'- '+r));
   if(x.ok&&x.ok.length) L.push('The book says a family is doing OK if:',...x.ok.map(r=>'- '+r));
   if(x.dated&&x.dated.length) L.push('Dated:',...x.dated.map(r=>'- '+r));
+  if(x.india&&x.india.length) L.push('In India:',...x.india.map(r=>'- '+r));
   return L.join('\n');
 }
 function kbContext(q){
@@ -7966,6 +7995,7 @@ function lnTopic(x){
     ${x.rules&&x.rules.length?`<h4>Rules of thumb</h4><ul>${li(x.rules)}</ul>`:''}
     ${x.ok&&x.ok.length?`<h4>You are on track if</h4><ul class="ln-ok">${li(x.ok)}</ul>`:''}
     ${x.dated&&x.dated.length?x.dated.map(d=>`<div class="ln-dated"><b>Out of date:</b> ${esc(d)}</div>`).join(''):''}
+    ${x.india&&x.india.length?x.india.map(d=>`<div class="ln-india"><b>In India:</b> ${esc(d)}</div>`).join(''):''}
     ${go||askB?`<div class="ln-btns">${go}${askB}</div>`:''}</div></details>`;
 }
 function lnList(){
@@ -9472,8 +9502,16 @@ const LN_CELLS=[[1,'Cash flow',['emi','card']],[2,'Emergency fund',['ef']],[3,'H
 const LN_CELL_OF={'money-box':1,'cash-flow-accounts':1,'spending-limits':1,'money-killers':1,'couples-family':1,'mf-mindset':1,'emergency-fund':2,'debt-funds':2,'health-insurance':3,'health-older-preexisting':3,'critical-illness-accident':3,
   'life-insurance-term':4,'bundled-insurance-traps':4,'start-investing':5,'goal-buckets':5,'product-per-cell':5,'debt-fund-categories':5,'reduce-choice-by-box':5,'risk-o-meter':5,'mf-stories':5,'retirement-how-much':6,'retirement-assumptions':6,'exit-swp':6,'gold':8,'real-estate':8,'will-and-nomination':9};
 const LN_WHY={ef:'emergency-fund',med:'health-insurance',medp:'health-older-preexisting',life:'life-insurance-term',acc:'critical-illness-accident',emi:'spending-limits',card:'money-killers',save:'start-investing',ret:'retirement-how-much',will:'will-and-nomination'};
-const lnS={cell:0,bk:''};
-function lnCellOf(t){return LN_CELL_OF[t.id]||({insurance:3,retirement:6,goals:5,familyfile:9,cashflow:1,budget:1,moneyout:1,loans:1})[t.go]||7}
+const lnS={cell:0,bk:'',mode:'box',lb:''};
+/* The money box reads from the books read in full (no url); the library holds Roots' notes from published summaries.
+   Shelves follow each library book's tier. */
+const LN_SHELVES=[['full','Read in full','The books Roots has read cover to cover. Their notes sit in your money box.'],['core','Everyday money','Saving, spending, debt, insurance, retirement and simple investing.'],['mind','Money and the mind','How feelings and habits steer money decisions.'],['investing','Investing and markets','Picking shares, value investing, market cycles and history.'],['other','Beyond money','Work, business and decisions: ideas that touch a family’s money now and then.']];
+function lnFull(){return lnBooks().filter(b=>!b.url)}
+function lnLib(){return lnBooks().filter(b=>b.url)}
+/* A note's money-box cell: the fixed list, else its screen, else words in its title and tags (books added later) */
+const LN_CELL_KW=[[2,/emergency|rainy day|cushion|job loss|buffer/],[3,/health (insurance|cover)|mediclaim|hospital/],[4,/term (plan|insurance|cover)|life (insurance|cover)/],[9,/(write|make|making|writing|your|a) will\b|\bwills?\b and|nominee|nomination|succession|estate plan/],[6,/retire|pension|work optional|financial independence|\bfire\b|4% rule|withdrawal rate/],[5,/\bgoal|child.{0,4}education|house down payment|sinking fund/],[8,/\bgold\b|real estate|property|buy a house|rent or buy/],[1,/budget|spending|credit card|\bdebt\b(?! fund)|\bemis?\b|loan|cash flow|salary day|save more|saving rate/]];
+function lnCellKw(t){if(/^lets-talk-/.test(t.book&&t.book.id)) return 0; const h=(t.title+' '+(t.tags||[]).join(' ')).toLowerCase(); const m=LN_CELL_KW.find(([,r])=>r.test(h)); return m?m[0]:0}
+function lnCellOf(t){return LN_CELL_OF[t.id]||({insurance:3,retirement:6,fire:6,goals:5,familyfile:9,wills:9,cashflow:1,budget:1,moneyout:1,loans:1,property:8})[t.go]||lnCellKw(t)||7}
 function lnStatus(n){
   const c=LN_CELLS.find(x=>x[0]===n); let hc=[]; try{hc=healthChecks()}catch(e){}
   const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
@@ -9483,7 +9521,7 @@ function lnStatus(n){
   const xs=hc.filter(x=>c[2].includes(x.key)&&!x.opt); if(!xs.length) return {st:'na',w:'Not checked yet',line:''};
   const rank={none:3,low:2,na:1,ok:0}, w=xs.slice().sort((a,b)=>rank[b.st]-rank[a.st])[0];
   return {st:w.st,w:w.st==='ok'?'In place':w.st==='na'?'Not checked yet':strip(w.word),line:strip(w.ok===false&&w.gap?w.gap.charAt(0).toUpperCase()+w.gap.slice(1)+(w.now?' · '+w.now+(w.aim?' of '+w.aim:''):''):w.now?w.now+(w.aim?' · aim '+w.aim:''):w.have)}}
-function lnTopics(){return kbTopics().filter(t=>!lnS.bk||t.book.id===lnS.bk)}
+function lnTopics(){return kbTopics().filter(t=>!t.book.url&&(!lnS.bk||t.book.id===lnS.bk))}
 function lnCellsHTML(){
   const ts=lnTopics(), st=LN_CELLS.map(c=>({c,s:lnStatus(c[0]),n:ts.filter(t=>lnCellOf(t)===c[0]).length}));
   if(!lnS.cell){const f=st.find(x=>x.n&&(x.s.st==='none'||x.s.st==='low')); lnS.cell=f?f.c[0]:1}
@@ -9494,25 +9532,49 @@ function lnCellsHTML(){
   const go=cur.c[0]===5?`data-tab="needs" data-sub="goals"`:cur.c[0]===6?`data-tab="needs" data-sub="retire"`:cur.c[0]===8?`data-tab="data" data-sub="mix"`:cur.c[0]===9?`data-tab="guide" data-sub="wills"`:`data-tab="sugg" data-sub="check"`; /* v7: future: the new places */
   const goN=({5:'Goals',6:'Retirement',8:'Our mix',9:'Wills & nominees'})[cur.c[0]]||'Check-up';
   return `<div class="lnc">${list}<div class="lnc-r"><div class="lnc-h"><div><b>${cur.c[0]} · ${esc(cur.c[1])}</b><span class="hint">Your family: ${cur.s.line||esc(cur.s.w)}</span></div>${ck?`<button class="btn sm" ${go}>See in ${goN} ›</button>`:''}</div>
-    ${tps.map(t=>lnTopic(t).replace('<span class="ln-s">',`<span class="ln-bk">${esc(t.book.title)}</span><span class="ln-s">`)).join('')||'<p class="hint">No topic in this book for this cell. Choose “Both books”.</p>'}</div></div>
+    ${tps.map(t=>lnTopic(t).replace('<span class="ln-s">',`<span class="ln-bk">${esc(t.book.title)}</span><span class="ln-s">`)).join('')||'<p class="hint">No topic in this book for this cell. Choose “All books”.</p>'}${lnAlso(cur.c[0])}</div></div>
     <p class="hint" style="margin:10px 0 0">The status is the same one Check-up shows. Cells are in the book’s order, so the first amber or red one is the next thing to read.</p>`}
 {const l0=lnList; lnList=function(){return lnQ.q?l0.apply(this,arguments):lnCellsHTML()}}
+function lnLibMore(t){const n=(t.book.topics||[]).length; return n>1?`<span class="lnk" role="link" tabindex="0" data-lnlib="${esc(t.book.id)}">All ${n} notes from this book ›</span>`:''}
+/* "Also in the library": a few library notes for this money-box cell, everyday-money shelf first */
+function lnAlso(cell){const ts=kbTopics().filter(t=>t.book.url&&(t.book.tier==='core'||t.book.tier==='mind')&&lnCellOf(t)===cell);
+  if(!ts.length) return ''; const pick=[...ts.filter(t=>t.book.tier==='core'),...ts.filter(t=>t.book.tier!=='core')].slice(0,6);
+  return `<div class="ln-also"><span>Also in the library:</span>${pick.map(t=>`<button type="button" class="ln-also-c" data-lnwhy="${esc(t.id)}" title="${esc(t.book.title)} by ${esc(t.book.author)}">${esc(t.title)}<i>${esc(t.book.title)}</i></button>`).join('')}</div>`}
+function lnShelfOf(b){return !b.url?'full':LN_SHELVES.some(x=>x[0]===b.tier)?b.tier:'other'}
+function lnCard(b){const n=(b.topics||[]).length;
+  return `<button type="button" class="ln-card" data-lnlib="${esc(b.id)}"><b>${esc(b.title)}</b><span class="ln-au">${esc(b.author)}${b.year?' · '+b.year:''}</span>${b.blurb?`<span class="ln-bl">${esc(b.blurb)}</span>`:''}<small>${n} note${n===1?'':'s'}${b.url?'':' · read in full'}</small></button>`}
+function lnShelves(){return LN_SHELVES.map(([k,l,d])=>{const bs=lnBooks().filter(b=>lnShelfOf(b)===k); if(!bs.length) return '';
+  return `<section class="ln-shelf"><div class="ln-ch">${esc(l)} <b>· ${bs.length} book${bs.length===1?'':'s'}</b></div><p class="hint" style="margin:0 0 10px">${esc(d)}</p><div class="ln-grid">${bs.map(lnCard).join('')}</div></section>`}).join('')}
+function lnBookPage(b){
+  const ch=n=>{const c=(b.chapters||[]).find(x=>x.ch===n); return c?c.name:''};
+  const ts=(b.topics||[]).map(t=>({...t,book:b})).sort((a,c)=>a.ch-c.ch); let last=null, out='';
+  for(const t of ts){const lab=b.url?'':t.chl||(t.ch?'Chapter '+t.ch+(ch(t.ch)?' · '+ch(t.ch):''):'The whole book'); if(lab!==last){if(lab) out+=`<div class="ln-ch">${esc(lab)}</div>`; last=lab} out+=lnTopic(t)}
+  const g=LN_GUIDES[b.id];
+  const src=b.url?`<p class="hint" style="margin:6px 0 0">Roots’ own short notes on the book’s ideas, drawing on Edelweiss Mutual Fund’s published book summary and the book itself. Read the book for the full story.</p>`:`<p class="hint" style="margin:6px 0 0">Roots read this book in full. Its notes also sit in your money box.</p>`;
+  return `<div class="card ln-bkh"><button type="button" class="btn sm" data-lnlib="">${ic('chev')}All books</button><h2>${esc(b.title)}</h2><div class="ln-au">${esc(b.author)}${b.year?' · '+b.year:''}</div>${b.blurb?`<p>${esc(b.blurb)}</p>`:''}${src}${g?`<a class="btn sm" style="margin-top:8px" href="${g}" target="_blank">${ic('guide')}Illustrated guide</a>`:''}</div>${out}`}
+{const l1=lnList; lnList=function(){if(lnQ.q) return l1.apply(this,arguments); if(lnS.mode!=='lib') return l1.apply(this,arguments); const b=lnS.lb&&lnBooks().find(x=>x.id===lnS.lb); return b?lnBookPage(b):lnShelves()}}
 {const v0=vLearn; vLearn=function(){
   const books=lnBooks(); if(!books.length) return v0.apply(this,arguments);
-  const g=lnS.bk&&LN_GUIDES[lnS.bk], n=lnTopics().length;
-  return `<div class="card ln-intro lnc-intro"><div class="lnc-top"><div class="seg" role="radiogroup" aria-label="Which book">${[['','Both books'],...books.map(b=>[b.id,b.title])].map(([k,l])=>`<button role="radio" aria-checked="${lnS.bk===k}" class="${lnS.bk===k?'on':''}" data-lnbk="${esc(k)}" aria-label="${esc(l)}">${esc(l).replace(/^Let&#39;s Talk /,'<span class="lnbk-p">Let&#39;s Talk </span>')}</button>`).join('')}</div><span class="hint">${n} short notes, sorted by your money box</span>${g?`<a class="btn sm" href="${g}" target="_blank">${ic('guide')}Illustrated guide</a>`:''}</div>
-    <input class="ln-q" type="search" placeholder="Search both books, e.g. term plan, SIP, index fund" aria-label="Search the notes" value="${esc(lnQ.q)}" data-learn-q></div>
+  const full=lnFull(), lib=lnLib(), box=lnS.mode!=='lib';
+  const g=box&&lnS.bk&&LN_GUIDES[lnS.bk], n=box?lnTopics().length:lib.length;
+  const modes=`<div class="seg" role="radiogroup" aria-label="How to read"><button role="radio" aria-checked="${box}" class="${box?'on':''}" data-lnmode="box">Your money box</button><button role="radio" aria-checked="${!box}" class="${box?'':'on'}" data-lnmode="lib">Library · ${books.length} books</button></div>`;
+  const pick=box?`<select class="ln-sel" aria-label="Which book" data-lnbksel>${[['','All '+full.length+' books'],...full.map(b=>[b.id,b.title])].map(([k,l])=>`<option value="${esc(k)}"${lnS.bk===k?' selected':''}>${esc(l)}</option>`).join('')}</select>`:'';
+  const hint=box?`${n} short notes, sorted by your money box`:`${lib.length} more books, as short notes`;
+  return `<div class="card ln-intro lnc-intro"><div class="lnc-top">${modes}${pick}<span class="hint">${hint}</span>${g?`<a class="btn sm" href="${g}" target="_blank">${ic('guide')}Illustrated guide</a>`:''}</div>
+    <input class="ln-q" type="search" placeholder="Search all ${books.length} books, e.g. term plan, SIP, index fund, debt" aria-label="Search the notes" value="${esc(lnQ.q)}" data-learn-q></div>
     <div id="lnList">${lnList()}</div>
-    <p class="ln-src">Roots’ own short notes on the ideas in the books, not the books themselves. General education, not personal advice. Figures are from the books’ editions (${books.map(x=>x.year).join(' and ')}); tax rules in particular have changed since. For specific products, tax or legal questions, talk to a SEBI-registered investment adviser or a CA.</p>`}}
+    <p class="ln-src">Roots’ own short notes on the ideas in the books, not the books themselves. Library notes are made from Edelweiss Mutual Fund’s published book summaries; many of those books were written for American readers, so look for the “In India” lines. General education, not personal advice. Figures are from each book’s edition; tax rules in particular change. For specific products, tax or legal questions, talk to a SEBI-registered investment adviser or a CA.</p>`}}
 function lnOpenTopic(id){const t=kbTopics().find(x=>x.id===id); if(!t) return; if(typeof stg!=='undefined'&&stg.open) stClose(); if(typeof ask!=='undefined'&&ask.open) askAct('askClose');
-  tab='learn'; lnQ.q=''; lnS.cell=lnCellOf(t); if(lnS.bk&&lnS.bk!==t.book.id) lnS.bk=''; editing=null; render();
+  tab='learn'; lnQ.q=''; if(t.book.url){lnS.mode='lib'; lnS.lb=t.book.id} else {lnS.mode='box'; lnS.cell=lnCellOf(t); if(lnS.bk&&lnS.bk!==t.book.id) lnS.bk=''} editing=null; render();
   const d=[...document.querySelectorAll('#lnList details.ln-tp')].find(x=>x.dataset.id===id); if(d){d.open=true; d.scrollIntoView({block:'start'}); window.scrollBy(0,-70)} else window.scrollTo(0,0)}
 function ckWhy(x){const id=LN_WHY[x&&x.key]; return id&&kbTopics().some(t=>t.id===id)?`<span class="ck-learn noprint" role="link" tabindex="0" data-lnwhy="${id}">${ic('guide')}Why this matters ›</span>`:''}
 addEventListener('click',e=>{
   const w=e.target.closest&&e.target.closest('[data-lnwhy]'); if(w&&state&&!locked){e.preventDefault(); e.stopPropagation(); lnOpenTopic(w.dataset.lnwhy); return}
+  const m=e.target.closest&&e.target.closest('[data-lnmode],[data-lnlib]'); if(m&&state&&!locked){e.preventDefault(); e.stopPropagation(); if(m.dataset.lnmode){lnS.mode=m.dataset.lnmode; lnS.lb=''} else {lnS.mode='lib'; lnS.lb=m.dataset.lnlib||''; lnQ.q=''} render(); window.scrollTo(0,0); return}
   const c=e.target.closest&&e.target.closest('[data-lncell],[data-lnbk]'); if(c&&state&&!locked){e.preventDefault(); e.stopPropagation(); if(c.dataset.lncell){lnS.cell=+c.dataset.lncell; const l=document.getElementById('lnList'); if(l){l.innerHTML=lnList(); askDecorate()}} else{lnS.bk=c.dataset.lnbk||''; render()}}
 },true);
-addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.dataset&&e.target.dataset.lnwhy){e.preventDefault(); e.stopPropagation(); lnOpenTopic(e.target.dataset.lnwhy)}},true);
+addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.dataset&&e.target.dataset.lnlib!=null&&e.target.tagName!=='BUTTON'){e.preventDefault(); e.target.click(); return} if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.dataset&&e.target.dataset.lnwhy){e.preventDefault(); e.stopPropagation(); lnOpenTopic(e.target.dataset.lnwhy)}},true);
+document.addEventListener('change',e=>{const i=e.target; if(i&&i.matches&&i.matches('[data-lnbksel]')){lnS.bk=i.value||''; render()}});
 document.addEventListener('input',e=>{const i=e.target; if(i&&i.matches&&i.matches('[data-learn-q]')&&!i.value.trim()){const l=document.getElementById('lnList'); if(l) l.innerHTML=lnList()}});
 
 /* ---- R15: one header on every page. Row 1: title, page tabs, one main button. Row 2: whose figures, other actions.
@@ -10760,7 +10822,7 @@ document.addEventListener('click',e=>{
 let mmFlow='', mmHi='', mmB={amt:0,k:'bonus'}, mmP={pay:50000,freq:'y',n:15,get:1200000,t:20,a:['','','','','','']};
 function mmReset(){mmFlow=''; mmHi=''; mmB={amt:0,k:'bonus'}; mmP={pay:50000,freq:'y',n:15,get:1200000,t:20,a:['','','','','','']}}
 function mmR(){if(!state.moments||typeof state.moments!=='object') state.moments={}; const M=state.moments; if(!M.dis||typeof M.dis!=='object') M.dis={}; return M}
-function mmChip(id){const t=kbTopics().find(x=>x.id===id); return t?`<button type="button" class="mm-bk" data-lnwhy="${esc(id)}" title="Opens the Learn note: ${esc(t.title)}">${esc(t.book.title)} · Ch ${t.ch} ›</button>`:''}
+function mmChip(id){const t=kbTopics().find(x=>x.id===id); return t?`<button type="button" class="mm-bk" data-lnwhy="${esc(id)}" title="Opens the Learn note: ${esc(t.title)}">${esc(t.book.title)} · ${esc(bkCh(t))} ›</button>`:''}
 function mmChips(ids){const h=ids.map(mmChip).join(''); return h?`<div class="mm-bks">${h}</div>`:''}
 function mmPoss(n){return ckYou(n)?'Your':esc(n)+'’s'}
 function mmF1(x){return (Math.round(x*10)/10).toFixed(1).replace(/\.0$/,'')}
@@ -11082,7 +11144,7 @@ const mx7Tag=s=>`<span class="mx7-st fst-${s.k}">${ic(FOLD_ST[s.k]||'clock')}${e
 const mx7P=x=>Math.round(x*100)+'%';
 const mx7And=l=>l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]||'';
 /* a book chip: opens the Learn note (topic id → book and chapter from www/knowledge) */
-function mx7Chip(id){const t=kbTopics().find(x=>x.id===id); return t?`<button type="button" class="mx7-bk noprint" data-lnwhy="${esc(id)}" title="${esc(t.title)}: open the note in Learn">${esc(t.book.title)} · Ch ${t.ch} ›</button>`:''}
+function mx7Chip(id){const t=kbTopics().find(x=>x.id===id); return t?`<button type="button" class="mx7-bk noprint" data-lnwhy="${esc(id)}" title="${esc(t.title)}: open the note in Learn">${esc(t.book.title)} · ${esc(bkCh(t))} ›</button>`:''}
 const mx7Chips=(...ids)=>{const seen=new Set(); return `<span class="mx7-bks">${ids.map(mx7Chip).filter(c=>{const l=c.replace(/^[^>]*>/,''); if(!c||seen.has(l)) return false; seen.add(l); return true}).join('')}</span>`}; /* one chip per book chapter */
 /* the kind of a fund, from the statement sub-category, the kind typed in, or the name */
 const FK7_L={index:'Index fund',large:'Large cap',largemid:'Large & mid cap',mid:'Mid cap',small:'Small cap',multi:'Multi cap',flexi:'Flexi cap',elss:'Tax saver (ELSS)',focused:'Focused',value:'Value or contra',divy:'Dividend yield',sector:'Sector or theme',intl:'Abroad',aggr:'Aggressive hybrid',baf:'Balanced advantage',multiasset:'Multi-asset',cons:'Conservative hybrid',eqsav:'Equity savings',arb:'Arbitrage',liquid:'Liquid',overnight:'Overnight',mm:'Money market',bpsu:'Banking & PSU',short:'Short duration or corporate bond',gilt:'Government (gilt)',dyn:'Dynamic bond or floater',credit:'Credit risk','eq?':'Equity, kind not known','hyb?':'Hybrid, kind not known','debt?':'Debt, kind not known'};
@@ -11264,7 +11326,7 @@ var bkMemo=null, bkRuleList=null;
 var BK_NAMES={checkup:'Check-up',flow:'Income & spending',holdings:'Investments',funds:'Fund health',property:'Property',loans:'Loans',insurance:'Insurance',goals:'Goals',retire:'Retirement',family:'Family'};
 var BK_CELLS=[['cf','1 · Cash flow'],['ef','2 · Emergency fund'],['med','3 · Health cover'],['life','4 · Life cover'],['goals','5–7 · Goals'],['ret','8 · Retirement'],['funds','Investing in funds'],['gold','9 · Gold'],['home','10 · Home'],['will','11 · Will and nominees'],['rev','Review']];
 function bkTopic(id){return kbTopics().find(t=>t.id===id)||null}
-function bkCh(t){return t.chl&&!/^\d/.test(t.chl)?t.chl:t.ch?'Ch '+t.ch:'the book'}
+function bkCh(t){if(t.book&&t.book.url) return 'Key idea'; return t.chl&&!/^\d/.test(t.chl)?t.chl:t.ch?'Ch '+t.ch:'the book'}
 function bkChip(id,lab){const t=bkTopic(id); if(!t) return ''; return `<span class="fbk-chip noprint" role="link" tabindex="0" data-lnwhy="${esc(id)}" title="Read the note: ${esc(t.title)}">${ic('book')}${esc(lab||t.book.title+' · '+bkCh(t))} ›</span>`}
 function bkGuide(t){const g=LN_GUIDES[t.book.id]; return g?g+(t.chl==='Appendix'?'#appx':t.ch?'#ch'+t.ch:''):''}
 function bkS(t,k){return {t,k}}
@@ -11445,16 +11507,36 @@ function bkAll(){if(!state) return []; if(bkMemo&&bkMemo.s===state) return bkMem
 /* up to 3 insights for a screen, watch-outs first: {id, title, figure, yardstick, step, status:{t,k}, topic} */
 function bookInsights(screen){return bkSort(bkAll().filter(x=>x.screens.includes(screen))).slice(0,3).map(x=>({id:x.id,title:x.t,figure:x.fig,yardstick:x.yard,step:x.step,status:x.st,topic:x.topic,go:x.go}))}
 function bkGoLink(x,lab){const g=x.go||{}; return g.t?`<a href="#" class="fbk-go" data-foldgo="${esc(g.fg||'bk-'+x.id)}" data-tab="${esc(g.t)}"${g.s?` data-sub="${esc(g.s)}"`:''}>${esc(lab||g.l)} ›</a>`:''}
+/* More books that make the same point as a rule: up to two chips after the rule's own note. Ids must exist in
+   www/knowledge/*.js (a missing one shows nothing). Library chips are labelled by the book's title alone. */
+const BK_ALSO={invest10:['pom-savings-rate','iwt-automate','smm-split-income'],limits:['pom-savings-rate','tmnd-live-below-means','mmmw-budget-real-life'],couples:['pom-no-ones-crazy','bf-money-date','tfd-talk-money'],
+  efsize:['pom-room-for-error','ggwm-save-fund','anti-fragile-household'],efwhere:['bf-buckets-accounts'],boxorder:['pom-survival-first','ggwm-whole','mmg-security-before-more'],review:['lbcsi-age-in-bonds','unsh-asset-allocation-diversify'],
+  lifecover:['pom-single-point-of-failure','rpm-insurance-review','ggwm-protect'],healthown:['ggwm-protect'],termonly:['bf-simple-index-insure'],goalswritten:['pom-youll-change','opfp-start-with-life'],goalplace:['lbcsi-age-in-bonds','spw-stocks-bonds-mix'],
+  saveage:['pom-compounding-time','rpm-save-early','jkb-save-more'],oxygen:['rpm-save-early'],retmult:['pom-enough','ymyl-enough-and-fi','spw-us-retirement-accounts'],afterret:['pom-lower-return-assumption','dwz-spend-down','rpm-three-stages'],rule72:['pom-compounding-time','aow-stoicism-time'],
+  directgrowth:['lbcsi-tyranny-of-costs','csmf-costs-matter','unsh-costs-and-fees'],fundcount:['lbcsi-own-whole-market','spw-one-index-fund','csmf-simplicity-honesty'],fundchoice:['lbcsi-needle-haystack','csmf-index-funds'],sipfalls:['pom-volatility-is-a-fee','tbg-behaviour-gap','unsh-market-falls-normal'],
+  stp:['lbcsi-what-we-know','jkb-keep-buying'],propshare:['pom-reasonable-not-rational','rdpd-assets-liabilities'],costly:['pom-avoid-ruin','iwt-credit-banks','bf-kill-debt'],emishare:['pom-expectations-and-debt','opfp-debt-and-big-purchases'],will:['rpm-succession'],nominees:['rpm-succession']};
+function bkAlso(x){const seen=new Set([x.topic]); return (BK_ALSO[x.id]||[]).filter(id=>!seen.has(id)&&seen.add(id)).slice(0,2).map(id=>{const t=bkTopic(id); return t?bkChip(id,t.book.url?t.book.title:'')+'':''}).join('')}
 function bkFold(x){
   const L=(k,v)=>`<div class="fbk-l"><span class="fbk-k">${k}</span><span>${v}</span></div>`, here=x.go&&x.go.t===tab&&(x.go.s||'')===(sub[tab]||'');
-  const inner=`<div class="fbk-b">${L('Your figure',x.fig)}${L('Book’s rule of thumb',x.yard)}${L('One thing to do',x.step+(x.tax?`<span class="fbk-tax">${taxAsOf()}</span>`:''))}${L('Read more',`<span class="fbk-acts">${bkChip(x.topic)}${here?'':bkGoLink(x,'See in '+x.go.l)}</span>`)}</div>`;
+  const inner=`<div class="fbk-b">${L('Your figure',x.fig)}${L('Book’s rule of thumb',x.yard)}${L('One thing to do',x.step+(x.tax?`<span class="fbk-tax">${taxAsOf()}</span>`:''))}${L('Read more',`<span class="fbk-acts">${bkChip(x.topic)}${bkAlso(x)}${here?'':bkGoLink(x,'See in '+x.go.l)}</span>`)}</div>`;
   return fold('bk-'+x.id,esc(x.t),x.fig,x.st,inner,{icon:'book',cls:'fbk-f'}).replace('<span class="fst ',bkChip(x.topic)+'<span class="fst ');
 }
-function bookStrip(screen){const all=bkSort(bkAll().filter(x=>x.screens.includes(screen))); if(!all.length) return '';
+/* "From the library": up to three notes from the other books (read in full first, then the everyday-money and
+   money-and-the-mind shelves) whose screen is this one. Chosen fresh each day, so the shelf turns over. Each opens in Learn. */
+const BK_LIBGO={checkup:['checkup','home'],flow:['cashflow','moneyout','moneyin','budget'],holdings:['investments','mix','growth'],funds:['funds','mix'],property:['property'],loans:['loans'],insurance:['insurance'],goals:['goals','growth'],retire:['retirement','fire','workoptional'],family:['people','wills','familyfile']};
+function bkLib(screen){const gs=BK_LIBGO[screen]; if(!gs) return []; const used=new Set(bkAll().flatMap(x=>[x.topic,...(BK_ALSO[x.id]||[])]));
+  const ts=kbTopics().filter(t=>!/^lets-talk-/.test(t.book.id)&&gs.includes(t.go)&&!used.has(t.id)&&(!t.book.url||t.book.tier==='core'||t.book.tier==='mind'));
+  const rank=t=>(t.book.url?1:0)*2+(t.book.tier==='mind'?1:0), day=Math.floor(Date.now()/864e5);
+  const by={}; for(const t of ts){(by[rank(t)]=by[rank(t)]||[]).push(t)}
+  const out=[], seenB=new Set(); for(const k of Object.keys(by).sort()){const L=by[k]; for(let i=0;i<L.length&&out.length<3;i++){const t=L[(i+day)%L.length]; if(seenB.has(t.book.id)) continue; seenB.add(t.book.id); out.push(t)}}
+  return out}
+function bkLibLine(screen){const ts=bkLib(screen); if(!ts.length) return '';
+  return `<div class="fbk-more fbk-lib"><span>From the library:</span>${ts.map(t=>`<span class="fbk-chip noprint" role="link" tabindex="0" data-lnwhy="${esc(t.id)}" title="${esc(t.book.title)} by ${esc(t.book.author)}: open the note in Learn">${ic('book')}${esc(t.title)} <i style="font-style:normal;opacity:.7">· ${esc(t.book.title)}</i> ›</span>`).join('')}</div>`}
+function bookStrip(screen){const all=bkSort(bkAll().filter(x=>x.screens.includes(screen))); if(!all.length){const lib=bkLibLine(screen); return lib?`<section class="fbk-strip noprint" aria-label="From the library">${lib}</section>`:''}
   const top=all.slice(0,3), more=all.slice(3), w=top.some(x=>x.st.k==='bad'||x.st.k==='mid');
   const head=`<div class="fbk-h">${ic('book')}<b>From the books</b><span>${top.length} for ${esc(BK_NAMES[screen]||'this page')}${w?' · watch-outs first':''}</span></div>`;
   const ml=more.length?`<div class="fbk-more"><span>${more.length} more from the books:</span>${more.map(x=>bkChip(x.topic,x.t)).join('')}</div>`:'';
-  return `<section class="fbk-strip noprint" aria-label="From the books">${head}${foldList([...top.map(bkFold),ml])}</section>`}
+  return `<section class="fbk-strip noprint" aria-label="From the books">${head}${foldList([...top.map(bkFold),ml])}${bkLibLine(screen)}</section>`}
 function bkScreen(){
   if(tab==='sugg') return (sub.sugg||'check')==='check'&&ckReady()?'checkup':'';
   if(tab==='flow') return (sub.flow||'sum')==='sum'?'flow':'';
@@ -11469,6 +11551,7 @@ function bkPlace(){if(!state||locked||setupV) return; const s=bkScreen(); if(!s)
 function bkNote(x){const t=x&&x.book?x:bkTopic(x&&x.id); if(!t) return ''; const rs=bkSort(bkAll().filter(r=>r.topic===t.id)), g=bkGuide(t);
   const chL=t.chl==='Appendix'?'Appendix':t.ch?'Chapter '+t.ch:'the whole book';
   const where=rs.length?`<div class="fbk-wsu"><h4>${ic('book')}Where this shows up for you</h4>${rs.map(r=>`<div class="fbk-wr"><span class="fbk-wt"><b>${esc(r.t)}</b><span class="fst fst-${r.st.k}">${FOLD_ST[r.st.k]?ic(FOLD_ST[r.st.k]):''}${esc(r.st.t)}</span></span><span class="fbk-wf">${r.fig}</span>${bkGoLink(r)}</div>`).join('')}</div>`:'';
+  if(t.book.url) return where+`<div class="fbk-read"><span>From the library: <i>${esc(t.book.title)}</i> by ${esc(t.book.author)}${t.book.year?` (${t.book.year})`:''}. ${lnLibMore(t)}</span></div>`;
   return where+`<div class="fbk-read">${g?`<a class="fbk-gd" href="${esc(g)}" target="_blank" rel="noopener">${ic('guide')}Read the guide: ${chL} ›</a>`:''}<span>In your copy of the book: <i>${esc(t.book.title)}</i>, ${chL.toLowerCase()}</span></div>`}
 {const t0=lnTopic; lnTopic=function(x){const h=t0.apply(this,arguments); try{const n=bkNote(x); return n?h.replace(/<\/div><\/details>\s*$/,n+'</div></details>'):h}catch(e){console.error(e); return h}}}
 /* Home: the books' watch-outs join "Did you know?" (one line, most useful first); a fact that repeats the next step is left out */

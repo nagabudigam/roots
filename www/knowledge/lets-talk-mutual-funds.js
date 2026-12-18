@@ -9,6 +9,7 @@ window.ROOTS_KB.books.push({
   title: "Let's Talk Mutual Funds",
   author: 'Monika Halan',
   year: 2023,
+  blurb: 'The sequel, all about mutual funds in India: how they work, costs, direct plans, index funds, picking a few good funds for each goal, and taking money out.',
   topics: [
 
 { id: 'mf-mindset', ch: 1, title: 'Five shifts in how a family thinks about money', go: '',
