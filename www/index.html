@@ -2518,6 +2518,14 @@ details.hm-why[open] summary{margin-bottom:10px}
 .ob-bx b{display:block;font-size:14px}.ob-bx>span:last-child{color:var(--text2);font-size:13px}.ob-bxn{float:right;font-size:11px;color:var(--text3);font-weight:600}
 .ob-bxlg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--text2);margin-top:12px}.ob-bxlg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:4px;margin-right:5px;vertical-align:-1px;background:color-mix(in srgb,var(--text) 18%,transparent)}
 .ob-bxlg .ok::before{background:var(--good)}.ob-bxlg .low::before{background:var(--warn)}.ob-bxlg .none::before{background:var(--crit)}
+.ob-cks{max-width:820px;margin-top:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:2px 16px}
+.ob-ck{display:flex;align-items:flex-start;gap:6px 12px;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid var(--border)}.ob-ck:last-child{border-bottom:0}
+.ob-ckn{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--wash);color:var(--text2)}
+.ob-ckn .ic{width:14px;height:14px}.ob-ck.ok .ob-ckn{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.ob-ckt{flex:1 1 220px;min-width:0}.ob-ckt b{display:block;font-size:15px;font-weight:600;line-height:24px;color:var(--text)}.ob-ckt span{display:block;font-size:13px;color:var(--text2);margin-top:1px}
+.ob-ckw{flex:none;font-size:12px;font-weight:600;line-height:22px;padding:0 9px;border-radius:7px;white-space:nowrap;background:var(--wash);color:var(--text2);margin-top:1px}
+.ob-ck.ok .ob-ckw{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}.ob-ck.low .ob-ckw{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}.ob-ck.none .ob-ckw{background:color-mix(in srgb,var(--crit) 12%,transparent);color:var(--crit)}
+.ob-ckfirst{max-width:820px;margin-top:14px}
 .ob-bxgo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 30px}.ob-bxgo .hint{flex:1 1 260px}.ob-bxgo .btn .ic{width:15px;height:15px}
 .ob-inner[data-step=box] .ob-note,.ob-inner[data-step=done] .ob-note{max-width:820px}
 /* v7: look — N7-A "indigo means act" and N8-A buttons. Indigo only for the main button, the selected item and links;
@@ -6673,13 +6681,13 @@ function obBody(k){
     const t=totals(), S=mbSum(), fin=k==='done', nx=S.next, G=[['Protect first',['cf','ef','med','life']],['Then invest by when you need it',['near','mid','far','ret']],['And the rest',['gold','home','will']]];
     const hs=state.holdings.filter(h=>h.imp), fu=hs.filter(h=>['eqmf','hybmf','debtmf'].includes(h.cls)).length, sh=hs.filter(h=>h.cls==='stocks').length, nm=new Set(hs.map(h=>h.owner)).size, np=state.policies.filter(p=>(p.files||[]).length).length;
     const papers=fu||sh||np?`From your papers: ${[fu?fmCnt(fu,'fund','funds'):'',sh?fmCnt(sh,'share','shares'):''].filter(Boolean).join(' and ')}${nm>1?' in '+nm+' names':''}${(fu||sh)&&np?', and ':''}${np?fmCnt(np,'policy','policies')+' with '+(np===1?'its paper':'their papers'):''}.`:'';
-    const cellH=c=>`<div class="ob-bx ${c.st}"><span class="ob-bxn">${c.n}</span><b>${c.t}</b><span>${String(c.line).replace(/(₹[\d.,]+) (L|Cr)\b/g,'$1&nbsp;$2')}</span></div>`;
-    return {e:fin?'You’re set up':'Your money box',h:'Here’s your family’s money box',w:fin?'Look at it again from Check-up whenever you like. Fix the first cell that isn’t green before moving on.':'',foot:false,
+    /* j3: the result is a list of checks a parent can read top to bottom: number, your figure and the yardstick, a status word. Same cells, same order and same words as Check-up (mbSum). */
+    const nb=x=>String(x).replace(/(₹[\d.,]+) (L|Cr)\b/g,'$1&nbsp;$2'), cellH=c=>`<div class="ob-ck ${c.st}"><span class="ob-ckn">${c.st==='ok'?ic('okc'):c.n}</span><div class="ob-ckt"><b>${c.t}</b><span>${nb(c.line)}${c.gap?' · '+nb(c.gap.replace(/^./,x=>x.toLowerCase())):''}</span></div><span class="ob-ckw">${c.word}</span></div>`;
+    return {e:fin?'You’re set up':'Your money box',h:S.filled===S.C.length?`All ${S.C.length} checks are in place`:`${S.filled} of ${S.C.length} checks are in place`,w:fin?'Look at it again from Check-up whenever you like. Fix the first check that isn’t in place before moving on.':'',foot:false,
       b:`<div class="ob-bxtop"><div><span>Net worth</span><b>${fmt(t.net)}</b></div><div><span>You own · you owe</span><b>${fmt(t.assets)} · ${fmt(t.debt)}</b></div><div><span>Left over a month</span><b>${S.inc?fmt(S.free):'—'}</b></div></div>
-      ${G.map(([g,ks])=>`<div class="ob-lbl">${g}</div><div class="ob-bxs">${ks.map(x=>cellH(S.C.find(c=>c.k===x))).join('')}</div>`).join('')}
-      <div class="ob-bxlg"><span class="ok">In place</span><span class="low">Too low</span><span class="none">Missing</span><span class="later">Later, or not asked yet</span></div>
+      ${nx?`<div class="ob-note warn ob-ckfirst">${ic('alert')}<span><b>Start here · ${nx.n}: ${nx.t}${nx.gap?', '+nx.gap.replace(/^./,c=>c.toLowerCase()):''}.</b> ${nx.act} <a href="#" data-ob="ck">See&nbsp;what&nbsp;to&nbsp;do</a></span></div>`:`<div class="ob-note ob-ckfirst">${ic('okc')}<span>Every check that can be made is in place.</span></div>`}
+      ${G.map(([g,ks])=>`<div class="ob-lbl">${g}</div><div class="ob-cks">${ks.map(x=>cellH(S.C.find(c=>c.k===x))).join('')}</div>`).join('')}
       ${papers?`<p class="ob-est">${papers}</p>`:''}
-      ${nx?`<div class="ob-note warn">${ic('alert')}<span><b>First thing to fix · cell ${nx.n}: ${nx.t}${nx.gap?', '+nx.gap.replace(/^./,c=>c.toLowerCase()):''}.</b> ${nx.act} <a href="#" data-ob="ck">See&nbsp;what&nbsp;to&nbsp;do</a></span></div>`:`<div class="ob-note">${ic('okc')}<span>Every cell that can be checked is in place.</span></div>`}
       ${fin?`<p class="ob-end"><button class="btn primary" data-ob="home">Go to my Home page</button></p>`:`<div class="ob-bxgo">${sec.key?`<button class="btn primary" data-ob="next">Continue</button>`:`<button class="btn primary" data-ob="next">${ic('lock')}Lock it now · 4 min</button>`}<button class="btn" data-ob="home">Go to Home</button><span class="hint">${sec.key?'':'Your policy papers, policy numbers and nominees are locked along with everything else once you lock Roots. '}Goals, nominees and a Will wait in Finish setting up.</span></div>`}`};
   }
   if(k==='loans'){
@@ -9567,7 +9575,7 @@ function cuDyk(S){
 {const v0=vSugg; vSugg=function(){
   if(sub.sugg==='todo') return shPills('check')+cuTodo();
   if(sub.sugg==='review') return shPills('check')+cuReview();
-  if(sub.sugg==='check') return shPills('check')+(ckReady()?cuLadder():cuNotReady());
+  if(sub.sugg==='check') return shPills('check')+(ckReady()||state.members.length>0?cuLadder():cuNotReady()); /* j3: the ladder works from the family alone, so "See what to do" never lands on "Add what you own first" */
   return v0.apply(this,arguments)}}
 mbLadder=cuLadder;
 /* the review opens in Check-up › Review, not in an overlay */
