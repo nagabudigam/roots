@@ -146,6 +146,52 @@ app.whenReady().then(async () => {
   { const src = fs.readFileSync(path.join(__dirname, '..', 'www', 'index.html'), 'utf8'), ok = !src.includes('bank statements · .csv .xlsx .pdf'); n++; if (!ok) fails++;
     console.log(`${ok ? 'PASS' : 'FAIL'} drop screen says what works today (no .pdf bank statements)`); }
 
+  /* ---- p3-pots (Wave 1, J5-A): pots on Goals, and Goals, Your plan, Check-up 5–7 and Retirement agree ---- */
+  const G = `state=sample(); tab='needs'; sub.needs='goals'; render(); await new Promise(r=>setTimeout(r,100));`;
+  const txt = `const T=s=>(document.querySelector(s)||{}).textContent||'';`;
+  await check('pots: Goals shows Roots’ suggestion (₹9 L, ₹3.5 L, car nothing) and the preview, and saves nothing', `${G}${txt}
+    const card=T('#ptCard'), tiles=T('.gl-sum'), ok=card.includes('Half of your Index fund SIPs')&&card.includes('Half of Spouse’s Mutual fund SIPs')&&card.includes(fmt(49.5e5))&&card.includes(fmt(70e5))
+      &&card.includes('goals need ₹43,396 a month instead of ₹51,840')&&tiles.includes('₹51,840')&&tiles.includes('Roots suggests '+fmt(12.5e5))&&state.goals.every(g=>!g.pot)&&!!document.querySelector('[data-pt=use]');
+    return JSON.stringify({ok,why:card.replace(/\\s+/g,' ').slice(0,140)})`);
+  await check('pots: “Use this split” saves g.pot; Goals, Your plan and Check-up 5–7 show the same ₹43,396 (car ₹27,826, far ₹15,570)', `${G}${txt}
+    document.querySelector('[data-pt=use]').click(); await new Promise(r=>setTimeout(r,100));
+    const P=potPlan(), mo=Math.round(P.reduce((s,p)=>s+p.mo,0)), Y=ypLines(), yg=Y.L.filter(x=>x.k==='goal').reduce((s,x)=>s+x.need,0), C=mbCells(), c=k=>C.find(x=>x.k===k).need;
+    const goalsTxt=T('.pt-sum'), saved=state.goals.every(g=>g.pot&&Array.isArray(g.pot.from)), car=state.goals.find(g=>g.name==='Car upgrade');
+    tab='needs'; sub.needs='plan'; render(); await new Promise(r=>setTimeout(r,100)); const plan=T('.yp');
+    const ok=saved&&car.pot.from.length===0&&mo===43396&&yg===43396&&c('near')+c('mid')+c('far')===43396&&c('mid')===27826&&c('far')===15570&&goalsTxt.includes('₹43,396')&&plan.includes('₹12,024')&&plan.includes('₹3,546')&&plan.includes('in its pot')&&Y.L.filter(x=>x.k==='goal')[0].pri==='must';
+    return JSON.stringify({ok,why:'goals '+fmt(mo)+' · Your plan '+fmt(yg)+' · Check-up 5–7 '+[c('near'),c('mid'),c('far')].map(fmt).join(' / ')})`);
+  await check('pots: Retirement shows the pot-mode figure from needs(), the same on Goals, Retirement and Check-up 8', `${G}${txt}
+    document.querySelector('[data-pt=use]').click(); await new Promise(r=>setTimeout(r,100));
+    const n=needs(), was=potWas().n.proj, g=T('.pt-ret'); tab='needs'; sub.needs='retire'; render(); await new Promise(r=>setTimeout(r,150)); const r=T('#needsOut'), c8=mbCells().find(x=>x.k==='ret').line;
+    const ok=n.proj>was&&g.includes('about '+fmt(n.proj))&&g.includes('was '+fmt(was))&&r.includes(fmt(n.proj))&&r.includes('Worked out on its own money: '+fmt(49.5e5))&&c8.includes(fmt(n.proj));
+    return JSON.stringify({ok,why:'retirement likely '+fmt(was)+' → '+fmt(n.proj)+', aim '+fmt(n.corpus)})`);
+  await check('pots: changing a line is capped at what the holding has; the FD for the car takes it out of the emergency money', `${G}
+    const car=state.goals.find(g=>g.name==='Car upgrade'), fd=state.holdings.find(h=>h.cls==='fd');
+    document.querySelector('[data-pt=edit][data-g="'+car.id+'"]').click(); await new Promise(r=>setTimeout(r,50));
+    const el=document.querySelector('[data-ptamt="'+car.id+':'+fd.id+'"]'); el.value='9 lakh'; el.dispatchEvent(new Event('change',{bubbles:true})); await new Promise(r=>setTimeout(r,50));
+    const warn=(document.querySelector('#ptCard')||{}).textContent||'', draft=!!document.querySelector('[data-pt=reset]');
+    document.querySelector('[data-pt=use]').click(); await new Promise(r=>setTimeout(r,50));
+    const ok=draft&&warn.includes('emergency money falls to '+fmt(3e5))&&car.pot.from.length===1&&car.pot.from[0].amt===5e5&&emergency().have===3e5&&Math.round(potPlan().find(p=>p.id===car.id).mo)<27826;
+    return JSON.stringify({ok,why:'car pot '+fmt(car.pot.from[0]&&car.pot.from[0].amt)+', emergency '+fmt(emergency().have)+', car a month '+fmt(potPlan().find(p=>p.id===car.id).mo)})`);
+  await check('pots: when money is short, must-haves are paid first and Roots says what waits and until when', `${G}
+    state.expenses.push({id:'pts1',name:'Rent',amount:34250,kind:'essential',owner:''}); const car=state.goals.find(g=>g.name==='Car upgrade'); car.latest=2032; render();
+    document.querySelector('[data-pt=use]').click(); await new Promise(r=>setTimeout(r,50));
+    const Y=ypLines(), F=potFit(Y), gl=Y.L.filter(x=>x.k==='goal'), goals=document.querySelector('.pt-goals').textContent;
+    tab='needs'; sub.needs='plan'; render(); await new Promise(r=>setTimeout(r,50)); const plan=document.querySelector('.yp').textContent;
+    const ok=F.short>0&&gl[0].pri==='must'&&gl.at(-1).give===0&&goals.includes('This does not fit until')&&goals.includes('move Car upgrade to 2032')&&plan.includes('This does not fit until')&&car.pot.latest===2032;
+    return JSON.stringify({ok,why:'free '+fmt(Y.free)+', short '+fmt(F.short)+'; '+gl.map(x=>x.t+' '+fmt(x.give)+'/'+fmt(x.need)).join(', ')})`);
+  await check('pots: the goal form asks how much it matters and the latest year, and keeps the pot in step', `${G}
+    document.querySelector('[data-pt=use]').click(); const g=state.goals.find(g=>g.name==='Car upgrade'); editing={list:'goals',id:g.id}; render(); await new Promise(r=>setTimeout(r,50));
+    const sel=document.querySelector('[data-bind="goals:'+g.id+':pri"]'), yr=document.querySelector('[data-bind="goals:'+g.id+':latest"]');
+    sel.value='must'; sel.dispatchEvent(new Event('change',{bubbles:true})); yr.value='2032'; yr.dispatchEvent(new Event('change',{bubbles:true})); await new Promise(r=>setTimeout(r,100));
+    const hint=(document.querySelector('#sheet')||document.body).textContent; editing=null; render();
+    const ok=!!sel&&!!yr&&g.pot.pri==='must'&&g.pri==='must'&&g.pot.latest===2032&&g.latest===2032&&hint.includes('In 2032 it would cost about '+fmt(goalCost(Object.assign({},g,{year:2032}))))&&hint.includes('need ₹19,507 a month instead of ₹27,826');
+    return JSON.stringify({ok,why:'pri '+g.pot.pri+', latest '+g.pot.latest})`);
+  await check('pots: a holding’s “Kept for which goal?” shows the split; “stop using pots” goes back to ₹51,840', `${G}
+    document.querySelector('[data-pt=use]').click(); const ix=state.holdings.find(h=>h.name==='Index fund SIPs'); editing={list:'holdings',id:ix.id}; const sh=sheetHTML(); editing=null; render();
+    document.querySelector('.pt-how').open=true; document.querySelector('[data-pt=off]').click(); await new Promise(r=>setTimeout(r,50));
+    const mo=Math.round(potPlan().reduce((s,p)=>s+p.mo,0)), ok=sh.includes(fmt(9e5)+' for Higher education, 2039 · '+fmt(9e5)+' for retirement')&&!sh.includes('data-bind="holdings:'+ix.id+':goal"')&&!potMode()&&mo===51840&&state.goals.find(g=>g.kind==='education').pri==='must';
+    return JSON.stringify({ok,why:'after stopping: '+fmt(mo)})`);
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
   app.exit(fails || errors.length ? 1 : 0);
