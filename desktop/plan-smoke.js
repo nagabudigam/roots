@@ -471,7 +471,7 @@ app.whenReady().then(async () => {
     const n=state.holdings.filter(isStale).length, strip=frxAll().filter(x=>x.f.word==='old').length;
     tab='dash'; render(); const st=freshStrip(), home=document.querySelector('#main .frx-strip'), hs=home?home.textContent:'';
     tab='data'; sub.data='assets'; frxOpen=null; render(); const chip=[...document.querySelectorAll('.own-attn .mn-chip')].map(b=>b.textContent).find(t=>/old value/.test(t))||'', inv=document.querySelector('.frx-strip').textContent;
-    const ok=n===strip&&n===3&&st.includes(n+' figures need')&&hs.includes(n+' figures need')&&chip===n+' old values'&&inv.includes(n+' need a look');
+    const ok=n===strip&&n===3&&st.includes(n+' figures need')&&hs.includes(n+' figures need')&&chip===n+' old values'&&inv.includes(n+' old values');
     return JSON.stringify({ok,why:'isStale '+n+', strip '+strip+' · chip '+chip})`);
   { const NAV = JSON.stringify(fs.readFileSync(path.join(__dirname, 'fixtures', 'NAVAll-sample.txt'), 'utf8'));
   await check('p3-fix1 (7): a fall in the price file opens the calm Home card through b3NoteFall; a small move does not; undo takes it away', `${S}

@@ -4819,6 +4819,130 @@ body[data-sec=check] .mm-q>input,body[data-sec=check] .mm-q>.mm-qa{grid-column:2
   /* Markets fell: section headings on one line */
   body[data-sec=check] .b3-sh h3{font-size:14px}
 }
+/* p3-ui-invest css: Investments (Holdings, Our mix, Fund health, Statements, Buying lots, price file, What needs refreshing) */
+/* Holdings: the kind tiles keep the count under the title, so a long title does not wrap beside it in one tile and not the next */
+body[data-sec=inv] .own-kts .own-kt-h{flex-direction:column;align-items:flex-start;gap:1px}
+body[data-sec=inv] .own-kts .own-kt-h span{padding-top:0}
+/* Holdings: the total strip; the "not counted" part reads as a note, not a second total */
+body[data-sec=inv] .own-tot .own-nil{font-weight:400}
+body[data-sec=inv] .own-tot.ui-wrapped .own-dot{display:none}
+/* Holdings: the yearly-return note is as wide as the two person tiles above it */
+body[data-sec=inv] .rt-card .rt-call{max-width:none}
+/* Holdings: each kind's table keeps the same number columns, so Worth, Gain and Each year line up from one fold to the next */
+@media (min-width:561px){
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t th.rt-c{width:96px}
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t th:nth-last-child(2){width:150px}
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t th:nth-last-child(3){width:128px}
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t th.r:nth-last-child(4){width:96px}
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t td .frx-ln.frx-old{white-space:normal}
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t td.rt-c .rt-mu{white-space:normal;display:inline-block;max-width:92px;line-height:1.3}
+}
+/* Holdings, narrow: the Each year column fits in the card instead of being cut off */
+@media (max-width:560px){
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"]>.in{overflow-x:auto}
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t :is(th,td){padding-left:4px;padding-right:4px}
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t th{white-space:normal;vertical-align:bottom}
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t td.r{white-space:normal}
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t td.r .own-up,body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t td.r .own-dn{white-space:normal}
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t td.r .frx-ln{white-space:nowrap;font-size:11px}
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t td.r .frx-ln.frx-old{white-space:normal}
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t td.rt-c{min-width:0}
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t td.rt-c .rt-mu{white-space:normal}
+  /* a fold's summary line wraps instead of ending in "…" */
+  body[data-sec=inv] #main .fold .ft>span{white-space:normal}
+}
+/* Holdings: the buying-lots link sits at the end of the line under a share's name, at the line's own height */
+body[data-sec=inv] .own-t .nm .in-lotl{order:9;min-height:0;height:auto;padding:0;line-height:inherit}
+/* Holdings: the yardstick table gives a holding's name room before its yardstick */
+@media (min-width:900px){body[data-sec=inv] .rt-t td.nm{min-width:190px}}
+/* Buying lots: the header buttons reach the card's right edge like the tiles under them (no close button here) */
+body[data-sec=inv] .in-lots:not(:has(>.x,>.ov-x))>.in-h{margin-right:0}
+/* What needs refreshing: Update is always the last button, so the buttons line up row under row */
+body[data-sec=inv] .frx-list .frx-b>[data-edit]{order:3}
+body[data-sec=inv] .frx-list .frx-b>[data-act="frxOk"]{order:2}
+body[data-sec=inv] .frx-list .frx-b>[data-act="frxPick"]{order:1}
+body[data-sec=inv] .frx-list .frx-i.ui-more{display:none}
+body[data-sec=inv] .frx-list.ui-all .frx-i.ui-more{display:flex}
+body[data-sec=inv] .frx-list .ui-frx-all{display:block;margin:10px 0 2px;font-weight:600;text-align:left}
+/* Empty pages: the title is centred like the text under it */
+body[data-sec=inv] #main>.card[style*="text-align:center"]>h2{justify-content:center}
+/* Statements: the three found-figures fill the row like the cards below; a lone third tile spans the row on a narrow window */
+@media (min-width:561px){body[data-sec=inv] .cas-kpis:has(>.kpi:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){body[data-sec=inv] .cas-kpis>.kpi:last-child:nth-child(odd){grid-column:1/-1}}
+/* Statements, narrow: "Asks first" stays on one line */
+@media (max-width:640px){body[data-sec=inv] .cas-t .cas-chip{white-space:nowrap}}
+/* Done and price cards: the text keeps clear of the close button */
+body[data-sec=inv] .up-card:has(>.ov-x)>:is(p,h2):first-of-type{padding-right:30px}
+/* Buying lots and statement tables: a date stays on one line */
+body[data-sec=inv] .in-t td:nth-child(2){white-space:nowrap}
+body[data-sec=inv] .in-kpi .ic{margin-right:3px}
+/* Holdings, kind tables (round 2): the date line sits in the name's line; an old value says so with an Update button */
+body[data-sec=inv] .own-t .nm .ui-frx{order:8;display:inline;margin:0;white-space:nowrap}
+body[data-sec=inv] .own-t .nm .ui-frx.frx-old{display:inline-flex;align-items:center;gap:0 6px;flex-wrap:wrap;white-space:normal}
+body[data-sec=inv] .own-t .nm .ui-frx.frx-old>span{white-space:nowrap}
+body[data-sec=inv] .own-t .nm .ui-frx .ic{margin-right:0}
+body[data-sec=inv] .own-t .nm .ui-upd{min-height:0;min-width:0;height:auto;padding:0;font-size:12px;font-weight:600;line-height:inherit}
+/* the buying-lots link has a line of its own, so every share row is the same height */
+body[data-sec=inv] .own-t .nm .in-lotl{flex-basis:100%;text-align:left;justify-content:flex-start}
+body[data-sec=inv] .own-t td.rt-c .ui-dash{color:var(--text3)}
+body[data-sec=inv] .own-t td.r .own-nil{font-weight:400;white-space:nowrap}
+body[data-sec=inv] p.own-notes.ui-note1{padding-left:0}
+body[data-sec=inv] .own-t+.ui-more{display:inline-block;margin:8px 0 0;padding:0;min-height:0;font-size:13px;font-weight:600}
+body[data-sec=inv] .fold-l+.ui-gain{margin:-4px 2px 16px}
+body[data-sec=inv] .ui-nw{white-space:nowrap}
+body[data-sec=inv] .own-tot{column-gap:5px}
+body[data-sec=inv] .ui-since{white-space:nowrap} body[data-sec=inv] .ui-sep{font-style:normal}
+@media (max-width:560px){
+  body[data-sec=inv] .ui-since{display:block} body[data-sec=inv] .ui-sep{display:none}
+  body[data-sec=inv] .own-t .nm .ui-frx,body[data-sec=inv] .own-t .nm .ui-frx.frx-old>span{white-space:normal}
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t td.r{white-space:nowrap}
+  body[data-sec=inv] .tbl-wrap .gr-t :is(td,th):first-child{position:sticky;left:0;z-index:1;background:var(--surface)}
+  body[data-sec=inv] .gr-t th{white-space:normal;vertical-align:bottom}
+  body[data-sec=inv] details.fold[data-acc^="f:data/assets:k:"] .own-t .own-tag{white-space:normal}
+  body[data-sec=inv] #main .fold .ft>span .ui-fp{white-space:nowrap}
+}
+/* Investing journey: every year shows, empty ones too, and the bars use the card's width */
+body[data-sec=inv] .jr-yrs>div{max-width:96px}
+body[data-sec=inv] .jr-yrs>.ui-0 b{color:var(--text3);font-weight:400}
+body[data-sec=inv] .jr-yrs>.ui-0 i{min-height:2px;background:var(--border)}
+/* How it may grow / journey tables: the same headers as the other tables on the page */
+body[data-sec=inv] .gr-t th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);font-weight:700}
+body[data-sec=inv] .ui-scr{display:none;margin:0 0 6px;font-size:12px}
+body[data-sec=inv] .ui-scrolls>.ui-scr,body[data-sec=inv] .ui-scr.on{display:block}
+/* Our mix: up to a 1000px card the pot's note and book chips run under the whole row, so two chips stay on one line */
+@media (min-width:761px){@container (min-width:801px) and (max-width:1000px){
+  body[data-sec=inv] .mx7-r:not(.mx7-h){grid-template-rows:auto 1fr auto;row-gap:0}
+  body[data-sec=inv] .mx7-r:not(.mx7-h)>.mx7-nm{display:contents}
+  body[data-sec=inv] .mx7-r:not(.mx7-h)>.mx7-nm>b{grid-column:1;grid-row:1}
+  body[data-sec=inv] .mx7-r:not(.mx7-h)>.mx7-nm>span:not(.mx7-bks){grid-column:1;grid-row:2;margin-top:2px}
+  body[data-sec=inv] .mx7-r:not(.mx7-h)>.mx7-nm>.mx7-bks{grid-column:1/-1;grid-row:3;margin-top:5px}
+  body[data-sec=inv] .mx7-r:not(.mx7-h)>[role=cell]:not(.mx7-nm){grid-row:1/3}
+  body[data-sec=inv] .mx7-r.sub>.mx7-nm>*{padding-left:16px}
+}}
+/* Our mix: book chips look like the book chips on Holdings and Fund health */
+body[data-sec=inv] .mx7-bk{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:980px}
+body[data-sec=inv] .mx7-bk:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+/* Our mix › In funds: the status label, then the text with a hanging indent */
+body[data-sec=inv] .mx7-fl .act:not(.h){display:flex;align-items:flex-start;gap:6px;line-height:20px}
+body[data-sec=inv] .mx7-fl .act .mx7-st{flex:none;margin-right:0;line-height:20px}
+@media (max-width:760px){body[data-sec=inv] .mx7-fl>.h.r{margin-left:0;padding-left:0}} /* the header rule is one line, not two overlapping */
+body[data-sec=inv] .mx7-fl .mx7-tx{flex:1;min-width:0}
+/* Fund health: every fund list is the same width, opens with a chevron like the rest of the app */
+body[data-sec=inv] .mf-see,body[data-sec=inv] .mf-same{max-width:480px}
+body[data-sec=inv] .mf-same{margin:8px 0 0}
+body[data-sec=inv] .mf-see>summary{list-style:none;display:inline-flex;align-items:center;gap:8px}
+body[data-sec=inv] .mf-see>summary::-webkit-details-marker{display:none}
+body[data-sec=inv] .mf-see>summary::after{content:'';width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+body[data-sec=inv] .mf-see[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+/* Fund health: the 20-year bars are a plain comparison, labelled, not a verdict in status colours */
+body[data-sec=inv] .mf-cmp-h{margin:10px 0 0;font-size:12px;color:var(--text2)}
+body[data-sec=inv] .mf-cmp-h+.mf-cmp{margin-top:6px}
+body[data-sec=inv] .mf-cmp i{background:var(--s1)} body[data-sec=inv] .mf-cmp i.rg{background:color-mix(in srgb,var(--s1) 45%,transparent)}
+/* Empty pages: buttons under the text; the lone Import row above the Holdings card is not needed then */
+body[data-sec=inv] .ui-empty-b{margin:14px 0 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+body[data-sec=inv] #main:has(>.card.ui-empty) .toolbar [data-act="impPick"]{display:none}
+/* NPS statement, narrow: price per unit is left out (units × price is the worth beside it) */
+@media (max-width:560px){body[data-sec=inv] .in-t.ui-nps :is(th,td):nth-child(3){display:none}}
 </style>
 </head>
 <body>
@@ -7897,8 +8021,8 @@ function journeyCard(HS){
     return `<tr><td>${CLASSES[k].label}</td><td>${ds.length?yearOf(Math.min(...ds)):'—'}</td><td class="num">${P?fmt(P):'—'}</td><td class="num">${fmt(hs.reduce((s,h)=>s+h.value,0))}</td><td class="num">${rt(rate(hs))}</td><td class="num">${m?fmt(m):'—'}</td></tr>`}).join('');
   /* new investments by the year they were started */
   const by={}; for(const h of dated){const y=yearOf(dt(h)); (by[y]=by[y]||[]).push(h)}
-  const ys=Object.keys(by).map(Number).sort((a,b)=>a-b).slice(-8), mx=Math.max(1,...ys.map(y=>by[y].length));
-  const tl=ys.length>1?`<p class="gr-h">New investments started each year</p><div class="jr-yrs">${ys.map(y=>`<div title="${by[y].map(h=>esc(h.name||CLASSES[h.cls].label)).join(', ')}"><i style="height:${by[y].length/mx*100}%"></i><b>${by[y].length}</b><span>${y}</span></div>`).join('')}</div>`:'';
+  const ys=(k=>k.length?Array.from({length:k.at(-1)-k[0]+1},(_,i)=>k[0]+i).slice(-12):[])(Object.keys(by).map(Number).sort((a,b)=>a-b)), mx=Math.max(1,...ys.map(y=>(by[y]||[]).length));
+  const tl=ys.length>1?`<p class="gr-h">New investments started each year</p><div class="jr-yrs">${ys.map(y=>`<div title="${(by[y]||[]).map(h=>esc(h.name||CLASSES[h.cls].label)).join(', ')||'None started'}"${by[y]?'':' class="ui-0"'}><i style="height:${(by[y]||[]).length/mx*100}%"></i><b>${(by[y]||[]).length}</b><span>${y}</span></div>`).join('')}</div>`:'';
   /* trend by kind from the monthly record */
   const H=state.history.filter(x=>x.b&&typeof x.b==='object'), tr=H.length>=2?(()=>{const a=H[0], z=H.at(-1);
     return `<p class="gr-h">Change by kind since ${mLabel(a.ym)}</p><div class="jr-tr">${Object.keys(BUCKETS).filter(k=>(a.b[k]||0)||(z.b[k]||0)).map(k=>{const d=(z.b[k]||0)-(a.b[k]||0); return `<span><i style="background:${cssv(BUCKETS[k].c)}"></i>${BUCKETS[k].label}<b class="delta ${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${fmt(Math.abs(d))}</b></span>`}).join('')}</div>`})():'';
@@ -9441,15 +9565,15 @@ function fundCard(){
   const F=state.holdings.filter(h=>MF_CLS.has(h.cls)&&h.value>0); if(!F.length) return '';
   const T=F.reduce((s,h)=>s+h.value,0), nm=h=>esc(mfName(h)), sum=a=>a.reduce((s,h)=>s+h.value,0), rows=[], s1=n=>n===1?'':'s';
   const list=a=>{const n=a.map(nm); return n.length>1?n.slice(0,-1).join(', ')+' and '+n.at(-1):n[0]};
-  const src=(t,ok=true)=>`<span class="mf-src">${ic(ok?'check':'clock')}${t}</span>`;
+  const src=(t,ok=true)=>`<span class="mf-src">${ic(ok?'file':'clock')}${t}</span>`; /* p3-ui-invest: where it comes from, not a verdict */
   const row=(st,title,text,source,extra='',right='')=>rows.push({st,h:`<div class="mf-row mf-${st}"><span class="mf-ic">${ic(st==='ok'?'okc':st==='warn'?'alert':st==='info'?'target':'clock')}</span><div class="mf-b"><b>${title}</b><p>${text}</p>${source}${extra}</div>${right?`<div class="mf-rt">${right}</div>`:''}</div>`});
-  const see=(a,lab)=>`<details class="mf-see"><summary>${lab||(a.length===1?'See the fund':`See the ${a.length} funds`)}</summary><div class="mf-sl">${a.map(h=>{const [p]=mfPlan(h),[o]=mfOpt(h); return `<button class="li mf-li" data-edit="holdings:${h.id}"><span class="a"><b>${nm(h)}</b><span>${esc(ownerName(h.owner))}${p?' · '+(p==='direct'?'Direct':'Regular'):''}${o?' · '+(o==='growth'?'Growth':'IDCW'):''}</span></span><span class="b"><b>${fmt(h.value)}</b></span>${ic('chev','go')}</button>`}).join('')}</div></details>`;
+  let seen=''; const see=(a,lab)=>{const k=a.map(h=>h.id).sort().join(); if(k===seen) return `<p class="hint mf-same">The same ${a.length===1?'fund':a.length+' funds'} as above.</p>`; seen=k; return `<details class="mf-see"><summary>${lab||(a.length===1?'See the fund':`See the ${a.length} funds`)}</summary><div class="mf-sl">${a.map(h=>{const [p]=mfPlan(h),[o]=mfOpt(h); return `<button class="li mf-li" data-edit="holdings:${h.id}"><span class="a"><b>${nm(h)}</b><span>${esc(ownerName(h.owner))}${p?' · '+(p==='direct'?'Direct':'Regular'):''}${o?' · '+(o==='growth'?'Growth':'IDCW'):''}</span></span><span class="b"><b>${fmt(h.value)}</b></span>${ic('chev','go')}</button>`}).join('')}</div></details>`};
   /* 1. several funds of one kind */
   const by=new Map(); for(const h of F){const k=mfKind(h); if(k.sub){const key=k.sub.toLowerCase(); if(!by.has(key)) by.set(key,{l:k.label,s:k.sub,a:[]}); by.get(key).a.push(h)}}
   const ACT=/flexi|multi cap|large|mid|small|focused|value|contra|aggressive|balanced advantage|dynamic asset/i;
   const dup=[...by.values()].filter(g=>g.a.length>=(ACT.test(g.s)&&!/index/i.test(g.s)?2:3)).sort((a,b)=>b.a.length-a.a.length), unk=F.filter(h=>!mfKind(h).sub), many=F.length>10;
-  const chips=`<div class="mf-chips">${[...by.values()].sort((a,b)=>b.a.length-a.a.length).map(g=>`<span class="fd-tag${g.a.length>1?' cat':''}">${esc(g.s)}${g.a.length>1?' ×'+g.a.length:''}</span>`).join('')}${unk.length?`<span class="fd-tag">Kind not known ×${unk.length}</span>`:''}</div>`;
-  const kSrc=unk.length&&by.size?`From your statement: the sub-category of each fund (${unk.length} typed in without one)`:'From your statement: the sub-category of each fund';
+  const chips=`<div class="mf-chips">${[...by.values()].sort((a,b)=>b.a.length-a.a.length).map(g=>`<span class="fd-tag${g.a.length>1?' cat':''}">${esc(g.s)}${g.a.length>1?' ×'+g.a.length:''}</span>`).join('')}${unk.length?`<span class="fd-tag">Kind not on a statement ×${unk.length}</span>`:''}</div>`;
+  const kSrc=!by.size?'No statement has given the kind of these funds yet; Our mix reads a kind from each fund’s name':unk.length&&by.size?`From your statement: the sub-category of each fund (${unk.length} typed in without one; Our mix reads a kind from the fund’s name)`:'From your statement: the sub-category of each fund';
   if(dup.length){const g=dup[0]; row('warn',`${g.a.length} ${esc(g.s.toLowerCase())} funds own much the same shares`,`${list(g.a)} are all “${esc(g.l)}”.${dup.length>1?` So are ${dup.slice(1).map(x=>`${x.a.length} “${esc(x.s)}” funds`).join(' and ')}.`:''} ${many?`${F.length} funds is more than the book’s 6 to 10, and`:`${F.length} funds is within the book’s 10, but`} several of one kind adds work, not safety. Keep one or two.`,src(kSrc),chips+see(g.a))}
   else if(many) row('warn',`${F.length} funds is more than the book’s 6 to 10`,'More funds rarely add safety; they add work. Keep the ones you understand and stop new money into the rest.',src(kSrc),chips);
   else if(by.size) row('ok',`${F.length} fund${s1(F.length)}, no two of the same kind`,'Within the book’s 6 to 10, without overlap.',src(kSrc),chips);
@@ -9458,7 +9582,7 @@ function fundCard(){
   const reg=F.filter(h=>mfPlan(h)[0]==='regular'), unp=F.filter(h=>!mfPlan(h)[0]), adv=!!(state.fundAdvice&&Date.now()-state.fundAdvice<365*864e5);
   if(reg.length){const cost=reg.reduce((s,h)=>s+mfExtra(h),0); let D=0,R=0;
     for(const h of reg){const r=classRet(h)/100, g=mfGap(h)/100; D+=h.value*Math.pow(1+r,20); R+=h.value*Math.pow(1+Math.max(-.5,r-g),20)}
-    const bars=`<div class="mf-cmp"><div><span>Direct</span><i style="width:100%"></i><b>${fmt(D)}</b></div><div><span>Regular</span><i class="rg" style="width:${D?R/D*100:0}%"></i><b>${fmt(R)}</b></div></div>`;
+    const bars=`<p class="mf-cmp-h">What the ${fmt(sum(reg))} in ${reg.length===1?'this regular plan':'these regular plans'} may grow to in 20 years</p><div class="mf-cmp"><div><span>Direct</span><i style="width:100%"></i><b>${fmt(D)}</b></div><div><span>Regular</span><i class="rg" style="width:${D?R/D*100:0}%"></i><b>${fmt(R)}</b></div></div>`;
     const tick=`<button class="mf-tick${adv?' on':''}" data-mf="advice" aria-pressed="${adv}">${ic(adv?'okc':'check')}We pay for advice we value</button>`;
     row(adv?'ok':'warn',adv?`You pay about ${fmt(cost)} a year for advice`:`${reg.length} regular plan${reg.length===1?' costs':'s cost'} ≈ ${fmt(cost)} a year, about ${fmt(D-R)} less in 20 years`,
       adv?'Fine if the bank or agent reviews your funds with you. Roots asks again in a year.':`${list(reg)} (${fmt(sum(reg))}) pay${reg.length===1?'s':''} the agent or bank inside the fund’s yearly fee (expense ratio). For new SIPs, the direct plan of the same fund costs less.`,
@@ -9477,9 +9601,9 @@ function fundCard(){
   /* 5. how old the figures are, and who never imported */
   const P=freshInfo().filter(p=>p.mk.some(h=>MF_CLS.has(h.cls))), nev=P.filter(p=>p.st==='never'), old=P.filter(p=>p.asOf&&p.st!=='never').sort((a,b)=>a.asOf-b.asOf)[0];
   if(P.length){const due=nev.length||(old&&old.days>45), poss=p=>ckYou(p.m.name)?'your':esc(p.m.name)+'’s';
-    const t=[old?`Figures are ${freshAge(old.days).replace('updated today','from today')}`:'',nev.length?`${nev.map(poss).join(' and ')} funds were never imported`:''].filter(Boolean).join('; ');
-    const tx=[old?`${poss(old).replace(/^./,c=>c.toUpperCase())} funds are worth on ${dateTxt(old.asOf)}.${old.days>45?' Figures older than 45 days give a wrong net worth.':''}`:'',...nev.map(p=>{const a=p.typed.filter(h=>MF_CLS.has(h.cls)); return a.length?`${poss(p).replace(/^./,c=>c.toUpperCase())} ${a.length===1?`“${esc(a[0].name||'fund')}” (${fmt(a[0].value)}) was`:`${a.length} funds (${fmt(sum(a))}) were`} typed in, so this card cannot check ${a.length===1?'it':'them'} against a statement.`:''})].filter(Boolean).join(' ');
-    row(due?'warn':'ok',t.replace(/^./,c=>c.toUpperCase()),tx,src('From the statement date and import history'),'',`<button class="btn sm" data-fresh="open">Update your figures</button>`)}
+    const t=[old?`Figures are ${freshAge(old.days).replace('updated today','from today')}`:'',nev.length?(nev.length>1&&nev.length>=P.length?'No fund statement imported yet':`${listAnd(nev.map(p=>ckYou(p.m.name)?'You':esc(p.m.name)))} ${nev.length===1&&!ckYou(nev[0].m.name)?'has':'have'} not imported a fund statement yet`):''].filter(Boolean).join('; ');
+    const tx=[old?`${poss(old).replace(/^./,c=>c.toUpperCase())} funds are worth on ${dateTxt(old.asOf)}.${old.days>45?' Figures older than 45 days give a wrong net worth.':''}`:'',(t=>t.length?`Typed in, so this card cannot check ${nev.reduce((s,p)=>s+p.typed.filter(h=>MF_CLS.has(h.cls)).length,0)===1?'it':'them'} against a statement: ${listAnd(t)}.`:'')(nev.map(p=>{const a=p.typed.filter(h=>MF_CLS.has(h.cls)); return a.length?`${poss(p)} ${a.length===1?`“${esc(a[0].name||'fund')}” (${fmt(a[0].value)})`:`${a.length} funds (${fmt(sum(a))})`}`:''}).filter(Boolean))].filter(Boolean).join(' ');
+    row(due?'warn':'ok',t.replace(/^./,c=>c.toUpperCase()),tx,src('From the statement date and import history'),'',`<button class="btn sm" data-fresh="open">How to update them</button>`)}
   /* 6. the five levels */
   const LN=['','Index','Fixed-income (debt)','Hybrid, large and mid cap','Mid and small cap','Abroad'];
   const stepOf=h=>{const k=mfKind(h), s=(k.sub+' '+k.cat+' '+(h.name||'')).toLowerCase(); if(/international|global|overseas|us equity|nasdaq|world|abroad/.test(s)) return 5; if(h.cls==='debtmf') return 2; if(/\bindex|nifty|sensex|\betf\b/.test(s)&&!/mid|small/.test(s)) return 1; if(/mid ?cap|small ?cap/.test(s)&&!/large/.test(s)) return 4; return 3};
@@ -10688,7 +10812,7 @@ function ownMeta(h){
   const bits=[esc(ownerName(h.owner)),esc(k)+(sk&&!MF_CLS.has(h.cls)?' · '+esc(sk):''),h.inst?'via '+esc(h.inst):'',h.share?Math.round(h.share*100)+'% share':'',
     ['fd','post','bonds'].includes(h.cls)&&h.intRate!=null&&h.intRate!==''?esc(h.intRate)+'% a year':'',h.monthly?`adding ${fmt(h.monthly)} a month`:''].filter(Boolean).join(' · ');
   const tags=[p==='regular'?'<span class="own-tag warn">Regular plan</span>':'',o==='idcw'?'<span class="own-tag warn">IDCW</span>':'',ownJewel(h)?'<span class="own-tag">Not counted in your mix</span>':'',
-    h.imp&&h.imp.gone?'<span class="own-tag warn">Not in your latest statement</span>':'',isStale(h)&&staleDays(h)!=null?`<span class="own-tag warn">Value is ${staleDays(h)} days old</span>`:'',!complete('holdings',h)?'<span class="own-tag">Add details for your family</span>':''].join('');
+    h.imp&&h.imp.gone?'<span class="own-tag warn">Not in your latest statement</span>':'',isStale(h)&&staleDays(h)!=null?`<span class="own-tag warn">Value is ${staleDays(h)} days old</span>`:'',!complete('holdings',h)?'<span class="own-tag" title="Your family needs these details to find and claim the money">Missing details</span>':''].join('');
   return bits+tags;
 }
 function ownRow(h,set){
@@ -10699,7 +10823,7 @@ function ownRow(h,set){
 function ownTiles(HS){
   const by={}; for(const h of HS)(by[ownTileOf(h)]=by[ownTileOf(h)]||[]).push(h);
   return OWN_TILES.filter(t=>by[t[0]]).map(([k,l,i,one,many])=>{const hs=by[k].sort((a,b)=>b.value-a.value), cnt=hs.filter(h=>!ownJewel(h)), jw=hs.filter(ownJewel), kn=k==='set'?[]:cnt.filter(h=>h.invested>0);
-    if(k==='set'){const n=[...new Set(cnt.map(h=>OWN_SET_NM[h.cls]))]; l=n.length>3?n.slice(0,3).join(', ')+' and more':n.length>1?n.slice(0,-1).join(', ')+' and '+n.at(-1):n[0]||'Safe savings'; l=l.charAt(0).toUpperCase()+l.slice(1)}
+    if(k==='set'){const n=Object.keys(OWN_SET_NM).filter(c=>cnt.some(h=>h.cls===c)).map(c=>OWN_SET_NM[c]); l=n.length>2?n.slice(0,2).join(', ')+' and more':n.length>1?n.slice(0,-1).join(', ')+' and '+n.at(-1):n[0]||'Safe savings'; l=l.charAt(0).toUpperCase()+l.slice(1)}
     return {k,l,i,one,many,hs,cnt,jw,kn,W:ownSum(cnt),J:ownSum(jw),P:ownSum(kn,h=>h.invested),V:ownSum(kn)}});
 }
 function ownTileHTML(t){
@@ -10713,7 +10837,7 @@ function ownTileHTML(t){
 function ownTileFold(t,filt){
   const set=t.k==='set', rows=t.hs.filter(filt), n=rows.length; if(!n) return '';
   const reg=t.hs.filter(h=>MF_CLS.has(h.cls)&&mfPlan(h)[0]==='regular').length, old=t.hs.filter(isStale).length, miss=t.hs.filter(h=>!complete('holdings',h)).length, gone=t.hs.filter(h=>h.imp&&h.imp.gone).length;
-  const st=reg?{t:ownN(reg,'Regular plan','Regular plans'),k:'mid'}:gone?{t:ownN(gone,'may be sold','may be sold'),k:'mid'}:old?{t:ownN(old,'old value','old values'),k:'mid'}:miss?{t:`${miss} need${miss===1?'s':''} details`,k:'na'}:null;
+  const st=reg?{t:ownN(reg,'Regular plan','Regular plans'),k:'mid'}:gone?{t:ownN(gone,'may be sold','may be sold'),k:'mid'}:old?{t:ownN(old,'old value','old values'),k:'mid'}:miss?{t:`${miss} missing details`,k:'na'}:null;
   const fig=`${ownN(t.hs.length,t.one,t.many)} · ${fmt(t.cnt.length?t.W:t.J)}${t.P&&!set?' · '+ownGain(t.P,t.V):set?' · grow at a set rate':''}`;
   const R=rows.map(h=>ownRow(h,set)), more=R.length>5;
   const tbl=`<table class="own-t"><thead><tr><th>Name</th>${set?'':'<th class="r own-pi">Put in</th>'}<th class="r">Worth</th><th class="r">${set?'Grows':'Gain or loss'}</th></tr></thead><tbody>${R.slice(0,5).join('')}</tbody>${more?`<tbody class="own-more">${R.slice(5).join('')}</tbody>`:''}
@@ -10736,7 +10860,7 @@ function ownHoldings(){
   let fresh=''; try{const P=freshInfo().filter(p=>p.mk.length&&(!scope||p.m.id===scope)), done=P.filter(p=>p.st!=='never'&&p.asOf).sort((a,b)=>a.asOf-b.asOf), nev=P.filter(p=>p.st==='never');
     if(done.length||nev.length) fresh=`<p class="own-fresh">${ic('clock')}<span>${done.length?`Market figures are worth on ${dateTxt(done[0].asOf)}, ${freshAge(done[0].days).replace('updated today','from today')}.`:''}${nev.length?` ${nev.map(p=>esc(p.m.name)).join(' and ')} ${nev.length===1?'has':'have'} never imported.`:''}</span><a href="#" data-tab="data" data-sub="stmts">Update in Statements ›</a></p>`}catch(e){}
   const T=ownTiles(HS), gt=T.filter(t=>t.k!=='set'), P=ownSum(gt,t=>t.P), V=ownSum(gt,t=>t.V), W=ownSum(T,t=>t.W), J=ownSum(T,t=>t.J);
-  const tot=`<div class="own-tot"><span>All investments <b>${fmt(W)}</b>${J?` <span class="own-nil">(and jewellery ${fmt(J)}, not counted)</span>`:''}</span>${P?`<span><i class="own-dot" aria-hidden="true">·</i> where a gain can be shown (${fmt(V)}): put in <b>${fmt(P)}</b>, ${ownGain(P,V)} since you bought</span>`:''}</div>`;
+  const tot=`<div class="own-tot"><span>All investments <b>${fmt(W)}</b>${J?` <span class="own-nil">(and jewellery ${fmt(J)}, not counted)</span>`:''}</span>${P?`<span><i class="own-dot" aria-hidden="true">·</i> For the ${fmt(V)} where a gain can be shown: put in <b>${fmt(P)}</b>, ${ownGain(P,V)} since you bought</span>`:''}</div>`;
   if(mKind!=='_miss'&&mKind!=='_old') mKind='';
   const nMiss=HS.filter(h=>!complete('holdings',h)).length, nOld=state.holdings.filter(isStale).length; /* p3-fix1: the family's old figures, as the strip counts them */
   if(mKind==='_miss'&&!nMiss||mKind==='_old') mKind='';
@@ -11436,22 +11560,22 @@ function mx7Funds(P){
   const adds=[...M.eq.map(e=>e[0]),...M.debt].filter(k=>!got(k));
   const keepN=rows.filter(r=>r.c.t==='Keep').length, newN=keepN+adds.length, [n0,n1]=M.n;
   const fr=(nm,sub,v,r,cls='')=>`<div class="nm${cls}"><b>${nm}</b><span>${sub}</span></div><div class="r">${v}</div><div class="act">${r}</div>`;
-  const list=rows.map(r=>fr(esc(r.x.name),esc(FK7_L[r.x.k]||'')+(r.x.hs.length>1?` · ${r.x.hs.length} holdings`:''),fmt(r.x.v),`${mx7Tag(r.c)} ${r.t} ${r.ch?mx7Chip(r.ch):''}`)).join('')
-    +adds.map(k=>fr('+ '+esc(FK7_L[k])+(k==='index'?' (the top 50 or top 30 companies)':''),'not held yet','₹0',`${mx7Tag({t:'Add',k:'na'})} ${share[k]?`${share[k]}% of the share part at level ${lvl}.`:k==='liquid'?'For money needed within 6 months.':k==='mm'?'For money needed in up to 2 years.':'For money needed in 2 to 7 years.'} ${mx7Chip(share[k]?'model-portfolios':'debt-fund-categories')}`,' add')).join('');
+  const list=rows.map(r=>fr(esc(r.x.name),esc(FK7_L[r.x.k]||'')+(r.x.hs.length>1?` · ${r.x.hs.length} holdings`:''),fmt(r.x.v),`${mx7Tag(r.c)}<span class="mx7-tx">${r.t} ${r.ch?mx7Chip(r.ch):''}</span>`)).join('')
+    +adds.map(k=>fr('+ '+esc(FK7_L[k])+(k==='index'?' (the top 50 or top 30 companies)':''),'not held yet','₹0',`<span class="mx7-st fst-na">${ic('plus')}Add</span><span class="mx7-tx">${share[k]?`${share[k]}% of the share part at level ${lvl}.`:k==='liquid'?'For money needed within 6 months.':k==='mm'?'For money needed in up to 2 years.':'For money needed in 2 to 7 years.'} ${mx7Chip(share[k]?'model-portfolios':'debt-fund-categories')}</span>`,' add')).join('');
   /* share funds today by kind, beside the level's model */
   const eqK={}; for(const x of L) if(x.hs[0].cls!=='debtmf') eqK[x.k]=(eqK[x.k]||0)+x.v; const eqT=Object.values(eqK).reduce((s,v)=>s+v,0);
   const col=k=>{const i=M.eq.findIndex(e=>e[0]===k); return i>=0?MX7_COL[i]:'--s6'};
   const today=Object.entries(eqK).sort((a,b)=>(col(a[0])==='--s6')-(col(b[0])==='--s6')||b[1]-a[1]);
   const bar=a=>`<div class="mx7-bar">${a.map(([k,v])=>v>0?`<i style="flex:${v};background:var(${col(k)})" title="${esc(FK7_L[k]||k)}"></i>`:'').join('')}</div>`;
   const oth=today.filter(e=>col(e[0])==='--s6').map(e=>FK7_L[e[0]]||e[0]);
-  const bars=eqT?`<p class="mx7-lab">Your share funds, today and the books' level ${lvl}</p><div class="mx7-fam"><span class="l">Today</span>${bar(today)}<span class="v"><b>${fmt(eqT)}</b> · ${today.length} kind${today.length===1?'':'s'}</span><span class="l">Level ${lvl}</span>${bar(M.eq)}<span class="v"><b>${M.eq.map(e=>e[1]).join(' · ')}</b></span></div>
+  const bars=eqT?`<p class="mx7-lab">Your share funds, today and at level ${lvl} of the books’ 5 model portfolios</p><div class="mx7-fam"><span class="l">Today</span>${bar(today)}<span class="v"><b>${fmt(eqT)}</b> · ${today.length} kind${today.length===1?'':'s'}</span><span class="l">Level ${lvl}</span>${bar(M.eq)}<span class="v"><b>${M.eq.map(e=>e[1]).join(' · ')}</b></span></div>
     <div class="mx7-leg">${M.eq.map((e,i)=>`<span><i style="background:var(${MX7_COL[i]})"></i>${esc(FK7_L[e[0]])}${e[0]==='index'?' (the top 50 or top 30 companies)':''}</span>`).join('')}${oth.length?`<span><i style="background:var(--s6)"></i>Other kinds: ${esc(oth.join(', '))}</span>`:''}</div>`:'';
-  const why=[dupN?`${dupN} that overlap${dupN===1?'s':''} with another of the same kind`:'',skipN?`${skipN} on the books' skip list`:''].filter(Boolean);
-  const html=`<div class="mx7-cnt"><div><b class="v">${L.length} scheme${L.length===1?'':'s'}</b>today${why.length?': '+mx7And(why):''}</div><div class="ar" aria-hidden="true">→</div><div><b class="v">${Math.max(1,newN)} get new money</b>the books' level ${lvl} for ${fmt(FT)} in funds needs ${n0===n1?n0:`${n0}–${n1}`}${newN<L.length+adds.length?'; the others get no new money and shrink over time':''}</div></div>
+  const why=[dupN?`${dupN} that overlap${dupN===1?'s':''} with another of the same kind`:'',skipN?`${skipN} on the books’ skip list`:''].filter(Boolean);
+  const html=`<div class="mx7-cnt"><div><b class="v">${L.length} scheme${L.length===1?'':'s'}</b>today${why.length?': '+mx7And(why):''}</div><div class="ar" aria-hidden="true">→</div><div><b class="v">${Math.max(1,newN)} get new money</b>level ${lvl} of the books’ 5 model portfolios, for ${fmt(FT)} in funds, needs ${n0===n1?n0:`${n0}–${n1}`}${newN<L.length+adds.length?'; the others get no new money and shrink over time':''}</div></div>
     ${bars}<div class="mx7-fl" role="table"><div class="h">Scheme</div><div class="h r">Worth</div><div class="h act">What to do</div>${list}</div>
-    <p class="hint" style="margin:10px 0 0">Level ${lvl}: ${M.w}.${capd?` Your fund money would allow level ${lv0}, but close to retiring Roots stops at level 3: no new mid or small cap funds.`:''} PF and PPF stay the long-term safe core, outside the funds. The book's levels follow how long you have invested; Roots picks one by the money in funds, and level 5 is for about ₹1 Cr or more. A starting point, not a must. Costs and Regular plans are checked in <a href="#" data-tab="data" data-sub="funds">Fund health ›</a></p>${mx7Chips('model-portfolios','equity-fund-categories','debt-fund-categories')}`;
+    <p class="hint" style="margin:10px 0 0">Level ${lvl}: ${M.w}.${capd?` Your fund money would allow level ${lv0}, but close to retiring Roots stops at level 3: no new mid or small cap funds.`:''} PF and PPF stay the long-term safe core, outside the funds. The books’ levels follow how long you have invested; Roots picks one by the money in funds, and level 5 is for about ₹1 Cr or more. A starting point, not a must. Costs and regular plans are checked in <a href="#" data-tab="data" data-sub="funds">Fund health ›</a></p>${mx7Chips('model-portfolios','equity-fund-categories','debt-fund-categories')}`;
   const st=skipN||dupN?{t:mx7And([dupN?`${dupN} overlap${dupN===1?'s':''}`:'',skipN?`${skipN} to skip`:''].filter(Boolean)),k:'mid'}:L.length>n1?{t:'More schemes than needed',k:'mid'}:{t:'Fine',k:'ok'};
-  return {L,FT,lvl,html,fig:`${fmt(FT)} in ${L.length} scheme${L.length===1?'':'s'}; the books' level ${lvl} needs ${n0===n1?n0:`${n0}–${n1}`}`,st};
+  return {L,FT,lvl,html,fig:`${fmt(FT)} in ${L.length} scheme${L.length===1?'':'s'}; level ${lvl} of 5 needs ${n0===n1?n0:`${n0}–${n1}`}`,st};
 }
 /* at most two steps, in the money box's order; nothing sold except money for a near goal, moved bit by bit */
 function mx7Steps(P){
@@ -11504,7 +11628,7 @@ function mx7Page(stage){
   if(cs('chit')>.02) obs.push(`Chit funds are ${mx7P(cs('chit'))} of your investments. They are not protected like bank deposits, and what they really earn is hard to know. Keep them small, and only with a registered chit company.`);
   if(P.gold/T>.1) obs.push(`Gold and silver are ${mx7P(P.gold/T)} of your investments. Up to 10% is fine; send new savings elsewhere. Nothing needs to be sold.`);
   const outAll=out+(obs.length?`<ul class="obs">${obs.map(x=>`<li>${x}</li>`).join('')}</ul>`:'');
-  const hdr=`<div class="mx7-r mx7-h" role="row"><span role="columnheader">Pot (money-box cell)</span><span class="r" role="columnheader">Money</span><span class="r" role="columnheader">Needed in</span><span class="r" role="columnheader">Right in shares</span><span class="r" role="columnheader">Now in shares</span><span role="columnheader">Status</span></div>`;
+  const hdr=`<div class="mx7-r mx7-h" role="row"><span role="columnheader">Pot</span><span class="r" role="columnheader">Money</span><span class="r" role="columnheader">Needed in</span><span class="r" role="columnheader">Right in shares</span><span class="r" role="columnheader">Now in shares</span><span role="columnheader">Status</span></div>`;
   /* family bar: the sum of the pots */
   const gN=P.gold/T, oN=P.other/T, gT=Math.min(gN,.1), sg=(v,c,l)=>v>.004?`<i style="flex:${v.toFixed(4)};background:var(${c})" title="${l} ${mx7P(v)}"></i>`:'';
   const safeN=Math.max(0,1-P.now-gN-oN), safeR=Math.max(0,1-P.right-gT-oN), vv=(a,b,c,d)=>`<b>${mx7P(a)}</b> · ${mx7P(b)}${c>.004?' · '+mx7P(c):''}${d>.004?' · '+mx7P(d):''}`;
@@ -13041,7 +13165,7 @@ function frxStep(h){
   return FRX_STEP[h.cls]||FRX_STEP.other;
 }
 /* The same day words fresh() uses: "3 Oct", or "12 Jan 2025" in another year. */
-function frxWhen(at){const t=dayMs(at); if(!isFinite(t)) return ''; const d=new Date(t), y=new Date().getFullYear(); return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',...(d.getFullYear()!==y?{year:'numeric'}:{})})}
+function frxWhen(at){const t=dayMs(at); if(!isFinite(t)) return ''; const d=new Date(t), y=new Date().getFullYear(); return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',...(d.getFullYear()!==y||Date.now()-t>180*864e5?{year:'numeric'}:{})})} /* p3-ui-invest: an old date shows its year */
 function frxDay(at){const t=dayMs(at); return isFinite(t)?new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):''}
 /* Where a figure came from and when, in words: "typed 3 Oct", "from statement 30 Nov", "prices of 17 Dec · units from statement 30 Nov", "checked 18 Dec". */
 function frxText(h,f){
@@ -13068,7 +13192,7 @@ function frxStrip(where){
   const words=[...new Set(old.map(x=>frxShort(x.h)))], amt=old.reduce((s,x)=>s+x.h.value,0), pr=frxPrices(), inv=where==='inv';
   const pDays=pr?Math.max(0,Math.round((dayMs(isoOf(Date.now()))-dayMs(pr.asOf))/864e5)):null;
   let t;
-  if(old.length) t=inv?`${n-old.length} of ${n} figures are fresh. <b>${old.length===1?'1 needs':old.length+' need'} a look</b>: ${esc(listAnd(words))} (${fmt(amt)} of what you own).`
+  if(old.length) t=inv?`${n-old.length} of ${n} figures are fresh. <b>${old.length===1?'1 old value':old.length+' old values'}</b>: ${esc(listAnd(words))} (${fmt(amt)} of what you own).`
     :`<b>${old.length===1?'1 figure needs':old.length+' figures need'} a look</b>: ${esc(listAnd(words))}.`;
   else{const D=L.filter(x=>x.f.at).sort((a,b)=>dayMs(b.f.at)-dayMs(a.f.at)); t=`All ${n} figures are fresh.`+(D.length>1?` Newest: ${frxWho(D[0])}. Oldest: ${frxWho(D.at(-1))}.`:'')}
   const pLine=pr?(pDays>7?`<span class="frx-pr">Fund prices are ${pDays} days old (prices of ${frxWhen(pr.asOf)}). <button class="lnk" data-act="frxPick">Drop today’s price file</button> · takes about a minute</span>`:`<span class="frx-pr">Fund prices as of <b>${frxDay(pr.asOf)}</b>.</span>`):'';
@@ -13077,7 +13201,7 @@ function frxStrip(where){
   const upd=!inv&&state.holdings.some(freshable)?`<button class="btn sm" data-fresh="open">Update now</button>`:'';
   const row=x=>{const h=x.h, f=x.f, mk=MARKET.has(h.cls), pf=MF_CLS.has(h.cls)&&(h.code||h.isin||h.qty>0);
     const age=f.days===null?'':`, ${f.days} days old`;
-    return `<div class="frx-i"><div class="frx-a"><b>${esc(frxName(h))}</b> · ${esc(ownerName(h.owner))} · ${rs(h.value)} · <span class="tl-amber">${esc(frxText(h,f))}${age}</span><span class="frx-step">${frxStep(h)}</span></div>
+    return `<div class="frx-i"><div class="frx-a"><b>${esc(frxName(h))}</b> · ${esc(ownerName(h.owner))} · ${rs(h.value)} · <span class="tl-amber ui-nw">${esc(frxText(h,f))}${age}</span><span class="frx-step">${frxStep(h)}</span></div>
       <span class="frx-b">${pf?'<button class="btn sm" data-act="frxPick">Drop price file</button>':''}<button class="btn sm" data-edit="holdings:${h.id}">Update</button>${!mk||f.days===null?`<button class="btn sm" data-act="frxOk" data-id="${h.id}">Still right</button>`:''}</span></div>`};
   const list=open?`<div class="frx-list">${old.map(row).join('')}${soon.length?`<p class="hint frx-soon">Soon: ${soon.slice(0,2).map(x=>`${frxWho(x)}, is old in ${x.f.left} day${x.f.left===1?'':'s'}`).join('; ')}.</p>`:''}</div>`:'';
   return `<div class="fresh-strip frx-strip ${old.length?'fs-due':'fs-ok'}" role="status"><span class="fs-ic">${ic(old.length?'stale':'okc')}</span><span class="fs-t">${t}${pLine?' '+pLine:''}</span><span class="fs-b">${btn}${upd}</span>${list}</div>`;
@@ -13668,7 +13792,7 @@ function rtYard(h){
     return m?mkt(m[1],m[2]):mkt('top50','The index it follows','most index funds follow the top 50 companies index')}
   if(h.cls==='stocks'||h.cls==='rsu') return mkt('broad','The broad market index');
   if(h.cls==='foreign') return mkt('abroad','A broad index of that country’s market');
-  if(MF_CLS.has(h.cls)){const k=mfKind(h).sub||''; return mkt('fund.'+(k||FUND_CAT[h.cls]||h.cls).toLowerCase().replace(/[^a-z0-9]+/g,'-'),'The average fund of the same kind',k||'kind of fund not known yet')}
+  if(MF_CLS.has(h.cls)){const k=mfKind(h).sub||''; return mkt('fund.'+(k||FUND_CAT[h.cls]||h.cls).toLowerCase().replace(/[^a-z0-9]+/g,'-'),'The average fund of the same kind',k||'its kind is not known yet')}
   const rr=(key,name)=>{const now=rule(key); if(!(+now>0)) return fdY; const row=RULES.find(x=>x.key===key&&x.status==='in force'), fy=row&&/FY \d{4}-\d\d/.exec(row.label);
     return set(name,`${trim(+now)}%${fy?` (${fy[0]})`:''}`,t=>{const v=rule(key,isoOf(t)); return +v>0?+v:+now})};
   if(h.cls==='epf') return rr('pf.rate','The PF rate');
@@ -13736,7 +13860,7 @@ function rtCard(){
   const vFd=me-fd, vPr=me-infl, band=RT_BAND;
   const how=vFd>band&&vPr>band?'faster than both':vFd>=-band&&vFd<=band?'at about the pace of an FD':vPr>band?'faster than prices, but slower than an FD':vPr>=-band?'only about as fast as prices':(Math.max(-vFd,-vPr)<1.5?'a little slower than both':'slower than both');
   const behind=rows.filter(x=>x.st==='ret'&&rt1(x.mine)<fd-band).map(x=>rtNm(x.h));
-  const list=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0]||'';
+  const list=a=>a.length>4?a.slice(0,3).join(', ')+' and '+(a.length-3)+' more, in “Each holding against its yardstick” below':a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0]||''; /* p3-ui-invest: a long list stays in the table */
   const call=`Set beside the yardsticks: an <b>FD at ${trim(fd)}%</b> would have made the same money, on the same dates, into <b>${R.fdV!=null?fmt(R.fdV):'—'}</b>; to keep up with prices rising <b>${trim(infl)}% a year</b> it needed to reach ${R.prV!=null?fmt(R.prV):'—'}. So far ${sc?'this money has':'your investments have'} grown ${how}.${behind.length?` The ${behind.length===1?'one':'ones'} behind an FD: ${list(behind)}.`:''} <a href="#" class="lnk" data-ownnote="returns-benchmarks" data-book="lets-talk-mutual-funds">Why a yearly return matters</a>`;
   return `<div class="card rt-card"><div class="rt-eye">${nm} yearly return</div>
     <div class="rt-hero"><b>${rtP(me,ap)}</b><span>a year, counting when each rupee went in</span></div>
@@ -13772,7 +13896,7 @@ function rtYsCell(x){
   const y=x.y, same=x.same!=null?fmt(x.same):'—';
   const c=y.kind==='fd'?`<b>${esc(y.name)}</b>same money in an FD ${same}`
     :y.kind==='set'?`<b>${esc(y.name)}</b>${esc(y.sub)}`
-    :x.fdWay?`<b>${esc(y.name)}</b>${y.sub?esc(y.sub)+'. ':''}Roots has no figures for it yet: beside an FD at ${trim(y.fd)}% for now, ${same}`
+    :x.fdWay?`<b>${esc(y.name)}</b>${y.sub?esc(y.sub.charAt(0).toUpperCase()+y.sub.slice(1))+'. ':''}Roots has no figures for it yet, so it is set beside an FD at ${trim(y.fd)}% for now: the same money there would be ${same}.`
     :`<b>${esc(y.name)}</b>${trim(rt1(x.ys))}% · same money ${same}`;
   return `<td class="ys">${c}</td><td class="rt-vc">${rtVs(x)}</td>`;
 }
@@ -13783,15 +13907,15 @@ function rtYardFold(){
   const fig=[[A,'ahead'],[I,'in line'],[B,'behind'],[C,'to check']].filter(p=>p[0].length).map(p=>p[0].length+' '+p[1]).join(' · ');
   const st=C.length?{t:C.length+' to check',k:'na'}:B.length?{t:B.length+' behind',k:'mid'}:{t:'None behind',k:'ok'};
   const fdWay=R.some(x=>x.fdWay), L=state.levers;
-  const lead=[B.length?`<b>${B.length} ${B.length===1?'trails':'trail'}</b> ${B.length===1?'its':'their'} yardstick: ${B.map(x=>`${rtNm(x.h)} (${rtPts(x.gap)} behind ${x.fdWay||x.y.kind==='fd'?'an FD':esc(x.y.name.replace(/^The /,'the '))})`).join(', ')}.`:'',
+  const lead=[B.length?`<b>${B.length} ${B.length===1?'trails':'trail'}</b> ${B.length===1?'its':'their'} yardstick: ${(m=>m.length>4?m.slice(0,3).join(', ')+' and '+(m.length-3)+' more, in the table below':m.join(', '))(B.map(x=>`${rtNm(x.h)} (${rtPts(x.gap)} behind ${x.fdWay||x.y.kind==='fd'?'an FD':esc(x.y.name.replace(/^The /,'the '))})`))}.` /* p3-ui-invest: a long list stays in the table */:'',
     C.length?`<b>${C.length} ${C.length===1?'looks':'look'} wrong</b>: ${nms(C)} ${C.length===1?'earns':'earn'} a set rate, so a gap there means a figure is missing, not a bad year.`:''].filter(Boolean).join(' ');
   const tiles=[[A,'ahead'],[I,'in line'],[B,'behind'],[C,'to check']].filter(p=>p[0].length).map(p=>`<div><b>${p[0].length} ${p[1]}</b>${nms(p[0])}</div>`).join('');
-  const tr=x=>{const w=x.st==='ret'?rtWhy(x):''; return `<tr data-edit="holdings:${esc(x.h.id)}" role="button" tabindex="0" title="Click to change it"${w?' class="has-why"':''}><td class="nm"><b>${rtNm(x.h)}</b><span>${esc(ownerName(x.h.owner))}${x.st==='ret'?' · since '+rtMon(x.from):''}</span></td><td class="r rt-w">${fmt(x.h.value)}</td><td class="r rt-c">${x.st==='ret'?`<span class="rt-v">${rtP(x.mine,x.r.approx)}</span>`:'<span class="rt-mu">—</span>'}</td>${rtYsCell(x)}</tr>${w?`<tr class="rt-why"><td colspan="5">${w}</td></tr>`:''}`};
+  const tr=x=>{const w=x.st==='ret'?rtWhy(x):''; return `<tr data-edit="holdings:${esc(x.h.id)}" role="button" tabindex="0" title="Click to change it"${w?' class="has-why"':''}><td class="nm"><b>${rtNm(x.h)}</b><span>${esc(ownerName(x.h.owner))}${x.st==='ret'?'<span class="ui-since"><i class="ui-sep"> · </i>since '+rtMon(x.from)+'</span>':''}</span></td><td class="r rt-w">${fmt(x.h.value)}</td><td class="r rt-c">${x.st==='ret'?`<span class="rt-v">${rtP(x.mine,x.r.approx)}</span>`:'<span class="rt-mu">—</span>'}</td>${rtYsCell(x)}</tr>${w?`<tr class="rt-why"><td colspan="5">${w}</td></tr>`:''}`};
   const body=RT_GRP.map(([k,l])=>{const g=rows.filter(x=>rtGrp(x)===k&&x.st!=='prop'); return g.length?`<tr class="gh"><td colspan="5">${l}</td></tr>${g.map(tr).join('')}`:''}).join('');
   const inner=`<p class="rt-fair"><b>A fair comparison</b> puts the same rupees, on the same dates, into something you could have had instead, and asks what they would be worth today. Each kind has its own: an index fund against the index it follows, shares you picked against the broad market, an active fund against the average fund of its kind, PF and FDs against the rate they earn. NPS, gold and other mixed money sit beside an FD and prices. A return set beside nothing tells you little.</p>
     ${lead?`<p class="rt-sub">${lead}</p>`:''}<div class="rt-sum4">${tiles}</div>
     <table class="own-t rt-t"><thead><tr><th>Holding</th><th class="r rt-w">Worth now</th><th class="r rt-c">Each year</th><th>Its yardstick</th><th>Against it</th></tr></thead><tbody>${body}</tbody></table>
-    <p class="rt-fine">Worked out on this Mac: the same rupees, on the same dates as yours, put into the yardstick. In line means within half a point a year. ${fdWay?`Roots has no index or fund-average figures yet, so funds and shares are set beside an FD at ${trim(+L.returns.fd)}% and prices rising ${trim(+L.inflation)}% a year for now. `:''}${R.some(x=>x.r.approx)?'≈ until statements bring in each purchase date. ':''}A past return does not say what comes next.</p>`;
+    <p class="rt-fine">Worked out on this Mac: the same rupees, on the same dates as yours, put into the yardstick. In line means within half a point a year. ${fdWay?`Roots has no index or fund-average figures yet, so funds and shares are set beside an FD at ${trim(+L.returns.fd)}% and prices rising ${trim(+L.inflation)}% a year for now. `:''}${R.some(x=>x.r.approx)?'≈ marks a return worked out from the month you typed; statements make it exact, purchase by purchase. ':''}A past return does not say what comes next.</p>`;
   return fold('rtys','Each holding against its yardstick',fig,st,inner,{icon:'scale'});
 }
 /* ---- wiring: Holdings ---- */
@@ -15941,7 +16065,7 @@ function inLotWorks(h,D,r,fd){
   const since=D.tx.length?inMonthYr(Math.min(...D.tx.map(t=>dayMs(t.d)))):'';
   return `<div class="card in-works"><h2>What Roots works out from your lots</h2>
     ${r&&r.rate!=null?`<p class="in-big"><b>${r.approx?'≈ ':''}${(r.rate*100).toFixed(1)}% a year</b> since ${since}</p>`:''}
-    ${D.known?`<p>An FD at ${(fd*100).toFixed(1)}% on the same dates would be worth <b>${rs(fdv)}</b> now (before tax), against <b>${rs(D.worth)}</b>.${per.length>1?` By share: ${per.map(x=>`${esc(x.g.name)} ${(x.r*100).toFixed(1)}%`).join(', ')}.`:''}</p>`:'<p class="in-mut">Type the price today of each share to see the gain and compare it with an FD.</p>'}
+    ${D.known?`<p>An FD at ${(fd*100).toFixed(1)}% on the same dates would be worth <b>${rs(fdv)}</b> now (before tax), against <b>${rs(D.worth)}</b>.${per.length>1?` By share: ${per.map(x=>`${esc(x.g.name)} ${(x.r*100).toFixed(1).replace('-','−')}%`).join(', ')}.`:''}</p>`:'<p class="in-mut">Type the price today of each share to see the gain and compare it with an FD.</p>'}
     <p class="in-mut in-small">Shares held on your own need watching, and a few shares carry more risk than a fund that holds many. A higher past return does not say what comes next. Roots works this out from your own lots, on this Mac.</p>
     ${D.known?`<p class="in-grp">Gains, for the tax page</p><div class="yp-tw"><table class="own-t in-t"><thead><tr><th>If taken out today</th><th class="r">Gain</th><th>How it is taxed</th></tr></thead><tbody>
       <tr><td class="nm"><b>Long-term</b><span>held over 12 months · ${D.held.reduce((s,g)=>s+g.lots.filter(l=>l.left>0&&l.lt).length,0)} lots</span></td><td class="r">${rs(D.lt)}</td><td>${rate}% above ${fmt(lim)} a year, shared with your equity funds</td></tr>
@@ -16018,14 +16142,14 @@ addEventListener('drop',e=>{try{if(!state||!e.dataTransfer) return; const fs=[..
 {const o=impHelp; impHelp=function(){let r=o.apply(this,arguments); try{r=r.replace(' old Excel files (.xls) and bank statements.',' and old Excel files (.xls).').replace('</details>',`<p><b>Works too, as its own kind:</b> the EPF passbook and the NPS statement (PDF), bank statements (PDF, CSV or Excel) and your broker’s tradebook (every buy and sell, for buying lots). Drop them the same way; Roots tells each kind apart.</p></details>`)}catch(e){} return r}}
 {const o=importCard; importCard=function(){let r=o.apply(this,arguments); try{r=r.replace('PDF files (including the CAS PDF), bank statements and files locked with a password do not work yet.','The CAS PDF and Excel files locked with a password do not work yet here. EPF passbooks, NPS statements, bank statements and tradebooks are read on their own when you drop them.')}catch(e){} return r}}
 {const o=shStmts; shStmts=function(){let r=o.apply(this,arguments); try{
-  const i=r.indexOf('<div class="card">'), add=inDropBox()+inCard()+(typeof imp!=='undefined'&&imp?importCard():'');
+  const i=r.indexOf('<div class="card">'), add=inCard()+inDropBox()+(typeof imp!=='undefined'&&imp?importCard():''); /* p3-ui-invest: what was read comes first */
   r=i>=0?r.slice(0,i)+add+r.slice(i):r+add; r=r.replace(/<div class="toolbar"><button class="btn primary" data-act="impPick">[\s\S]*?<\/div>/,m=>m.replace('btn primary','btn'))
 }catch(e){console.error(e)} return r}}
 {const o=ownHoldings; ownHoldings=function(){
   if(inLot&&state){try{const p=inLotsPage(); if(p!==null) return shPills('inv')+p}catch(e){console.error(e); inLot=null}}
   let r=o.apply(this,arguments); try{if(inx&&(inx.files&&inx.files.length||inx.pw||inx.done)){const i=r.indexOf('<div class="own-kts">'); const b=`<p class="callout in-goto">${ic('file')}<span>${inx.done?'Your statements were added.':'Statements read and waiting for your word.'} <a href="#" data-tab="data" data-sub="stmts">Open Statements ›</a></span></p>`; if(i>=0) r=r.slice(0,i)+b+r.slice(i)}}catch(e){console.error(e)} return r}}
 {const o=ownRow; ownRow=function(h,set){let r=o.apply(this,arguments); try{
-  if(IN_SHARE.has(h.cls)){const n=(state.txns||[]).filter(t=>t.h===h.id&&t.kind!=='sell'&&t.kind!=='div').length; r=r.replace('</b><span>',`</b><span><button class="lnk in-lotl" data-act="inLots" data-id="${h.id}">${n?`Buying lots (${n})`:'Add buying lots'}</button> · `)}
+  if(IN_SHARE.has(h.cls)){const n=(state.txns||[]).filter(t=>t.h===h.id&&t.kind!=='sell'&&t.kind!=='div').length; r=r.replace(/(<td class="nm">[\s\S]*?)(<\/span><\/td>)/,(m0,a,b)=>`${a}<button class="lnk in-lotl" data-act="inLots" data-id="${h.id}">${n?`Buying lots (${n})`:'Add buying lots'}</button>${b}`)} /* p3-ui-invest: the link ends the line */
 }catch(e){console.error(e)} return r}}
 {const o=ownMeta; ownMeta=function(h){let r=o.apply(this,arguments); try{
   if(h.pf&&h.cls==='epf'){const y=h.since?new Date(dayMs(h.since)).getFullYear():null; r=r.replace(/^([^<]*?)( · |$)/,`$1 · ${y?'since '+y+' · ':''}your share ${fmt(h.pf.you)}, employer’s ${fmt(h.pf.er)}$2`)}
@@ -16245,6 +16369,68 @@ function cuChipShort(t){let x=String(t||'').split(':')[0].trim(); if(x.length>24
   return h?`<div class="mm-bks">${h}</div>`:''}catch(e){console.error(e); return c0.apply(this,arguments)}}}
 /* p3-ui-checkup js end */
 
+/* p3-ui-invest js start: Investments layout fixes (see the p3-ui-invest css block) */
+/* Holdings, kind tables: the date line sits in the name's line (room there), an old value says so in words with an Update button */
+{const o=ownRow; ownRow=function(h){let r=o.apply(this,arguments); try{
+  const m=r.match(/<span class="frx-ln( frx-old)?">[\s\S]*?<\/span>(?=<\/td>)/); if(!m) return r;
+  r=r.replace(m[0],''); const f=fresh(h), t=esc(frxText(h,f));
+  const ln=m[1]?`<span class="frx-ln frx-old ui-frx">${ic('alert')}<span>Old value: ${t}</span><button class="lnk ui-upd" data-edit="holdings:${esc(h.id)}">Update</button></span>`:`<span class="frx-ln ui-frx">${t}</span>`;
+  const i=r.indexOf('</span></td>'); if(i>=0) r=r.slice(0,i)+ln+r.slice(i);
+}catch(e){console.error(e)} return r}}
+/* Each year: a dash where there is no yearly return; the reason is in the notes under the table */
+const UI_RT_WHY={int:'earns interest only',lent:'lent, not invested',jewel:'kept for the family'};
+{const o=rtCell; rtCell=function(h){const r=o.apply(this,arguments); try{const x=rtRow(h); if(UI_RT_WHY[x.st]) return `<span class="rt-mu ui-dash" title="${UI_RT_WHY[x.st]}">—<span class="sr"> ${UI_RT_WHY[x.st]}</span></span>`}catch(e){console.error(e)} return r}}
+{const o=ownTileFold; ownTileFold=function(t){let r=o.apply(this,arguments); try{if(!r) return r;
+  r=r.replace(/<li>The gain is the total since you bought[^<]*<\/li>/,''); /* said once, under the lists */
+  const st=new Set(t.hs.map(h=>{try{return rtRow(h).st}catch(e){return ''}})), why=[st.has('int')&&'savings and deposits that earn interest only',st.has('lent')&&'money lent',st.has('jewel')&&'jewellery kept for the family'].filter(Boolean);
+  if(why.length) r=r.replace('<ul class="own-notes">',`<ul class="own-notes"><li>A dash under “Each year” is for money Roots does not judge by a yearly return: ${listAnd(why)}.</li>`);
+  r=r.replace(/<ul class="own-notes">((?:(?!<\/ul>)[\s\S])*)<\/ul>/,(m0,b)=>{const n=(b.match(/<li>/g)||[]).length; return !n?'':n===1?`<p class="own-notes ui-note1">${b.replace(/<\/?li>/g,'')}</p>`:m0});
+  r=r.replace(/data-lab="Show all (\d+) [^"]*">Show all \d+ [^<]*</,(m0,n)=>{const k=+n-5, l=`Show ${k} more ${k===1?t.one:t.many}`; return `data-lab="${l}" class="lnk ui-more">${l}<`}).replace('<button class="lnk" data-lab=','<button data-lab=');
+}catch(e){console.error(e)} return r}}
+const UI_GAIN_NOTE='In these lists, <b>Gain or loss</b> is the total since you bought, so something bought long ago looks better than something bought last year. <b>Each year</b> is the yearly return, counting when each rupee went in, so old and new can be compared.';
+/* a table that must scroll sideways on a narrow window says so above it */
+function uiScr(m){if(!m||document.body.dataset.sec!=='inv') return; for(const w of m.querySelectorAll('.tbl-wrap,details.fold[data-acc^="f:data/assets:k:"]>.in>table.own-t')){
+  const box=w.classList.contains('tbl-wrap')?w:w.parentElement, at=w.classList.contains('tbl-wrap')?w:w; let p=at.previousElementSibling;
+  if(!(p&&p.classList.contains('ui-scr'))){at.insertAdjacentHTML('beforebegin','<p class="hint ui-scr">Slide the table sideways to see every column ›</p>'); p=at.previousElementSibling}
+  p.classList.toggle('on',box.scrollWidth>box.clientWidth+2)}}
+/* fold summaries: a line never ends on a separator dot when the summary wraps */
+function uiFoldSep(m){if(!m||document.body.dataset.sec!=='inv') return; for(const s of m.querySelectorAll('details.fold .ft>span')){
+  if(!s.dataset.uisep){if(!s.innerHTML.includes(' · ')) continue; s.dataset.uisep='1'; s.innerHTML=s.innerHTML.split(' · ').map(x=>`<span class="ui-fp">${x}</span>`).join('<span class="ui-fs"> · </span>')}
+  for(const d of s.querySelectorAll('.ui-fs')){d.style.visibility=''; const n=d.nextElementSibling; if(n&&n.getBoundingClientRect().top>d.getBoundingClientRect().top+3) d.style.visibility='hidden'}}}
+let uiFrxAll=false; /* What needs refreshing: the long list shows 5 rows until "Show all" */
+function uiInvTot(){for(const t of document.querySelectorAll('#main .own-tot')){const k=t.children; if(k.length<2) continue; t.classList.remove('ui-wrapped'); if(k[1].offsetTop>k[0].offsetTop+4) t.classList.add('ui-wrapped')}}
+function uiInvAfter(){
+  if(!state||tab!=='data') return; const m=document.getElementById('main'); if(!m) return;
+  uiInvTot();
+  if(sub.data==='assets'&&inLot){const fb=m.querySelector(':scope>.fbk-one'); if(fb) m.append(fb)} /* Buying lots: the lots come first, the books' notes after */
+  const L=m.querySelector('.frx-list');
+  if(L&&!L.dataset.ui){L.dataset.ui='1'; const it=[...L.querySelectorAll(':scope>.frx-i')];
+    if(it.length>6){it.slice(5).forEach(x=>x.classList.add('ui-more')); L.classList.toggle('ui-all',uiFrxAll);
+      const b=document.createElement('button'); b.className='lnk ui-frx-all'; b.dataset.uinv='frxall'; b.dataset.n=String(it.length);
+      b.setAttribute('aria-expanded',String(uiFrxAll)); b.textContent=uiFrxAll?'Show the first 5 only':`Show all ${it.length}`; it[it.length-1].after(b)}}
+  for(const e of m.querySelectorAll('details.fold[data-acc^="f:data/assets:k:"] .own-t :is(.own-up,.own-dn)')){const n=e.firstChild; if(n&&n.nodeType===3&&/^[▲▼] /.test(n.nodeValue)) n.nodeValue=n.nodeValue.replace(/^([▲▼]) /,'$1\u00a0')} /* the arrow stays with its amount */
+  {const k=m.querySelector('details.fold[data-acc^="f:data/assets:k:"]:not([data-acc$=":k:set"])'), l=k&&k.closest('.fold-l'); if(l&&!(l.nextElementSibling&&l.nextElementSibling.classList.contains('ui-gain'))) l.insertAdjacentHTML('afterend',`<p class="hint ui-gain">${UI_GAIN_NOTE}</p>`)}
+  uiFoldSep(m); uiScr(m);
+  for(const t of m.querySelectorAll('table.in-t')){const h=t.rows[0]&&t.rows[0].cells[0]; if(h&&h.textContent.trim()==='Scheme') t.classList.add('ui-nps')}
+}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{uiInvAfter()}catch(e){console.error(e)} return v}}
+{let q=0; addEventListener('resize',()=>{if(q) return; q=requestAnimationFrame(()=>{q=0; try{uiInvTot(); if(state&&tab==='data'){uiFoldSep(document.getElementById('main')); uiScr(document.getElementById('main'))}}catch(e){}})})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-uinv="frxall"]'); if(!b) return; e.preventDefault();
+  uiFrxAll=!uiFrxAll; const L=b.closest('.frx-list'); if(L) L.classList.toggle('ui-all',uiFrxAll);
+  b.setAttribute('aria-expanded',String(uiFrxAll)); b.textContent=uiFrxAll?'Show the first 5 only':`Show all ${b.dataset.n}`});
+/* Statements and empty Holdings: the help says what works today, on a Mac */
+{const o=impHelp; impHelp=function(){let r=o.apply(this,arguments); try{r=r.replace('old Excel files (.xls), Excel files locked with a password, and bank statements.','old Excel files (.xls) and Excel files locked with a password.')
+  .replace('Save it to your phone first.','Save it on this Mac first.').replace('<span>Where do I find the file to upload?</span>','<span>Where to find the holdings file from your broker or fund app</span>')}catch(e){} return r}}
+/* Empty pages: the three Investments cards look alike: centred title and text, then plain buttons to the next step */
+const uiEmptyB=b=>`<p class="ui-empty-b">${b}</p>`;
+{const o=shFunds; shFunds=function(){let r=o.apply(this,arguments); try{if(r.includes('<h2>No mutual funds yet</h2>')) r=r.replace('<div class="card" style="text-align:center','<div class="card ui-empty" style="text-align:center').replace(', Regular plans that cost more',', regular plans that cost more').replace(/<\/p><\/div>$/,`</p>${uiEmptyB(`<button class="btn" data-tab="data" data-sub="assets">${ic('plus')}Add funds in Holdings</button><button class="btn" data-tab="data" data-sub="stmts">${ic('upload')}Import a statement</button>`)}</div>`)}catch(e){console.error(e)} return r}}
+{const o=ownHoldings; ownHoldings=function(){let r=o.apply(this,arguments); try{const k=r.search(/<div class="card" style="text-align:center;padding:28px 16px"><h2>(No investments yet|Nothing here in this name)<\/h2>/); if(k>=0){const e=r.indexOf('</p></div>',k); r=r.slice(0,k)+'<div class="card ui-empty" style="text-align:center;padding:28px 16px">'+r.slice(k+'<div class="card" style="text-align:center;padding:28px 16px">'.length,e)+'</p>'+uiEmptyB(`<button class="btn" data-act="impPick">${ic('upload')}Import statement</button>`)+'</div>'+r.slice(e+10)}}catch(e){console.error(e)} return r}}
+/* Our mix with no family yet: the card is called Our mix, not Check-up */
+{const o=shMix; shMix=function(){let r=o.apply(this,arguments); try{if(!ckReady()){const t='Our mix then works out how much of your money suits shares, pot by pot.'; r=r.replace('<h2>Check-up</h2>','<h2>Our mix</h2>').replace('This screen can then check them.',t).replace('This screen can then check your money.',t)}
+  /* one name for each thing on this page: emergency money, must-pay spending, the Money box */
+  r=r.replace(/^((?:(?!<div class="card)[\s\S])*)<div class="card"><h2>Our mix<\/h2><p class="sub">([\s\S]*?)<\/p><p style="margin:10px 0 0">([\s\S]*?)<\/p><\/div>/,(m0,pre,t,b)=>`${pre}<div class="card ui-empty" style="text-align:center;padding:28px 16px"><h2>${/family members first/.test(t)?'No family members yet':'No investments yet'}</h2><p class="sub" style="margin:0">${t}</p>${uiEmptyB(b.replace(/btn primary/g,'btn'))}</div>`);
+  r=r.replace(/emergency fund\b/g,'emergency money').replace(/must-pay expenses/g,'must-pay spending').replace('>See Essentials</a>','>See Check-up › Money box</a>').replace('Open the money box','Open the Money box')}catch(e){} return r}}
+/* p3-ui-invest js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
