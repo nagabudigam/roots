@@ -4568,6 +4568,56 @@ body.b3-calm .nw-up.dn{background:var(--surface2);color:var(--text)}
 .in-goto .ic{flex:none}
 .in-bad p{margin:0;font-size:13.5px}
 @media (max-width:640px){.in-need{grid-template-columns:24px 1fr}.in-ob{grid-column:2;justify-content:flex-start}.in-t{font-size:13px}.in-t td{padding:7px 5px}.in-h{margin-right:30px}.in-kpi b{font-size:18px}}
+/* p3-ui-plan css — Goals & retirement (Your plan, Goals, Retirement, Work optional, Growth, What Roots assumes). Scoped with body[data-sec=plan]. */
+/* page head: the five tabs get their own row when title, tabs and the page's buttons do not fit on one line (JS sets .pl-tabs2) */
+@media (min-width:1200px){
+  body[data-sec=plan] .pg-h.pg-one.pl-tabs2{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"t m" "q q" "s s" "c a" "x x"!important}
+  body[data-sec=plan] .pg-h.pg-one.pl-tabs2.pg-nox{grid-template-areas:"t m" "q q" "s s" "c a"!important}
+  body[data-sec=plan] .pg-h.pg-one.pl-tabs2:not(:has(>.pg-q)){grid-template-areas:"t m" "s s" "c a" "x x"!important}
+  body[data-sec=plan] .pg-h.pg-one.pl-tabs2.pg-nox:not(:has(>.pg-q)){grid-template-areas:"t m" "s s" "c a"!important}
+  body[data-sec=plan] .pg-one.pl-tabs2>.subnav{justify-self:start}
+}
+/* tiles: labels, figures and notes line up across a row even when one label wraps (Retirement, Goals, Growth) */
+body[data-sec=plan] .tiles>.tile:has(>.l:first-child+.v+.n){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}
+body[data-sec=plan] .tiles>.tile:has(>.l:first-child+.v+.n)>.l{align-self:end}
+/* Your plan table: amounts stay right-aligned; the "how" chip sits under the amount, like "rough" and "In full" */
+body[data-sec=plan] .yp-pl td.r>b>.h4-how{display:flex;width:max-content;margin:4px 0 0 auto}
+@media (max-width:600px){
+  body[data-sec=plan] .yp-pl.stackm td.r>b>.h4-how{display:inline-flex;margin:0 0 0 6px}
+  body[data-sec=plan] .yp-pl.stackm td.r small{display:inline-block;margin-left:6px;vertical-align:1px}
+  body[data-sec=plan] .yp-pl.stackm td.r small:empty{display:none}
+  body[data-sec=plan] .yp-pl.stackm tr.sum td.k::before{content:none}
+  body[data-sec=plan] .yp-pl.stackm tr.sum{border-top:1.5px solid var(--axis)}
+  body[data-sec=plan] .yp-pl.stackm td.k{min-width:0}
+}
+/* Goals › pots: "Change" lines up with the row's first line; on a phone the empty cell under "Everything you have" is not shown */
+body[data-sec=plan] .pt-t td.pt-ch .lnk{padding:0;min-height:0;height:auto;line-height:inherit;vertical-align:baseline}
+@media (max-width:600px){body[data-sec=plan] table.stackm.pt-t td:last-child:empty{display:none}}
+/* Goals table: a little more room for "A month" so its note wraps less */
+body[data-sec=plan] .pt-gt th:nth-child(1){width:30%} body[data-sec=plan] .pt-gt th:nth-child(4){width:19%} body[data-sec=plan] .pt-gt th:nth-child(5){width:21%}
+/* does it fit: links in the note read as one paragraph (no tall gaps between lines) */
+body[data-sec=plan] .pt-fit .lnk{display:inline;min-height:0;height:auto;line-height:inherit;white-space:normal;text-align:left}
+/* Your plan: when the "does not fit" note with its own steps is there, the shorter warning above it says the same, so it is left out */
+body[data-sec=plan] .yp .yp-note.warn:not(.pt-fit):has(~.pt-fit){display:none}
+/* Retirement › checkpoints: each marker sits on its line; the "now" marker starts at the line's left end, so a long name never runs off the card */
+body[data-sec=plan] .yd-p b{line-height:18px;height:18px}
+body[data-sec=plan] .yd-p i{flex:none}
+body[data-sec=plan] .yd-ln{top:31.5px}
+body[data-sec=plan] .yd-p.now{transform:translateX(-9px);align-items:flex-start;text-align:left}
+@media (max-width:720px){body[data-sec=plan] .yd-p small{width:max-content;max-width:72px} body[data-sec=plan] .yd-ms>.yd-p:last-child{transform:translateX(calc(-100% + 9px));align-items:flex-end;text-align:right}}
+/* sliders: four show as 2 + 2 (4 in a wide window), two share one row; never 3 + 1 or a lone slider with an empty gap */
+@media (min-width:600px){
+  body[data-sec=plan] .levers:has(>.lever:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-sec=plan] .levers:has(>.lever:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}
+}
+@media (min-width:1400px){body[data-sec=plan] .levers:has(>.lever:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* What Roots assumes on a narrow window: say what "Roots" and the links are */
+@media (max-width:700px){body[data-sec=plan] .h4a-t td:nth-child(3)::before{content:"Set by ";color:var(--text3)} body[data-sec=plan] .h4a-t td.u::before{content:"Used in: ";color:var(--text3)}}
+/* Goals › change a pot, on a phone: the editor row is not bold (stacked tables make a row's first cell bold) */
+@media (max-width:600px){body[data-sec=plan] table.stackm.pt-t tr.pt-edr>td{font-weight:400}}
+/* links inside grey notes read like the other links on these pages (no underline), e.g. Work optional › "Change goals ›" */
+body[data-sec=plan] #main p.hint>a[data-tab]{text-decoration:none;font-weight:600;color:var(--accent)}
+/* p3-ui-plan css end */
 </style>
 </head>
 <body>
@@ -8663,7 +8713,7 @@ function ydHTML(){
     const span=Math.max(60,...pts.map(p=>p.a))-age0, pos=a=>(a-age0)/span*100;
     ck=`<div class="card yd"><h2>Checkpoints on the way</h2><p class="sub">Savings and investments as a multiple of a year's take-home pay (${fmt(pay)}). Let’s Talk Money's checkpoints: 3× by 40, 6× by 50, 8× by 60.</p>
       <div class="yd-ms" role="img" aria-label="${nmY} at ${age0}: ${X(x0)}. ${pts.map(p=>`${p.t} times by ${p.a}${p.x!=null?`, path about ${X(p.x)}`:''}`).join('; ')}."><span class="yd-ln"></span>
-        <span class="yd-p now" style="left:0"><b><span class="yd-nm">${nmY} · </span>${X(x0)}</b><i></i><small><span class="yd-nm">age ${age0} · </span>now</small></span>
+        <span class="yd-p now" style="left:0"><b><span class="yd-nm">${nmY.split(' ')[0]} · </span>${X(x0)}</b><i></i><small><span class="yd-nm">age ${age0} · </span>now</small></span>
         ${pts.map(p=>`<span class="yd-p${p.x==null?'':p.x>=p.t?' ok':' lo'}" style="left:${pos(p.a)}%"><b>${p.t}× by ${p.a}</b><i></i><small>${p.x==null?p.yr:`path: about ${X(p.x)}`}</small></span>`).join('')}</div>
       <p class="hint" style="margin:6px 0 0">${nmY} at ${age0}: ${fmt(fin)} in savings and investments (home and other property not counted) ÷ ${fmt(pay)} take-home a year ≈ ${X(x0)}.${nx&&nx.x!=null?` If you keep investing ${fmt(b.inv)} a month and pay rises ${L.hike}% a year, you reach about ${X(nx.x)} by ${nx.a}${nx.x>=nx.t?`: past ${nx.t}×.`:`: short of ${nx.t}×.`}${x2!=null?(x2>=nx.t?` Investing the ${fmt(idle)} not yet invested would take you past it.`:` Investing the ${fmt(idle)} not yet invested would take you to about ${X(x2)}.`):''}`:''} Goals and living costs are taken out on the way, as in Growth.</p></div>`;
   }
@@ -8673,7 +8723,7 @@ function ydHTML(){
   const ages=cap, ser=rt=>{let v=n.corpus,w=rt*n.corpus; const pts=[[0,v]]; for(let y=1;y<=ages;y++){v=Math.max(0,(v-w)*(1+g)); w*=1+i; pts.push([y,v])} return pts}, S1=ser(rate), S2=ser(alt);
   const W=420,H=170,l=58,r=10,t=10,bt=26, top1=Math.max(n.corpus,...S1.map(p=>p[1]),...S2.map(p=>p[1])), mx=top1*1.05, sx=y=>l+(W-l-r)*Math.min(y,ages)/ages, sy=v=>t+(H-t-bt)*(1-Math.max(0,v)/mx);
   const line=rt=>(rt===rate?S1:S2).map(([y,v])=>`${sx(y).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
-  const tk=[0,.5,1].map(f=>f*top1), xt=[0,Math.round(ages/3),Math.round(2*ages/3),ages];
+  const tk=[0,.5,1].map(f=>f?+(f*top1).toPrecision(2):0), xt=[0,Math.round(ages/3),Math.round(2*ages/3),ages];
   const chart=`<svg class="yd-sw" viewBox="0 0 ${W} ${H}" role="img" aria-label="Money left by age: your plan lasts till about ${Math.round(a0+yPlan)}, taking out ${(alt*100).toFixed(0)}% a year runs out at about ${Math.round(a0+yAlt)}.">${tk.map(v=>`<line x1="${l}" x2="${W-r}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}" style="stroke:var(--grid)"/><text x="${l-6}" y="${(sy(v)+4).toFixed(1)}" text-anchor="end" class="yd-ax">${v?fmt(v):'0'}</text>`).join('')}${xt.map(y=>`<text x="${sx(y).toFixed(1)}" y="${H-8}" text-anchor="middle" class="yd-ax">${a0+y}</text>`).join('')}<polyline points="${line(rate)}" fill="none" style="stroke:var(--good)" stroke-width="2.5"/><polyline points="${line(alt)}" fill="none" style="stroke:var(--crit)" stroke-width="2.5" stroke-dasharray="5 4"/></svg>`;
   const P=x=>(x*100).toFixed(1).replace(/\.0$/,'')+'%';
   const swp=`<div class="card yd"><h2>Taking money out after you stop</h2><p class="sub">A systematic withdrawal plan (SWP) takes a fixed amount out of your funds every month. How fast you take it out decides how long it lasts.</p>
@@ -10598,7 +10648,7 @@ fireCard=function(){
 renderFire=function(){
   const el=$('#fireOut'), more=$('#fuWoMore'); if(!el) return;
   const f=fire(), L=state.levers;
-  if(!f){el.innerHTML='<h2>When work could become optional</h2><p class="hint" style="margin:0">Add your monthly expenses in Income &amp; spending › Money out. Then Roots shows when your investments could pay for your family’s life.</p>'; if(more) more.innerHTML=''; return}
+  if(!f){el.innerHTML='<h2>When work could become optional</h2><p class="hint" style="margin:0">Add your monthly expenses in Income &amp; spending › Money out. Then Roots shows when your investments could pay for your family’s life.</p>'+`<p class="row" style="margin:10px 0 0"><button class="btn primary" data-tab="flow" data-sub="out">${ic('plus')}Add monthly spending</button></p>`; if(more) more.innerHTML=''; return}
   const R=f.R, stopped=f.known&&R===0, self=state.members.find(m=>m.rel==='self'), near=r=>r.late!==null&&r.late-R<=120;
   const tl=r=>!r.target?'na':r.month!==null?'ok':stopped?'bad':near(r)?'mid':'bad';
   const at=y=>self&&self.birth?` · you’d be ${y-self.birth}`:'';
@@ -11669,7 +11719,7 @@ function ypView(){
     :`<div class="yp-note">${ic('bulb')}<span>Add each earner’s take-home pay and your monthly spending. Roots then knows what is free each month and can share it out. <a href="#" data-tab="flow">Open Income &amp; spending</a></span></div>`;
   const s1=`<div class="card"><h2>1 · Protect first</h2><p class="sub">${open.length?'Close these before adding to any goal. One bad month should not undo years of saving.':'Your safety net is in place.'}</p>${safe.map(c=>row(c,c.st==='ok'?'':ck)).join('')}</div>`;
   const stw=x=>x.give>=x.need?'<span class="yp-w ok">In full</span>':x.give>0?`<span class="yp-w low">${fmt(x.need-x.give)} short</span>`:'<span class="yp-w">Waits</span>';
-  const tbl=L.length?`<div class="yp-tw"><table class="yp-t"><tr><th>For</th><th class="r">Needs a month</th><th class="r">From your free money</th><th>Where it should sit</th></tr>
+  const tbl=L.length?`<div class="yp-tw"><table class="yp-t stackm yp-pl"><tr><th>For</th><th class="r">Needs a month</th><th class="r">From your free money</th><th>Where it should sit</th></tr>
     ${L.map(x=>`<tr><td><b>${x.t}</b><span>${x.d}</span></td><td class="r"><b>${fmt(x.need)}</b>${x.rough?'<small>rough</small>':''}</td><td class="r"><b>${fmt(x.give)}</b><small>${stw(x)}</small></td><td class="k">${x.keep}</td></tr>`).join('')}
     <tr class="sum"><td>In all</td><td class="r">${fmt(P.need)}</td><td class="r">${fmt(P.given)}</td><td class="k">of ${fmt(P.free)} free</td></tr></table></div>`
     :`<div class="yp-note">${ic('okc')}<span>${P.GP.length?'Nothing more is needed each month: the money already set aside covers your goals.':'No goals yet, so there is nothing to share out. Add what your family is saving for.'}</span></div>`;
@@ -12476,7 +12526,7 @@ const potMon=k=>new Date(YEAR,NOW.getMonth()+k,1).toLocaleDateString('en-IN',{mo
 function potCardHTML(B,F,base){
   const d=B.d, saved=B.src==='saved', G=potGoals(), hs=id=>state.holdings.find(h=>h.id===id), P=F.P, E=F.E;
   const efParts=[...F.res].map(([id,a])=>({h:hs(id),a})).filter(x=>x.h), efHave=potSum(efParts,x=>x.a);
-  const efTxt=E.need?`${efParts.length?listAnd(efParts.map(x=>`${potNm(x.h)} ${fmt(x.a)}`))+'. ':''}Kept here: emergency money comes before any goal.${E.potCut>0?` <span class="pt-warn">${ic('alert')}Your pots take ${fmt(E.potCut)} of it, so emergency money falls to ${fmt(E.have)} of ${fmt(E.need)}.</span>`:efHave<E.need?` It is ${fmt(E.need-efHave)} short; Your plan fills it month by month.`:''}`
+  const efTxt=E.need?`${efParts.length?listAnd(efParts.map(x=>`${potNm(x.h)} ${fmt(x.a)}`))+'. ':''}Kept here: emergency money comes before any goal.${E.potCut>0&&E.have<E.need?` <span class="pt-warn">${ic('alert')}Your pots take ${fmt(E.potCut)} of it, so emergency money falls to ${fmt(E.have)} of ${fmt(E.need)}.</span>`:efHave<E.need?` It is ${fmt(E.need-efHave)} short; Your plan fills it month by month.`:''}`
     :'Add your monthly spending in Income &amp; spending, and Roots sizes it for your family.';
   const row=(nm,sub,txt,amt,ch,cls)=>`<tr${cls?` class="${cls}"`:''}><td><b>${nm}</b>${sub?`<span>${sub}</span>`:''}</td><td class="pt-from" data-l="Comes from">${txt}</td><td class="r" data-l="Today"><b>${fmt(amt)}</b></td><td class="pt-ch">${ch||''}</td></tr>`;
   let rows=row('Emergency money',E.need?'needs '+fmt(E.need):'',efTxt,efHave,'<a href="#" data-tab="flow" aria-label="Change emergency money in Income &amp; spending">Change</a>');
@@ -12672,7 +12722,7 @@ document.addEventListener('change',e=>{const el=e.target; if(!state||locked||!el
     const lt=+x.latest>0?+x.latest:x.pot&&+x.pot.latest>0?+x.pot.latest:0;
     if(lt>x.year&&x.today>0&&x.year>=YEAR){const a=goalPlan(x), b=goalPlan(Object.assign({},x,{year:lt})); hint=`In ${lt} it would cost about ${fmt(b.cost)} and need ${fmt(b.covered?0:b.sip)} a month instead of ${fmt(a.covered?0:a.sip)}.`}
     else if(lt&&lt<=x.year) hint=`Type a year after ${x.year}, or leave it blank.`;
-    return [...r,['pri','How much does it matter?','sel',o,1,'Must-haves are paid first. Would-likes wait, nearest year first, when the money does not stretch to every goal.'],['latest','Latest year it could wait until','yr','Leave blank if it cannot move',0,hint]];
+    return [...r,['pri','How much does it matter?','sel',o,1,'Must-haves are paid first. Would-likes wait, nearest year first, when the money does not stretch to every goal.'],['latest','Latest year it could wait until','yr','Optional',0,hint]];
   }
   /* a holding's "Kept for which goal?" reads the pots once they are in use (shown under the form) */
   if(list==='holdings'&&potMode()) return r.filter(z=>z[0]!=='goal'&&z[0]!=='goalAmt');
@@ -15742,6 +15792,29 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 },true);
 /* p3-imports js end */
 
+/* p3-ui-plan js start */
+/* Goals & retirement: the page head. Above 1200 px the title, five tabs and the page's buttons share one line; on Goals at 1280 px
+   (and Growth with no investments) the tabs ran under "Fold all" and "Add a goal". Measure what the line needs and, when it does
+   not fit, give the tabs their own row (.pl-tabs2, CSS in p3-ui-plan css). Re-checked after each render and when #main resizes. */
+let plHeadRO=null;
+function plHeadFit(){
+  const h=document.querySelector('#main>.pg-h.pg-one'); if(!h) return;
+  if(document.body.dataset.sec!=='plan'){h.classList.remove('pl-tabs2'); return}
+  const t=h.querySelector(':scope>.pg-t'), s=h.querySelector(':scope>.subnav'), m=h.querySelector(':scope>.pg-main'); if(!t||!s) return;
+  const r=document.createRange(); r.selectNodeContents(t); const tw=r.getBoundingClientRect().width;
+  const gap=parseFloat(getComputedStyle(h).columnGap)||12, mw=m&&m.children.length?m.getBoundingClientRect().width+gap:0;
+  h.classList.toggle('pl-tabs2', tw+gap+s.scrollWidth+mw+8>h.clientWidth);
+}
+{const r0=render; render=function(){const v=r0.apply(this,arguments);
+  try{setTimeout(()=>{try{plHeadFit()}catch(e){}},0);
+    if(!plHeadRO&&typeof ResizeObserver==='function'){const M=document.getElementById('main'); if(M){let w0=0; plHeadRO=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width); if(w===w0) return; w0=w; setTimeout(()=>{try{plHeadFit()}catch(e){}},0)}); plHeadRO.observe(M)}}}catch(e){console.error(e)}
+  return v}}
+/* empty Your plan and What Roots assumes: the card says to add the family; give it the button that does it */
+{const v0=vNeeds; vNeeds=function(){const r=v0.apply(this,arguments);
+  try{if(state&&!state.members.length&&(sub.needs==='plan'||sub.needs==='assume')){const i=r.lastIndexOf('</div>'); if(i>0) return r.slice(0,i)+`<p class="row" style="margin:14px 0 0;justify-content:center"><button class="btn primary" data-tab="guide" data-sub="people">${ic('plus')}Add your family</button></p>`+r.slice(i)}}catch(e){console.error(e)}
+  return r}}
+/* p3-ui-plan js end */
+
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'&&hasData()?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
@@ -16874,7 +16947,7 @@ function renderNeedsOut(){
   renderFire();
   const el=$('#needsOut'); if(!el) return;
   const n=needs(), L=state.levers;
-  if(!n){el.innerHTML='<p class="hint">Add your family members under Family › People, and your monthly expenses in Income &amp; spending. Then you will see this.</p>';return}
+  if(!n){el.innerHTML='<p class="hint">Add your family members under Family › People, and your monthly expenses in Income &amp; spending. Then you will see this.</p>'+(state.members.length?`<p class="row" style="margin:10px 0 0"><button class="btn primary" data-tab="flow" data-sub="out">${ic('plus')}Add monthly spending</button></p>`:`<p class="row" style="margin:10px 0 0"><button class="btn primary" data-tab="guide" data-sub="people">${ic('plus')}Add your family</button></p>`);return}
   const W=workPlan(), R=W.R, yr=YEAR+n.yrs, b=budget(), ad=adults(), young=ad.slice().sort((x,y)=>y.birth-x.birth)[0], at=m=>ad.map(x=>esc(x.name)+' '+ageIn(x,m)).join(', ');
   const ok=n.gap<=0, p=n.corpus?Math.min(1,n.proj/n.corpus):1, thatYr=n.yrs?`in ${yr}, in that year's rupees`:'today';
   const mc=monteCarlo({months:(n.yrs+n.span)*12,skipRE:true}), odds=mc.lasted, lo=Math.min(mc.p10[R],n.proj), hi=Math.max(mc.p90[R],n.proj);
