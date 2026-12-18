@@ -4568,6 +4568,36 @@ body.b3-calm .nw-up.dn{background:var(--surface2);color:var(--text)}
 .in-goto .ic{flex:none}
 .in-bad p{margin:0;font-size:13.5px}
 @media (max-width:640px){.in-need{grid-template-columns:24px 1fr}.in-ob{grid-column:2;justify-content:flex-start}.in-t{font-size:13px}.in-t td{padding:7px 5px}.in-h{margin-right:30px}.in-kpi b{font-size:18px}}
+/* p3-ui-owe css: Property, Loans and Insurance layout fixes (scoped to body[data-sec=prop|loans|cover] or this area's own widgets) */
+/* Folds: the bullet notes keep the same line length as the paragraph above them (75ch at 14px) */
+:is(body[data-sec=prop],body[data-sec=loans]) .fold .in .own-notes{max-width:661px}
+/* Loans: the list total lines up with the amounts in the rows, not with the chevron */
+body[data-sec=loans] .list>.gh>span:last-child{padding-right:24px}
+/* Empty states: heading and text start at the same edge (the heading did not centre) */
+:is(body[data-sec=prop],body[data-sec=loans]) #main .card[style*="text-align:center"]{text-align:left!important;padding:24px 20px!important}
+body[data-sec=cover] .pol-empty{text-align:left}
+/* Insurance › Papers: rows with a paper use the same inset as the rows still missing one, so icons and text line up */
+body[data-sec=cover] .ins-pr2:not(.missing){padding-left:14px;padding-right:14px}
+/* Insurance › Life: the "how" chip under a wrapped figure sits under the figure, at the right */
+body[data-sec=cover] .ph-lt{align-items:baseline} body[data-sec=cover] .ph-lt>span{text-align:right}
+/* Life cover chart: room above the plot for the "stop work" and top "Need today" labels, so no label sits on a line or on another label */
+.ins-plot{margin-top:30px}
+.ins-plot .an.an-end{top:-26px!important}
+.ins-plot .an.an-top{top:-26px!important}
+.ins-plot .an.cov{transform:translateX(-50%)}
+/* Life timeline: the dashed year markers go behind the policy bars instead of through their labels */
+.ins-tlt>.ins-tlm{z-index:0} .ins-tlt>.ins-tlr{z-index:1}
+@media (max-width:560px){
+  /* Property: the "typed on" date starts under the amounts, not off to the right */
+  body[data-sec=prop] .own-pr-b .frx-ln{text-align:left!important}
+  /* Loans: the whole line of facts shows (EMI, when it ends, "never ends at this EMI"), not three clipped lines */
+  body[data-sec=loans] .li .a>span:has(>.mn-m){-webkit-line-clamp:unset!important;display:block!important;overflow:visible!important}
+  /* Folds: the status word goes under the title, so a long title is not squeezed into four lines */
+  :is(body[data-sec=prop],body[data-sec=loans],body[data-sec=cover]) .fold>summary{flex-wrap:wrap;row-gap:4px}
+  :is(body[data-sec=prop],body[data-sec=loans],body[data-sec=cover]) .fold>summary>.ft{flex:1 1 calc(100% - 80px)}
+  :is(body[data-sec=prop],body[data-sec=loans],body[data-sec=cover]) .fold>summary>.chev{order:2}
+  :is(body[data-sec=prop],body[data-sec=loans],body[data-sec=cover]) .fold>summary>.fst{order:3;margin-left:42px}
+}
 </style>
 </head>
 <body>
@@ -8917,7 +8947,7 @@ function insChart(T){
   const g0=N[0].v-C[0].v;
   return `<div class="ins-ch" role="img" aria-label="What your family would need each year, against your life cover"><div class="ins-plot"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="need" d="${area}"/><path class="needl" d="${line}"/>${gp}${sug}<path class="cov" d="${cov}"/>${stop}</svg>
     ${yl}${xs.map(y=>`<span class="xl" style="left:${(X(y)/10).toFixed(1)}%">${y}</span>`).join('')}
-    ${lab(X(Y0)+12,Yv(N[0].v)-70,`Need today ${fmt(N[0].v)}`)}${g0>LAKH?lab(X(Y0)+12,(Yv(N[0].v)+Yv(C[0].v))/2-30,`short by ${fmt(g0)}`,'warn'):''}${C[0].v?lab(X(Y1)*.55,Yv(C[0].v)-70,`Your cover ${fmt(C[0].v)}`,'cov'):''}${stop?`<span class="an dim an-end" style="left:${Math.max(22,X(T.stopY)/10-1).toFixed(1)}%;top:4%">stop work ${T.stopY}</span>`:''}</div></div>
+    ${lab(X(Y0)+12,Math.max(0,Yv(N[0].v)-110),`Need today ${fmt(N[0].v)}`,Yv(N[0].v)<110?'an-top':'')}${g0>LAKH?lab(X(Y0)+12,(Yv(N[0].v)+Yv(C[0].v))/2-30,`short by ${fmt(g0)}`,'warn'):''}${C[0].v?lab(X(Y1)*.55,Yv(C[0].v)>=110?Yv(C[0].v)-110:Yv(C[0].v)+40,`Your cover ${fmt(C[0].v)}`,'cov'):''}${stop?`<span class="an dim an-end" style="left:${Math.max(22,X(T.stopY)/10-1).toFixed(1)}%;top:4%">stop work ${T.stopY}</span>`:''}</div></div>
     <p class="ins-leg"><span><i class="need"></i>What the family would need</span><span><i class="cov"></i>${T.pols.length===1?esc(T.pols[0].name||'Your term plan'):'Your life cover'}</span>${T.gapMax?'<span><i class="sug"></i>Suggested second plan</span>':''}</p>`;
 }
 function insLifeCard(x){
@@ -10514,7 +10544,7 @@ function ownLoans(){
     return li(`loans:${l.id}`,esc(l.name||LOAN_TYPES[l.type]||'Loan')+tag,`<span class="mn-m">${meta}</span>`,fmt(l.balance),'still to repay',!complete('loans',l),LOAN_IC[l.type]||'receipt')};
   const list=`<div class="list"><div class="gh"><span>Your loans, costliest first</span><span>${fmt(owe)}</span></div>${info.map(row).join('')}${done.map(l=>li(`loans:${l.id}`,esc(l.name||LOAN_TYPES[l.type]||'Loan'),`<span class="mn-m">${esc(ownerName(l.owner))} · repaid</span>`,fmt(0),'repaid',false,LOAN_IC[l.type]||'receipt')).join('')}</div>`;
   const warn=never.map(x=>`<div class="own-call bad">${ic('alertc')}<span>The EMI on “${esc(x.l.name||LOAN_TYPES[x.l.type]||'this loan')}” does not cover even the month’s interest, so this loan grows instead of coming down. Check the EMI and the interest rate you typed.</span></div>`).join('')
-    +noEmi.map(x=>`<p class="hint">“${esc(x.l.name||LOAN_TYPES[x.l.type]||'This loan')}” has no EMI. That is fine for a loan you repay in one go, like a gold loan. Goals & retirement keeps the amount you owe as it is until you change it here.</p>`).join('');
+    +(()=>{const ne=noEmi.filter(x=>x.l.type!=='card'); return ne.length?`<p class="hint">${listAnd(ne.map(x=>`“${esc(x.l.name||LOAN_TYPES[x.l.type]||'This loan')}”`))} ${ne.length===1?'has':'have'} no EMI. That is fine for a loan you repay in one go, like a gold loan. Goals & retirement keeps the amount you owe as it is until you change it here.</p>`:''})(); /* p3-ui-owe: one note for all loans with no EMI; card dues have their own "Pay first" note */
   const costly=open.filter(COSTLY), tips=[];
   if(costly.some(l=>l.type==='card')) tips.push('<b>Credit card dues first.</b> At about 24–36% a year, nothing you invest earns more than paying them off.');
   if(costly.some(l=>l.type!=='card')) tips.push(`<b>Then the costliest loans:</b> ${costly.filter(l=>l.type!=='card').map(l=>esc(l.name||LOAN_TYPES[l.type])+(l.rate?' ('+l.rate+'%)':'')).join(', ')}. Paying extra here saves more than investing that money.`);
