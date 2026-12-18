@@ -170,7 +170,7 @@ app.whenReady().then(async () => {
     return JSON.stringify({ok,why:lit.join('|')+' · '+J.map(x=>x.k+':'+x.ans).join(', ')})`);
   await check('review: the family corrects a judgement and ticks its own step; Save pushes a snapshot, keeps the old flow and the dates', `${S}${DIW}
     const nx0=revNext().t; document.querySelector('[data-j6="set"][data-k="own:quotes"][data-v="half"]').click(); document.querySelector('[data-j6="ans"][data-k="med"]').click();
-    const i=document.querySelector('[data-j6in]'); i.value='Book a meeting for the Wills'; document.querySelector('[data-j6="add"]').click();
+    sub.sugg='todo'; render(); const i=document.querySelector('[data-osin]'); i.value='Book a meeting for the Wills'; document.querySelector('[data-os="add"]').click(); sub.sugg='review'; render(); /* p3-steps: J6's Add a step moved to Our steps */
     document.querySelector('[data-cu="rvdone"]').click(); await new Promise(r=>setTimeout(r,100));
     const e=state.reviews[1], R=state.review, j=k=>e.judged.find(x=>x.k===k)||{};
     const ok=state.reviews.length===2&&e.of===state.reviews[0].at&&e.snap.checks.length===11&&e.snap.checks.find(c=>c.k==='ef').line&&!e.x.lines&&j('own:quotes').ans==='half'&&j('own:quotes').by==='you'&&j('med').ans==='done'&&j('med').by==='you'&&j('med').auto==='not'
@@ -875,6 +875,81 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
       return JSON.stringify({ok,why:'row '+row+', decode '+(dec&&JSON.stringify(dec.go))+', button '+!!b+', went '+went+', empty '+em})`);
   }
   /* ---- p3-life end ---- */
+  /* p3-steps (Wave 3): L5-A one list "Our steps" in Check-up › To do; L9-A the how-sure word and "For Roots to be sure". Sample, empty family, edge cases. */
+  {
+    const OS = `${S} const sp=state.members[1], you=state.members[0];`;
+    const DIW0 = `state.review={on:false}; {const L=j6Live(), ev=JSON.parse(JSON.stringify(L)); delete ev.live; ev.at=new Date(2026,10,8,10).getTime(); ev.name='Diwali';
+      ev.todo=[{k:'own:quotes',t:'Get term plan quotes for Spouse',s:'',own:true,from:'new'},{k:'med',t:'Health cover: short by ₹10 L',s:'',own:false,from:'new'},{k:'ef',t:'Emergency fund: short by ₹3.44 L',s:'',own:false,from:'new'}]; ev.judged=[]; ev.of=null; state.reviews=[ev]; state.review.last=ev.at}`;
+    await check('p3-steps: osSteps on the sample: 12 steps, protection first, all Not done, dates and the next step', `${OS}
+      const O=osSteps(), k=O.all.map(x=>x.k), g=O.groups.map(x=>x.k).join(','), life=O.all.find(x=>x.k==='life:'+sp.id), P=protection().life.find(x=>x.m.id===sp.id), med=O.all.find(x=>x.k==='med');
+      const ok=O.n.total===12&&O.n.not===12&&O.n.open===12&&O.n.late===0&&k[0]==='ef'&&O.next.k==='ef'&&g.indexOf('safe')===0&&k.indexOf('med')<k.indexOf('mid')&&!!life&&life.t.includes(fmt(P.need))&&new Date(med.due).getMonth()===2&&!O.all.some(x=>x.k==='cf');
+      return JSON.stringify({ok,why:k.join(',')+' · groups '+g})`);
+    await check('p3-steps: the family choice holds; Roots marks Done only when the figures show it; Not for us always holds', `${OS}
+      state.sample=false; const k='life:'+sp.id; osS(true).items[k]={st:'half',seen:'not',at:Date.now(),hist:[]};
+      const a=osSteps().all.find(x=>x.k===k).st; state.policies.push({id:'tterm',owner:sp.id,type:'term',name:'Term',cover:1.2*CR,premium:12000});
+      const b=osSteps().all.find(x=>x.k===k).st; state.steps.items[k]={st:'nfu',seen:'not',at:Date.now(),hist:[]}; const c=osSteps(), d=c.all.find(x=>x.k===k).st;
+      return JSON.stringify({ok:a==='half'&&b==='done'&&d==='nfu'&&c.n.nfu===1&&!c.all.find(x=>x.k===k).isOpen&&shTodo()===c.n.open,why:[a,b,d].join(' → ')+', badge '+shTodo()})`);
+    await check('p3-steps: a step past its date is late, shows on Home, and becomes a Mac reminder with no amount', `${OS}
+      state.sample=false; osS(true).items.med={st:'not',seen:'not',due:'2026-01-10',at:Date.now(),hist:[]}; const O=osSteps(), m=O.all.find(x=>x.k==='med');
+      osS(true).items.ef={st:'not',seen:'not',due:new Date(Date.now()+3*864e5).toISOString().slice(0,10),at:Date.now(),hist:[]};
+      tab='dash'; render(); const home=!!document.querySelector('.os-hm'); const R=shellReminders().filter(r=>/^steps:/.test(r.id));
+      const clean=R.every(r=>!/₹|\\d/.test(r.body)&&/^(A step on your list is|\\d+ steps on your list are) due this week$/.test(r.title)); /* a count of steps, never an amount, a name or the step */
+      return JSON.stringify({ok:m.late>0&&O.n.late===1&&home&&R.length>=1&&clean,why:'late '+m.late+' days, reminders '+R.length})`);
+    await check('p3-steps: osFound on the sample: Not yet invested is Your plan’s free money; tax-free room per person from rule(); no Regular plan', `${OS}
+      const F=osFound(), idle=F.facts.find(f=>f.k==='idle'), room=F.facts.find(f=>f.k==='room'), R=osRoom(), lim=+rule('ltcg.limit');
+      const ok=!!idle&&idle.v.includes(fmt(ypLines().free))&&ypLines().free===94250&&!!room&&R.length===2&&R.every(r=>r.lim===lim&&r.left===125000&&r.taken===0)&&!F.facts.some(f=>f.k==='cost')
+        &&F.steps.filter(x=>/^gain:/.test(x.k)).length===2&&F.steps.every(x=>!/\\b(sell|buy|best|recommended)\\b/i.test(x.t+x.why+x.sees))&&/FY 2026-27/.test(room.s)&&/check with a CA/.test(room.s);
+      return JSON.stringify({ok,why:'free '+fmt(ypLines().free)+', room '+R.map(r=>r.left+' (lt '+Math.round(r.lt)+')').join(' / ')})`);
+    await check('p3-steps: edge: a Regular-plan fund with a SIP gives a cost line and a move step; a fund under a year old gives no tax-free gain', `${OS}
+      state.holdings.push({id:'treg',owner:you.id,cls:'eqmf',name:'Test fund - Regular Plan',value:40*LAKH,monthly:25000,fundPlan:'regular',since:'2019-04-01',invested:22*LAKH});
+      const F=osFound(), c=F.facts.find(f=>f.k==='cost'), st=F.steps.find(x=>x.k==='reg:treg'), h=state.holdings.find(x=>x.id==='treg');
+      const lt0=osRoom().find(r=>r.m.id===you.id).lt; h.since=new Date(Date.now()-100*864e5).toISOString().slice(0,10); const lt1=osRoom().find(r=>r.m.id===you.id).lt;
+      const ok=!!c&&c.v.includes(fmt(Math.round(mfExtra(h))))&&!!st&&st.amt.includes(fmt(Math.round(25000*6.5*mfGap(h)/100)))&&Math.round(lt0-lt1)===Math.round(18*LAKH*19/22);
+      return JSON.stringify({ok,why:(c&&c.v)+' · '+(st&&st.amt)+' · gain '+Math.round(lt0)+' → '+Math.round(lt1)})`);
+    await check('p3-steps: osSure on the sample: 6 answers from what you typed, the Will not said yet, 7 things; answering the Will clears it', `${OS}
+      const U=osSure(), w=mbCells().find(c=>c.k==='will'); state.guide.willStatus='no'; const V=osSure(), w2=mbCells().find(c=>c.k==='will');
+      const ok=U.typed===6&&U.unsaid===1&&U.items.length===7&&U.mins>0&&w.word==='Not said yet'&&mbSum().filled===4&&V.unsaid===0&&w2.word!=='Not said yet'&&!V.items.some(x=>x.k==='will');
+      return JSON.stringify({ok,why:'typed '+U.typed+', unsaid '+U.unsaid+', items '+U.items.map(x=>x.k).join(',')+', '+U.mins+' min'})`);
+    await check('p3-steps: a bank statement read makes the cash answers sure', `${OS}
+      for(const h of state.holdings) if(h.cls==='fd'||h.cls==='cash') h.src={how:'statement',at:Date.now()}; state.bankSeen={'2026-11':{n:40}};
+      const U=osSure(); return JSON.stringify({ok:!U.items.some(x=>x.k==='bank')&&U.typed<6,why:'typed '+U.typed+', items '+U.items.map(x=>x.k).join(',')})`);
+    await check('p3-steps: empty family: no steps, nothing to be sure of, the page asks for the family first; no marks on Home', `state=defaults(); tab='sugg'; sub.sugg='todo'; render();
+      const O=osSteps(), U=osSure(), F=osFound(), page=document.querySelector('#main').innerText; tab='dash'; render();
+      const ok=O.all.length===0&&U.items.length===0&&!F.facts.length&&!F.steps.length&&/Add your family and what you own first/.test(osPage())&&!document.querySelector('.os-hsure')&&!/NaN|undefined/.test(page);
+      return JSON.stringify({ok,why:'steps '+O.all.length+', sure '+U.items.length})`);
+    await check('p3-steps: pages: To do lists every step, Money box carries the how-sure marks, Home keeps the next-step card, Review adds the how-sure line and a way to Our steps', `${S}
+      tab='sugg'; sub.sugg='todo'; render(); const rows=document.querySelectorAll('.os-r').length, t=document.querySelector('.os').innerText;
+      sub.sugg='check'; render(); const bar=!!document.querySelector('.os-sbar'), mk=document.querySelectorAll('.os-mk').length;
+      tab='dash'; render(); const hm=!!document.querySelector('.hm-next')&&!!document.querySelector('.os-hsure');
+      state.review={on:false}; sub.sugg='review'; tab='sugg'; render(); const rv=!!document.querySelector('.os-rvadd')&&!!document.querySelector('.os-rvs')&&!document.querySelector('[data-j6in]');
+      const ok=rows===12&&!/NaN|undefined|\\[object/.test(t)&&bar&&mk===6&&hm&&rv;
+      return JSON.stringify({ok,why:'rows '+rows+', marks '+mk+', review '+rv})`);
+
+    await check('p3-steps: review fixes: own step text is escaped; the review reads Our steps (Done stays, Not for us leaves); one reminder per date; the Regular fact shows once; Will grammar; FY from the rules table', `${S}
+      state.sample=false; osS(true).own.push({k:'own:x',t:'Pay Ravi back: 5 < 10 & <i>later</i> <img src=x>',at:Date.now()}); tab='sugg'; sub.sugg='todo'; render();
+      const r=document.querySelector('[data-osk="own:x"]'), esc1=!!r&&!r.querySelector('i,img')&&r.innerText.includes('5 < 10 & <i>later</i>');
+      ${DIW0}
+      const T=Date.now(); state.steps.items.med={st:'nfu',seen:'not',note:'Covered by the company group plan',at:T,hist:[{at:T,st:'nfu'}]}; state.steps.items.ef={st:'done',seen:'not',at:T,hist:[{at:T,st:'done'}]};
+      const A=j6View(j6Last()), B=j6View(j6Live()), J=j6Judged(A,B,true), N=j6NewList(A,B).map(x=>x.k);
+      sub.sugg='review'; render(); const t=document.querySelector('.j6').innerText;
+      const rv=!J.some(x=>x.k==='med')&&J.find(x=>x.k==='ef').ans==='done'&&!N.includes('med')&&!N.includes('ef')&&N.includes('own:x')&&/Covered by the company group plan/.test(t)&&!document.querySelector('[data-j6in]');
+      document.querySelector('[data-j6="set"][data-k="own:quotes"][data-v="half"]').click(); const one=state.steps.items['own:quotes'].st==='half'&&!(j6Draft().ans||{})['own:quotes'];
+      const R=shellReminders().filter(x=>/^steps:/.test(x.id)), dates=new Set(osSteps().all.filter(x=>x.isOpen&&isFinite(x.due)&&x.due>=Date.now()-864e5).map(x=>osIso(x.due))), rem=R.length>0&&R.length<=dates.size&&new Set(R.map(x=>x.due)).size===R.length;
+      state.holdings.push({id:'treg',owner:state.members[0].id,cls:'eqmf',name:'Test fund - Regular Plan',value:40*LAKH,monthly:25000,fundPlan:'regular',since:'2019-04-01',invested:22*LAKH});
+      const once=!cuFacts(mbSum()).some(x=>/Regular plan/.test(x.h));
+      state.guide.willStatus=''; state.guide.wills={}; const w=mbCells().find(c=>c.k==='will'), gram=/Spouse have a Will/.test(w.line);
+      const fy=osTaxTag()===('As of '+osFy(Date.parse(RULES.find(x=>x.key==='ltcg.limit').checked))+' · to check with a CA.');
+      return JSON.stringify({ok:esc1&&rv&&one&&rem&&once&&gram&&fy,why:[esc1,rv,one,rem,once,gram,fy].join('/')+' · new '+N.join(',')})`);
+    await check('p3-steps: a retired couple: the steps speak of the pension, not take-home pay; Wills read “your Wills” for more than two adults', `${S}
+      state.sample=false; const [a,b]=state.members; Object.assign(a,{birth:YEAR-67,retire:60,income:0,job:'retired'}); Object.assign(b,{birth:YEAR-63,retire:58,income:0,job:'retired'}); state.members=[a,b];
+      state.incomes=[{id:'pn',owner:a.id,type:'pension',name:'Pension',amount:65000,freq:'m'},{id:'it',owner:'',type:'interest',name:'FD interest',amount:20000,freq:'m'}]; state.expenses=state.expenses.filter(e=>!e.owner); state.goals=[]; state.loans=[];
+      state.holdings=state.holdings.filter(h=>!['epf','nps'].includes(h.cls)); for(const h of state.holdings) if(h.owner&&h.owner!==a.id&&h.owner!==b.id) h.owner=a.id;
+      const O=osSteps(), F=osFound(), cf=O.all.find(x=>x.k==='cf'), txt=O.all.map(x=>x.t).join(' | ')+' | '+F.none.join(' | ');
+      state=sample(); state.members.push({id:'sib',name:'Brother',rel:'sibling',birth:YEAR-38,retire:60,income:20*LAKH}); const w=osSteps().all.find(x=>x.k==='will');
+      const ok=osRetired()===false&&!!cf&&/pension/.test(cf.t)&&!/take-home/.test(txt)&&/Write your Wills/.test(w.t);
+      return JSON.stringify({ok,why:(cf&&cf.t)+' · '+w.t})`);
+  }
+  /* p3-steps end */
   /* ---- p3-handoffs: H1-A briefs, H2-A the family pack, H3-B + L13-A the locked read-only copy ---- */
   await check('p3-handoffs: hoEvents: sample has "No Will noted · Child is 5" for a lawyer; empty family none; business and an old Will are noticed', `${S}
     const e=hoEvents(), will=e.find(x=>x.k==='will'); state=defaults(); const e0=hoEvents();

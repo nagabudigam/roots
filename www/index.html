@@ -5729,6 +5729,133 @@ ul.dr-ul{list-style:disc}
 @media (max-width:480px){.lf-cwc dl>div{grid-template-columns:1fr;gap:2px}.lf-pw{padding:0 12px 14px}.lf-hd .seg{width:100%}.lf-hd .seg button{flex:1}}
 @media print{body.lf-printing>*:not(#lfNoteOv){display:none!important} body.lf-printing #lfNoteOv{position:static!important;background:none!important;display:block!important} body.lf-printing #lfNoteOv .mm-sheet{box-shadow:none!important;max-width:none!important;max-height:none!important;overflow:visible!important;border:0!important} body.lf-printing #lfNoteOv .mm-sh,body.lf-printing #lfNoteOv .mm-sf{display:none!important} body.lf-printing #lfNoteOv .mm-sb{overflow:visible!important;max-height:none!important}}
 /* p3-life css end */
+/* p3-steps css */
+/* Check-up › To do as "Our steps" (L5-A), the how-sure marks (L9-A), Home's two quiet lines. Scoped to .os and os-* classes. */
+.os .ck-tag{margin:0}
+.os-hh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.os-hh h2{font-size:18px}
+.os-hh .sub{margin:2px 0 10px}
+.os-cnt{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.os-cnt .ck-tag{display:inline-flex;align-items:center;gap:4px}
+.os-cnt .ck-tag .ic,.os-chip .ic{width:13px;height:13px}
+.os-tot{font-size:12px;color:var(--text2);font-weight:600;margin-left:4px}
+.os-mbl{margin:10px 0 0}
+.os-g h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:15px;margin:0 0 6px}
+.os-gs{font-size:12px;font-weight:500;color:var(--text2)}
+.os-r{border-top:1px solid var(--grid)}
+.os-r:first-of-type{border-top:0}
+.os-rh{all:unset;box-sizing:border-box;display:grid;grid-template-columns:112px minmax(0,1fr) auto 14px;gap:4px 14px;align-items:start;width:100%;padding:11px 2px;cursor:pointer;border-radius:8px}
+.os-rh:hover{background:var(--wash)}
+.os-rh:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.os-rh .chev{width:7px;height:7px;margin-top:8px;border-right:2px solid var(--text3);border-bottom:2px solid var(--text3);transform:rotate(-45deg);transition:transform .15s}
+.os-r.open .os-rh .chev{transform:rotate(45deg)}
+.os-s{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:1px}
+.os-chip{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.os-late{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--sh-amber-ink,var(--tl-amber))}
+.os-late .ic{width:13px;height:13px}
+.os-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.os-t b{font-weight:600;overflow-wrap:anywhere}
+.os-m{font-size:12px;color:var(--text2)}
+.os-n{font-size:13px;color:var(--text);font-style:italic;overflow-wrap:anywhere}
+.os-sees{font-size:12px;color:var(--text2);overflow-wrap:anywhere}
+.os-a{font-size:13px;font-weight:600;text-align:right;white-space:nowrap;padding-top:1px;font-variant-numeric:tabular-nums}
+.os-is-done .os-t b{color:var(--text2)}
+.os-is-nfu .os-t b{color:var(--text2);text-decoration:line-through;text-decoration-color:var(--text3)}
+.os-body{margin:0 0 12px 126px;padding:12px 14px;border-radius:10px;background:var(--wash)}
+.os-seg{flex-wrap:wrap;margin:0 0 12px;background:var(--surface)}
+.os-seg button{height:30px}
+.os-seg button.on{background:var(--accent);color:var(--accent-ink)}
+/* the chosen status stays accent in dark too (a dark .seg rule otherwise turns it into a grey pill) */
+:root .os .os-seg.seg button.on,:root[data-theme] .os .os-seg.seg button.on{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+.os-nq .ic{color:var(--text3)}
+.os-f{display:grid;grid-template-columns:minmax(120px,170px) minmax(130px,160px) minmax(0,1fr);gap:10px;margin:0 0 10px}
+.os-f label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--text2);font-weight:600;min-width:0}
+.os-f input,.os-f select{height:32px;font-weight:400}
+.os-why{font-size:13px;margin:0 0 8px;color:var(--text)}
+.os-bf{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.os-bf .btn{height:32px}
+.os-del{color:var(--text2)}
+.os-hist{margin:10px 0 0}
+.os-add{display:flex;gap:8px;align-items:center;margin-top:10px;padding-top:12px;border-top:1px solid var(--grid)}
+.os-add input{height:32px;flex:1;min-width:0}
+.os-add .btn{flex:none;height:32px;display:inline-flex;align-items:center;gap:4px}
+.os-fd{display:grid;grid-template-columns:minmax(150px,220px) minmax(110px,auto) minmax(0,1fr);gap:4px 16px;padding:10px 2px;border-top:1px solid var(--grid);align-items:baseline}
+.os-found h2+.os-fd{border-top:0}
+.os-fl{font-weight:600}
+.os-fv0{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;flex-direction:column;gap:2px}
+.os-fv b{font-weight:700}
+.os-fs{font-size:13px;color:var(--text2)}
+.os-nf{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text2);margin:0;padding:8px 2px;border-top:1px solid var(--grid)}
+.os-nf .ic{width:15px;height:15px;flex:none;margin-top:2px;color:var(--text3)}
+.os-found .os-r:first-of-type{border-top:1px solid var(--grid)}
+.os-foot{margin:2px 0 14px}
+.os-sw{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}
+.os-sg{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text2);margin:14px 0 4px}
+.os-sg:first-child{margin-top:4px}
+.os-si{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:10px 0;border-top:1px solid var(--grid)}
+.os-sg+.os-si{border-top:0}
+.os-st b{font-weight:600}
+.os-tag{font-size:12px;color:var(--text2);margin-left:8px}
+.os-st p{margin:3px 0 0;font-size:13px}
+.os-ch{color:var(--text2)}
+.os-ch b{color:var(--text);font-weight:600}
+.os-sb{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.os-sb .btn{height:32px;white-space:nowrap}
+.os-fq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.os-kn{background:var(--wash);border-radius:10px;padding:12px 14px}
+.os-kn h3{font-size:13px;margin:0 0 6px}
+.os-kn p{display:flex;gap:6px;align-items:flex-start;margin:4px 0;font-size:13px}
+.os-kn p .ic{width:14px;height:14px;flex:none;margin-top:2px;color:var(--tl-green)}
+.os-kn .os-kno .ic{color:var(--text3)}
+.os-kn .hint{display:block;margin-top:8px}
+.os-half{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--text3);background:linear-gradient(90deg,var(--text3) 50%,transparent 50%);vertical-align:-1px;margin-right:6px}
+.os-sbar{display:flex;gap:8px;align-items:flex-start;margin:10px 0 2px;padding:9px 12px;border-radius:10px;background:var(--wash);font-size:13px;color:var(--text2)}
+.os-sbar b{color:var(--text)}
+.os-sbar>.os-half{margin-top:3px}
+.os-sbar>.ic{width:15px;height:15px;flex:none;margin-top:2px;color:var(--tl-green)}
+.os-mk{font-size:11px;font-weight:600;color:var(--text3);white-space:nowrap;margin-left:4px}
+.os-mk::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--text3);background:linear-gradient(90deg,var(--text3) 50%,transparent 50%);margin-right:4px;vertical-align:-1px}
+.os-cl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--wash);font-size:13px;color:var(--text2)}
+.os-cl b{color:var(--text);font-weight:600}
+.os-cl .ic{width:14px;height:14px;color:var(--text3)}
+.os-clb .btn{height:26px;padding:0 10px;font-size:12px;display:inline-flex;align-items:center;gap:4px}
+.os-clb .btn .ic{width:13px;height:13px}
+.os-leg p{font-size:13px;margin:6px 0;color:var(--text2)}
+.os-leg p b{color:var(--text);margin-right:4px}
+.os-leg p .ic{width:13px;height:13px;color:var(--text3);vertical-align:-2px;margin-right:4px}
+.os-hm{all:unset;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;width:100%;margin-top:12px;padding:9px 12px;border-radius:10px;background:var(--wash);font-size:13px;cursor:pointer}
+.os-hm:hover{background:color-mix(in srgb,var(--wash) 70%,var(--border))}
+.os-hm:focus-visible{outline:2px solid var(--accent)}
+.os-hm>.ic{width:14px;height:14px;flex:none;color:var(--sh-amber-ink,var(--tl-amber))}
+.os-hm>span:first-of-type{flex:1;min-width:180px}
+.os-hmg{color:var(--accent);font-weight:600;white-space:nowrap}
+.os-hsure{display:flex;align-items:flex-start;margin:10px 0 0;font-size:12px;color:var(--text2)}
+.os-hsure .os-half{margin-top:2px}
+.os-rvnf{margin:10px 0 0}
+.os-rvnf p{margin:2px 0}
+.os-rvadd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.os-rvadd .hint{flex:1;min-width:200px}
+.os-rvadd .btn{display:inline-flex;align-items:center;gap:4px;height:32px}
+.os-rvs{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:0 0 12px}
+@media (max-width:900px){.os-sw{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){
+  .os-rh{grid-template-columns:minmax(0,1fr) 14px}
+  .os-s{flex-direction:row;flex-wrap:wrap;align-items:center;grid-column:1}
+  .os-t{grid-column:1}
+  .os-a{grid-column:1;text-align:left}
+  .os-rh .chev{grid-column:2;grid-row:1}
+  .os-body{margin-left:0}
+  .os-f{grid-template-columns:1fr 1fr}
+  .os-fn{grid-column:1/-1}
+  .os-fd{grid-template-columns:minmax(0,1fr) auto}
+  .os-fs{grid-column:1/-1}
+  .os-si{grid-template-columns:minmax(0,1fr)}
+  .os-sb{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}
+  .os-add{flex-wrap:wrap}
+  .os-hh{margin-bottom:10px}
+}
+@media print{.os-body,.os-add,.os-rh .chev{display:none!important}.os-rh{grid-template-columns:120px minmax(0,1fr) auto}}
+/* p3-steps css end */
 /* p3-handoffs css */
 /* H1-A: Get help from a professional (foot of Your plan) */
 .ho-help .ho-pro{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--grid)}
@@ -19179,6 +19306,431 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('lfNoteOv')){lfNoteClose()}});
 {const r0=render; render=function(){if(!state||locked){lfNoteClose(); lfEvForm=null; lfPolOpen=null} if(!(tab==='data'&&sub.data==='prop')) lfHomeFull=false; if(!(tab==='flow'&&sub.flow==='years')) lfEvForm=null; const v=r0.apply(this,arguments); try{lfAfterRender()}catch(e){console.error(e)} return v}}
 /* p3-life js end */
+/* p3-steps js start */
+/* Build plan 3, Wave 3, area steps (L5-A and L9-A, as settled in PICKS-5).
+   L5-A: Check-up › To do is "Our steps", ONE list in money-box order: Safety net, Goals and later life, Family papers and
+   housekeeping, the family's own steps, then Money found. Each step has a status (J6's words: Done, Half done, Not done, plus
+   "Not for us"), who, a date and a note. Roots ticks a step itself when a figure shows it and says what it sees; the family can
+   change it back. Steps promised at the last saved review keep that review's dates; Roots proposes dates (cover by 31 March,
+   the emergency fund by the month it fills, the rest by the next review) and the family can change any. Money found: each
+   thing found as its own figure, never one total, plus lines for what was checked and found nothing.
+   L9-A: a "how sure" word on each money-box answer ("From what you typed" where Roots can read a paper for it; "Not said yet"
+   where nobody answered), never a new score; "For Roots to be sure" is the second fold of the same page (it replaces the old
+   "Finish setting up" jobs). The J6 review reads this list (wrapped j6NewList / j6Judged); Home keeps "Your next step" and gets
+   one quiet line under the money box (and one under the next step only when a step is past its date).
+   Owner functions: osSteps() the list and its counts; osFound() Money found; osRoom() the tax-free room per person;
+   osSure() the how-sure marks and the paper list. State: state.steps {items:{[k]:{st,seen,who,due,note,at,hist,gone}}, own:[{k,t,at}]}
+   (added when the family first touches a step; older files have none). Nothing here runs at load except wrappers and listeners. */
+const OS_ST={done:['Done','ok','check'],half:['Half done','mid','alert'],not:['Not done','na','clock'],nfu:['Not for us','na','x']};
+const OS_GRP={safe:['Safety net','money-box steps 1 to 4'],goals:['Goals and later life','money-box steps 5 to 9 · from Your plan'],papers:['Family papers and housekeeping','money-box step 11 and keeping Roots safe'],own:['Your own steps','what your family added'],found:['Money found','after the safety net · worked out on this Mac from your own figures, nothing sent anywhere']};
+let osOpen=null, osFallOpen=null;
+function osS(make){
+  let s=state.steps;
+  if(!s||typeof s!=='object'||Array.isArray(s)){if(!make) return {items:{},own:[]}; s=state.steps={items:{},own:[]}}
+  if(!s.items||typeof s.items!=='object'||Array.isArray(s.items)){if(!make) return {items:{},own:Array.isArray(s.own)?s.own:[]}; s.items={}}
+  if(!Array.isArray(s.own)){if(!make) return {items:s.items,own:[]}; s.own=[]}
+  return s;
+}
+const osDay=t=>new Date(new Date(t).toDateString()).getTime();
+const osIso=t=>{const d=new Date(t); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const osAt=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(String(s||'')); return m?new Date(+m[1],m[2]-1,+m[3]).getTime():NaN};
+function osFyEnd(t){const d=new Date(t), y=d.getMonth()>=3?d.getFullYear()+1:d.getFullYear(); return new Date(y,2,31).getTime()}
+function osFy(t){const y=new Date(osFyEnd(t)).getFullYear()-1; return `FY ${y}-${String(y+1).slice(2)}`}
+/* the year the rules table's values are for (the date its long-term gains row was checked), not the clock */
+function osRuleFy(){try{const r=RULES.find(x=>x.key==='ltcg.limit'&&x.status==='in force'), d=r&&Date.parse(r.checked||r.from); if(isFinite(d)) return osFy(d)}catch(e){} return 'FY 2026-27'}
+const osTaxTag=()=>`As of ${osRuleFy()} · to check with a CA.`;
+function osRevAfter(t){try{const o=revOcc().find(x=>x.t>=t+14*864e5); if(o) return o.t}catch(e){} return osDay(t+182*864e5)}
+const osMonTxt=t=>new Date(t).toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+/* the last saved review (J6), as a view; null before the first one */
+function osLastRev(){try{const L=j6Last(); if(L&&!L.legacy) return {e:L,v:j6View(L)}}catch(e){} return null}
+function osAdults(){return state.members.filter(m=>!isDep(m))}
+/* a family that has stopped working: income comes from a pension, rent or interest, not pay (the steps then speak of that, not take-home pay) */
+function osRetired(){const ad=osAdults(); return ad.length>0&&!state.members.some(working)&&ad.every(m=>age(m)>=(m.retire||60)||m.job==='retired')}
+function osWho(w){
+  if(w==='both'){const n=osAdults().length; return n>2?'All of you':n===2?'Both of you':(osAdults()[0]?esc(osAdults()[0].name):'You')}
+  const m=w&&member(w); return m?esc(m.name):''}
+/* "Not said yet": nobody has said whether there is a Will (the same words as Family › Wills & nominees) */
+function osWillUnsaid(){
+  const g=state.guide||{}; if(g.willStatus) return false;
+  const W=g.wills&&typeof g.wills==='object'?g.wills:{};
+  return !osAdults().some(m=>W[m.id]&&W[m.id].st);
+}
+/* ---- the tax-free room for long-term gains, per person (one owner function) ---- */
+function osLtGain(m){
+  const yr=365*864e5, now=Date.now(); let lt=0;
+  for(const h of state.holdings){if(!(h.cls==='eqmf'||h.cls==='stocks')||!(h.value>0)||!(h.invested>0)) continue;
+    const since=osAt(h.since); if(!isFinite(since)||now-since<yr) continue;
+    /* units bought by the SIP in the last 12 months are short-term: their share of what was put in is left out (about) */
+    const recent=Math.min(h.invested,(h.monthly>0?h.monthly:0)*12), old=(h.invested-recent)/h.invested;
+    const sh=(ownersOf(h).find(o=>o.id===m.id)||{}).share||0; lt+=Math.max(0,h.value-h.invested)*old*sh}
+  return Math.round(lt);
+}
+function osRoom(){
+  const lim=+rule('ltcg.limit')||0, end=osFyEnd(Date.now()), start=new Date(new Date(end).getFullYear()-1,3,1).getTime(), out=[];
+  if(!lim) return out;
+  for(const m of osAdults()){
+    const eq=state.holdings.filter(h=>(h.cls==='eqmf'||h.cls==='stocks')&&h.value>0&&ownersOf(h).some(o=>o.id===m.id)); if(!eq.length) continue;
+    let taken=0;
+    for(const h of eq.filter(h=>h.cls==='stocks')){try{const D=inLotData(h); for(const g of D.G) for(const s of g.sold){const t=Date.parse(s.sell.d), b=Date.parse(s.buy.d); if(t>=start&&t<=end&&t-b>365*864e5) taken+=Math.max(0,s.amt-s.cost)}}catch(e){}}
+    out.push({m,lim,taken:Math.round(taken),left:Math.max(0,Math.round(lim-taken)),lt:osLtGain(m),end});
+  }
+  return out;
+}
+/* ---- Money found (one owner function): each figure on its own, never one total ---- */
+function osFound(){
+  const F={facts:[],none:[],steps:[]};
+  const FN=state.holdings.filter(h=>MF_CLS.has(h.cls)&&h.value>0), RG=FN.filter(h=>mfPlan(h)[0]==='regular'), UN=FN.filter(h=>!mfPlan(h)[0]);
+  if(RG.length){const cost=Math.round(RG.reduce((s,h)=>s+mfExtra(h),0)), gp=Math.round(mfGap(RG[0])*100)/100;
+    F.facts.push({k:'cost',t:'A cost you could cut',v:`${fmt(cost)} a year`,s:`${RG.length===1?`${esc(RG[0].name||'One fund')}, ${fmt(RG[0].value)}, is a Regular plan`:`${RG.length} of your ${FN.length} funds are Regular plans`}. The Direct plan of the same scheme costs about ${gp} percentage point (₹${gp.toFixed(2)} on every ₹100) a year less.`,go:['data','funds','Open Fund health']});
+    for(const h of RG.filter(h=>h.monthly>0)){const yr=Math.round(h.monthly*6.5*mfGap(h)/100); /* the first year: on average about 6.5 months of SIPs are in */
+      F.steps.push({k:'reg:'+h.id,grp:'found',t:`Move the ${fmt(h.monthly)} SIP: stop it in the Regular plan, start it in the Direct plan of the same scheme`,who:h.owner&&member(h.owner)?h.owner:'both',ok:false,open:true,
+        sees:'Nothing is taken out, so no tax.',why:`The ${fmt(Math.round(mfExtra(h)))} a year on the ${fmt(h.value)} already in needs those units moved: look at the fee for leaving early and the tax first, on Fund health.`,amt:`about ${fmt(yr)} less in fees the first year`,q:'direct plan',go:['data','funds','Open Fund health']})}}
+  else if(UN.length) F.none.push(`<!--q-->Regular plans: Roots does not know whether ${UN.length===1?'your fund is':`${UN.length} of your funds are`} Direct or Regular. <a href="#" data-tab="data" data-sub="funds">Say which on Fund health ›</a>`);
+  else if(FN.length) F.none.push('A cost you could cut: none found. Your funds are Direct plans.');
+  let P=null; try{P=ypLines()}catch(e){}
+  if(P&&P.S&&P.S.inc>0){
+    if(P.free>0){const g=k=>P.L.filter(x=>x.k===k).reduce((s,x)=>s+x.give,0), ef=g('ef'), goals=g('goal'), life=g('life'), ret=g('ret');
+      const parts=[ef?`${fmt(ef)} to the emergency fund`:'',goals?`${fmt(goals)} to the goal steps above`:'',life?`about ${fmt(life)} to a life cover premium`:'',ret?`${fmt(ret)} to retirement`:''].filter(Boolean);
+      F.facts.push({k:'idle',t:'Not yet invested',v:`${fmt(P.free)} a month`,s:`As in Income & spending.${parts.length?` Your plan gives ${listAnd(parts)}`:''}${P.rem>0?`; ${fmt(P.rem)} still has no job.`:parts.length?'.':''}`,go:['needs','plan','Open Your plan']})}
+    else F.none.push(osRetired()?(budget().left<0?'Money not yet invested each month: none. The pension and other income do not cover spending; your savings pay the rest.':'Money not yet invested each month: none. Spending, premiums and what you invest use all of the pension and other income.'):'Money not yet invested: none. Spending, EMIs, premiums and what you invest use all of the take-home pay.')}
+  const R=osRoom();
+  if(R.length){const end=R[0].end;
+    F.facts.push({k:'room',t:'Tax-free long-term gain left this year',v:R.map(r=>`<span class="os-fv">${osWho(r.m.id)} <b>${fmt(r.left)}</b></span>`).join(''),s:`For each of you, until ${dateTxt(end)}${R.length>1?'; never added up':''}. ${R.some(r=>r.taken>0)?'Less the long-term gains Roots has seen taken this year. ':''}${osTaxTag()}`,go:['data','assets','Open Holdings'],raw:1});
+    for(const r of R){const amt=Math.min(r.left,r.lt); if(!(amt>=1000)) continue;
+      F.steps.push({k:'gain:'+r.m.id,grp:'found',t:`Book this year’s tax-free gain${R.length>1?` for ${ckYou(r.m.name)?'you':esc(r.m.name)}`:''}: up to ${fmt(amt)}`,who:r.m.id,ok:false,open:true,due:end,
+        sees:`About ${fmt(r.lt)} of gain on funds and shares held over a year, leaving out the last 12 months of SIPs; ${r.taken?fmt(r.taken)+' of long-term gain':'no long-term gain'} taken this year in what Roots has seen.`,
+        why:`Take out and put back the same day. Long-term gains up to ${fmt(r.lim)} a year for each person are not taxed, and the units put back start at a higher cost, so less is taxed later. First check the fee for leaving early and which units are over 12 months old. ${osTaxTag()}`,amt:'',q:'capital gains',go:['data','assets','Open Holdings']})}}
+  try{const e=emergency(); if(e.need){const extra=e.have-e.need;
+    if(extra>Math.max(e.monthly||0,1)) F.facts.push({k:'cash',t:'Cash above your emergency fund',v:fmt(extra),s:`Savings and FDs come to ${fmt(e.have)}; the emergency fund needs ${fmt(e.need)}. The rest could be given a job in Your plan.`,go:['needs','plan','Open Your plan']});
+    else F.none.push(`Idle cash above your emergency fund: none. Savings and FDs, ${fmt(e.have)}, are all emergency money${e.have<e.need?`, still ${fmt(e.need-e.have)} short`:''}.`)}}catch(e){console.error(e)}
+  const EN=state.policies.filter(p=>p.type==='endow'), INS=state.holdings.filter(h=>h.cls==='ins'&&h.value>0);
+  if(EN.length||INS.length) F.facts.push({k:'endow',t:'Insurance with savings to look at',v:fmCnt(EN.length+INS.length,'plan','plans'),s:'Cover mixed with saving usually gives less cover and a low return. Look at the cost of leaving before deciding anything.',go:['data','cover','Open Insurance']});
+  else if(state.policies.length){const K=[...new Set(state.policies.map(p=>({term:'a term plan',health:'health cover',accident:'accident cover',ci:'serious illness cover'})[p.type]||'other cover'))];
+    F.none.push(`Insurance with savings to look at: none. You have ${listAnd(K)} only.`)}
+  return F;
+}
+/* ---- the steps, before the family's own word ---- */
+function osBase(){
+  const S=mbSum(), C=k=>S.C.find(c=>c.k===k)||null, hc=healthChecks(), P=protection(), out=[], LR=osLastRev(), LV=LR&&LR.v;
+  const better=k=>{const a=LV&&LV.checks[k], b=C(k); return !!(a&&b&&b.st!=='ok'&&b.r>a.r+.02)};
+  const ad=osAdults(), both=ad.length>1?'both':(ad[0]?ad[0].id:''), self=(state.members.find(m=>m.rel==='self')||ad[0]||{}).id||'';
+  const open=c=>!!c&&(c.st==='low'||c.st==='none');
+  /* safety net: cash flow first when it is not in place (money-box step 1) */
+  const cf=C('cf');
+  const RT=osRetired(), bg=(()=>{try{return budget()}catch(e){return {}}})();
+  if(cf&&(cf.st==='low'||cf.st==='none')&&RT&&cf.word==='Spending too much'&&bg.left<0) out.push({k:'cf',grp:'safe',n:1,t:`Plan how the savings pay the ${fmt(-bg.left)} a month the pension and other income do not`,who:both,ok:false,open:true,
+      sees:`${fmt(bg.exp)} a month of spending; ${fmt(bg.income)} a month comes in.`,why:'Once you have stopped working, your savings pay what the pension does not. Moving one set amount each month from the FDs or a fund into the account you spend from keeps the savings lasting; Retirement shows how long they last.',q:'retirement',go:['needs','retire','Open Retirement']});
+  else if(cf&&(cf.st==='low'||cf.st==='none')){const card=cf.word==='Pay cards first', over=cf.word==='Spending too much';
+    out.push({k:'cf',grp:'safe',n:1,t:card?'Pay the credit cards in full every month':over?'Make spending, EMIs and investing fit the take-home pay':'Bring the EMIs down to a safer share of take-home pay',who:both,ok:false,open:true,
+      sees:cf.line,why:String(cf.act||cf.why||'').replace(/<[^>]*>/g,''),q:'three accounts',go:['flow','sum','Open Income & spending']})}
+  else if(cf&&cf.st==='na'&&state.members.length) out.push({k:'cf',grp:'safe',n:1,t:'Add the take-home pay that comes in each month, and your monthly spending',who:both,ok:false,open:true,
+      sees:'Roots cannot see a monthly take-home pay yet, so it cannot tell what is left over.',why:'Every other step is paid for from what is left over each month.',q:'three accounts',go:['flow','sum','Open Income & spending']});
+  const ef=C('ef');
+  if(ef&&ef.st!=='na'){const e=emergency(), gap=Math.max(0,(e.need||0)-(e.have||0)), mo=ef.use>0&&gap>0?Math.max(1,Math.ceil(gap/ef.use)):0;
+    out.push({k:'ef',grp:'safe',n:2,t:ef.use>0&&gap>0?`${fmt(ef.use)} a month into the emergency fund`:`Build the emergency fund up to ${fmt(e.need)}`,who:both,ok:ef.st==='ok',half:better('ef'),open:open(ef),
+      sees:`${fmt(e.have)} of ${fmt(e.need)}${ef.st==='ok'?': full':''}`,amt:gap>0?`${fmt(gap)} to go`:'',mo,why:ef.why||'',q:'emergency fund',go:['flow','sum','Plan it in Income & spending']})}
+  const med=hc.find(x=>x.key==='med'&&x.ok!==null), md=P.med||{};
+  if(med){const gap=Math.max(0,(md.fam||0)-(P.healthFam||0));
+    out.push({k:'med',grp:'safe',n:3,t:P.healthFam>0?`${fmt(gap)} more medical cover for the family`:`Medical cover of ${fmt(md.fam)} for the family`,who:both,ok:med.ok,half:better('med')&&!med.ok,open:med.ok===false,
+      sees:`${String(med.now||'').replace(/^Cover now: /,'')}, aim ${med.aim}`,why:med.because,q:'health insurance',go:['data','cover','Open Insurance']})}
+  const mp=hc.find(x=>x.key==='medp'&&x.ok!==null);
+  if(mp){const par=md.parents||[], pn=listAnd(par.map(m=>esc(m.name))), gap=Math.max(0,(md.par||0)-(P.healthPar||0)), a=par.length===1?age(par[0]):NaN;
+    out.push({k:'medp',grp:'safe',n:3,t:`A ${fmt(gap||md.par)} medical policy for ${pn}`,who:self,ok:mp.ok,half:false,open:mp.ok===false,
+      sees:P.healthPar>0?`${fmt(P.healthPar)} of ${fmt(md.par)}`:`no policy of ${par.length>1?'their':pn+'’s'} own yet`,
+      why:`${isFinite(a)?`${pn} is ${a}. `:''}A policy gets harder to find and costs more each year. ${mp.because||''}`,q:'health insurance',go:['data','cover','Open Insurance']})}
+  for(const x of (P.life||[]).filter(x=>x.earning&&x.need>0)){const nm=esc(x.m.name), u=ckYou(x.m.name), sh=Math.max(0,x.need-x.have), ok=x.have>=x.need;
+    out.push({k:'life:'+x.m.id,grp:'safe',n:4,t:x.have>0?`${fmt(sh)} more life cover for ${u?'you':nm}`:`${fmt(x.need)} term plan for ${u?'you':nm}`,who:x.m.id,ok,half:!ok&&x.have>0&&better('life'),open:!ok,
+      sees:x.have>0?`${u?'You have':nm+' has'} ${fmt(x.have)} of the ${fmt(x.need)} your family would need.`:`No term plan for ${nm} in Insurance yet.`,
+      why:(hc.find(c=>c.key==='life'&&c.name==='Life cover: '+nm)||{}).because||'',q:'term insurance',go:['data','cover','Open Insurance']})}
+  /* goals and later life */
+  const GP=state.goals.filter(g=>g.year>=YEAR&&g.today>0).map(goalPlan);
+  for(const [bk,n] of [['near',5],['mid',6],['far',7]]){const c=C(bk); if(!c) continue; const ps=GP.filter(p=>p.bk===bk), need=ps.filter(p=>!p.covered&&p.sip>0), sum=Math.round(need.reduce((s,p)=>s+p.sip,0)), B=gBucket(bk);
+    const wrong=ps.filter(p=>p.wrong&&!p.g.keepShares), nm=p=>`${esc(p.g.name||'Goal')} (${p.g.year})`;
+    const t=wrong.length?`Move the money for ${listAnd(wrong.map(nm))} out of shares`:sum>0?`Start ${fmt(sum)} a month for ${listAnd(need.map(nm))}`:`Money for ${ps.length?listAnd(ps.map(nm)):'goals '+String(B.w||'')}`;
+    out.push({k:bk,grp:'goals',n,t,who:both,ok:c.st==='ok',half:better(bk),open:c.st==='low'||c.st==='none'||(c.st==='later'&&sum>0),
+      sees:wrong.length?c.act:need.length>1?`${listAnd(need.map(p=>fmt(Math.round(p.sip))))} a month.`:'',why:`${String(B.w||'').replace(/^./,x=>x.toUpperCase())}: keep it in ${B.keep}.${c.st==='later'?' It starts once the safety net above is in place.':''}`,amt:sum>0?`${fmt(sum)} a month`:'',q:'goal',go:['needs','goals','Open Goals']})}
+  const rc=C('ret');
+  if(rc&&rc.st!=='na') out.push({k:'ret',grp:'goals',n:8,t:rc.use>0?`Invest about ${fmt(rc.use)} more a month for retirement`:RT?'See how long your savings last, and what to change if they run short':'Money for retirement',who:both,ok:rc.st==='ok',half:better('ret'),open:open(rc),sees:rc.line,why:rc.why||'',amt:rc.use>0?`${fmt(rc.use)} a month`:'',q:'retirement',go:['needs','retire','Open Retirement']});
+  const gc=C('gold');
+  if(gc&&gc.st!=='na') out.push({k:'gold',grp:'goals',n:9,t:'Keep gold at 10% or less of your investments',who:both,ok:gc.st==='ok',half:false,open:gc.st==='low',sees:gc.line,why:gc.why||'',q:'gold',go:['data','mix','See Our mix']});
+  if(!state.holdings.some(h=>MF_CLS.has(h.cls))&&state.members.length){
+    out.push({k:'kyc',grp:'goals',t:'Do your KYC once',who:both,ok:false,open:true,sees:'',why:'PAN, Aadhaar and a selfie video. Done once, it works for every fund house.',q:'KYC',opt:1});
+    out.push({k:'sip1',grp:'goals',t:'Start one SIP in a Direct plan from your Invest-it account',who:both,ok:false,open:true,sees:'',why:'Monthly, on the day after salary moves. Start small; raise it each year.',q:'direct plan',go:['flow','sum','Open Income & spending'],opt:1})}
+  /* family papers and housekeeping */
+  const wc=C('will');
+  if(wc&&state.members.length){const kids=state.members.filter(m=>m.rel==='child'&&age(m)<18), un=osWillUnsaid();
+    out.push({k:'will',grp:'papers',n:11,t:`${ad.length===2?'Write both Wills':ad.length>2?'Write your Wills':'Write a Will'}${kids.length?`; name a guardian for ${kids.length>1?'your children':'your child'}`:''}`,who:both,ok:wc.st==='ok',half:false,open:wc.st!=='ok',
+      sees:un?'Not said yet: Family › Wills & nominees asks whether there is a Will.':wc.st==='ok'?'A Will is noted in the Family file.':'No Will noted yet.',why:wc.why||'',q:'will',go:['guide','wills','Open Wills & nominees']})}
+  const NN=allItems().filter(i=>needsNom(i.list,i.x)), none=NN.filter(i=>i.x.nomStatus==='none');
+  if(none.length) out.push({k:'nom',grp:'papers',n:11,t:`Add a nominee to ${listAnd(none.slice(0,3).map(i=>esc(itemLabel(i.list,i.x))))}${none.length>3?' and more':''}`,who:both,ok:false,open:true,sees:`${NN.filter(i=>nomOK(i.x)).length} of ${NN.length} have one.`,why:'A nominee collects the money quickly; without one your family needs extra papers to claim it.',q:'nominee',go:['guide','wills','Open Wills & nominees']});
+  else if(NN.length) out.push({k:'nom',grp:'papers',n:11,t:'Add a nominee to every account and policy',who:both,ok:true,open:false,sees:`${NN.filter(i=>nomOK(i.x)).length} of ${NN.length} have one; none is marked “no nominee”.`,why:'',q:'nominee',go:['guide','wills','Open Wills & nominees'],quiet:1});
+  const IT=allItems(), cn=IT.filter(i=>complete(i.list,i.x)).length;
+  if(IT.length) out.push({k:'kept',grp:'papers',t:'Write down where each thing is kept, with account numbers',who:both,ok:cn===IT.length,open:cn<IT.length,sees:`${cn} of ${IT.length} done.`,why:'Your family can then find every account, policy and loan without searching.',q:'family file',go:['guide','file','Open the Family file']});
+  if(state.members.length) out.push({k:'call',grp:'papers',t:'Add the people your family should call',who:self,ok:state.contacts.length>0,open:!state.contacts.length,sees:state.contacts.length?fmCnt(state.contacts.length,'person','people')+' added.':'',why:'A doctor, a lawyer, an agent, a friend who knows.',q:'family file',go:['guide','file','Open the Family file']});
+  if(state.members.length&&!state.sample){
+    out.push({k:'lock',grp:'papers',t:'Lock Roots with a passphrase',who:self,ok:!!sec.key,open:!sec.key,sees:sec.key?'On.':'',why:'Your policy papers, policy numbers and nominees are locked along with everything else once you do.',act:'lock'});
+    out.push({k:'backup',grp:'papers',t:'Keep a backup somewhere else',who:self,ok:!!(store.dir||state.lastExport),open:!(store.dir||state.lastExport),sees:store.dir?`Saving to “${esc(store.dir.name)}”.`:state.lastExport?'Backup file saved '+ago(state.lastExport)+'.':`Right now the only copy is on ${DEV()}.`,why:'',act:'backup'})}
+  return out;
+}
+/* ---- Our steps (one owner function): the list, the family's word on each step, the dates and the counts ---- */
+function osSteps(){
+  if(!state) return {all:[],groups:[],n:{done:0,half:0,not:0,nfu:0,late:0,total:0,open:0}};
+  const S=osS(false), LR=osLastRev(), LV=LR&&LR.v, anchor=LR?osDay(LR.v.at):osDay(Date.now()), today=osDay(Date.now());
+  const listed=k=>!!(LV&&LV.todo&&LV.todo.some(x=>x&&x.k===k));
+  const F=osFound(), base=osBase().concat(F.steps), keep=[];
+  for(const o of base){const it=S.items[o.k]; if(o.open||listed(o.k)||(it&&!it.gone&&!o.quiet)||(it&&it.st)) keep.push(o)}
+  /* steps that were on the list but are gone from the figures (a Regular SIP moved, a gap closed): Done by Roots, while touched or listed */
+  for(const k of Object.keys(S.items)) if(/^(reg|gain):/.test(k)&&!keep.some(o=>o.k===k)&&!S.items[k].gone){const it=S.items[k];
+    keep.push({k,grp:'found',t:String(it.t||'A step from Money found').replace(/</g,'&lt;'),who:it.who||'both',ok:true,open:false,sees:k.startsWith('reg:')?'Roots sees no Regular-plan SIP here now.':'Roots sees no room left this year.',why:''})}
+  /* the family's own steps: added here, carried from the last review, or added in an unsaved review */
+  const own=[], seen=new Set();
+  for(const s of S.own) if(s&&s.k&&s.t&&!seen.has(s.k)){seen.add(s.k); own.push({k:s.k,grp:'own',t:esc(String(s.t)),raw:String(s.t),own:true,at:s.at})}
+  if(LV&&LV.todo) for(const x of LV.todo) if(x&&x.own&&x.k&&!seen.has(x.k)&&!(S.items[x.k]&&S.items[x.k].gone)){const jd=(LV.judged||[]).find(j=>j.k===x.k); seen.add(x.k); own.push({k:x.k,grp:'own',t:esc(String(x.t)),raw:String(x.t),own:true,rev:true,prev:jd&&jd.ans})}
+  try{const d=j6Draft(); for(const s of d.steps||[]) if(s&&s.k&&s.t&&!seen.has(s.k)&&!(d.drop||{})[s.k]){seen.add(s.k); own.push({k:s.k,grp:'own',t:esc(String(s.t)),raw:String(s.t),own:true,draft:true})}}catch(e){}
+  const all=keep.concat(own).map(o=>{
+    const it=S.items[o.k]||null, auto=o.own?null:o.ok?'done':o.half?'half':'not';
+    let st=auto||'not', by=o.own?null:'roots';
+    if(o.own&&!it&&o.prev&&OS_ST[o.prev]) st=o.prev==='done'?'done':o.prev;
+    if(it&&OS_ST[it.st]&&(o.own||it.st==='nfu'||!(auto==='done'&&it.seen!=='done'))){st=it.st; by='you'}
+    const from=listed(o.k)?anchor:today;
+    let due=o.due||(['med','medp'].includes(o.k)||/^life:/.test(o.k)?osFyEnd(from+30*864e5):o.k==='ef'&&o.mo?new Date(new Date(from).getFullYear(),new Date(from).getMonth()+o.mo+1,0).getTime():osRevAfter(from));
+    if(o.own&&!(it&&it.due)) due=NaN;
+    if(it&&isFinite(osAt(it.due))) due=osAt(it.due);
+    const isOpen=st==='half'||st==='not', late=isOpen&&isFinite(due)&&due<today?Math.round((today-due)/864e5):0;
+    return Object.assign({},o,{auto,st,by,due,dueSet:!!(it&&it.due),late,who:it&&it.who!=null&&it.who!==''?it.who:(o.who||''),note:it&&it.note?String(it.note):'',hist:it&&Array.isArray(it.hist)?it.hist:[],at:(it&&it.at)||o.at||(listed(o.k)?LV.at:null),listed:listed(o.k),isOpen});
+  });
+  const G=['safe','goals','papers','own','found'], ord=x=>G.indexOf(x.grp);
+  all.sort((a,b)=>ord(a)-ord(b)||(a.n||99)-(b.n||99));
+  const n={done:0,half:0,not:0,nfu:0,late:0,total:all.length,open:0};
+  for(const x of all){n[x.st]++; if(x.late) n.late++; if(x.isOpen) n.open++}
+  return {all,groups:G.map(g=>({k:g,t:OS_GRP[g][0],s:g==='safe'&&!all.some(x=>x.k==='cf')?'money-box steps 2, 3 and 4':OS_GRP[g][1],items:all.filter(x=>x.grp===g)})),n,found:F,anchor,last:LR,next:all.find(x=>x.isOpen&&x.grp==='safe')||all.find(x=>x.isOpen)};
+}
+/* ---- How sure (one owner function): a word on each money-box answer, and the list of what Roots still needs ---- */
+const OS_PAPER={cash:'bank',fd:'bank',epf:'pf',nps:'pf',eqmf:'fund',hybmf:'fund',debtmf:'fund',stocks:'fund'};
+const osTyped=h=>!(h.imp||(h.src&&h.src.how==='statement'));
+const osPaper=h=>h.cls==='gold'?(['sgb','etf','fund'].includes(h.gtype)?'fund':''):OS_PAPER[h.cls]||'';
+function osBankIn(){const b=state.bankSeen; return !!(b&&(Array.isArray(b)?b.length:Object.keys(b).length))||state.holdings.some(h=>osPaper(h)==='bank'&&!osTyped(h))}
+function osSure(){
+  const S=mbSum(), C=k=>S.C.find(c=>c.k===k)||{}, H=state.holdings.filter(h=>h.value>0), sum=l=>l.reduce((s,h)=>s+h.value,0);
+  const typed=k=>H.filter(h=>osPaper(h)===k&&osTyped(h)), bank=typed('bank'), pf=typed('pf'), fund=typed('fund'), fundNG=fund.filter(h=>h.cls!=='gold'), gold=fund.filter(h=>h.cls==='gold');
+  const nop=p=>!(p.files&&p.files.length), HP=state.policies.filter(p=>p.type==='health'), TP=state.policies.filter(p=>p.type==='term');
+  const b=budget(), bankIn=osBankIn(), cells={}, items=[];
+  const mk=(k,line,btn)=>{const c=C(k); if(c.k&&c.st!=='na') cells[k]={w:'typed',line,btn}};
+  const BT={bank:`<button class="btn sm" data-tab="data" data-sub="stmts">${ic('upload')}Drop a bank statement</button>`,stm:`<button class="btn sm" data-tab="data" data-sub="stmts">${ic('upload')}Drop statements</button>`,pol:`<button class="btn sm" data-tab="data" data-sub="cover">${ic('plus')}Add the paper</button>`};
+  if(!bankIn&&b.income>0) mk('cf',`From the pay and the ${fmt(b.exp)} a month of spending you typed; no bank statement yet`,BT.bank);
+  if(bank.length) mk('ef',`${listAnd([['fd','of FDs'],['cash','in savings']].map(([k,l])=>{const v=sum(bank.filter(h=>h.cls===k)); return v?`${fmt(v)} ${l}`:''}).filter(Boolean))}, as you typed; no bank statement yet`,BT.bank);
+  if(HP.some(nop)) mk('med','From the cover you typed. The paper shows who it covers and when it renews: it can change who is left out, not close the gap',BT.pol);
+  if(TP.some(nop)){const noEnd=TP.some(p=>!p.endsOn&&!p.endDate); mk('life',`${fmt(TP.reduce((s,p)=>s+(+p.cover||0),0))} as you typed${noEnd?'; the year your term plan ends is not said yet':''}`,BT.pol)}
+  if(pf.length||fundNG.length) mk('ret',`Worked from ${fmt(sum(pf)+sum(fundNG))} you typed in ${listAnd([pf.length?'PF and NPS':'',fundNG.length?'funds and shares':''].filter(Boolean))}; no statement yet`,BT.stm);
+  if(gold.length) mk('gold',`${fmt(sum(gold))} of gold bonds and funds as you typed; the demat statement shows them.${H.some(h=>h.cls==='gold'&&h.gtype==='physical')?' Jewellery is what you say.':''}`,BT.stm);
+  const wc=C('will'); if(wc.k&&wc.st!=='ok'&&state.members.length&&osWillUnsaid()) cells.will={w:'unsaid',line:'Counts as not filled until you answer, as before',btn:`<button class="btn sm" data-tab="guide" data-sub="wills">Answer now</button>`};
+  const ks=Object.keys(cells), typedN=ks.filter(k=>cells[k].w==='typed').length, unsaidN=ks.filter(k=>cells[k].w==='unsaid').length;
+  /* the list: what Roots still needs, in money-box order */
+  if(!bankIn&&(bank.length||b.income>0)) items.push({k:'bank',grp:'1–2 · Cash flow and emergency fund',t:'Bank statement',tag:bank.length?'savings and FDs, from what you typed':'from what you typed',how:'Download last month’s statement from net banking and drop it here. Roots reads it on this Mac.',
+    ch:[1,2],chT:`${b.exp?`${fmt(b.exp)} a month of spending`:'Your spending'}${bank.length?` and ${fmt(sum(bank))} in FDs and savings`:''} ${bank.length||b.exp?'are':'is'} as you typed. The statement shows the pay that came in, the EMIs and the spending that went out, beside your figures.`,m:5,btn:'Drop statement',go:['data','stmts']});
+  const PP=state.policies, kept=PP.filter(p=>!nop(p)).length;
+  if(PP.length&&kept<PP.length) items.push({k:'pol',grp:'3–4 · Health and life cover',t:'Policy papers',tag:`${kept} of ${PP.length} kept`,how:`Drop each policy PDF.${TP.length?' Or, for the term plan, just type the year it ends.':''}`,
+    ch:[3,4],chT:`Who is covered, the nominee and when cover ends come from the paper.${TP.length?` If a term plan ends before you turn 60, Roots shows the year your own cover drops to ₹0.`:''}`,m:2,btn:'Add PDFs',go:['data','cover']});
+  const E=obEarners().filter(m=>m.income>0||state.holdings.length), unf=E.filter(m=>!m.fall);
+  if(unf.length&&state.holdings.length){let M=null; try{M=mixNow()}catch(e){} let cost=null; try{cost=j2SafeCost(unf[0])}catch(e){}
+    items.push({k:'fall',grp:'8 · Retirement',t:'If markets fell',tag:`not said yet${E.length>1?`, for ${listAnd(unf.map(m=>ckYou(m.name)?'you':esc(m.name)))}`:''}`,how:'The question the setup asks: what you would do if a bad year showed your shares much lower for a while.',
+      ch:[8],chT:`Retirement and the mix${M&&M.right!=null?`: about ${pct(M.right)} in shares suits your ages`:''}.${cost&&cost.cost>0?` “Move it somewhere safe” would mean about ${fmt(cost.cost)} less by retirement (${fmt(cost.safe)} instead of ${fmt(cost.base)}).`:''} Your answer can only lower the share in shares, never raise it.`,m:1,btn:'Answer',fall:unf})}
+  if(pf.length) items.push({k:'pf',grp:'8 · Retirement',t:'PF passbook and NPS statements',tag:`${fmCnt(pf.length,'account','accounts')}, ${fmt(sum(pf))} typed`,how:'Download each from its own website and drop it here.',
+    ch:[8],chT:`${fmt(sum(pf))} of the money retirement is worked from. The statements add the employer’s share, the interest year by year and the NPS scheme mix.`,m:10,btn:'Drop statements',go:['data','stmts']});
+  if(fund.length){const who=new Set(fund.map(h=>h.owner||'')).size||1;
+    items.push({k:'fund',grp:'8 · Retirement',t:'Fund and share statements',tag:`${fmCnt(fund.length,'investment','investments')}, ${fmt(sum(fund))} typed`,how:`Drop the consolidated statement${who>1?' for each of you':''}. The one that lists your demat account covers shares and gold bonds too.`,
+      ch:gold.length?[8,9]:[8],chT:`${fmt(sum(fund))}${fund.length>1?` (${listAnd(fund.map(h=>fmt(h.value)))})`:''}${gold.length?', and the gold bonds for step 9':''}.`,m:2*who,btn:'Drop',go:['data','stmts']})}
+  if(cells.will) items.push({k:'will',grp:'11 · Will and nominees',t:'Is there a Will?',tag:`not said yet${osAdults().length>1?`, for ${listAnd(osAdults().map(m=>ckYou(m.name)?'you':esc(m.name)))}`:''}`,how:'Answer yes, no or not sure.',
+    ch:[11],chT:'It shows “Not said yet” until you answer. A “no” shows “Not done”, with what to put in one; a “yes” asks where it is kept.',m:1,btn:'Answer',go:['guide','wills']});
+  const NN=allItems().filter(i=>needsNom(i.list,i.x)), unk=NN.filter(i=>!nomOK(i.x)&&i.x.nomStatus!=='none');
+  if(unk.length){const hv=unk.filter(i=>i.list==='holdings'), pv=unk.filter(i=>i.list==='policies');
+    items.push({k:'nom',grp:'11 · Will and nominees',t:'Nominees',tag:`${NN.length-unk.length} of ${NN.length} known`,how:'Look in each app or statement and mark it: added, or none.',
+      ch:[11],chT:`${hv.length?`${fmt(hv.reduce((s,i)=>s+(+i.x.value||0),0))} in ${fmCnt(hv.length,'account','accounts')}`:''}${hv.length&&pv.length?' and ':''}${pv.length?`${fmt(pv.reduce((s,i)=>s+(+i.x.cover||0),0))} of cover in ${fmCnt(pv.length,'policy','policies')}`:''} ${unk.length===1?'has':'have'} no nominee known. The “If one of us is not there” pack lists who collects each.`,m:Math.min(15,2+unk.length),btn:'Check',go:['guide','wills']})}
+  const mins=items.reduce((s,x)=>s+x.m,0);
+  const knows=[[state.members.length>0,`Family of ${state.members.length}${(n=>n>1?`, ${n} parents who depend on you`:n?', a parent who depends on you':'')(state.members.filter(m=>m.rel==='parent').length)}`],[b.income>0,'Take-home pay'],[b.exp>0,`Spending: ${fmt(b.exp)} a month`],[state.loans.length>0,fmCnt(state.loans.length,'loan','loans')],[state.holdings.length>0,fmCnt(state.holdings.length,'holding','holdings')],[PP.length>0,`${fmCnt(PP.length,'policy','policies')}${kept?`, ${kept} with the paper`:', typed'}`],[state.goals.length>0,fmCnt(state.goals.length,'goal','goals')+', with cost and year'],[E.some(m=>m.retire),'When each of you stops working']].filter(x=>x[0]).map(x=>x[1]);
+  return {cells,typed:typedN,unsaid:unsaidN,none:Math.max(0,S.C.length-typedN-unsaidN),items,mins,about:mins?Math.max(5,Math.round(mins/5)*5):0,knows};
+}
+/* ---- the page: Check-up › To do ---- */
+function osChip(x){const s=OS_ST[x.st]; return `<span class="ck-tag ck-${s[1]} os-chip">${ic(s[2])}${s[0]}</span>`}
+function osDueTxt(x){
+  if(x.st==='done'){const h=x.hist.filter(y=>y.st==='done').pop(); return h?`done ${dateTxt(h.at)}`:''}
+  if(x.st==='nfu'){const h=x.hist.filter(y=>y.st==='nfu').pop(); return h?`set aside ${dateTxt(h.at)}`:''}
+  if(!isFinite(x.due)) return '';
+  return x.late?`was due ${dateTxt(x.due)}`:x.k==='ef'&&!x.dueSet?`by ${osMonTxt(x.due)}`:`by ${dateTxt(x.due)}`;
+}
+function osRow(x){
+  const on=osOpen===x.k, who=osWho(x.who), dt=osDueTxt(x);
+  const meta=[who,dt].filter(Boolean).join(' · ');
+  const late=x.late?`<span class="os-late">${ic('clock')}${x.late===1?'1 day':x.late+' days'} late</span>`:'';
+  return `<div class="os-r os-is-${x.st}${on?' open':''}" data-osk="${esc(x.k)}"><button class="os-rh" data-os="row" data-k="${esc(x.k)}" aria-expanded="${on}"><span class="os-s">${osChip(x)}${late}</span>
+    <span class="os-t"><b>${x.t}</b>${meta?`<span class="os-m">${meta}</span>`:''}${x.note?`<span class="os-n">${esc(x.note)}</span>`:''}${x.sees&&x.st!=='nfu'?`<span class="os-sees">Roots sees: ${x.sees}</span>`:''}${x.st==='nfu'?'<span class="os-sees">Roots does not count it or ask again.</span>':''}</span>
+    ${x.amt&&x.st!=='done'&&x.st!=='nfu'?`<span class="os-a">${x.amt}</span>`:'<span class="os-a"></span>'}<span class="chev" aria-hidden="true"></span></button>${on?osOpenBody(x):''}</div>`;
+}
+function osOpenBody(x){
+  const ad=osAdults(), opts=[ad.length>1?['both',osWho('both')]:null,...ad.map(m=>[m.id,esc(m.name)])].filter(Boolean);
+  const seg=`<div class="seg os-seg" role="radiogroup" aria-label="Status of this step">${Object.entries(OS_ST).map(([k,[l]])=>`<button role="radio" aria-checked="${x.st===k}" class="${x.st===k?'on':''}" data-os="st" data-k="${esc(x.k)}" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const hist=[x.listed&&x.last?`added at your review, ${dateTxt(x.at)}`:x.at?`added ${dateTxt(x.at)}`:'',...x.hist.slice(-4).map(h=>`${OS_ST[h.st]?OS_ST[h.st][0]:''} ${dateTxt(h.at)}`)].filter(Boolean);
+  const auto=x.own?'':x.auto==='done'?'Roots sees this is done.':`When the figures show it, this step turns Done by itself; you can always change it back.`;
+  const go=x.go?`<button class="btn sm" data-tab="${x.go[0]}"${x.go[1]?` data-sub="${x.go[1]}"`:''}>${x.go[2]||'Open'}</button>`:x.act?`<button class="btn sm" data-os="do" data-v="${x.act}">${x.act==='lock'?'Lock Roots':'Choose a backup folder'}</button>`:'';
+  return `<div class="os-body">${seg}
+    <div class="os-f"><label>Who<select data-osf="who" data-k="${esc(x.k)}">${opts.map(([v,l])=>`<option value="${esc(v)}"${String(x.who)===String(v)?' selected':''}>${l}</option>`).join('')}</select></label>
+    <label>By<input type="date" data-osf="due" data-k="${esc(x.k)}" value="${isFinite(x.due)?osIso(x.due):''}"></label>
+    <label class="os-fn">${x.st==='nfu'?'Why it is not for us':'Note'}<input data-osf="note" data-k="${esc(x.k)}" maxlength="200" value="${esc(x.note)}" placeholder="${x.st==='nfu'?'e.g. We keep it for Mother’s hospital visits':'e.g. Medical tests on 20 Feb'}"></label></div>
+    ${x.why?`<p class="os-why"><b>Why this step.</b> ${x.why}</p>`:''}
+    ${x.sees||auto?`<p class="os-why">${x.sees?`<b>Roots sees:</b> ${x.sees}${/[.!?]$/.test(x.sees)?'':'.'} `:''}${auto}</p>`:''}
+    <div class="os-bf">${go}${x.q?mbLearn(x.q,'Read more'):''}${x.own?`<button class="lnk os-del" data-os="del" data-k="${esc(x.k)}">Take it off the list</button>`:''}</div>
+    ${hist.length?`<p class="hint os-hist">History: ${hist.join(' · ')}.${x.listed?' At the next review, Half done and Not done carry over.':''}</p>`:''}</div>`;
+}
+function osSurePart(U){
+  const PG={page:'sugg/todo'};
+  if(!U.items.length) return fold('os-sure','For Roots to be sure','Nothing more to add for now',{t:'All in',k:'ok'},`<p class="sub" style="margin:0">Roots has every paper it can read for now. No answer in the money box is from what you typed alone; your goals and your home are as you say.${typeof revNext==='function'&&revNext()?` The next look is at the review on ${dateTxt(revNext().t)}.`:''}</p>`,{icon:'clipboard',...PG});
+  let g='', body='';
+  for(const x of U.items){if(x.grp!==g){g=x.grp; body+=`<div class="os-sg">${g}</div>`}
+    const fall=x.fall&&osFallOpen?x.fall.find(m=>m.id===osFallOpen):null;
+    const btn=x.fall?`<button class="btn sm" data-os="fallq" data-m="${esc(x.fall[0].id)}">${x.btn}</button>`:`<button class="btn sm" data-tab="${x.go[0]}" data-sub="${x.go[1]}">${x.btn}</button>`;
+    body+=`<div class="os-si"><div class="os-st"><b>${x.t}</b><span class="os-tag">${x.tag}</span><p>${x.how}</p><p class="os-ch"><b>Changes ${x.ch.join(' and ')}:</b> ${x.chT}</p>
+      ${fall?`<div class="os-fq" role="radiogroup" aria-label="What ${ckYou(fall.name)?'you':esc(fall.name)} would do in a fall"><span class="hint">${ckYou(fall.name)?'Your answer':esc(fall.name)+'’s answer'}:</span>${Object.keys(J2_FALL).map(v=>`<button class="btn sm" role="radio" aria-checked="false" data-os="fall" data-m="${esc(fall.id)}" data-v="${v}">${J2_FALL[v][0]}</button>`).join('')}</div>`:''}</div>
+      <div class="os-sb">${btn}<span class="hint">about ${x.m} min</span></div></div>`}
+  const side=`<aside class="os-kn"><h3>What Roots knows</h3>${U.knows.map(t=>`<p>${ic('check')}<span>${t}</span></p>`).join('')}<p class="os-kno">${ic('clock')}<span>The ${fmCnt(U.items.length,'thing','things')} in this list</span></p>
+    <p class="hint">Fresh is not the same as sure. A fresh figure you typed can still need its paper: the paper is what makes it sure.</p></aside>`;
+  return fold('os-sure',`For Roots to be sure: ${fmCnt(U.items.length,'thing','things')}, about ${U.about} minutes`,`${U.typed} answer${U.typed===1?'':'s'} from what you typed${U.unsaid?` · ${U.unsaid} not said yet`:''}`,null,
+    `<p class="sub">These do not fill your money box. Each one turns an answer from what you typed into a sure one, or answers a question Roots has not asked yet. In money-box order.</p><div class="os-sw"><div>${body}</div>${side}</div>`,{icon:'clipboard',...PG});
+}
+function osPage(){
+  if(!state.members.length&&!state.holdings.length) return `<div class="card"><h2>Our steps</h2><p class="sub">Add your family and what you own first. Roots then lists your steps in money-box order: the safety net first, then goals, family papers and the money it finds.</p><p class="row" style="margin:10px 0 0"><button class="btn primary" data-tab="guide" data-sub="people">${ic('plus')}Add your family</button></p></div>`;
+  const L=osSteps(), n=L.n, U=osSure(), nx=typeof revNext==='function'?revNext():null, S=mbSum();
+  const from=[L.last?`your ${esc(j6Short(L.last.v.name)||'last')} review`:'',L.all.some(x=>x.grp==='goals')?'Your plan':'',L.all.some(x=>x.own)?'your own list':''].filter(Boolean);
+  const cnt=[[n.done,'done','ok','check'],[n.half,'half done','mid','alert'],[n.not,`not done${n.late?` (${n.late} past ${n.late===1?'its':'their'} date)`:''}`,'na','clock'],[n.nfu,'not for us','na','x']].filter(x=>x[0]);
+  const head=`<div class="card os-head"><div class="os-hh"><div><h2>Our steps</h2><p class="sub">From ${from.length?listAnd(from):'your money box'}${nx?` · next review ${dateTxt(nx.t)}`:''}</p></div><button class="btn sm noprint" data-os="print">${ic('download')}Print or save as PDF</button></div>
+    <div class="os-cnt">${cnt.map(([v,l,k,i])=>`<span class="ck-tag ck-${k}">${ic(i)}${v} ${l}</span>`).join('')}<span class="os-tot">${fmCnt(n.total,'step','steps')}</span></div>
+    <p class="hint os-mbl">Your money box is ${Math.round(S.pct*100)}% filled${S.next?` · next: ${S.next.t.toLowerCase()}${S.next.gap?', '+S.next.gap.replace(/^./,c=>c.toLowerCase()):''}`:''}. <a href="#" data-tab="sugg" data-sub="check">Open the money box ›</a></p></div>`;
+  const grp=g=>{
+    if(g.k==='found'){const F=L.found;
+      const facts=F.facts.map(f=>`<div class="os-fd"><span class="os-fl">${f.t}</span><span class="os-fv0">${f.v}</span><span class="os-fs">${f.s}${f.go?` <a href="#" data-tab="${f.go[0]}" data-sub="${f.go[1]}">${f.go[2]} ›</a>`:''}</span></div>`).join('');
+      const none=F.none.map(t=>/^<!--q-->/.test(t)?`<p class="os-nf os-nq">${ic('clock')}<span>${t.slice(8)}</span></p>`:`<p class="os-nf">${ic('okc')}<span>${t}</span></p>`).join('');
+      if(!facts&&!none&&!g.items.length) return '';
+      return `<div class="card os-g os-found"><h2>${g.t}<span class="os-gs">${g.s}</span></h2>${facts}${none}${g.items.map(osRow).join('')}</div>`}
+    if(g.k==='own') return `<div class="card os-g"><h2>${g.t}<span class="os-gs">${g.items.length?g.s:'nothing yet'}</span></h2>${g.items.map(osRow).join('')}
+      <div class="os-add noprint"><input data-osin maxlength="140" placeholder="A step of your own, e.g. Ask the cousin when the ₹2 L comes back" aria-label="A step of your own"><button class="btn sm" data-os="add">${ic('plus')}Add a step</button></div></div>`;
+    if(!g.items.length) return '';
+    return `<div class="card os-g"><h2>${g.t}<span class="os-gs">${g.s}</span></h2>${g.items.map(osRow).join('')}</div>`};
+  return `<div class="os">${head}${L.groups.map(grp).join('')}<p class="hint os-foot">Kept on this Mac, in your record${typeof sec!=='undefined'&&sec.key?', locked':''}. Roots ticks a step when your figures show it; dates are Roots’ proposals until you change them. These are common rules of thumb, not advice made for your family.</p>${foldList([osSurePart(U)])}</div>`;
+}
+{const v0=vSugg; vSugg=function(){if(state&&sub.sugg==='todo'){try{return shPills('check')+osPage()}catch(e){console.error(e)}} return v0.apply(this,arguments)}}
+/* ---- the money box: the how-sure line on each answer, the bar, the legend; step 11 says "Not said yet" ---- */
+{const m0=mbCells; mbCells=function(){const C=m0.apply(this,arguments);
+  try{const w=C.find(c=>c.k==='will'); if(w&&w.st==='none'&&state.members.length&&osWillUnsaid()){const ad=osAdults();
+    Object.assign(w,{st:'na',word:'Not said yet',unsaid:true,line:`Roots has not asked yet whether ${ad.length>1?listAnd(ad.map(m=>ckYou(m.name)?'you':esc(m.name)))+' have':ckYou((ad[0]||{}).name)?'you have':esc((ad[0]||{}).name||'you')+' has'} a Will`,
+      act:'Say in Family › Wills & nominees whether there is a Will: yes, no or not sure. Until then this step counts as not filled.'})}}catch(e){console.error(e)}
+  return C}}
+function osSureBar(U){
+  if(!U.typed&&!U.unsaid) return `<div class="os-sbar">${ic('okc')}<span><b>How sure is this?</b> Every answer Roots can check against a paper has its paper.</span></div>`;
+  return `<div class="os-sbar"><span class="os-half" aria-hidden="true"></span><span><b>How sure is this?</b> ${U.typed?`${U.typed} answer${U.typed===1?' is':'s are'} from what you typed, and Roots can read a paper that would confirm ${U.typed===1?'it':'them'}. `:''}${U.none} need no paper.${U.unsaid?` ${U.unsaid} ${U.unsaid===1?'is':'are'} not said yet.`:''} <a href="#" data-os="sure">What Roots still needs ›</a></span></div>`;
+}
+{const l0=cuLadder; cuLadder=function(){const h=l0.apply(this,arguments);
+  try{if(!state||!state.members.length) return h; const U=osSure(), t=document.createElement('template'); t.innerHTML=h;
+    const hd=t.content.querySelector('.mb-hd'); if(hd) hd.insertAdjacentHTML('beforeend',osSureBar(U));
+    for(const [k,c] of Object.entries(U.cells)){const d=t.content.querySelector(`details[data-acc="f:sugg/check:mb-${k}"]`); if(!d) continue;
+      const fs=d.querySelector('summary .ft>span'); if(fs) fs.insertAdjacentHTML('beforeend',c.w==='typed'?' <span class="os-mk" title="From what you typed">from what you typed</span>':'');
+      if(c.w==='unsaid'){const st=d.querySelector('summary .fst'); if(st){st.className='fst fst-na'}}
+      const inn=d.querySelector(':scope>.in'); if(inn) inn.insertAdjacentHTML('afterbegin',`<p class="os-cl">${c.w==='typed'?'<span class="os-half" aria-hidden="true"></span><b>From what you typed:</b>':`${ic('clock')}<b>Not said yet:</b>`} <span>${c.line}</span>${c.btn?` <span class="os-clb">${c.btn}</span>`:''}</p>`)}
+    const side=t.content.querySelector('.mb-side'); if(side) side.insertAdjacentHTML('beforeend',`<div class="card mb-lo-card os-leg"><h3>How sure is each answer?</h3><p><b>No mark</b> No paper Roots reads could change it: a goal is what you set, a home is worth what you say.</p><p><span class="os-half" aria-hidden="true"></span><b>From what you typed</b> Roots can read a paper to confirm it: a bank statement, a policy, a PF passbook or NPS statement, a fund or demat statement. The answer still counts.</p><p>${ic('clock')}<b>Not said yet</b> Nobody has been asked. Roots does not guess the answer.</p><p class="hint">A missing paper never fills or empties a step, so ${mbSum().filled} of 11 stays ${mbSum().filled} of 11 until the money changes.</p></div>`);
+    return t.innerHTML}catch(e){console.error(e); return h}}}
+/* ---- Home: "Your next step" stays; one quiet line under it only when a step is past its date; one phrase under the money box ---- */
+{const h0=hmNext; hmNext=function(S){const v=h0.apply(this,arguments);
+  try{if(!state) return v; const L=osSteps(), late=L.all.filter(x=>x.late).sort((a,b)=>(['safe','goals','papers','own','found'].indexOf(a.grp)-['safe','goals','papers','own','found'].indexOf(b.grp))||b.late-a.late);
+    if(!late.length) return v; const x=late[0], i=v.lastIndexOf('</div>');
+    const line=`<button class="os-hm" data-tab="sugg" data-sub="todo">${ic('clock')}<span><b>Our steps:</b> ${x.t} was due ${dateTxt(x.due)}${late.length>1?` · ${late.length-1} more past ${late.length===2?'its':'their'} date`:''}</span><span class="os-hmg">Open our steps ›</span></button>`;
+    return i>0?v.slice(0,i)+line+v.slice(i):v}catch(e){console.error(e); return v}}}
+{const b0=hmBox; hmBox=function(S){const v=b0.apply(this,arguments);
+  try{if(!state||!state.members.length) return v; const U=osSure(); if(!U.typed&&!U.unsaid) return v; const i=v.lastIndexOf('</div>');
+    const ph=`<p class="os-hsure"><span class="os-half" aria-hidden="true"></span><span>${U.typed?`${U.typed} answer${U.typed===1?' is':'s are'} from what you typed`:''}${U.typed&&U.unsaid?' · ':''}${U.unsaid?`${U.unsaid} not said yet`:''} · <a href="#" data-os="sure">What Roots still needs ›</a></span></p>`;
+    return i>0?v.slice(0,i)+ph+v.slice(i):v}catch(e){console.error(e); return v}}}
+/* ---- the J6 review reads Our steps (L5-A): the family's word on a step there is the review's word. Done stays Done, Half done
+   and Not done carry, Not for us leaves the review's lists and shows under them with its reason. One status per step: the
+   review's Done / Half done / Not done buttons write to Our steps when the step is there. ---- */
+function osRvItems(k,L){const A=(L||osSteps()).all; return k==='life'?A.filter(x=>/^life:/.test(x.k)):A.filter(x=>x.k===k)}
+/* the family's word for a review key: null when the family has not set any of its steps in Our steps */
+function osRvWord(k,L){const xs=osRvItems(k,L); if(!xs.length||!xs.some(x=>x.by==='you')) return null;
+  if(xs.every(x=>x.st==='nfu')) return 'nfu'; const live=xs.filter(x=>x.st!=='nfu');
+  return live.every(x=>x.st==='done')?'done':live.some(x=>x.st==='done'||x.st==='half')?'half':'not'}
+{const j0=j6Judged; j6Judged=function(A,B,useDraft){const J=j0.apply(this,arguments);
+  try{if(!useDraft||!state||!J.length) return J; const L=osSteps(), d=j6Draft(), out=[];
+    for(const p of J){if(J6_ANS[d.ans[p.k]]){out.push(p); continue} const w=osRvWord(p.k,L); if(!w){out.push(p); continue} if(w==='nfu') continue;
+      out.push(Object.assign({},p,{ans:w,by:w!==p.auto?'you':p.auto?'roots':'you',sees:p.auto?p.sees:'You set this in Our steps.'}))}
+    return out}catch(e){console.error(e); return J}}}
+addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-j6="ans"],[data-j6="set"]'); if(!b||!state||locked) return;
+  try{const k=b.dataset.k, L=osSteps(), xs=osRvItems(k,L); if(!xs.length) return; e.preventDefault(); e.stopImmediatePropagation();
+    const A=j6View(j6Last()), B=j6View(j6Live()), p=j6Judged(A,B,true).find(x=>x.k===k), ord=['done','half','not'], v=b.dataset.j6==='set'?b.dataset.v:ord[(ord.indexOf(p&&p.ans)+1)%3];
+    if(!J6_ANS[v]) return; const y=scrollY, d=j6Draft(); if(d.ans) delete d.ans[k];
+    for(const x of xs){const it=osItem(x.k); if(x.own&&!it.t) it.t=String(x.raw||x.t).slice(0,140); if(it.st!==v){it.hist.push({at:Date.now(),st:v}); it.hist=it.hist.slice(-20)} it.st=v; it.seen=x.auto}
+    save(); render(); scrollTo(0,y)}catch(x){console.error(x)}},true);
+/* ---- the J6 review: the Not-for-us steps, a way to Our steps, and the how-sure line ---- */
+{const r0=cuReview; cuReview=function(){let v=r0.apply(this,arguments);
+  try{if(!state||typeof v!=='string') return v; const L=osSteps(), nf=L.all.filter(x=>x.st==='nfu');
+    const nfH=nf.length?`<div class="os-rvnf"><p class="hint"><b>Not for us</b> · Roots does not count these:</p>${nf.map(x=>`<p class="hint">${x.t}${x.note?`: ${esc(x.note)}`:''}</p>`).join('')}</div>`:'';
+    v=v.replace(/<div class="j6-add noprint">[\s\S]*?<\/div>/,()=>`${nfH}<div class="os-rvadd noprint"><span class="hint">Add a step of your own, or set who does it, by when or Not for us, in Our steps.</span><button class="btn sm" data-tab="sugg" data-sub="todo">${ic('list')}Open our steps</button></div>`);
+    const LR=osLastRev(), was=LR&&LR.e.x&&isFinite(LR.e.x.sure)?LR.e.x.sure:null, U=osSure();
+    const line=`<p class="hint os-rvs"><span class="os-half" aria-hidden="true"></span>How sure: ${was!=null?`${was} answer${was===1?'':'s'} from what you typed last time, ${U.typed} now`:`${U.typed} answer${U.typed===1?' is':'s are'} from what you typed`}. <a href="#" data-os="sure">What Roots still needs ›</a></p>`;
+    const i=v.indexOf('<div class="j6-tiles">');
+    if(i>=0){const at=['<p class="j6-why">','<details class="fold','<div class="card j6-card">'].map(m=>v.indexOf(m,i)).filter(x=>x>0).sort((a,b)=>a-b)[0]; if(at>0) v=v.slice(0,at)+line+v.slice(at)}}catch(e){console.error(e)}
+  return v}}
+/* an unanswered Will reads "Not said yet" (L9-A), not Missing; it stays on the review's new list as a question to answer */
+{const n0=j6NewList; j6NewList=function(A,B){let out=n0.apply(this,arguments);
+  try{const c=B&&B.checks&&B.checks.will; if(c&&c.st==='na'&&!out.some(x=>x.k==='will')&&(c.word==='Not said yet'||(B.live&&osWillUnsaid()))){
+    const J=A?j6Judged(A,B,true):[], p=J.find(x=>x.k==='will'); let i=out.findIndex(x=>x.own); if(i<0) i=out.length;
+    out.splice(i,0,{k:'will',t:`${c.t||'Will'}: not said yet`,s:c.act||'',own:false,from:p&&p.ans!=='done'?'carried':'new',was:p?p.ans:null})}}catch(e){console.error(e)}
+  try{if(!B||!B.live||!state) return out; const L=osSteps(), d=j6Draft();
+    out=out.filter(x=>{const w=osRvWord(x.k,L); return w!=='done'&&w!=='nfu'});
+    for(const x of L.all) if(x.own&&!x.rev&&!x.draft&&x.isOpen&&!out.some(o=>o.k===x.k)&&!d.drop[x.k]) out.push({k:x.k,t:String(x.raw||''),s:'',own:true,from:'new',mine:true})}catch(e){console.error(e)}
+  return out}}
+/* Home: the Regular-plan fact leaves "Did you know?" once Money found on Our steps shows it, so it shows once */
+{const f0=cuFacts; cuFacts=function(S){const F=f0.apply(this,arguments);
+  try{if(state&&osFound().facts.some(f=>f.k==='cost')) return F.filter(x=>!/mutual funds (is a Regular plan|are Regular plans)/.test(String(x.h||'')))}catch(e){console.error(e)} return F}}
+{const l0=j6Live; j6Live=function(){const r=l0.apply(this,arguments); try{r.x.sure=osSure().typed}catch(e){} return r}}
+/* ---- the Mac reminder a week before a step is due: no amounts, names or the step itself ---- */
+{const s0=shellReminders; shellReminders=function(){const out=s0.apply(this,arguments);
+  try{if(!state||locked||state.remindOff||state.sample) return out; const today=osDay(Date.now());
+    const by={}; for(const x of osSteps().all) if(x.isOpen&&isFinite(x.due)&&x.due>=today&&x.due<=Date.now()+400*864e5){const d=osIso(x.due); by[d]=(by[d]||0)+1}
+    /* one reminder per due date: steps that share a date share one notification (a count, never an amount, a name or the step) */
+    for(const [d,n] of Object.entries(by)) out.push({id:'steps:'+d,title:n>1?`${n} steps on your list are due this week`:'A step on your list is due this week',body:n>1?'Open Roots to see them.':'Open Roots to see it.',due:new Date(osAt(d)).setHours(9,0,0,0),go:'sugg.todo',days:[7]});
+    out.sort((a,b)=>a.due-b.due)}catch(e){console.error(e)}
+  return out}}
+{const s0=stRemind; stRemind=function(){return String(s0.apply(this,arguments)).replace('or a loan ends.','or a loan ends, and a week before a step on Our steps is due.')}}
+/* ---- clicks and edits ---- */
+function osItem(k){const S=osS(true); if(!S.items[k]||typeof S.items[k]!=='object') S.items[k]={at:Date.now(),hist:[]}; const it=S.items[k]; if(!Array.isArray(it.hist)) it.hist=[]; return it}
+document.addEventListener('click',e=>{
+  const b=e.target&&e.target.closest&&e.target.closest('[data-os]'); if(!b||!state||locked) return; e.preventDefault(); e.stopPropagation(); const a=b.dataset.os, k=b.dataset.k, y=scrollY;
+  if(a==='print'){window.print(); return}
+  if(a==='sure'){tab='sugg'; sub.sugg='todo'; editing=null; const id=foldId('os-sure',{page:'sugg/todo'}); openAcc.add(id); openAcc.delete('x:'+id); render(); setTimeout(()=>{const d=document.querySelector(`details[data-acc="${id}"]`); if(d){d.open=true; d.scrollIntoView({block:'start'}); scrollBy(0,-70)}},40); return}
+  if(a==='row'){osOpen=osOpen===k?null:k; render(); scrollTo(0,y); return}
+  if(a==='fallq'){osFallOpen=osFallOpen?null:b.dataset.m; render(); scrollTo(0,y); return}
+  if(a==='fall'){const m=member(b.dataset.m); if(m&&J2_FALL[b.dataset.v]){m.fall=b.dataset.v; m.risk=J2_FALL[b.dataset.v][2]; const nx=obEarners().find(x=>!x.fall); osFallOpen=nx?nx.id:null; save(); render(); scrollTo(0,y); toast('Saved. Roots uses this answer for the mix and retirement.')} return}
+  if(a==='do'){if(b.dataset.v==='lock'&&typeof obOpen==='function') return obOpen('lock'); if(b.dataset.v==='backup'&&typeof obOpen==='function') return obOpen('backup'); return}
+  if(a==='st'){const v=b.dataset.v; if(!OS_ST[v]) return; const L=osSteps(), x=L.all.find(z=>z.k===k); if(!x) return; const it=osItem(k), was=x.st, pSt=it.st, pSeen=it.seen;
+    if(x.own&&!it.t) it.t=String(x.raw||x.t).slice(0,140);
+    if(/^(reg|gain):/.test(k)&&!it.t) it.t=String(x.t).slice(0,200);
+    it.st=v; it.seen=x.auto; if(v!==was) it.hist.push({at:Date.now(),st:v}); it.hist=it.hist.slice(-20);
+    save(); render(); scrollTo(0,y); if(v==='nfu'&&!x.note) setTimeout(()=>{const i=document.querySelector(`[data-osf="note"][data-k="${CSS.escape(k)}"]`); if(i) i.focus({preventScroll:true})},30);
+    toast(v==='done'?'Marked done.':v==='nfu'?'Marked not for us. Say why in the note, if you like.':`Marked ${OS_ST[v][0].toLowerCase()}.`,()=>{if(pSt===undefined) delete it.st; else it.st=pSt; if(pSeen===undefined) delete it.seen; else it.seen=pSeen; if(v!==was) it.hist.pop(); save(); render()},6000); return}
+  if(a==='add'){const i=document.querySelector('[data-osin]'), t=i?String(i.value).trim().slice(0,140):''; if(!t){if(i) i.focus(); return}
+    const S=osS(true), nk='own:'+Date.now().toString(36); S.own.push({k:nk,t,at:Date.now()}); save(); render(); scrollTo(0,y); document.querySelector('[data-osin]')?.focus({preventScroll:true}); return}
+  if(a==='del'){const S=osS(true), x=osSteps().all.find(z=>z.k===k); if(!x) return;
+    const i=S.own.findIndex(s=>s.k===k), was=i>=0?S.own[i]:null;
+    if(was) S.own.splice(i,1); else if(x.draft){const d=j6Draft(true); d.drop[k]=1} else osItem(k).gone=1;
+    if(osOpen===k) osOpen=null; save(); render(); scrollTo(0,y);
+    toast('Taken off the list.',()=>{if(was) S.own.splice(i,0,was); else if(x.draft){delete j6Draft(true).drop[k]} else delete osItem(k).gone; save(); render()},6000); return}
+},true);
+document.addEventListener('change',e=>{const f=e.target; if(!f||!f.dataset||!f.dataset.osf||!state||locked) return; const k=f.dataset.k, a=f.dataset.osf, y=scrollY, it=osItem(k);
+  const x=osSteps().all.find(z=>z.k===k); if(x&&x.own&&!it.t) it.t=String(x.raw||x.t).slice(0,140);
+  if(a==='who') it.who=String(f.value).slice(0,40);
+  if(a==='due'){if(f.value&&isFinite(osAt(f.value))) it.due=f.value; else delete it.due}
+  if(a==='note') it.note=String(f.value).trim().slice(0,200);
+  save(); render(); scrollTo(0,y)});
+document.addEventListener('keydown',e=>{const i=e.target; if(e.key==='Enter'&&i&&i.matches){if(i.matches('[data-osin]')){e.preventDefault(); document.querySelector('[data-os="add"]')?.click()} else if(i.matches('[data-osf="note"]')){e.preventDefault(); i.blur()}}});
+/* the Check-up › To do badge counts the open steps on Our steps (same gates as before) */
+{const o=shTodo; shTodo=function(){const n=o(); if(!state||locked||state.sample||!(hasData()||state.onboard)) return n; try{return osSteps().n.open}catch(e){return n}}}
+/* p3-steps js end */
 /* p3-handoffs js start */
 /* Build plan 3, Wave 4, area handoffs (H1-A, H2-A, H3-B, L13-A). Papers the family hands to someone else.
    H1-A: "Get help from a professional" at the foot of Goals & retirement › Your plan: a brief for a SEBI-registered investment
