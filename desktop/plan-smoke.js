@@ -458,6 +458,56 @@ app.whenReady().then(async () => {
     state=defaults(); tab='data'; sub.data='assets'; render(); const empty=!document.querySelector('.rt-card')&&rtFam('')&&rtFam('').rate==null;
     return JSON.stringify({ok:y.name==='The next 50 companies index'&&!/nifty/i.test(y.name+(y.sub||''))&&home&&empty,why:y.name+', home '+home+', empty '+empty})`);
   /* p3-returns end */
+  /* ---- p3-holdings (Wave 2): I3-A every kind and who owns how much, V2-A what your money paid you, V5-A since your last file.
+     Test-only data below (an RSU, a fund abroad, an HUF, made-up files); sample() is not changed. ---- */
+  { const NAV = JSON.stringify(fs.readFileSync(path.join(__dirname, 'fixtures', 'NAVAll-sample.txt'), 'utf8'));
+    const HS = `${S} const N=n=>state.holdings.find(h=>h.name===n), a=state.members[0].id, b=state.members[1].id;`;
+    await check('p3-holdings: PMS and AIF are kinds (picker, returns, mix, how easy to take out); other kinds unchanged', `${HS}
+      const ok=CLASSES.pms.mix.equity===1&&CLASSES.aif.mix.other===1&&KIND_PICK.eq.includes('pms')&&KIND_PICK.eq.includes('aif')&&defaults().levers.returns.pms===10&&defaults().levers.returns.aif===9
+        &&liqOf({cls:'pms'})==='now'&&liqOf({cls:'aif'})==='locked'&&liqOf({cls:'fd'})===liqOf({cls:'fd'})&&MARKET.has('pms')&&ownTileOf({cls:'pms'})==='sh'&&!!KIND_EMOJI.aif;
+      return JSON.stringify({ok,why:Object.keys(CLASSES).length+' kinds'})`);
+    await check('p3-holdings: RSU worth = shares given × today’s price, shares to come not counted; a fund abroad = amount × rate', `${HS}
+      const r={id:'trsu',owner:a,cls:'rsu',name:'RSU test',value:0,monthly:0,rsu:{plan:'rsu',listed:'in',price:2400,grant:400,on:'2025-03-15',how:'equal',years:4}}, f={id:'tfx',owner:b,cls:'foreign',name:'Abroad test',value:0,monthly:0,fx:{cur:'USD',amt:3000,rate:88,on:'2026-12-15'}};
+      state.holdings.push(r,f); hdSync(r,true); hdSync(f,true); const R=hdRsu(r), net=totals().net;
+      const ok=R.given===100&&R.togo===300&&r.value===240000&&R.togoV===720000&&f.value===264000&&net===9e6+240000+264000;
+      return JSON.stringify({ok,why:R.given+' of 400 given, worth '+fmt(r.value)+', to come '+fmt(R.togoV)+' not counted; abroad '+fmt(f.value)})`);
+    await check('p3-holdings: net worth by person adds up to the family figure, with a split FD, an unsplit item and an HUF', `${HS}
+      setOwners(N('Fixed deposits'),[{id:a,share:.7},{id:b,share:.3}]); state.hufs=[{id:'hufT',name:'Test HUF',karta:a}]; state.holdings.push({id:'thuf',owner:'',huf:'hufT',cls:'fd',name:'HUF deposit',value:2e5,monthly:0}); N('Gold jewellery').owner='';
+      const B=hdByPerson(), sum=B.rows.reduce((t,r)=>t+r.net,0), you=B.rows.find(r=>r.id===a), h=B.rows.find(r=>r.k==='h'), sh=B.rows.find(r=>r.k==='s');
+      tab='guide'; sub.guide='people'; render(); const page=document.querySelector('#main').innerText;
+      const ok=Math.round(sum)===Math.round(totals().net)&&Math.round(B.fam.net)===Math.round(totals().net)&&!!h&&h.net===2e5&&!!sh&&sh.net===5e5&&/Net worth by person/.test(page)&&/Test HUF/.test(page)&&/has no owner yet/.test(page);
+      return JSON.stringify({ok,why:B.rows.map(r=>(r.name||r.k)+' '+fmt(r.net)).join(', ')+' = '+fmt(sum)})`);
+    await check('p3-holdings: the owner question on the form: one person, two or more with a split and the first-named holder, an HUF', `${HS}
+      state.sample=false; const fd=N('Fixed deposits'); editing={list:'holdings',id:fd.id}; render(); const q=s=>document.querySelector(s);
+      q('[data-hdown="holdings:'+fd.id+':two"]').click(); const two=ownersOf(fd).length===2; q('[data-hdown="holdings:'+fd.id+':7030"]').click(); const sp=ownersOf(fd).find(o=>o.id===a).share===.7;
+      q('[data-hdown="holdings:'+fd.id+':m:'+b+'"]').click(); const one=fd.owner===b&&!fd.split; const txt=q('#sheet').textContent; editing=null; render();
+      return JSON.stringify({ok:two&&sp&&one&&/Owned by/.test(txt)&&!/Who owns how much\\?/.test(txt),why:[two,sp,one].join('/')})`);
+    await check('p3-holdings: what your money paid you (FY 2026-27, sample): FD, savings, gold bonds, dividends and the cousin; tax at each person’s slab', `${HS}
+      const I=hdIncome(), you=I.by[a], sp=I.by[b];
+      tab='flow'; sub.flow='own'; render(); const page=document.querySelector('#main').innerText;
+      const ok=I.total===73250&&you.amt===68500&&sp.amt===4750&&Math.round(you.tax)===21372&&Math.round(sp.tax)===741&&/What your money paid you this year/.test(page)&&/as of FY 2026-27|Rules as of FY 2026-27/.test(page)&&/to check with a CA/.test(page)&&!/Nifty|Sensex/.test(page);
+      return JSON.stringify({ok,why:'total '+fmt(I.total)+' ('+fmt(I.mo)+' a month, '+I.pctSpend+'% of spending); You tax '+Math.round(you.tax)+', Spouse '+Math.round(sp.tax)})`);
+    await check('p3-holdings: hdFileIn: the first file is only remembered; the next one finds a new folio with no nominee, a kind change, a missed SIP, a cost rise; undo takes them away', `${HS}
+      const i=N('Index fund SIPs'), m=N('Mutual fund SIPs'); i.imp={folios:['1'],noms:{'1':true}}; m.imp={sub:'Equity Scheme - Large Cap Fund',folios:['2']};
+      state.txns=[{h:m.id,d:'2026-09-05',kind:'sip',amt:20000},{h:m.id,d:'2026-10-05',kind:'sip',amt:20000}];
+      const f1=hdFileIn('statement',{asOf:'2026-10-10',ids:[i.id,m.id],tag:1}), c1=hdFileIn('fees',{costs:{[m.id]:.5},tag:2});
+      const f2=hdFileIn('statement',{asOf:'2026-11-30',ids:[i.id,m.id],folios:[{h:i.id,folio:'3',nominee:false}],kinds:{[m.id]:'Flexi Cap Fund'},tag:3}), c2=hdFileIn('fees',{costs:{[m.id]:.8},tag:4});
+      const k=[...f2,...c2].map(x=>x.k).sort().join(','), n0=hdNew().length; tab='data'; sub.data='stmts'; render(); const page=document.querySelector('#main').innerText; tab='dash'; render(); const home=!!document.querySelector('.hd-home'), badge=(document.querySelector('#nav .hd-cnt')||{}).textContent;
+      hdUndo(3); const after=hdNew().map(x=>x.k).join(','), back=state.hdFacts.statement[m.id].cat==='Equity Scheme - Large Cap Fund';
+      const ok=!f1.length&&!c1.length&&k==='cost,kind,nom,sip'&&n0===4&&/Since your last file/.test(page)&&home&&badge==='4'&&after==='cost'&&back;
+      return JSON.stringify({ok,why:'second files: '+k+'; after undo: '+after})`);
+    await check('p3-holdings: the price file and a statement import call the hook; undo of each removes what it added', `${HS}
+      const f=N('Index fund SIPs'); Object.assign(f,{isin:'INF000X01AA1',qty:Math.round(f.value/62.2222)});
+      prc=null; await prcLoad(new File([${NAV}],'NAVAll.txt')); prcApply(); const P1=state.hdFiles.prices.last, k1=state.hdFacts.prices[f.id].pkind;
+      const T2=${NAV}.replace('(Equity Scheme - Large Cap Fund)','(Equity Scheme - Flexi Cap Fund)').replace('62.2222;17-Dec-2026','61.0000;18-Dec-2026');
+      prc=null; await prcLoad(new File([T2],'NAVAll.txt')); prcApply(); const al=(state.hdAlerts||[]).filter(x=>x.kind==='prices'&&x.k==='kind'); prcUndo(); const gone=!(state.hdAlerts||[]).some(x=>x.kind==='prices'); prc=null;
+      state.sample=false;
+      await impLoad(new File(['Stock Name,ISIN,Quantity,Average buy price,Buy value,Closing price,Closing value,Unrealised P&L\\nAAA LTD,INE000A01001,10,100,1000,150,1500,500\\n'],'made-up-stocks.csv',{type:'text/csv'}));
+      imp.owner=a; applyImport(); const S1=state.hdFiles.statement&&state.hdFiles.statement.last, job=imp.done.job; impUndo(job); const S0=!(state.hdFiles.statement); imp=null;
+      const ok=!!P1&&P1.first&&k1==='Equity Scheme - Large Cap Fund'&&al.length===1&&al[0].was==='large-cap'&&al[0].now==='flexi-cap'&&gone&&!!S1&&S1.first&&S1.n===1&&S0;
+      return JSON.stringify({ok,why:'prices '+!!P1+', kind '+(al[0]&&al[0].was+' → '+al[0].now)+', undo '+gone+'; import '+!!S1+', undo '+S0})`);
+  }
+  /* ---- p3-holdings end ---- */
 
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
