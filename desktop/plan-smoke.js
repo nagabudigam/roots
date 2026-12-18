@@ -663,6 +663,85 @@ app.whenReady().then(async () => {
       return JSON.stringify({ok,why:hit.join(',')})`);
   }
   /* ---- p3-life end ---- */
+  /* ---- p3-handoffs: H1-A briefs, H2-A the family pack, H3-B + L13-A the locked read-only copy ---- */
+  await check('p3-handoffs: hoEvents: sample has "No Will noted · Child is 5" for a lawyer; empty family none; business and an old Will are noticed', `${S}
+    const e=hoEvents(), will=e.find(x=>x.k==='will'); state=defaults(); const e0=hoEvents();
+    state=sample(); const a=state.members[0], b=state.members[1]; b.job='business'; state.guide.wills={[a.id]:{st:'yes',kept:'Locker',yr:YEAR-8}}; const e2=hoEvents().map(x=>x.k).join(',');
+    const ok=!!will&&will.who[0]==='lawyer'&&/No Will noted · Child is 5/.test(will.t)&&e0.length===0&&/biz:/.test(e2)&&/willOld:/.test(e2)&&/will/.test(e2);
+    return JSON.stringify({ok,why:(will&&will.t)+' · edge: '+e2})`);
+  await check('p3-handoffs: hoBrief: planner ₹86,840 a month to place, CA income and rules line, lawyer net worth ₹90 L; numbers only when ticked; never passwords', `${S}
+    state.guide.access='Sealed envelope in the locker 114'; const t=k=>Object.fromEntries(hoBriefParts(k).map(x=>[x[0],!!x[3]]));
+    const pl=hoBriefText(hoBrief('planner',t('planner'))), plN=hoBriefText(hoBrief('planner',{...t('planner'),nums:true,names:true,more:true})), ca=hoBriefText(hoBrief('ca',t('ca'))), lw=hoBriefText(hoBrief('lawyer',t('lawyer'))), all=pl+plN+ca+lw;
+    const adv=(all.match(/adviser/gi)||[]).length, advOk=(all.match(/SEBI-registered investment adviser/g)||[]).length;
+    const ok=/To place each month: ₹86,840/.test(pl)&&!/4321|9911/.test(pl)&&/ending 4321|ending 9911/.test(plN)&&/You: take-home pay\\s+₹24 L a year/.test(ca)&&/FY 2026-27 · to check with a CA/.test(ca)&&/Net worth\\s+₹90 L/.test(lw)&&/guardian for Child/.test(lw)
+      &&!/Sealed envelope|locker 114/i.test(all)&&adv===advOk&&!/\\b(buy|sell|best|recommended)\\b/i.test(all);
+    state=defaults(); let empty=''; try{empty=hoBriefText(hoBrief('ca',t('ca')))+hoBriefText(hoBrief('lawyer',{us:1,own:1,noms:1,q:1}))}catch(e){empty='threw '+e.message}
+    return JSON.stringify({ok:ok&&!/threw|NaN|undefined/.test(empty),why:(pl.match(/To place each month[^\\n]*/)||[''])[0]+' · adviser '+adv+'/'+advOk})`);
+  await check('p3-handoffs: hoFirstMonths: if You are not there ₹5 L at once, ₹3 L stopped, ₹12,750 a month short (other income counted); if Spouse is not there ₹8 L and ₹62,250 over; the accident rider is not counted as sure', `${S}
+    const [a,b]=state.members, Y=hoFirstMonths(a.id), P=hoFirstMonths(b.id);
+    const ok=Y.can===5e5&&Y.stopped===3e5&&Y.diff===-12750&&Y.claim[0].amt===1e7&&Y.claim.some(c=>c.acc)&&Y.claimSure===Y.claim.filter(c=>!c.acc).reduce((s,c)=>s+c.amt,0)&&P.can===8e5&&P.diff===62250&&!P.lifeOn;
+    state=defaults(); const K=hoPack();
+    return JSON.stringify({ok:ok&&K.months.length===0&&K.rows.length===0,why:'You: '+fmt(Y.can)+' / '+fmt(Y.stopped)+' / '+Y.diff+'; Spouse: '+fmt(P.can)+' / '+P.diff})`);
+  await check('p3-handoffs: edge families: one earner shows the monthly gap with nothing coming in; a pension in the pensioner\'s name stops (family pension not assumed); a rider is no gap in Who to call', `${S}
+    const sp=state.members.find(m=>m.rel==='spouse'), me=state.members[0]; sp.income=0; state.incomes=[];
+    const F=hoFirstMonths(me.id), h1=hoMonthsHTML(F);
+    state=sample(); const A=state.members.filter(m=>!isDep(m)); A.forEach(m=>{m.income=0}); state.incomes=[{id:uid(),owner:A[0].id,type:'pension',name:'Pension',amount:55000,freq:'m'}];
+    const G=hoFirstMonths(A[0].id), G2=hoFirstMonths(A[1].id), h2=hoMonthsHTML(G);
+    state=sample(); const calls=hoPack().calls.join(' ');
+    const ok=F.pay===0&&F.diff===-F.must&&/Still coming in each month/.test(h1)&&/nothing/.test(h1)&&/short/.test(h1)
+      &&G.stop.length===1&&G.stop[0].pension&&G.pay===0&&/smaller family pension/.test(h2)&&G2.pay===55000
+      &&/Accident rider on term plan: claim it with the term plan/.test(calls)&&!/Accident rider[^.]*insurer is not written/.test(calls);
+    return JSON.stringify({ok,why:'one earner '+F.diff+'; pension '+G.diff+' / '+G2.diff})`);
+  await check('p3-handoffs: copy password: six suggested words pass, four do not; the CA brief carries account numbers only when ticked', `${S}
+    const w=recWords(), four=w.slice(0,4).join(' '), six=w.slice(0,6).join(' ');
+    const t=Object.fromEntries(hoBriefParts('ca').map(x=>[x[0],!!x[3]])), off=hoBriefText(hoBrief('ca',t)), on=hoBriefText(hoBrief('ca',{...t,nums:true}));
+    const ok=hoPwScore(four)<3&&hoPwScore(six)>=3&&hoPwScore('Ab3!long-pass-phrase-here')>=3&&!/ending 4321/.test(off)&&/Not included: account numbers/.test(off)&&/ending 4321/.test(on)&&!/Not included: account numbers/.test(on);
+    return JSON.stringify({ok,why:'four '+hoPwScore(four)+', six '+hoPwScore(six)})`);
+  await check('p3-handoffs: Family › If one of us is not there: the pack page, gaps, refresh stamps a date, a six-month reminder with no amount', `${S}
+    tab='guide'; sub.guide='pack'; render(); const page=document.querySelector('#main').innerText, pill=[...document.querySelectorAll('#main button,#main a')].some(x=>/If one of us is not there/.test(x.textContent));
+    const K=hoPack(); document.querySelector('[data-ho=refresh]').click(); const dlg=document.querySelector('#hoDlg[open]'); document.querySelector('[data-ho=stamp]').click();
+    const r=shellReminders().find(x=>/^ho-pack:/.test(x.id)), still=sub.guide==='pack'&&tab==='guide';
+    const ok=/Where everything is/.test(page)&&/Money for the first months/.test(page)&&/How to claim each kind of money/.test(page)&&/part 3 of 3/.test(page)&&pill&&!!dlg&&state.hoPack.at>0&&!!r&&!/₹|\\d+\\s*(L|Cr)\\b/.test(r.title+r.body)&&r.go==='guide.pack'&&still&&K.gaps>0;
+    return JSON.stringify({ok,why:K.rows.length+' items, '+K.gaps+' gaps; reminder '+(r&&new Date(r.due).toDateString())})`);
+  await check('p3-handoffs: nominees: up to four with shares that must add to 100%; the old single name reads as 100%', `${S}
+    const fd=state.holdings.find(h=>h.name==='Fixed deposits'), pf=state.holdings.find(h=>h.name==='Employer PF'); const old=hoNomTxt(pf);
+    hoNomOpen('holdings',fd.id); hoUI.rows=[{n:'Spouse (wife)',share:50},{n:'Mother',share:25},{n:'Child (son)',share:20}]; hoNomSave(); const refused=!fd.noms;
+    hoUI.rows[2].share=25; hoUI.rows[2].hold='Spouse'; hoNomSave(); const N=hoNoms(fd);
+    const ok=old==='Spouse 100%'&&refused&&N.list.length===3&&N.list.reduce((s,x)=>s+x.share,0)===100&&N.list[2].hold==='Spouse'&&/Mother 25%/.test(fd.nominee)&&fd.nomStatus==='named'&&!document.querySelector('#hoDlg[open]');
+    return JSON.stringify({ok,why:old+' · '+fd.nominee})`);
+  await check('p3-handoffs: the full copy (CA preset) has no Family file and no numbers; the Spouse preset has them; never the passwords line', `${S}
+    state.guide.access='Sealed envelope in the locker 114'; const ca=hoFull({who:'ca',ticks:hoPreset('ca','full')}), sp=hoFull({who:'spouse',ticks:hoPreset('spouse','full')});
+    const ok=/Investments/.test(ca.body)&&!/Family file/.test(ca.body)&&!/4321|9911/.test(ca.body)&&/Family file/.test(sp.body)&&/ending 4321/.test(sp.body)&&!/Sealed envelope|locker 114/i.test(ca.body+sp.body)&&/not locked/.test(sp.body)&&!/<script/i.test(ca.body+sp.body);
+    return JSON.stringify({ok,why:'CA parts: '+ca.parts.join(', ')})`);
+  await check('p3-handoffs: the phone page: money-box order, ₹94,250 free, the fall rule; no account, folio or policy numbers', `${S}
+    const p=hoPhone({who:'spouse',ticks:{...hoPreset('spouse','phone'),items:1,lines:1}}), t=p.body, i=k=>t.indexOf(k);
+    const ok=p.parts.slice(0,6).join('|')==='Net worth|Next step|This month’s money|Still missing · in order|Goals and retirement|If shares fall 30%'&&/₹94,250/.test(t)&&/₹90\\sL/.test(t)&&/wait 30 days and both agree/.test(t)&&!/4321|9911|Folio numbers/i.test(t)&&i('Emergency')<i('Health cover');
+    state=defaults(); let e=''; try{e=hoPhone({who:'other',ticks:hoPreset('other','phone')}).body}catch(x){e='threw '+x.message}
+    return JSON.stringify({ok:ok&&!/threw|NaN|undefined/.test(e),why:p.parts.join(' | ')})`);
+  /* the locked file: made in the page with the password, then opened as a reader would, in a separate window with no Roots */
+  {
+    const made = JSON.parse(await js(`state=sample(); const inner=hoPhone({who:'spouse',ticks:hoPreset('spouse','phone')}), html=await hoLock(inner,'lotus garden river mango',{who:'Spouse',kind:'phone',from:'You'});
+      const outside=html.replace(/<script type="application\\/json" id="rootsBox">[\\s\\S]*?<\\/script>/,''); return JSON.stringify({html,leak:/₹|94,250|90 L/.test(outside),pw:html.includes('lotus')||JSON.stringify(state).includes('lotus garden')})`));
+    const f = path.join(tmp, 'made-up read-only copy.html'); fs.writeFileSync(f, made.html, { mode: 0o600 });
+    const rw = new BrowserWindow({ show: false, width: 420, height: 860, webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false } });
+    await rw.loadFile(f); const rj = c => rw.webContents.executeJavaScript(c, true);
+    const tryPw = async p => { await rj(`document.getElementById('lkPw').value=${JSON.stringify(p)};document.getElementById('lkForm').requestSubmit();1`); for (let i = 0; i < 60; i++) { await sleep(150); const s = await rj(`document.getElementById('rootsDoc')?'open':(document.getElementById('lkMsg')||{}).textContent||''`); if (s === 'open' || /did not work/.test(s)) return s } return 'timeout' };
+    const lockTxt = await rj(`document.body.innerText`), wrong = await tryPw('lotus garden river melon'), right = await tryPw('lotus garden river mango');
+    const shown = await rj(`document.getElementById('rootsDoc')?document.getElementById('rootsDoc').innerText:''`);
+    await rj(`document.getElementById('lkClose').click();1`); const relocked = await rj(`!document.getElementById('rootsDoc')&&!!document.getElementById('lkForm')&&!/94,250/.test(document.body.innerText)`);
+    rw.destroy();
+    n++; const ok = !made.leak && !made.pw && /did not work/.test(wrong) && right === 'open' && /₹94,250/.test(shown) && /net worth/i.test(shown) && relocked && /Whoever has this file and the password can read it/.test(lockTxt) && !/₹/.test(lockTxt);
+    if (!ok) fails++;
+    console.log(`${ok ? 'PASS' : 'FAIL'} p3-handoffs: the locked copy opens offline with the password, not with a wrong one, locks again, and shows no amount before it is opened · wrong: ${wrong.slice(0, 50)}; right: ${right}; leak ${made.leak}${ok ? '' : ' · ' + JSON.stringify([made.pw, /₹94,250/.test(shown), /net worth/i.test(shown), relocked, /Whoever has this file/.test(lockTxt), /₹/.test(lockTxt), shown.slice(0, 200)])}`);
+  }
+  await check('p3-handoffs: where it joins: Your plan card, Settings › Backup & sharing button, Export menu item, the sheet makes a copy only with matching, long passwords', `${S}
+    tab='needs'; sub.needs='plan'; render(); const card=!!document.querySelector('#hoHelp [data-ho=brief][data-k=lawyer]');
+    stOpen('backup'); const set=!!document.querySelector('#setp [data-ho=sheet]'); stClose&&stClose(); expSet(true); const exp=!!document.querySelector('.exp-menu [data-ho=sheet]'); expSet(false);
+    hoCopyOpen('ca'); const d=document.getElementById('hoDlg'), n0=(state.hoCopies||[]).length; d.querySelector('#hoPw1').value='short'; d.querySelector('#hoPw2').value='short'; await hoMake(false); const weak=(state.hoCopies||[]).length===n0&&d.open;
+    d.querySelector('#hoPw1').value='lotus garden river mango'; d.querySelector('#hoPw2').value='lotus garden river melon'; await hoMake(false); const diff=(state.hoCopies||[]).length===n0&&d.open;
+    d.querySelector('#hoPw1').value='lotus garden river mango'; d.querySelector('#hoPw2').value='lotus garden river mango'; await hoMake(false); const four=(state.hoCopies||[]).length===n0&&d.open; d.close();
+    return JSON.stringify({ok:card&&set&&exp&&weak&&diff&&four,why:[card,set,exp,weak,diff,four].join('/')})`);
+  /* ---- p3-handoffs end ---- */
 
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
