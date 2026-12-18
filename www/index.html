@@ -17672,7 +17672,7 @@ function drBand(){
 /* ---------- screens ---------- */
 const drP=x=>isFinite(x)?(x*100).toFixed(1).replace(/\.0$/,'')+'%':'—';
 const drWho=nm=>ckYou(nm)?'You':esc(nm);
-function drAges(yrs){return adults().map(m=>`${ckYou(m.name)?'you':esc(m.name)} ${age(m)+yrs}`).join(', ')}
+function drAges(yrs){return adults().map(m=>`${ckYou(m.name)?'you':esc(drFirst(m.name))} ${age(m)+yrs}`).join(', ')}
 /* Retirement: W1's accounts and W3's medical costs as folded rows, before the yardstick folds; a link to Taking money out */
 function drRetFolds(){
   const X=drRet(); if(!X) return ''; const A=X.A, M=X.M, n=X.n, yr=A.retY, chip=(t,k)=>({t,k});
@@ -17757,7 +17757,7 @@ function drView(){
       ${bucket(3,'Bucket 3','10 years and more',B.b3,'Index funds. Left alone to grow faster than prices; a fall here has 10 years to mend.',F(3))}</div>
     <p class="hint dr-sumline">${B.outside>=1?`Outside the buckets: gold bonds, coins and gold funds ${fmt(B.outside)} stay as they are. `:''}${B.pen>0?`The NPS money that buys the pension (${fmt(B.penMoney)}) is not in these figures; its pension is part of the floor. `:''}${[B.b1,B.b2,B.b3,B.outside].filter(v=>v>=1).map(fmt).join(' + ')} = ${fmt(B.M0)}.</p></div>`;
   const ss=B.scss, floorIn=`<p class="sub">Money that arrives every month without anything being cashed in.</p>
-    ${ss.length?`<p>Senior Citizens’ Savings Scheme (SCSS: a 5-year post office and bank scheme for people over 60, ${trim(rule('scss.rate')||8.2)}% paid every 3 months): ${ss.map(x=>`${drWho(x.m.name)} ${fmt(x.amt)}`).join(', ')}, from bucket 2 → ${fmt(ss.reduce((s,x)=>s+x.mo,0))} a month.</p>`:`<p>No one is 60 or more in ${yr}, so the Senior Citizens’ Savings Scheme is not counted yet.</p>`}
+    ${ss.length?`<p>Senior Citizens’ Savings Scheme (SCSS: a 5-year post office and bank scheme for people over 60, ${trim(rule('scss.rate')||8.2)}% paid every 3 months): ${ss.map(x=>`${drWho(drFirst(x.m.name))} ${fmt(x.amt)}`).join(', ')}, from bucket 2 → ${fmt(ss.reduce((s,x)=>s+x.mo,0))} a month.</p>`:`<p>No one is 60 or more in ${yr}, so the Senior Citizens’ Savings Scheme is not counted yet.</p>`}
     ${B.pen>0?`<p>NPS pension (an annuity: a monthly income for life, paid for with part of the NPS money): about ${fmt(B.pen)} a month in today’s prices.</p>`:''}
     ${B.floor>=1?'':`<p>No NPS pension either. With no floor, bucket 1 pays all the spending, so it matters more to keep it topped up.</p>`}
     <p class="hint">The floor’s rupees are fixed, so it covers a little less each year; it is topped back up when each SCSS term is renewed. SCSS limit taken as ${fmt(DR.scssMax)} each, assumed to rise with prices: to check. Rate from ${dateTxt(dayMs((RULES.find(x=>x.key==='scss.rate')||{}).from))||'the rules table'}, fixed when opened.</p>`;
