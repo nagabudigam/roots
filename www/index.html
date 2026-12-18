@@ -5504,7 +5504,7 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 /* Person pills: full first names at desktop widths */
 @media (min-width:600px){.scope .sh-nm{max-width:16em}}
 /* p3-lead-ui css end */
-/* p3-funds css: Investments › Fund health (L3-A score, V4-A costs, V3-A inside your funds, the files). Scoped to fh- classes. */
+/* p3-funds css: Investments › Fund health (L3-A score, V4-A costs, the files) and Our mix (V3-A inside your share money). Scoped to fh- classes. */
 .fh-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 12px;flex-wrap:wrap}
 .fh-hd h2{margin:0}
 .fh-hd>.hint{margin:2px 0 0;max-width:60%;text-align:right}
@@ -5547,10 +5547,10 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 .fh-shc{white-space:nowrap} .fh-shc>span:last-child{font-size:12px;color:var(--text2);margin-left:6px;font-variant-numeric:tabular-nums}
 .fh-sh{display:inline-block;vertical-align:middle;width:80px;height:8px;border-radius:4px;background:var(--wash);overflow:hidden} .fh-sh i{display:block;height:100%;background:var(--s1)}
 .fh-reg{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)} .fh-reg>p{margin:0 0 6px;line-height:1.45}
-.fh-split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.fh-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:8px;margin:10px 0}
 .fh-split>div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
 .fh-split span{font-size:12px;color:var(--text2)} .fh-split b{font-size:17px;font-variant-numeric:tabular-nums} .fh-split small{font-size:12px;color:var(--text2)}
-.fh-split .fh-both{background:var(--wash)}
+.fh-split .fh-both{background:var(--wash)} .fh-split>div:only-child{max-width:380px}
 .fh-foot{margin:10px 0 0;line-height:1.45} .fh-foot .lnk{padding:0 2px;font-size:12px}
 .fh-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px;margin-top:10px}
 .fh-f{border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column}
@@ -5574,6 +5574,7 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 .fh-dot{width:10px;height:10px;border-radius:3px}
 .fh-hot td{background:color-mix(in srgb,var(--tl-amber) 9%,transparent)} .fh-hot .ic{width:13px;height:13px;color:var(--tl-amber);vertical-align:-2px;margin-right:3px}
 .fh-how2{font-size:13px;color:var(--text2)} .fh-tt td:first-child{white-space:nowrap}
+.callout.fh-warn,.callout.fh-mixl{max-width:none} .fh-in .fh-warn{margin:12px 0 4px}
 .fh-warn .ic{flex:none;color:var(--tl-amber);width:17px;height:17px;margin-top:2px}
 .fh-old .fh-bar,.fh-old .fh-leg,.fh-old .fh-tt{opacity:.55}
 .fh-in0 .hint{margin:6px 0 0}
@@ -17410,6 +17411,8 @@ if(typeof OB_KINDS!=='undefined'){const s=OB_KINDS.find(z=>z[0]==='other'); if(s
          fee), a row per fund, and the one home of the Regular plan line, its tick and the Direct split (new SIPs, old units).
    V3-A  "Inside your share money" (fhInside): the funds' monthly lists merged with the shares held directly, by kind of business
          (nine plain groups) and the ten biggest companies with how each is held. Companies are letters, never names (clash 13).
+         The card lives in Our mix, under the share and safe split; Fund health keeps one line to it. Each company's share is of ALL the
+         family's share money (what is looked through plus what is left out), so a list for one small fund cannot raise a false alarm.
    Files (no network; dropped or picked like any statement, claimed only by their headings):
          a fee file (yearly costs, Direct and Regular, by scheme) → state.fundCost = {asOf, at, file, per:{holdingId:{d, r, cat}},
            kinds:{kind word:{d, n}}}; calls hdFileIn('fees', …) so V5's "Since your last file" sees cost changes;
@@ -17419,12 +17422,13 @@ if(typeof OB_KINDS!=='undefined'){const s=OB_KINDS.find(z=>z[0]==='other'); if(s
    Owner functions (every screen calls these): fhFee(h), fhCosts(), fhInside(), fhOverlap(a, b), fhFit(h), fhScore(o).
    A typed fee wins over the fee file; the typical fee for the kind is the last fallback and is marked "typical".
    Nothing here runs at load except wrapping functions and adding a few entries to existing tables. */
-const FH_IND=[['bank','Banks and lenders',/bank|financ|nbfc|lend|insur|capital market|broking|credit|asset manag/],['it','Software (IT)',/software|\bit\b|information tech|computer|internet|technology|it ?-/],
+const FH_IND=[['bank','Banks and lenders',/bank|financ|nbfc|lend|insur|capital market|broking|credit|asset manag/],['it','Software (IT)',/software|\bit\b|information tech|computer|internet|(?<!bio)technology|it ?-/],
   ['energy','Oil, gas and power',/oil|gas|petrol|power|energy|refiner|coal|utilit|electric(?!al equip)/],['fmcg','Everyday goods',/consumer|fmcg|food|beverage|personal product|household|tobacco|retail|textile|apparel|leisure|hotel/],
   ['auto','Cars and two-wheelers',/auto|vehicle|tyre|tire|\bcars?\b/],['build','Building and machinery',/construct|cement|capital good|engineer|machin|industrial|infrastruct|realty|real estate|electrical equip|aerospace|defen|transport|logistic|\bport/],
   ['health','Medicines and hospitals',/pharma|health|hospital|drug|medic|biotech|diagnos/],['tel','Phone companies',/telecom|communication|phone/],['other','Metals, chemicals, others',/./]];
 const FH_INDL=Object.fromEntries(FH_IND.map(x=>[x[0],x[1]]));
-const fhInd=s=>{const t=String(s||'').toLowerCase(); return t.trim()?(FH_IND.find(x=>x[2].test(t))||FH_IND.at(-1))[0]:''};
+/* medicines first: 'Pharmaceuticals & Biotechnology' must not read as technology */
+const fhInd=s=>{const t=String(s||'').toLowerCase(); if(!t.trim()) return ''; const H=FH_IND.find(x=>x[0]==='health'); return H[2].test(t)?'health':(FH_IND.find(x=>x[2].test(t))||FH_IND.at(-1))[0]};
 const FH_EQ=/^IN[E9][A-Z0-9]{4}01[A-Z0-9]{3}$/;
 const FH_ACT=/flexi|multi[- ]cap|large|mid|small|focused|value|contra|aggressive|balanced advantage|dynamic asset/i;
 const FH_OLD=61*864e5, FH_GONE=183*864e5; /* lists older than two months dim; older than six months are not used */
@@ -17438,19 +17442,21 @@ const fhPct=x=>trim(Math.round(x*100)/100);
 const fhP1=x=>{const v=Math.round(x*10)/10; return (v<0?'−':'')+Math.abs(v).toFixed(1)};
 const fhFN=h=>esc(mfName(h)||h.name||'Fund');
 const fhBase=h=>fhNm(mfName(h)||h.name);
+/* typical yearly cost of an index fund or ETF, Direct and Regular, when no fee file or typed fee says (FEE_TYP holds active funds) */
+const FH_TYP_IDX={direct:.2,regular:.6};
 const fhCost=()=>state&&state.fundCost&&typeof state.fundCost==='object'&&state.fundCost.per?state.fundCost:null;
 /* the kind of a fund, as a short word ('flexi-cap', 'index'), from the statement, the form or the fee file */
 function fhKind(h){const k=mfKind(h).sub; if(k) return fhKw(k); const C=fhCost(), x=C&&C.per[h.id]; if(x&&x.cat) return fhKw(x.cat); if(h.cls==='eqmf'&&typeof rtIsIndex==='function'&&rtIsIndex(h)) return 'index'; return ''}
 
 /* ---- owner: the yearly cost of one fund ---- */
 function fhFee(h){
-  const [p]=mfPlan(h), C=fhCost(), x=C&&C.per[h.id], kw=fhKind(h), K=C&&kw&&C.kinds&&C.kinds[kw], gap0=REG_GAP[h.cls]||.6, typ=(FEE_TYP[p==='regular'?'regular':'direct']||{})[h.cls]||1;
+  const [p]=mfPlan(h), C=fhCost(), x=C&&C.per[h.id], kw=fhKind(h), K=C&&kw&&C.kinds&&C.kinds[kw], gap0=REG_GAP[h.cls]||.6, idx=h.cls==='eqmf'&&/\bindex\b|\betf\b/.test(kw||''), typ=idx?FH_TYP_IDX[p==='regular'?'regular':'direct']:(FEE_TYP[p==='regular'?'regular':'direct']||{})[h.cls]||1;
   let ter, src, direct;
   const own=h.fundFee!=null&&h.fundFee!==''&&isFinite(h.fundFee);
   if(own){ter=+h.fundFee; src='you'; direct=x&&x.d!=null?Math.min(ter,x.d):p==='regular'?Math.max(0,ter-gap0):ter}
   else if(x&&(p==='regular'?x.r:x.d)!=null){ter=p==='regular'?x.r:x.d; src='file'; direct=x.d!=null?x.d:Math.max(0,ter-gap0)}
   else if(x&&x.d!=null&&!p){ter=x.d; src='file'; direct=x.d}
-  else{ter=typ; src='typical'; direct=p==='regular'?(FEE_TYP.direct[h.cls]||Math.max(0,ter-gap0)):ter}
+  else{ter=typ; src='typical'; direct=p==='regular'?(idx?FH_TYP_IDX.direct:FEE_TYP.direct[h.cls]||Math.max(0,ter-gap0)):ter}
   const gap=p==='regular'?Math.max(0,Math.round((ter-direct)*100)/100):0;
   let was=null; try{const a=(state.hdAlerts||[]).filter(a=>a.kind==='fees'&&a.k==='cost'&&a.h===h.id).sort((a,b)=>b.at-a.at)[0]; if(a&&Math.abs(a.now-ter)<1e-9) was={was:a.was,vs:a.vs}}catch(e){}
   return {ter,src,direct,gap,plan:p,kind:kw,kindAvg:K&&K.n>=3?K.d:null,kindN:K?K.n:0,asOf:C?C.asOf:null,was};
@@ -17460,11 +17466,14 @@ function fhFee(h){
 function fhGrow(v,sip,r,stop,M){const m=Math.pow(1+r/100,1/12)-1; let x=v; for(let i=1;i<=M;i++) x=x*(1+m)+(i<=stop?sip:0); return x}
 function fhCosts(){
   if(!state) return null; const F=fhFunds(); if(!F.length) return null;
-  const ad=adults().filter(m=>m&&m.birth), ry=m=>m.birth+(m.retire||60), endM=ad.length?ad.reduce((a,m)=>ry(m)>ry(a)?m:a,ad[0]):null, end=Math.max(YEAR+1,endM?ry(endM):YEAR+25);
+  const ad=adults().filter(m=>m&&m.birth), ry=m=>m.birth+(m.retire||60), last=ad.length?ad.reduce((a,m)=>ry(m)>ry(a)?m:a,ad[0]):null;
+  /* to the last retirement; when every adult has already retired, to the age the money should last till (Goals & retirement) for the youngest */
+  const life=+(state.levers&&state.levers.life)||90, young=ad.length?ad.reduce((a,m)=>m.birth>a.birth?m:a,ad[0]):null, retired=!!last&&ry(last)<=YEAR;
+  const endM=retired?null:last, end=retired?Math.max(YEAR+5,young.birth+life):Math.max(YEAR+1,last?ry(last):YEAR+25);
   const stop=h=>{const m=member(h.owner); return Math.max(0,((m&&!isDep(m)&&m.birth?ry(m):end)-YEAR)*12)};
   const goals=state.goals.filter(g=>g.today>0&&g.year>YEAR&&g.year<end).sort((a,b)=>a.year-b.year), yrs=[];
   for(const g of goals){const y=yrs.find(x=>x.year===g.year); if(y) y.names.push(g.name||'a goal'); else yrs.push({year:g.year,names:[g.name||'a goal']})}
-  yrs.push({year:end,names:['retirement'],end:true});
+  yrs.push({year:end,names:[retired?`${young.name&&!ckYou(young.name)?young.name+' is':'you are'} ${end-young.birth}`:'retirement'],end:true});
   const T=F.reduce((s,h)=>s+h.value,0), sip=F.reduce((s,h)=>s+(h.monthly||0),0), M=y=>(y-YEAR)*12;
   const rows=F.map(h=>{const f=fhFee(h), r=classRet(h), st=stop(h), take=y=>fhGrow(h.value,h.monthly||0,r+f.ter,st,M(y))-fhGrow(h.value,h.monthly||0,r,st,M(y));
     return {h,fee:f,r,stop:st,now:h.value*f.ter/100,by:Object.fromEntries(yrs.map(y=>[y.year,take(y.year)])),gross:fhGrow(h.value,h.monthly||0,r+f.ter,st,M(end))}});
@@ -17478,7 +17487,7 @@ function fhCosts(){
   const idx=rows.filter(x=>x.h.cls==='eqmf'&&x.fee.src!=='typical'&&(x.fee.kind==='index'||(typeof rtIsIndex==='function'&&rtIsIndex(x.h)))).map(x=>x.fee.ter);
   const C=fhCost(), srcN={you:0,file:0,typical:0}; for(const x of rows) srcN[x.fee.src]++;
   const act=C&&C.kinds?Object.entries(C.kinds).filter(([k,v])=>FH_ACT.test(k)&&v.n>=3).map(([,v])=>v.d):[];
-  return {rows,T,sip,ter:T?perYear/T*100:0,perYear,end,endWho:endM,years:yrs,total,gross,reg,idx:idx.length?Math.min(...idx):null,
+  return {rows,T,sip,ter:T?perYear/T*100:0,perYear,end,endWho:endM,retired,endAge:retired?end-young.birth:null,endYoung:retired?young:null,years:yrs,total,gross,reg,idx:idx.length?Math.min(...idx):null,
     typAct:act.length?act.reduce((s,v)=>s+v,0)/act.length:FEE_TYP.direct.eqmf,typActSrc:act.length?'file':'typical',src:srcN,file:C};
 }
 
@@ -17502,16 +17511,20 @@ function fhInside(){
   if(fundsOut.length) left.push({k:'funds',amt:fundsOut.reduce((s,h)=>s+h.value*eqOf(h),0),hs:fundsOut});
   if(typed.length) left.push({k:'typed',amt:typed.reduce((s,h)=>s+h.value,0),hs:typed});
   for(const k of ['nps','foreign','pms','aif']){const hs=state.holdings.filter(h=>h.value>0&&h.cls===k&&eqOf(h)>0); if(hs.length) left.push({k,amt:hs.reduce((s,h)=>s+h.value*eqOf(h),0),hs})}
-  const all=[...co.values()].sort((a,b)=>b.amt-a.amt), T=all.reduce((s,c)=>s+c.amt,0);
+  /* T: the share money Roots looked through; TT: all the family's share money (T plus what is left out). Each company's share is of TT,
+     so a list brought in for one small fund cannot make one company look big; what is left out is named on the card. */
+  const all=[...co.values()].sort((a,b)=>b.amt-a.amt), T=all.reduce((s,c)=>s+c.amt,0), TT=T+left.reduce((s,x)=>s+x.amt,0);
   const L=i=>{let s=''; i++; while(i>0){const m=(i-1)%26; s=String.fromCharCode(65+m)+s; i=Math.floor((i-1)/26)} return s};
-  all.forEach((c,i)=>{c.L=L(i); c.pct=T?c.amt/T*100:0; c.via.sort((a,b)=>b.amt-a.amt)});
+  all.forEach((c,i)=>{c.L=L(i); c.pct=TT?c.amt/TT*100:0; c.via.sort((a,b)=>b.amt-a.amt)});
   const kinds=FH_IND.map(([k,l])=>({k,label:l,amt:all.filter(c=>(c.ind||'other')===k).reduce((s,c)=>s+c.amt,0)})).filter(x=>x.amt>0).map(x=>({...x,pct:T?x.amt/T*100:0}));
   const top=all.slice(0,10), lim=assume('oneCo'), one=all[0]&&all[0].pct>lim?all[0]:null;
   const dates=listed.map(h=>dayMs(state.fundLists[h.id].asOf)).filter(isFinite);
-  return {on:listed.length>0&&T>0,T,kinds,top,topSum:top.reduce((s,c)=>s+c.amt,0),all,one,lim,listed,stale,old:stale.length>0,asOf:dates.length?Math.min(...dates):null,
+  return {on:listed.length>0&&T>0,T,TT,cover:TT?T/TT:0,kinds,top,topSum:top.reduce((s,c)=>s+c.amt,0),all,one,lim,listed,stale,old:stale.length>0,asOf:dates.length?Math.min(...dates):null,
     left,direct:{n:SH.length-typed.length,amt:SH.filter(h=>!typed.includes(h)).reduce((s,h)=>s+h.value,0),typed},missing:fundsOut};
 }
 
+let fhMixC={at:0,s:null,v:null}; /* mixNow() once per render, not once per fund */
+function fhMix(){const t=Date.now(); if(fhMixC.s!==state||t-fhMixC.at>400){let v=null; try{v=mixNow()}catch(e){} fhMixC={at:t,s:state,v}} return fhMixC.v}
 /* ---- owner: does a fund fit the goals it is kept for? st: 'fit' (20) | 'slow' (10) | 'risky' (0) ---- */
 function fhFit(h){
   const eq=eqOf(h), G=[]; let claimed=0;
@@ -17523,9 +17536,12 @@ function fhFit(h){
     if(gp.bk==='near'&&eq>.5&&!g.keepShares){st='risky'; out.push({t:`Too risky for ${esc(g.name||'a goal')} ${g.year}, ${y===1?'1 year':y+' years'} away`,g})}
     else if(gp.bk==='far'&&eq<.2){if(st==='fit') st='slow'; out.push({t:`Safe, but slow for ${esc(g.name||'a goal')} ${g.year}`,g})}
     else out.push({t:`${esc(g.name||'a goal')} ${g.year}${G.length===1&&!rest?'':` (${fmt(amt)})`}`,g,ok:true})}
-  if(rest||!G.length){if(eq<.2&&yrsR>=7){if(st==='fit') st='slow'; out.push({t:'Safe, but slow for retirement'})} else out.push({t:'retirement',ok:true})}
+  /* a safe fund kept for no goal is the safe part of the retirement mix: slow only when retirement money already holds more in safe
+     places than Our mix works out for it (by more than the band), so this check never argues with Our mix */
+  let slowRet=false;
+  if(rest||!G.length){if(eq<.2&&yrsR>=7){const M=fhMix(); if(M&&M.base>0&&M.now<M.right-assume('band')/100){slowRet=true; if(st==='fit') st='slow'; out.push({t:`Safe, but slow for retirement: your retirement money is ${Math.round(M.now*100)}% in shares, against about ${Math.round(M.right*100)}% in Our mix`})} else out.push({t:'the safe part of your retirement mix',ok:true})} else out.push({t:'retirement',ok:true})}
   const okT=out.filter(x=>x.ok).map(x=>x.t), bad=out.filter(x=>!x.ok).map(x=>x.t);
-  return {st,pts:st==='fit'?20:st==='slow'?10:0,goals:G.map(x=>x.g),txt:bad.length?bad.join('; '):`Fits ${listAnd(okT)}`,ret:rest||!G.length};
+  return {st,slowRet,pts:st==='fit'?20:st==='slow'?10:0,goals:G.map(x=>x.g),txt:bad.length?bad.join('; '):`Fits ${listAnd(okT)}`,ret:rest||!G.length};
 }
 
 /* ---- owner (L3-A): the score ---- */
@@ -17560,8 +17576,10 @@ function fhScore(o){
       else{const v=best.v; c.same={pts:v<20?20:v<=50?10:0,v,amt:h.value*v/100,y:best.y,t:`${Math.round(v)}% the same as ${fhFN(best.y)}`}}}
     else{const k=kindOf(h); if(!k) c.same={pts:null,t:'Needs the funds’ lists, or the kind of each fund'};
       else{const twin=bigger.find(y=>kindOf(y)===k&&FH_ACT.test(k)&&!/index/.test(k)); c.same=h===core?{pts:20,t:'Your core: the others are checked against it'}:twin?{pts:10,y:twin,t:`Same kind as ${fhFN(twin)}: likely much the same shares (judged from the kind)`}:{pts:20,t:'No other fund of its kind'}}}
+    /* the other plan of the same scheme is counted as one fund with this one: say so */
+    {const sib=F.find(y=>y!==h&&fhBase(y)===fhBase(h)); if(sib&&c.same.pts===20&&h!==core){const pl=mfPlan(sib)[0]; c.same.t=`Same scheme as your ${pl==='regular'?'Regular':pl==='direct'?'Direct':'other'} plan, counted as one fund; ${c.same.t.charAt(0).toLowerCase()+c.same.t.slice(1)}`}}
     /* 5. fits its goal */
-    const fit=fhFit(h); c.fit={pts:fit.pts,t:fit.txt,st:fit.st};
+    const fit=fhFit(h); c.fit={pts:fit.pts,t:fit.txt,st:fit.st,slowRet:fit.slowRet};
     const run=FH_CHECKS.filter(([k])=>c[k].pts!=null), k=run.length, got=run.reduce((s,[q])=>s+c[q].pts,0);
     return {h,w,fee,c,k,score:k?got/(20*k)*100:null};
   });
@@ -17576,14 +17594,14 @@ function fhScore(o){
   for(const f of funds){if(f.score==null) continue; const per=5/f.k*(f.w/Wn), h=f.h, nm=fhFN(h), who=esc(ownerName(h.owner));
     for(const [q] of FH_CHECKS){const x=f.c[q]; if(x.pts==null||x.pts>=20) continue; const pts=per*(20-x.pts);
       if(q==='plan'){const aft=fhScore({direct:new Set([h.id]),inner:true}); lost.push({q,h,pts,big:pts>=2.5,title:`A Regular plan · ${nm}, ${who}`,
-        text:`${fhPct(f.fee.gap)} percentage point a year of its fee goes to an agent: ${fmt(h.value*f.fee.gap/100)} a year on today’s ${fmt(h.value)}. New SIPs in the Direct plan of the same scheme keep the score at ${score} at first; it rises as the Regular part becomes smaller. The steps, the exit worksheet and the “We pay for advice we value” tick are in <a href="#fhCost" class="lnk fh-jump" data-act="fhJump" data-to="fhCost">What your fund costs take ↓</a>`,
+        text:`${fhPct(f.fee.gap)} percentage point a year of its fee goes to an agent: ${fmt(h.value*f.fee.gap/100)} a year on today’s ${fmt(h.value)}. ${h.monthly>0?`New SIPs in the Direct plan of the same scheme keep the score at ${score} at first; it rises as the Regular part becomes smaller.`:'It has no SIP going in, so this changes only if the old units move, and moving them can cost an exit load and tax first.'} The steps, the exit worksheet and the “We pay for advice we value” tick are in <a href="#fhCost" class="lnk fh-jump" data-act="fhJump" data-to="fhCost">What your fund costs take ↓</a>`,
         after:aft.score!=null?`${aft.score} when all of it is Direct`:''})}
       else if(q==='kind') lost.push({q,h,pts,big:pts>=2.5,title:`${nm} trails its kind`,text:`${trim(rt1(x.mine))}% a year since ${rtMon(Date.now()-x.yrs*RT_YR)} against ${trim(rt1(x.ys))}% for the average fund of its kind.${f.fee.plan==='regular'?` ${trim(f.fee.gap)} point of the gap is its Regular plan, counted once, above; the other ${trim(rt1(Math.abs(x.gap)))} is its own. Holdings shows the whole ${trim(rt1(Math.abs(x.gap-f.fee.gap)))}.`:''}${x.yrs<5?' Under 5 years is short to judge a fund: Roots looks again at each review.':''}`})
       else if(q==='same') lost.push({q,h,pts,big:pts>=2.5,title:`${nm} repeats ${x.y?fhFN(x.y):'another fund'}`,text:x.v!=null?`${Math.round(x.v)}% of its money (${fmt(x.amt)}) is the same companies as ${fhFN(x.y)}, in the amounts both funds hold. That part adds cost, not spread. <a href="#" class="lnk" data-ownnote="model-portfolios" data-book="lets-talk-mutual-funds">Learn: how many funds is enough</a>`:`Two funds of the same kind (${esc(fhKind(h))}) usually own much the same shares. Bring in the funds’ monthly lists to see how much. <a href="#" class="lnk" data-ownnote="model-portfolios" data-book="lets-talk-mutual-funds">Learn: how many funds is enough</a>`})
       else if(q==='cost') lost.push({q,h,pts,big:pts>=2.5,title:`${nm} costs more than its kind`,text:`Its Direct plan costs ${fhPct(f.fee.direct)}% a year; the average Direct plan of its kind costs ${fhPct(f.fee.kindAvg)}%. On ${fmt(h.value)}, the difference is about ${fmt(h.value*Math.max(0,f.fee.direct-f.fee.kindAvg)/100)} a year.`})
-      else if(q==='fit') lost.push({q,h,pts,big:pts>=2.5,title:`${nm}: ${x.st==='risky'?'too risky for its goal':'safe, but slow for its goal'}`,text:`${x.t}. ${x.st==='risky'?'Money needed within 3 years should not be in shares: they can fall 30% in a bad year.':'Money kept for 7 years or more can grow faster in an equity fund.'} <a href="#" class="lnk" data-tab="needs" data-sub="goals">Goals ›</a>`})}}
+      else if(q==='fit') lost.push({q,h,pts,big:pts>=2.5,title:`${nm}: ${x.st==='risky'?'too risky for its goal':x.slowRet?'safe, but slow for retirement':'safe, but slow for its goal'}`,text:`${x.t}. ${x.st==='risky'?'Money needed within 3 years should not be in shares: they can fall 30% in a bad year.':'Money kept for 7 years or more can grow faster in an equity fund.'} ${x.slowRet?'<a href="#" class="lnk" data-tab="data" data-sub="mix">Our mix ›</a>':'<a href="#" class="lnk" data-tab="needs" data-sub="goals">Goals ›</a>'}`})}}
   if(one){const via=one.via.slice().sort((a,b)=>!!b.d-!!a.d).map(v=>v.d?'directly':'in '+fhFN(state.holdings.find(h=>h.id===v.h)||{})), n=via.length;
-    lost.push({q:'one',pts:5,big:true,title:`One company is ${trim(Math.round(one.pct*10)/10)}% of your share money`,text:`Company ${one.L}, ${fmt(one.amt)}, held ${n===1?'one way':n===2?'two ways':n===3?'three ways':n+' ways'}: ${listAnd(via)}. The rule of thumb is no single company above ${ins.lim}% (${fmt(ins.T*ins.lim/100)}). <a href="#fhInside" class="lnk" data-act="fhJump" data-to="fhInside">Inside your funds ↓</a>`})}
+    lost.push({q:'one',pts:5,big:true,title:`One company is ${trim(Math.round(one.pct*10)/10)}% of your share money`,text:`Company ${one.L}, ${fmt(one.amt)}, held ${n===1?'one way':n===2?'two ways':n===3?'three ways':n+' ways'}: ${listAnd(via)}. The rule of thumb is no single company above ${ins.lim}% (${fmt(ins.TT*ins.lim/100)}). <a href="#" class="lnk" data-act="fhGo" data-to="fhInside">Inside your funds ›</a> · <a href="#" class="lnk" data-ownnote="aow-diversify" data-book="algebra-of-wealth">Learn: one company, many ways in</a>`})}
   if(many) lost.push({q:'many',pts:5,big:true,title:`${F.length} funds is more than the book’s 10`,text:'More funds rarely add safety; they add work. Keep the ones you understand and stop new money into the rest.'});
   lost.sort((a,b)=>b.big-a.big||b.pts-a.pts);
   res.lost=lost; res.n=lost.length;
@@ -17610,7 +17628,7 @@ function fhScoreCard(S){
     if(!F.some(f=>f.c.kind.pts!=null)) need.push(['Yardsticks for each kind of fund','What the average fund of each kind earned, from a rules file in Settings › India rules, and when you started each fund.']);
     if(!F.some(f=>f.c.same.pts!=null)) need.push(['The funds’ monthly lists, or the kind of each fund','Each fund house publishes the list of shares in each fund once a month.']);
     return `<div class="card fh-score fh-nos" id="fhScore"><div class="fh-hd"><h2>How healthy are your funds?</h2><span class="fh-chip fh-na">${S.ran} of 5 checks</span></div>
-      <p class="sub">Roots scores your ${n===1?'fund':n+' funds'} out of 100, five checks each, and shows where every point went. ${S.ran?`Only ${S.ran} of the 5 checks can run on what Roots has, too few for a fair number.`:'None of the 5 checks can run on what Roots has yet.'} What it needs:</p>
+      <p class="sub">${n===1?'Roots scores your fund out of 100 with five checks':`Roots scores your ${n} funds out of 100, with five checks on each fund,`} and shows where every point went. ${S.ran?`Only ${S.ran} of the 5 checks can run on what Roots has, too few for a fair number.`:'None of the 5 checks can run on what Roots has yet.'} What it needs:</p>
       <ol class="fh-need">${need.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('')}</ol>
       <p class="fh-acts"><button class="btn" data-act="fhPick">${ic('upload')}Bring in a file</button><button class="btn" data-tab="data" data-sub="assets">${ic('holdings')}Open Holdings</button></p></div>`}
   const L=S.lost, big=L.filter(x=>x.big).length, sm=L.length-big, then=fhThen(S);
@@ -17618,17 +17636,22 @@ function fhScoreCard(S){
   const lostT=L.reduce((s,x)=>s+x.pts,0);
   return `<div class="card fh-score" id="fhScore"><div class="fh-hd"><h2>How healthy are your funds?</h2>${L.length?`<span class="fh-chip fh-amb">${ic('alert')}${L.length} to look at</span>`:`<span class="fh-chip fh-ok">${ic('okc')}All fine</span>`}</div>
     <div class="fh-top"><div class="fh-big"><b>${S.score}</b><span>out of 100</span></div><div class="fh-tx"><b class="fh-word">${S.word}</b>
-      <p>Your ${n===1?'fund':n+' funds'}, ${fmt(S.T)}, each checked ${S.ran===5?'five ways':`${S.ran} ways (from ${S.ran} of 5 checks)`} against funds of its own kind and the goal it is kept for, weighted by the money in each. Then one check across all your share money.${L.length?` ${big?`${big===1?'One point':big===1?'':numW(big)+' points'} below ${big===1?'is':'are'} bigger (▲)`:''}${big&&sm?', ':''}${sm?`${big?numW(sm).toLowerCase():numW(sm)} smaller (◐)`:''}.`:''}</p>
+      <p>${n===1?`Your fund, ${fmt(S.T)}, checked ${S.ran===5?'five ways':`${S.ran} ways (from ${S.ran} of 5 checks)`} against funds of its own kind and the goal it is kept for.`:`Your ${n} funds, ${fmt(S.T)}, each checked ${S.ran===5?'five ways':`${S.ran} ways (from ${S.ran} of 5 checks)`} against funds of its own kind and the goal it is kept for, weighted by the money in each.`} Then one check across all your share money.${L.length?` ${fhWhere(big,sm)}`:''}</p>
       ${then?`<p class="hint fh-then">${then}</p>`:''}</div></div>
     ${fhFirst()}
     ${L.length?`<div class="fh-lost">${L.map(line).join('')}<div class="fh-ltot"><span>Points lost</span><b>−${fhP1(lostT)}</b><span>${fhP1(S.raw)}, shown as ${S.score}</span></div></div>`:''}</div>`;
 }
+/* "Below is where the points went: one bigger point (▲) and two smaller ones (◐)." */
+function fhWhere(big,sm){const w=n=>numW(n).toLowerCase(), b=big?`${w(big)} bigger point${big===1?'':'s'} (▲)`:'', m=sm?`${w(sm)} smaller ${big?(sm===1?'one':'ones'):sm===1?'point':'points'} (◐)`:'';
+  return `Below is where the points went: ${listAnd([b,m].filter(Boolean))}.`}
 const numW=n=>['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'][n]||String(n);
 function fhThen(S){const R=(state.reviews||[]).filter(r=>r&&r.snap&&r.snap.fund&&r.snap.fund.score!=null).sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0]; if(!R) return '';
   const d=R.snap.fund.score-S.score; return `At your review of ${dateTxt(dayMs(R.at))}: ${R.snap.fund.score}${d?` · ${Math.abs(d)} ${d>0?'higher':'lower'} than today`:' · the same as today'}`}
 function fhCostCard(V){
-  const C=V.file, who=V.endWho?(ckYou(V.endWho.name)?'you retire':`${esc(V.endWho.name)} retires`):'';
-  const src=V.src.file&&!V.src.typical?`fees from the fee file of ${dateTxt(dayMs(C.asOf))}`:V.src.typical===V.rows.length&&!V.src.you?'typical fees for each kind: bring in the fee file for each fund’s own':`fees from ${[V.src.file?'the fee file':'',V.src.you?'what you typed':'',V.src.typical?`typical for the kind (${V.src.typical})`:''].filter(Boolean).join(', ')}`;
+  const C=V.file, who=V.retired?'':V.endWho?(ckYou(V.endWho.name)?'you retire':`${esc(V.endWho.name)} retires`):'';
+  const yu=V.endYoung, endTxt=V.retired?`, the year ${yu&&!ckYou(yu.name)?esc(yu.name)+' turns':'you turn'} ${V.endAge}, if the money stayed invested`:who?`, when ${who}`:'';
+  const nF=n=>n===1?'1 fund':n+' funds';
+  const src=V.src.file&&!V.src.typical&&!V.src.you?`fees from the fee file of ${dateTxt(dayMs(C.asOf))}`:V.src.typical===V.rows.length?'typical fees for index and active funds: bring in the fee file for each fund’s own':`fees: ${[V.src.file?`the fee file for ${nF(V.src.file)}`:'',V.src.you?`typed by you for ${nF(V.src.you)}`:'',V.src.typical?`typical for the kind of fund for ${nF(V.src.typical)}`:''].filter(Boolean).join(', ')}`;
   const ratio=V.total>0?V.gross/V.total:0, rr=ratio>=2?`about 1 rupee in every ${Math.round(ratio)} your funds would otherwise grow to`:'';
   const tile=y=>`<div class="fh-yr${y.end?' fh-yend':''}"><b>${fmt(y.amt)}</b><span>by ${y.year} · ${esc(listAnd(y.names.map(x=>String(x).toLowerCase()===x?x:x)))}</span></div>`;
   const srcTag=f=>f.src==='typical'?' <span class="own-tag">typical</span>':f.src==='you'?' <span class="own-tag">typed</span>':'';
@@ -17638,19 +17661,28 @@ function fhCostCard(V){
   let reg='';
   if(regs.length){const sR=regs.reduce((s,x)=>s+x.h.value,0), shR=V.rows.filter(x=>regs.some(r=>r.h===x.h)).reduce((s,x)=>s+x.share,0), N=regs.reduce((s,x)=>s+x.newSips,0), O=regs.reduce((s,x)=>s+x.oldUnits,0), Y=regs.reduce((s,x)=>s+x.year,0), S=regs.reduce((s,x)=>s+x.sip,0);
     reg=`<div class="fh-reg"><p><b>${regs.length===1?'The Regular plan':'The Regular plans'} ${shR>=.34?(regs.length===1?'takes most':'take most'):'cost extra'}.</b> ${regs.length===1?fhFN(R.h):listAnd(regs.map(x=>fhFN(x.h)))} ${regs.length===1?'holds':'hold'} ${Math.round(sR/V.T*100)}% of your fund money but ${regs.length===1?'takes':'take'} ${Math.round(shR*100)}% of the cost, because ${regs.length===1?'it pays':'they pay'} an agent inside the fee. The Direct plan of the same scheme costs ${regs.length===1?fhPct(R.gap)+' percentage point':'less'} a year${regs.length===1?' less':''}:</p>
-      <div class="fh-split"><div><span>New SIPs${S?` (${fmt(S)} a month)`:''} in the Direct plan</span><b>about ${fmt(N)}</b><small>by ${V.end}</small></div><div><span>Moving the old ${fmt(sR)} as well: ${fmt(Y)} a year now</span><b>about ${fmt(O)}</b><small>by ${V.end}, before exit load and tax</small></div><div class="fh-both"><span>Both</span><b>about ${fmt(N+O)}</b><small>by ${V.end}</small></div></div>
-      <p class="hint">Moving old units means cashing them in: an exit load and capital-gains tax come off first (tax as of ${typeof rlFY==='function'?rlFY():'FY 2026-27'} · to check with a CA). ${adv?'You have ticked that you pay for advice you value: the score does not count the Regular plan against you for a year.':'Fine if the agent or bank reviews your funds with you.'}</p>
-      <p class="fh-acts"><button class="btn sm" data-act="fhExit">${ic('list')}Open the exit worksheet</button>${tick}</p></div>`}
+      <div class="fh-split">${S>0?`<div><span>New SIPs (${fmt(S)} a month) in the Direct plan</span><b>about ${fmt(N)}</b><small>by ${V.end}</small></div>`:''}<div><span>Moving the old ${fmt(sR)}${S>0?' as well':''}: ${fmt(Y)} a year now</span><b>about ${fmt(O)}</b><small>by ${V.end}, before exit load and tax</small></div>${S>0?`<div class="fh-both"><span>Both</span><b>about ${fmt(N+O)}</b><small>by ${V.end}</small></div>`:''}</div>
+      ${S>0?'':`<p class="hint">${regs.length===1?'This fund has':'These funds have'} no SIP going in, so only the old units are left to move.</p>`}
+      <p class="hint">Moving old units means cashing them in: an exit load and capital-gains tax come off first. ${fhTaxLine()} ${adv?'You have ticked that you pay for advice you value: the score does not count the Regular plan against you for a year.':'Fine if the agent or bank reviews your funds with you.'}</p>
+      <p class="fh-acts"><button class="btn sm" data-act="fhExit" data-h="${esc(R.h.id)}">${ic('list')}Open the exit worksheet</button>${tick}</p></div>`}
   const yard=`${V.idx!=null?`your index fund costs ${fhPct(V.idx)}%; `:''}a typical Direct plan of an active fund costs about ${fhPct(V.typAct)}%${V.typActSrc==='file'?' (from the fee file)':''}`;
   return `<div class="card fh-cost" id="fhCost"><div class="fh-hd"><h2>What your fund costs take</h2><span class="hint">${src}</span></div>
-    <div class="fh-take"><b>${fmt(V.total)}</b><span>by ${V.end}${who?`, when ${who}`:''}${rr?': '+rr:''}</span></div>
+    <div class="fh-take"><b>${fmt(V.total)}</b><span>by ${V.end}${endTxt}${rr?': '+rr:''}</span></div>
     <p class="fh-today">Today: <b>${fhPct(V.ter)}% a year</b>, ${fmt(V.perYear)} on ${fmt(V.T)}.${V.idx!=null||V.typActSrc==='file'?` For comparison, ${yard}.`:''}</p>
     <div class="fh-yrs">${V.years.map(tile).join('')}</div>
     <div class="fh-tw"><table class="own-t fh-ct"><thead><tr><th>Fund</th><th class="r">Worth · SIP</th><th class="r">Yearly cost</th><th class="r">A year now</th><th class="r">Takes by ${V.end}</th><th>Share of the ${fmt(V.total)}</th></tr></thead>
       <tbody>${V.rows.map(row).join('')}</tbody><tfoot><tr><td>All funds</td><td class="r" data-l="Worth · SIP">${fmt(V.T)}${V.sip?' · '+fmt(V.sip):''}</td><td class="r" data-l="Yearly cost">${fhPct(V.ter)}%</td><td class="r" data-l="A year now">${fmt(V.perYear)}</td><td class="r" data-l="Takes by ${V.end}">${fmt(V.total)}</td><td></td></tr></tfoot></table></div>
     ${reg}
-    <p class="hint fh-foot">Worked out at Roots’ ${trim(classRet(V.rows[0].h))}% a year after costs for equity funds (the growth set in Goals & retirement), against the same plus the fee with no cost, month by month; SIPs as today, without the yearly step-up, each stopping when its owner retires. PF and NPS charge much less and are left out. Fees change: <a href="#" class="lnk" data-act="fhPick">bring in a newer fee file</a>.</p></div>`;
+    <p class="hint fh-foot">Worked out at Roots’ growth after costs, ${fhRetTxt(V)} (as set in Goals & retirement), against the same plus the fee with no cost, month by month${V.sip>0?'; SIPs as today, without the yearly step-up, each stopping when its owner retires':''}.${V.retired?' Money you take out along the way is not counted, so this is the most the costs could take.':''} PF and NPS charge much less and are left out. Fees change: <a href="#" class="lnk" data-act="fhPick">bring in a newer fee file</a>.</p></div>`;
 }
+/* the growth Roots uses for each kind of fund the family holds: "equity funds 10% and debt funds 7% a year" */
+function fhRetTxt(V){const nm={eqmf:'equity funds',hybmf:'hybrid funds',debtmf:'debt funds'}, by=new Map();
+  for(const x of V.rows){const k=nm[x.h.cls]||'other funds', r=trim(classRet(x.h)); const a=by.get(k)||new Set(); a.add(r); by.set(k,a)}
+  const t=[...by].map(([k,a])=>`${k} ${[...a].map(r=>r+'%').join(' or ')}`); return listAnd(t)+' a year'}
+/* the tax line on moving old units, from the rules table: its FY is the one the table was checked for, not today's */
+function fhTaxLine(){let fy='FY 2026-27'; try{const d=RULES.filter(x=>x.group==='gains'&&x.checked).map(x=>dayMs(x.checked)).filter(isFinite); if(d.length&&typeof rlFY==='function') fy=rlFY(Math.max(...d))}catch(e){}
+  let r=null,l=null,st=null; try{r=rule('ltcg.rate'); l=rule('ltcg.limit'); st=rule('stcg.rate')}catch(e){}
+  return `${r!=null&&l!=null?`Share funds held over a year: ${trim(r)}% on gains above ${fmt(l)} a year for each person${st!=null?`; a year or less: ${trim(st)}%`:''}. `:''}As of ${fy} · to check with a CA.`}
 function fhEachCard(S){
   const mk=x=>x.pts==null?'<span class="fh-cm fh-cna" aria-label="Not checked">–</span>':x.pts===20?`<span class="fh-cm fh-cok" aria-label="Fine">${ic('check')}</span>`:x.pts===10?'<span class="fh-cm fh-csm" aria-label="Smaller point">◐</span>':`<span class="fh-cm fh-cbig" aria-label="Bigger point">${ic('alert')}</span>`;
   const card=f=>{const h=f.h, d=S.direct&&S.direct[h.id];
@@ -17674,25 +17706,33 @@ function fhInsideCard(I){
   const pick=`<button class="btn sm" data-act="fhPick">${ic('upload')}Bring in ${I&&I.on?'newer lists':'the lists'}</button>`;
   const leftTxt=x=>x.k==='funds'?`${fmt(x.amt)} in ${x.hs.length===1?fhFN(x.hs[0]):x.hs.length+' funds'} with no list yet`:x.k==='typed'?`${fmt(x.amt)} in shares typed as ${x.hs.length===1?'one line':x.hs.length+' lines'} (add each company to check)`:x.k==='nps'?`NPS’s ${fmt(x.amt)} in shares (its list is not in your statement)`:`${fmt(x.amt)} in ${esc(CLASSES[x.k]?CLASSES[x.k].label.toLowerCase():x.k)}`;
   if(!I||!I.on) return `<div class="card fh-in fh-in0" id="fhInside"><div class="fh-hd"><h2>Inside your funds</h2>${pick}</div><p class="sub">Which companies you really own: each fund publishes the list of shares it holds once a month. Bring in the lists for your funds and Roots adds them to the shares you hold directly, so one company held three ways shows as one figure. Companies are shown as letters, never by name.</p>${I&&I.left.length?`<p class="hint">Not looked through yet: ${listAnd(I.left.map(leftTxt))}.</p>`:''}</div>`;
-  const old=I.old, sh=I.direct.n?` · your shares${I.direct.typed.length?'':''} as in Holdings`:'';
+  const old=I.old, sh=I.direct.n?' · your shares as in Holdings':'', part=I.cover<.995, pc=x=>trim(Math.round(x*10)/10);
   const bar=`<div class="fh-bar" role="img" aria-label="${esc(I.kinds.map(k=>k.label+' '+Math.round(k.pct)+'%').join(', '))}">${I.kinds.map((k,i)=>`<i style="width:${k.pct}%;background:${fhCol(i)}" title="${esc(k.label)}"></i>`).join('')}</div>`;
-  const leg=`<div class="fh-leg">${I.kinds.map((k,i)=>`<div><span class="fh-dot" style="background:${fhCol(i)}"></span><span>${esc(k.label)}</span><b>${fmt(k.amt)} · ${trim(Math.round(k.pct*10)/10)}%</b></div>`).join('')}</div>`;
-  const big=I.kinds.slice().sort((a,b)=>b.amt-a.amt)[0];
+  const leg=`<div class="fh-leg">${I.kinds.map((k,i)=>`<div><span class="fh-dot" style="background:${fhCol(i)}"></span><span>${esc(k.label)}</span><b>${fmt(k.amt)} · ${pc(k.pct)}%</b></div>`).join('')}</div>`;
+  const big=I.kinds.slice().sort((a,b)=>b.amt-a.amt)[0], of=part?'the part Roots looked through':'your share money';
   const how=c=>c.via.slice().sort((a,b)=>!!b.d-!!a.d).map(v=>v.d?`directly ${fmt(v.amt)}`:`${fhFN(state.holdings.find(h=>h.id===v.h)||{})} ${fmt(v.amt)}`).join(' · ');
-  const row=c=>`<tr${I.one===c?' class="fh-hot"':''}><td><b>Company ${c.L}</b></td><td data-l="Business">${esc(FH_INDL[c.ind]||'Not known')}</td><td class="r" data-l="Yours in all">${fmt(c.amt)}</td><td class="r" data-l="Share">${I.one===c?ic('alert'):''}${trim(Math.round(c.pct*10)/10)}%</td><td class="fh-how2" data-l="How you hold it">${c.via.length===1&&!c.via[0].d?fhFN(state.holdings.find(h=>h.id===c.via[0].h)||{}):how(c)}</td></tr>`;
-  const warn=I.one?`<p class="callout fh-warn">${ic('alert')}<span><b>One company is ${trim(Math.round(I.one.pct*10)/10)}% of your share money.</b> Company ${I.one.L} (${esc((FH_INDL[I.one.ind]||'kind not known').toLowerCase())}): ${how(I.one)}, ${fmt(I.one.amt)} in all. A common rule of thumb is no single company above ${I.lim}% (${fmt(I.T*I.lim/100)}). <a href="#" class="lnk" data-ownnote="kinds-of-risk" data-book="lets-talk-mutual-funds">What this means</a></span></p>`:'';
-  return `<div class="card fh-in${old?' fh-old':''}" id="fhInside">${warn}<div class="fh-hd"><h2>Inside your share money · ${fmt(I.T)}</h2><span class="hint">funds’ lists of ${dateTxt(I.asOf)}${sh}${old?' · <b>these lists are old</b>':''}</span></div>
-    <p class="sub">By kind of business, adding what your funds hold to what you hold directly.</p>${bar}${leg}
-    ${big?`<p class="hint">${esc(big.label)} ${big.pct>=30?'are about '+(big.pct>=45?'half':'a third')+' of':big.pct>=20?'are about a quarter of':'are the biggest part of'} your share money.</p>`:''}
-    <div class="fh-hd fh-h3"><h3>Your ${Math.min(10,I.all.length)} biggest companies</h3><span class="hint">${fmt(I.topSum)}, ${trim(Math.round(I.topSum/I.T*1000)/10)}% of your share money</span></div>
+  const row=c=>`<tr${I.one===c?' class="fh-hot"':''}><td><b>Company ${c.L}</b></td><td data-l="Business">${esc(FH_INDL[c.ind]||'Not known')}</td><td class="r" data-l="Yours in all">${fmt(c.amt)}</td><td class="r" data-l="Share">${I.one===c?ic('alert'):''}${pc(c.pct)}%</td><td class="fh-how2" data-l="How you hold it">${c.via.length===1&&!c.via[0].d?fhFN(state.holdings.find(h=>h.id===c.via[0].h)||{}):how(c)}</td></tr>`;
+  const warn=I.one?`<p class="callout fh-warn">${ic('alert')}<span><b>One company is ${pc(I.one.pct)}% of your share money.</b> Company ${I.one.L} (${esc((FH_INDL[I.one.ind]||'kind not known').toLowerCase())}): ${how(I.one)}, ${fmt(I.one.amt)} in all. A common rule of thumb is no single company above ${I.lim}% (${fmt(I.TT*I.lim/100)}). <a href="#" class="lnk" data-ownnote="aow-diversify" data-book="algebra-of-wealth">Learn: one company, many ways in</a></span></p>`:'';
+  const topPc=I.TT?I.topSum/I.TT*100:0;
+  return `<div class="card fh-in${old?' fh-old':''}" id="fhInside"><div class="fh-hd"><h2>Inside your share money · ${fmt(I.TT)}</h2><span class="hint">funds’ lists of ${dateTxt(I.asOf)}${sh}${old?' · <b>these lists are old</b>':''}</span></div>
+    <p class="sub">By kind of business, adding what your funds hold to what you hold directly.${part?` Roots could look through <b>${fmt(I.T)}</b> of it (${Math.round(I.cover*100)}%); the rest is named at the end of this card.`:''}</p>${bar}${leg}
+    ${big?`<p class="hint">${esc(big.label)} ${big.pct>=30?'are about '+(big.pct>=45?'half':'a third')+' of':big.pct>=20?'are about a quarter of':'are the biggest part of'} ${of}.</p>`:''}
+    ${warn}
+    <div class="fh-hd fh-h3"><h3>Your ${Math.min(10,I.all.length)} biggest companies</h3><span class="hint">${fmt(I.topSum)}, ${pc(topPc)}% of your share money</span></div>
     <div class="fh-tw"><table class="own-t fh-tt"><thead><tr><th>Company</th><th>Business</th><th class="r">Yours in all</th><th class="r">Share</th><th>How you hold it</th></tr></thead><tbody>${I.top.map(row).join('')}</tbody>
-      <tfoot><tr><td>Top ${I.top.length}</td><td></td><td class="r" data-l="Yours in all">${fmt(I.topSum)}</td><td class="r" data-l="Share">${trim(Math.round(I.topSum/I.T*1000)/10)}%</td><td>${I.all.length>I.top.length?`The other ${fmt(I.T-I.topSum)} is spread over ${I.all.length-I.top.length} smaller holdings`:''}</td></tr></tfoot></table></div>
-    <p class="hint fh-foot">From each fund’s own monthly list; funds publish one about 10 days after each month ends, so a list is up to 6 weeks old. ${old?'Lists older than two months are dimmed; after six months they are not used. ':''}${I.left.length?`Left out: ${listAnd(I.left.map(leftTxt))}. `:''}Companies are shown as letters, A the biggest; Roots says nothing about any company’s prospects. ${pick}</p></div>`;
+      <tfoot><tr><td>Top ${I.top.length}</td><td></td><td class="r" data-l="Yours in all">${fmt(I.topSum)}</td><td class="r" data-l="Share">${pc(topPc)}%</td><td>${I.all.length>I.top.length?`The other ${fmt(I.T-I.topSum)} Roots looked through is spread over ${I.all.length-I.top.length} smaller holdings`:''}</td></tr></tfoot></table></div>
+    <p class="hint fh-foot">Each share is of all your share money, ${fmt(I.TT)}. From each fund’s own monthly list; funds publish one about 10 days after each month ends, so a list is up to 6 weeks old. ${old?'Lists older than two months are dimmed; after six months they are not used. ':''}${I.left.length?`Left out: ${listAnd(I.left.map(leftTxt))}. `:''}Companies are shown as letters, A the biggest; Roots says nothing about any company’s prospects. ${pick}</p></div>`;
+}
+/* Fund health keeps one line to the card, which lives in Our mix under the share and safe split (V3-A) */
+function fhInsideLine(I){
+  if(!I||!I.on) return `<p class="callout fh-mixl" id="fhInsideLn">${ic('pie')}<span>Which companies you really own: bring in your funds’ monthly lists and Our mix adds them to the shares you hold directly. <a href="#" class="lnk" data-act="fhGo" data-to="fhInside">Inside your funds ›</a></span></p>`;
+  const big=I.kinds.slice().sort((a,b)=>b.amt-a.amt)[0];
+  return `<p class="callout fh-mixl" id="fhInsideLn">${ic('pie')}<span>Inside your share money: ${I.one?`<b>Company ${I.one.L} is ${trim(Math.round(I.one.pct*10)/10)}%</b>, above the ${I.lim}% rule of thumb`:`no company is over ${I.lim}%`}${big?`; ${esc(big.label.toLowerCase())} are the biggest kind of business`:''}. <a href="#" class="lnk" data-act="fhGo" data-to="fhInside">Inside your funds ›</a></span></p>`;
 }
 /* today's rows (funds per kind, IDCW, credit risk, figures' age, the level), outside the score; the Regular plan row lives in the cost card */
 function fhOther(){
   const r=fundCard(); if(!r) return ''; const a=r.indexOf('<div class="mf-rows">'), b=r.indexOf('</div>\n    <p class="hint mf-foot">'); if(a<0||b<0) return r;
-  const rows=r.slice(a+21,b).split('<div class="mf-row mf-').filter(Boolean).filter(x=>!x.includes('data-mf="advice"')).map(x=>'<div class="mf-row mf-'+x);
+  const rows=r.slice(a+21,b).split('<div class="mf-row mf-').filter(Boolean).filter(x=>!x.includes('data-mf="advice"')).map(x=>('<div class="mf-row mf-'+x).replace(/the tax waits until you sell\b/g,'the tax waits until you take it out').replace(/\buntil you sell\b/g,'until you take it out'));
   return `<div class="card mf-card fh-oth"><div class="mf-hd"><div><h2>Other checks</h2><p class="sub">As before, not in the score: how many funds and of what kind, IDCW, credit risk, how old the figures are and the book’s five levels.</p></div></div><div class="mf-rows">${rows.join('')}</div>
     <p class="hint mf-foot">Rules of thumb from “Let’s Talk Mutual Funds”, not advice made for your family.</p></div>`;
 }
@@ -17717,14 +17757,16 @@ function fhAskCard(){
 }
 function fhPage(){
   const S=fhScore(), V=fhCosts(), I=fhInside();
-  return fhAskCard()+fhScoreCard(S)+fhCostCard(V)+(S.ok?fhEachCard(S):'')+fhInsideCard(I)+fhOther()+fhFilesCard();
+  return fhAskCard()+fhScoreCard(S)+fhCostCard(V)+(S.ok?fhEachCard(S):'')+fhInsideLine(I)+fhOther()+fhFilesCard();
 }
 let fhIc=false;
 {const o=shFunds; shFunds=function(){
   if(!fhIc){fhIc=true; for(const [t,i] of [['How healthy are your funds?','gauge'],['What your fund costs take','coins'],['Each fund','list'],['Inside your','pie'],['Other checks','shieldcheck'],['Files these checks read','file'],['Which of your funds is this list for?','file']]) if(!TITLE_IC.some(x=>x[0]===t)) TITLE_IC.unshift([t,i])}
   try{if(state&&fhFunds().length) return fhPage()}catch(e){console.error(e)} return o.apply(this,arguments)}}
-/* Our mix: one line to the companies inside the funds */
-{const o=shMix; shMix=function(){const r=o.apply(this,arguments); try{const I=fhInside(); if(I&&I.on) return r+`<p class="callout fh-mixl">${ic('pie')}<span>Inside your share money: ${I.one?`<b>Company ${I.one.L} is ${trim(Math.round(I.one.pct*10)/10)}%</b>, above the ${I.lim}% rule of thumb`:`no company is over ${I.lim}%`}; ${esc((I.kinds.slice().sort((a,b)=>b.amt-a.amt)[0]||{label:''}).label.toLowerCase())} are the biggest kind of business. <a href="#" class="lnk" data-act="fhGo" data-to="fhInside">Inside your funds ›</a></span></p>`}catch(e){console.error(e)} return r}}
+/* Our mix: the "Inside your share money" card, under the share and safe split the family already reads (V3-A) */
+{const o=shMix; shMix=function(){const r=o.apply(this,arguments); try{if(state&&(fhFunds().length||Object.keys(state.fundLists||{}).length)){
+  const c=fhInsideCard(fhInside()), t=document.createElement('template'); t.innerHTML=r; const kids=[...t.content.children], first=kids.find(x=>x.classList.contains('card'));
+  if(first){first.insertAdjacentHTML('afterend',c); return t.innerHTML} const ft=kids.filter(x=>x.matches('p.hint')).pop(); if(ft){ft.insertAdjacentHTML('beforebegin',c); return t.innerHTML} return r+c}}catch(e){console.error(e)} return r}}
 
 /* ---- reading the files ---- */
 const fhNum=v=>{if(typeof v==='number') return v; const n=parseFloat(String(v??'').replace(/[,%\s₹]/g,'')); return isFinite(n)?n:NaN};
@@ -17798,10 +17840,12 @@ function fhListApply(lists,file,force){
   for(const x of lists){let hs=force?[force]:fhMatch(x.name); if(hs&&!Array.isArray(hs)) hs=[hs]; for(const h of hs||[]){back[h.id]=L[h.id]?JSON.stringify(L[h.id]):null; L[h.id]={asOf:isoOf(x.date||Date.now()),at:Date.now(),file:String(file||'').slice(0,80),eq:Math.round(x.eq*100)/100,rows:x.rows.slice(0,400)}; put.push(h)}}
   return {put,back};
 }
+/* Our mix, scrolled to the Inside card */
+function fhToMix(id){tab='data'; sub.data='mix'; editing=null; render(); const el=document.getElementById(id||'fhInside'); if(el){el.scrollIntoView({block:'start'}); window.scrollBy(0,-70)} else window.scrollTo(0,0)}
 function fhListDone(R,lists,file){
-  save(); tab='data'; sub.data='funds'; editing=null; render();
+  save(); fhToMix('fhInside');
   const n=R.put.length, skip=lists.length-n;
-  toast(`${n===1?'1 fund’s list':n+' funds’ lists'} read${skip>0?` (${skip} other fund${skip===1?'':'s'} in the file ${skip===1?'is':'are'} not yours, left out)`:''}. Inside your funds is up to date.`,()=>{for(const [id,v] of Object.entries(R.back)){if(v) state.fundLists[id]=JSON.parse(v); else delete state.fundLists[id]} save(); render()},9000);
+  toast(`${n===1?'1 fund’s list':n+' funds’ lists'} read${skip>0?` (${skip} other fund${skip===1?'':'s'} in the file ${skip===1?'is':'are'} not yours, left out)`:''}. Our mix › Inside your share money is up to date.`,()=>{for(const [id,v] of Object.entries(R.back)){if(v) state.fundLists[id]=JSON.parse(v); else delete state.fundLists[id]} save(); render()},9000);
 }
 async function fhTake(file){
   if(!file||!(file.size>0)||file.size>20e6||!/\.(csv|xlsx|txt|tsv)$/i.test(file.name||'')) return false;
@@ -17825,9 +17869,10 @@ document.addEventListener('change',e=>{const el=e.target; if(!el||el.id!=='fhFil
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act^="fh"]'); if(!t||!state||locked) return; const a=t.dataset.act; e.preventDefault();
   if(a==='fhPick'){let i=document.getElementById('fhFile'); if(!i){document.body.insertAdjacentHTML('beforeend','<input type="file" id="fhFile" multiple accept=".csv,.xlsx,.txt,.tsv" hidden>'); i=document.getElementById('fhFile')} i.click(); return}
   if(a==='fhJump'){const el=document.getElementById(t.dataset.to); if(el){el.scrollIntoView({block:'start'}); window.scrollBy(0,-70); el.classList.add('fm-flash'); setTimeout(()=>el.classList.remove('fm-flash'),1600)} return}
-  if(a==='fhGo'){tab='data'; sub.data='funds'; editing=null; render(); const el=document.getElementById(t.dataset.to); if(el){el.scrollIntoView({block:'start'}); window.scrollBy(0,-70)} return}
+  if(a==='fhGo'){fhToMix(t.dataset.to); return}
   if(a==='fhHow'){fhHowOpen=!fhHowOpen; render(); return}
-  if(a==='fhExit'){/* one home for the exit worksheet: Your plan › Our money rules (A3); until it is there, Your plan */ if(typeof a3Open==='function'){a3Open('exit'); return} tab='needs'; sub.needs='plan'; editing=null; render(); window.scrollTo(0,0); return}
+  if(a==='fhExit'){/* one home for the exit worksheet: Your plan › Our money rules (the mix area's mrOpenExit); until it is there, Your plan */
+    if(typeof mrOpenExit==='function'){mrOpenExit(t.dataset.h||''); return} if(typeof a3Open==='function'){a3Open('exit'); return} tab='needs'; sub.needs='plan'; editing=null; render(); window.scrollTo(0,0); return}
   if(a==='fhAskX'){fhAsk=null; render(); return}
   if(a==='fhAskOk'){const s=document.getElementById('fhAskSel'), h=s&&state.holdings.find(x=>x.id===s.value), A=fhAsk; if(!h||!A) return; fhAsk=null; const R=fhListApply(A.lists,A.file,h); fhListDone(R,A.lists,A.file); return}
 });

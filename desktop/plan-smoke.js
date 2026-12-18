@@ -613,7 +613,22 @@ const csv=(t,n)=>new File([t],n,{type:'text/csv'}), xl=()=>new File([Uint8Array.
 tab='data'; sub.data='funds';`;
     const LOAD = `await impLoad(csv(__fx.fee,'fee-file-madeup.csv')); await impLoad(xl()); document.querySelectorAll('.toast').forEach(t=>t.remove());`;
     const E = `state=defaults(); state.sample=false; tab='data'; sub.data='funds'; render();`;
-    const near = (a, b, d) => `Math.abs((${a})-(${b}))<=${d}`;
+    const near = (a, b, d) => `Math.abs((${a})-(${b}))<=${d}`, A_PCT = 12.73;
+    /* two more made-up families: one income with four funds (a debt fund kept for no goal), and a retired couple with Regular funds and no SIPs */
+    const ONE = `state=defaults();state.sample=false;const a=uid(),b=uid(),c=uid();
+state.members=[{id:a,name:'Kavya',rel:'self',birth:YEAR-38,retire:58,risk:'moderate',income:18*LAKH,job:'salaried'},{id:b,name:'Rohan',rel:'spouse',birth:YEAR-40,retire:60,risk:'moderate',income:0},{id:c,name:'Mira',rel:'child',birth:YEAR-8,retire:60,risk:'moderate',income:0}];
+const hh=(o,cls,name,value,monthly,x)=>Object.assign({id:uid(),owner:o,cls,name,value,monthly,stepup:null,ret:null,asOf:Date.now()-6*864e5,src:{how:'typed',at:isoOf(Date.now())}},x||{});
+state.holdings=[hh(a,'eqmf','Example Flexi Cap Fund - Regular Plan - Growth',6.5e5,10000,{fundKind:'Flexi Cap',since:'2021-03-01',invested:4.8e5}),hh(a,'eqmf','Another Example Flexi Cap Fund - Regular Plan - Growth',3.2e5,5000,{fundKind:'Flexi Cap',since:'2023-08-01',invested:2.7e5}),
+ hh(a,'eqmf','Example ELSS Tax Saver Fund - Regular Plan - Growth',2.1e5,0,{fundKind:'ELSS',since:'2020-01-15',invested:1.5e5}),hh(a,'debtmf','Example Short Duration Fund - Direct Plan - Growth',1.8e5,0,{fundKind:'Short Duration',since:'2022-01-01',invested:1.5e5}),
+ hh(a,'epf','Employer PF',7e5,9000),hh(a,'cash','Savings account',1.2e5,0)];
+state.goals=[{id:uid(),owner:c,kind:'education',name:'Mira’s college',today:15*LAKH,year:YEAR+10,infl:10},{id:uid(),owner:'',name:'Home down payment',today:10*LAKH,year:YEAR+3,infl:null}];
+state.expenses=[{id:uid(),name:'Household',amount:45000,kind:'essential',owner:''}];`;
+    const OLD = `state=defaults();state.sample=false;const a=uid(),b=uid();
+state.members=[{id:a,name:'Mohan',rel:'self',birth:YEAR-67,retire:60,risk:'conservative',income:0,job:'retired'},{id:b,name:'Lakshmi',rel:'spouse',birth:YEAR-63,retire:58,risk:'conservative',income:0}];
+const hh=(o,cls,name,value,monthly,x)=>Object.assign({id:uid(),owner:o,cls,name,value,monthly,stepup:null,ret:null,asOf:Date.now()-6*864e5,src:{how:'typed',at:isoOf(Date.now())}},x||{});
+state.holdings=[hh(a,'hybmf','Example Balanced Advantage Fund - Regular Plan - IDCW',22e5,0,{fundKind:'Balanced Advantage',since:'2015-06-01',invested:14e5}),hh(a,'debtmf','Example Corporate Bond Fund - Direct Plan - Growth',18e5,0,{fundKind:'Corporate Bond',since:'2019-04-01',invested:14e5}),
+ hh(b,'eqmf','Example Nifty 50 Index Fund - Direct Plan - Growth',9e5,0,{fundKind:'Index',since:'2017-09-01',invested:5e5}),hh(a,'fd','Fixed deposits',25e5,0)];
+state.goals=[{id:uid(),owner:'',name:'Grandchild gift',today:3*LAKH,year:YEAR+2,infl:null}];`;
 
     await check('p3-funds fhFee(): sample funds get typical fees; a typed fee wins; the fee file gives the Direct cost and the gap', `${S}${sane}
       const f=fhFee(state.holdings.find(h=>h.name==='Index fund SIPs'));
@@ -621,15 +636,16 @@ tab='data'; sub.data='funds';`;
       ${F3} ${LOAD} const r=fhFee(state.holdings.find(h=>/Flexi Cap/.test(h.name))), d=fhFee(state.holdings.find(h=>/Mid Cap/.test(h.name)));
       const ok=f.src==='typical'&&f.ter>0&&t.src==='you'&&t.ter===1.1&&r.src==='file'&&r.plan==='regular'&&${near('r.ter', 1.6, .001)}&&${near('r.direct', .8, .001)}&&${near('r.gap', .8, .001)}&&r.kindN>=3&&d.plan==='direct'&&${near('d.ter', .75, .001)}&&!walk([f,t,r,d]);
       return JSON.stringify({ok,why:'typical '+f.ter+' · Regular '+r.ter+' vs Direct '+r.direct+' · kind avg '+r.kindAvg})`);
-    await check('p3-funds fhCosts(): sample 0.7% typical; three funds 0.49%, ₹12,250 a year, ₹1.4 Cr by 2053, goal years and the Regular split (V4 mock)', `${S}${sane}
+    await check('p3-funds fhCosts(): sample index fund at the typical index fee 0.2%; three funds 0.49%, ₹12,250 a year, ₹1.4 Cr by 2053, goal years and the Regular split (V4 mock)', `${S}${sane}
       const s=fhCosts(); ${F3} ${LOAD} const v=fhCosts(), y=Object.fromEntries(v.years.map(x=>[x.year,x.amt])), r=v.reg[0];
-      const ok=s&&s.src.typical===s.rows.length&&!s.src.file&&${near('s.ter', .7, .001)}&&${near('v.ter', .49, .001)}&&Math.round(v.perYear)===12250&&Math.round(v.total/1e5)===140&&v.end===2053
+      const si=s&&s.rows.find(x=>x.h.name==='Index fund SIPs');
+      const ok=s&&s.src.typical===s.rows.length&&!s.src.file&&si&&si.fee.ter===0.2&&s.ter>0.2&&s.ter<0.7&&${near('v.ter', .49, .001)}&&Math.round(v.perYear)===12250&&Math.round(v.total/1e5)===140&&v.end===2053
         &&Math.round(y[2030]/1e3)===103&&Math.round(y[2039]/1e4)===128&&Math.round(y[2048]/1e4)===648&&v.reg.length===1&&Math.round(r.newSips/1e4)===267&&Math.round(r.oldUnits/1e4)===113&&v.idx===0.2&&!walk(v);
       state=defaults(); state.sample=false; const e=fhCosts();
       return JSON.stringify({ok:ok&&(e==null||!e.rows.length),why:fmt(v.perYear)+' a year, '+fmt(v.total)+' by '+v.end+' · new SIPs '+fmt(r.newSips)+', old '+fmt(r.oldUnits)})`);
-    await check('p3-funds fhInside(): off with no lists; with lists ₹31 L, Company A 14.6% held three ways, top 10 ₹16.6 L, TREPS and cash left out (V3 mock)', `${S}${sane}
+    await check('p3-funds fhInside(): off with no lists; with lists ₹31 L looked through of all the share money (NPS left out), Company A ₹4.52 L, 12.7% of all of it (the mock’s 14.6% is of the ₹31 L), held three ways, top 10 ₹16.6 L, TREPS and cash left out (V3 mock)', `${S}${sane}
       const off=fhInside(); ${F3} ${LOAD} const I=fhInside(), A=I.one;
-      const ok=!off.on&&I.on&&Math.round(I.T/1e5)===31&&A&&A.L==='A'&&Math.round(A.pct*10)===146&&A.via.length===3&&A.via.some(x=>x.d)&&Math.round(I.topSum/1e3)===1662&&I.lim===10
+      const ok=!off.on&&I.on&&Math.round(I.T/1e5)===31&&I.TT>I.T&&I.left.some(x=>x.k==='nps')&&A&&A.L==='A'&&Math.round(A.amt/1e3)===452&&${near('A.pct', A_PCT, .1)}&&A.via.length===3&&A.via.some(x=>x.d)&&Math.round(I.topSum/1e3)===1662&&I.lim===10
         &&I.all.every(c=>!/TREPS|cash/i.test(c.name||''))&&!I.old&&!I.stale.length&&!walk(I.kinds);
       state=defaults(); state.sample=false; const e=fhInside();
       return JSON.stringify({ok:ok&&!e.on,why:fmt(I.T)+' · A '+fmt(A.amt)+' '+A.pct.toFixed(2)+'% · top '+fmt(I.topSum)})`);
@@ -662,13 +678,24 @@ tab='data'; sub.data='funds';`;
       await impLoad(csv(__fx.fee,'fee-nov.csv')); await impLoad(csv(__fx.fee.replace('Example Mid Cap Fund,Equity Scheme - Mid Cap Fund,1.44,1.70,0.64,0.75','Example Mid Cap Fund,Equity Scheme - Mid Cap Fund,1.44,1.70,0.64,0.95').replace('As on 30-Nov-2026','As on 15-Dec-2026'),'fee-dec.csv'));
       const al=(state.hdAlerts||[]).some(a=>a.kind==='fees'&&a.k==='cost'); document.querySelectorAll('.toast').forEach(t=>t.remove());
       return JSON.stringify({ok:asked&&used&&had&&undone&&al,why:[asked,used,had,undone,al].join(' ')})`);
-    await check('p3-funds page: sample shows score-needs, costs, inside and files cards; three funds show all six; empty family shows the old empty card; snapNow keeps the score; no money words leak', `${S}
+    await check('p3-funds review fixes: pharma reads as medicines; a list for one small fund cannot raise the one-company point; retired couple costs run to the age the money should last; no SIP tile without SIPs; a debt fund inside the safe share fits', `${S}
+      const ph=['Pharmaceuticals & Biotechnology','Healthcare Services','IT - Software','Telecom - Services'].map(fhInd).join(' ');
+      ${F3} const lst=fhListRead([{name:'',rows:parseCsv(${J(rd('fund-list-flexi-madeup.csv'))})}],'x.csv');
+      let P,pOk,db,M,v,ct,rOk;
+      {${ONE} const el=state.holdings.find(h=>/ELSS/.test(h.name)); fhListApply(lst,'x.csv',el); P=fhInside(); const Ps=fhScore();
+      pOk=P.on&&P.cover<.3&&!P.one&&!Ps.lost.some(x=>x.q==='one')&&P.all[0].pct<5;
+      db=fhFit(state.holdings.find(h=>/Short Duration/.test(h.name))); M=mixNow();}
+      {${OLD} v=fhCosts(); const L=state.members.find(m=>m.name==='Lakshmi'); tab='data'; sub.data='funds'; render(); ct=document.querySelector('#fhCost').innerText;
+      rOk=v.retired&&v.end===L.birth+state.levers.life&&v.years.some(y=>y.year===YEAR+2)&&!/retires/.test(ct)&&!/New SIPs/.test(ct)&&/no SIP going in/.test(ct)&&/hybrid funds/.test(ct)&&/As of FY 2026-27 · to check with a CA/.test(ct);}
+      return JSON.stringify({ok:ph==='health health it tel'&&pOk&&rOk&&db.st==='fit',why:[ph,pOk,P.all[0]&&P.all[0].pct.toFixed(2),rOk,v.end,db.txt,M&&M.now.toFixed(2)+'/'+M.right.toFixed(2)].join(' | ')})`);
+    await check('p3-funds page: sample shows score-needs, costs, the inside line and files cards; three funds show all six; Our mix has the Inside card right under the split; empty family shows the old empty card; snapNow keeps the score; no money words leak', `${S}
       tab='data'; sub.data='funds'; render(); const m=()=>document.querySelector('#main').innerText, has=s=>!!document.querySelector(s);
-      const a=has('#fhScore')&&has('.fh-nos')&&has('#fhCost')&&has('#fhInside')&&has('.fh-files')&&!has('#fhEach')&&!/NaN|undefined|\\[object/.test(m());
-      ${F3} ${LOAD} render(); const b=['#fhScore','#fhCost','#fhEach','#fhInside','.fh-oth','.fh-files'].every(has)&&!/NaN|undefined|\\[object/.test(m())&&!/\\b(buy|sell|best|recommended)\\b/i.test(['#fhScore','#fhCost','#fhEach','#fhInside','.fh-files'].map(q=>document.querySelector(q).innerText).join(' '))&&/as of FY 2026-27 · to check with a CA/.test(m());
+      const a=has('#fhScore')&&has('.fh-nos')&&has('#fhCost')&&has('#fhInsideLn')&&!has('#fhInside')&&has('.fh-files')&&!has('#fhEach')&&!/NaN|undefined|\\[object/.test(m());
+      ${F3} ${LOAD} tab='data'; sub.data='funds'; render(); const b=['#fhScore','#fhCost','#fhEach','#fhInsideLn','.fh-oth','.fh-files'].every(has)&&!/NaN|undefined|\\[object/.test(m())&&!/\\b(buy|sell|best|recommended)\\b/i.test(['#fhScore','#fhCost','#fhEach','#fhInsideLn','.fh-oth','.fh-files'].map(q=>document.querySelector(q).innerText).join(' '))&&/As of FY 2026-27 · to check with a CA/.test(m());
+      tab='data'; sub.data='mix'; render(); const mi=document.querySelector('#fhInside'), c1=document.querySelector('#main>.card'), bM=!!mi&&c1&&c1.nextElementSibling===mi&&!/\\b(buy|sell|best|recommended)\\b/i.test(mi.innerText); tab='data'; sub.data='funds'; render();
       const sn=snapNow(); const c=sn.fund&&sn.fund.score===89&&sn.fund.ran===5;
       ${E} const d=!has('#fhScore')&&/No mutual funds yet/.test(m());
-      return JSON.stringify({ok:a&&b&&c&&d,why:[a,b,c,d].join(' ')})`);
+      return JSON.stringify({ok:a&&b&&bM&&c&&d,why:[a,b,bM,c,d].join(' ')})`);
   }
   /* p3-funds end */
   console.log(`${n - fails} of ${n} passed`);
