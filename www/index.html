@@ -4171,6 +4171,38 @@ button.j6-ans:hover{filter:brightness(.96)}
 .pt-kept{display:flex;flex-direction:column;gap:3px;margin:14px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface2);font-size:13.5px}
 .pt-kept span{color:var(--text2)}.pt-kept .lnk{align-self:flex-start}
 @media (max-width:600px){table.stackm.pt-t td.pt-ch::before,table.stackm td[colspan]::before{content:none}.yp-t.stackm td:first-child span,.yp-t.stackm td:first-child small{font-weight:400}.pt-li{flex-wrap:wrap}.pt-li input{width:100%}.pt-rb{grid-template-columns:1fr}.pt-how{margin-left:0}.pt-t td.pt-ch{text-align:left}.pt-bar{max-width:none}}
+/* p3-fresh css */
+.frx-ln{display:block;font-size:12px;font-weight:400;color:var(--text3);line-height:1.35;margin-top:2px;white-space:nowrap}
+.frx-ln.frx-old{color:var(--tl-amber)}.frx-ln .ic{width:12px;height:12px;vertical-align:-2px;margin-right:3px}
+.li .b .frx-ln{text-align:right}
+.own-pr-b .frx-ln{grid-column:1/-1;order:9;text-align:right!important;color:var(--text3)}.own-pr-b .frx-ln.frx-old{color:var(--tl-amber)}
+.frx-strip{flex-wrap:wrap}.frx-strip .fs-t b{font-weight:600}
+.frx-pr{display:inline;color:var(--text2)}
+.frx-list{flex-basis:100%;display:flex;flex-direction:column;gap:0;margin:4px 0 0;border-top:1px solid var(--border)}
+.frx-i{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--border)}
+.frx-i:last-of-type{border-bottom:0}
+.frx-a{flex:1;min-width:240px;font-size:13.5px;line-height:1.45}.frx-a b{font-weight:600}
+.frx-step{display:block;color:var(--text2);font-size:13px}
+.frx-b{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.frx-soon{margin:8px 0 0}
+.prc-card .prc-asof{font-size:15px;margin:0 0 4px}
+.prc-card .prc-how{margin:4px 0 12px;padding-left:20px;line-height:1.55}.prc-card .prc-how li{margin:0 0 6px}
+.prc-url{display:block;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--text2);user-select:all;-webkit-user-select:all;margin-top:2px;word-break:break-all}
+.prc-btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px!important}
+.prc-card .hint .ic{width:13px;height:13px;vertical-align:-2px}
+.prc-t td:first-child b{display:block;font-weight:600}.prc-t td:first-child span{display:block;font-size:12.5px;color:var(--text3)}
+.prc-t .r{text-align:right;white-space:nowrap}.prc-t td.r small{display:block;color:var(--text3);font-size:12px}
+.prc-t tfoot td{font-weight:600;border-bottom:0;border-top:1.5px solid var(--axis)}
+.prc-not{font-size:13.5px;color:var(--text2);margin:10px 0!important}
+.prc-miss{font-size:13.5px;line-height:1.5;margin:12px 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--tl-amber) 7%,var(--surface))}
+.prc-m{display:flex;flex-direction:column;gap:6px;padding:8px 0 0}
+.prc-pick input,.prc-u input{width:100%;max-width:460px}
+.prc-lk{display:block;font-size:12.5px;color:var(--text2)}.prc-lk .lnk{font-size:12.5px;margin-left:4px}
+.prc-u{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text2)}
+.prc-hits{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:4px}
+.prc-hit{background:none;border:1px solid var(--border);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;color:var(--text);cursor:pointer;text-align:left}
+.prc-hit:hover{border-color:var(--accent)}.prc-hit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));font-weight:600}
+@media (max-width:640px){.frx-ln{white-space:normal}.frx-b{margin-left:0}.prc-t{font-size:13px}.prc-t th:nth-child(2),.prc-t td:nth-child(2){display:none}.prc-t td{padding:8px 5px}.prc-t small{white-space:normal}.prc-t td:first-child{min-width:120px}}
 </style>
 </head>
 <body>
@@ -5829,7 +5861,7 @@ let dropN=0;
 const dropFiles=e=>!!e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files'), dropOK=()=>!locked&&!setupV&&!!state;
 function dropShow(on){
   let o=$('#dropOv');
-  if(on&&!o){document.body.insertAdjacentHTML('beforeend',`<div id="dropOv" class="drop-ov" hidden aria-hidden="true"><div class="drop-fr"><span class="drop-ic">${ic('upload')}</span><b>Drop to import</b><span>Holdings files from your broker or fund statement (.csv, .xlsx) · insurance policy papers (.pdf)</span><span class="drop-ok">${ic('lock')}Stays on this Mac</span></div></div>`); o=$('#dropOv')}
+  if(on&&!o){document.body.insertAdjacentHTML('beforeend',`<div id="dropOv" class="drop-ov" hidden aria-hidden="true"><div class="drop-fr"><span class="drop-ic">${ic('upload')}</span><b>Drop to import</b><span>Holdings files from your broker or fund statement (.csv, .xlsx) · insurance policy papers (.pdf) · today’s fund price file (.txt)</span><span class="drop-ok">${ic('lock')}Stays on this Mac</span></div></div>`); o=$('#dropOv')}
   if(o) o.hidden=!on;
 }
 addEventListener('dragenter',e=>{if(!dropFiles(e)) return; e.preventDefault(); dropN++; if(dropOK()) dropShow(true)});
@@ -7059,7 +7091,7 @@ document.addEventListener('change',e=>{
     if(v===null||v<0) return toast(`Could not read “${esc(el.value)}”. Type it like 3,00,000, 3L or 50k.`); if(v>AMT_MAX) return toast('That looks too big. The most you can type here is ₹10,000 Cr.');
     let h=state.holdings.find(y=>y.id===o.efId);
     if(!v){if(h) state.holdings=state.holdings.filter(y=>y!==h); delete o.efId}
-    else{if(!h){const s=obSelf(); h={...fmNew('holdings',s?s.id:''),cls:'cash',name:'Emergency fund',ef:true}; state.holdings.push(h); o.efId=h.id} h.value=v; h.asOf=Date.now()}
+    else{if(!h){const s=obSelf(); h={...fmNew('holdings',s?s.id:''),cls:'cash',name:'Emergency fund',ef:true}; state.holdings.push(h); o.efId=h.id} h.value=v; h.asOf=Date.now(); h.src={how:'typed',at:isoOf(Date.now())}}
     el.value=v?grp(v):''; save(); obLive(); return}
   if(el.dataset.obck){const [list,id,field]=el.dataset.obck.split(':'), x=(state[list]||[]).find(y=>y.id===id); if(!x) return; x[field]=!!el.checked; save(); return}
   const f=el.dataset.obf; if(!f) return;
@@ -7076,7 +7108,7 @@ document.addEventListener('change',e=>{
   else if(list==='policies'&&field==='via'){if(!ACC_VIA[v]) return; x.via=v; x.dis=accDisDef(v)}
   else if(list==='members'&&field==='job'){if(JOBS[v]) x.job=v}
   else x[field]=v;
-  if(list==='holdings'&&field==='value') x.asOf=Date.now();
+  if(list==='holdings'&&field==='value'){x.asOf=Date.now(); x.src={how:'typed',at:isoOf(Date.now())}} /* p3-fresh */
   save(); obLive();
 });
 document.addEventListener('focusin',e=>{const el=e.target; if(el&&el.matches&&el.matches('.ob-pc input[data-obf$=":name"]')&&OB_ADD.some(q=>q[2].some(([n])=>n&&n===el.value))) el.select()});
@@ -12283,6 +12315,245 @@ function potJobs(h){
 }catch(e){} return r}}
 {const r0=render; render=function(){if(!state){potUI.draft=null; potUI.edit=null} return r0.apply(this,arguments)}}
 /* p3-pots js end */
+/* p3-fresh js start */
+/* Wave 1 · fresh. T4-A: every value says where it came from and when (h.src, read through fresh(h)): a small grey line under
+   each value, one family freshness strip, and a calm "what needs refreshing" list with one step each. T3-A: the family saves
+   AMFI's daily price file in their own browser and drops or picks it; Roots reads it on this Mac, shows what changed, and
+   applies it through applyPrices() on confirm. Roots makes no network call of any kind. Nothing here runs at load except
+   wrapping (no top-level const is read at load). */
+const FRX_URL='https://www.amfiindia.com/spages/NAVAll.txt';
+const FRX_STEP={mf:'Drop today’s price file (about a minute), or import your latest statement.',stocks:'Import the latest holdings file from your broker, or type today’s value.',
+  nps:'Download the statement from your NPS account, or type today’s value.',epf:'Look at your PF passbook and type today’s balance.',ppf:'Look at the passbook or your bank app and type today’s balance.',
+  fd:'Check your bank app and type today’s value, with the interest added.',cash:'Type today’s balance from your bank app.',gold:'Weight × today’s gold rate. Type the new value.',
+  goldx:'Import the latest holdings file, or type today’s value.',realestate:'Homes change slowly. A look once a year is enough: what similar homes nearby are going for.',
+  lent:'Ask how much is still to come back, and type it.',other:'Type today’s value.'};
+function frxStep(h){
+  if(MF_CLS.has(h.cls)) return FRX_STEP.mf; if(h.cls==='stocks'||h.cls==='reit'||h.cls==='bonds') return FRX_STEP.stocks;
+  if(h.cls==='gold'||h.cls==='silver') return h.gtype&&h.gtype!=='physical'?FRX_STEP.goldx:FRX_STEP.gold;
+  if(['ppf','ssy','post'].includes(h.cls)) return FRX_STEP.ppf;
+  return FRX_STEP[h.cls]||FRX_STEP.other;
+}
+/* The same day words fresh() uses: "3 Oct", or "12 Jan 2025" in another year. */
+function frxWhen(at){const t=dayMs(at); if(!isFinite(t)) return ''; const d=new Date(t), y=new Date().getFullYear(); return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',...(d.getFullYear()!==y?{year:'numeric'}:{})})}
+function frxDay(at){const t=dayMs(at); return isFinite(t)?new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):''}
+/* Where a figure came from and when, in words: "typed 3 Oct", "from statement 30 Nov", "prices of 17 Dec · units from statement 30 Nov", "checked 18 Dec". */
+function frxText(h,f){
+  f=f||fresh(h); if(!f) return ''; const s=h.src&&typeof h.src==='object'?h.src:{};
+  if(f.at&&s.checked&&s.at===f.at) return 'checked '+frxWhen(f.at);
+  return f.line+(f.how==='prices'&&s.units?' · units from statement '+frxWhen(s.units):'');
+}
+function frxLn(h){
+  const f=fresh(h); if(!f) return ''; const old=f.word==='old';
+  return `<span class="frx-ln${old?' frx-old':''}">${old?ic('alert'):''}${esc(frxText(h,f))}${old?' · old · update':''}</span>`;
+}
+function frxName(h){return (MF_CLS.has(h.cls)?mfName(h)||h.name:h.name)||CLASSES[h.cls].label}
+function frxShort(h){if(h.cls==='realestate') return (h.use||'home')==='home'?'your home':'property'; return FRESH_SHORT[h.cls]||(MF_CLS.has(h.cls)?'funds':h.cls==='stocks'?'shares':CLASSES[h.cls].label.toLowerCase())}
+const frxPoss=id=>member(id)?ckPoss(ownerName(id)):'';
+/* Every figure of the family (holdings worth something), with its freshness. One family list: the person chosen above the
+   page does not change it, so Home and Investments always count the same figures. */
+function frxAll(){return (state&&state.holdings||[]).filter(h=>h&&h.value>0&&CLASSES[h.cls]).map(h=>({h,f:fresh(h)})).filter(x=>x.f)}
+function frxPrices(){const p=state&&state.prices; return p&&p.asOf&&isFinite(dayMs(p.asOf))&&state.holdings.some(h=>h.src&&h.src.how==='prices')?p:null}
+function frxWho(x){const s=x.h.src||{}; if(x.f.how==='prices') return 'fund prices of '+frxWhen(x.f.at); const p=frxPoss(x.h.owner), w=frxShort(x.h); return (p?p+' '+w:w.charAt(0).toUpperCase()+w.slice(1))+', '+frxText(x.h,x.f)}
+let frxOpen=null; /* the list in Investments: null = open when something needs a look */
+function frxStrip(where){
+  if(!state||locked) return ''; const L=frxAll(); if(!L.length) return '';
+  const n=L.length, old=L.filter(x=>x.f.word==='old').sort((a,b)=>b.h.value-a.h.value), soon=L.filter(x=>x.f.word==='ageing').sort((a,b)=>(a.f.left??0)-(b.f.left??0));
+  const words=[...new Set(old.map(x=>frxShort(x.h)))], amt=old.reduce((s,x)=>s+x.h.value,0), pr=frxPrices(), inv=where==='inv';
+  const pDays=pr?Math.max(0,Math.round((dayMs(isoOf(Date.now()))-dayMs(pr.asOf))/864e5)):null;
+  let t;
+  if(old.length) t=inv?`${n-old.length} of ${n} figures are fresh. <b>${old.length===1?'1 needs':old.length+' need'} a look</b>: ${esc(listAnd(words))} (${fmt(amt)} of what you own).`
+    :`<b>${old.length===1?'1 figure needs':old.length+' figures need'} a look</b>: ${esc(listAnd(words))}.`;
+  else{const D=L.filter(x=>x.f.at).sort((a,b)=>dayMs(b.f.at)-dayMs(a.f.at)); t=`All ${n} figures are fresh.`+(D.length>1?` Newest: ${frxWho(D[0])}. Oldest: ${frxWho(D.at(-1))}.`:'')}
+  const pLine=pr?(pDays>7?`<span class="frx-pr">Fund prices are ${pDays} days old (prices of ${frxWhen(pr.asOf)}). <button class="lnk" data-act="frxPick">Drop today’s price file</button> · takes about a minute</span>`:`<span class="frx-pr">Fund prices as of <b>${frxDay(pr.asOf)}</b>.</span>`):'';
+  const open=inv&&old.length&&(frxOpen===null?true:frxOpen);
+  const btn=old.length?(inv?`<button class="lnk" data-act="frxToggle" aria-expanded="${!!open}">${open?'Hide list':'See the list'}</button>`:`<button class="btn sm primary" data-act="frxSee">See the list</button>`):'';
+  const upd=!inv&&state.holdings.some(freshable)?`<button class="btn sm" data-fresh="open">Update now</button>`:'';
+  const row=x=>{const h=x.h, f=x.f, mk=MARKET.has(h.cls), pf=MF_CLS.has(h.cls)&&(h.code||h.isin||h.qty>0);
+    const age=f.days===null?'':`, ${f.days} days old`;
+    return `<div class="frx-i"><div class="frx-a"><b>${esc(frxName(h))}</b> · ${esc(ownerName(h.owner))} · ${rs(h.value)} · <span class="tl-amber">${esc(frxText(h,f))}${age}</span><span class="frx-step">${frxStep(h)}</span></div>
+      <span class="frx-b">${pf?'<button class="btn sm" data-act="frxPick">Drop price file</button>':''}<button class="btn sm" data-edit="holdings:${h.id}">Update</button>${!mk||f.days===null?`<button class="btn sm" data-act="frxOk" data-id="${h.id}">Still right</button>`:''}</span></div>`};
+  const list=open?`<div class="frx-list">${old.map(row).join('')}${soon.length?`<p class="hint frx-soon">Soon: ${soon.slice(0,2).map(x=>`${frxWho(x)}, is old in ${x.f.left} day${x.f.left===1?'':'s'}`).join('; ')}.</p>`:''}</div>`:'';
+  return `<div class="fresh-strip frx-strip ${old.length?'fs-due':'fs-ok'}" role="status"><span class="fs-ic">${ic(old.length?'stale':'okc')}</span><span class="fs-t">${t}${pLine?' '+pLine:''}</span><span class="fs-b">${btn}${upd}</span>${list}</div>`;
+}
+/* "Still right": the family confirms a value without changing it; it counts as fresh from today ("checked 18 Dec"). */
+function frxOk(id){
+  const h=state.holdings.find(x=>x.id===id); if(!h) return; const was={asOf:h.asOf,src:h.src};
+  h.asOf=Date.now(); h.src={how:h.src&&FRESH_HOW[h.src.how]&&h.src.how!=='prices'?h.src.how:'typed',at:isoOf(Date.now()),checked:true};
+  save(); render(); toast(`Marked “${esc(frxName(h))}” as still right today.`,()=>{h.asOf=was.asOf; h.src=was.src; save(); render()},6000);
+}
+
+/* ---- T3-A: today's fund prices from AMFI's file ---- */
+let prc=null; /* {how:true} first-time steps · {err} · the file read: {asOf,nav,date,byIsin,byName,names,links,units,q,file} · {done} after updating */
+/* AMFI's daily file: heading line, then sections (scheme kind, fund house) and lines of
+   "Scheme Code;ISIN Growth;ISIN Reinvestment;Scheme Name;[Plan;Option;]Net Asset Value;Date". Read by the heading when there is one,
+   else by the shape of each field, so a new layout keeps working. Lines that cannot be read are skipped. */
+const FRX_ISIN=/^IN[A-Z0-9]{9}\d$/i;
+function prcParse(text){
+  const out={n:0,nav:{},date:{},asOf:0,byIsin:{},byName:new Map(),names:[]};
+  let col=null;
+  for(const raw of String(text||'').replace(/^\uFEFF/,'').split(/\r?\n/)){
+    const ln=raw.trim(); if(!ln) continue;
+    const sep=ln.includes(';')?';':ln.includes('|')?'|':ln.includes('\t')?'\t':''; if(!sep) continue; // a section line: a scheme kind or a fund house
+    const c=ln.split(sep).map(s=>s.trim());
+    if(c.some(x=>/scheme\s*code/i.test(x))){const f=r=>c.findIndex(x=>r.test(x));
+      col={code:f(/scheme\s*code/i),i1:f(/isin(?!.*reinvest)/i),i2:f(/isin.*reinvest/i),name:f(/scheme\s*name/i),plan:f(/^plan$/i),opt:f(/^option$/i),nav:f(/net\s*asset\s*value|^nav$/i),date:f(/date/i)}; continue}
+    let code,i1,i2,name,v,d;
+    if(col&&col.code>=0&&col.nav>=0&&c.length>Math.max(col.code,col.nav)){
+      code=c[col.code]; i1=c[col.i1]; i2=c[col.i2]; v=c[col.nav]; d=col.date>=0?c[col.date]:'';
+      name=[c[col.name],c[col.plan],c[col.opt]].filter(x=>x&&x!=='-').join(' - ')}
+    else{ // no heading: the code is a field of digits, ISINs have their shape, the NAV is the last plain number, the date reads as a date
+      code=c.find(x=>/^\d{3,8}$/.test(x)); const is=c.filter(x=>FRX_ISIN.test(x)); i1=is[0]; i2=is[1]; d=c.find(x=>impDate(x));
+      v=[...c].reverse().find(x=>/^\d[\d,]*(\.\d+)?$/.test(x)&&x!==code); name=c.filter(x=>/[a-z]/i.test(x)&&!FRX_ISIN.test(x)&&!impDate(x)).join(' - ')}
+    code=String(code||'').trim(); const p=parseFloat(String(v||'').replace(/,/g,''));
+    if(!/^\d{3,8}$/.test(code)||!(p>0)||p>1e7) continue; // "N.A." and broken lines are skipped
+    const t=impDate(d)||0; out.nav[code]=p; out.date[code]=t; if(t>out.asOf&&t<=Date.now()+864e5) out.asOf=t; out.n++;
+    for(const i of [i1,i2]) if(i&&FRX_ISIN.test(i)) out.byIsin[i.toUpperCase()]=code;
+    if(name){const k=impNorm(name); if(k) out.byName.set(k,out.byName.has(k)&&out.byName.get(k)!==code?null:code); if(out.names.length<60000) out.names.push([code,name.slice(0,160)])}
+  }
+  return out;
+}
+/* Is this text AMFI's price file (and not a holdings CSV)? */
+function prcIs(head){
+  const s=String(head||''); if(/scheme\s*code/i.test(s)&&/net\s*asset\s*value/i.test(s)) return true;
+  return s.split(/\r?\n/).filter(l=>/^\s*\d{3,8}\s*;[^;]*;[^;]*;[^;]*[a-z][^;]*;(?:[^;]*;)*?\s*\d[\d,]*(\.\d+)?\s*;\s*\d{1,2}-[a-z]{3}-\d{4}\s*$/i.test(l)).length>=3;
+}
+async function prcLoad(file){
+  try{
+    if(!file||!(file.size>0)) throw new Error('empty'); if(file.size>40e6) throw new Error('big');
+    const text=await file.text(); if(!prcIs(text.slice(0,20000))) throw new Error('not');
+    const P=prcParse(text); if(!P.n) throw new Error('not');
+    prc=Object.assign(P,{links:{},units:{},q:{},file:String(file.name||'').slice(0,80)});
+  }catch(e){prc={err:e.message==='big'?'This file is too big to be the price file.':e.message==='empty'?'This file is empty.':'This does not look like the daily price file. It should be a long text file of fund prices, one fund a line, with semicolons between the parts.',file:String(file&&file.name||'').slice(0,80)}}
+  if(!(tab==='data'&&sub.data==='assets')){tab='data'; sub.data='assets'} editing=null; render(); window.scrollTo(0,0);
+}
+const prcCand=()=>state.holdings.filter(h=>h.code||MF_CLS.has(h.cls)||/^INF/i.test(h.isin||''));
+/* Which line of the file is which fund: its own scheme code, else its ISIN, else its exact name, else the one the family picked. */
+function prcCalc(){
+  const P=prc, codes={}, units={}, miss=[], noUnits=[];
+  for(const h of prcCand()){
+    const c=(h.code&&P.nav[h.code]?h.code:null)||P.links[h.id]||(h.isin&&P.byIsin[String(h.isin).toUpperCase()])||P.byName.get(impNorm(h.name))||P.byName.get(impNorm(frxName(h)))||null;
+    const u=+h.qty>0?+h.qty:+P.units[h.id]>0?+P.units[h.id]:0;
+    if(!c){miss.push(h); continue} codes[h.id]=c; if(u) units[h.id]=u; else noUnits.push(h);
+  }
+  const s0=state; let r;
+  try{state=Object.assign({},s0,{holdings:s0.holdings.map(h=>codes[h.id]?Object.assign({},h,{code:codes[h.id],qty:units[h.id]||0}):h)}); r=applyPrices(P.nav,isoOf(P.asOf||Date.now()))}finally{state=s0}
+  return {...r,codes,miss,noUnits};
+}
+function prcRows(changes,live){
+  const tot=changes.reduce((a,x)=>[a[0]+x.was,a[1]+x.now],[0,0]), dd=d=>Math.abs(d)<1?'<span class="own-nil">no change</span>':`<span class="${d>=0?'own-up':'own-dn'}">${(d>=0?'▲ ':'▼ ')+rs(Math.abs(d))}</span>`;
+  const row=x=>{const h=state.holdings.find(y=>y.id===x.id)||{}, t=prc.date&&prc.date[x.code], other=t&&prc.asOf&&Math.abs(t-prc.asOf)>864e5;
+    return `<tr><td><b>${esc(frxName(h))}</b><span>${esc(ownerName(h.owner))}${other?` · price of ${frxWhen(isoOf(t))}`:''}</span></td><td class="r">${rs(x.was)}${live?`<small>${esc(frxText(h))}</small>`:''}</td><td class="r">${rs(x.now)}<small>${impQty(x.units)} units × ₹${x.nav.toLocaleString('en-IN',{maximumFractionDigits:4})}</small></td><td class="r">${dd(x.now-x.was)}</td></tr>`};
+  return `<div class="yp-tw"><table class="own-t prc-t"><thead><tr><th>Fund</th><th class="r">Was</th><th class="r">Now</th><th class="r">Change</th></tr></thead><tbody>${changes.map(row).join('')}</tbody>
+    ${changes.length>1?`<tfoot><tr><td>${changes.length} funds</td><td class="r">${rs(tot[0])}</td><td class="r">${rs(tot[1])}</td><td class="r">${dd(tot[1]-tot[0])}</td></tr></tfoot>`:''}</table></div>`;
+}
+/* What the file does not cover: shares, NPS, PF, FDs, gold and the rest keep their own value and date (T4). */
+function prcNotIn(ids){
+  const rest=state.holdings.filter(h=>h.value>0&&!ids.has(h.id)&&!MF_CLS.has(h.cls)), sh=rest.filter(h=>h.cls==='stocks'), oth=rest.filter(h=>h.cls!=='stocks');
+  const sf=sh.map(h=>fresh(h)).filter(f=>f&&f.at).sort((a,b)=>dayMs(a.at)-dayMs(b.at))[0], shT=sh.length?`Shares (${fmt(sh.reduce((s,h)=>s+h.value,0))}) keep ${sh.every(h=>h.src&&h.src.how==='statement')?'the price of your statement':'the value you typed'}${sf?', '+frxWhen(sf.at):''}.`:'';
+  const w=[...new Set(oth.map(frxShort))], oT=w.length?` ${esc(w.length>5?w.slice(0,5).join(', ')+' and the rest':listAnd(w)).replace(/^./,c=>c.toUpperCase())} keep their own value and date.`:'';
+  return shT||oT?`<p class="prc-not"><b>Not in this file.</b> ${shT}${oT}</p>`:'';
+}
+function prcCard(){
+  if(!prc) return '';
+  const x=`<button class="x ov-x" data-act="prcClose" aria-label="Close" title="Close">${ic('x')}</button>`;
+  if(prc.how) return `<div class="card up-card prc-card">${x}<h2>${ic('download')}Fund prices from a file: the first time</h2>
+    <p class="sub">Every evening AMFI (the mutual fund industry body) publishes one free file with the day’s price of every fund in India. Roots reads it on this Mac and revalues your funds from the units it already knows.</p>
+    <ol class="prc-how"><li>Press <b>Copy the address</b> and paste it into your browser. It opens AMFI’s page of today’s fund prices.<span class="prc-url">${FRX_URL}</span></li><li>The browser shows a long list of text. Save it (<b>File › Save As</b>), keeping the name NAVAll.txt.</li><li>Drop the file on Roots, or press <b>Choose the file</b>.</li></ol>
+    <p class="prc-btns"><button class="btn" data-act="prcCopy">${ic('clipboard')}Copy the address</button><button class="btn primary" data-act="prcPickNow">${ic('upload')}Choose the file</button></p>
+    <p class="hint">${ic('lock')} Roots does not open the page for you and never goes online. The file holds prices only, for every fund in India; nothing in it is about your family.</p></div>`;
+  if(prc.err) return `<div class="card up-card prc-card">${x}<h2>${ic('alert')}We could not read prices in this file</h2><p>${prc.file?`<b>${esc(prc.file)}</b>: `:''}${esc(prc.err)}</p>
+    <p class="prc-btns"><button class="btn primary" data-act="prcPickNow">Choose another file</button><button class="btn" data-act="prcHow">How to get the file</button></p></div>`;
+  if(prc.done){const d=prc.done;
+    return `<div class="card up-card prc-card prc-done">${x}<h2>${ic('okc')}${d.changes.length===1?'1 fund revalued':d.changes.length+' funds revalued'}</h2>
+    <p class="prc-asof">Fund prices as of <b>${frxDay(isoOf(d.asOf))}</b></p>
+    <p class="hint">Read from ${esc(d.file||'the price file')} on this Mac. Each fund’s units × its price of ${frxWhen(isoOf(d.asOf))}; this month’s SIPs count from your next statement.</p>
+    ${prcRows(d.changes)}${prcNotIn(new Set(d.changes.map(c=>c.id)))}
+    <p>Net worth is now <b>${fmt(d.net1)}</b> (was ${fmt(d.net0)}).</p><p class="prc-btns"><button class="btn primary" data-act="prcClose">Done</button><button class="btn" data-act="prcUndo">${ic('undo')}Undo</button></p></div>`}
+  const c=prcCalc(), n=c.changes.length, pick=h=>{const q=prc.q[h.id]||'', W=impNorm(q).split(' ').filter(Boolean), hits=W.length?prc.names.filter(([,nm])=>{const k=impNorm(nm); return W.every(w=>k.includes(w))}).slice(0,6):[];
+      return `<div class="prc-pick" data-prcfor="${h.id}"><input type="search" data-prcq="${h.id}" value="${esc(q)}" placeholder="Type a few words of its name, as on your statement" aria-label="Find ${esc(frxName(h))} in the file"><div class="prc-hits">${prcHits(h.id,hits,W.length)}</div></div>`};
+  const miss=c.miss.filter(h=>h.value>0), noU=c.noUnits;
+  return `<div class="card up-card prc-card">${x}<h2>${ic('download')}${n?`${n===1?'1 fund':n+' funds'} can be revalued`:'No fund could be revalued yet'}</h2>
+    <p class="prc-asof">Fund prices as of <b>${frxDay(isoOf(prc.asOf||Date.now()))}</b></p>
+    <p class="hint">Read from ${esc(prc.file||'the price file')} on this Mac (${prc.n.toLocaleString('en-IN')} funds in the file). Each fund’s units × its price of that day. Nothing changes until you press Update.</p>
+    ${n?prcRows(c.changes,true):''}
+    ${miss.length?`<div class="prc-miss"><b>${miss.length===1?'1 fund was':miss.length+' funds were'} not found in the file.</b> Roots matches a fund by the scheme code or ISIN from your statement. A fund you typed in has neither, so pick it from the file once; Roots remembers it.
+      ${miss.map(h=>`<div class="prc-m"><span><b>${esc(frxName(h))}</b> · ${esc(ownerName(h.owner))} · ${fmt(h.value)}</span>${pick(h)}</div>`).join('')}</div>`:''}
+    ${noU.length?`<div class="prc-miss"><b>Roots does not know how many units of ${noU.length===1?'this fund':'these funds'} you hold.</b> Type them once, from your statement (next to the fund’s name). Roots keeps them for next time.
+      ${noU.map(h=>{const lk=prc.links[h.id], nm=lk&&(prc.names.find(x=>x[0]===lk)||[])[1]; return `<div class="prc-m"><span><b>${esc(frxName(h))}</b> · ${esc(ownerName(h.owner))} · ${fmt(h.value)}${nm?`<span class="prc-lk">Picked from the file: ${esc(nm)} <button class="lnk" data-act="prcUnlink" data-id="${h.id}">Pick again</button></span>`:''}</span><label class="prc-u">Units you hold <input inputmode="decimal" data-prcu="${h.id}" value="${esc(prc.units[h.id]||'')}" placeholder="e.g. 1,234.567"></label></div>`}).join('')}</div>`:''}
+    ${prcNotIn(new Set(Object.keys(c.codes)))}
+    <p class="prc-btns"><button class="btn primary" data-act="prcGo"${n?'':' disabled'}>${n?`Update ${n===1?'1 fund':n+' funds'}`:'Nothing to update'}</button><button class="btn" data-act="prcClose">Cancel</button></p></div>`;
+}
+function prcHits(id,hits,typed){
+  if(!typed) return ''; if(!hits.length) return '<span class="hint">Nothing in the file has all these words. Try fewer words.</span>';
+  return hits.map(([code,nm])=>`<button class="prc-hit${prc.links[id]===code?' on':''}" data-act="prcLink" data-id="${id}" data-code="${esc(code)}">${esc(nm)}</button>`).join('');
+}
+function prcApply(){
+  if(!prc||prc.done||prc.err||prc.how) return; const c=prcCalc(); if(!c.changes.length) return;
+  const net0=totals().net, job={at:Date.now(),was:[],prices:JSON.stringify(state.prices||null)};
+  for(const x of c.changes){const h=state.holdings.find(y=>y.id===x.id); if(!h) continue;
+    job.was.push([h.id,JSON.stringify({value:h.value,asOf:h.asOf,src:h.src,code:h.code,qty:h.qty})]);
+    const t=Math.min(prc.date[x.code]||prc.asOf||Date.now(),Date.now()), s=h.src||{}, u=s.how==='statement'?s.at:s.how==='prices'?s.units:null;
+    h.value=Math.round(x.now); h.code=x.code; h.qty=x.units; h.asOf=t; h.src={how:'prices',at:isoOf(t)}; if(u) h.src.units=u;
+  }
+  state.prices={asOf:isoOf(prc.asOf||Date.now()),nav:Object.fromEntries(c.changes.map(x=>[x.code,x.nav]))};
+  prc={done:{changes:c.changes,asOf:prc.asOf||Date.now(),file:prc.file,net0,net1:totals().net,job},date:prc.date,asOf:prc.asOf};
+  save(); render(); window.scrollTo(0,0);
+}
+function prcUndo(){
+  const j=prc&&prc.done&&prc.done.job; if(!j||j.undone) return; j.undone=true;
+  for(const [id,was] of j.was){const h=state.holdings.find(y=>y.id===id); if(!h) continue; const w=JSON.parse(was); for(const k of ['value','asOf','src','code','qty']){if(w[k]===undefined) delete h[k]; else h[k]=w[k]}}
+  const p=JSON.parse(j.prices); state.prices=p||{asOf:null,nav:{}}; prc=null; save(); render(); toast('Fund prices undone. Your funds have their earlier values back.');
+}
+function prcPick(){let i=$('#prcFile'); if(!i){document.body.insertAdjacentHTML('beforeend','<input type="file" id="prcFile" accept=".txt,text/plain" hidden>'); i=$('#prcFile')} i.click()}
+document.addEventListener('change',e=>{const el=e.target; if(!el) return;
+  if(el.id==='prcFile'){const f=el.files&&el.files[0]; el.value=''; if(f&&state&&!locked) prcLoad(f); return}
+  if(el.dataset&&el.dataset.prcu&&prc&&prc.units){const v=parseFloat(String(el.value).replace(/,/g,'')); if(v>0&&v<1e10) prc.units[el.dataset.prcu]=v; else delete prc.units[el.dataset.prcu]; render()}});
+document.addEventListener('input',e=>{const el=e.target; if(!el||!el.dataset||!el.dataset.prcq||!prc||!prc.q) return; const id=el.dataset.prcq; prc.q[id]=el.value.slice(0,80);
+  const W=impNorm(el.value).split(' ').filter(Boolean), hits=W.length?prc.names.filter(([,nm])=>{const k=impNorm(nm); return W.every(w=>k.includes(w))}).slice(0,6):[], box=el.parentElement&&el.parentElement.querySelector('.prc-hits'); if(box) box.innerHTML=prcHits(id,hits,W.length)});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act]'); if(!t||!state||locked) return; const a=t.dataset.act; if(!/^(frx|prc)/.test(a)) return;
+  if(a==='frxToggle'){frxOpen=!(frxOpen===null?true:frxOpen); render(); return}
+  if(a==='frxSee'){frxOpen=true; tab='data'; sub.data='assets'; editing=null; render(); const s=$('#main .frx-strip'); if(s) s.scrollIntoView({block:'start'}); window.scrollBy(0,-70); return}
+  if(a==='frxOk'){frxOk(t.dataset.id); return}
+  if(a==='frxPick'){if(!frxPrices()&&!prc){prc={how:true}; tab='data'; sub.data='assets'; editing=null; render(); window.scrollTo(0,0); return} prcPick(); return}
+  if(a==='prcPickNow'){prcPick(); return}
+  if(a==='prcHow'){prc={how:true}; render(); return}
+  if(a==='prcClose'){prc=null; render(); return}
+  if(a==='prcGo'){prcApply(); return}
+  if(a==='prcUndo'){prcUndo(); return}
+  if(a==='prcUnlink'&&prc&&prc.links){delete prc.links[t.dataset.id]; render(); return}
+  if(a==='prcLink'&&prc&&prc.links){prc.links[t.dataset.id]=t.dataset.code; render(); return}
+  if(a==='prcCopy'){let ok=false; try{const x=document.createElement('textarea'); x.value=FRX_URL; x.style.cssText='position:fixed;opacity:0;top:0'; document.body.appendChild(x); x.select(); ok=document.execCommand('copy'); x.remove()}catch(err){}
+    if(!ok&&navigator.clipboard) navigator.clipboard.writeText(FRX_URL).catch(()=>{}); toast('Address copied. Paste it into your browser.'); return}
+});
+/* A dropped or picked .txt that is the price file goes to the price reader; everything else to the statement import as before. */
+{const o=impLoad; impLoad=async function(file,queue){
+  try{if(file&&file.size>0&&file.size<40e6&&!/\.(xlsx|xls|pdf)$/i.test(file.name||'')&&prcIs(await file.slice(0,20000).text())){await prcLoad(file); if(queue&&queue.length) return o.call(this,queue[0],queue.slice(1)); return}}catch(e){console.error(e)}
+  return o.apply(this,arguments)}}
+/* Home: one family strip instead of one per person. */
+{const o=freshStrip; freshStrip=function(){try{return frxStrip('home')}catch(e){console.error(e); return o.apply(this,arguments)}}}
+/* Investments › Holdings: the price button, the price card, the family strip and its list; a grey line under each value. */
+{const o=ownHoldings; ownHoldings=function(){let r=o.apply(this,arguments); try{
+  if(state.holdings.some(h=>MF_CLS.has(h.cls))) r=r.replace(/(<button class="btn" data-act="impPick">[\s\S]*?<\/button>)/,`$1<button class="btn" data-act="frxPick">${ic('download')}Drop today’s price file</button>`);
+  r=r.replace(/<p class="own-fresh">[\s\S]*?<\/p>/,'');
+  const i=r.indexOf('<div class="own-kts">'), add=prcCard()+frxStrip('inv');
+  if(i>=0) r=r.slice(0,i)+add+r.slice(i); else if(prc){const j=r.indexOf('</div>',r.indexOf('<div class="toolbar">')); if(j>=0) r=r.slice(0,j+6)+prcCard()+r.slice(j+6)}
+}catch(e){console.error(e)} return r}}
+{const o=ownRow; ownRow=function(h){let r=o.apply(this,arguments); try{
+  r=r.replace(/<span class="own-tag warn">Value is \d+ days old<\/span>/,'');
+  const v=`<td class="r">${fmt(h.value)}</td>`, i=r.indexOf(v); if(i>=0) r=r.slice(0,i)+`<td class="r">${fmt(h.value)}${frxLn(h)}</td>`+r.slice(i+v.length);
+}catch(e){console.error(e)} return r}}
+/* Property and Loans show the same grey line where they show a figure. */
+function frxAfter(r,key,mark,ln){const i=r.indexOf(`data-edit="${key}"`); if(i<0||!ln) return r; const j=r.indexOf(mark,i); return j<0?r:r.slice(0,j+mark.length)+ln+r.slice(j+mark.length)}
+{const o=ownProp; ownProp=function(){let r=o.apply(this,arguments); try{for(const h of state.holdings) if(h.cls==='realestate') r=frxAfter(r,'holdings:'+h.id,'<span>worth</span>',frxLn(h))}catch(e){console.error(e)} return r}}
+{const o=ownLoans; ownLoans=function(){let r=o.apply(this,arguments); try{for(const l of state.loans) if(l.src&&l.src.at) r=frxAfter(r,'loans:'+l.id,'<span>still to repay</span>',`<span class="frx-ln">${esc(frxText(l))}</span>`)}catch(e){console.error(e)} return r}}
+/* The edit form: the value field says where today's figure came from. */
+{const o=fmField; fmField=function(list,x,f){const r=o.apply(this,arguments); try{
+  if(x&&!isDraft(x.id)&&r.length&&((list==='holdings'&&f[0]==='value')||(list==='loans'&&f[0]==='balance'&&x.src&&x.src.at))){const k=r.findIndex(g=>g[0]===f[0]), fr=fresh(x);
+    if(k>=0&&fr&&fr.at){r[k]=r[k].slice(); r[k][5]=`${r[k][5]?r[k][5]+' ':''}This figure: ${frxText(x,fr)}${fr.word==='old'?' (old)':''}.`}}}catch(e){console.error(e)} return r}}
+/* The monthly reminder also asks for today's price file, once the family uses it. Never amounts or fund names. */
+{const o=freshRemItem; freshRemItem=function(){const r=o.apply(this,arguments); try{if(r&&frxPrices()) r.body='Download the holdings files from your apps, and today’s price file, then drop them into Roots.'}catch(e){} return r}}
+/* p3-fresh js end */
+
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'&&hasData()?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
@@ -12633,6 +12904,7 @@ function fmDone(){
   if(nw){
     if(list==='members'&&!(x.name||'').trim()) x.name='Person '+(state.members.length+1);
     if(list==='holdings'&&!x.asOf) x.asOf=Date.now();
+    if((list==='holdings'||list==='loans'&&x.balance>0)&&!(x.src&&x.src.at)) x.src={how:'typed',at:isoOf(x.asOf||Date.now())}; /* p3-fresh */
     state[list].push(x); draft=null; editing=null; sheetShut=Date.now(); save(); render(); fmLand(list,id,`Added “${esc(fmName(list,x))}”.`);
   }else{const ch=sheetDirty; editing=null; sheetShut=Date.now(); render(); if(ch) fmLand(list,id,'Saved.')}
 }
@@ -12928,7 +13200,7 @@ const IMP_NUM=new Set(['invested','avg','value','ltp','qty']), IMP_BAD=/p&l|p\/l
 const numRaw=v=>{if(typeof v==='number') return isFinite(v)?v:NaN; const t=String(v??'').replace(/[−–]/g,'-').replace(/rs\.?|inr|₹|\/-|[,\s\u00a0]/gi,'').replace(/^\((.*)\)$/,'-$1'); return t===''||/^(-+|—|n\/?a|nil)$/i.test(t)?0:/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)?parseFloat(t):NaN};
 const num=v=>numRaw(v)||0;
 const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN'), impQty=q=>q.toLocaleString('en-IN',{maximumFractionDigits:3});
-const IMP_CLS=new Set(['stocks','eqmf','hybmf','debtmf','gold','fd','silver','bonds','reit']), IMP_KEEP=['owner','cls','value','invested','qty','isin','imp','asOf','inst','ref'];
+const IMP_CLS=new Set(['stocks','eqmf','hybmf','debtmf','gold','fd','silver','bonds','reit']), IMP_KEEP=['owner','cls','value','invested','qty','isin','imp','asOf','inst','ref','src'];
 const IMP_ERR={
   empty:'This file is empty. Download the holdings report again from your broker or fund app, then try again.',
   pdf:'This is a PDF file. The app cannot read PDF statements yet, including the CAS from CAMS or KFintech. Ask CAMS or KFintech for the Excel version, or in your broker or fund app look for a Download or Export button that gives an Excel or CSV file.',
@@ -13181,7 +13453,7 @@ function applyImport(){
     if(h){job.changed.push([h.id,JSON.stringify(IMP_KEEP.reduce((o,k)=>(o[k]=h[k],o),{}))]); h.owner=owner; if(imp.cls[x.key]) h.cls=imp.cls[x.key]}
     else{h={id:uid(),owner,cls:impClass(x),name:x.name,monthly:0,stepup:null,ret:null}; state.holdings.push(h); job.added.push(h.id)}
     const held=(imp.held||x.src||'').trim();
-    h.value=Math.round(x.value); if(x.invested>0||!h.invested) h.invested=Math.round(x.invested); h.qty=x.qty; if(x.isin)h.isin=x.isin; h.asOf=job.asOf;
+    h.value=Math.round(x.value); if(x.invested>0||!h.invested) h.invested=Math.round(x.invested); h.qty=x.qty; if(x.isin)h.isin=x.isin; h.asOf=job.asOf; h.src={how:'statement',at:isoOf(job.asOf)}; /* p3-fresh */
     h.imp={kind:h.cls==='stocks'?'stocks':['gold','fd','silver','bonds','reit'].includes(h.cls)?x.kind:'mf',sig:imp.parts[x.part].sig,key:x.key,at:job.at}; if(held) h.imp.held=held;
     if(x.folios.length) h.imp.folios=x.folios.slice(0,500).map(String); if(x.cat) h.imp.cat=String(x.cat).slice(0,60); if(x.sub) h.imp.sub=String(x.sub).slice(0,60);
     impFundTags(h,x); // v6: investments (F12): plan and option; gold type
@@ -14044,7 +14316,7 @@ document.addEventListener('change',e=>{
   else if('opt' in el.dataset) v=numOrNull(v);
   else if(field==='name'){v=v.trim(); if(!v&&list==='members'&&!isDraft(id)) v='Person '+(state.members.indexOf(item)+1)}
   if(field.startsWith('split.')){item.split=item.split||{}; const k=field.slice(6); if(v===null||v<=0) delete item.split[k]; else item.split[k]=Math.min(100,v)}
-  else{item[field]=v; if(list==='holdings'&&field==='value') item.asOf=Date.now()}
+  else{item[field]=v; if(list==='holdings'&&field==='value'){item.asOf=Date.now(); item.src={how:'typed',at:isoOf(Date.now())}} if(list==='loans'&&field==='balance') item.src={how:'typed',at:isoOf(Date.now())}} /* p3-fresh: source and date */
   if(isDraft(id)){draft.t.add(field); draft.dirty=true} sheetDirty=true;
   fmSoon(el);
 });
