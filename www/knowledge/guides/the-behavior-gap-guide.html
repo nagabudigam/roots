@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to The Behavior Gap</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Mind shelf</div>
+  <h1>The Behavior Gap, <em>closing the gap between a fund and you</em></h1>
+  <div class="by">Carl Richards · 2012</div>
+  <p class="lede">Shows how our own decisions, more than markets, cost us returns. Good for anyone who has sold after a fall or bought after a rally, or whose plan keeps changing with the news.</p>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#tbg-behaviour-gap">Start with the gap →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="tbg-behaviour-gap" data-title="The behaviour gap">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">The real leak</div><h2>The gap between fund returns and what investors earn</h2></div>
+  <p class="bigidea">A fund can do well while its average investor does badly. The difference is our own timing, which we can fix without forecasting anything.</p>
+  <p>Two people can hold the same fund for the same years and end up in different places. One keeps adding every month. The other watches the news, buys after a strong run because it feels safe, and sells after a fall because it feels frightening. The fund's return is the same; their results are not. The distance between the two is the behaviour gap.</p>
+  <p>We cannot control the market. We can control what we do. That is why the book puts effort into a plan written down when calm, and into ignoring forecasts and hot tips.</p>
+  <p>Measure yourself by a different yardstick: not by this year's return, but by whether you stuck to the plan.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>The gap in one picture</figcaption>
+  <div class="sub">Made-up numbers; the point is the size of the difference.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="A fund can earn 10 percent a year while its average investor earns about 6 percent, because of badly timed buying and selling"><text x="20" y="18" font-size="14" fill="var(--ink)" font-weight="600">Yearly return, an illustration</text><line x1="20" y1="200" x2="400" y2="200" stroke="var(--grid)" stroke-width="1.5"/><rect x="70" y="60" width="80" height="140" rx="6" fill="var(--series-1)"/><rect x="250" y="116" width="80" height="84" rx="6" fill="var(--warm)"/><text x="110" y="52" font-size="15" fill="var(--ink)" font-weight="600" text-anchor="middle">10%</text><text x="290" y="108" font-size="15" fill="var(--ink)" font-weight="600" text-anchor="middle">6%</text><text x="110" y="220" font-size="12.5" fill="var(--ink2)" text-anchor="middle">The fund</text><text x="290" y="220" font-size="12.5" fill="var(--ink2)" text-anchor="middle">Its average investor</text><line x1="150" y1="60" x2="250" y2="60" stroke="var(--warm-soft)" stroke-width="1"/><text x="200" y="50" font-size="12" fill="var(--warm)" font-weight="600" text-anchor="middle">the behaviour gap</text><line x1="330" y1="116" x2="330" y2="60" stroke="var(--warm)" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="150" y1="60" x2="330" y2="60" stroke="var(--warm)" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+</figure>
+<figure>
+  <figcaption>How the gap forms</figcaption>
+  <div class="sub">Buying when sure and selling when afraid, in that order.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="The usual mistake: buying after a rally when feeling confident and selling after a fall when frightened"><text x="20" y="18" font-size="14" fill="var(--ink)" font-weight="600">One investor's timing (made-up)</text><path d="M30 150 L80 120 L130 70 L180 55 L230 110 L280 175 L330 160 L385 90" fill="none" stroke="var(--series-2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="180" cy="55" r="7" fill="var(--warm)"/><text x="180" y="40" font-size="12" fill="var(--warm)" font-weight="600" text-anchor="middle">bought: feels sure</text><circle cx="280" cy="175" r="7" fill="var(--warm)"/><text x="280" y="198" font-size="12" fill="var(--warm)" font-weight="600" text-anchor="middle">sold: feels afraid</text><circle cx="385" cy="90" r="5" fill="var(--good)"/><text x="412" y="76" font-size="12" fill="var(--good)" text-anchor="end">recovery missed</text><text x="20" y="236" font-size="12" fill="var(--ink3)">Prices rose after the sale. Staying put would have beaten it.</text></svg>
+</figure>
+</div></div>
+<div class="col">
+<div class="calc" id="calc-gap">
+    <div class="t">What could the behaviour gap cost you?</div>
+    <div class="row">
+      <label>Monthly SIP (₹)<input type="number" id="bg-sip" value="15000" step="1000" data-money><span class="hint"></span></label>
+      <label>Years<input type="number" id="bg-yrs" value="20" min="1" max="40"></label>
+      <label>Fund return (% a year)<input type="number" id="bg-f" value="10" step="0.5"></label>
+      <label>What you earn if you time it (% a year)<input type="number" id="bg-i" value="7" step="0.5"></label>
+    </div>
+    <div class="out" id="bg-out"></div>
+    <div class="note">A sketch with made-up returns; tax ignored. The gap varies from person to person.</div>
+  </div>
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Decide your plan when calm</b> and write it down.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Do not change it for a single piece of news.</b> undefined</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Avoid checking your portfolio daily.</b> Once a month is enough.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Measure yourself by whether you stuck to the plan.</b> The return is the market's job.</div></div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Stay-the-course checklist</h4><ul>
+    <li>You have not sold investments because of a short-term fall.</li>
+    <li>You have a written plan that you can find in under a minute.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="tbg-simple-plan" data-title="Simple and slow">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Boring works</div><h2>Simple, low-cost, slow and steady wins</h2></div>
+  <p class="bigidea">Nobody can predict markets reliably, so spend your effort on a plan you can follow. Simple, low-cost and slow usually beats clever.</p>
+  <p>The book asks you to be honest about forecasting: it is very hard, and the people who do it for a living are wrong often. So choose an approach that does not depend on it. Broad index funds, a sensible mix of shares and safe money, low cost and regular adding usually do as well as complex plans, with fewer ways to go wrong.</p>
+  <p>Choose a mix you could hold through a fall of thirty or forty percent without panic. A mix that looks best on paper is useless if you abandon it at the worst time.</p>
+  <p>Time does a lot of the work. Compounding is back-loaded, so much of a famous investor's wealth came late in life. It rewards people who stay. Rebalance on a calendar rather than on the news.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>What a fall would feel like</figcaption>
+  <div class="sub">Rupee fall on the whole portfolio. An illustration of the arithmetic.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="If shares fall by 40 percent and safe money holds steady, a 70 percent shares mix falls 28 percent, 50 percent shares falls 20, and 30 percent falls 12"><text x="20" y="18" font-size="14" fill="var(--ink)" font-weight="600">Whole-portfolio fall if shares drop 40%</text><line x1="20" y1="200" x2="400" y2="200" stroke="var(--grid)" stroke-width="1.5"/><rect x="50" y="60" width="80" height="140" rx="6" fill="var(--warm)"/><text x="90" y="54" font-size="15" fill="var(--ink)" font-weight="600" text-anchor="middle">28%</text><text x="90" y="220" font-size="12.5" fill="var(--ink2)" text-anchor="middle">70 in shares</text><rect x="160" y="100" width="80" height="100" rx="6" fill="var(--series-2)"/><text x="200" y="94" font-size="15" fill="var(--ink)" font-weight="600" text-anchor="middle">20%</text><text x="200" y="220" font-size="12.5" fill="var(--ink2)" text-anchor="middle">50 in shares</text><rect x="270" y="140" width="80" height="60" rx="6" fill="var(--good)"/><text x="310" y="134" font-size="15" fill="var(--ink)" font-weight="600" text-anchor="middle">12%</text><text x="310" y="220" font-size="12.5" fill="var(--ink2)" text-anchor="middle">30 in shares</text><text x="210" y="242" font-size="12" fill="var(--ink3)" text-anchor="middle">Pick the mix you could hold through a fall without selling.</text></svg>
+</figure>
+<figure>
+  <figcaption>Growth comes late</figcaption>
+  <div class="sub">Staying put is how you get to the steep part.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Compounding is back-loaded: most of the money made over a long life comes in the final years"><text x="20" y="18" font-size="14" fill="var(--ink)" font-weight="600">Wealth over a long life (illustration)</text><line x1="40" y1="210" x2="400" y2="210" stroke="var(--grid)" stroke-width="1.5"/><path d="M40 210 L52 210 L64 209 L77 209 L89 208 L101 208 L113 207 L125 207 L138 206 L150 205 L162 204 L174 203 L186 201 L199 199 L211 196 L223 193 L235 190 L247 186 L260 181 L272 175 L284 168 L296 161 L308 152 L321 142 L333 131 L345 118 L357 104 L369 88 L382 70 L394 50 L406 28" fill="none" stroke="var(--good)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect opacity=".55" x="300" y="40" width="100" height="170" rx="0" fill="var(--good-soft)"/><text x="240" y="70" font-size="12" fill="var(--ink)" font-weight="600" text-anchor="middle">most of the</text><text x="240" y="86" font-size="12" fill="var(--ink)" font-weight="600" text-anchor="middle">growth is late →</text><text x="60" y="232" font-size="12" fill="var(--ink3)">start</text><text x="350" y="232" font-size="12" fill="var(--ink3)" text-anchor="middle">late years</text><text x="20" y="246" font-size="13" fill="var(--ink2)"></text></svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Pick an asset mix you could hold through a 30-40% fall</b> without panic.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Prefer products you can explain simply.</b> undefined</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Keep costs low and stay invested.</b> undefined</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Rebalance on a schedule,</b> not on news.</div></div>
+  <div class="callout india"><b class="k">In India</b>Index funds on broad Indian indices are widely available; compare their costs and tracking difference.</div>
+  <div class="callout dated">The figure that a famous investor made most of his wealth after fifty is widely quoted; treat it as illustrative.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Simple-plan checklist</h4><ul>
+    <li>You know the fall your mix could bring, in rupees.</li>
+    <li>You can explain every holding in a sentence.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="tbg-emotional-ties" data-title="Emotional ties">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Feelings and holdings</div><h2>Watch emotional ties to particular holdings</h2></div>
+  <p class="bigidea">Money is tied to feeling. Notice the pull of a particular holding, ask whether it still serves your goal, and learn from past mistakes.</p>
+  <p>A father leaves his shares to his son, and the son keeps them forever because selling would feel like betrayal. An employee loads up on her own company's stock because she believes in it. Both are acting from feeling, not from the plan.</p>
+  <p>The first step is simply to notice. What do I feel when I look at this holding? The second is to ask the cold question: would I buy this today, for this goal, at this size? If not, the holding stays only because of an emotion, and you should be honest about that.</p>
+  <p>Own up to past mistakes too, without drama. Write down what happened and what triggered it, and look for patterns. If it is too hard alone, a trusted outsider can look with fresh eyes.</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>When pay and savings share a risk</figcaption>
+  <div class="sub">If your employer has a bad year, you could lose twice.</div>
+  <svg viewBox="0 0 860 250" role="img" aria-label="Holding your employer's shares puts your pay and your savings at risk from the same event"><circle cx="250" cy="125" r="95" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><circle cx="380" cy="125" r="95" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2.5"/><text x="215" y="115" font-size="14" fill="var(--ink)" font-weight="600" text-anchor="middle">Your pay</text><text x="215" y="135" font-size="12.5" fill="var(--ink2)" text-anchor="middle">and job</text><text x="425" y="115" font-size="14" fill="var(--ink)" font-weight="600" text-anchor="middle">Savings in</text><text x="425" y="135" font-size="12.5" fill="var(--ink2)" text-anchor="middle">employer shares</text><text x="315" y="122" font-size="12.5" fill="var(--warm)" font-weight="600" text-anchor="middle">both fall</text><text x="315" y="140" font-size="12.5" fill="var(--warm)" font-weight="600" text-anchor="middle">together</text><rect x="520" y="40" width="320" height="170" rx="16" fill="var(--soft)" stroke="var(--rule)"/><text x="540" y="70" font-size="14" fill="var(--ink)" font-weight="600">Questions for any holding</text><text x="540" y="100" font-size="13" fill="var(--ink)">Would I buy this today, for this goal?</text><text x="540" y="128" font-size="13" fill="var(--ink)">Does a bad year hit my job too?</text><text x="540" y="156" font-size="13" fill="var(--ink)">Did it come as a gift or an inheritance?</text><text x="540" y="184" font-size="13" fill="var(--ink)">Who could look at it with fresh eyes?</text></svg>
+</figure></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Once a year, ask of each holding:</b> would I buy this today for this goal?</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not hold much of your own employer's stock,</b> as job and savings fall together.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Write down past errors</b> and what triggered them.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Ask a trusted outsider</b> to look at emotional holdings.</div></div>
+  <div class="callout india"><b class="k">In India</b>Inherited property, gold and family-business shares are common in Indian families and deserve a calm review.</div>
+  <table class="tbl"><thead><tr><th>When</th><th>What I did</th><th>What set it off</th><th>What I will do next time</th></tr></thead><tbody>
+    <tr><td>Year</td><td>Sold after a fall</td><td>Alarming news, a worried relative</td><td>Wait one week, read my plan</td></tr>
+    </tbody></table>
+  <div class="checks"><div class="k">You're on track if</div><h4>Emotional-holdings checklist</h4><ul>
+    <li>You reviewed each inherited or emotional holding this year.</li>
+    <li>Your employer's shares are a small part of your savings.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="ch" id="tbg-values" data-title="Values first">
+<div class="col">
+  <div class="chhead"><div class="chnum">4</div><div class="chkick">What money is for</div><h2>Tie money choices to what matters to you</h2></div>
+  <p class="bigidea">Let your values and life goals steer money choices, not comparison with others. Knowing what you want makes it easy to say no.</p>
+  <p>Ask most people what their money is for and they will list products. Ask what they want from life and a short list of people, time and security appears. The book suggests starting from that list.</p>
+  <p>Beyond a certain level, more money adds little to how content we feel day to day, while relationships add a lot. Comparing yourself with neighbours and cousins is a sure way to spend on things you do not care about.</p>
+  <p>Write the three things you most want money to do. Spend freely on those and cut elsewhere. Talk it through with your spouse before the budget is made, so the numbers carry something you both agreed on.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Contentment and money</figcaption>
+  <div class="sub">An illustration of the flattening, not a measured curve.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Beyond a point, more money adds little to happiness, while time with people adds a lot"><text x="20" y="18" font-size="14" fill="var(--ink)" font-weight="600">Day-to-day contentment (illustration)</text><line x1="40" y1="210" x2="400" y2="210" stroke="var(--grid)" stroke-width="1.5"/><line x1="40" y1="210" x2="40" y2="34" stroke="var(--grid)" stroke-width="1.5"/><path d="M40 200 C 100 100, 160 75, 400 62" fill="none" stroke="var(--series-1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 190 C 120 160, 250 110, 400 50" fill="none" stroke="var(--good)" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/><text x="70" y="70" font-size="12.5" fill="var(--series-1)" font-weight="600">more money</text><text x="215" y="150" font-size="12.5" fill="var(--good)" font-weight="600">time with people</text><text x="220" y="232" font-size="12" fill="var(--ink3)" text-anchor="middle">income and spending →</text></svg>
+</figure>
+<figure>
+  <figcaption>Three values, then the budget</figcaption>
+  <div class="sub">A short list does the sorting for you.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Three things you most want your money to do get free spending; the rest is trimmed"><text x="20" y="18" font-size="14" fill="var(--ink)" font-weight="600">Values before the budget</text><rect x="20" y="32" width="170" height="36" rx="10" fill="var(--good-soft)" stroke="var(--good)"/><text x="105" y="55" font-size="12.5" fill="var(--ink)" text-anchor="middle">1. Family time</text><rect x="20" y="76" width="170" height="36" rx="10" fill="var(--good-soft)" stroke="var(--good)"/><text x="105" y="99" font-size="12.5" fill="var(--ink)" text-anchor="middle">2. Parents' care</text><rect x="20" y="120" width="170" height="36" rx="10" fill="var(--good-soft)" stroke="var(--good)"/><text x="105" y="143" font-size="12.5" fill="var(--ink)" text-anchor="middle">3. Children's learning</text><line x1="194" y1="86" x2="226" y2="86" stroke="var(--ink3)" stroke-width="2"/><path d="M218.8 82.5 L226 86 L218.8 89.5" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round"/><rect x="230" y="32" width="170" height="124" rx="12" fill="var(--good-soft)" stroke="var(--good)"/><text x="315" y="60" font-size="14" fill="var(--good)" font-weight="600" text-anchor="middle">Spend freely</text><text x="315" y="84" font-size="12.5" fill="var(--ink2)" text-anchor="middle">on these three,</text><text x="315" y="102" font-size="12.5" fill="var(--ink2)" text-anchor="middle">and plan for them</text><rect x="20" y="170" width="380" height="64" rx="12" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="210" y="196" font-size="12.5" fill="var(--ink)" text-anchor="middle">Trim the rest: spending that only matches</text><text x="210" y="216" font-size="12.5" fill="var(--ink)" text-anchor="middle">neighbours and relatives</text></svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Write the three things you most want your money to do.</b> undefined</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Spend freely on those and cut elsewhere.</b> undefined</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Avoid comparing with neighbours or relatives.</b> undefined</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Discuss values with your spouse</b> before the budget.</div></div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Values checklist</h4><ul>
+    <li>You and your spouse have the same three priorities.</li>
+    <li>You can name one spending habit you dropped because it did not serve them.</li>
+  </ul></div>
+</div>
+</section>
+
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">Closing the gap is a few written lines and one honest look at your holdings. Do it this week while things are calm.</p>
+  <ol class="steps">
+    <li><b>Write the plan.</b> One page: your goals, your mix and what you will do in a 30 percent fall.</li>
+    <li><b>Remove the news.</b> Turn off market alerts and set one day a month to look at your portfolio.</li>
+    <li><b>Ask the question.</b> For each holding, would I buy it today for this goal? Mark any that fail.</li>
+    <li><b>Start a mistake log.</b> Write down one past decision you regret and what set it off.</li>
+    <li><b>Share the three.</b> Agree your three money priorities with your spouse.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>My plan is on one page.</li>
+    <li>I have one portfolio-check day a month.</li>
+    <li>We agreed on three priorities.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer><p>An unofficial companion to <i>The Behavior Gap</i> by Carl Richards (2012), written for Roots in our own words with no text from the book. Illustrations are made-up examples, not real data.  No fund, company or product is named or recommended, and nothing here is personal financial advice; for your own decisions talk to a SEBI-registered investment adviser.</p></footer>
+</main>
+</div>
+<script src="guide-kit.js"></script>
+<script>
+(() => {
+
+GK.calc('#calc-gap',()=>{const a=GK.num('#bg-sip'),y=GK.num('#bg-yrs'),f=GK.num('#bg-f'),i=GK.num('#bg-i'),o=document.getElementById('bg-out');
+ if(!a||!y){o.textContent='Enter a SIP and years.';return;}
+ const A=GK.fvSip(a,f/100,y),B=GK.fvSip(a,i/100,y);
+ o.innerHTML='Staying put at '+f+'% grows to <b>'+GK.inr(A)+'</b>; earning '+i+'% grows to <b>'+GK.inr(B)+'</b>. The gap is <b>'+GK.inr(Math.max(A-B,0))+'</b>.';});
+
+})();
+</script>
+</body>
+</html>

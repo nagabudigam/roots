@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to The Art of the Start</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Other shelf</div>
+  <h1>The Art of the Start, <em>start small, say it simply</em></h1>
+  <div class="by">Guy Kawasaki · 2004</div>
+  <p class="lede">A hands-on guide for anyone starting a venture, covering purpose, pitching, hiring and living lean. Best for a family member planning a side business.</p>
+  <figure style="margin:6px 0 10px">
+    <figcaption>Two pots, one wall</figcaption>
+    <div class="sub">The guard rail for a first venture: a small business pot that can fail without hurting the family pot.</div>
+    <svg viewBox="0 0 860 215" role="img" aria-label="Family money and business money kept in two separate pots, with a wall between them; the business pot is small and tested step by step">
+  <rect x="20" y="40" width="360" height="110" rx="16" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
+  <text x="40" y="72" font-size="16" font-weight="600" fill="var(--ink)">Family money</text>
+  <g font-size="13" fill="var(--ink2)"><text x="40" y="98">Emergency fund, home, goals, parents' needs</text><text x="40" y="118">Never put at risk for a first venture</text></g>
+  <rect x="420" y="46" width="14" height="98" rx="4" fill="var(--warm)"/><text x="427" y="164" font-size="12" font-weight="600" fill="var(--warm)" text-anchor="middle">wall</text>
+  <rect x="480" y="62" width="200" height="78" rx="16" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="498" y="92" font-size="16" font-weight="600" fill="var(--ink)">Business money</text>
+  <g font-size="13" fill="var(--ink2)"><text x="498" y="114">small, separate account</text><text x="498" y="130">you can afford to lose</text></g>
+  <g stroke="var(--ink3)" stroke-width="2.5" fill="none"><path d="M690 100 H740"/><path d="M732 93 L742 100 L732 107"/></g>
+  <g font-size="13.5" font-weight="600" fill="var(--ink)"><text x="752" y="96">Small, paid</text><text x="752" y="114">first steps</text></g>
+  <text x="430" y="200" font-size="13" fill="var(--ink3)" text-anchor="middle">Start with a clear reason, a short plan and a first step, not perfect conditions.</text>
+</svg>
+  </figure>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. The book is for people starting ventures; this guide keeps the parts that protect a family's money. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#aots-start-lean">Start small →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="aots-start-lean" data-title="Start lean">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">Begin small</div><h2>If you start a business, start small and spend carefully</h2></div>
+  <p class="bigidea">Begin with a clear reason, a short plan and a first step, rather than waiting for perfect conditions. Grow on little outside money and watch every expense.</p>
+  <p>The book's first advice is to start. People wait for the ideal moment, the ideal plan or the ideal funding, and the moment never comes. A better path is a clear reason for doing it, a short plan, and a first step you can take now, small enough that you can learn from it.</p>
+  <p>Growing with little outside money is called <dfn data-tip="Building a business using your own small savings and the money your first customers pay, instead of raising large outside funds.">bootstrapping</dfn>. It forces good habits: you watch each expense, hire only when work demands it, and aim to get paid early, because every month of runway is time to learn what customers want. A lean business that survives is worth more than a lavish one that does not.</p>
+  <p>For a family, the key is the wall. Keep a personal emergency fund apart from business money. Test the idea at small scale before quitting a job. And do not put household savings, or the family home, at risk for a first venture. If the business fails, the family should barely notice.</p>
+  <p>One more habit pays off: get paid early. Ask a customer for a deposit or an advance where that is normal, so early sales fund the next step instead of your savings. Until the business pays you a steady amount, treat your own salary as the family's income, not the business's.</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>Spending lean buys time to learn</figcaption>
+  <div class="sub">An illustration: the same ₹3 lakh business pot under two ways of spending.</div>
+  <svg viewBox="0 0 860 190" role="img" aria-label="With a 3 lakh pot, spending 30,000 a month gives 10 months to find paying customers; spending 75,000 a month gives only 4 months">
+  <g font-size="14" font-weight="600" fill="var(--ink)"><text x="20" y="45">Lean: ₹30,000 a month</text><text x="20" y="105">Fancy launch: ₹75,000 a month</text></g>
+  <rect x="270" y="22" width="500" height="36" rx="8" fill="var(--good)"/><rect x="270" y="82" width="200" height="36" rx="8" fill="var(--warm)"/>
+  <g font-size="14" font-weight="600"><text x="286" y="46" fill="var(--paper)">10 months to find paying customers</text><text x="486" y="106" fill="var(--ink)">4 months</text></g>
+  <text x="270" y="150" font-size="13" fill="var(--ink2)">Watch every expense, hire only when needed, and aim to get paid early.</text>
+  <text x="270" y="172" font-size="12" fill="var(--ink3)">Months of runway = business pot divided by monthly spending, before any sales.</text>
+</svg>
+</figure></div>
+<div class="col">
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Keep a personal emergency fund</b> separate from business money.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Test the idea at small scale</b> before quitting a job.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Watch costs closely</b> and hire only when needed.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not put household savings or the family home at risk</b> for a first venture.</div></div>
+  <div class="callout india"><b class="k">In India</b>In India you may need business registration, GST and separate accounts; check with a chartered accountant. Keep invoices and bank records clean from the first sale.</div>
+  <div class="callout good"><b class="k">A simple test of the wall</b>If the business lost every rupee you put in, would your family's goals, EMIs and emergency fund stay untouched? If not, the pot is too big. Lower it until the answer is yes.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Start-lean checklist</h4><ul>
+    <li>Your emergency fund and household savings are not part of the business.</li>
+    <li>You have a monthly spending limit for the business and know your runway in months.</li>
+    <li>You have a first small step you can take this week.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="aots-pitch-and-team" data-title="Pitch and partners">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Say it, share it</div><h2>Explain your idea simply and pick the right partners</h2></div>
+  <p class="bigidea">Explain the business in two sentences, then in a short, plain pitch. Choose partners whose skills differ from yours, and put any family money in writing.</p>
+  <p>You pitch constantly, not only to investors but to customers, suppliers, partners and your own family. The book advises keeping it short: a few slides, a short time and large print, with a clear statement of the problem and why you can solve it. If you cannot explain the business in two sentences, you may not yet understand it yourself.</p>
+  <p>Choose partners and early hires whose skills differ from yours. Two people with the same strengths leave the same gaps. Agree on who does what, and who decides, at the start, when everyone still likes each other.</p>
+  <p>Be especially careful with money from relatives. Borrowed family money is a risk to the relationship as well as to the savings. Write the terms down: how much, what they get, when and how it is repaid, and what happens if the business fails. A clear note protects the family more than good intentions.</p>
+  <p>A pitch ends with a clear ask: what you want from this listener, whether it is an order, an introduction or some time. A vague ending leaves people nodding and doing nothing.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>A short pitch</figcaption>
+  <div class="sub">Five parts, in plain words.</div>
+  <svg viewBox="0 0 420 200" role="img" aria-label="A short pitch in five parts: the problem, your fix, why you, the numbers and the ask">
+  <rect x="10" y="30" width="70" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><text x="45" y="61" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Problem</text><rect x="88" y="30" width="70" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><text x="123" y="61" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Your fix</text><rect x="166" y="30" width="70" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><text x="201" y="61" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Why you</text><rect x="244" y="30" width="70" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><text x="279" y="61" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Numbers</text><rect x="322" y="30" width="70" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><text x="357" y="61" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="middle">The ask</text>
+  <g font-size="13" fill="var(--ink2)"><text x="10" y="118">Two sentences first, then the rest.</text><text x="10" y="138">Few slides, short time, large print.</text><text x="10" y="158">Back every claim with a fact or a number.</text></g>
+  <text x="10" y="186" font-size="12" fill="var(--ink3)">An illustration of one common shape.</text>
+</svg>
+</figure>
+<figure>
+  <figcaption>Family money: put it in writing</figcaption>
+  <div class="sub">The questions a note should answer.</div>
+  <svg viewBox="0 0 420 200" role="img" aria-label="A card of terms to write down for any family or friends' money: amount, what they get, when and how repaid, what if it fails, who decides">
+  <rect x="10" y="10" width="400" height="180" rx="14" fill="var(--paper)" stroke="var(--rule)" stroke-width="2"/>
+  <text x="28" y="40" font-size="14" font-weight="600" fill="var(--ink)">Write these down before any money moves</text>
+  <g font-size="13" fill="var(--ink2)">
+  <text x="44" y="70">How much, and by what date</text><text x="44" y="94">What they get in return</text><text x="44" y="118">When and how it is repaid</text><text x="44" y="142">What happens if it fails</text><text x="44" y="166">Who decides what</text></g>
+  <g fill="var(--good)"><circle cx="30" cy="66" r="5"/><circle cx="30" cy="90" r="5"/><circle cx="30" cy="114" r="5"/><circle cx="30" cy="138" r="5"/><circle cx="30" cy="162" r="5"/></g>
+</svg>
+</figure>
+</div></div>
+<div class="col">
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Explain the business in two sentences first.</b> If you cannot, simplify.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Write terms down for any money taken from family or friends.</b> Put a date on it.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Choose partners with different skills</b> and agree roles early.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Treat borrowed family money as a risk to the relationship.</b> Take only what the family can afford to lose.</div></div>
+  <div class="callout india"><b class="k">In India</b>Informal family loans are common in India and often have no paperwork. A simple signed note or a bank transfer with a clear purpose protects everyone; ask a chartered accountant or lawyer about anything larger.</div>
+  <h3>Questions to ask a would-be partner</h3>
+  <ul class="tight"><li>What can you do that I cannot, and what will you own?</li><li>How many hours a week can you really give, and for how long?</li><li>What happens if one of us wants to leave, or the money runs out?</li></ul>
+  <div class="callout">Hire slowly and only for a gap that is hurting the business today. Each early hire is a monthly cost that shortens your runway, so try a short paid trial task before any long commitment.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Pitch-and-partners checklist</h4><ul>
+    <li>You can explain the business in two sentences to a relative.</li>
+    <li>Terms for any family or friends' money are written and signed.</li>
+    <li>Roles and decisions are agreed in writing with any partner.</li>
+  </ul></div>
+</div>
+</section>
+
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">A first venture is a small experiment with a wall around it. Four steps for this week.</p>
+  <ol class="steps">
+    <li><b>Build the wall.</b> Open a separate account for the business and set a cap for what it may hold; keep the emergency fund untouched.</li>
+    <li><b>Write your reason and first step.</b> Two lines: why you are doing it, and one thing you can do within seven days.</li>
+    <li><b>Say it in two sentences.</b> Tell it to a friend and ask them to repeat it back.</li>
+    <li><b>Write terms for any family money.</b> If a relative will put in money, put the five answers on paper before anything moves.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>The business account is separate.</li>
+    <li>My two sentences are written.</li>
+    <li>Terms for family money, if any, are on paper.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer>
+  <p>An unofficial reading companion to <i>The Art of the Start</i> by Guy Kawasaki (2004), written for the Roots app in our own words; it contains no text from the book. Examples in the drawings are made up to show an idea. Illustrations are not real data. No fund, company or product is named or recommended. This is general education, not personal financial advice; for specific decisions talk to a SEBI-registered investment adviser.</p>
+</footer>
+</main>
+</div>
+
+<script src="guide-kit.js"></script>
+</body>
+</html>

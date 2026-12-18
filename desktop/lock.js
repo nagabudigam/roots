@@ -3,6 +3,7 @@
    The passphrase is asked again once a week and after the Mac restarts, as on an iPhone.
    Nothing here touches the network. */
 const { app, ipcMain, safeStorage, systemPreferences, powerMonitor } = require('electron');
+const { AUTOLOCK } = require('./privacy');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -53,8 +54,8 @@ function setup(getWin) {
   ipcMain.handle('bio:passOk', (_e, who) => { const o = read(), p = o.people[id(who)]; if (p) { p.passAt = Date.now(); write(o); } return true; });
   ipcMain.handle('bio:remove', (_e, who) => { const o = read(); if (who === '*') o.people = {}; else delete o.people[id(who)]; write(o); return true; });
 
-  /* Auto-lock: the page is told to lock when the screen locks or the Mac goes to sleep. */
-  const lock = why => { const w = getWin(); if (w && !w.isDestroyed()) w.webContents.send('host:lock', why); };
+  /* Auto-lock: the page is told to lock when the screen locks or the Mac goes to sleep (release builds only, privacy.js). */
+  const lock = why => { if (!AUTOLOCK) return; const w = getWin(); if (w && !w.isDestroyed()) w.webContents.send('host:lock', why); };
   powerMonitor.on('lock-screen', () => lock('screen'));
   powerMonitor.on('suspend', () => lock('sleep'));
   /* A steady tick from here, because the page's own timers are slowed down while its window is in the background. */

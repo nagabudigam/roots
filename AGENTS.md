@@ -119,6 +119,9 @@ Delete the script afterwards.
 - Encryption: random 32-byte data key, AES-256-GCM, slots wrapped with PBKDF2-SHA256 at 600,000 iterations
   (WebCrypto only). With sign-in on, nothing with amounts reaches disk unencrypted (`signin-smoke.js`).
 - Locking zeroes the key and sets `state = null`; it triggers on screen lock, sleep, idle and window close.
+- Automatic locking (idle, window hidden, screen lock, sleep) runs in release builds only (`AUTOLOCK` in
+  `desktop/privacy.js`). Builds for this Mac open once and stay open (owner's decision, Dec 2026); "Lock now" still
+  locks and the data on disk stays encrypted. `signin-smoke.js` sets `ROOTS_AUTOLOCK=1` to test the locking.
 - Model output is escaped and can only produce `GO:` (open a page) and `DO: whatif` actions.
 - Excel and PDF exports keep their "this file is not locked" warning.
 - Policy PDFs: encrypted (AES-GCM) with `state.docKey`, which lives inside the record, so they are as locked as the record;

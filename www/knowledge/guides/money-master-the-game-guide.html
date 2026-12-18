@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to Money: Master the Game</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Core shelf</div>
+  <h1>Money: Master the Game, <em>a staircase to freedom</em></h1>
+  <div class="by">Tony Robbins · 2014</div>
+  <p class="lede">A big-picture guide to building lasting financial security in stages, based on talks with top investors. Best for families at the start of serious saving and investing.</p>
+  <figure style="margin:6px 0 10px">
+    <figcaption>Four levels of money, one above the other</figcaption>
+    <div class="sub">Each step is a bigger yearly income that your savings could pay for. Climb in order; do not skip the base.</div>
+    <svg viewBox="0 0 860 230" role="img" aria-label="Four rising steps: security covers basics, independence covers today's lifestyle, freedom adds big wishes, absolute freedom is anything you want">
+      <rect x="30" y="150" width="195" height="70" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+      <rect x="235" y="115" width="195" height="105" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+      <rect x="440" y="80" width="195" height="140" rx="8" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
+      <rect x="645" y="45" width="195" height="175" rx="8" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
+      <g font-size="14.5" font-weight="600" fill="var(--ink)"><text x="44" y="176">1 Security</text><text x="249" y="141">2 Independence</text><text x="454" y="106">3 Freedom</text><text x="659" y="71">4 Absolute freedom</text></g>
+      <g font-size="12" fill="var(--ink2)">
+        <text x="44" y="196">basics are paid for</text>
+        <text x="249" y="161">today's whole lifestyle</text><text x="249" y="179">is paid for</text>
+        <text x="454" y="126">add your three</text><text x="454" y="144">biggest wishes</text>
+        <text x="659" y="91">anything you want,</text><text x="659" y="109">without a second thought</text>
+      </g>
+    </svg>
+  </figure>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. The book is written for Americans, so this guide adds notes for Indian families. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#mmg-security-before-more">Start with the four levels →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="mmg-security-before-more" data-title="Four levels of money">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">Know your target</div><h2>Build security first, then independence, then freedom</h2></div>
+  <p class="bigidea">Before choosing any investment, decide what you are saving for. The book offers four levels: pay for the basics, then your current lifestyle, then your big wishes, then anything at all.</p>
+  <p>Level one is <b>security</b>: what the basics cost in a year. Housing, electricity and water, food, travel to work, school fees and insurance premiums, added up each month and multiplied by twelve. If your investments could pay that bill for ever, nobody could push you into a corner.</p>
+  <p>Level two is <b>independence</b>: the same sum for your whole present lifestyle, including eating out, holidays and the help at home. Level three, <b>freedom</b>, adds the three things you most want beyond that, such as a bigger home, a child studying abroad, or a place in the hills. The last level is anything you wish and is mostly a direction, not a plan.</p>
+  <p>To turn a yearly bill into a pot, you multiply it. The book multiplies by 20, which suits a US withdrawal habit of about 5% a year. Indian prices rise faster, so many planners use 25 to 33. The same ₹6 lakh a year needs a very different pot depending on that one number.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>The same spending, three different pots</figcaption>
+  <div class="sub">Yearly spending of ₹6 lakh (₹50,000 a month), multiplied by 20, 25 and 33. A bigger multiple is a safer, larger target.</div>
+  <svg viewBox="0 0 860 190" role="img" aria-label="Yearly spending of 6 lakh needs a pot of 1.2 crore at 20 times, 1.5 crore at 25 times and about 2 crore at 33 times">
+    <g font-size="14" font-weight="600" fill="var(--ink)"><text x="20" y="40">20× (the book)</text><text x="20" y="92">25×</text><text x="20" y="144">33× (more cautious)</text></g>
+    <rect x="200" y="20" width="339" height="30" rx="6" fill="var(--series-1)"/>
+    <rect x="200" y="72" width="424" height="30" rx="6" fill="var(--series-1)"/>
+    <rect x="200" y="124" width="560" height="30" rx="6" fill="var(--good)"/>
+    <g font-size="14" font-weight="600" fill="var(--ink)"><text x="549" y="41">₹1.2 Cr</text><text x="634" y="93">₹1.5 Cr</text><text x="770" y="145">₹2 Cr</text></g>
+    <text x="200" y="178" font-size="12" fill="var(--ink3)">Pot = yearly spending × multiple. Yearly spending is the same in each bar; only your caution changes.</text>
+  </svg>
+</figure>
+</div>
+<div class="col">
+  <div class="calc" id="calc-lvl">
+    <div class="t">What are your three levels worth?</div>
+    <div class="row">
+      <label>Monthly basics (₹)<input type="number" id="lv-b" value="50000" step="5000" data-money><span class="hint"></span></label>
+      <label>Monthly full lifestyle (₹)<input type="number" id="lv-l" value="90000" step="5000" data-money><span class="hint"></span></label>
+      <label>Extra a month for your 3 wishes (₹)<input type="number" id="lv-w" value="30000" step="5000" data-money><span class="hint"></span></label>
+    </div>
+    <div class="row">
+      <label>Multiple of yearly spending<select id="lv-x"><option value="20">20× (the book)</option><option value="25" selected>25×</option><option value="33">33× (cautious)</option></select></label>
+    </div>
+    <div class="out" id="lv-out"></div>
+    <div class="note">A sketch in today's rupees. It ignores tax and the fact that prices keep rising; check it again every year.</div>
+  </div>
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Add up your monthly basics and multiply by 12.</b> That yearly figure is your first target.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Do the same for your whole lifestyle,</b> then pick a multiple; 25 to 33 is gentler than 20 when prices rise fast.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Name your three most wanted extras</b> and price each, to reach your freedom number.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Climb in order.</b> Emergency fund, health cover, term cover and no costly debt come before the higher levels.</div></div>
+  <div class="callout india"><b class="k">In India</b>With higher Indian inflation, a bigger multiple (often 25 to 33 times yearly expenses) is more cautious. A SEBI-registered investment adviser can help tailor this to your family.</div>
+  <div class="callout dated">The multiple of 20 comes from the 2014 US book; it matches an assumed 5 percent yearly withdrawal.</div>
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Levels checklist</h4><ul>
+    <li>You know your monthly basic costs and your full lifestyle cost in rupees.</li>
+    <li>You have written down your three biggest wishes with a rough price.</li>
+    <li>Your emergency fund and insurance are in place before you chase higher levels.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="mmg-save-more-automatically" data-title="Automatic saving">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Make it happen on its own</div><h2>Save a fixed share automatically and cut three costs</h2></div>
+  <p class="bigidea">Saving that depends on willpower fails. Saving that leaves your account on salary day, and grows when your pay grows, works without you thinking about it.</p>
+  <p>The author asks for two small habits. First, set up an automatic transfer that moves a fixed share of income into savings before you can spend it. What never reaches your spending account never gets spent. Second, give yourself ten minutes a day, for a short while, to find three costs you can cut: a streaming plan nobody watches, bank charges, a gym membership used twice a year.</p>
+  <p>Neither habit feels dramatic, and that is the point. A ₹2,000 monthly leak, redirected into a SIP at 10% a year for twenty years, becomes about ₹15 lakh. The leak looks tiny and the pile does not.</p>
+  <p>The bigger lever is the <i>step-up</i>: raise the saving whenever pay rises. Look at what a yearly 10% increase does to the same starting SIP.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>The same SIP, with and without a yearly step-up</figcaption>
+  <div class="sub">₹10,000 a month for 25 years at 10% a year; the second line raises the SIP by 10% each year. An illustration, not a forecast. Move along the chart.</div>
+  <svg id="mmg-step" viewBox="0 0 860 260" role="img" aria-label="A flat SIP grows to about 1.2 crore in 25 years, while one raised 10 percent every year grows to about 3.1 crore"></svg>
+</figure>
+</div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Move savings out on salary day</b> through a standing instruction or SIP, before spending starts.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Raise the amount with every raise.</b> Even a part of each increase is enough.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Find three costs to cut:</b> unused subscriptions, bank charges, memberships you barely use.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Save at least a tenth of income at the start</b> and grow the share over time.</div></div>
+  <div class="callout india"><b class="k">In India</b>A SIP with an annual step-up, EPF or VPF contributions and recurring deposits are the usual ways to automate saving in India. Your EPF already saves a slice for you; count it, but do not let it be the only saving.</div>
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Autopilot checklist</h4><ul>
+    <li>A set amount leaves your account for savings every month without you deciding.</li>
+    <li>Your SIP or deposit goes up whenever your pay does.</li>
+    <li>You have cancelled at least three costs you do not use.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="mmg-fees-and-diversification" data-title="Costs and spreading">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Keep more, risk less</div><h2>Watch costs and spread your money</h2></div>
+  <p class="bigidea">Fees take a quiet bite out of growth every year, and putting everything in one place is a gamble. Keep costs low and spread your money across buckets and asset types.</p>
+  <p>A yearly cost looks small as a percentage but is large as a share of your return. If a fund earns 10% before costs and charges 2%, a fifth of everything it earns goes to the people running it, whether the year was good or bad. The author prefers owning a broad slice of a market cheaply to paying for a manager who tries to beat it.</p>
+  <p>He also asks you to sort your money into <b>buckets</b>. A security bucket holds what you cannot afford to lose and may need soon. A growth bucket holds money you will not touch for years, so it can sit through ups and downs. Many readers add a third, a small dream bucket, for a bold wish that you could survive losing.</p>
+  <p>Inside the growth bucket, spread across shares, debt and gold, across countries where that suits you, and across time by buying in instalments. The mix is chosen once, in calm, and not rewritten after every headline.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>How much of your return a yearly cost takes</figcaption>
+  <div class="sub">A fund that earns 10% a year before costs. A bigger bar means more of the return goes to the fund house.</div>
+  <svg viewBox="0 0 860 170" role="img" aria-label="A 0.2 percent cost takes 2 percent of a 10 percent return, 1 percent takes 10 percent, and 2 percent takes 20 percent">
+    <g font-size="14" font-weight="600" fill="var(--ink)"><text x="20" y="38">0.2% yearly cost</text><text x="20" y="88">1% yearly cost</text><text x="20" y="138">2% yearly cost</text></g>
+    <rect x="200" y="18" width="560" height="28" rx="6" fill="var(--soft)" stroke="var(--rule)"/>
+    <rect x="200" y="68" width="560" height="28" rx="6" fill="var(--soft)" stroke="var(--rule)"/>
+    <rect x="200" y="118" width="560" height="28" rx="6" fill="var(--soft)" stroke="var(--rule)"/>
+    <rect x="200" y="18" width="11" height="28" rx="3" fill="var(--warm)"/>
+    <rect x="200" y="68" width="56" height="28" rx="4" fill="var(--warm)"/>
+    <rect x="200" y="118" width="112" height="28" rx="4" fill="var(--warm)"/>
+    <g font-size="13" font-weight="600" fill="var(--ink)"><text x="226" y="37">2% of the return</text><text x="270" y="87">10% of the return</text><text x="326" y="137">20% of the return</text></g>
+    <text x="760" y="162" font-size="12" fill="var(--ink3)" text-anchor="end">full bar = the whole 10% return</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Buckets for different jobs</figcaption>
+  <div class="sub">One saving stream, three destinations, each with its own time horizon and risk.</div>
+  <svg viewBox="0 0 860 230" role="img" aria-label="Savings split into a security bucket for money needed soon, a growth bucket for money not needed for years, and a small dream bucket for a bold wish">
+    <rect x="300" y="10" width="260" height="38" rx="10" fill="var(--series-1)"/>
+    <text x="430" y="35" font-size="14.5" font-weight="600" fill="var(--paper)" text-anchor="middle">Your monthly saving</text>
+    <path d="M360 50 L160 100 M430 50 L430 100 M500 50 L700 100" stroke="var(--ink3)" stroke-width="1.5" fill="none"/>
+    <rect x="30" y="100" width="260" height="110" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+    <rect x="300" y="100" width="260" height="110" rx="12" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
+    <rect x="570" y="100" width="260" height="110" rx="12" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+    <g font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="160" y="128">Security bucket</text><text x="430" y="128">Growth bucket</text><text x="700" y="128">Dream bucket</text></g>
+    <g font-size="12.5" fill="var(--ink2)" text-anchor="middle">
+      <text x="160" y="152">needed within a few years</text><text x="160" y="171">emergency fund, safe debt</text><text x="160" y="190">goal: do not lose it</text>
+      <text x="430" y="152">not needed for 5+ years</text><text x="430" y="171">shares, debt and gold mix</text><text x="430" y="190">goal: grow, ride out dips</text>
+      <text x="700" y="152">a small slice you can</text><text x="700" y="171">afford to lose</text><text x="700" y="190">goal: one bold wish</text>
+    </g>
+  </svg>
+</figure>
+</div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Read the yearly cost percentage of every fund you hold</b> and compare it with a plain low-cost option.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Decide a mix of shares, debt and gold in advance</b> and write it down.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not chase last year's best performer.</b> Winners rotate and costs do not.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Keep a safe bucket for money needed soon</b> and a growth bucket for money not needed for years.</div></div>
+  <div class="callout india"><b class="k">In India</b>In India, direct plans of mutual funds cost less than regular plans, and the expense ratio is on the fund's factsheet. A SEBI-registered investment adviser can help with the asset mix.</div>
+  <div class="callout dated">Fee data and examples in the book are from the US around 2014. Check current costs before you compare.</div>
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Costs and mix checklist</h4><ul>
+    <li>You know the yearly cost percentage of each fund you hold.</li>
+    <li>Your money is sorted into a safe bucket and a growth bucket.</li>
+    <li>You can name your target mix of shares, debt and gold.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="ch" id="mmg-rebalance-and-averaging" data-title="Rebalance, average in">
+<div class="col">
+  <div class="chhead"><div class="chnum">4</div><div class="chkick">Stay in the game</div><h2>Do not lose money, rebalance and average in</h2></div>
+  <p class="bigidea">First, avoid big losses. Then invest regularly instead of waiting for the perfect day, and trim the winners back to your plan from time to time.</p>
+  <p>The book collects rules from experienced investors, and the first is blunt: protect what you have. Hunt for chances where you risk a little to gain several times more, and never bet the family's base on one idea.</p>
+  <p>Nobody can time the market, so invest steadily. When you buy a fixed rupee amount each month, a falling market gives you more units for the same money, and the cheap units help when prices recover. This is called <dfn data-tip="Putting in the same amount at regular intervals, so you buy more units when prices are low and fewer when they are high.">averaging</dfn>; a SIP does it for you.</p>
+  <p>Over time some parts of your mix grow faster and the plan drifts. <b>Rebalancing</b> means bringing it back to the target, once or twice a year. Selling a winner to buy a laggard feels odd but keeps your risk where you chose it. Also set short and medium goals, not only retirement, so that the results are enjoyable on the way.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>A mix that drifted</figcaption>
+  <div class="sub">After a strong year for shares, the plan is no longer the plan. An illustration.</div>
+  <svg viewBox="0 0 420 210" role="img" aria-label="Target mix 60 shares, 30 debt, 10 gold; after drift it is 72 shares, 21 debt, 7 gold">
+    <g font-size="13" font-weight="600" fill="var(--ink)"><text x="20" y="40">Target</text><text x="20" y="108">Now</text></g>
+    <g font-size="13" font-weight="600" text-anchor="middle">
+      <rect x="20" y="48" width="204" height="30" rx="6" fill="var(--series-1)"/><text x="122" y="68" fill="var(--paper)">Shares 60</text>
+      <rect x="224" y="48" width="102" height="30" fill="var(--good)"/><text x="275" y="68" fill="var(--paper)">Debt 30</text>
+      <rect x="326" y="48" width="68" height="30" rx="6" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="360" y="68" fill="var(--ink)">Gold 10</text>
+      <rect x="20" y="116" width="245" height="30" rx="6" fill="var(--series-1)"/><text x="142" y="136" fill="var(--paper)">Shares 72</text>
+      <rect x="265" y="116" width="71" height="30" fill="var(--good)"/><text x="300" y="136" fill="var(--paper)">Debt 21</text>
+      <rect x="336" y="116" width="58" height="30" rx="6" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="365" y="136" fill="var(--ink)">Gold 7</text>
+    </g>
+    <text x="20" y="176" font-size="12.5" fill="var(--ink2)">Fix: send new money to debt and gold first,</text>
+    <text x="20" y="194" font-size="12.5" fill="var(--ink2)">until it is back near 60 / 30 / 10.</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Why a falling price helps a regular buyer</figcaption>
+  <div class="sub">₹10,000 each month; the unit price dips then recovers. A made-up example.</div>
+  <svg viewBox="0 0 420 210" role="img" aria-label="At unit prices of 100, 80, 60 and 100 a monthly 10,000 buys 100, 125, 167 and 100 units, 492 in all, at an average cost of about 81">
+    <line x1="30" y1="150" x2="400" y2="150" stroke="var(--grid)"/>
+    <g fill="var(--series-3)"><rect x="50" y="75" width="56" height="75" rx="4"/><rect x="136" y="56" width="56" height="94" rx="4"/><rect x="222" y="25" width="56" height="125" rx="4"/><rect x="308" y="75" width="56" height="75" rx="4"/></g>
+    <g font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="78" y="68">100</text><text x="164" y="49">125</text><text x="250" y="18">167</text><text x="336" y="68">100</text></g>
+    <g font-size="12" fill="var(--ink3)" text-anchor="middle"><text x="78" y="168">price 100</text><text x="164" y="168">price 80</text><text x="250" y="168">price 60</text><text x="336" y="168">price 100</text></g>
+    <text x="210" y="192" font-size="12.5" fill="var(--ink2)" text-anchor="middle">Bars = units bought. Average cost ≈ 81, average price 85.</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Write your target mix</b> and rebalance once or twice a year, or when a part drifts a lot.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Invest regularly</b> instead of waiting for the perfect moment.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Before a risky bet, ask how much you can lose</b> and how much you can gain; skip it if the gain is not several times the loss.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Rebalance with new money first,</b> sending it to the lagging part, before selling anything.</div></div>
+  <div class="rule"><div class="ico">5</div><div><b>Create goals at several time distances,</b> not just retirement.</div></div>
+  <div class="callout india"><b class="k">In India</b>Selling to rebalance can create capital gains tax in India, so adding new money to the lagging asset is often simpler. Check current tax rules or ask a SEBI-registered investment adviser.</div>
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Rebalancing checklist</h4><ul>
+    <li>Your actual mix is within a few percent of your target mix.</li>
+    <li>You invest through a SIP, not by guessing the market.</li>
+    <li>You have short, medium and long goals written down.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="ch" id="mmg-all-weather-lifetime-income" data-title="A mix for every season">
+<div class="col">
+  <div class="chhead"><div class="chnum">5</div><div class="chkick">Income for life</div><h2>Plan a steady income for life using a mix of assets</h2></div>
+  <p class="bigidea">For retirement, the aim is not the highest return. It is a mix that survives any season, so you can turn savings into a dependable income without being wrecked by one bad period.</p>
+  <p>The author asks you to think of four kinds of weather: strong growth, rising prices, a slowdown, and falling prices. Shares tend to do well in the first, gold and some real assets help in the second, and safe government bonds often hold up in the third and fourth. No single asset wins in all four, so a blend does the job.</p>
+  <p>This is a design for people who want upside without risking ruin. A large share goes into safe assets, a smaller one into shares, and a little into gold and commodities. You own something that is working whatever the season, so you never have to sell shares in a crash to buy groceries.</p>
+  <p>A practical way to do this is to keep two or three years of expenses in safe assets, and to start with a cautious withdrawal rate. Review each year. Money for life is a living plan, and you are never quite done learning.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Four seasons, and what tends to help in each</figcaption>
+  <div class="sub">A rough guide, not a rule: real markets are messier. Own a little of each so something works whatever happens.</div>
+  <svg viewBox="0 0 860 220" role="img" aria-label="Four conditions with the asset that tends to help: strong growth, shares; rising prices, gold and real assets; slowdown, government bonds; falling prices, long government bonds">
+    <g>
+      <rect x="20" y="20" width="195" height="150" rx="12" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
+      <rect x="235" y="20" width="195" height="150" rx="12" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+      <rect x="450" y="20" width="195" height="150" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+      <rect x="665" y="20" width="175" height="150" rx="12" fill="var(--soft)" stroke="var(--ink3)" stroke-width="2"/>
+    </g>
+    <g font-size="15" font-weight="600" fill="var(--ink)"><text x="36" y="50">Strong growth</text><text x="251" y="50">Prices rising fast</text><text x="466" y="50">A slowdown</text><text x="681" y="50">Prices falling</text></g>
+    <g font-size="12.5" fill="var(--ink3)"><text x="36" y="78">tends to help:</text><text x="251" y="78">tends to help:</text><text x="466" y="78">tends to help:</text><text x="681" y="78">tends to help:</text></g>
+    <g font-size="14" font-weight="600" fill="var(--ink)"><text x="36" y="104">Shares</text><text x="251" y="104">Gold, real assets</text><text x="466" y="104">Safe government</text><text x="681" y="104">Long government</text></g>
+    <g font-size="14" font-weight="600" fill="var(--ink)"><text x="466" y="124">bonds</text><text x="681" y="124">bonds</text></g>
+    <g font-size="12.5" fill="var(--ink2)"><text x="36" y="148">and company profits</text><text x="251" y="148">keep up with prices</text><text x="466" y="148">falling interest rates</text><text x="681" y="148">lift older bond prices</text></g>
+    <text x="430" y="203" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">No asset wins every season, so own a mix.</text>
+  </svg>
+</figure>
+</div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Build a mix that does not depend on one outcome:</b> shares for growth, debt for safety, gold for stress.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Keep two to three years of expenses in safe assets</b> so you never sell shares in a crash.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Start with a cautious withdrawal rate</b> and adjust only after reviewing.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Keep learning and reviewing;</b> you are never done.</div></div>
+  <div class="callout india"><b class="k">In India</b>The percentages and US government bonds do not map directly to India. Indian equivalents include government securities, PPF, EPF, NPS and gold, but check current rules and ask a SEBI-registered investment adviser before fixing a mix.</div>
+  <div class="callout dated">The book describes a 2014 US mix of about 30 percent shares, 55 percent long and medium government bonds, and 7.5 percent each in gold and commodities. Treat it as one example, not a recipe.</div>
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Income-for-life checklist</h4><ul>
+    <li>You can say which part of your money is for growth and which for safety.</li>
+    <li>Two to three years of expenses sit in safe assets before you retire.</li>
+    <li>You review your mix and withdrawal rate once a year.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="ch" id="mmg-spend-for-happiness" data-title="Spend for happiness">
+<div class="col">
+  <div class="chhead"><div class="chnum">6</div><div class="chkick">What the money is for</div><h2>Use money to buy experiences, time and giving</h2></div>
+  <p class="bigidea">Saving is a means. The book's last step is to spend on things that raise lasting happiness: shared experiences, time, and giving.</p>
+  <p>Studies and ordinary life agree on a pattern: a trip with family or an evening with friends is remembered for years, while a gadget fades in weeks. The book asks you to put money where memories and relationships grow, and to treat money as a way to buy back time.</p>
+  <p>That does not mean careless spending. It means planning enjoyment so you can spend without guilt: a fun budget agreed with your spouse, a small regular amount for giving, and perhaps paying someone to take over a chore you hate so you have a free Sunday.</p>
+  <p>Giving back also feels good, and in most Indian families it already happens, through festivals, temples, relatives and school fees for a domestic helper's child. A set monthly amount turns it from an occasional scramble into a habit.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>A month's money with room for happiness</figcaption>
+  <div class="sub">An example split; change the numbers to suit your family. Enjoyment and giving are planned, not leftovers.</div>
+  <svg viewBox="0 0 860 170" role="img" aria-label="A sample month: 55 percent needs, 25 percent saving and investing, 15 percent enjoyment, 5 percent giving">
+    <rect x="30" y="20" width="429" height="46" rx="8" fill="var(--soft)" stroke="var(--rule)"/>
+    <rect x="459" y="20" width="195" height="46" fill="var(--series-1)"/>
+    <rect x="654" y="20" width="117" height="46" fill="var(--good)"/>
+    <rect x="771" y="20" width="39" height="46" rx="8" fill="var(--warm-soft)" stroke="var(--warm)"/>
+    <g font-size="14" font-weight="600" text-anchor="middle"><text x="244" y="49" fill="var(--ink)">Needs 55%</text><text x="556" y="49" fill="var(--paper)">Saving 25%</text><text x="712" y="49" fill="var(--paper)">Fun 15%</text><text x="790" y="49" fill="var(--ink)">5</text></g>
+    <path d="M556 68 L556 92 M712 68 L712 92 M790 68 L790 128" stroke="var(--ink3)" stroke-width="1.2"/>
+    <g font-size="12.5" fill="var(--ink2)"><text x="460" y="108">invested through a SIP</text><text x="640" y="108">trips, meals, hobbies</text><text x="810" y="146" text-anchor="end">giving: a set sum every month</text></g>
+    <text x="30" y="108" font-size="12.5" fill="var(--ink2)">rent or EMI, food, school, cover</text>
+  </svg>
+</figure>
+</div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Plan a fun budget</b> so you can spend without guilt.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Spend on shared experiences and time,</b> which last longer than gadgets.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Set aside a regular amount for giving,</b> even if small.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Use money to buy back your own time</b> where you can.</div></div>
+
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Enjoyment checklist</h4><ul>
+    <li>Your plan has room for enjoyment as well as saving.</li>
+    <li>You have a fixed monthly amount for giving.</li>
+    <li>You have one shared experience planned in the next six months.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ ACT ============ -->
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">Five small actions for this week turn the levels into numbers and the numbers into habits.</p>
+  <ol class="steps">
+    <li><b>Price your basics.</b> Add up a month of housing, utilities, food, transport, school fees and premiums in Roots, and multiply by 12.</li>
+    <li><b>Pick your multiple.</b> Choose 25 or 33 and write your three levels in the calculator above; save them as a goal.</li>
+    <li><b>Automate one thing.</b> Set a standing instruction or SIP for salary day, and add a yearly step-up note to your calendar.</li>
+    <li><b>Hunt three leaks.</b> Spend ten minutes finding three costs to cancel; cancel them before the week ends.</li>
+    <li><b>Talk about enjoyment.</b> Agree with your spouse a fun amount and a giving amount for next month.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>I know my security number.</li>
+    <li>A saving moves out automatically each month.</li>
+    <li>I have a fun budget and a giving amount.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer>
+  <p>An unofficial reading companion to <i>Money: Master the Game</i> by Tony Robbins (2014), written for the Roots app in our own words; it contains no text from the book. US figures are given as the book reports them, from around 2014. Illustrations are not real data. No fund, company or product is named or recommended. This is general education, not personal financial advice; for specific decisions talk to a SEBI-registered investment adviser.</p>
+</footer>
+</main>
+</div>
+
+<script src="guide-kit.js"></script>
+<script>
+(() => {
+
+/* 2: step-up SIP */
+GK.onDraw(() => {
+  const { inr, fvSip, el, clear, T, path, gridY, crosshair } = GK;
+  const s = clear('#mmg-step'), X = 80, W = 600, Y0 = 14, H = 200, N = 25, P = 1e4, i = Math.pow(1.1, 1 / 12) - 1, max = 4e7;
+  const flat = [], up = [];
+  let a = 0, b = 0;
+  for (let y = 0; y <= N; y++) { flat.push(a); up.push(b); for (let m = 0; m < 12; m++) { a = (a + P) * (1 + i); b = (b + P * Math.pow(1.1, y)) * (1 + i); } }
+  const sx = t => X + W * t / N, sy = v => Y0 + H - H * v / max;
+  gridY(s, X, W, [0, 1e7, 2e7, 3e7, 4e7], sy, v => v ? inr(v) : '0');
+  [0, 5, 10, 15, 20, 25].forEach(t => T(s, sx(t), Y0 + H + 22, t ? 'yr ' + t : 'start', { 'text-anchor': 'middle', 'font-size': 12, fill: 'var(--ink3)' }));
+  el('path', { d: path(flat, sx, sy), fill: 'none', stroke: 'var(--series-1)', 'stroke-width': 2.5 }, s);
+  el('path', { d: path(up, sx, sy), fill: 'none', stroke: 'var(--series-3)', 'stroke-width': 2.5 }, s);
+  T(s, sx(N) + 10, sy(up[N]) + 4, 'Step-up 10%: ' + inr(up[N]), { 'font-size': 13.5, 'font-weight': 600, fill: 'var(--ink)' });
+  T(s, sx(N) + 10, sy(flat[N]) + 4, 'Flat: ' + inr(flat[N]), { 'font-size': 13.5, 'font-weight': 600, fill: 'var(--ink)' });
+  crosshair(s, X, W, Y0, H, N, sx, t => '<b>Year ' + t + '</b><br>Flat SIP: ' + inr(flat[t]) + '<br>With step-up: ' + inr(up[t]));
+});
+
+/* calculator: three levels */
+GK.calc('#calc-lvl', () => {
+  const { inr, num } = GK, b = num('#lv-b'), l = num('#lv-l'), w = num('#lv-w'), x = +document.getElementById('lv-x').value, out = document.getElementById('lv-out');
+  if (!b || !l) { out.textContent = 'Enter your monthly basics and your full lifestyle cost.'; return; }
+  if (l < b) { out.textContent = 'Your full lifestyle should be at least your basics; check the two numbers.'; return; }
+  out.innerHTML = 'Security: <b>' + inr(b * 12) + '</b> a year, pot about <b>' + inr(b * 12 * x) + '</b>.<br>' +
+    'Independence: <b>' + inr(l * 12) + '</b> a year, pot about <b>' + inr(l * 12 * x) + '</b>.<br>' +
+    'Freedom: <b>' + inr((l + w) * 12) + '</b> a year, pot about <b>' + inr((l + w) * 12 * x) + '</b>.';
+});
+})();
+</script>
+</body>
+</html>

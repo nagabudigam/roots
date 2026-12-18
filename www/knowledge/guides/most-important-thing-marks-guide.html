@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to The Most Important Thing</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Investing shelf</div>
+  <h1>The Most Important Thing, <em>risk, cycles and a humble mind</em></h1>
+  <div class="by">Howard Marks · 2011</div>
+  <p class="lede">Short essays on risk, cycles and second-level thinking from a well-known investor. Useful for any family member who wants to understand why markets swing and how to behave when they do.</p>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#mit-risk-cycles">Start with risk and cycles →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="mit-risk-cycles" data-title="Risk and cycles">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">Where are we?</div><h2>Risk is the chance of loss, and markets move in cycles</h2></div>
+  <p class="bigidea">Risk is the chance of a permanent loss, and it is greatest when everyone feels safe. Markets swing like a pendulum between greed and fear.</p>
+  <p>Ask what risk means and many people say “how much a price jumps around”. The book answers differently: risk is the chance of losing money for good. A price that jumps and then returns is a nuisance. A price that never returns is the real thing.</p>
+  <p>Strange as it sounds, risk is highest when feelings are safest. When everyone is cheerful, prices are high and little room for error remains. When everyone is gloomy, prices are low and the margin for error is wide. The mood swings like a pendulum, spending little time at the middle.</p>
+  <p>You cannot know when it will turn, and cycles can last for years, so being early can feel exactly like being wrong. You can still notice roughly where you are and act with care: more careful when all around are cheering, more willing when they are fearful. And make sure you are never forced to sell.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>The pendulum</figcaption>
+  <div class="sub">Prices tend to swing between the two ends.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="A pendulum swings between fear, when prices are low, and greed, when prices are high; it spends little time at the middle"><line x1="30" y1="40" x2="390" y2="40" stroke="var(--ink3)" stroke-width="2"/><line x1="210" y1="40" x2="210" y2="200" stroke="var(--grid)" stroke-width="1" stroke-dasharray="4 3"/><line x1="210" y1="40" x2="80" y2="190" stroke="var(--ink3)" stroke-width="2.5"/><circle cx="80" cy="190" r="16" fill="var(--good)"/><line x1="210" y1="40" x2="340" y2="190" stroke="var(--rule)" stroke-width="2" stroke-dasharray="4 3"/><circle cx="340" cy="190" r="16" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/><circle cx="210" cy="40" r="6" fill="var(--ink3)"/><text x="80" y="224" font-size="13" fill="var(--good)" font-weight="600" text-anchor="middle">Fear: prices cheap</text><text x="340" y="224" font-size="13" fill="var(--warm)" font-weight="600" text-anchor="middle">Greed: prices dear</text><text x="210" y="24" font-size="12.5" fill="var(--ink3)" text-anchor="middle">The middle: fair, and briefly visited</text><text x="30" y="244" font-size="13" fill="var(--ink2)"></text></svg>
+</figure>
+<figure>
+  <figcaption>When it feels safe</figcaption>
+  <div class="sub">An illustration of the mood against the real risk.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="When everyone feels safe prices are high and the real risk of loss is high; when everyone is afraid prices are low and the real risk is low"><rect x="20" y="14" width="180" height="196" rx="14" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="110" y="42" font-size="14" fill="var(--warm)" font-weight="600" text-anchor="middle">Everyone cheerful</text><text x="110" y="72" font-size="13" fill="var(--ink)" text-anchor="middle">Feels: safe</text><text x="110" y="100" font-size="13" fill="var(--ink)" text-anchor="middle">Prices: high</text><text x="110" y="128" font-size="13" fill="var(--ink)" text-anchor="middle">Room for error: small</text><text x="110" y="166" font-size="14" fill="var(--warm)" font-weight="600" text-anchor="middle">Real risk: HIGH</text><text x="110" y="190" font-size="12.5" fill="var(--ink2)" text-anchor="middle">be careful</text><rect x="220" y="14" width="180" height="196" rx="14" fill="var(--good-soft)" stroke="var(--good)"/><text x="310" y="42" font-size="14" fill="var(--good)" font-weight="600" text-anchor="middle">Everyone afraid</text><text x="310" y="72" font-size="13" fill="var(--ink)" text-anchor="middle">Feels: dangerous</text><text x="310" y="100" font-size="13" fill="var(--ink)" text-anchor="middle">Prices: low</text><text x="310" y="128" font-size="13" fill="var(--ink)" text-anchor="middle">Room for error: wide</text><text x="310" y="166" font-size="14" fill="var(--good)" font-weight="600" text-anchor="middle">Real risk: LOWER</text><text x="310" y="190" font-size="12" fill="var(--ink2)" text-anchor="middle">be willing, if not forced to sell</text><text x="210" y="236" font-size="12" fill="var(--ink3)" text-anchor="middle">An illustration of the book's idea, not a rule for timing.</text></svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Ask what could go wrong</b> before you ask what you could earn.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Be more careful when everyone is bullish</b> and more willing when everyone is gloomy.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not assume a long up-trend will continue forever.</b> Trends end.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Hold enough in safe assets</b> that you are never a forced seller.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Accept that cycles can last for years</b> and that being early feels like being wrong.</div></div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Cycle-aware checklist</h4><ul>
+    <li>You are not forced to sell anything in a downturn because your short-term money is separate.</li>
+    <li>You keep your next few years of needs apart from shares.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="mit-second-level" data-title="Think differently">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Second-level thinking</div><h2>Think differently from the crowd, with humility</h2></div>
+  <p class="bigidea">To do better than the crowd you must think differently and be right, which is hard. Ask what the crowd already expects, and admit what you do not know.</p>
+  <p>It is easy to say “this company is good, so buy”. So does everyone. By the time it is obvious the price already reflects it. The book calls that first-level thinking. Second-level thinking asks a harder question: what does the crowd believe, what is already in the price, and where could the crowd be wrong?</p>
+  <p>But be careful. Being different is not enough; a contrarian who is wrong is just wrong. You need a reasoned view that also differs from the consensus. And the best investors, he notes, speak openly about how little they know and distrust confident forecasts.</p>
+  <p>For most families the sensible response is humility. If you cannot reliably do better than the market, accept the market return at low cost and spend your effort on saving more, which you do control.</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>Two levels of thinking</figcaption>
+  <div class="sub">The first is how most people think; the second asks what is already expected.</div>
+  <svg viewBox="0 0 860 230" role="img" aria-label="First-level thinking says a good company means buy; second-level thinking asks what everyone already expects and what the price assumes"><rect x="10" y="10" width="410" height="150" rx="14" fill="var(--soft)" stroke="var(--rule)"/><text x="28" y="40" font-size="15" fill="var(--ink3)" font-weight="600">First-level thinking</text><text x="28" y="70" font-size="13.5" fill="var(--ink)">“This is a good company.</text><text x="28" y="92" font-size="13.5" fill="var(--ink)">It will grow. Buy.”</text><text x="28" y="130" font-size="12.5" fill="var(--ink2)">Everyone can think this, so it earns no edge.</text><line x1="424" y1="85" x2="446" y2="85" stroke="var(--ink3)" stroke-width="2"/><path d="M438.8 81.5 L446 85 L438.8 88.5" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linecap="round"/><rect x="450" y="10" width="400" height="150" rx="14" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="468" y="40" font-size="15" fill="var(--accent)" font-weight="600">Second-level thinking</text><text x="468" y="70" font-size="13.5" fill="var(--ink)">“Everyone knows it is good. What does</text><text x="468" y="92" font-size="13.5" fill="var(--ink)">the price already assume? Could it be wrong?”</text><text x="468" y="130" font-size="12.5" fill="var(--ink2)">Humble: I may be missing something.</text><rect x="10" y="176" width="840" height="44" rx="12" fill="var(--good-soft)" stroke="var(--good)"/><text x="430" y="203" font-size="13" fill="var(--ink)" text-anchor="middle">If you cannot out-think the crowd, take the market return at low cost, and do not pretend otherwise.</text></svg>
+</figure></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Before buying a popular thing, ask what the price already assumes.</b> undefined</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Be wary of certainty;</b> the best investors say how little they know.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not take a view just because it is the opposite of the crowd;</b> it must also be well-founded.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Prefer a fair price over a perfect story.</b> undefined</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>If you cannot beat the market,</b> accept market returns at low cost.</div></div>
+  <div class="callout india"><b class="k">In India</b>Low-cost index funds let you accept the market return without needing to out-think others.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Humble-investor checklist</h4><ul>
+    <li>You know what a popular holding already assumes before you add to it.</li>
+    <li>You are comfortable that “I do not know” is an answer.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="mit-defensive-investing" data-title="Defend first">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Avoid the big mistakes</div><h2>Defensive investing: avoid losses and be patient</h2></div>
+  <p class="bigidea">Avoiding the big mistakes matters more than finding the best idea. Defence gives up a little in good times to lose far less in bad ones.</p>
+  <p>Most of the final result comes from what you did not lose. A defensive approach does not expect to win every year. It will gain a little less when everyone is cheering, and lose much less when things go wrong. Over a long stretch that trade usually pays.</p>
+  <p>Defence has habits. Limit how much of your wealth sits in any one risky thing. Check the price you pay, since even a good thing can be a bad purchase when dear. Keep debt low so that a poor year does not force poor choices. And wait: you do not have to act every month. Good opportunities come to those who are patient.</p>
+  <p>Be fair to yourself in review. Luck plays a large part in short-term results, so judge a decision by its reasoning, not only by one outcome.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Give up a little, protect a lot</figcaption>
+  <div class="sub">Made-up numbers to show the shape of the trade.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="In a good year the defensive approach gains a little less; in a bad year it loses far less, which helps the long run"><text x="20" y="18" font-size="14" fill="var(--ink)" font-weight="600">One good year, one bad year (made-up)</text><line x1="20" y1="100" x2="400" y2="100" stroke="var(--grid)" stroke-width="1.5"/><rect x="60" y="40" width="60" height="60" rx="5" fill="var(--series-1)"/><rect x="130" y="60" width="60" height="40" rx="5" fill="var(--good)"/><rect x="240" y="100" width="60" height="60" rx="5" fill="var(--series-1)"/><rect x="310" y="100" width="60" height="30" rx="5" fill="var(--good)"/><text x="90" y="34" font-size="12.5" fill="var(--ink)" font-weight="600" text-anchor="middle">+30%</text><text x="160" y="54" font-size="12.5" fill="var(--ink)" font-weight="600" text-anchor="middle">+20%</text><text x="270" y="176" font-size="12.5" fill="var(--ink)" font-weight="600" text-anchor="middle">−30%</text><text x="340" y="146" font-size="12.5" fill="var(--ink)" font-weight="600" text-anchor="middle">−15%</text><text x="125" y="204" font-size="12.5" fill="var(--ink2)" text-anchor="middle">Good year</text><text x="305" y="204" font-size="12.5" fill="var(--ink2)" text-anchor="middle">Bad year</text><rect x="20" y="214" width="12" height="10" rx="2" fill="var(--series-1)"/><text x="38" y="223" font-size="12" fill="var(--ink2)">bold</text><rect x="90" y="214" width="12" height="10" rx="2" fill="var(--good)"/><text x="108" y="223" font-size="12" fill="var(--ink2)">defensive</text><text x="20" y="244" font-size="12" fill="var(--ink3)">Over both years: bold ends near 0.91, defensive near 1.02.</text></svg>
+</figure>
+<figure>
+  <figcaption>Skill and luck</figcaption>
+  <div class="sub">Decision and outcome are separate things.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Judge a decision by how well it was reasoned, not only by how it turned out: good reasoning can meet bad luck"><text x="20" y="18" font-size="14" fill="var(--ink)" font-weight="600">Decision and result are different things</text>0<rect x="100" y="34" width="140" height="38" rx="8" fill="var(--soft)" stroke="var(--rule)"/><text x="170" y="58" font-size="12.5" fill="var(--ink)" font-weight="600" text-anchor="middle">Good result</text><rect x="250" y="34" width="150" height="38" rx="8" fill="var(--soft)" stroke="var(--rule)"/><text x="325" y="58" font-size="12.5" fill="var(--ink)" font-weight="600" text-anchor="middle">Bad result</text><rect x="20" y="80" width="75" height="70" rx="8" fill="var(--soft)" stroke="var(--rule)"/><text x="57" y="110" font-size="12.5" fill="var(--ink)" font-weight="600" text-anchor="middle">Sound</text><text x="57" y="127" font-size="12" fill="var(--ink)" text-anchor="middle">reasoning</text><rect x="20" y="158" width="75" height="70" rx="8" fill="var(--soft)" stroke="var(--rule)"/><text x="57" y="188" font-size="12.5" fill="var(--ink)" font-weight="600" text-anchor="middle">Poor</text><text x="57" y="205" font-size="12" fill="var(--ink)" text-anchor="middle">reasoning</text><rect x="100" y="80" width="140" height="70" rx="8" fill="var(--good-soft)" stroke="var(--good)"/><text x="170" y="112" font-size="13" fill="var(--good)" font-weight="600" text-anchor="middle">Deserved</text><text x="170" y="130" font-size="12" fill="var(--ink)" text-anchor="middle">keep the habit</text><rect x="250" y="80" width="150" height="70" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="325" y="108" font-size="13" fill="var(--accent)" font-weight="600" text-anchor="middle">Bad luck</text><text x="325" y="126" font-size="12" fill="var(--ink)" text-anchor="middle">do not change a</text><text x="325" y="142" font-size="12" fill="var(--ink)" text-anchor="middle">sound process</text><rect x="100" y="158" width="140" height="70" rx="8" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="170" y="186" font-size="13" fill="var(--warm)" font-weight="600" text-anchor="middle">Lucky escape</text><text x="170" y="204" font-size="12" fill="var(--ink)" text-anchor="middle">do not repeat it</text><rect x="250" y="158" width="150" height="70" rx="8" fill="var(--soft)" stroke="var(--rule)"/><text x="325" y="190" font-size="13" fill="var(--ink2)" font-weight="600" text-anchor="middle">Deserved</text><text x="325" y="208" font-size="12" fill="var(--ink)" text-anchor="middle">learn from it</text></svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Set a limit on how much of your wealth can sit in any one risky thing.</b> undefined</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Check the price you pay;</b> even good things can be bad buys when expensive.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Do not judge a decision by one outcome;</b> judge it by the reasoning.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Keep debt low</b> so a bad year does not force bad choices.</div></div>
+  <div class="rule"><div class="ico">5</div><div><b>Be patient;</b> wait for good opportunities instead of forcing action.</div></div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Defensive checklist</h4><ul>
+    <li>Your plan can survive a large fall in shares without you changing it.</li>
+    <li>Your plan could take a large fall in shares without a change from you.</li>
+    <li>You have a written cap for any one risky holding.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="ch" id="mit-price-value" data-title="Price versus value">
+<div class="col">
+  <div class="chhead"><div class="chnum">4</div><div class="chkick">What you pay</div><h2>Price relative to value matters more than quality alone</h2></div>
+  <p class="bigidea">A good buy starts with an idea of what something is worth and a look at the price. A great asset bought too dear can be a bad investment.</p>
+  <p>A lovely, well-loved business is not automatically a good purchase. If the price already assumes everything goes well, there is nothing left for you. A plain asset bought cheap, on the other hand, can do well even if it never excites anybody.</p>
+  <p>So ask two questions in order: what do I think this is worth, and what is the price? A rise in price is not a reason to buy more. It may be the opposite. Cheap is not enough either, because there is often a good reason for a low price; find out what it is before you decide.</p>
+  <p>If you cannot estimate value, you are not alone. A diversified fund and a habit of buying over time are the honest answer; your SIP does both. And when prices are high and everyone is excited, be most careful.</p>
+</div>
+<div class="wide"><figure>
+  <figcaption>Quality is not the same as a good buy</figcaption>
+  <div class="sub">Four situations. Price matters as much as quality.</div>
+  <svg viewBox="0 0 860 270" role="img" aria-label="Quality against price: a great thing bought dear can be a poor investment and an ordinary one bought cheap can do well, but very cheap may hide a reason"><text x="430" y="20" font-size="14" fill="var(--ink)" font-weight="600" text-anchor="middle">Price relative to value</text><rect x="20" y="34" width="410" height="100" rx="14" fill="var(--good-soft)" stroke="var(--good)"/><text x="36" y="62" font-size="14" fill="var(--good)" font-weight="600">Good asset, fair or low price</text><text x="36" y="86" font-size="12.5" fill="var(--ink)">The best case. Rare, and often unpopular.</text><rect x="440" y="34" width="400" height="100" rx="14" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="456" y="62" font-size="14" fill="var(--warm)" font-weight="600">Good asset, high price</text><text x="456" y="86" font-size="12.5" fill="var(--ink)">Can still be a poor buy: you paid for the story.</text><rect x="20" y="144" width="410" height="100" rx="14" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="36" y="172" font-size="14" fill="var(--accent)" font-weight="600">Ordinary asset, low price</text><text x="36" y="196" font-size="12.5" fill="var(--ink)">Can do well because the price is low.</text><rect x="440" y="144" width="400" height="100" rx="14" fill="var(--soft)" stroke="var(--rule)"/><text x="456" y="172" font-size="14" fill="var(--ink2)" font-weight="600">Poor asset, very low price</text><text x="456" y="196" font-size="12.5" fill="var(--ink)">Check why it is cheap before you buy.</text><text x="430" y="262" font-size="12.5" fill="var(--ink3)" text-anchor="middle">If you cannot estimate value, use a diversified fund and spread your buying over time.</text></svg>
+</figure></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Ask what you think it is worth</b> before you look at the price.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>A rise in price is not a reason to buy more;</b> compare it with value.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Do not buy simply because something is cheap;</b> check why it is cheap.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Be most careful when prices are high</b> and everyone is excited.</div></div>
+  <div class="rule"><div class="ico">5</div><div><b>If you cannot estimate value,</b> use a diversified fund and spread your buying over time.</div></div>
+  <div class="callout india"><b class="k">In India</b>SIPs spread buying over time, which helps when you cannot judge whether prices are high or low.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Price-and-value checklist</h4><ul>
+    <li>You can say what a holding is worth in your own view, and why.</li>
+    <li>You add through a SIP instead of lump sums when prices feel high.</li>
+  </ul></div>
+</div>
+</section>
+
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">You need no forecasts for this. Write down where the mood is, and make sure you could sit through a fall.</p>
+  <ol class="steps">
+    <li><b>Read the mood.</b> Write down what your friends and family are saying about shares and property right now. Cheerful or gloomy?</li>
+    <li><b>Check your forced-sale risk.</b> Count how many years of needs sit in safe money, apart from shares.</li>
+    <li><b>Set a cap.</b> Write the most you will put in any one risky holding.</li>
+    <li><b>Ask the second question.</b> For one popular holding, write what its price already assumes.</li>
+    <li><b>Keep the SIP.</b> Make sure your monthly investing runs on its own, whatever the news.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>I wrote down the current mood.</li>
+    <li>I know how many safe years I hold.</li>
+    <li>My SIP runs automatically.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer><p>An unofficial companion to <i>The Most Important Thing</i> by Howard Marks (2011), written for Roots in our own words with no text from the book. Illustrations are made-up examples, not real data. The book was written in the US for professional investors; this guide shares only its habits of mind. No fund, company or product is named or recommended, and nothing here is personal financial advice; for your own decisions talk to a SEBI-registered investment adviser.</p></footer>
+</main>
+</div>
+<script src="guide-kit.js"></script>
+</body>
+</html>

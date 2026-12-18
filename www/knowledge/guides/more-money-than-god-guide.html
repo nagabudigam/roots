@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to More Money Than God</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Investing shelf</div>
+  <h1>More Money Than God, <em>what hedge funds teach a family</em></h1>
+  <div class="by">Sebastian Mallaby · 2010</div>
+  <p class="lede">A history of hedge funds and the people who ran them. Mostly of interest for understanding how professional money works, with a few cautions for ordinary investors.</p>
+  <figure style="margin:6px 0 10px">
+    <figcaption>Why a family should read about these funds without copying them</figcaption>
+    <div class="sub">Three things the book shows again and again: high costs, borrowed money, and models that fail when the world changes.</div>
+    <svg viewBox="0 0 860 170" role="img" aria-label="Three lessons for ordinary families: private funds charge high fees, borrowed money magnifies mistakes, and models fail when conditions change">
+      <g font-size="15" font-weight="700" fill="var(--ink)">
+        <rect x="20" y="20" width="260" height="110" rx="14" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/><text x="36" y="50">1  High fees</text>
+        <rect x="300" y="20" width="260" height="110" rx="14" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/><text x="316" y="50">2  Borrowed money</text>
+        <rect x="580" y="20" width="260" height="110" rx="14" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/><text x="596" y="50">3  Models that fail</text>
+      </g>
+      <g font-size="13" fill="var(--ink2)">
+        <text x="36" y="78">A fixed charge plus a slice</text><text x="36" y="98">of profits takes much of</text><text x="36" y="118">what the fund earns.</text>
+        <text x="316" y="78">Borrowing makes a gain</text><text x="316" y="98">bigger and a mistake</text><text x="316" y="118">large enough to end you.</text>
+        <text x="596" y="78">A model built on calm times</text><text x="596" y="98">breaks when conditions</text><text x="596" y="118">turn, and funds grow too big.</text>
+      </g>
+      <text x="430" y="158" font-size="13" fill="var(--ink3)" text-anchor="middle">For most families, plain diversified funds do the main job.</text>
+    </svg>
+  </figure>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. The book is about wealthy investors' private funds; this guide only draws lessons that matter to an ordinary family. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#mmtg-hedge-funds">Start with what they are →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="mmtg-hedge-funds" data-title="What hedge funds are">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">Private pools, high stakes</div><h2>What hedge funds are and why ordinary families should be careful</h2></div>
+  <p class="bigidea">Hedge funds are private pools of money that can bet on markets rising or falling, and can borrow. They are less regulated than mutual funds, charge high fees and are meant for wealthy investors.</p>
+  <p>A mutual fund mostly buys things and holds them. A hedge fund can also <dfn data-tip="Borrowing a share, selling it now and buying it back later; you gain if the price falls and lose if it rises, and the loss can be larger than the money you put in.">short sell</dfn>, borrow to make its bets bigger, and trade across currencies, bonds and shares. The aim is to make money in good and bad markets alike, so the name has little to do with hedging for the faint-hearted.</p>
+  <p>The book tells how early managers made fortunes: by picking shares sharply, by bold contrarian bets on whole economies, and by reading how investors behave in a crowd. A few were truly gifted. But the edge was personal, hard to repeat and often faded as rivals copied it.</p>
+  <p>Today these funds are not meant for ordinary households. They are lightly regulated, disclose little and charge a lot: a fixed yearly fee plus a share of profits. A family does not need a secret strategy. Diversified, low-cost funds do the main job.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>"Two and twenty": where a 10% gross return goes</figcaption>
+  <div class="sub">An example of a common fee layout: 2% of your money every year, plus 20% of the profit after that. Terms vary; read the actual ones. An illustration.</div>
+  <svg viewBox="0 0 860 250" role="img" aria-label="A fund earns 10 percent; a 2 percent fixed fee and a 1.6 percent performance fee leave the investor with 6.4 percent">
+    <line x1="40" y1="200" x2="820" y2="200" stroke="var(--grid)"/>
+    <rect x="70" y="50" width="120" height="150" rx="6" fill="var(--series-1)"/>
+    <rect x="260" y="50" width="120" height="30" rx="4" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+    <rect x="450" y="80" width="120" height="24" rx="4" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+    <rect x="640" y="104" width="120" height="96" rx="6" fill="var(--good)"/>
+    <path d="M190 50 H260 M380 80 H450 M570 104 H640" stroke="var(--ink3)" stroke-dasharray="4 3"/>
+    <g font-size="15" font-weight="700" text-anchor="middle"><text x="130" y="130" fill="var(--paper)">10%</text><text x="320" y="71" fill="var(--ink)">−2</text><text x="510" y="97" fill="var(--ink)">−1.6</text><text x="700" y="158" fill="var(--paper)">6.4%</text></g>
+    <g font-size="12.5" fill="var(--ink2)" text-anchor="middle"><text x="130" y="222">Fund's gross return</text><text x="320" y="222">Fixed fee, 2%</text><text x="510" y="222">20% of profit</text><text x="700" y="222">What you keep</text></g>
+    <text x="430" y="242" font-size="12.5" fill="var(--ink3)" text-anchor="middle">After costs, over a third of the return is gone.</text>
+  </svg>
+</figure>
+</div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico w">!</div><div><b>Be wary of any scheme that promises big returns with a "secret" strategy.</b> Real edges are rare and do not last.</div></div>
+  <div class="rule"><div class="ico">1</div><div><b>Find out the full cost:</b> fixed fee plus a share of profits, and any other charges.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Ask what happens if the manager is wrong</b> and borrowed money is involved.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>For most families, simple diversified funds</b> do the main job.</div></div>
+  <div class="callout india"><b class="k">In India</b>The nearest Indian products are Category III AIFs and PMS. They have high minimum amounts and are regulated differently from mutual funds. Check with a SEBI-registered investment adviser before putting money in them.</div>
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Hedge-fund checklist</h4><ul>
+    <li>You can say what a hedge fund does that a mutual fund does not.</li>
+    <li>You know that any private product has a fixed fee plus a share of profits.</li>
+    <li>Your core savings are in simple, diversified, low-cost funds.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="mmtg-leverage-risk" data-title="Borrowed money">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">How good people get wiped out</div><h2>Borrowed money magnifies mistakes</h2></div>
+  <p class="bigidea">Many failures in the book had one thing in common: too much borrowing on models that assumed calm. Surviving matters more than a single great year.</p>
+  <p>Borrowing multiplies everything. If you invest ₹10 lakh of your own and borrow ₹20 lakh more, a 10% rise gives you a 30% gain on your own money. Nice. But a 10% fall costs you 30%, and a 33% fall takes everything. The more you borrow, the smaller the fall that ends you, whatever your reasons for being right.</p>
+  <p>The book's sad pattern is a brilliant person who is right about the long run but wrong for long enough. The lender wants the money back, the position is sold at the bottom, and the later recovery never reaches the person who was forced out. Being right eventually is not enough if you cannot last until eventually.</p>
+  <p>For a family the same rule holds. Keep enough cash so you never have to sell at a low. Plan for being wrong, not only for being right. And look twice at any product that promises steady gains with no bumps: the risk may simply be hidden in a rare, severe event.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>The same fall, with and without borrowing</figcaption>
+  <div class="sub">Loss as a share of your own money. Blue: only your own money. Orange: your money plus borrowing twice as much. An illustration.</div>
+  <svg viewBox="0 0 420 270" role="img" aria-label="A 10 percent market fall costs 10 percent of your own money without borrowing and 30 percent with borrowing; 20 percent costs 20 and 60; 33 percent costs 33 and wipes out all of it">
+    <g font-size="13" font-weight="600" fill="var(--ink)"><text x="20" y="22">Market falls 10%</text><text x="20" y="104">Market falls 20%</text><text x="20" y="186">Market falls 33%</text></g>
+    <g>
+      <rect x="20" y="30" width="30" height="20" rx="4" fill="var(--series-1)"/><rect x="20" y="54" width="90" height="20" rx="4" fill="var(--series-2)"/>
+      <rect x="20" y="112" width="60" height="20" rx="4" fill="var(--series-1)"/><rect x="20" y="136" width="180" height="20" rx="4" fill="var(--series-2)"/>
+      <rect x="20" y="194" width="99" height="20" rx="4" fill="var(--series-1)"/><rect x="20" y="218" width="300" height="20" rx="4" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+    </g>
+    <g font-size="13" font-weight="700" fill="var(--ink)"><text x="58" y="45">10%</text><text x="116" y="69">30%</text><text x="88" y="127">20%</text><text x="206" y="151">60%</text><text x="125" y="209">33%</text><text x="170" y="233" text-anchor="middle">100%: wiped out</text></g>
+    <text x="20" y="262" font-size="12" fill="var(--ink3)">(interest on the loan ignored; it makes things worse)</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Last for the long run, or crash out early</figcaption>
+  <div class="sub">An illustration: a steady path, and a faster path that blows up in year 7 and never recovers.</div>
+  <svg viewBox="0 0 420 270" role="img" aria-label="A steady path rises gently for ten years; a leveraged path rises faster until year 6, then collapses to near zero and stays there">
+    <line x1="30" y1="205" x2="410" y2="205" stroke="var(--grid)"/><line x1="30" y1="40" x2="30" y2="205" stroke="var(--grid)"/>
+    <path d="M30 140L66 135L102 130L138 124L174 117L210 110L246 102L282 94L318 85L354 76L390 65" fill="none" stroke="var(--series-1)" stroke-width="3"/>
+    <path d="M30 140L66 131L102 119L138 107L174 92L210 75L246 55L282 201L318 201L354 201L390 201" fill="none" stroke="var(--warm)" stroke-width="3"/>
+    <g font-size="12.5" font-weight="600"><text x="60" y="60" fill="var(--warm)">leveraged: faster... until it ends</text><text x="260" y="130" fill="var(--series-1)">steady: still there</text></g>
+    <g font-size="12" fill="var(--ink3)" text-anchor="middle"><text x="30" y="224">start</text><text x="210" y="224">year 5</text><text x="390" y="224">year 10</text></g>
+    <text x="290" y="196" font-size="12.5" fill="var(--warm)" text-anchor="middle">forced out in year 7</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+  <div class="calc" id="calc-lev">
+    <div class="t">What does borrowing do to a fall?</div>
+    <div class="row">
+      <label>Your own money (₹)<input type="number" id="lv-own" value="1000000" step="100000" data-money><span class="hint"></span></label>
+      <label>Borrowing, as a multiple of your money<select id="lv-b"><option value="0">None (0×)</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select></label>
+      <label>Market moves by (%)<input type="number" id="lv-m" value="-15" step="5"></label>
+    </div>
+    <div class="out" id="lv-out"></div>
+    <div class="note">A sketch: no interest, fees or margin rules. Real lenders can force a sale well before your money reaches zero.</div>
+  </div>
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not invest with borrowed money you cannot afford to lose.</b> Borrowing shrinks the fall that can finish you.</div></div>
+  <div class="rule"><div class="ico">1</div><div><b>Plan for being wrong,</b> not just right.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Keep enough cash</b> so you are never forced to sell at a low.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Be wary of products that promise steady gains</b> with hidden tail risk.</div></div>
+  <div class="callout india"><b class="k">In India</b>In India this applies to futures and options trading and to loans taken against shares. A large share of retail traders lose money; treat it as a high-risk activity, not an income plan.</div>
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Borrowing checklist</h4><ul>
+    <li>You hold no investment bought with money you cannot afford to lose.</li>
+    <li>You have a cash reserve so you never must sell in a fall.</li>
+    <li>You treat F&amp;O trading as a risky activity and not a source of income.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="mmtg-size-models" data-title="Size and models">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">When success is the problem</div><h2>Bigger funds lose agility and models fail</h2></div>
+  <p class="bigidea">As funds grew they lost agility, and their statistical models, which worked in calm times, failed when conditions changed. The same happens with star mutual funds.</p>
+  <p>A small fund can buy a little of a small company and leave no trace. A huge one cannot. When it wants to buy, its own buying lifts the price; when it wants to sell, its selling drops it. So size itself erodes the edge that made the fund successful, and the next good idea is always smaller than the money waiting for it.</p>
+  <p>Models are the second trap. A model learns from history and gives numbers that look precise. But it is built on a world that mostly stayed calm. When something new happens, a crisis, a ban, a shift in rates, the numbers fail exactly when they are needed, and everyone using similar models runs for the same exit together.</p>
+  <p>For you: do not judge a fund only by its past returns. A fund that did well may now be much larger. Check whether size makes it hard to trade in smaller companies, do not trust any single system completely, and review a fund when the manager changes or the money inside it jumps.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>A good fund can become too big for its own edge</figcaption>
+  <div class="sub">An illustration of the idea: the more money a fund holds, the harder it is to move quickly without disturbing prices.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="A line that falls as fund size grows: small funds have a big edge, very large funds have little">
+    <path d="M60 30 V200 H400" stroke="var(--ink3)" fill="none"/>
+    <path d="M60 40 L60 40L70 51L80 62L90 71L100 80L110 87L120 95L130 101L140 107L150 113L160 118L170 122L180 126L190 130L200 134L210 137L220 140L230 142L240 145L250 147L260 149L270 151L280 152L290 154L300 155L310 157L320 158L330 159L340 160L350 161L360 161L370 162L380 163L390 164L400 164" fill="none" stroke="var(--series-1)" stroke-width="3.5"/>
+    <g fill="var(--series-1)"><circle cx="90" cy="71" r="5"/><circle cx="220" cy="140" r="5"/><circle cx="360" cy="161" r="5"/></g>
+    <g font-size="12.5" fill="var(--ink2)"><text x="100" y="65">small: nimble</text><text x="230" y="132">bigger: harder to move</text><text x="355" y="149" text-anchor="end">huge: its own trades move prices</text></g>
+    <text x="230" y="224" font-size="12.5" fill="var(--ink3)" text-anchor="middle">Money in the fund, rising to the right</text>
+    <text x="20" y="116" font-size="12.5" fill="var(--ink3)" transform="rotate(-90 20 116)" text-anchor="middle">Room to profit</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>A model assumes the world stays in its comfort zone</figcaption>
+  <div class="sub">An illustration: the shaded zone is where history says almost everything happens. The star is a surprise outside it.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="A bell-shaped curve with the central area shaded as the model's calm world, and a point far out in the right tail marked as the surprise where models fail">
+    <path d="M30 190L40 189L50 188L60 187L70 185L80 181L90 177L100 171L110 163L120 153L130 141L140 128L150 113L160 97L170 83L180 69L190 59L200 52L210 50L220 52L230 59L240 69L250 83L260 97L270 113L280 128L290 141L300 153L310 163L320 171L330 177L340 181L350 185L360 187L370 188L380 189L390 189L390 190Z" fill="var(--soft)"/>
+    <path d="M128 190 L130 141L140 128L150 113L160 97L170 83L180 69L190 59L200 52L210 50L220 52L230 59L240 69L250 83L260 97L270 113L280 128L290 141 L292 190Z" fill="var(--accent-soft)"/>
+    <path d="M30 189L40 189L50 188L60 187L70 185L80 181L90 177L100 171L110 163L120 153L130 141L140 128L150 113L160 97L170 83L180 69L190 59L200 52L210 50L220 52L230 59L240 69L250 83L260 97L270 113L280 128L290 141L300 153L310 163L320 171L330 177L340 181L350 185L360 187L370 188L380 189L390 189" fill="none" stroke="var(--ink3)" stroke-width="2.5"/>
+    <line x1="30" y1="190" x2="390" y2="190" stroke="var(--ink3)"/>
+    <path d="M365 190 V150" stroke="var(--warm)" stroke-width="3"/><path d="M365 142 L373 156 L357 156Z" fill="var(--warm)"/>
+    <text x="210" y="214" font-size="12.5" fill="var(--accent)" text-anchor="middle" font-weight="600">the model's comfort zone</text>
+    <text x="395" y="134" font-size="12.5" font-weight="600" fill="var(--warm)" text-anchor="end">a surprise</text>
+    <text x="395" y="240" font-size="12" fill="var(--ink3)" text-anchor="end">rare, but it hurts most</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not judge a fund only by past returns.</b> Ask what changed since.</div></div>
+  <div class="rule"><div class="ico">1</div><div><b>Check if the fund's size makes it hard to buy and sell</b> in smaller companies.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Do not rely on any single model or system;</b> leave room for surprises.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Review a fund when the manager changes</b> or the size jumps.</div></div>
+
+
+
+  <div class="checks"><div class="k">You're on track if</div><h4>Fund-review checklist</h4><ul>
+    <li>You review each fund's size, cost and manager changes at least once a year.</li>
+    <li>You know how much money your fund manages and whether that has jumped.</li>
+    <li>Your plan still works if one of your funds disappoints.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ ACT ============ -->
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">You do not need a private fund to learn from them. Four checks for this week.</p>
+  <ol class="steps">
+    <li><b>List your products.</b> Write down every fund, scheme or plan you hold, with its yearly cost and whether it can borrow or take big bets.</li>
+    <li><b>Look for borrowing.</b> Find any loan taken against shares or deposits and any trading account with margin. Write down the worst fall you could survive.</li>
+    <li><b>Check fund size and manager.</b> For each fund, note its size, the manager and when either last changed.</li>
+    <li><b>Keep a cash reserve.</b> Confirm you could pay three to six months of costs without selling any investment.</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>I know my products' costs and risks.</li>
+    <li>I have no borrowing that could force a sale.</li>
+    <li>I have reviewed fund size and managers.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer>
+  <p>An unofficial reading companion to <i>More Money Than God</i> by Sebastian Mallaby (2010), written for the Roots app in our own words; it contains no text from the book. The book's stories are from the US, up to about 2010. Illustrations are not real data. No fund, company or product is named or recommended. This is general education, not personal financial advice; for specific decisions talk to a SEBI-registered investment adviser.</p>
+</footer>
+</main>
+</div>
+
+<script src="guide-kit.js"></script>
+<script>
+(() => {
+
+GK.calc('#calc-lev', () => {
+  const { inr, num, pct } = GK, own = num('#lv-own'), b = +document.getElementById('lv-b').value, m = parseFloat(document.getElementById('lv-m').value) || 0, out = document.getElementById('lv-out');
+  if (!own) { out.textContent = 'Enter the amount of your own money.'; return; }
+  const total = own * (1 + b), change = total * m / 100, left = own + change;
+  const wipe = 100 / (1 + b);
+  out.innerHTML = 'Position size: <b>' + inr(total) + '</b> (your ' + inr(own) + (b ? ' plus ' + inr(own * b) + ' borrowed' : '') + ').<br>' +
+    'A move of <b>' + (m > 0 ? '+' : '−') + pct(Math.abs(m)) + '</b> changes your own money by <b>' + (change >= 0 ? '+' : '−') + inr(Math.abs(change)) + '</b>' +
+    (left > 0 ? ', leaving <b>' + inr(left) + '</b>.' : ', which wipes it out.') +
+    '<br>A fall of about <b>' + pct(wipe, 0) + '</b> would erase all your own money' + (b ? '.' : ' (a fall of the whole market).');
+});
+})();
+</script>
+</body>
+</html>

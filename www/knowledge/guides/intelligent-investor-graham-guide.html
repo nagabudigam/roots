@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A companion to The Intelligent Investor</title>
+<link rel="stylesheet" href="guide-kit.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">Companion guide</div>
+  <ol id="toclist"></ol>
+  <div class="tools">
+    <button data-fs="-1" title="Smaller text">A−</button>
+    <button data-fs="1" title="Larger text">A+</button>
+    <button id="themebtn" title="Light or dark">Dark</button>
+  </div>
+  <div class="tocmeter" id="meter"></div>
+</nav>
+
+<main>
+<header class="cover" id="top">
+  <div class="kicker">A reading companion · Investing shelf</div>
+  <h1>The Intelligent Investor, <em>calm rules for a noisy market</em></h1>
+  <div class="by">Benjamin Graham · 1949</div>
+  <p class="lede">The classic book on careful, long-term investing, written by Warren Buffett's teacher. Worth reading for anyone who invests in shares and wants a steadier head during booms and crashes.</p>
+<figure style="margin:6px 0 10px">
+  <figcaption>The four ideas on one page</figcaption>
+  <div class="sub">Each one protects you from a different mistake: the bet in disguise, panic, overpaying and picking the wrong style.</div>
+  <svg viewBox="0 0 860 150" role="img" aria-label="Four boxes: label it, ignore the mood, demand a cushion, choose your style">
+<rect x="20" y="28" width="196" height="74" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="118" y="62" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Label it</text><text x="118" y="80" font-size="12" fill="var(--ink2)" text-anchor="middle">investing or a bet</text><rect x="232" y="28" width="196" height="74" rx="10" fill="var(--good-soft)" stroke="var(--good)"/><text x="330" y="62" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Ignore the mood</text><text x="330" y="80" font-size="12" fill="var(--ink2)" text-anchor="middle">the quote is not the value</text><rect x="444" y="28" width="196" height="74" rx="10" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="542" y="62" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Demand a cushion</text><text x="542" y="80" font-size="12" fill="var(--ink2)" text-anchor="middle">pay below worth</text><rect x="656" y="28" width="196" height="74" rx="10" fill="var(--soft)" stroke="var(--rule)"/><text x="754" y="62" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Choose your style</text><text x="754" y="80" font-size="12" fill="var(--ink2)" text-anchor="middle">defensive or enterprising</text><text x="430" y="134" font-size="12.5" fill="var(--ink3)" text-anchor="middle">Written down once, calmly, so you need not decide again under stress.</text>
+  </svg>
+</figure>
+  <p class="disclaim">An unofficial companion written for Roots in our own words, not the book; read the book for the author's full reasoning. General education, not personal financial advice; no fund, company or product is named or recommended. For specific decisions talk to a SEBI-registered investment adviser.</p>
+  <a class="start" href="#ii-investor-vs-speculator">Start with investing versus betting →</a>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="ch" id="ii-investor-vs-speculator" data-title="Investor or speculator">
+<div class="col">
+  <div class="chhead"><div class="chnum">1</div><div class="chkick">Know which game you are playing</div><h2>Investing versus speculating</h2></div>
+  <p class="bigidea">Investing rests on study, protects your capital and aims for a fair return. Anything else is speculation. Both are allowed; confusing them is the costly mistake.</p>
+  <p>Graham’s first move is to draw a line. An investor has studied the thing, has reason to think the capital is reasonably safe, and expects a fair, not spectacular, return. Everything else is a bet on price moves.</p>
+  <p>He does not forbid betting. People enjoy it, and sometimes it works. What he objects to is speculating while believing you are investing, because then you put the family’s goal money at risk without noticing.</p>
+  <p>So label every purchase. Keep the speculative part small and in its own account, so that a loss is annoying but harmless. Judge results over years, not days, and be suspicious of anything promised as quick and safe.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Keep the bet in a small, separate box</figcaption>
+  <div class="sub">The bulk of your money is investing. A small slice, at most about a tenth, is allowed to be a bet.</div>
+  <svg viewBox="0 0 420 230" role="img" aria-label="Ninety percent in a serious investing account and ten percent in a separate speculation account">
+<rect x="20" y="30" width="340" height="66" rx="10" fill="var(--good-soft)" stroke="var(--good)"/><text x="190" y="58" font-size="14.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Investing money</text><text x="190" y="78" font-size="12" fill="var(--ink2)" text-anchor="middle">goals, family, long term</text><rect x="364" y="30" width="36" height="66" rx="10" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="382" y="68" font-size="11.5" font-weight="600" fill="var(--warm)" text-anchor="middle">≤10%</text><line x1="382" y1="98" x2="382" y2="128" stroke="var(--warm)" stroke-width="2"/><path d="M382 128 L385.9 119.9 L378.1 119.9 Z" fill="var(--warm)"/><rect x="230" y="130" width="170" height="62" rx="10" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="315" y="156" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Mad money</text><text x="315" y="175" font-size="12" fill="var(--ink2)" text-anchor="middle">a separate account</text><text x="20" y="216" font-size="12.5" font-weight="600" fill="var(--warm)">Never from the emergency or goal money.</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Label it before you buy</figcaption>
+  <div class="sub">Three honest questions. Any “no” means it is a bet, however it is described.</div>
+  <svg viewBox="0 0 420 230" role="img" aria-label="Three yes-or-no questions: have I studied it, is my capital protected, is the expected return fair">
+<rect x="20" y="14" width="250" height="44" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="34" y="41" font-size="13" fill="var(--ink)">Have I studied what I am buying?</text><rect x="20" y="72" width="250" height="44" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="34" y="99" font-size="13" fill="var(--ink)">Is my capital reasonably protected?</text><rect x="20" y="130" width="250" height="44" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="34" y="157" font-size="13" fill="var(--ink)">Is the expected return fair, not wild?</text><line x1="272" y1="36" x2="296" y2="36" stroke="var(--ink3)" stroke-width="1.5"/><path d="M296 36 L287.9 32.1 L287.9 39.9 Z" fill="var(--ink3)"/><line x1="272" y1="94" x2="296" y2="94" stroke="var(--ink3)" stroke-width="1.5"/><path d="M296 94 L287.9 90.1 L287.9 97.9 Z" fill="var(--ink3)"/><line x1="272" y1="152" x2="296" y2="152" stroke="var(--ink3)" stroke-width="1.5"/><path d="M296 152 L287.9 148.1 L287.9 155.9 Z" fill="var(--ink3)"/><text x="300" y="41" font-size="12.5" font-weight="600" fill="var(--good)">all yes</text><text x="300" y="99" font-size="12.5" font-weight="600" fill="var(--good)">all yes</text><text x="300" y="157" font-size="12.5" font-weight="600" fill="var(--good)">all yes</text><rect x="20" y="184" width="180" height="36" rx="10" fill="var(--good-soft)" stroke="var(--good)"/><text x="110" y="207" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">An investment</text><rect x="220" y="184" width="180" height="36" rx="10" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="310" y="207" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">A bet: keep it small</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Before buying, write down</b> whether it is an investment or a bet.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Cap any speculation to a small share of your wealth,</b> a sum you can lose completely.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Never use your emergency fund or goal money</b> for it.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Judge results</b> over years, not days.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Be suspicious of anything promised</b> as quick and safe.</div></div>
+  <div class="callout india"><b class="k">In India</b>Trading in futures and options is the most common way Indian retail investors lose money. SEBI studies have repeatedly found that most traders lose.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Label checklist</h4><ul>
+    <li>Your speculative money is a small slice and clearly separate from your goals money.</li>
+    <li>Your speculative money is a small slice and clearly separate from your goals money.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="ch" id="ii-mr-market" data-title="Mr. Market">
+<div class="col">
+  <div class="chhead"><div class="chnum">2</div><div class="chkick">Use his mood, do not follow it</div><h2>Mr. Market: use his mood, do not follow it</h2></div>
+  <p class="bigidea">Picture the market as a partner who names a price every day, sometimes cheerful, sometimes gloomy. You may accept the offer or ignore it; the value of what you own has not changed.</p>
+  <p>Graham’s famous picture is of Mr. Market, a moody business partner who turns up daily offering to buy your share or sell you his. On cheerful days his price is high; on gloomy days it is low. He never minds if you say no.</p>
+  <p>The trap is to treat his price as the truth. A falling quote does not make the business worth less, and a rising one does not make it worth more. A low price is a bargain only if the business is still sound.</p>
+  <p>So ignore the daily quote unless you were planning to buy or sell anyway. Keep investing on schedule through falls and do not cancel a plan because of fear. Keep money you will need within a few years out of the market so that his mood never forces your hand.</p>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>Mr. Market quotes a different price every day</figcaption>
+  <div class="sub">The business value moves slowly; the quote swings with his mood. You choose whether to deal. An illustration.</div>
+  <svg viewBox="0 0 860 270" role="img" aria-label="A steady value line and a price line that swings above and below it">
+<line x1="70" y1="186" x2="610" y2="186" stroke="var(--grid)" stroke-width="1"/><line x1="70" y1="150" x2="610" y2="150" stroke="var(--grid)" stroke-width="1"/><line x1="70" y1="114" x2="610" y2="114" stroke="var(--grid)" stroke-width="1"/><line x1="70" y1="78" x2="610" y2="78" stroke="var(--grid)" stroke-width="1"/><line x1="70" y1="42" x2="610" y2="42" stroke="var(--grid)" stroke-width="1"/><path d="M70.0 114.0L79.0 112.9L88.0 111.8L97.0 110.7L106.0 109.6L115.0 108.5L124.0 107.4L133.0 106.3L142.0 105.2L151.0 104.0L160.0 102.9L169.0 101.8L178.0 100.6L187.0 99.4L196.0 98.3L205.0 97.1L214.0 95.9L223.0 94.7L232.0 93.5L241.0 92.3L250.0 91.1L259.0 89.9L268.0 88.7L277.0 87.4L286.0 86.2L295.0 85.0L304.0 83.7L313.0 82.4L322.0 81.2L331.0 79.9L340.0 78.6L349.0 77.3L358.0 76.0L367.0 74.7L376.0 73.4L385.0 72.1L394.0 70.7L403.0 69.4L412.0 68.1L421.0 66.7L430.0 65.3L439.0 64.0L448.0 62.6L457.0 61.2L466.0 59.8L475.0 58.4L484.0 57.0L493.0 55.6L502.0 54.1L511.0 52.7L520.0 51.2L529.0 49.8L538.0 48.3L547.0 46.8L556.0 45.4L565.0 43.9L574.0 42.4L583.0 40.9L592.0 39.3L601.0 37.8L610.0 36.3" fill="none" stroke="var(--ink3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M70.0 114.0L79.0 105.3L88.0 96.8L97.0 88.7L106.0 81.4L115.0 75.1L124.0 69.9L133.0 66.0L142.0 63.7L151.0 62.8L160.0 63.4L169.0 65.6L178.0 69.1L187.0 73.8L196.0 79.6L205.0 86.1L214.0 93.1L223.0 100.3L232.0 107.4L241.0 114.1L250.0 120.0L259.0 125.0L268.0 128.7L277.0 131.0L286.0 131.7L295.0 130.7L304.0 128.1L313.0 136.9L322.0 143.7L331.0 147.8L340.0 149.1L349.0 147.1L358.0 141.7L367.0 133.1L376.0 121.4L385.0 106.9L394.0 90.3L403.0 72.1L412.0 53.0L421.0 34.0L430.0 15.7L439.0 13.4L448.0 12.9L457.0 14.3L466.0 17.5L475.0 22.3L484.0 28.5L493.0 35.8L502.0 44.0L511.0 52.6L520.0 61.4L529.0 69.9L538.0 77.7L547.0 84.6L556.0 90.2L565.0 94.1L574.0 96.3L583.0 96.5L592.0 94.7L601.0 90.7L610.0 84.8" fill="none" stroke="var(--series-1)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><text x="70" y="226" font-size="12" fill="var(--ink3)" text-anchor="middle">start</text><text x="178" y="226" font-size="12" fill="var(--ink3)" text-anchor="middle">yr 1</text><text x="286" y="226" font-size="12" fill="var(--ink3)" text-anchor="middle">yr 2</text><text x="394" y="226" font-size="12" fill="var(--ink3)" text-anchor="middle">yr 3</text><text x="502" y="226" font-size="12" fill="var(--ink3)" text-anchor="middle">yr 4</text><text x="610" y="226" font-size="12" fill="var(--ink3)" text-anchor="middle">yr 5</text><text x="624" y="16.2780858361927" font-size="13" font-weight="600" fill="var(--ink)">Price (the mood)</text><text x="624" y="38.2780858361927" font-size="12.5" fill="var(--ink2)">Value of the business</text><text x="358" y="167.71246981995617" font-size="12" fill="var(--warm)" text-anchor="middle">gloomy: a chance, if the business is sound</text><text x="142" y="51.65688147074377" font-size="12" fill="var(--good)" text-anchor="middle">cheerful: he offers a high price</text>
+  </svg>
+</figure>
+</div>
+<div class="wide">
+<figure>
+  <figcaption>A SIP buys more when Mr. Market is gloomy</figcaption>
+  <div class="sub">₹10,000 a month for four months while the unit price swings. The average cost ends below the average price.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Units bought each month are higher in the months when the price is lower">
+<rect x="20" y="110" width="80" height="90" rx="5" fill="var(--series-1)" stroke="none"/><text x="60" y="218" font-size="12" fill="var(--ink3)" text-anchor="middle">price ₹100</text><text x="60" y="102" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="middle">100 units</text><rect x="116" y="87.5" width="80" height="112.5" rx="5" fill="var(--series-1)" stroke="none"/><text x="156" y="218" font-size="12" fill="var(--ink3)" text-anchor="middle">price ₹80</text><text x="156" y="79.5" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="middle">125 units</text><rect x="212" y="50" width="80" height="150" rx="5" fill="var(--good)" stroke="none"/><text x="252" y="218" font-size="12" fill="var(--ink3)" text-anchor="middle">price ₹60</text><text x="252" y="42" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="middle">167 units</text><rect x="308" y="100" width="80" height="100" rx="5" fill="var(--series-1)" stroke="none"/><text x="348" y="218" font-size="12" fill="var(--ink3)" text-anchor="middle">price ₹90</text><text x="348" y="92" font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="middle">111 units</text><text x="20" y="242" font-size="12.5" font-weight="600" fill="var(--ink)">Average price ₹82.5;  your average cost ₹79.6</text>
+  </svg>
+</figure>
+</div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Ignore daily quotes</b> unless you were planning to buy or sell anyway.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>A falling price is a bargain</b> only if the business is still sound.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Keep investing on schedule through falls;</b> do not cancel a plan because of fear.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Never sell all of something in a panic,</b> and never put everything in at a high.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Keep money you need within a few years</b> out of the market.</div></div>
+  <div class="callout india"><b class="k">In India</b>For SIP investors, Mr. Market’s lesson means continuing the SIP through dips; units bought when prices are low help over time.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Mr. Market checklist</h4><ul>
+    <li>You did not change your long-term plan the last time the market fell sharply.</li>
+    <li>You did not change your long-term plan the last time the market fell sharply.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="ch" id="ii-margin-of-safety" data-title="Margin of safety">
+<div class="col">
+  <div class="chhead"><div class="chnum">3</div><div class="chkick">Room for error</div><h2>Margin of safety and a defensive split</h2></div>
+  <p class="bigidea">Buy only when the price is comfortably below what you think the thing is worth, so that mistakes and bad luck do not sink you. For a simpler path, hold a steady split of growth and safe assets.</p>
+  <p>The most quoted idea in the book is the margin of safety. Estimates are wrong sometimes and the future is uncertain, so insist on a cushion. If you think a business is worth ₹100 a share, you are much safer paying ₹65 than ₹100. The goal is to survive errors, not to avoid them entirely.</p>
+  <p>For people who do not want to study companies, Graham offers a plainer plan: a steady split between shares and bonds, kept in roughly fixed proportions. When shares rise and the split drifts, you move a little back; when they fall, you move a little the other way. It forces you to trim after a rise and add after a fall.</p>
+  <p>Spread across many holdings instead of a few, and choose the split by how you would feel in a big fall, not only by returns.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Pay less than it is worth</figcaption>
+  <div class="sub">Suppose you estimate a business is worth ₹100 a share. A cushion between price and worth protects you from mistakes.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Paying 100 leaves no cushion; paying 65 leaves a 35 rupee cushion">
+<text x="20" y="38" font-size="13" font-weight="600" fill="var(--ink)">Pay ₹100</text><rect x="110" y="18" width="260" height="28" rx="5" fill="var(--series-1)" stroke="none"/><text x="122" y="37" font-size="12" font-weight="600" fill="var(--paper)">no cushion</text><text x="20" y="94" font-size="13" font-weight="600" fill="var(--ink)">Pay ₹80</text><rect x="110" y="74" width="208" height="28" rx="5" fill="var(--series-1)" stroke="none"/><rect x="318" y="74" width="52" height="28" rx="5" fill="var(--good-soft)" stroke="var(--good)"/><text x="344" y="93" font-size="12" font-weight="600" fill="var(--good)" text-anchor="middle">cushion</text><text x="20" y="150" font-size="13" font-weight="600" fill="var(--ink)">Pay ₹65</text><rect x="110" y="130" width="169" height="28" rx="5" fill="var(--good)" stroke="none"/><rect x="279" y="130" width="91" height="28" rx="5" fill="var(--good-soft)" stroke="var(--good)"/><text x="324.5" y="149" font-size="12" font-weight="600" fill="var(--good)" text-anchor="middle">cushion</text><line x1="370" y1="10" x2="370" y2="196" stroke="var(--ink3)" stroke-width="1.2" stroke-dasharray="4 3"/><text x="370" y="216" font-size="12" fill="var(--ink3)" text-anchor="middle">worth ₹100</text><text x="20" y="242" font-size="12.5" fill="var(--ink2)">Mistakes and bad luck eat the cushion first.</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>A plain split, checked once a year</figcaption>
+  <div class="sub">An example 50–50 split of equity and safe holdings. After a boom it drifts, so you move a little back.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Equity share is 50 percent at the start, drifts to 65 percent after a boom, and is moved back to 50 percent">
+<rect x="30" y="120" width="70" height="70" rx="5" fill="var(--series-1)" stroke="none"/><rect x="30" y="50" width="70" height="70" rx="5" fill="var(--series-3)" stroke="none"/><text x="65" y="160" font-size="12.5" font-weight="600" fill="var(--paper)" text-anchor="middle">50%</text><text x="65" y="90" font-size="12.5" font-weight="600" fill="var(--paper)" text-anchor="middle">50%</text><text x="65" y="214" font-size="12" fill="var(--ink3)" text-anchor="middle">start</text><rect x="175" y="99" width="70" height="91" rx="5" fill="var(--series-1)" stroke="none"/><rect x="175" y="50" width="70" height="49" rx="5" fill="var(--series-3)" stroke="none"/><text x="210" y="149.5" font-size="12.5" font-weight="600" fill="var(--paper)" text-anchor="middle">65%</text><text x="210" y="79.5" font-size="12.5" font-weight="600" fill="var(--paper)" text-anchor="middle">35%</text><text x="210" y="214" font-size="12" fill="var(--ink3)" text-anchor="middle">after boom</text><rect x="320" y="120" width="70" height="70" rx="5" fill="var(--series-1)" stroke="none"/><rect x="320" y="50" width="70" height="70" rx="5" fill="var(--series-3)" stroke="none"/><text x="355" y="160" font-size="12.5" font-weight="600" fill="var(--paper)" text-anchor="middle">50%</text><text x="355" y="90" font-size="12.5" font-weight="600" fill="var(--paper)" text-anchor="middle">50%</text><text x="355" y="214" font-size="12" fill="var(--ink3)" text-anchor="middle">rebalanced</text><line x1="104" y1="120" x2="170" y2="120" stroke="var(--ink3)" stroke-width="1.5"/><path d="M170 120 L161.9 116.1 L161.9 123.9 Z" fill="var(--ink3)"/><line x1="249" y1="120" x2="315" y2="120" stroke="var(--ink3)" stroke-width="1.5"/><path d="M315 120 L306.9 116.1 L306.9 123.9 Z" fill="var(--ink3)"/><text x="70" y="36" font-size="12" font-weight="600" fill="var(--accent)" text-anchor="middle">Equity</text><text x="210" y="36" font-size="12" font-weight="600" fill="var(--accent)" text-anchor="middle">Equity</text><text x="355" y="36" font-size="12" font-weight="600" fill="var(--accent)" text-anchor="middle">Equity</text><text x="210" y="242" font-size="12" fill="var(--ink3)" text-anchor="middle">Blue: growth. Green: safe.</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+  <div class="calc" id="calc-split">
+    <div class="t">How far has your split drifted?</div>
+    <div class="row">
+      <label>In equity now (₹)<input type="number" id="sp-e" value="650000" step="50000" data-money><span class="hint"></span></label>
+      <label>In safe holdings now (₹)<input type="number" id="sp-d" value="350000" step="50000" data-money><span class="hint"></span></label>
+      <label>Planned equity share (%)<input type="number" id="sp-t" value="50" min="0" max="100"></label>
+    </div>
+    <div class="out" id="sp-out"></div>
+    <div class="note">A sketch. In a taxable account, moving money may trigger tax; check current rules, or direct new SIPs to the lagging side instead.</div>
+  </div>
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not pay a high price</b> just because something is popular.</div></div>
+  <div class="rule"><div class="ico">1</div><div><b>Keep a plain split</b> between growth assets and safe assets, such as equity and debt.</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Rebalance once a year</b> if the split drifts a lot.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Spread across many holdings</b> instead of a few.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>Choose the split by how you would feel in a big fall,</b> not only by returns.</div></div>
+  <div class="callout india"><b class="k">In India</b>In India, the safe side could be a mix of EPF, PPF, fixed deposits and debt funds, and the growth side diversified equity funds. Please check current rates and tax rules.</div>
+  <div class="callout dated">Graham’s defensive tests, such as a price of no more than about 15 times average profits, a price of no more than about 1.5 times book value and a 50–50 stock-bond split, were set for the US in 1949 to 1972. Treat them as method, not as fixed limits today.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Safety checklist</h4><ul>
+    <li>You can state your equity and debt split and how far it has drifted.</li>
+    <li>You can state your equity and debt split and how far it has drifted.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="ch" id="ii-defensive-or-enterprising" data-title="Choose your style">
+<div class="col">
+  <div class="chhead"><div class="chnum">4</div><div class="chkick">Defensive or enterprising</div><h2>Pick a style: defensive or enterprising, and know your risk capacity</h2></div>
+  <p class="bigidea">There are two honest styles. The defensive investor wants little effort and simple holdings. The enterprising investor works at it like a business. Choose by your time, interest and risk capacity.</p>
+  <p>Graham says most people should be defensive, and there is no shame in it. You keep simple, diversified holdings, a steady split and a yearly check. The enterprising investor gives real time to research, keeps records and treats the activity like a small business, with a time budget.</p>
+  <p>Your risk capacity is a separate question from your nerve. It depends on your family: your income and how secure it is, loans, school fees, ageing parents and how long your job or business is likely to last. A family with a single income, a loan and dependants has less room for error than a young dual-income couple.</p>
+  <p>The practical test is plain: if your investments fell by a third, would you still pay the bills and sleep? And write down which money is for which style, so you do not mix them by accident.</p>
+</div>
+<div class="wide"><div class="figs">
+<figure>
+  <figcaption>Two honest styles</figcaption>
+  <div class="sub">Both can work. The mistake is to drift between them by accident.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Defensive style: simple, diversified, little time; enterprising style: real research time like a business">
+<rect x="20" y="14" width="184" height="222" rx="10" fill="var(--good-soft)" stroke="var(--good)"/><text x="112" y="42" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">Defensive</text><text x="112" y="74" font-size="12.5" fill="var(--ink2)" text-anchor="middle">Simple, diversified</text><text x="112" y="94" font-size="12.5" fill="var(--ink2)" text-anchor="middle">holdings</text><text x="112" y="134" font-size="12.5" fill="var(--ink2)" text-anchor="middle">Little time</text><text x="112" y="154" font-size="12.5" fill="var(--ink2)" text-anchor="middle">needed</text><text x="112" y="194" font-size="12.5" fill="var(--ink2)" text-anchor="middle">Fixed split,</text><text x="112" y="214" font-size="12.5" fill="var(--ink2)" text-anchor="middle">checked yearly</text><rect x="216" y="14" width="184" height="222" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="308" y="42" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">Enterprising</text><text x="308" y="74" font-size="12.5" fill="var(--ink2)" text-anchor="middle">Real research time,</text><text x="308" y="94" font-size="12.5" fill="var(--ink2)" text-anchor="middle">like running a</text><text x="308" y="114" font-size="12.5" fill="var(--ink2)" text-anchor="middle">small business</text><text x="308" y="154" font-size="12.5" fill="var(--ink2)" text-anchor="middle">Records and a</text><text x="308" y="174" font-size="12.5" fill="var(--ink2)" text-anchor="middle">time budget</text><text x="308" y="194" font-size="12.5" fill="var(--ink2)" text-anchor="middle">Own written rules</text>
+  </svg>
+</figure>
+<figure>
+  <figcaption>Risk capacity depends on the family, not the mood</figcaption>
+  <div class="sub">Two sample families. The more weights on the left, the more defensive the split should usually be.</div>
+  <svg viewBox="0 0 420 250" role="img" aria-label="A scale from lower to higher risk capacity with two sample families placed on it">
+<rect x="20" y="60" width="380" height="14" rx="7" fill="var(--soft)" stroke="var(--rule)"/><defs><linearGradient id="iig" x1="0" x2="1"><stop offset="0" stop-color="var(--warm)"/><stop offset="1" stop-color="var(--good)"/></linearGradient></defs><rect x="20" y="60" width="380" height="14" rx="7" fill="url(#iig)" opacity=".55"/><text x="20" y="52" font-size="12" fill="var(--warm)">Lower capacity</text><text x="400" y="52" font-size="12" fill="var(--good)" text-anchor="end">Higher capacity</text><circle cx="80" cy="67" r="10" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/><circle cx="330" cy="67" r="10" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/><rect x="20" y="96" width="190" height="124" rx="10" fill="var(--paper)" stroke="var(--rule)"/><text x="115" y="118" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">Single income</text><text x="115" y="140" font-size="12.5" fill="var(--ink2)" text-anchor="middle">a home loan</text><text x="115" y="160" font-size="12.5" fill="var(--ink2)" text-anchor="middle">school fees due</text><text x="115" y="180" font-size="12.5" fill="var(--ink2)" text-anchor="middle">ageing parents</text><text x="115" y="206" font-size="12.5" font-weight="600" fill="var(--warm)" text-anchor="middle">Leans defensive</text><rect x="218" y="96" width="182" height="124" rx="10" fill="var(--paper)" stroke="var(--rule)"/><text x="309" y="118" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">Two incomes</text><text x="309" y="140" font-size="12.5" fill="var(--ink2)" text-anchor="middle">no loan</text><text x="309" y="160" font-size="12.5" fill="var(--ink2)" text-anchor="middle">secure jobs</text><text x="309" y="180" font-size="12.5" fill="var(--ink2)" text-anchor="middle">long horizon</text><text x="309" y="206" font-size="12.5" font-weight="600" fill="var(--good)" text-anchor="middle">Can take more risk</text>
+  </svg>
+</figure>
+</div></div>
+<div class="col">
+
+  <h3>Rules of thumb</h3>
+  <div class="rule"><div class="ico">1</div><div><b>Ask: if my investments fall by a third,</b> would I still pay the bills and sleep?</div></div>
+  <div class="rule"><div class="ico">2</div><div><b>Consider dependants, loans, job security</b> and when big expenses fall due.</div></div>
+  <div class="rule"><div class="ico">3</div><div><b>Choose defensive</b> if you do not have time or interest to study companies.</div></div>
+  <div class="rule"><div class="ico">4</div><div><b>If you go enterprising,</b> treat it like a business with records and a time budget.</div></div>
+  <div class="rule"><div class="ico w">!</div><div><b>Do not mix styles by accident:</b> write which money is for which style.</div></div>
+  <div class="callout india"><b class="k">In India</b>A single-income Indian family with a loan and ageing parents will usually want a more defensive split than a young dual-income household.</div>
+  <div class="checks"><div class="k">You're on track if</div><h4>Style checklist</h4><ul>
+    <li>You can state your style and the reason in one line.</li>
+    <li>You can state your style and the reason in one line.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ============ act ============ -->
+<section class="ch" id="act" data-n="✓" data-title="Try this week">
+<div class="col">
+  <div class="chhead"><div class="chnum">✓</div><div class="chkick">Put it to work</div><h2>Try this week</h2></div>
+  <p class="bigidea">The ideas are old and plain. Five things to do in the next seven days to put them in your plan.</p>
+  <ol class="steps">
+    <li><b>Label everything you own</b> as an investment or a bet, in Roots, with the amount beside each.</li>
+    <li><b>Set a ceiling for the bets:</b> a tenth of your investments at most, in a separate account.</li>
+    <li><b>Write your split</b> of equity and safe holdings and use the calculator to see how far it has drifted.</li>
+    <li><b>Pick your style in one line</b> and the reason, thinking about loans, school fees and parents.</li>
+    <li><b>Add a rule for market falls</b> such as “I keep my SIPs going and do not sell in a panic.”</li>
+  </ol>
+  <div class="checks"><div class="k">This week</div><h4>Done so far</h4><ul>
+    <li>Every holding is labelled.</li>
+    <li>My bets are small and separate.</li>
+    <li>My split and my style are written down.</li>
+  </ul></div>
+</div>
+</section>
+
+<footer>
+  <p>An unofficial reading companion to <i>The Intelligent Investor</i> by Benjamin Graham (1949), written for the Roots app in our own words; it contains no text from the book. Graham’s own tests were set for the United States between 1949 and 1972. Illustrations are not real data. No fund, company or product is named or recommended. This is general education, not personal financial advice; for specific decisions talk to a SEBI-registered investment adviser.</p>
+</footer>
+</main>
+</div>
+<script src="guide-kit.js"></script>
+<script>
+(() => {
+
+const { inr, num, pct } = GK;
+GK.calc('#calc-split', () => {
+  const e = num('#sp-e'), d = num('#sp-d'), tg = Math.min(100, num('#sp-t')) / 100, out = document.getElementById('sp-out');
+  if (!e && !d) { out.textContent = 'Enter what you hold in equity and safe holdings.'; return; }
+  const tot = e + d, now = e / tot, want = tot * tg, move = want - e;
+  if (Math.abs(now - tg) < .02) { out.innerHTML = 'Equity is <b>' + pct(now * 100) + '</b> of ' + inr(tot) + ', close to your plan of ' + pct(tg * 100, 0) + '. Nothing to do.'; return; }
+  out.innerHTML = 'Equity is <b>' + pct(now * 100) + '</b> of ' + inr(tot) + ' against a plan of ' + pct(tg * 100, 0) + '. To get back, move about <b>' + inr(Math.abs(move)) + '</b> ' + (move < 0 ? 'out of equity into safe holdings' : 'into equity from safe holdings') + '.';
+});
+})();
+</script>
+</body>
+</html>

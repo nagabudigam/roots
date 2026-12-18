@@ -12,6 +12,8 @@ document.addEventListener('DOMContentLoaded', macClass, { once: true });
 
 contextBridge.exposeInMainWorld('rootsHost', {
   mac: true,
+  /* Automatic locking is on in release builds only (privacy.js); builds for this Mac stay open once unlocked. */
+  autoLock: !process.argv.includes('--roots-no-autolock'),
   theme: { get: () => ipcRenderer.invoke('theme:get'), set: t => ipcRenderer.invoke('theme:set', String(t)) },
   /* v5: report. The Family Report as a PDF (made on this Mac, saved where you choose), and Show in Finder. */
   report: { pdf: html => ipcRenderer.invoke('report:pdf', String(html)), reveal: () => ipcRenderer.invoke('report:reveal') },

@@ -2,7 +2,7 @@
    It opens www/index.html (a copy of ../www) in its own window.
    Nothing is sent anywhere: every request that is not for a file inside the app is refused. */
 const { app, BrowserWindow, Menu, protocol, net, session, shell, nativeTheme, ipcMain } = require('electron');
-const { protect } = require('./privacy');
+const { protect, AUTOLOCK } = require('./privacy');
 const path = require('node:path');
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
@@ -60,7 +60,7 @@ function createWindow() {
        The window itself is clear so the sidebar shows the desktop blur; the page paints its own solid main area. */
     titleBarStyle: 'hiddenInset', trafficLightPosition: { x: 16, y: 18 },
     vibrancy: 'sidebar', visualEffectState: 'followWindow', backgroundColor: '#00000000',
-    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, devTools: !app.isPackaged, preload: path.join(__dirname, 'preload.js') }
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, devTools: !app.isPackaged, preload: path.join(__dirname, 'preload.js'), additionalArguments: [AUTOLOCK ? '--roots-autolock' : '--roots-no-autolock'] }
   });
   guard(win);
   /* Private screen in release builds: blank in screenshots, recordings and screen sharing (see privacy.js). */

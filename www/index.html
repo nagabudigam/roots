@@ -5135,10 +5135,12 @@ addEventListener('hashchange',()=>{ if(state&&!locked) applyHash() });
 let lgBusy=false, lgHiddenAt=0;
 /* Show the sign-in screen again. The data stays locked on the device the whole time; this closes the open view. */
 const lockMins=()=>state&&state.lockAfter!==undefined?+state.lockAfter:5;
+/* Builds for this Mac do not lock by themselves (desktop/privacy.js); release builds do. */
+const autoLockOn=()=>!(window.rootsHost&&rootsHost.autoLock===false);
 document.addEventListener('submit',e=>{if(e.target.id==='loginForm'){e.preventDefault();signIn()}});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){lgHiddenAt=Date.now();return}
-  if(sec.key&&!locked&&lockMins()>0&&lgHiddenAt&&Date.now()-lgHiddenAt>=lockMins()*60000) lockNow();
+  if(sec.key&&!locked&&autoLockOn()&&lockMins()>0&&lgHiddenAt&&Date.now()-lgHiddenAt>=lockMins()*60000) lockNow();
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='lockAfter'&&state){state.lockAfter=+e.target.value;save();toast('Saved.')}
@@ -6001,10 +6003,10 @@ async function lockNow(why){
   await bioRefresh(); render(); window.scrollTo(0,0);
 }
 for(const ev of ['pointerdown','keydown','wheel','mousemove']) addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true});
-const idleCheck=()=>{if(sec.key&&!locked&&lockMins()>0&&Date.now()-lastAct>=lockMins()*60000) lockNow('idle')};
+const idleCheck=()=>{if(sec.key&&!locked&&autoLockOn()&&lockMins()>0&&Date.now()-lastAct>=lockMins()*60000) lockNow('idle')};
 setInterval(idleCheck,15000); addEventListener('focus',idleCheck); document.addEventListener('visibilitychange',idleCheck);
 if(window.rootsHost&&rootsHost.onTick) rootsHost.onTick(idleCheck);
-if(window.rootsHost&&rootsHost.onLock) rootsHost.onLock(w=>{if(sec.key&&!locked) lockNow(w)});
+if(window.rootsHost&&rootsHost.onLock) rootsHost.onLock(w=>{if(sec.key&&!locked&&autoLockOn()) lockNow(w)});
 
 /* ---------- first-time setup: passphrase, recovery key, Touch ID, old copies ---------- */
 function vSetup(){
@@ -6093,7 +6095,7 @@ function signCard(){
       ${row(ic('file'),rec?'#16a34a':'#c5000f','Recovery key',rec?`Made ${whenOf(rec.at)}`:'<span class="tl-red">Not made yet. Without it a forgotten passphrase cannot be undone.</span>',`<button class="btn${rec?'':' primary'}" data-act="sgEdit" data-k="rec">${rec?'Make a new one':'Make one'}</button>`)}
       ${row(ic('users'),'#0891b2','Family passcodes',mem.length?mem.map(m=>`${esc(m.n)} <button class="lnk" data-act="sgDel" data-id="${esc(m.id)}" aria-label="Remove ${esc(m.n)}">Remove</button>`).join(' · '):'Only you so far. Each person gets their own passcode.',`<button class="btn" data-act="sgEdit" data-k="mem">Add a person</button>`)}
     </div>${ed}
-    <div class="lg-auto"><label for="lockAfter">Lock when Roots has not been used for</label><div class="row"><select id="lockAfter">${[[1,'1 minute'],[5,'5 minutes'],[15,'15 minutes'],[60,'1 hour'],[0,'Only when the screen locks or the Mac sleeps']].map(([v,l])=>`<option value="${v}"${lockMins()===v?' selected':''}>${l}</option>`).join('')}</select><button class="btn" data-act="lockNow">${ic('lock')}Lock now</button></div>
+    <div class="lg-auto"><label for="lockAfter">Lock when Roots has not been used for</label><div class="row"><select id="lockAfter">${[[1,'1 minute'],[5,'5 minutes'],[15,'15 minutes'],[60,'1 hour'],[0,'Only when the screen locks or the Mac sleeps']].map(([v,l])=>`<option value="${v}"${lockMins()===v?' selected':''}>${l}</option>`).join('')}</select><button class="btn" data-act="lockNow">${ic('lock')}Lock now</button></div>${autoLockOn()?'':'<p class="muted" style="margin:6px 0 0">This is a build for this Mac, so Roots does not lock by itself while you work on it. Release builds lock as chosen here. Lock now still locks.</p>'}
     <p class="hint">Roots also locks when the screen locks or the Mac sleeps, and is hidden in screenshots and screen sharing.</p></div></div>`;
 }
 let sgRec=null;
@@ -7982,6 +7984,8 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-nwk],[data
 /* v5: learn. A reading screen over the book notes in www/knowledge/*.js: one card per topic, grouped by chapter.
    "See it in Roots" opens the screen where the family acts on it; "Ask Roots" asks the model on this Mac. */
 const LN_GUIDES={'lets-talk-money':'knowledge/lets-talk-money-guide.html','lets-talk-mutual-funds':'knowledge/lets-talk-mutual-funds-guide.html','psychology-of-money':'knowledge/psychology-of-money-guide.html','little-book-common-sense-investing':'knowledge/little-book-common-sense-investing-guide.html'};
+/* Library books have one compact guide each in knowledge/guides/ (shared guide-kit.css/js); a note's section id is its topic id */
+function lnGuide(b){return b?LN_GUIDES[b.id]||(b.url?`knowledge/guides/${b.id}-guide.html`:''):''}
 const lnQ={q:'',book:''};
 function lnBooks(){const k=window.ROOTS_KB; return k&&Array.isArray(k.books)?k.books:[]}
 function lnBook(){const bs=lnBooks(); return bs.find(b=>b.id===lnQ.book)||bs[0]}
@@ -8012,7 +8016,7 @@ function lnList(){
 function vLearn(){
   const books=lnBooks();
   if(!books.length) return `<div class="card"><h2>Nothing to read yet</h2><p class="sub">The book notes did not load.</p></div>`;
-  const b=lnBook(), n=(b.topics||[]).length, g=LN_GUIDES[b.id];
+  const b=lnBook(), n=(b.topics||[]).length, g=lnGuide(b);
   const pick=books.length>1?`<div class="subnav ln-books" role="tablist">${books.map(x=>`<button role="tab" data-learn="book" data-k="${esc(x.id)}" class="${x===b?'on':''}" aria-current="${x===b}">${ic('guide')}<span>${esc(x.title)}</span></button>`).join('')}</div>`:'';
   return pick+`<div class="card ln-intro"><div class="ln-t"><h2>${esc(b.title)}</h2>
       <p>Short notes on the ideas and rules of thumb in <i>${esc(b.title)}</i> by ${esc(b.author)} (${b.year}), written in plain English by Roots. They are not the book itself: read the book for the stories and full reasoning.</p>
@@ -9542,21 +9546,21 @@ function lnAlso(cell){const ts=kbTopics().filter(t=>t.book.url&&(t.book.tier==='
   return `<div class="ln-also"><span>Also in the library:</span>${pick.map(t=>`<button type="button" class="ln-also-c" data-lnwhy="${esc(t.id)}" title="${esc(t.book.title)} by ${esc(t.book.author)}">${esc(t.title)}<i>${esc(t.book.title)}</i></button>`).join('')}</div>`}
 function lnShelfOf(b){return !b.url?'full':LN_SHELVES.some(x=>x[0]===b.tier)?b.tier:'other'}
 function lnCard(b){const n=(b.topics||[]).length;
-  return `<button type="button" class="ln-card" data-lnlib="${esc(b.id)}"><b>${esc(b.title)}</b><span class="ln-au">${esc(b.author)}${b.year?' · '+b.year:''}</span>${b.blurb?`<span class="ln-bl">${esc(b.blurb)}</span>`:''}<small>${n} note${n===1?'':'s'}${b.url?'':' · read in full'}${LN_GUIDES[b.id]?' · illustrated guide':''}</small></button>`}
+  return `<button type="button" class="ln-card" data-lnlib="${esc(b.id)}"><b>${esc(b.title)}</b><span class="ln-au">${esc(b.author)}${b.year?' · '+b.year:''}</span>${b.blurb?`<span class="ln-bl">${esc(b.blurb)}</span>`:''}<small>${n} note${n===1?'':'s'}${b.url?'':' · read in full'}${lnGuide(b)?' · illustrated guide':''}</small></button>`}
 function lnShelves(){return LN_SHELVES.map(([k,l,d])=>{const bs=lnBooks().filter(b=>lnShelfOf(b)===k); if(!bs.length) return '';
   return `<section class="ln-shelf"><div class="ln-ch">${esc(l)} <b>· ${bs.length} book${bs.length===1?'':'s'}</b></div><p class="hint" style="margin:0 0 10px">${esc(d)}</p><div class="ln-grid">${bs.map(lnCard).join('')}</div></section>`}).join('')}
 function lnBookPage(b){
   const ch=n=>{const c=(b.chapters||[]).find(x=>x.ch===n); return c?c.name:''};
   const ts=(b.topics||[]).map(t=>({...t,book:b})).sort((a,c)=>a.ch-c.ch); let last=null, out='';
   for(const t of ts){const lab=b.url?'':t.chl||(t.ch?'Chapter '+t.ch+(ch(t.ch)?' · '+ch(t.ch):''):'The whole book'); if(lab!==last){if(lab) out+=`<div class="ln-ch">${esc(lab)}</div>`; last=lab} out+=lnTopic(t)}
-  const g=LN_GUIDES[b.id];
+  const g=lnGuide(b);
   const src=b.url?`<p class="hint" style="margin:6px 0 0">Roots’ own short notes on the book’s ideas, drawing on Edelweiss Mutual Fund’s published book summary and the book itself. Read the book for the full story.</p>`:`<p class="hint" style="margin:6px 0 0">Roots read this book in full. Its notes also sit in your money box.</p>`;
   return `<div class="card ln-bkh"><button type="button" class="btn sm" data-lnlib="">${ic('chev')}All books</button><h2>${esc(b.title)}</h2><div class="ln-au">${esc(b.author)}${b.year?' · '+b.year:''}</div>${b.blurb?`<p>${esc(b.blurb)}</p>`:''}${src}${g?`<a class="btn sm" style="margin-top:8px" href="${g}" target="_blank">${ic('guide')}Illustrated guide</a>`:''}</div>${out}`}
 {const l1=lnList; lnList=function(){if(lnQ.q) return l1.apply(this,arguments); if(lnS.mode!=='lib') return l1.apply(this,arguments); const b=lnS.lb&&lnBooks().find(x=>x.id===lnS.lb); return b?lnBookPage(b):lnShelves()}}
 {const v0=vLearn; vLearn=function(){
   const books=lnBooks(); if(!books.length) return v0.apply(this,arguments);
   const full=lnFull(), lib=lnLib(), box=lnS.mode!=='lib';
-  const g=box&&lnS.bk&&LN_GUIDES[lnS.bk], n=box?lnTopics().length:lib.length;
+  const g=box&&lnS.bk&&lnGuide(lnBooks().find(x=>x.id===lnS.bk)), n=box?lnTopics().length:lib.length;
   const modes=`<div class="seg" role="radiogroup" aria-label="How to read"><button role="radio" aria-checked="${box}" class="${box?'on':''}" data-lnmode="box">Your money box</button><button role="radio" aria-checked="${!box}" class="${box?'':'on'}" data-lnmode="lib">Library · ${books.length} books</button></div>`;
   const pick=box?`<select class="ln-sel" aria-label="Which book" data-lnbksel>${[['','All '+full.length+' books'],...full.map(b=>[b.id,b.title])].map(([k,l])=>`<option value="${esc(k)}"${lnS.bk===k?' selected':''}>${esc(l)}</option>`).join('')}</select>`:'';
   const hint=box?`${n} short notes, sorted by your money box`:`${lib.length} more books, as short notes`;
@@ -11328,7 +11332,7 @@ var BK_CELLS=[['cf','1 · Cash flow'],['ef','2 · Emergency fund'],['med','3 · 
 function bkTopic(id){return kbTopics().find(t=>t.id===id)||null}
 function bkCh(t){if(t.book&&t.book.url) return 'Key idea'; return t.chl&&!/^\d/.test(t.chl)?t.chl:t.ch?'Ch '+t.ch:'the book'}
 function bkChip(id,lab){const t=bkTopic(id); if(!t) return ''; return `<span class="fbk-chip noprint" role="link" tabindex="0" data-lnwhy="${esc(id)}" title="Read the note: ${esc(t.title)}">${ic('book')}${esc(lab||t.book.title+' · '+bkCh(t))} ›</span>`}
-function bkGuide(t){const g=LN_GUIDES[t.book.id]; return g?g+(t.chl==='Appendix'?'#appx':t.ch?'#ch'+t.ch:''):''}
+function bkGuide(t){const g=lnGuide(t.book); return g?g+(t.book.url?'#'+t.id:t.chl==='Appendix'?'#appx':t.ch?'#ch'+t.ch:''):''}
 function bkS(t,k){return {t,k}}
 function bkHc(x,okW){return !x||x.ok===null?bkS('Add details','na'):x.ok?bkS(okW||'In place','ok'):x.st==='none'?bkS(x.word||'Missing','bad'):bkS(x.word||'Too low','mid')}
 /* the share in shares that fits a goal's money: read from mixPlan() (the v7: mix block owns it), the goal's own pot first */
@@ -11551,7 +11555,7 @@ function bkPlace(){if(!state||locked||setupV) return; const s=bkScreen(); if(!s)
 function bkNote(x){const t=x&&x.book?x:bkTopic(x&&x.id); if(!t) return ''; const rs=bkSort(bkAll().filter(r=>r.topic===t.id)), g=bkGuide(t);
   const chL=t.chl==='Appendix'?'Appendix':t.ch?'Chapter '+t.ch:'the whole book';
   const where=rs.length?`<div class="fbk-wsu"><h4>${ic('book')}Where this shows up for you</h4>${rs.map(r=>`<div class="fbk-wr"><span class="fbk-wt"><b>${esc(r.t)}</b><span class="fst fst-${r.st.k}">${FOLD_ST[r.st.k]?ic(FOLD_ST[r.st.k]):''}${esc(r.st.t)}</span></span><span class="fbk-wf">${r.fig}</span>${bkGoLink(r)}</div>`).join('')}</div>`:'';
-  if(t.book.url) return where+`<div class="fbk-read"><span>From the library: <i>${esc(t.book.title)}</i> by ${esc(t.book.author)}${t.book.year?` (${t.book.year})`:''}. ${lnLibMore(t)}</span></div>`;
+  if(t.book.url) return where+`<div class="fbk-read">${g?`<a class="fbk-gd" href="${esc(g)}" target="_blank" rel="noopener">${ic('guide')}Read the guide ›</a>`:''}<span>From the library: <i>${esc(t.book.title)}</i> by ${esc(t.book.author)}${t.book.year?` (${t.book.year})`:''}. ${lnLibMore(t)}</span></div>`;
   return where+`<div class="fbk-read">${g?`<a class="fbk-gd" href="${esc(g)}" target="_blank" rel="noopener">${ic('guide')}Read the guide: ${chL} ›</a>`:''}<span>In your copy of the book: <i>${esc(t.book.title)}</i>, ${chL.toLowerCase()}</span></div>`}
 {const t0=lnTopic; lnTopic=function(x){const h=t0.apply(this,arguments); try{const n=bkNote(x); return n?h.replace(/<\/div><\/details>\s*$/,n+'</div></details>'):h}catch(e){console.error(e); return h}}}
 /* Home: the books' watch-outs join "Did you know?" (one line, most useful first); a fact that repeats the next step is left out */
