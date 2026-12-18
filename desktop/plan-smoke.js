@@ -595,6 +595,49 @@ app.whenReady().then(async () => {
   }
   /* ---- p3-holdings end ---- */
 
+  /* p3-loan: D3-A pay early or invest (prepayPlan), L12-A credit scores (creditScores, creditRate, creditNewLoan) */
+  {
+    await check('p3-loan: prepayPlan on the sample: ₹10,000 extra ends the loan in 103 months, not 141; invest ₹25.9 L (₹24.6 L after tax) against ₹24.0 L; a tie; break-even 9.5%', `${S}${sane}
+      const p=prepayPlan({extra:10000,regime:'new'}), L=v=>Math.round(v/1e4)/10;
+      const ok=p.base.n===141&&p.pre.n===103&&p.pre.saved===680000&&p.base.interest===2345000&&L(p.inv.worth)===25.9&&L(p.inv.after)===24.6&&L(p.pre.worth)===24.3&&L(p.pre.after)===24&&L(p.inv.poor)===19.6&&L(p.inv.good)===27.6
+        &&Math.round(p.diff/1000)===54&&Math.round(p.diffPoor/1e4)===-32&&p.be===9.5&&p.verdict==='tie'&&p.g===10&&!walk(p)&&!state.prepay;
+      return JSON.stringify({ok,why:p.base.end+' → '+p.pre.end+', saved '+fmt(p.pre.saved)+', invest '+fmt(p.inv.after)+' vs '+fmt(p.pre.after)+', '+p.verdict+', break-even '+p.be+'%'})`);
+    await check('p3-loan: old regime gives up about ₹2.16 L of relief (two payers at 30% + cess), so the sure saving is about ₹4.64 L and investing is likely ahead', `${S}
+      const p=prepayPlan({extra:10000,regime:'old'});
+      const ok=p.regime==='old'&&Math.abs(p.relief.lost-215740)<500&&p.relief.who.length===2&&p.relief.who.every(w=>w.rate===30)&&Math.abs(p.pre.sure-464260)<500&&p.verdict==='invest'&&p.be<9.5;
+      return JSON.stringify({ok,why:'relief '+fmt(p.relief.lost)+', sure '+fmt(p.pre.sure)+', '+p.verdict+', break-even '+p.be+'%'})`);
+    await check('p3-loan: prepayPlan edge cases: no loans, no extra, a costly loan, a loan whose EMI never ends it', `${S}${sane}
+      const e=(()=>{state=hydrate(defaults()); return prepayPlan()})();
+      state=sample(); const z=prepayPlan({extra:0});
+      state.loans=[{id:'x',owner:state.members[0].id,type:'personal',name:'Personal loan',balance:5e5,rate:16,emi:15000},{id:'y',owner:'',type:'other',name:'Never ends',balance:5e5,rate:12,emi:4000}];
+      const c=prepayPlan({extra:5000}), only=plLoans().map(l=>l.id).join();
+      const ok=e&&e.none&&z.verdict==='none'&&z.pre.saved===0&&c.l.id==='x'&&c.verdict==='prepay'&&c.diff<0&&only==='x'&&!c.home&&c.regime==='new'&&!walk(c);
+      return JSON.stringify({ok,why:'empty '+!!(e&&e.none)+', zero '+z.verdict+', costly '+c.verdict+' by '+fmt(-c.diff)+', loans '+only})`);
+    await check('p3-loan: creditRate at a quoted 8.25%: Jun 2038, 3 months sooner, ₹1.35 L less interest; creditNewLoan: ₹10 L of the car, ₹30,000 a point, EMIs 14% → 20%', `${S}${sane}
+      const r=creditRate(state.loans[0],8.25), n=creditNewLoan(), none=creditRate(state.loans[0],0);
+      const ok=r.at.n===138&&r.sooner===3&&r.less===135000&&r.at.interest===2210000&&n.g.name==='Car upgrade'&&n.amt===1e6&&n.per===30000&&n.sip===27826&&Math.round(n.now*100)===14&&Math.round(n.then*100)===20&&none===null&&!walk(r)&&!walk(n);
+      return JSON.stringify({ok,why:r.at.end+', '+fmt(r.less)+' less; car '+fmt(n.amt)+', '+fmt(n.per)+' a point, EMIs '+pct(n.now)+' → '+pct(n.then)})`);
+    await check('p3-loan: creditScores: none typed on the sample; typed 782 and 761 are Good with the loans matching; a fall of 49 shows; a report over 200 days old is Old; bad entries are ignored', `${S}
+      const a=state.members[0].id, b=state.members[1].id, n0=creditScores();
+      state.credit=[{id:'1',who:a,score:782,d:'2026-10-12',src:'free',loans:1},{id:'2',who:b,score:761,d:'2026-10-12',src:'free',loans:1},{id:'3',who:'gone',score:700,d:'2026-10-12'},{id:'4',who:a,score:1200,d:'2026-10-12'},{id:'5',who:b,score:'x',d:'nope'}];
+      const c1=creditScores(); state.credit.push({id:'6',who:b,score:712,d:'2026-12-10',src:'app',loans:2}); const c2=creditScores(), sp=c2.people.find(p=>p.m.id===b);
+      state.credit=[{id:'7',who:a,score:690,d:'2025-01-02',src:'free'}]; const c3=creditScores();
+      const ok=n0.typed===0&&n0.status.t==='Not typed'&&n0.people.length===2&&c1.typed===2&&c1.status.t==='Good'&&c1.line==='782 and 761 · report of 12 Oct'&&c1.people.every(p=>p.match===true)
+        &&sp.fall===49&&sp.band.t==='Fair'&&sp.match===false&&c2.falls.length===1&&c2.status.t==='Fair'&&c3.people[0].old&&c3.status.t==='Old'&&c3.people[0].band.t==='Low';
+      return JSON.stringify({ok,why:c1.line+'; fall '+sp.fall+'; old '+c3.people[0].fresh.days+' days'})`);
+    await check('p3-loan: screens: Loans has two sub-tabs and the credit fold, Pay early or invest shows the money box and the answer, the form saves a score, the review asks for one; no liquidity card on the comparison', `${S}
+      tab='data'; sub.data='loans'; render(); const t1=document.querySelector('#main').innerText, pills=[...document.querySelectorAll('.pg-h .subnav button')].map(b=>b.textContent.trim()).join('|');
+      tab='data'; sub.data='prepay'; render(); const t2=document.querySelector('#main').innerText, sub2=sub.data;
+      tab='data'; sub.data='loans'; crEdit={who:state.members[1].id,fresh:true}; render();
+      document.querySelector('[data-cr="score"]').value='761'; document.querySelector('[data-cr="d"]').value='2026-10-12'; document.querySelector('[data-cr="loans"]').value='1';
+      document.querySelector('[data-act="crSave"]').click(); const saved=(state.credit||[]).length===1&&state.credit[0].score===761&&state.credit[0].who===state.members[1].id&&!crEdit;
+      tab='sugg'; sub.sugg='review'; render(); const t3=document.querySelector('#main').innerText;
+      const ok=pills==='Your loans|Pay early or invest'&&/Your credit scores/.test(t1)&&/pay early or invest\\?/i.test(t1)&&sub2==='prepay'&&/First, the money box/.test(t2)&&/close to a tie/.test(t2)&&/as of FY 2026-27/i.test(t2)&&/to check with a CA/.test(t2)
+        &&!/Money you can use quickly/.test(t2)&&!/NaN|undefined|Infinity/.test(t1+t2)&&saved&&/Credit scores: 761 typed from the report of 12 Oct 2026/.test(t3)&&!/\\b(buy|sell|best|recommended)\\b/i.test(t2);
+      return JSON.stringify({ok,why:pills+'; saved '+saved})`);
+  }
+  /* p3-loan end */
+
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
   app.exit(fails || errors.length ? 1 : 0);
