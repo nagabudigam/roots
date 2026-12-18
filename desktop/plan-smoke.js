@@ -657,8 +657,8 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const ok=F.last.file===''&&F.prev.file===''&&state.hdAlerts[0].file===''&&state.files.length===1&&!/CAS_You|old\\.pdf|x\\.pdf/.test(JSON.stringify(state));
       return JSON.stringify({ok,why:'files '+state.files.length})`);
     await check('p3-files: chAmounts reads the family’s own words: digits, lakh, crore, thousand, Hinglish; a bare year is not an amount', `
-      const T={'12 lakh 84 thousand':1284000,'3.2 lakh':320000,'₹12,95,000':1295000,'saade 3 lakh':350000,'dedh crore':15000000,'2.5L':250000,'50k':50000,'do lakh':200000,'1 crore 20 lakh':12000000};
-      const bad=Object.entries(T).filter(([t,v])=>!chAmounts(t).some(a=>a.v===v)), yr=chAmounts('in 2031').length;
+      const T={'12 lakh 84 thousand':1284000,'3.2 lakh':320000,'₹12,95,000':1295000,'saade 3 lakh':350000,'dedh crore':15000000,'2.5L':250000,'50k':50000,'do lakh':200000,'1 crore 20 lakh':12000000,'a lakh and a half':150000,'half a lakh':50000,'pay 2000 to the maid':2000};
+      const bad=Object.entries(T).filter(([t,v])=>!chAmounts(t).some(a=>a.v===v)), yr=chAmounts('in 2031').length+chAmounts('on 5 Jan 2027').filter(a=>a.v===2027).length;
       return JSON.stringify({ok:!bad.length&&yr===0,why:bad.length?'missed '+bad.map(b=>b[0]).join(', '):Object.keys(T).length+' ways of saying an amount'})`);
     await check('p3-files: chPropose: holding values from the family’s words; a planted amount, an unknown holding and a change off the list give no card', `${S}
       const A=chPropose('Ok.\\nDO: change value | Employer PF | 1284000\\nDO: change value | Savings account | 320000','My PF passbook shows 12 lakh 84 thousand and savings has 3.2 lakh'),
@@ -679,8 +679,17 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
     await check('p3-files: a big jump asks "Is this right?" first; two holdings with the same name ask which; a reminder never carries an amount', `${S}
       const A=chPropose('x\\nDO: change value | Employer PF | 5000000','my PF is 50 lakh now'); state.holdings.push(Object.assign({},state.holdings.find(h=>h.name==='Savings account'),{id:'dup1'}));
       const B=chPropose('x\\nDO: change value | Savings account | 320000','savings is 3.2 lakh'), R=chPropose('x\\nDO: change reminder | Pay ₹45,000 school fee | 5 Jan','remind me on 5 Jan to pay the school fee');
-      const ok=A.items[0].big===true&&B.items[0].cand&&B.items[0].cand.length===2&&!B.items[0].h&&R.items[0]&&!/₹|\\d/.test(R.items[0].what);
-      return JSON.stringify({ok,why:'reminder: '+(R.items[0]&&R.items[0].what)})`);
+      const R2=chPropose('x\\nDO: change reminder | Renew the FD of 5 lakh | 5 Jan','remind me on 5 Jan to renew the FD of 5 lakh'), R3=chPropose('x\\nDO: change reminder | Pay 45000 school fee | 10 Jan','remind me on 10 Jan to pay 45000 school fee');
+      ask.log=[{role:'user',text:'savings is 3.2 lakh'},{role:'assistant',text:'x',chg:B},{role:'user',text:'q'},{role:'assistant',text:'x',chg:R2}]; ask.open=true; askRender(); const card=(document.querySelector('#askLog .ch-card')||{}).textContent||''; chApprove(3);
+      const sh=shellReminders().filter(r=>/^ask-rem:/.test(r.id)), W=[R,R2,R3].map(x=>x.items[0]&&x.items[0].what); ask.log=[]; ask.open=false;
+      const ok=A.items[0].big===true&&B.items[0].cand&&B.items[0].cand.length===2&&!B.items[0].h&&W.every(w=>w&&!/₹|\\d|lakh/i.test(w))&&W[1]==='Renew the FD'&&/1 change, waiting for you/.test(card)&&!/0 changes|Approve all 0/.test(card)
+        &&sh.length===1&&sh[0].title==='Renew the FD'&&JSON.stringify(sh[0].days)==='[0]';
+      return JSON.stringify({ok,why:'reminders: '+W.join(' / ')+'; shell '+JSON.stringify(sh.map(r=>[r.title,r.days]))})`);
+    await check('p3-files: NPS turns old on the same day in flNext, its ledger row and fresh(); a repeated label is named in full', `${S}
+      const h=state.holdings.find(x=>x.cls==='nps'), f=fresh(h), r={kind:'nps',to:f.at,at:Date.now(),sum:[]}, t=flNextOf(r).t, due=dayMs(f.at)+f.limit*864e5;
+      const g=state.holdings.find(x=>x.cls==='gold'), g2=Object.assign({},g,{id:'g2x',name:'Gold bonds 2031',gtype:'sgb'}); const L=flLabels([g,g2,g]);
+      const ok=t===due&&L.length===2&&new Set(L).size===2&&flLabels([g]).length===1;
+      return JSON.stringify({ok,why:'NPS by '+new Date(t).toDateString()+' (limit '+f.limit+'); labels '+L.join(' | ')})`);
   }
   /* ---- p3-files end ---- */
 

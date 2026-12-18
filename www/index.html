@@ -5529,6 +5529,7 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 .fl-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.fl-m>b{font-weight:600;font-size:14px}
 .fl-sub{font-size:12.5px;color:var(--text3)}
 .fl-line{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;color:var(--text2);margin-top:2px}.fl-line b{color:var(--text);font-weight:600}
+.fl-m .fl-tag{align-self:flex-start;margin-left:0}
 .fl-tag{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:11.5px;font-weight:600;color:var(--text3);padding:1px 8px;border-radius:999px;background:var(--surface2);vertical-align:1px}.fl-tag .ic{width:12px;height:12px;margin:0}
 .fl-undone .fl-m>b{color:var(--text2)}.fl-undone .fl-line{opacity:.8}
 .fl-chev{flex:none;color:var(--text3);transition:transform .15s}.fl-chev .ic{width:16px;height:16px;margin:0}.fl-row[open]>summary .fl-chev{transform:rotate(90deg)}
@@ -5555,7 +5556,7 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 .ch-ns{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--wash);color:var(--text2)}
 .ch-r{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:8px 0;border-top:1px solid var(--border)}.ch-r>div:first-child{min-width:0;flex:1 1 160px;display:flex;flex-direction:column}.ch-r>div:first-child span{font-size:12px;color:var(--text3)}
 .ch-v{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ch-v s{color:var(--text3)}.ch-v small{display:block;font-size:11.5px;color:var(--text3)}
-.ch-in{width:130px;padding:3px 6px;text-align:right;font-weight:600}.ch-nm{width:100%;text-align:left}
+.ch-in{width:130px;padding:3px 6px;text-align:right;font-weight:600}.ch-nm{width:100%;text-align:left}.ch-in.ch-dt{width:auto;text-align:left}
 .ch-pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ch-pick .btn{min-height:28px;padding:3px 10px;font-size:12.5px}
 .ch-big{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12.5px;color:var(--warn)}.ch-big .ic{width:14px;height:14px;margin:0}.ch-big .btn{min-height:28px;padding:3px 10px;font-size:12.5px}
 .ch-ok{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:12.5px;color:var(--text2)}.ch-ok .ic{width:14px;height:14px;margin:0;color:var(--good)}
@@ -17459,7 +17460,7 @@ function flNextOf(r){
   if(r.kind==='epf'){const d=new Date(to), y=d.getMonth()>=5?d.getFullYear()+1:d.getFullYear(), t=new Date(y,5,1).getTime(); return {t,word:`about ${new Date(t).toLocaleDateString('en-IN',{month:'short',year:'numeric'})}, after the year’s interest`}}
   if(r.kind==='bank'){const d=new Date(Math.max(to,now)), t=new Date(d.getFullYear(),d.getMonth()+1,1).getTime(); return {t,word:`early ${new Date(t).toLocaleDateString('en-IN',{month:'short'})}, each month`}}
   if(r.kind==='cas'||r.kind==='hold'){const sip=flSipDay(r); if(sip) return {t:sip,word:`after ${flMonthDay(sip)}`,sip:true}}
-  const lim=r.kind==='nps'?90:r.kind==='prices'||r.kind==='demat'||r.kind==='cas'||r.kind==='hold'?45:200; const t=to+lim*day; return {t,word:`by ${flMonthDay(t)}`};
+  const lim=r.kind==='nps'||r.kind==='prices'||r.kind==='demat'||r.kind==='cas'||r.kind==='hold'?45:200; /* the same limits as fresh(): NPS is market-linked */ const t=to+lim*day; return {t,word:`by ${flMonthDay(t)}`};
 }
 /* the next SIP day after this file (from the purchases Roots keeps), so the next statement brings that month's purchase with it */
 function flSipDay(r){
@@ -17494,6 +17495,11 @@ function flSum(){
   const sum=a=>a.reduce((s,x)=>s+(x.h.value||0),0), all=sum(L), rows=flRows().filter(r=>!r.undone), used=rows.filter(r=>flRowInfo(r).inUse);
   return {n:L.length,all,files:{n:file.length,amt:sum(file),from:used.length},typed:{n:typed.length,amt:sum(typed),list:typed},look:{n:old.length,amt:sum(old),list:old},pct:all?Math.round(sum(file)/all*100):0,rows:rows.length,used:used.length};
 }
+/* short labels for a list of figures, each said once; two figures that would share a label ("Kamala's gold") get their own names */
+function flLabels(hs){
+  const poss=h=>{const p=frxPoss(h.owner); return p?p+' ':''}, L=hs.map(h=>poss(h)+frxShort(h)), cnt=new Map(); hs.forEach((h,i)=>{const k=L[i]; cnt.set(k,(cnt.get(k)||new Set()).add(h.id))});
+  return [...new Set(hs.map((h,i)=>cnt.get(L[i]).size>1?poss(h)+frxName(h):L[i]))];
+}
 /* the file that refreshes a figure, by kind (null: no file, type it) */
 function flRoute(h){
   if(MF_CLS.has(h.cls)) return h.src&&h.src.how==='prices'?'prices':'cas';
@@ -17513,12 +17519,12 @@ function flNext(){
   for(const [ko,s] of sipOwn){const [k,ow]=ko.split(':'); if(s<=horizon) add('sip:'+k+':'+isoOf(s),{when:'After '+flMonthDay(s),t:s,k,people:[ow],hs:[],sip:true})}
   for(const x of L){const h=x.h, f=x.f, k=kindOf(h), ow=k==='prices'?'':h.owner||'';
     if(f.word==='old'){add(k?'now:'+k:'now:typed',{when:'Now',t:0,k,people:[ow],hs:[h]}); continue}
-    if(!k||!f.at) continue; const t=dayMs(f.at)+(k==='nps'?90:f.limit)*day; if(t>horizon) continue;
+    if(!k||!f.at) continue; const t=dayMs(f.at)+f.limit*day; if(t>horizon) continue;
     const s=sipOwn.get(k+':'+ow); if(s&&s<=t) continue; /* the statement after the SIPs brings it too */
     add('by:'+k+':'+isoOf(t),{when:'By '+flMonthDay(t),t,k,people:[ow],hs:[h]})}
   const out=[];
   for(const o of g.values()){
-    const amt=o.hs.reduce((s,h)=>s+(h.value||0),0), names=[...new Set(o.hs.map(h=>{const p=frxPoss(h.owner); return (p?p+' ':'')+frxShort(h)}))];
+    const amt=o.hs.reduce((s,h)=>s+(h.value||0),0), names=flLabels(o.hs);
     if(!o.k){out.push(Object.assign(o,{what:'Type today’s value',why:`There is no file for ${listAnd(names)}: type the value in Holdings.`,amt,n:0})); continue}
     const P=o.people.filter(p=>p&&member(p)), many=P.length>1, w=FL_DROP[o.k]||FL_DROP.cas;
     o.what=up(o.k==='prices'?'the '+w[0]:many?(P.length===2?'both ':'all '+P.length+' ')+w[1]:(P[0]?ckPoss(ownerName(P[0])):'your')+' '+w[0]);
@@ -17599,11 +17605,11 @@ function flUndoPlan(id){
   while(grew){grew=false; for(const x of R){if(S.includes(x)||x.undone||!x.hs) continue; const tx=flTouches(x); if(S.some(y=>x.at>y.at&&[...flTouches(y)].some(i=>tx.has(i)))){S.push(x); grew=true}}}
   S.sort((a,b)=>b.at-a.at);
   const ids=[...new Set(S.flatMap(x=>(x.sum||[]).map(c=>c.id)))], cur=new Map(state.holdings.map(h=>[h.id,h])), net0=totals().net;
-  const tx=S.reduce((s,x)=>s+flRowInfo(x).tx,0), al=S.reduce((s,x)=>s+flRowInfo(x).alerts.length,0);
+  const tx=S.reduce((s,x)=>s+flRowInfo(x).tx,0), txT=S.filter(x=>x.kind==='trade').reduce((s,x)=>s+flRowInfo(x).tx,0), al=S.reduce((s,x)=>s+flRowInfo(x).alerts.length,0);
   const res=withScenario(null,()=>{const kept=[]; for(const x of S) kept.push(...flUndoRow(x.id,true).kept); return {after:new Map(state.holdings.map(h=>[h.id,Math.round(h.value||0)])),net:totals().net,kept}});
   if(!res) return null;
-  const rows=ids.map(i=>{const h=cur.get(i), c=S.flatMap(x=>x.sum||[]).find(y=>y.id===i)||{}; return {id:i,name:h?frxName(h):c.name,who:h?ownerName(h.owner):'',now:h?Math.round(h.value||0):null,after:res.after.has(i)?res.after.get(i):null,files:S.filter(x=>(x.sum||[]).some(y=>y.id===i)).map(x=>FL_KIND[x.kind][0].toLowerCase())}}).filter(x=>x.now!==x.after);
-  return {r,S,rows,net0,net1:res.net,tx,alerts:al,kept:[...new Set(res.kept)]};
+  const rows=ids.map(i=>{const h=cur.get(i), c=S.flatMap(x=>x.sum||[]).find(y=>y.id===i)||{}, w=S.flatMap(x=>x.hs||[]).find(y=>y.id===i), o=h?h.owner:w&&(w.was||w.now)?(w.was||w.now).owner:''; return {id:i,name:h?frxName(h):c.name,who:o&&member(o)?ownerName(o):'',now:h?Math.round(h.value||0):null,after:res.after.has(i)?res.after.get(i):null,files:S.filter(x=>(x.sum||[]).some(y=>y.id===i)).map(x=>FL_KIND[x.kind][0].toLowerCase())}}).filter(x=>x.now!==x.after);
+  return {r,S,rows,net0,net1:res.net,tx,txT,alerts:al,kept:[...new Set(res.kept)]};
 }
 function flUndo(id){
   const P=flUndoPlan(id); if(!P) return null; const kept=[];
@@ -17626,7 +17632,7 @@ function flUseTxt(I,r){
   const p=[]; if(I.use.length) p.push(I.use.length===1?esc(frxName(I.use[0])):`${I.use.length} figures, ${fmt(I.amt)}`);
   if(I.units.length) p.push(`the units of ${I.units.length===1?esc(frxName(I.units[0])):I.units.length+' funds'}`);
   if(I.tx) p.push(`${I.tx} ${r.kind==='trade'?'trade':'purchase'}${I.tx===1?'':'s'}`); if(I.bank) p.push('the monthly summary');
-  return p.length?listAnd(p):'nothing'+(I.by?`; replaced by the ${flWord(I.by)} of ${hdDay(I.by.at)}`:'');
+  return p.length?listAnd(p):'nothing'+(I.by?`; replaced by the ${flWord(I.by)} of ${hdDay(I.by.to||I.by.at)}`:'');
 }
 function flRowHTML(r){
   const I=flRowInfo(r), open=flOpen.has(r.id)||(flAsk&&flAsk.id===r.id)||I.alerts.some(a=>!a.ans&&!a.seen), ext=r.ext||FL_KIND[r.kind][1];
@@ -17638,11 +17644,11 @@ function flRowHTML(r){
     const chL=I.ch.map(c=>`<li><b>${esc(c.name)}</b>: ${c.was==null?`added, ${rs(c.now)}`:c.now==null?`removed, was ${rs(c.was)}`:`${rs(c.was)} → ${rs(c.now)} ${flDelta(c.now-c.was)}`}</li>`).join('')+I.same.map(c=>`<li><b>${esc(c.name)}</b>: ${rs(c.now)}, the same as typed${c.at?`; now dated ${frxWhen(c.at)}`:''}.</li>`).join('')
       +((r.txAdd||[]).length?`<li>${r.txAdd.length} ${r.kind==='trade'?'trade':'purchase'}${r.txAdd.length===1?'':'s'} added${(r.txOut||[]).length?`, ${r.txOut.length} older one${r.txOut.length===1?'':'s'} replaced`:''}.</li>`:'');
     const useL=r.undone?'<li>Nothing: this file was undone.</li>':(I.use.map(h=>`<li><b>${esc(frxName(h))}</b>, ${fmt(h.value)}: its value and date.</li>`).join('')+I.units.map(h=>`<li>The <b>units</b> of ${esc(frxName(h))}. Its worth now comes from a newer price file, which used these units.</li>`).join('')
-      +(I.tx?`<li>The <b>${I.tx} ${r.kind==='trade'?'trades':'purchases'}</b>, for the yearly return${r.kind==='trade'?' and buying lots':''}.</li>`:'')+(I.bank?'<li>The <b>monthly summary</b> of money in and out, in Income & spending.</li>':'')||`<li>Nothing${I.by?`: replaced by the ${esc(flWord(I.by))} of ${hdDay(I.by.at)}`:''}. Kept: the facts the next file was checked against.</li>`);
+      +(I.tx?`<li>The <b>${I.tx} ${r.kind==='trade'?'trades':'purchases'}</b>, for the yearly return${r.kind==='trade'?' and buying lots':''}.</li>`:'')+(I.bank?'<li>The <b>monthly summary</b> of money in and out, in Income & spending.</li>':'')||`<li>Nothing${I.by?`: replaced by the ${esc(flWord(I.by))} of ${hdDay(I.by.to||I.by.at)}`:''}. Kept: the facts the next file was checked against.</li>`);
     const al=I.alerts.length?`<div class="fl-al"><h4>Things to look at</h4>${I.alerts.map(hdAlertHTML).join('')}</div>`:'';
     const P=flAsk&&flAsk.id===r.id?flUndoPlan(r.id):null, h0=I.use[0]||I.units[0];
     const acts=r.undone?`<p class="hint fl-nb">${r.quick?'Undone right after it was added.':'Undone.'} To bring it back, drop the file again.</p>`
-      :I.undo?`<div class="fl-acts"><button class="btn" data-act="flUndoAsk" data-id="${r.id}">${ic('undo')}Undo this ${esc(flWord(r))}…</button>${h0?`<button class="btn" data-edit="holdings:${esc(h0.id)}">Open ${esc(frxName(h0))}</button>`:''}${(()=>{const n=flRows().find(x=>!x.undone&&x.at>r.at&&[...flTouches(x)].some(i=>flTouches(r).has(i))); return n?`<span class="hint">The ${esc(flWord(n))} of ${hdDay(n.at)}, dropped after this, changed the same figure. Undo takes that back first, and shows you both.</span>`:''})()}</div>`
+      :I.undo?`<div class="fl-acts"><button class="btn" data-act="flUndoAsk" data-id="${r.id}">${ic('undo')}Undo this ${esc(flWord(r))}…</button>${h0?`<button class="btn" data-edit="holdings:${esc(h0.id)}">Open ${esc(frxName(h0))}</button>`:''}${(()=>{const n=flRows().find(x=>!x.undone&&x.at>r.at&&[...flTouches(x)].some(i=>flTouches(r).has(i))); return n?`<span class="hint">The ${esc(flWord(n))} of ${hdDay(n.to||n.at)}, dropped after this, changed the same figure. Undo takes that back first, and shows you both.</span>`:''})()}</div>`
       :`<p class="hint fl-nb">This row is more than 2 years old, so it can no longer be undone.</p>`;
     body=`<div class="fl-bd"><div class="fl-cols"><div><h4>What it changed</h4><ul>${chL||'<li>No figure: the values were the same as before.</li>'}</ul></div><div><h4>What still comes from it</h4><ul>${useL}</ul></div>
       <div><h4>What Roots kept</h4><p>${FL_KEPT[r.kind]} Not kept: the file itself, its name and its password, if it had one.</p></div><div><h4>Next one</h4><p>${r.undone?'—':`<b>${esc(I.next.word.replace(/^./,c=>c.toUpperCase()))}.</b> ${I.next.sip?'Ask for it covering up to that day, so the month’s purchase comes with it.':I.next.t?'The figures it feeds turn old then.':''}`}</p></div></div>
@@ -17651,23 +17657,24 @@ function flRowHTML(r){
   return `<details class="fl-row${r.undone?' fl-undone':''}" data-flid="${r.id}"${open?' open':''}><summary><span class="fl-ext">${esc(ext)}</span><span class="fl-m"><b>${esc(I.title)}</b>${st}<span class="fl-sub">${esc(I.sub)}</span><span class="fl-line">${line}</span></span><span class="fl-chev" aria-hidden="true">${ic('chev')}</span></summary>${body}</details>`;
 }
 function flUndoBox(P){
-  const r=P.r, more=P.S.length>1, names=P.S.filter(x=>x!==r).map(x=>`the ${esc(flWord(x))} of ${hdDay(x.at)}`);
+  const r=P.r, more=P.S.length>1, names=P.S.filter(x=>x!==r).map(x=>`the ${esc(flWord(x))} of ${hdDay(x.to||x.at)}`);
   return `<div class="fl-undo" role="group" aria-label="Undo"><h4>Undo ${r.owner&&member(r.owner)?ckPoss(ownerName(r.owner)).replace(/^./,c=>c.toLowerCase()):'the'} ${esc(flWord(r))} of ${hdDay(r.to)}?</h4>
     <p>${more?`${listAnd(names).replace(/^./,c=>c.toUpperCase())} ${P.S.length===2?'was':'were'} dropped after it and changed the same figures. Roots undoes ${P.S.length===2?'that':'those'} first, then this one. `:''}Everything else stays as it is.</p>
     ${P.rows.length?`<div class="fl-tw"><table class="fl-t"><thead><tr><th>Figure</th><th class="r">Now</th><th class="r">After undo</th></tr></thead><tbody>${P.rows.map(x=>`<tr><td><b>${esc(x.name)}</b>${x.who?` · ${esc(x.who)}`:''}<small>${esc(listAnd(x.files))}</small></td><td class="r">${x.now==null?'—':rs(x.now)}</td><td class="r">${x.after==null?'removed':rs(x.after)}</td></tr>`).join('')}
       <tr class="fl-sumr"><td>Net worth</td><td class="r">${rs(P.net0)}</td><td class="r">${rs(P.net1)}</td></tr></tbody></table></div>`:'<p class="hint">No figure changes: the values are the same either way.</p>'}
-    <ul class="fl-ul">${P.tx?`<li>${P.tx} purchase${P.tx===1?'':'s'} or trade${P.tx===1?'':'s'} go; the yearly return counts without them.</li>`:''}${P.alerts?`<li>${P.alerts===1?'1 thing':P.alerts+' things'} to look at go with ${more?'them':'it'}. A nominee you have added stays.</li>`:''}${P.kept.length?`<li>${esc(listAnd(P.kept))} keep${P.kept.length===1?'s':''} the value you typed after the file.</li>`:''}<li>${more?'Both files stay':'The file stays'} in the list, marked “undone”, so you can drop ${more?'them':'it'} again.</li></ul>
+    <ul class="fl-ul">${P.tx?`<li>${(()=>{const b=P.tx-P.txT, w=[b?`${b} purchase${b===1?'':'s'}`:'',P.txT?`${P.txT} trade${P.txT===1?'':'s'}`:''].filter(Boolean); return listAnd(w)})()} ${P.tx===1?'comes':'come'} out; the yearly return is worked out without ${P.tx===1?'it':'them'}.</li>`:''}${P.alerts?`<li>${P.alerts===1?'1 thing':P.alerts+' things'} to look at go with ${more?'them':'it'}. A nominee you have added stays.</li>`:''}${P.kept.length?`<li>${esc(listAnd(P.kept))} keep${P.kept.length===1?'s':''} the value you typed after the file.</li>`:''}<li>${more?'Both files stay':'The file stays'} in the list, marked “undone”, so you can drop ${more?'them':'it'} again.</li></ul>
     <div class="fl-acts"><button class="btn" data-act="flUndoNo">Cancel</button><button class="btn primary" data-act="flUndoGo" data-id="${r.id}">${ic('undo')}Undo ${P.S.length===1?'this file':P.S.length+' files'}</button></div></div>`;
 }
 function flCard(){
   if(!state) return ''; flIcons(); const S=flSum(), rows=flRows(), N=flNext(), today=hdDay(Date.now());
   if(!S.n&&!rows.length) return `<div class="card fl-card" id="flCard"><h2>Where your figures come from</h2><p class="sub" style="margin:0">Nothing to show yet. Add what your family owns in Holdings, or drop a statement above. Each file you drop is listed here, with what it changed, and you can take it back later.</p></div>`;
+  const pcF=S.files.amt>0&&S.pct<1?'under 1%':S.typed.amt>0&&S.pct>99?'over 99%':S.pct+'%', pcT=S.typed.amt>0&&S.pct>99?'under 1%':S.files.amt>0&&S.pct<1?'over 99%':(100-S.pct)+'%';
   const tile=(l,v,n,k)=>`<div class="fl-tile${k?' fl-'+k:''}"><span class="fl-tl">${l}</span><b>${v}</b><span class="fl-tn">${n}</span></div>`;
-  const typedW=[...new Set(S.typed.list.map(x=>frxShort(x.h)))], lookW=S.look.list.map(x=>{const p=frxPoss(x.h.owner); return (p?p+' ':'')+frxShort(x.h)});
+  const typedW=[...new Set(S.typed.list.map(x=>frxShort(x.h)))], lookW=flLabels(S.look.list.map(x=>x.h));
   const tiles=`<div class="fl-tiles">${tile('From files',fmt(S.files.amt),S.files.n?`${S.files.n} figure${S.files.n===1?'':'s'}, from ${S.files.from} file${S.files.from===1?'':'s'} you dropped`:'No figure has come from a file yet')}
     ${tile('Typed by you',fmt(S.typed.amt),S.typed.n?`${S.typed.n} figure${S.typed.n===1?'':'s'} with no file${typedW.length?': '+(typedW.length>3?typedW.slice(0,3).join(', ')+' and more':listAnd(typedW)):''}`:'Every figure came from a file')}
     ${tile('Need a look',S.look.n?`${S.look.n} · ${fmt(S.look.amt)}`:'None',S.look.n?listAnd(lookW.slice(0,4))+(lookW.length>4?' and more':''):'Every figure is fresh',S.look.n?'warn':'')}</div>
-    <div class="fl-bar" role="img" aria-label="From files ${S.pct}%, typed ${100-S.pct}%"><i style="width:${S.pct}%"></i></div><div class="fl-leg"><span><i class="fl-sw f"></i>From files ${S.pct}%</span><span><i class="fl-sw t"></i>Typed ${100-S.pct}%</span></div>`;
+    <div class="fl-bar" role="img" aria-label="From files ${pcF}, typed ${pcT}"><i style="width:${S.files.amt>0?Math.max(S.pct,1):0}%"></i></div><div class="fl-leg"><span><i class="fl-sw f"></i>From files ${pcF}</span><span><i class="fl-sw t"></i>Typed ${pcT}</span></div>`;
   const nx=N.length?`<h3 class="fl-h3">Next to drop</h3><div class="fl-next">${N.map(o=>`<div class="fl-nx"><b class="fl-when${o.when==='Now'?' now':''}">${esc(o.when)}</b><span><b>${o.what}</b> · ${o.why}</span>${o.k?`<span class="fl-cnt">${o.n===1?'1 file':o.n+' files'}</span>`:`<button class="btn sm" data-edit="holdings:${esc(o.hs[0].id)}">Update</button>`}</div>`).join('')}</div>`:'';
   const A=typeof hdLast==='function'?hdLast().filter(a=>!a.ans):[], orphan=(state.hdAlerts||[]).filter(a=>A.includes(a)&&!rows.some(r=>(r.alerts||[]).includes(a.id)));
   const since=A.length?`<div class="fl-since" id="hdSince"><b>Since your last file · ${A.length===1?'1 thing':A.length+' things'} to look at</b>${A.slice(0,4).map(a=>{const r=rows.find(x=>(x.alerts||[]).includes(a.id)); return `<button class="lnk" data-act="flRow" data-id="${r?r.id:''}" data-al="${a.id}">${hdShortTxt(a)} ›</button>`}).join('')}
@@ -17717,13 +17724,20 @@ const CH_M={saade:.5,sade:.5,saadhe:.5,sava:.25,savaa:.25,paune:-.25};
 function chAmounts(text){
   const s=String(text||'').toLowerCase().replace(/₹/g,' ').replace(/(\d),(?=\d)/g,'$1'), out=[];
   const T=[...s.matchAll(/(\d+(?:\.\d+)?)([a-z]*)|([a-z]+)|([^\sa-z\d]+)/g)].flatMap(m=>m[1]!=null?(m[2]?[{v:+m[1],i:m.index,e:m.index+m[1].length},{w:m[2],i:m.index+m[1].length,e:m.index+m[0].length}]:[{v:+m[1],i:m.index,e:m.index+m[0].length}]):m[3]?[{w:m[3],i:m.index,e:m.index+m[0].length}]:[{p:m[4],i:m.index,e:m.index+m[0].length}]);
-  const num=k=>{const t=T[k]; if(!t) return null; if(t.v!=null) return [t.v,k+1]; const w=CH_W[t.w]; return w!=null&&T[k+1]&&CH_U[T[k+1].w]?[w,k+1]:null};
+  const num=k=>{const t=T[k]; if(!t) return null; if(t.v!=null) return [t.v,k+1]; if(t.w==='half'&&T[k+1]&&T[k+1].w==='a'&&T[k+2]&&CH_U[T[k+2].w]) return [.5,k+2]; const w=CH_W[t.w]; return w!=null&&T[k+1]&&CH_U[T[k+1].w]?[w,k+1]:null};
+  /* a 4-digit number from 1950 to 2100 is a year when a date word, a date or "in/by/till…" is beside it; otherwise an amount ("pay 2000") */
+  const isYear=k=>{const v=T[k].v; if(!(Number.isInteger(v)&&v>=1950&&v<=2100)) return false; const p=T[k-1], q=T[k+1];
+    if(q&&q.p&&/^[-\/.]$/.test(q.p)&&T[k+2]&&T[k+2].v!=null) return true; if(p&&p.p&&/[-\/.]$/.test(p.p)) return true;
+    let b=k-1; if(T[b]&&T[b].p) b--; if(T[b]&&T[b].v!=null&&T[b].v<=31) b--; if(T[b]&&T[b].w==='of') b--;
+    const w=T[b]&&T[b].w; return !!w&&(CH_MON.includes(w.slice(0,3))&&/^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*$/.test(w)||/^(in|by|till|until|before|after|since|year|from|to|fy|saal|tak)$/.test(w)||!!q&&/^(saal|tak|tk)$/.test(q.w||''))};
   let i=0;
   while(i<T.length){
     let total=0, last=Infinity, j=i, any=false, from=T[i].i, to=T[i].e;
     for(;;){let k=j, mod=0; if(T[k]&&T[k].w&&CH_M[T[k].w]!=null){mod=CH_M[T[k].w]; k++} const n=num(k); if(!n) break; k=n[1];
-      const u=T[k]&&T[k].w&&CH_U[T[k].w]; if(!u||u>=last){if(!any&&!mod&&T[n[1]-1].v!=null){const v=n[0]; if(!(Number.isInteger(v)&&v>=1950&&v<=2100)&&v>=1) out.push({v:Math.round(v),s:s.slice(T[n[1]-1].i,T[n[1]-1].e)})} break}
-      total+=(n[0]+mod)*u; last=u; any=true; to=T[k].e; j=k+1; if(T[j]&&(T[j].w==='and'||T[j].p===',')&&num(j+1)) j++}
+      const u=T[k]&&T[k].w&&CH_U[T[k].w]; if(!u||u>=last){if(!any&&!mod&&T[n[1]-1].v!=null){const v=n[0]; if(!isYear(n[1]-1)&&v>=1) out.push({v:Math.round(v),s:s.slice(T[n[1]-1].i,T[n[1]-1].e)})} break}
+      total+=(n[0]+mod)*u; last=u; any=true; to=T[k].e; j=k+1;
+      {let q=j; if(T[q]&&T[q].w==='and') q++; if(T[q]&&T[q].w==='a'&&T[q+1]&&T[q+1].w==='half'){total+=.5*u; to=T[q+1].e; j=q+2; break}}
+      if(T[j]&&(T[j].w==='and'||T[j].p===',')&&num(j+1)) j++}
     if(any){out.push({v:Math.round(total),s:s.slice(from,to).trim()}); i=j} else i++;
   }
   return out;
@@ -17760,6 +17774,24 @@ function chSanName(s){let t=String(s||''); const H=askNamed(t); if(!H.length) re
   for(const n of H) t=t.replace(new RegExp(String(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'ig'),' ');
   for(let i=0;i<3;i++) t=t.replace(/[\s,;:(–-]+(in|into|with|from|through|via|using|by|for|paid|the|a|an|my|our)\s*$/i,'');
   return t.replace(/[\s,;:(–-]+$/,'').replace(/\s+/g,' ').trim()}
+/* no amount in a reminder: "₹45,000", "5 lakh", "dedh lakh", "45000" and any other bare number go; the date is kept apart */
+const CH_NUMW='a|an|one|two|three|four|five|six|seven|eight|nine|ten|twenty|fifty|ek|do|teen|char|chaar|paanch|panch|chhe|saat|aath|nau|das|bees|pachas|dedh|derh|dhai|adhai|half\\s+a';
+function chNoAmt(t){
+  let s=String(t||'').replace(/(?:₹|\brs\.?|\binr\b)\s*\d[\d,.]*(?:\s*(?:lakhs?|lacs?|crores?|cr|l|k|thousand)\b)?/gi,' ')
+    .replace(new RegExp('(?:\\b(?:saade|sade|saadhe|sava|savaa|paune)\\s+)?(?:\\b\\d[\\d,.]*\\s*(?:lakhs?|lacs?|crores?|cr|karod|karor|thousands?|hazaa?r|hajar|k|l)|\\b(?:'+CH_NUMW+')\\s+(?:lakhs?|lacs?|crores?|karod|karor|thousand|hazaa?r|hajar))\\b(?:\\s+(?:and\\s+)?a\\s+half)?','gi'),' ')
+    .replace(/(^|[^a-z\d])\d[\d,.]*(?![a-z\d])/gi,'$1 ').replace(/\b(rupees|rs|inr)\b\.?/gi,' ').replace(/\s+/g,' ').trim();
+  for(let i=0;i<3;i++) s=s.replace(/\s+(of|for|worth|about|around|amounting to|amount|the sum of|ka|ki|ke)$/i,'').replace(/\s+(of|for|worth)\s+(?=(of|for|worth|on|in|by|to)\b)/i,' ');
+  return s.replace(/[\s,;:(–-]+$/,'').trim();
+}
+/* a goal is named in the family's own words: markup is dropped, and a word they did not say is left out */
+function chGoalName(name,q){
+  const strip=x=>String(x||'').replace(/<[^>]*>?/g,' '), qw=new Set(chNorm(strip(q)).split(' ').filter(Boolean)), stem=w=>w.slice(0,4), qs=new Set([...qw].map(stem));
+  const SMALL=/^(a|an|the|for|to|of|and|our|my|family|s)$/;
+  const W=strip(name).split(/\s+/).filter(w=>w&&!/[=\/\\{}();:"`$#@%^|~+]/.test(w)&&/[a-z\u0900-\u097f]/i.test(w));
+  const keep=W.filter(w=>{const n=chNorm(w); return n&&(qw.has(n)||n.split(' ').every(x=>qw.has(x)||SMALL.test(x)||(x.length>=4&&qs.has(stem(x)))))});
+  let t=keep.join(' ').replace(/^((a|an|the|for|to|of|and)\s+)+/i,'').replace(/(\s+(a|an|the|for|to|of|and))+$/i,'').trim();
+  if(!/[a-z\u0900-\u097f]{2}/i.test(t)) return ''; return t.charAt(0).toUpperCase()+t.slice(1);
+}
 const CH_LINE=/^(\s*[*_]*\s*DO\s*[*_]*\s*:\s*[*_]*\s*change\s+(goal|reminder)\s*\|)([^|\n]*)(?=\|)/gim;
 function chSanText(t){return String(t||'').replace(CH_LINE,(m0,a,k,name)=>{const c=chSanName(name); return c===name.trim()?m0:a+' '+(c||(k.toLowerCase()==='goal'?'New goal':'Reminder'))+' '})}
 /* the date the family meant: a value's date is the latest one not after today; a reminder's the next one from today */
@@ -17772,7 +17804,7 @@ function chPropose(text,q){
   const P=askSplit(text||''), L=(P.changes||[]).slice(0,6), items=[], notes=[], A=chAmounts(q), D=chDates(q), Y=chYears(q), now=Date.now();
   const inWords=v=>A.find(a=>Math.abs(a.v-v)<=1), dateIn=s=>{const x=chDates(s)[0]; return x?D.find(d=>d.d===x.d&&d.m===x.m&&(!d.y||!x.y||d.y===x.y)):null};
   for(const a of L){
-    const f=String(a.key||'').replace(/^\s*change\s+/i,'').split('|').map(x=>x.replace(/[*_`<>]/g,'').trim()), verb=(f[0]||'').toLowerCase();
+    const f=String(a.key||'').replace(/^\s*change\s+/i,'').split('|').map(x=>x.replace(/<[^>]*>?/g,' ').replace(/[*_`<>]/g,'').replace(/\s+/g,' ').trim()), verb=(f[0]||'').toLowerCase();
     if(verb==='value'||verb==='date'){
       const hs=chHold(f[1]); if(!hs.length){notes.push(`Roots could not find “${String(f[1]||'').slice(0,60)}” among your holdings, so nothing is proposed for it.`); continue}
       const it={t:verb,name:String(f[1]||'').slice(0,80),cand:hs.length>1?hs.map(h=>h.id):null,h:hs.length===1?hs[0].id:null};
@@ -17784,12 +17816,12 @@ function chPropose(text,q){
         const t=chWhen(d,false); if(t>now||t<now-3650*864e5){notes.push('A figure’s date cannot be in the future.'); continue} it.at=t; it.words=d.s}
       if(items.some(x=>x.t===it.t&&x.h&&x.h===it.h)) continue; items.push(it); continue}
     if(verb==='goal'){
-      const nm=chSanName(f[1]||'').slice(0,60)||'New goal', v=parseAmt(String(f[2]||'').replace(/\s+/g,' ')), y=parseInt(f[3],10);
+      const nm=chGoalName(chSanName(f[1]||''),q).slice(0,60)||'New goal', v=parseAmt(String(f[2]||'').replace(/\s+/g,' ')), y=parseInt(f[3],10);
       if(!(v>0)||!inWords(v)){notes.push(v>0?`Roots could not find ${rs(v)} in what you said, so the goal is not proposed.`:'Roots needs the goal’s cost in today’s prices, in your own words.'); continue}
       if(!(y>=YEAR&&y<=YEAR+60)||!Y.includes(y)){notes.push(`Roots needs the year of the goal in your own words${y?`; ${y} is not in what you said`:''}.`); continue}
       items.push({t:'goal',name:nm,today:v,year:y,words:inWords(v).s}); continue}
     if(verb==='reminder'){
-      const what=chSanName(String(f[1]||'').replace(/(₹|\brs\.?)\s*[\d.,]+\s*(l|cr|lakh|crore|k)?/gi,'')).slice(0,60)||'Look at Roots', d=dateIn(f[2]||'');
+      const what=chNoAmt(chSanName(chNoAmt(f[1]||''))).slice(0,60)||'Look at Roots', d=dateIn(f[2]||'');
       if(!d){notes.push('Roots could not find the reminder’s date in what you said.'); continue} const t=chWhen(d,true);
       if(t>now+400*864e5){notes.push('A reminder can be at most about a year ahead.'); continue} items.push({t:'rem',what,on:t,words:d.s}); continue}
   }
@@ -17821,6 +17853,8 @@ function chEffect(items){
   return R?{A,B:R.B,G:R.G}:null;
 }
 const chPct=x=>x==null?'—':Math.round(x*100)+'%';
+/* amounts that must add up on one line (aim = have + short): all in lakhs to two places when the aim is in lakhs */
+const chL2=(...v)=>{const lakhs=v.every(x=>Math.abs(x)<99.95*LAKH)&&Math.max(...v.map(Math.abs))>=99999.5; return x=>lakhs&&Math.abs(x)>=1e3?'₹'+(Math.round(x/1e3)/100).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2})+'\u00a0L':fmt(x)};
 function chCard(m,i){
   const C=m.chg; if(!C||(!C.items.length&&!C.notes.length)) return '';
   if(C.done) return `<div class="ch-card ch-done">${ic('okc')}<span>Saved${C.n>1?`: ${C.n} changes`:''}. ${C.undone?'Then undone: the figures are back as they were.':'Each figure says “typed in Ask Roots”.'}</span>${C.undone?'':`<button class="lnk" data-chact="undo" data-i="${i}">${ic('undo')}Undo</button>`}</div>`;
@@ -17829,7 +17863,7 @@ function chCard(m,i){
   if(!live.length&&!C.items.some(x=>x.cand)) return notes?`<div class="ch-card ch-no">${notes}</div>`:'';
   const vals=C.items.filter(x=>x.t==='value'||x.t==='date'), goals=C.items.filter(x=>x.t==='goal'), rems=C.items.filter(x=>x.t==='rem');
   const sig=JSON.stringify([C.items,state.savedAt]); if(C.sig!==sig){C.sig=sig; try{C.eff=chEffect(C.items)}catch(e){console.error(e); C.eff=null}}
-  const E=C.eff, n=live.length, toPay=x=>x.t==='value'?rs(x.now):'';
+  const E=C.eff, n=live.length+C.items.filter(x=>x.cand&&!x.h).length, toPay=x=>x.t==='value'?rs(x.now):'';
   const inp=(x,k)=>C.edit&&x.t==='value'?`<input class="ch-in" data-chamt="${i}:${k}" inputmode="decimal" value="${esc(grp(x.now))}" aria-label="New value for ${esc(x.name)}">`:`<b>${toPay(x)}</b>`;
   const rows=vals.map(x=>{const k=C.items.indexOf(x);
     if(x.cand&&!x.h) return `<div class="ch-r"><div><b>Which “${esc(x.name)}”?</b><span>Two or more of your holdings fit. Pick one.</span><div class="ch-pick">${x.cand.map(id=>{const h=state.holdings.find(y=>y.id===id); return h?`<button class="btn sm" data-chact="pick" data-i="${i}" data-k="${k}" data-h="${esc(id)}">${esc(frxName(h))} · ${esc(ownerName(h.owner))}</button>`:''}).join('')}</div></div></div>`;
@@ -17841,9 +17875,9 @@ function chCard(m,i){
   const checks=`${words.length?`<p class="ch-ok">${ic('check')}${words.length===1&&C.items.length===1?'The '+(C.items[0].t==='goal'?'amount and year are':C.items[0].t==='rem'?'date is':C.items[0].t==='date'?'date is':'amount is'):words.length===2&&C.items.length===2?'Both '+(C.items.every(x=>x.t==='value')?'amounts are':'are'):'Every amount and date is'} in your own words</p>`:''}${C.items.some(x=>x.edited)?`<p class="ch-ok">${ic('check')}You typed ${C.items.filter(x=>x.edited).length===1?'the changed figure':'the changed figures'} yourself</p>`:''}${own.length?`<p class="ch-ok">${ic('check')}${own.length===1?'It is':own.length===2?'Both are':'All are'} your own holding${own.length===1?'':'s'}</p>`:''}`;
   const eff=(()=>{if(!E||!vals.some(x=>x.t==='value'&&x.h)) return ''; const A=E.A, B=E.B, L=[];
     if(A.net!=null) L.push(['Net worth','',`${fmt(A.net)} → <b>${fmt(B.net)}</b>`,'']);
-    if(A.ef&&A.ef.need>0&&Math.round(A.ef.have)!==Math.round(B.ef.have)) L.push(['Emergency money',`aim ${fmt(A.ef.need)}`,`${fmt(A.ef.have)} → <b>${fmt(B.ef.have)}</b>`,B.ef.have>=B.ef.need?'enough now':`still ${fmt(B.ef.need-B.ef.have)} short`]);
+    if(A.ef&&A.ef.need>0&&Math.round(A.ef.have)!==Math.round(B.ef.have)) {const l2=chL2(A.ef.need,B.ef.have,B.ef.need-B.ef.have); L.push(['Emergency money',`aim ${l2(A.ef.need)}`,`${l2(A.ef.have)} → <b>${l2(B.ef.have)}</b>`,B.ef.have>=B.ef.need?'enough now':`still ${l2(B.ef.need-B.ef.have)} short`])}
     if(A.mix&&B.mix&&chPct(A.mix.now)!==chPct(B.mix.now)) L.push(['Long-term money in shares',`about ${chPct(A.mix.right)} suits your ages`,`${chPct(A.mix.now)} → <b>${chPct(B.mix.now)}</b>`,'']);
-    if(A.ret!=null&&B.ret!=null&&fmt(A.ret)!==fmt(B.ret)) L.push(['Retirement, likely','',`${fmt(A.ret)} → <b>about ${fmt(B.ret)}</b>`,'']);
+    if(A.ret!=null&&B.ret!=null) L.push(['Retirement, likely','',fmt(A.ret)===fmt(B.ret)?`<b>about ${fmt(B.ret)}</b>`:`${fmt(A.ret)} → <b>about ${fmt(B.ret)}</b>`,fmt(A.ret)===fmt(B.ret)?'about the same':'']);
     return L.length?`<h4 class="ch-h4">What this does to your plan</h4>${L.map(x=>`<div class="ch-e"><span>${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</span><span class="r">${x[2]}${x[3]?`<small>${x[3]}</small>`:''}</span></div>`).join('')}`:''})();
   const gl=goals.map(x=>{const k=C.items.indexOf(x), G=E&&E.G, A=E&&E.A, B=E&&E.B;
     return `<div class="ch-r"><div><b>${C.edit?`<input class="ch-in ch-nm" data-chname="${i}:${k}" value="${esc(x.name)}" aria-label="Goal name">`:esc(x.name)}</b><span>Whole family · would like (Roots’ usual; you can change it on Goals)</span></div><div class="ch-v"><b>${C.edit?`<input class="ch-in" data-chamt="${i}:${k}" inputmode="decimal" value="${esc(grp(x.today))}" aria-label="Cost in today’s prices">`:rs(x.today)}</b><small>in today’s prices · ${x.year}</small></div></div>
@@ -17852,12 +17886,13 @@ function chCard(m,i){
       <div class="ch-e"><span>Set aside each month<small>${G.mo} months · kept ${G.bk==='far'?'in':'safe:'} ${esc(gBucket(G.bk==='past'?'near':G.bk).keep)}</small></span><span class="r"><b>${fmt(G.sip)}</b></span></div>
       ${A&&A.free!=null&&B&&B.free!=null?`<div class="ch-e"><span>Your plan, still free</span><span class="r">${A.free>=0?fmt(A.free):fmt(-A.free)+' short'} → <b>${B.free>=0?fmt(B.free):fmt(-B.free)+' short'}</b></span></div>`:''}
       ${A&&A.prot&&A.prot.length?`<p class="ch-warn">${ic('alert')}<span>${A.prot.length===1?'One protection step comes':A.prot.length===2?'Two protection steps come':'Three protection steps come'} first: ${listAnd(A.prot.map(k=>({ef:'emergency money',med:'health cover',life:'life cover'}[k])))}. As a “would like” goal, this one waits behind ${A.prot.length===1?'it':'them'} on Your plan.</span></p>`:''}`:''}`}).join('');
-  const rl=rems.map(x=>`<div class="ch-r"><div><b>Remind you: ${esc(x.what)}</b><span>A notification on this Mac, at 9 in the morning. It never shows an amount.</span></div><div class="ch-v"><b>${hdDay(x.on)}</b></div></div>`).join('');
+  const rl=rems.map(x=>{const k=C.items.indexOf(x), d0=new Date(), lo=isoOf(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()).getTime()), hi=isoOf(Date.now()+400*864e5);
+    return `<div class="ch-r"><div><b>Remind you: ${esc(x.what)}</b><span>A notification on this Mac, at 9 in the morning. It never shows an amount.</span></div><div class="ch-v">${C.edit?`<input class="ch-in ch-dt" type="date" data-chdate="${i}:${k}" value="${isoOf(x.on)}" min="${lo}" max="${hi}" aria-label="Reminder date">`:`<b>${hdDay(x.on)}</b>`}</div></div>`}).join('');
   const need=C.items.some(x=>x.big&&!x.sure&&x.h)||C.items.some(x=>x.cand&&!x.h), label=n===1?(goals.length?'Approve: add the goal':rems.length?'Approve: set the reminder':'Approve'):n===2?'Approve both':`Approve all ${n}`;
   const head=goals.length&&!vals.length&&!rems.length?'Add this goal?':`${n===1?'1 change':n+' changes'}, waiting for you`;
   return `<div class="ch-card"><div class="ch-hd"><b>${head}</b><span class="ch-ns">Not saved yet</span></div>${rows}${gl}${rl}${checks}${eff}
     ${vals.some(x=>x.t==='value')?`<p class="hint ch-fine">Worked out by Roots’ own sums on this Mac, not guessed by Ask Roots. Each figure will say “typed in Ask Roots, ${frxWhen(isoOf(Date.now()))}”.</p>`:''}${notes}
-    <div class="ch-acts"><button class="btn primary" data-chact="ok" data-i="${i}"${need?' disabled':''}>${ic('check')}${label}</button><button class="btn" data-chact="edit" data-i="${i}">${C.edit?'Done changing':goals.length&&!vals.length?'Change':'Change a figure'}</button><button class="btn" data-chact="drop" data-i="${i}">Not now</button></div></div>`;
+    <div class="ch-acts"><button class="btn primary" data-chact="ok" data-i="${i}"${need?' disabled':''}>${ic('check')}${label}</button><button class="btn" data-chact="edit" data-i="${i}">${C.edit?'Done changing':goals.length&&!vals.length?'Change':rems.length&&!vals.length?'Change the date':'Change a figure'}</button><button class="btn" data-chact="drop" data-i="${i}">Not now</button></div></div>`;
 }
 function chApprove(i){
   const m=ask.log[i], C=m&&m.chg; if(!C||C.done||C.drop||!state||locked) return;
@@ -17869,7 +17904,7 @@ function chApprove(i){
     if(d.r) L.push({id,at,t:'rem',r:d.r.id,name:d.r.what,on:d.r.on,words:String(it.words||'').slice(0,60)})}
   C.done=at; C.ids=ids; C.n=done.length; save(); render(); askRender();
   const nm=done.map(d=>d.h?frxName(d.h):d.g?d.g.name:'a reminder');
-  toast(`Ask Roots ${done.some(d=>d.h)?'changed':'added'} ${done.length===1?esc(nm[0]):done.length+(done.every(d=>d.h)?' figures':' changes')+': '+esc(listAnd(nm))}.`,()=>chUndoMsg(i),9000);
+  toast(`Ask Roots ${done.some(d=>d.h)?'changed':'added'} ${done.length===1?esc(nm[0]):done.length+(done.every(d=>d.h)?' figures':' changes')+': '+esc(listAnd(nm))}.`,()=>chUndoC(C),9000);
 }
 /* Undo of one change: only while the figure has not changed since */
 function chUndo(id){
@@ -17880,7 +17915,8 @@ function chUndo(id){
   x.undone=Date.now(); return true;
 }
 function chCanUndo(x){if(!x||x.undone||!state) return false; if(x.t==='value'||x.t==='date'){const h=state.holdings.find(y=>y.id===x.h); return !!h&&Math.round(h.value)===Math.round(x.now)&&h.asOf===x.nowAt} if(x.t==='goal') return state.goals.some(g=>g.id===x.g); if(x.t==='rem') return (state.askRem||[]).some(r=>r.id===x.r); return false}
-function chUndoMsg(i){const m=ask.log[i], C=m&&m.chg; if(!C||!C.ids) return; let n=0; for(const id of C.ids) if(chUndo(id)) n++; C.undone=Date.now(); save(); render(); askRender(); toast(n?'Undone. The figures are back as they were.':'Nothing to undo: the figures have changed since.')}
+function chUndoMsg(i){const m=ask.log[i]; chUndoC(m&&m.chg)}
+function chUndoC(C){if(!C||!C.ids||!state) return; let n=0; for(const id of C.ids) if(chUndo(id)) n++; C.undone=Date.now(); save(); render(); askRender(); toast(n?'Undone. The figures are back as they were.':'Nothing to undo: the figures have changed since.')}
 /* the model's line "DO: change …" is a proposal, never an action */
 {const o=askActOf; askActOf=function(k,v){if(k==='DO'&&/^\s*change\b/i.test(String(v||''))) return {kind:'change',key:String(v).slice(0,240),label:''}; return o.apply(this,arguments)}}
 {const o=askSplit; askSplit=function(t){const r=o.apply(this,arguments); try{r.changes=r.acts.filter(a=>a.kind==='change'); r.acts=r.acts.filter(a=>a.kind!=='change')}catch(e){r.changes=[]} return r}}
@@ -17910,12 +17946,14 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(a==='pick'){const x=C.items[+t.dataset.k]; if(x&&x.cand&&x.cand.includes(t.dataset.h)){x.h=t.dataset.h; const h=state.holdings.find(y=>y.id===x.h); if(h&&x.t==='value'&&h.value>0) x.big=x.now>2*h.value||x.now<h.value/2} askRender(); return}});
 document.addEventListener('change',e=>{const el=e.target; if(!el||!el.dataset||!state) return;
   if(el.dataset.chamt){const [i,k]=el.dataset.chamt.split(':').map(Number), x=ask.log[i]&&ask.log[i].chg&&ask.log[i].chg.items[k], v=parseAmt(el.value); if(!x) return; if(v>0&&v<1e11){if(x.t==='goal') x.today=v; else{x.now=v; const h=state.holdings.find(y=>y.id===x.h); x.big=!!(h&&h.value>0&&(v>2*h.value||v<h.value/2)); x.sure=false} x.edited=true} askRender(); return}
+  if(el.dataset.chdate){const [i,k]=el.dataset.chdate.split(':').map(Number), x=ask.log[i]&&ask.log[i].chg&&ask.log[i].chg.items[k], m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(el.value||''); if(!x||x.t!=='rem') return;
+    if(m){const t=new Date(+m[1],m[2]-1,+m[3]).getTime(), d0=new Date(), t0=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()).getTime(); if(t>=t0&&t<=Date.now()+400*864e5){x.on=t; x.edited=true}} askRender(); return}
   if(el.dataset.chname){const [i,k]=el.dataset.chname.split(':').map(Number), x=ask.log[i]&&ask.log[i].chg&&ask.log[i].chg.items[k]; if(!x) return; const n=chSanName(el.value).slice(0,60); if(n) x.name=n; x.edited=true; askRender()}});
 /* the grey line: "typed in Ask Roots, 19 Dec" */
 {const o=frxText; frxText=function(h,f){const r=o.apply(this,arguments); try{const s=h&&h.src; if(s&&s.via==='ask'&&s.how==='typed'&&/^typed /.test(r)) return r.replace(/^typed /,'typed in Ask Roots, ')}catch(e){} return r}}
 /* reminders set from Ask Roots go to this Mac's notifications: the words only, never an amount */
 {const o=shellReminders; shellReminders=function(){const out=o.apply(this,arguments); try{if(Array.isArray(out)&&state&&!locked&&!state.remindOff){const now=Date.now(), today=new Date(new Date().toDateString()).getTime();
-  for(const r of state.askRem||[]){const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(String(r.on||'')); if(!m) continue; const due=new Date(+m[1],m[2]-1,+m[3],9).getTime(); if(due>=today&&due<=now+400*864e5) out.push({id:'ask-rem:'+r.id,title:String(r.what||'Reminder').replace(/(₹|\brs\.?)\s*[\d.,]+\s*(l|cr|lakh|crore|k)?/gi,'').slice(0,60)||'Reminder',body:'You asked Roots to remind you today.',due,go:'dash'})}
+  for(const r of state.askRem||[]){const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(String(r.on||'')); if(!m) continue; const due=new Date(+m[1],m[2]-1,+m[3],9).getTime(); if(due>=today&&due<=now+400*864e5) out.push({id:'ask-rem:'+r.id,title:chNoAmt(r.what).slice(0,60)||'Reminder',body:'You asked Roots to remind you today.',due,go:'dash',days:[0]})}
   out.sort((a,b)=>a.due-b.due)}}catch(e){console.error(e)} return out}}
 /* Settings › Ask Roots › Changes made: every approved change, with the family's own words beside it */
 function chLogCard(){
