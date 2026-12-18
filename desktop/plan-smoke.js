@@ -1262,6 +1262,74 @@ state.goals=[{id:uid(),owner:'',name:'Grandchild gift',today:3*LAKH,year:YEAR+2,
       return JSON.stringify({ok:a&&b&&bM&&c&&d,why:[a,b,bM,c,d].join(' ')})`);
   }
   /* p3-funds end */
+  /* p3-spend: regular payments from bank statements (L7-A) and safe to spend with optional limits (L8-A). Made-up statements from fixtures/. */
+  {
+    const fx = f => JSON.stringify(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'));
+    const B3 = fx('bank-3months-madeup.csv'), BD = fx('spendit-dec-madeup.csv');
+    const DROP = `const drop=async(name,txt)=>{inx=null; await impLoad(new File([txt],name,{type:'text/csv'})); await new Promise(r=>setTimeout(r,250)); const me=state.members.find(m=>m.rel==='self')||state.members[0]; for(const f of inx.files){if(!f.own){f.own=me.id; f.h=inHold(f)}} for(const n of inNeeds()) if(!n.done&&n.opts) inx.ans[n.k]=n.opts[0][0]; inApply(); await new Promise(r=>setTimeout(r,250)); const job=inx&&inx.done&&inx.done.job; inx=null; return job};
+      const NOW='2026-12-19T10:00:00';`;
+    const SAMPLE = `state=sample(); state.sample=false; spUi={more:false,edit:false,way:false,type:false,lim:null};`;
+    await check('p3-spend: spRegular and spChecks on the sample family after three months of statements: 14 out, 3 in, 4 things worth a look in the mock order', `${DROP} ${SAMPLE}
+      await drop('bank-3months-madeup.csv',${B3});
+      const R=spRegular(), A=R.acc[0], C=spChecks(R), k=C.map(c=>c.kind).join(','), sch=A&&A.out.find(x=>/school/i.test(x.name)), bills=A&&A.out.filter(x=>x.g==='bills').map(x=>x.name), whole=(state.bankSeen||[]).filter(b=>b.whole).length;
+      const raw=JSON.stringify(state.bankReg||[]), leak=/UPI\\/|ACH\\/|NEFT|AUTOPAY|okbank/i.test(raw);
+      const ok=R.acc.length===1&&A.acct==='2210'&&A.out.length===14&&A.inn.length===3&&k==='acct,twice,up,new'&&C[0].x.last===18000&&!!sch&&sch.g==='family'&&bills.includes('Broadband')&&!bills.includes('School')&&whole===3&&!leak;
+      return JSON.stringify({ok,why:[A&&A.acct,C[0]&&C[0].x.last,sch&&sch.g,bills&&bills.join('|'),leak].join('/')+' '+(A?A.out.length+' out, '+A.inn.length+' in':'no account')+'; checks '+k+'; whole months '+whole+(leak?'; NARRATION KEPT':'')})`);
+    await check('p3-spend: dropping the same statement again changes nothing; undo puts the regular-payment record back', `${DROP} ${SAMPLE}
+      await drop('bank-3months-madeup.csv',${B3}); const r1=JSON.stringify(state.bankReg), n1=(state.bankSeen||[]).length;
+      const job=await drop('bank-3months-madeup.csv',${B3}); const r2=JSON.stringify(state.bankReg), n2=(state.bankSeen||[]).length;
+      if(job) inUndo(job); const r3=JSON.stringify(state.bankReg);
+      const ok=r1===r2&&n1===n2&&!!job&&r3===r1;
+      return JSON.stringify({ok,why:'records '+(state.bankReg||[]).length+', months '+n1+'/'+n2+', undo '+(r3===r1)})`);
+    await check('p3-spend: edge cases: one month of statement gives no table; "It is not mine" turns the transfer into a question; empty family has nothing', `${DROP} ${SAMPLE}
+      const one=${B3}.split('\\n').filter(l=>!/-(09|10)-2026|\\/(09|10)\\/2026|-(Sep|Oct)-/i.test(l)).join('\\n'); await drop('bank-nov-madeup.csv',one); const R1=spRegular();
+      ${SAMPLE} await drop('bank-3months-madeup.csv',${B3}); const c=spChecks(spRegular()).find(x=>x.kind==='acct'); const rec=(state.bankReg||[]).find(r=>r.self); if(rec){rec.notMine=1; delete rec.ans}
+      const C2=spChecks(spRegular()), after=C2.some(x=>x.kind==='acct'), ask=C2.some(x=>x.kind==='ask'), tr=spRegular().acc[0].out.find(x=>x.r&&x.r.notMine);
+      state=defaults(); const E=spRegular(), es=spSafe(), eg=spGiveWay(), el=spLimitsNow(NOW); tab='flow'; for(const s of ['sum','in','out']){sub.flow=s; render()} const t=document.querySelector('#main').innerText;
+      const ok=R1.acc.length===0&&!!c&&!after&&ask&&!!tr&&/account ending 0954/.test(tr.name)&&E.acc.length===0&&es===null&&eg===null&&el===null&&!/NaN|undefined|\\[object/.test(t);
+      return JSON.stringify({ok,why:'one month '+R1.acc.length+' accounts; flags '+[!!c,!after,ask,!!tr&&tr.name].join('/')+'; empty '+[E.acc.length,es,eg,el].join('/')})`);
+    await check('p3-spend: spHealthAside and spSafe on the sample family: ₹4,125 a month set aside for health cover, ₹31,985 safe against a ₹30,000 plan', `${SAMPLE}
+      const H=spHealthAside(), S=spSafe(NOW);
+      const ok=H.mo===4125&&H.yr===49500&&H.parts.map(p=>p.k).join()==='par,top'&&S.safe===31985&&S.planned===30000&&S.free===1985&&S.take===327250&&S.plan===88140&&S.mon==='December';
+      return JSON.stringify({ok,why:'health '+fmt(H.mo)+' ('+H.parts.map(p=>p.k)+'), safe '+fmt(S.safe)+', plan lines '+fmt(S.plan)})`);
+    await check('p3-spend: spLimitsNow and spGiveWay on 18 Dec: pace per limit, a lump limit counted in full, what is held back', `${DROP} ${SAMPLE}
+      state.spLimits=[{id:'l1',name:'Eating out',amt:10000},{id:'l2',name:'Trips and outings',amt:12000},{id:'l3',name:'Shopping and clothes',amt:8000}];
+      await drop('bank-3months-madeup.csv',${B3}); await drop('spendit-dec-madeup.csv',${BD}); const L=spLimitsNow(NOW), G=spGiveWay(L.S), r=id=>L.rows.find(x=>x.l.id===id);
+      const way=G.rows.map(x=>x.k).join(), held=G.rows.filter(x=>x.k==='goal').map(x=>x.w);
+      tab='flow'; sub.flow='sum'; spUi.way=true; render(); const t=document.querySelector('#main').innerText; spUi.way=false;
+      const ok=L.asOf===18&&L.dim===31&&r('l1').spent===8600&&r('l1').st==='pace'&&r('l1').perDay===108&&r('l2').lump&&r('l2').proj===12000&&r('l2').st==='ok'&&r('l3').spent===6900&&L.spent===20000&&Math.abs(L.proj-38700)<200&&way==='free,goal,goal,stop'&&held.every(w=>w==='Held back this month')&&G.never.includes('the SIPs already running')
+        &&/What is safe to spend in December/.test(t)&&/held back this month/.test(t)&&!/NaN|undefined|\\[object/.test(t);
+      return JSON.stringify({ok,why:'safe '+fmt(L.S.safe)+' free '+fmt(L.S.free)+' ef '+fmt(L.S.lines.ef)+', spent '+fmt(L.spent)+', about '+fmt(L.proj)+' by month end, ladder '+way})`);
+    await check('p3-spend: a one-income family already short: safe is below zero, the ladder starts "From the first rupee", Home-bound reminders carry no amounts', `${DROP} ${SAMPLE}
+      const y=state.members.find(m=>m.rel==='self'), sp=state.members.find(m=>m.rel==='spouse'); y.income=1320000; sp.income=0;
+      state.expenses=[{id:'e1',owner:'',name:'Groceries and household',amount:30000,kind:'essential'},{id:'e2',owner:'',name:'House rent',amount:25000,kind:'essential'},{id:'e3',owner:'',name:'School fees',amount:12000,kind:'essential'},{id:'e4',owner:'',name:'Eating out and shopping',amount:18000,kind:'lifestyle'}];
+      state.loans.forEach(l=>{l.emi=Math.min(l.emi,20000)}); state.spLimits=[];
+      await drop('spendit-dec-madeup.csv',${BD}); const S=spSafe(NOW), G=spGiveWay(S), L=spLimitsNow(NOW);
+      ${SAMPLE} await drop('bank-3months-madeup.csv',${B3}); state.bankRemind=true; state.remindOff=false; const rem=JSON.stringify(shellReminders()||[]), bills=(shellReminders()||[]).filter(x=>/bill|broadband|phone|electric|maintenance/i.test(JSON.stringify(x)));
+      const ok=S.safe<0&&G.rows[0].k==='short'&&L.rows.length===1&&L.rows[0].l.all&&L.rows[0].spent>0&&!/₹/.test(rem);
+      return JSON.stringify({ok,why:'safe '+(S.safe<0?'− '+fmt(-S.safe):fmt(S.safe))+', one limit '+fmt(L.rows[0].l.amt)+' spent '+fmt(L.rows[0].spent||0)+', '+bills.length+' bill reminders, no ₹ in them: '+!/₹/.test(rem)})`);
+    await check('p3-spend: review fixes: "not mine" answered Spending is counted; one named limit takes only its kind; a newer statement replaces typed figures; a limit no line names has no figure; plain store lines are not optional', `${DROP} ${SAMPLE}
+      await drop('bank-3months-madeup.csv',${B3}); const nov0=(state.bankSeen.find(b=>b.ym==='2026-11')||{}).spend, rec=state.bankReg.find(r=>r.self);
+      rec.notMine=1; spAnsApply(rec,'spend'); rec.ans='spend'; const nov1=(state.bankSeen.find(b=>b.ym==='2026-11')||{}).spend, A=spRegular().acc[0], tr=A.out.find(x=>x.r.notMine), ty=spTyped(tr).lab;
+      spAnsApply(rec,undefined); delete rec.ans; const nov2=(state.bankSeen.find(b=>b.ym==='2026-11')||{}).spend, sip=A.out.find(x=>/SIP/.test(x.name));
+      const novOpt=(state.spSpent||[]).find(x=>x.ym==='2026-11');
+      state.spLimits=[{id:'x',name:'Eating out',amt:10000},{id:'g',name:'Clubs and gym',amt:5000}]; await drop('spendit-dec-madeup.csv',${BD}); const L1=spLimitsNow(NOW), e1=L1.rows[0].spent, g1=L1.rows[1];
+      const rd=state.spSpent.find(x=>x.ym==='2026-12'); rd.typed={x:500,g:2000}; rd.tAsOf='2026-12-18'; rd.src='typed';
+      await drop('spendit-dec-2-madeup.csv',${BD}.replace('to 18/12/2026','to 19/12/2026').replace('18/12/2026,UPI/DR/701801/RESTAURANT BLUE DOOR,18/12/2026,1850.00,,116900.00','18/12/2026,UPI/DR/701801/RESTAURANT BLUE DOOR,18/12/2026,1850.00,,116900.00\\n19/12/2026,UPI/DR/701901/RESTAURANT NEW,19/12/2026,5000.00,,111900.00'));
+      const L2=spLimitsNow(NOW);
+      const ok=nov1===nov0+18000&&nov2===nov0&&ty==='Spending'&&/0954/.test(tr.name)&&!novOpt&&e1===8600&&g1.spent===null&&g1.noWords&&L2.rows[0].spent===13600&&!L2.rows[0].typed&&L2.rows[1].spent===2000&&L2.rows[1].typed&&!!sip&&sip.name==='2 SIPs'&&!sip.twice;
+      return JSON.stringify({ok,why:'Nov spending '+fmt(nov0)+' → '+fmt(nov1)+' → '+fmt(nov2)+', typed column '+ty+', Nov optional kept: '+!!novOpt+', eating out '+fmt(e1)+' then '+fmt(L2.rows[0].spent)+', clubs '+g1.spent+'/'+L2.rows[1].spent+', SIP row '+(sip&&sip.name)})`);
+    await check('p3-spend: review fixes: an already-short plan says there is no room, the ladder holds the would-like goals first, and only lines the family has are listed as never moved', `${DROP} ${SAMPLE}
+      const y=state.members.find(m=>m.rel==='self'), sp=state.members.find(m=>m.rel==='spouse'); y.income=1600000; sp.income=0; state.expenses=state.expenses.map(e=>e.kind==='lifestyle'?{...e,amount:15000}:e); state.loans[0].emi=32000;
+      await drop('spendit-dec-madeup.csv',${BD}); const S=spSafe(NOW), G=spGiveWay(S); tab='flow'; sub.flow='sum'; render(); const t=document.querySelector('#spLims').innerText, side=document.querySelector('#spSafe').innerText;
+      ${SAMPLE} state.spLimits=[]; await drop('spendit-dec-madeup.csv',${BD}); const w=spWaitTxt(spLimitsNow(NOW).past,spSafe(NOW));
+      state=defaults(); const a=uid(); state.members=[{id:a,name:'Raghu',rel:'self',birth:YEAR-67,retire:58,risk:'conservative',income:0}]; state.incomes=[{id:uid(),owner:a,type:'pension',name:'Pension',amount:52000,freq:'m'}];
+      state.expenses=[{id:uid(),owner:'',name:'Groceries',amount:25000,kind:'essential'},{id:uid(),owner:'',name:'Travel',amount:8000,kind:'lifestyle'}]; const R=spGiveWay(); tab='flow'; sub.flow='sum'; render(); const rt=document.querySelector('#spSafe').innerText;
+      const ok=S.safe<0&&G.rows[0].k==='short'&&G.rows.some(r=>r.k==='held')&&/No room this month/.test(t)&&!document.querySelector('#spLims .callout.good')&&side.includes('Short before any optional spending')&&!/Short each month/.test(side)&&/in part/.test(w)&&!R.never.some(x=>/SIPs|life cover/.test(x))&&/Money coming in/.test(rt)&&!/Take-home/.test(rt);
+      return JSON.stringify({ok,why:'safe '+fmt(S.safe)+', ladder '+G.rows.map(r=>r.k).join()+', wait: '+w+', retired never-list '+R.never.length})`);
+  }
+  /* p3-spend end */
+
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
   app.exit(fails || errors.length ? 1 : 0);
