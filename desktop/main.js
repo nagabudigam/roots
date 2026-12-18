@@ -96,6 +96,7 @@ function menu() {
       { label: 'Save Backup…', accelerator: 'Cmd+S', click: cmd('backup') },
       { label: 'Export Family Report (PDF)…', accelerator: 'Shift+Cmd+E', click: cmd('exportPdf') },
       { label: 'Export to Excel…', accelerator: 'Alt+Cmd+E', click: cmd('exportXls') },
+      { label: 'Make a Read-only Copy…', click: cmd('roCopy') },
       { label: 'Print…', accelerator: 'Cmd+P', click: cmd('print') },
       { type: 'separator' }, { role: 'close' }] },
     { label: 'Edit', submenu: [{ role: 'undo' }, { role: 'redo' }, { type: 'separator' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'pasteAndMatchStyle' }, { role: 'delete' }, { role: 'selectAll' }] },
@@ -132,6 +133,8 @@ app.whenReady().then(() => {
   require('./report').setup(() => win);
   /* v5: policy files. Encrypted policy PDFs, the viewer window and Save a copy. */
   require('./docs').setup(() => win);
+  /* p3-handoffs: Make a read-only copy (a locked web page): saved where you choose, and the Mac's Share menu for it. */
+  require('./handoff').setup(() => win);
   const ses = session.defaultSession;
   /* No internet for the page: only the app's own files (and what the page makes itself) may load. */
   /* v5: policy files. Also the viewer window's PDF (rootsdoc:) and Chromium's own built-in PDF viewer (a fixed extension id). */

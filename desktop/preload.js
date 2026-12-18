@@ -16,7 +16,10 @@ contextBridge.exposeInMainWorld('rootsHost', {
   autoLock: !process.argv.includes('--roots-no-autolock'),
   theme: { get: () => ipcRenderer.invoke('theme:get'), set: t => ipcRenderer.invoke('theme:set', String(t)) },
   /* v5: report. The Family Report as a PDF (made on this Mac, saved where you choose), and Show in Finder. */
-  report: { pdf: html => ipcRenderer.invoke('report:pdf', String(html)), reveal: () => ipcRenderer.invoke('report:reveal') },
+  /* p3-handoffs: other printed papers (a brief, the family pack) may give their own footer line and file name. */
+  report: { pdf: (html, o) => ipcRenderer.invoke('report:pdf', String(html), o && typeof o === 'object' ? { foot: String(o.foot || '').slice(0, 160), name: String(o.name || '').slice(0, 120) } : null), reveal: () => ipcRenderer.invoke('report:reveal') },
+  /* p3-handoffs: a read-only copy, already locked in the page with the family's password: save it, share it, show it in Finder. */
+  copy: { save: (html, name, share) => ipcRenderer.invoke('copy:save', String(html), String(name || ''), !!share), share: () => ipcRenderer.invoke('copy:share'), reveal: () => ipcRenderer.invoke('copy:reveal') },
   /* v5: shell. Menu bar and Dock commands, the family names for View › person, and reminders (dates only, no amounts). */
   onCommand: f => ipcRenderer.on('host:cmd', (_e, c) => f(String(c))),
   setMenuPeople: names => ipcRenderer.send('menu:people', Array.isArray(names) ? names.map(String) : []),
