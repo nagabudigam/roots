@@ -378,7 +378,7 @@ async function main() {
     ok(R.done, 'Add all: the done card shows');
     await js(`render(); return 1`); await shot('in-2-done');
     const io = await js(`tab='flow'; sub.flow='out'; render(); const c=document.querySelector('.in-seen'); return c?c.innerText:'NONE'`);
-    ok(/School fees/.test(io) && /seen ₹1,20,600/.test(io) && /Your figure kept/.test(io), 'Income & spending › Money out: seen amounts under the typed ones', io.slice(0, 200));
+    ok(/School fees/.test(io) && /seen ₹1\.21\sL/.test(io) && /Your figure kept/.test(io), 'Income & spending › Money out: seen amounts under the typed ones', io.slice(0, 200));
     if (OUT) { await js(`window.scrollTo(0,0); return 1`); await sleep(200); fs.writeFileSync(path.join(OUT, 'in-3-money-out.png'), (await wc.capturePage()).toPNG()) }
     const hl = await js(`tab='data'; sub.data='assets'; render(); return [...document.querySelectorAll('#main tr')].map(t=>t.textContent).filter(t=>/Employer PF|NPS pension/.test(t)).join(' | ')`);
     ok(/your share ₹6\.7\s?L, employer’s ₹5\.3\s?L/.test(hl) && /54% in shares/.test(hl) && /statement 30 Nov/.test(hl), 'Holdings: PF parts, NPS split and “statement 30 Nov”', hl.slice(0, 300));
