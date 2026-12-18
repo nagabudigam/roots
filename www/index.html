@@ -5538,13 +5538,17 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 .lf-t thead th{font-size:12px;font-weight:600;color:var(--text2);position:sticky;top:0;background:var(--surface)}
 .lf-t .num{text-align:right;white-space:nowrap}
 .lf-t small{display:block;font-size:11.5px;color:var(--text2);font-weight:400;white-space:normal;line-height:1.35;margin-top:2px}
-.lf-t td.num small{margin-left:auto} .lf-t td.num small span{display:block;white-space:nowrap}
-.lf-t th[scope=row]{min-width:120px} .lf-t thead th:first-child,.lf-t thead th:first-child small{white-space:normal;max-width:200px}.lf-t th[scope=row] b{font-size:14px}
-.lf-t th[scope=row] em{display:inline-block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--pg-c,var(--accent));background:color-mix(in srgb,var(--pg-c,var(--accent)) 10%,transparent);border-radius:6px;padding:0 6px;margin:3px 4px 0 0;line-height:1.6}
+.lf-t td.num small{margin-left:auto;max-width:15em} .lf-t td.num small span{display:block;white-space:normal;overflow-wrap:anywhere}
+.lf-t th[scope=row]{min-width:120px;max-width:230px;white-space:normal} .lf-t thead th:first-child,.lf-t thead th:first-child small{white-space:normal;max-width:200px}.lf-t th[scope=row] b{font-size:14px}
+.lf-t th[scope=row] em{display:inline-block;white-space:normal;max-width:100%;font-style:normal;font-size:11.5px;font-weight:600;color:var(--pg-c,var(--accent));background:color-mix(in srgb,var(--pg-c,var(--accent)) 10%,transparent);border-radius:6px;padding:0 6px;margin:3px 4px 0 0;line-height:1.6}
 .lf-t tr.lf-ret td{color:var(--text2)} .lf-t tr.lf-ret td b{color:var(--text)}
 .lf-t tr.lf-fold td{padding:5px 8px;background:var(--surface2)}
 .lf-t tr.lf-fold .lnk{min-height:0!important;height:auto;font:inherit;font-size:13px;color:var(--text2);text-align:left;background:none;border:0;cursor:pointer;padding:2px 0;width:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
-.lf-t tr.lf-fold .lnk b{color:var(--text)} .lf-sh{margin-left:8px;color:var(--accent);font-weight:600}
+.lf-t tr.lf-fold .lnk{white-space:normal} .lf-t tr.lf-fold .lnk b{color:var(--text)} .lf-sh{margin-left:8px;color:var(--accent);font-weight:600}
+.lf-t tr.lf-fold .lnk .lf-neg{display:inline}
+.lf-lgr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
+.lf-lgr .lf-leg{margin:6px 0 8px}
+.lf-segp{flex:0 0 auto}
 .lf-bc{width:96px;min-width:84px}
 .lf-bar{display:flex;height:12px;border-radius:4px;overflow:hidden;margin-top:4px;background:var(--surface2);gap:1px}
 .lf-bar i{display:block;min-width:2px}
@@ -5557,7 +5561,7 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 /* W4-B */
 .lf-cwg{display:grid;gap:12px;margin:14px 0 10px}
 .lf-cwg.n2{grid-template-columns:repeat(2,minmax(0,1fr))} .lf-cwg.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.lf-cwc{background:var(--surface2);border-radius:12px;padding:14px;min-width:0;display:flex;flex-direction:column}
+.lf-cwc{background:var(--surface2);border-radius:12px;padding:14px;min-width:0;display:flex;flex-direction:column;container-type:inline-size}
 .lf-cwc h3{margin:0 0 8px;font-size:16px}
 .lf-cwc dl{margin:0;display:flex;flex-direction:column;gap:0;flex:1}
 .lf-cwc dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--grid,var(--border))}
@@ -5566,8 +5570,11 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 .lf-cwc dd small{display:block;color:var(--text2);font-size:12.5px;margin-top:2px}
 .lf-bad{color:var(--tl-red)} .lf-dim{color:var(--text2);font-weight:400}
 .lf-paid{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
-.lf-paid li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:13px} .lf-paid b{font-weight:600;text-align:right}
-.lf-rta{font-size:11px;padding:1px 7px;margin-top:3px} .lf-rta .ic{display:none}
+.lf-paid li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px;font-size:13px}
+.lf-paid li>span{flex:1 1 9em;min-width:0;overflow-wrap:anywhere} .lf-paid b{font-weight:600;text-align:right;margin-left:auto;flex:0 1 auto;min-width:0}
+@container (max-width:400px){.lf-cwc dl>div{grid-template-columns:1fr;gap:2px}}
+.lf-tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;line-height:1.5;padding:1px 8px;border-radius:980px;background:var(--wash,var(--surface2));color:var(--text2);border:1px solid var(--border);white-space:nowrap}
+.lf-cwc dt .lf-tag{margin-top:3px}
 .lf-step{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--tl-amber) 10%,transparent);font-size:14px;line-height:1.45}
 .lf-step.ok{background:color-mix(in srgb,var(--tl-green) 10%,transparent)} .lf-step>.ic{width:17px;height:17px;flex:0 0 auto;margin-top:2px}
 .lf-cwn{margin:6px 0 0}
@@ -5612,8 +5619,6 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 .lf-aph{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .lf-aph h3{margin:0;font-size:16px}
 .lf-ap p{margin:6px 0;line-height:1.5;font-size:14px}
-.lf-ap.note h3{color:var(--text2)}
-.lf-nr{font-size:12px} .lf-nr .ic{display:none}
 .lf-sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:var(--text2);flex:0 0 auto;background:none;border:0;padding:4px 0;min-height:32px}
 .lf-sw i{width:36px;height:22px;border-radius:11px;background:var(--axis);position:relative;transition:background .2s;flex:0 0 auto}
 .lf-sw i::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
@@ -5634,10 +5639,13 @@ input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight
 .lf-ndf{color:var(--text2);font-size:12.5px!important;margin-top:12px}
 .lf-nf{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 .lf-empty .btn{margin-top:6px}
+.lf-hpb,.lf-glk{display:flex!important;align-items:center;gap:4px;margin-top:4px;font-size:12.5px;font-weight:600;min-height:0!important;height:auto;padding:2px 0;color:var(--accent);background:none;border:0;cursor:pointer}
+.lf-hpb .ic,.lf-glk .ic{width:13px;height:13px}
+.lf-ckr .hint a{font-weight:600}
 @media (max-width:1180px){.lf-cwc dl>div{grid-template-columns:120px minmax(0,1fr)}}
 @media (max-width:960px){.lf-cwg.n2,.lf-cwg.n3{grid-template-columns:1fr}}
 @media (max-width:760px){.lf-tiles{grid-template-columns:1fr}.lf-two{grid-template-columns:1fr}.lf-rr{grid-template-columns:130px minmax(0,1fr) 50px}.lf-apd>div{grid-template-columns:1fr;gap:2px}.lf-box li{flex-direction:column;gap:4px}.lf-nd dl>div{grid-template-columns:1fr;gap:0}.lf-evb{grid-column:1/-1}}
-@media (max-width:640px){.lf-t{min-width:700px}.lf-t td.num small{display:none}.lf-t th[scope=row]{min-width:92px}.lf-pt{min-width:0;font-size:13px;table-layout:fixed}.lf-pt th,.lf-pt td{padding:7px 5px;white-space:normal!important;overflow-wrap:anywhere}.lf-pt tr:first-child th:first-child{width:30%}}
+@media (max-width:640px){.lf-t tr.lf-fold .lnk{position:sticky;left:0;width:auto;max-width:calc(100vw - 72px)}.lf-t{min-width:700px}.lf-t td.num small{display:none}.lf-t th[scope=row]{min-width:92px}.lf-pt{min-width:0;font-size:13px;table-layout:fixed}.lf-pt th,.lf-pt td{padding:7px 5px;white-space:normal!important;overflow-wrap:anywhere}.lf-pt tr:first-child th:first-child{width:30%}}
 @media (max-width:480px){.lf-cwc dl>div{grid-template-columns:1fr;gap:2px}.lf-pw{padding:0 12px 14px}.lf-hd .seg{width:100%}.lf-hd .seg button{flex:1}}
 @media print{body.lf-printing>*:not(#lfNoteOv){display:none!important} body.lf-printing #lfNoteOv{position:static!important;background:none!important;display:block!important} body.lf-printing #lfNoteOv .mm-sheet{box-shadow:none!important;max-width:none!important;max-height:none!important;overflow:visible!important;border:0!important} body.lf-printing #lfNoteOv .mm-sh,body.lf-printing #lfNoteOv .mm-sf{display:none!important} body.lf-printing #lfNoteOv .mm-sb{overflow:visible!important;max-height:none!important}}
 /* p3-life css end */
@@ -17542,7 +17550,7 @@ document.addEventListener('change',e=>{const i=e.target; if(i&&i.type==='date') 
 if(typeof OB_KINDS!=='undefined'){const s=OB_KINDS.find(z=>z[0]==='other'); if(s&&s[3]==='Chit fund, crypto, RSUs…') s[3]='Chit fund, crypto, RSUs and more'}
 /* p3-ui-forms js end */
 
-/* p3-life js start: Wave 3 "life". W2-A your money year by year (Goals & retirement › Year by year), W4-B if an earner
+/* p3-life js start: Wave 3 "life". W2-A your money year by year (Income & spending › Year by year), W4-B if an earner
    cannot work (Insurance › Other), B1-B keep, pause or close an old policy (Insurance › Life) and rent or own a bigger
    home (Property), B2-A things that apply to us (Family › Things that apply to us).
    Owner functions (one per figure; every screen calls them): lifeYears(o), cannotWork(), polCheck(x), homeCheck(x),
@@ -17552,11 +17560,13 @@ if(typeof OB_KINDS!=='undefined'){const s=OB_KINDS.find(z=>z[0]==='other'); if(s
    Nothing here changes a shared function: pages are added by wrapping (vNeeds, vFamily, shRoute, insOtherHead, polCard,
    polPage, shProp, mmOpen). Tax lines read the rules table (rule()) and say "as of FY 2026-27 · to check with a CA". */
 const LF_FY='as of FY 2026-27 · to check with a CA';
-let lfReal=false, lfSaved=false, lfOpenR=new Set(), lfEvForm=null, lfPolOpen=null, lfHomeFull=false, lfNoteK=null;
+let lfReal=false, lfSaved=false, lfSplit=false, lfOpenR=new Set(), lfEvForm=null, lfPolOpen=null, lfHomeFull=false, lfNoteK=null;
 const lfMo=m=>new Date(YEAR,NOW.getMonth()+m,1).toLocaleDateString('en-IN',{month:'short'});
 const lfWho=m=>m?(ckYou(m.name)?'you':esc(m.name)):'';
 const lfWhoC=m=>{const w=lfWho(m); return w.charAt(0).toUpperCase()+w.slice(1)};
 const lfPoss=m=>m?ckPoss(m.name):'';
+/* a short name for tags and headers: "You", or the first name when the full name is long */
+const lfShort=m=>{const w=lfWhoC(m); return w.length>14?w.split(' ')[0]:w};
 const lfNum=v=>{const n=parseAmt(v); return n==null?null:n};
 const lfPc=(x,d=1)=>`${(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace(/\.0$/,'').replace(/^-/,'−')}%`;
 /* yearly return of a list of yearly flows (index = years from now), by halving: null when there is no answer */
@@ -17580,7 +17590,7 @@ function lifeYears(o={}){
   const L=state.levers, i=L.inflation/100, W=workPlan(), P=simPre(), R=W.R; if(!isFinite(R)) return null;
   const ad=adults(), young=ad.slice().sort((x,y)=>y.birth-x.birth)[0], K=Math.max(1,Math.min(80,L.life-age(young))), N=K*12;
   const earn=W.earn.map(m=>({m,pay:m.income/12,s:(m.hike??L.hike)/100,stop:W.stopOf(m)}));
-  const hs=state.holdings.filter(h=>h.monthly>0).map(h=>{const m=member(h.owner); return {c:h.monthly,s:(h.stepup??(m&&m.hike!=null?m.hike:L.hike))/100,stop:payStop(h,W),pf:PAYROLL.has(h.cls)}});
+  const hs=state.holdings.filter(h=>h.monthly>0).map(h=>{const m=member(h.owner); return {c:h.monthly,s:(h.stepup??(m&&m.hike!=null?m.hike:L.hike))/100,stop:payStop(h,W),pf:PAYROLL.has(h.cls),o:h.owner}});
   const ls=state.loans.map(l=>{const b0=+l.balance||0, r=(+l.rate||0)/1200, e=+l.emi||0; return {l,b:b0,r,e,flat:b0>0&&e<=b0*r,last:null}});
   const gs=state.goals.filter(g=>g.year>=YEAR&&g.today>0).map(g=>({g,m:Math.max(1,(g.year-YEAR)*12),c:goalCost(g)}));
   const EVS=(o.events||state.lifeEvents||[]).filter(e=>e&&+e.amt>0&&+e.year>=YEAR);
@@ -17590,7 +17600,7 @@ function lifeYears(o={}){
     let pay=0, cut=0, other=0, living=0, emi=0, inv=0; const by={};
     for(let m=m0;m<=m1;m++){
       for(const e of earn) if(m<=e.stop){const v=e.pay*Math.pow(1+e.s,k); pay+=v; by[e.m.id]=(by[e.m.id]||0)+v}
-      for(const h of hs) if(m<=h.stop){const v=h.c*Math.pow(1+h.s,k); inv+=v; if(h.pf) cut+=v}
+      for(const h of hs) if(m<=h.stop){const v=h.c*Math.pow(1+h.s,k); inv+=v; if(h.pf){cut+=v; if(h.o) by[h.o]=(by[h.o]||0)+v}}
       if(m<=R){other+=P.other*up; living+=(P.exp+P.prem)*up} else if((m-R)%12===1) living+=P.need*up;
       for(const x of ls) if(x.b>0){if(x.flat){emi+=x.e; continue} const due=Math.min(x.e,x.b*(1+x.r)); emi+=due; x.b=Math.max(0,x.b*(1+x.r)-x.e); if(x.b<=0) x.last=m}
     }
@@ -17615,16 +17625,17 @@ function lifeYears(o={}){
   tag(0,'This year');
   for(const r of rows){for(const g of r.goals) tag(r.k,esc(g.n)); for(const e of r.evIn.concat(r.evOut)){const E=EVS.find(x=>x.name===e.n); if(E&&+E.year===r.y) tag(r.k,esc(e.n))} if(r.short) tag(r.k,'Short this year')}
   for(const x of ls) if(x.last&&x.last<=N) tag(Math.floor((x.last-1)/12),`Last EMI${ls.filter(z=>z.last).length>1?', '+esc(x.l.name||'a loan'):''} (${lfMo(x.last)})`);
-  for(const e of earn) if(e.stop>0&&e.stop<=N) tag(Math.floor((e.stop-1)/12),`${lfWhoC(e.m)} stop${ckYou(e.m.name)?'':'s'} work`);
+  for(const e of earn) if(e.stop>0&&e.stop<=N) tag(Math.floor((e.stop-1)/12),`${lfShort(e.m)} stop${ckYou(e.m.name)?'':'s'} work`);
   if(R<N) tag(Math.floor(R/12),'First year from savings');
-  for(const m of ad){const k=L.life-(YEAR+1-m.birth); if(k>=0&&k<K) tag(k,`${lfWhoC(m)} ${L.life}`)}
+  for(const m of ad){const k=L.life-(YEAR+1-m.birth); if(k>=0&&k<K) tag(k,`${lfShort(m)} ${L.life}`)}
   if(sim.out!==null) tag(Math.floor((sim.out-1)/12),'Money runs out');
   tag(K-1,'Last year shown');
   for(const r of rows) r.mile=r.tags.length>0;
   const W2=rows.filter(r=>r.work), wl=W2.filter(r=>!r.short&&r.left>0), mx=wl.slice().sort((a,b)=>b.left-a.left)[0];
-  const big=rows.filter(r=>r.gsum>0).sort((a,b)=>b.gsum-a.gsum).slice(0,2).sort((a,b)=>a.k-b.k), dips=rows.filter(r=>r.savings<r.prev-1&&!r.retired);
+  const big=rows.filter(r=>r.gsum>0).sort((a,b)=>b.gsum-a.gsum).slice(0,2).sort((a,b)=>a.k-b.k), dips=rows.filter(r=>r.savings<r.prev-1&&!r.retired), retDips=rows.filter(r=>r.savings<r.prev-1&&r.retired);
   const last=rows[K-1], Ry=YEAR+Math.ceil(R/12);
-  return {rows,K,N,R,Ry,young,sim,base,events:EVS,lastShort:W2.filter(r=>r.short).map(r=>r.y),first:rows[0],max:mx||null,big,dips,
+  return {rows,K,N,R,Ry,young,sim,base,events:EVS,lastShort:W2.filter(r=>r.short).map(r=>r.y),first:rows[0],max:mx||null,big,dips,retDips,working:W2.length,earners:earn.map(e=>e.m),
+    gapYears:rows.filter(r=>r.gap>0).map(r=>r.y),
     out:sim.out===null?null:{y:YEAR+Math.ceil(sim.out/12)},end:{y:last.y,sav:last.savings,real:last.savings/Math.pow(1+i,K-1)},
     leftSum:W2.reduce((s,r)=>s+Math.max(0,r.left),0),atR:sim.fin[R]||0,atR0:base.fin[R]||0};
 }
@@ -17632,14 +17643,17 @@ function lfYearsView(){
   const Y=lifeYears({saved:lfSaved}), L=state.levers;
   if(!Y) return `<div class="card lf-empty"><h2>Your money, year by year</h2><p class="sub">Add the people in your family (Family › People) with their take-home pay, and your monthly spending (Income &amp; spending). Then Roots lays out every year from now: what comes in, what goes out and what is left.</p><p style="margin:0"><button class="btn" data-tab="guide" data-sub="people">${ic('users')}Open People</button> <button class="btn" data-tab="flow" data-sub="out">${ic('receipt')}Add spending</button></p></div>`;
   const R=Y.rows, rv=(r,v)=>fmt(lfReal?v/r.up:v), ys=r=>r.y;
-  const ageTxt=r=>r.ages.map(([m,a])=>a).join(' / '), names=Y.rows[0].ages.map(([m])=>{const w=lfWhoC(m); return w.length>14?w.split(' ')[0]:w}).join(' / ');
+  const ageTxt=r=>r.ages.map(([m,a])=>a).join(' / '), names=Y.rows[0].ages.map(([m])=>lfShort(m)).join(' / ');
+  const split=lfSplit&&Y.earners.length>1;
   /* the three answers */
   const tiles=[];
-  if(Y.lastShort.length) tiles.push(['Tight years',Y.lastShort.slice(0,3).join(', ')+(Y.lastShort.length>3?' and more':''),'more goes out than comes in; the rest is short','mid']);
+  if(!Y.working){const f=R.find(r=>r.fromSav>0||r.gap>0)||R[0]; tiles.push(['Every year','Paid from savings since retiring',`${rv(f,f.fromSav+f.gap)} in ${f.y} for living costs${f.emi>0?' and EMIs':''}, rising with prices`,''])}
+  else if(Y.lastShort.length) tiles.push(['Tight years',Y.lastShort.slice(0,3).join(', ')+(Y.lastShort.length>3?' and more':''),'more goes out than comes in; the rest is short','mid']);
   else tiles.push([`Every year till ${Y.Ry}`,'More in than out',Y.max?`left over each year: ${rv(Y.first,Y.first.left)} (${Y.first.y}) rising to ${rv(Y.max,Y.max.left)} (${Y.max.y})`:'nothing left over in the working years','ok']);
-  if(Y.big.length) tiles.push(['The big years',Y.big.map(ys).join(' and '),`${listAnd(Y.big.map(r=>r.goals.map(g=>`${esc(g.n).toLowerCase()} ${rv(r,g.v)}`).join(', ')))}, paid from savings${Y.dips.length?`; savings dip ${Y.dips.length===1?'only in '+Y.dips[0].y:'in '+listAnd(Y.dips.slice(0,3).map(ys))}`:'; savings never dip'}`,'']);
-  else tiles.push(['The big years','No goals yet','add goals in Goals to see the years they are paid','']);
-  tiles.push(Y.out?['Money runs out',`In ${Y.out.y}`,`before ${lfWho(Y.young)} ${ckYou(Y.young.name)?'are':'is'} ${L.life}: look at Retirement`,'bad']:['Money lasts',`Till ${lfWho(Y.young)} ${ckYou(Y.young.name)?'are':'is'} ${L.life}`,`${fmt(Y.end.sav)} left in ${Y.end.y}, about ${fmt(Y.end.real)} in today's prices`,'ok']);
+  const dipTxt=Y.dips.length?`savings dip ${Y.dips.length===1?'only in '+Y.dips[0].y:'in '+listAnd(Y.dips.slice(0,3).map(ys))}`:!Y.retDips.length?'savings never dip':Y.working?`savings never dip while ${Y.earners.length>1?'anyone works':`${lfWho(Y.earners[0])} ${ckYou(Y.earners[0].name)?'work':'works'}`}; they fall from ${Y.retDips[0].y}, as they pay for living`:`savings fall from ${Y.retDips[0].y}, as they pay for living`;
+  if(Y.big.length) tiles.push(['The big years',Y.big.map(ys).join(' and '),`${listAnd(Y.big.map(r=>r.goals.map(g=>`${esc(g.n)} ${rv(r,g.v)}`).join(', ')))}, paid from savings; ${dipTxt}`,'']);
+  else tiles.push(['The big years','No goals yet',`add goals in Goals to see the years they are paid${Y.retDips.length||Y.dips.length?'; '+dipTxt:''}`,'']);
+  tiles.push(Y.out?['Money runs out',`In ${Y.out.y}`,`before ${lfWho(Y.young)} ${ckYou(Y.young.name)?'are':'is'} ${L.life}${Y.gapYears.length?`: ${Y.gapYears.length} year${Y.gapYears.length===1?'':'s'} not covered`:''}. Look at Retirement`,'bad']:['Money lasts',`Till ${lfWho(Y.young)} ${ckYou(Y.young.name)?'are':'is'} ${L.life}`,`${fmt(Y.end.sav)} left in ${Y.end.y}, about ${fmt(Y.end.real)} in today's prices`,'ok']);
   const tileH=tiles.map(([a,b,c,k])=>`<div class="lf-tile"><span class="lf-tl">${a}</span><b>${k?`<span class="lf-st ${k}">${ic(k==='ok'?'okc':k==='bad'?'alertc':'alert')}</span>`:''}${b}</b><span class="lf-ts">${c}</span></div>`).join('');
   /* one-off events */
   const EV=state.lifeEvents||[], evTxt=e=>`${esc(e.name)} ${e.until&&+e.until>+e.year?`${e.year}–${e.until}`:e.year} · ${e.kind==='in'?'+':''}${fmt(+e.amt)}${e.until&&+e.until>+e.year?' a year':''}${e.kind==='in'?(e.invest?', invested':', spent'):' today'}`;
@@ -17655,30 +17669,43 @@ function lfYearsView(){
   /* the table */
   const bar=r=>{const parts=[['living',r.living],['emi',r.emi],['goal',r.gsum+r.osum],['inv',r.inv],['left',Math.max(0,r.left)]].filter(x=>x[1]>0), t=parts.reduce((s,x)=>s+x[1],0)||1;
     return `<span class="lf-bar" role="img" aria-label="${parts.map(([k,v])=>`${LF_PART[k]} ${Math.round(v/t*100)}%`).join(', ')}">${parts.map(([k,v])=>`<i class="lf-${k}" style="flex:${(v/t).toFixed(4)}"></i>`).join('')}</span>`};
-  const inTxt=r=>{const a=[]; if(r.pay+r.cut+r.other>0&&r.work) a.push(`pay${r.other>0?' and other':''} ${rv(r,r.pay+r.cut+r.other)}`); for(const e of r.evIn) a.push(`${esc(e.n).toLowerCase()} ${rv(r,e.v)}`); if(r.fromSav>0) a.push(`from savings ${rv(r,r.fromSav)}`); if(r.gap>0) a.push(`<span class="lf-neg">not covered ${rv(r,r.gap)}</span>`); return a.length>1||r.fromSav>0||r.gap>0?a.map(x=>`<span>${x}</span>`).join(''):''};
-  const goTxt=r=>{const a=r.goals.map(g=>`${esc(g.n).toLowerCase()} ${rv(r,g.v)}`).concat(r.evOut.map(e=>`${esc(e.n).toLowerCase()} ${rv(r,e.v)}`)); return a.length?`${rv(r,r.gsum+r.osum)}<small>${a.map(x=>`<span>${x}</span>`).join('')}</small>`:'—'};
+  const payParts=r=>{if(!(r.work&&r.pay+r.cut+r.other>0)) return [];
+    if(!split) return [`pay${r.other>0?' and other':''} ${rv(r,r.pay+r.cut+r.other)}`];
+    const a=Y.earners.filter(m=>(r.by[m.id]||0)>0).map(m=>`${lfPoss(m)} pay ${rv(r,r.by[m.id])}`), rest=r.pay+r.cut-Y.earners.reduce((s,m)=>s+(r.by[m.id]||0),0)+r.other;
+    if(rest>1) a.push(`other ${rv(r,rest)}`); return a};
+  const inTxt=r=>{const a=payParts(r); for(const e of r.evIn) a.push(`${esc(e.n)} ${rv(r,e.v)}`); if(r.fromSav>0) a.push(`from savings ${rv(r,r.fromSav)}`); if(r.gap>0) a.push(`<span class="lf-neg">${ic('alert')}not covered ${rv(r,r.gap)}</span>`); return a.length>1||split&&a.length||r.fromSav>0||r.gap>0?a.map(x=>`<span>${x}</span>`).join(''):''};
+  const goTxt=r=>{const a=r.goals.map(g=>`${esc(g.n)} ${rv(r,g.v)}`).concat(r.evOut.map(e=>`${esc(e.n)} ${rv(r,e.v)}`)); return a.length?`${rv(r,r.gsum+r.osum)}<small>${a.map(x=>`<span>${x}</span>`).join('')}</small>`:'—'};
   const leftTxt=r=>r.retired?'—':r.short?`<span class="lf-neg">${ic('alert')}${rv(r,r.left)}</span>`:rv(r,r.left);
   const row=r=>`<tr class="${r.mile?'lf-mile':''}${r.retired?' lf-ret':''}"><th scope="row"><b>${r.y}</b><small>${ageTxt(r)}</small>${r.tags.filter(t=>t!=='This year'&&t!=='Last year shown').map(t=>`<em>${t}</em>`).join('')}</th>
     <td class="num">${rv(r,r.moneyIn)}<small>${inTxt(r)}</small></td><td class="num">${rv(r,r.living)}</td><td class="num">${r.emi>0?rv(r,r.emi):'—'}</td><td class="num">${goTxt(r)}</td>
     <td class="num">${r.inv>0?rv(r,r.inv):'—'}</td><td class="num">${leftTxt(r)}</td><td class="num"><b>${rv(r,r.savings)}</b></td><td class="lf-bc">${bar(r)}</td></tr>`;
   const body=[]; let run=[];
+  const range=vs=>{const lo=Math.min(...vs), hi=Math.max(...vs); return fmt(lo)===fmt(hi)?fmt(lo):`${fmt(lo)} to ${fmt(hi)}`};
   const flush=()=>{if(!run.length) return; const a=run[0], z=run[run.length-1], key=String(a.y), open=lfOpenR.has(key);
     if(run.length===1&&!open){body.push(row(a)); run=[]; return}
-    const ret=a.retired, vs=run.map(r=>(ret?r.fromSav:r.left)/(lfReal?r.up:1)), lo=Math.min(...vs), hi=Math.max(...vs);
-    body.push(`<tr class="lf-fold"><td colspan="9"><button class="lnk" data-act="lfRange" data-k="${key}" aria-expanded="${open}"><b>${a.y}–${z.y}</b> · ${run.length} years · ${ret?'taken from savings':'left over'} each year ${fmt(lo)===fmt(hi)?fmt(lo):`${fmt(lo)} to ${fmt(hi)}`} · savings ${rv(z,z.savings)} at the end <span class="lf-sh">${open?'Fold':'Show'}</span></button></td></tr>`);
+    const ret=a.retired, d=r=>lfReal?r.up:1, gaps=run.filter(r=>r.gap>0), took=run.map(r=>(ret?r.fromSav:r.left)/d(r)), parts=[];
+    if(!ret||took.some(v=>v>1)) parts.push(`${ret?'taken from savings':'left over'} each year ${range(took)}`);
+    if(gaps.length) parts.push(`<span class="lf-neg">${ic('alert')}not covered each year ${range(gaps.map(r=>r.gap/d(r)))}</span>`);
+    parts.push(`savings ${rv(z,z.savings)} at the end`);
+    body.push(`<tr class="lf-fold${gaps.length?' lf-gapf':''}"><td colspan="9"><button class="lnk" data-act="lfRange" data-k="${key}" aria-expanded="${open}"><b>${a.y}–${z.y}</b> · ${run.length} years · ${parts.join(' · ')} <span class="lf-sh">${open?'Fold':'Show'}</span></button></td></tr>`);
     if(open) for(const r of run) body.push(row(r)); run=[]};
-  for(const r of R){if(r.mile){flush(); body.push(row(r))} else run.push(r)} flush();
+  /* quiet years fold together only while they are alike: working, paid from savings, or not covered */
+  const kind=r=>r.gap>0?'g':r.retired?'r':'w';
+  for(const r of R){if(r.mile){flush(); body.push(row(r))} else {if(run.length&&kind(run[0])!==kind(r)) flush(); run.push(r)}} flush();
   const legend=`<div class="lf-leg">${Object.entries(LF_PART).map(([k,l])=>`<span><i class="lf-${k}"></i>${l}</span>`).join('')}<span class="hint">bar = how each year's money in is used</span></div>`;
   const seg=`<div class="seg" role="radiogroup" aria-label="Show amounts"><button role="radio" aria-checked="${!lfReal}" class="${lfReal?'':'on'}" data-act="lfReal" data-v="0">That year's rupees</button><button role="radio" aria-checked="${lfReal}" class="${lfReal?'on':''}" data-act="lfReal" data-v="1">Today's prices</button></div>`;
+  const segP=Y.earners.length>1?`<div class="seg lf-segp" role="radiogroup" aria-label="Pay in Money in"><button role="radio" aria-checked="${!split}" class="${split?'':'on'}" data-act="lfSplit" data-v="0">Pay together</button><button role="radio" aria-checked="${split}" class="${split?'on':''}" data-act="lfSplit" data-v="1">${Y.earners.map(m=>lfShort(m)).join(' / ')}</button></div>`:'';
   const tbl=`<div class="lf-scroll" tabindex="0" role="region" aria-label="Year by year table"><table class="data lf-t"><thead><tr><th scope="col">Year · ages<small>${names}</small></th><th class="num" scope="col">Money in</th><th class="num" scope="col">Living and cover</th><th class="num" scope="col">Loan EMIs</th><th class="num" scope="col">Goals, one-offs</th><th class="num" scope="col">Invested</th><th class="num" scope="col">Left over</th><th class="num" scope="col">Savings, year end</th><th scope="col">Where it goes</th></tr></thead><tbody>${body.join('')}</tbody></table></div>`;
   const hike=L.hike, infl=L.inflation;
-  const note=`<div class="lf-note">${ic('bulb')}<div><p><b>Left over has no job yet.</b> Roots takes it that this money is spent. From ${R[0].y} to ${Y.Ry} it adds up to <b>${fmt(Y.leftSum)}</b>, in each year's rupees. Giving this month's ${fmt(Math.max(0,budget().left))} a job is the first step: <a href="#" data-tab="needs" data-sub="plan">Open Your plan ›</a></p>
+  const ev1=Y.events.length?fmt(lfSaved?withScenario(null,()=>lifeYears({}).atR):Y.atR):'', ev0=fmt(Y.atR0);
+  const note=Y.working?`<div class="lf-note">${ic('bulb')}<div><p><b>Left over has no job yet.</b> Roots takes it that this money is spent. From ${R[0].y} to ${Y.Ry} it adds up to <b>${fmt(Y.leftSum)}</b>, in each year's rupees. Giving this month's ${fmt(Math.max(0,budget().left))} a job is the first step: <a href="#" data-tab="needs" data-sub="plan">Open Your plan ›</a></p>
     <label class="lf-chk"><input type="checkbox" data-act="lfSaved"${lfSaved?' checked':''}> Count it as saved, on this page only${lfSaved?`: savings when work stops would be ${fmt(Y.atR)} instead of ${fmt(Y.atR0)}`:''}</label>
     ${hike>infl?`<p class="hint">Roots' path raises pay ${hike}% a year while prices rise ${infl}%, so left-over money grows fast. If your pay rises only with prices, change the pay rise in Growth.</p>`:''}
-    ${Y.events.length?`<p class="hint">Your events change the figures on this page only, for now: Growth and Retirement do not count them yet. With them, savings when work stops are ${fmt(lfSaved?withScenario(null,()=>lifeYears({}).atR):Y.atR)} instead of ${fmt(Y.atR0)}.</p>`:''}</div></div>`;
-  const how=`<details class="lf-how"><summary>How each row is worked out</summary><p>The same path as Growth and Retirement. Money in: each earner's take-home pay plus the PF and NPS cut from salary, rising ${hike}% a year, until each one stops work; other income rising with prices. Living and cover: your monthly spending and premiums, rising ${infl}% a year; once the last salary stops, ${L.retPct}% of today's spending, rising the same, paid from savings at the start of each year (no premiums then). Loan EMIs: each loan until it is repaid. Goals: paid from savings in their year, at their own price rise. Invested: your SIPs and the PF and NPS cut, rising with pay, until the owner stops work. Left over = money in − living − EMIs − invested. Savings at the year's end: your investments, the home not counted, growing at Roots' rates and at ${L.postRet}% a year after work stops. In today's prices: ÷ ${(1+infl/100).toFixed(2)} for each year from now. Each row is 12 months, the first from ${lfMo(1)} ${yearIn(1)}.</p></details>`;
+    ${Y.events.length?`<p class="hint">Your events change the figures on this page only, for now: Growth and Retirement do not count them yet.${ev1!==ev0?` With them, savings when work stops are ${ev1} instead of ${ev0}.`:' They do not change your savings when work stops.'}</p>`:''}</div></div>`
+    :Y.events.length?`<p class="hint">Your events change the figures on this page only, for now: Growth and Retirement do not count them yet.</p>`:'';
+  const how=`<details class="lf-how"><summary>How each row is worked out</summary><p>The same path as Growth and Retirement. Money in: each earner's take-home pay plus the PF and NPS cut from salary, rising ${hike}% a year, until each one stops work; other income rising with prices. Living and cover: your monthly spending and premiums, rising ${infl}% a year; once the last salary stops, ${L.retPct}% of today's spending, rising the same, paid from savings at the start of each year (no premiums then). Loan EMIs: each loan until it is repaid. Goals: paid from savings in their year, at their own price rise. Invested: your SIPs and the PF and NPS cut, rising with pay, until the owner stops work. Left over = money in − living − EMIs − invested. Savings at the year's end: your investments, the home not counted, growing at Roots' rates and at ${L.postRet}% a year after work stops. Once savings run out, what they cannot pay shows as “not covered”. In today's prices: ÷ ${(1+infl/100).toFixed(2)} for each year from now. Each row is 12 months, the first from ${lfMo(1)} ${yearIn(1)}.</p></details>`;
   return `<div class="card lf-yy"><div class="lf-hd"><div><h2>Your money, year by year</h2><p class="sub">${R[0].y} to ${Y.end.y}, ${listAnd(Y.rows[0].ages.map(([m])=>lfWho(m)))}. Milestone years are open; quiet years fold into one line.</p></div>${seg}</div>
-    <div class="lf-tiles">${tileH}</div>${evH}${legend}${tbl}${note}${how}</div>`;
+    <div class="lf-tiles">${tileH}</div>${evH}<div class="lf-lgr">${legend}${segP}</div>${tbl}${note}${how}</div>`;
 }
 const LF_PART={living:'Living costs and cover',emi:'Loan EMIs',goal:'Goals and one-offs',inv:'Invested',left:'Left over'};
 
@@ -17706,16 +17733,19 @@ function cannotWork(){
       st:have>=aim?'ok':have>0?'warn':'crit'};
   });
 }
+function lfCwStatus(C){const all=C.every(x=>x.st==='ok'), none=C.every(x=>x.st==='crit'); return all?{k:'ok',t:'Covered',mb:'ok'}:none?{k:'crit',t:'Not covered',mb:'none'}:{k:'warn',t:'Partly covered',mb:'low'}}
 function lfCannotCard(){
   const C=cannotWork(); if(!C) return '';
-  const all=C.every(x=>x.st==='ok'), none=C.every(x=>x.st==='crit'), chip=insChip(all?'ok':none?'crit':'warn',all?'Covered':none?'Not covered':'Partly covered');
+  const S=lfCwStatus(C), chip=insChip(S.k,S.t);
   const col=x=>{const m=x.m, oth=C.filter(z=>z.m.id!==m.id).map(z=>z.m), Y=ckYou(m.name);
     const stillW=[...oth.map(o=>`${lfPoss(o)} pay`),x.still-oth.reduce((s,o)=>s+o.income/12,0)>0?'other income':''].filter(Boolean), B=budget(), outW=['spending',B.pay>0&&'EMIs',B.prem>0&&'premiums',x.sip&&(oth.length===1?`${lfPoss(oth[0])} SIPs`:'the other SIPs')].filter(Boolean);
     const gapH=x.gap>0?`<b class="lf-bad">${fmt(x.gap)} short</b>${x.gapMust>0?`<small>${fmt(x.gapMust)} short with must-pays only and SIPs paused</small>`:`<small>${fmt(-x.gapMust)} to spare with must-pays only and SIPs paused</small>`}`:`<b>${fmt(-x.gap)} to spare</b><small>more still comes in than goes out</small>`;
     const efH=x.gap>0?`${x.lasts} month${x.lasts===1?'':'s'}${x.gapMust>0?` · ${x.lastsMust} with must-pays only`:' · for good with must-pays only'}`:'Not needed for the month';
     const paidH=x.paid.length?x.paid.map(p=>`<li><span>${esc(p.n)} ${fmt(p.cover)}</span><b>${p.pays?fmt(p.pays)+', '+p.why:'₹0, '+p.why}</b></li>`).join(''):'';
     const noneH=['Term plan','Accident cover that pays for disability','Serious illness cover'].filter((t,i)=>!x.pols.some(p=>i===0?(p.type==='term'||p.type==='endow'):i===1?p.type==='accident'&&accDisOf(p):p.type==='ci')).map(t=>`<li><span>${t}</span><b class="lf-dim">none held</b></li>`).join('');
-    const close=x.short>0?(x.gap>0?`${fmt(x.short)} more disability cover: in an FD at ${lfPc(x.fd)} it pays ${fmt(x.short*x.fd/100)} a year${x.short===x.aim?`, ${Math.abs(x.closeYr-x.gapYr)<=.1*x.gapYr?'about':'against'} the ${fmt(x.gapYr)} gap`:''}`:`${fmt(x.short)} more disability cover: the monthly gap is small, but ${fmt(x.lostYr)} a year of pay stops for ${x.yrs} years, so goals and retirement slow`):`In place: ${fmt(x.have)} pays if an accident stops ${Y?'your':esc(m.name)+'\u2019s'} work for good.`;
+    const fdPays=x.short*x.fd/100, near=x.gapYr>0&&Math.abs(fdPays-x.gapYr)<=.1*x.gapYr;
+    const close=x.short>0?(x.gap>0&&fdPays<=x.gapYr*1.1?`${fmt(x.short)} more disability cover: in an FD at ${lfPc(x.fd)} it pays ${fmt(fdPays)} a year, ${near?'about':'against'} the ${fmt(x.gapYr)} gap`
+      :`${fmt(x.short)} more disability cover: ${x.gap>0?`the monthly gap is ${fmt(x.gap)}`:'more still comes in than goes out'}, but ${fmt(x.lostYr)} a year of pay stops for ${x.yrs} years, so goals and retirement slow`):`In place: ${fmt(x.have)} pays if an accident stops ${Y?'your':esc(m.name)+'\u2019s'} work for good.`;
     const step=x.short>0?`One step for ${lfWho(m)}: a personal accident policy of ${fmt(x.short)} that pays for lasting disability${x.have?'':' and a weekly amount while '+(Y?'you cannot':esc(m.name)+' cannot')+' work'}.${x.pols.some(p=>p.type==='accident'&&!accDisOf(p))?` ${Y?'Your':esc(m.name)+'\u2019s'} rider pays only on death.`:''}`:'Keep it; check at renewal that it still pays for disability.';
     return `<div class="lf-cwc"><h3>If ${lfWho(m)} cannot work</h3><dl>
       <div><dt>Pay that stops</dt><dd><b>${fmt(x.stops)}</b> a month</dd></div>
@@ -17725,7 +17755,7 @@ function lfCannotCard(){
       <div><dt>Emergency money (${fmt(x.ef)}) lasts</dt><dd>${efH}</dd></div>
       <div><dt>Paid out today</dt><dd><ul class="lf-paid">${paidH}${noneH}</ul></dd></div>
       <div><dt>Would close it</dt><dd>${close}</dd></div>
-      <div><dt>Serious illness <span class="ins-chip warn lf-rta">rule to agree</span></dt><dd>${fmt(x.ci.have)} · about ${fmt(x.ci.about)}, optional</dd></div></dl>
+      <div><dt>Serious illness <span class="lf-tag">rule to agree</span></dt><dd>${fmt(x.ci.have)} · about ${fmt(x.ci.about)}, optional</dd></div></dl>
       <p class="lf-step ${x.short>0?'':'ok'}">${ic(x.short>0?'shield':'okc')}<span>${step} ${ownNote('critical-illness-accident')}</span></p></div>`};
   return `<div class="card lf-cw"><div class="lf-hd"><div><h2>${ic('umbrella')}If an earner cannot work</h2><p class="sub">An accident or an illness stops the salary, for months or for good. Life cover pays nothing: the earner is alive. Each month, from next month.</p></div>${chip}</div>
     <div class="lf-cwg n${Math.min(C.length,3)}">${C.map(col).join('')}</div>
@@ -17735,12 +17765,13 @@ function lfCannotCard(){
 
 /* ================= B1-B: polCheck(x) — keep paying, make it paid-up, or close an old endowment or money-back policy =================
    x is a policy (type endow) or an Insurance savings plan in Investments (cls ins). Figures the family types from the
-   insurer's statement live in x.lf: from (first year), term (years of premiums), surr (close-today value), mat (maturity value),
-   pu (paid-up value at maturity). Yearly return from today (premiums at the start of each year) against an FD after the owner's tax. */
+   insurer's statement (in the policy form or in the panel; both write the same fields) live on the item: lfFrom (first year),
+   lfTerm (years of premiums), lfSurr (close-today value), lfMat (maturity value), lfPu (paid-up value at maturity). An older
+   x.lf {from,term,surr,mat,pu} is still read. Yearly return from today (premiums at the start of each year) against an FD after the owner's tax. */
 function polCheck(x){
-  if(!x) return null; const isH=!!x.cls, lf=x.lf||{}, prem=isH?(x.monthly||0)*12:(x.premium||0), L=state.levers;
+  if(!x) return null; const isH=!!x.cls, lf=lfStmt(x), prem=isH?(x.monthly||0)*12:(x.premium||0), L=state.levers;
   const from=+lf.from||(x.startDate?+String(x.startDate).slice(0,4):null)||(x.since?+String(x.since).slice(0,4):null), term=+lf.term||null;
-  const surr=lf.surr!=null&&lf.surr!==''?+lf.surr:(isH?x.value||0:null), mat=+lf.mat||null, pu=+lf.pu||null;
+  const surr=lf.surr>0?+lf.surr:(isH?x.value||0:null), mat=+lf.mat||null, pu=+lf.pu||null;
   const end=from&&term?from+term:(x.untilDate?+String(x.untilDate).slice(0,4):x.endYear||null), owner=member(isH?x.owner:x.owner);
   const need=['from','term','surr','mat'].filter(k=>k==='from'?!from:k==='term'?!term:k==='surr'?surr==null:!mat);
   const base={x,isH,prem,from,term,surr,mat,pu,end,owner,need,cover:isH?0:(x.cover||0)};
@@ -17756,12 +17787,16 @@ function polCheck(x){
   const closeEq=lfAfterTax(surr*Math.pow(1+eq,n)+eqPremV,surr+eqPremPut), puEq=(pu||0)+lfAfterTax(eqPremV,eqPremPut);
   const P=protection(), lr=owner&&P.life.find(z=>z.m.id===owner.id), lifeGap=lr&&lr.need>0?Math.max(0,lr.need-lr.have):0, em=emergency(), efShort=Math.max(0,(em.need||0)-(em.have||0));
   return {...base,ready:true,paidN,left,n,paidAmt:paidN*prem,stillPay:left*prem,fd:fd*100,fdPost:fdPost*100,slab:sl,eq:eq*100,keepIrr,puIrr,sinceIrr,
-    sincePut:term*prem,closeFd,puFd,closeEq,puEq,keepAt:mat,lifeGap,lifeNeedNew:lifeGap+(base.cover||0),earning:!!(lr&&lr.earning),efShort,monthly:prem/12,
+    sincePut:term*prem,closeFd,puFd,closeEq,puEq,keepAt:mat,puCover:base.cover&&term?base.cover*paidN/term:0,lifeGap,lifeNeedNew:lifeGap+(base.cover||0),earning:!!(lr&&lr.earning),efShort,monthly:prem/12,
     best:closeFd-mat};
 }
+/* the statement figures of a policy or plan: the form's top-level fields first, then an older x.lf */
+function lfStmt(x){const o=x&&x.lf&&typeof x.lf==='object'?x.lf:{}, g=(k,K)=>x&&x[K]!=null&&x[K]!==''&&+x[K]>0?+x[K]:o[k]!=null&&o[k]!==''?+o[k]:null;
+  return {from:g('from','lfFrom'),term:g('term','lfTerm'),surr:g('surr','lfSurr'),mat:g('mat','lfMat'),pu:g('pu','lfPu')}}
+const LF_STMT={from:'lfFrom',term:'lfTerm',surr:'lfSurr',mat:'lfMat',pu:'lfPu'};
 function lfPolPanel(x){
-  const C=polCheck(x), id=x.id, inp=(k,l,ph,v)=>`<label><span>${l}</span><input data-lfp="${k}" data-id="${esc(id)}" inputmode="${k==='from'||k==='term'?'numeric':'decimal'}" value="${v!=null&&v!==''?esc(String(v)):''}" placeholder="${ph}"></label>`, lf=x.lf||{};
-  const form=`<div class="lf-pf">${inp('from','First premium paid in (year)','e.g. 2018',lf.from||(C.from&&!lf.from?C.from:''))}${inp('term','Years of premiums in all','e.g. 20',lf.term)}${inp('surr','If you close it today (₹)','e.g. 2.6L',lf.surr!=null&&lf.surr!==''?grp(lf.surr):(C.isH&&x.value?grp(x.value):''))}${inp('mat','At maturity (₹)','e.g. 9L',lf.mat?grp(lf.mat):'')}${inp('pu','If made paid-up, at maturity (₹, optional)','e.g. 3.6L',lf.pu?grp(lf.pu):'')}</div>
+  const C=polCheck(x), id=x.id, inp=(k,l,ph,v)=>`<label><span>${l}</span><input data-lfp="${k}" data-id="${esc(id)}" inputmode="${k==='from'||k==='term'?'numeric':'decimal'}" value="${v!=null&&v!==''?esc(String(v)):''}" placeholder="${ph}"></label>`, lf=lfStmt(x);
+  const form=`<div class="lf-pf">${inp('from','First premium paid in (year)','e.g. 2018',lf.from||C.from||'')}${inp('term','Years of premiums in all','e.g. 20',lf.term)}${inp('surr','If you close it today (₹)','e.g. 2.6L',lf.surr>0?grp(lf.surr):(C.isH&&x.value?grp(x.value):''))}${inp('mat','At maturity (₹)','e.g. 9L',lf.mat?grp(lf.mat):'')}${inp('pu','If paid-up, at maturity (₹)','optional, e.g. 3.6L',lf.pu?grp(lf.pu):'')}</div>
     <p class="hint lf-src">Type these from the policy statement, or ask the insurer for the close-today and paid-up values in writing. Roots works out the yearly return; it does not choose for you.</p>`;
   if(!C.ready) return `<div class="lf-pol">${form}<p class="lf-wait">${ic('clock')}${!(C.prem>0)?'Add the yearly premium in Edit details first.':C.end&&C.end<=YEAR?'This policy has already ended.':'Fill in the figures above to see its yearly return from today and the three choices.'}</p></div>`;
   const who=C.owner?lfPoss(C.owner):'this', Y=C.owner&&ckYou(C.owner.name);
@@ -17777,7 +17812,7 @@ function lfPolPanel(x){
   const tbl=`<div class="lf-scroll"><table class="data lf-pt">${th}
     ${tr('Still to pay',`${fmt(C.stillPay)}<small>over ${C.left} year${C.left===1?'':'s'}</small>`,'₹0','₹0')}
     ${tr('You get',`${fmt(C.mat)} in ${C.end}`,`${fmt(C.pu||0)} in ${C.end}`,`${fmt(C.surr)} now`)}
-    ${tr('Life cover until '+C.end,fmt(C.cover),C.pu?fmt(C.pu):'—','None: term plan first')}
+    ${tr('Life cover until '+C.end,fmt(C.cover),C.puCover?`about ${fmt(C.puCover)}<small>cover × ${C.paidN} of ${C.term} years paid</small>`:'—','None: term plan first')}
     ${tr(`By ${C.end}, with the ${fmt(C.prem)} a year in an FD after tax<small>certain</small>`,fmt(C.mat),fmt(C.puFd),fmt(C.closeFd))}
     ${tr(`By ${C.end}, with it in index funds after tax<small>likely, at ${lfPc(C.eq)}</small>`,fmt(C.mat),fmt(C.puEq),fmt(C.closeEq))}</table></div>`;
   const verdict=C.best>0?`Even in an FD, closing it leaves about ${fmt(C.best)} more by ${C.end} than keeping it. Some families keep such a policy to the end because it makes them save; a monthly FD or SIP of ${fmt(C.monthly)} does the same job.`
@@ -17808,28 +17843,32 @@ function homeCheck(x){
   let pass=null, rt=rent; for(let k=0;k<yrs;k++){if(rt>emi){pass=year+k; break} rt*=1+rentUp/100}
   /* the money box first */
   const e=emergency(), efShort=Math.max(0,(e.need||0)-(e.have||0)), P=protection(), lifeShort=P.life.filter(z=>z.earning&&z.need>z.have), lifeAdd=loan;
-  const same=state.goals.filter(g=>g.year===year&&g.today>0).map(g=>({g,cost:goalCost(g),plan:goalPlan(g)}));
+  /* the home's own goal ("Save the cash as a goal") is its pot, not a second claim on the same year */
+  const own=state.goals.find(g=>g.lf==='home'&&g.today>0), ownPlan=own?goalPlan(own):null;
+  const same=state.goals.filter(g=>g.year===year&&g.today>0&&g!==own).map(g=>({g,cost:goalCost(g),plan:goalPlan(g)}));
   const months=Math.max(1,yTo*12), save=sipFor(cash,months), Y=(()=>{try{return ypLines()}catch(err){return null}})(), free=Y&&Y.rem!=null?Math.max(0,Y.rem):Math.max(0,b.left), mn=mixNow(), lt=mn?mn.base:0;
-  const ready=!efShort&&!lifeShort.length&&same.every(s=>s.plan&&s.plan.covered);
+  const potReady=!!own, ready=potReady&&!efShort&&!lifeShort.length&&same.every(s=>s.plan&&s.plan.covered);
   return {price,year,rent,rentUp,dp,stamp,rate,yrs,yTo,cash,loan,emi,emiNow,allEmi,pctNow:incNow?allEmi/incNow:null,pctThen:incThen?allEmi/incThen:null,interest,endY,
     flat:flat(reR),slow:flat(.03),fast:flat(.08),reR:reR*100,eq:eq*100,rent0:R0,poor,good,even,pass,firstPut:emi-rent,
-    efShort,ef:e,lifeShort,lifeAdd,same,save,free,lt,ltLeft:lt-cash,ready,potReady:false,oweThen};
+    efShort,ef:e,lifeShort,lifeAdd,same,save,free,lt,ltLeft:lt-cash,ready,potReady,own,ownPlan,oweThen};
 }
 function lfHomeCard(full){
   const x=state.lfHome||{}, H=homeCheck(x), inp=(k,l,ph,v,o='')=>`<label><span>${l}</span><input data-lfh="${k}" inputmode="decimal" value="${v!=null&&v!==''?esc(String(v)):''}" placeholder="${ph}"${o}></label>`;
-  const form=`<div class="lf-pf lf-hf">${inp('price','Price of the home (₹, in that year)','e.g. 1.2Cr',x.price?grp(x.price):'')}${inp('year','Year you would buy','e.g. '+(YEAR+4),x.year)}${inp('rent','Rent for the same home, a month (₹, that year)','e.g. 35,000',x.rent?grp(x.rent):'')}${inp('dp','Down payment (%)','20',x.dp)}${inp('stamp','Stamp duty and registration (%)','7',x.stamp,' title="5% to 8%, by state"')}${inp('rate','Loan rate (%)','8.5',x.rate)}${inp('yrs','Loan years','20',x.yrs)}${inp('rentUp','Rent rises a year (%)','5',x.rentUp)}</div>`;
+  const form=`<div class="lf-pf lf-hf">${inp('price','Price of the home (₹, in that year)','e.g. 1.2Cr',x.price?grp(x.price):'')}${inp('year','Year you would move in','e.g. '+(YEAR+4),x.year)}${inp('rent','Rent for the same home, a month (₹, that year)','e.g. 35,000',x.rent?grp(x.rent):'')}${inp('dp','Down payment (%)','20',x.dp)}${inp('stamp','Stamp duty and registration (%)','7',x.stamp,' title="5% to 8%, by state"')}${inp('rate','Loan rate (%)','8.5',x.rate)}${inp('yrs','Loan years','20',x.yrs)}${inp('rentUp','Rent rises a year (%)','5',x.rentUp)}</div>`;
   if(!H) return `<div class="card lf-home"><div class="lf-hd"><div><h2>${ic('house')}Thinking of a bigger home?</h2><p class="sub">Rent or own: type the price and the rent for the same home. Roots checks the money box first, then what each choice leaves you by the end of the loan.</p></div></div>${form}</div>`;
   const pct=v=>v==null?'—':Math.round(v*100)+'%', first=[H.efShort>0&&'emergency money',H.lifeShort.length&&'cover'].filter(Boolean);
   const close=Math.abs(H.rent0.after-H.flat)<=.1*H.flat, lead=close?'the two come out close':H.rent0.after>H.flat?'renting and investing likely leaves more':'owning likely leaves more';
-  const ans=`${H.ready?'':`<b>Not ready for ${H.year} yet:</b> ${first.length?`${listAnd(first)} come${first.length>1?'':'s'} first, and `:''}the ${fmt(H.cash)} has no pot. `}If the money were there, ${lead}. Renting and investing the difference likely leaves about <b>${fmt(H.rent0.after)}</b> by ${H.endY} after tax, against a flat likely worth <b>${fmt(H.flat)}</b>. In poor markets renting leaves ${fmt(H.poor.after)}; if property prices rise slowly, the flat is worth ${fmt(H.slow)}.`;
+  const notYet=[...first.length?[`${listAnd(first)} come${first.length>1?'':'s'} first`]:[],H.potReady?'':`the ${fmt(H.cash)} has no pot`].filter(Boolean), potW=H.potReady?(H.ownPlan&&H.ownPlan.covered?'saved as a goal, covered':'saved as a goal'):'no pot yet';
+  const ans=`${H.ready?`<b>Ready for ${H.year}:</b> the money box is full and the cash is a goal. `:notYet.length?`<b>Not ready for ${H.year} yet:</b> ${listAnd(notYet)}. `:''}If the money were there, ${lead}. Renting and investing the difference likely leaves about <b>${fmt(H.rent0.after)}</b> by ${H.endY} after tax, against a flat likely worth <b>${fmt(H.flat)}</b>. In poor markets renting leaves ${fmt(H.poor.after)}; if property prices rise slowly, the flat is worth ${fmt(H.slow)}.`;
   if(!full) return `<div class="card lf-home"><div class="lf-hd"><div><h2>${ic('house')}Thinking of a bigger home?</h2><p class="sub">Rent or own, ${H.year} · flat ${fmt(H.price)} · rent instead ${fmt(H.rent)} a month · <button class="lnk" data-act="lfHomeFull">change</button></p></div></div>
-    <div class="lf-pk"><div><span>Cash in ${H.year}</span><b>${fmt(H.cash)}</b><small>no pot yet</small></div><div><span>All EMIs</span><b>${pct(H.pctNow)}</b><small>of today's take-home</small></div><div><span>By ${H.endY}, likely</span><b>${fmt(H.flat)} · ${fmt(H.rent0.after)}</b><small>own · rent and invest</small></div></div>
-    <p class="lf-ans">${ans}</p><p class="lf-act"><button class="btn primary" data-act="lfHomeFull">Open the full check</button> <button class="btn" data-act="lfHomeGoal">${ic('flag')}Save as a goal</button></p></div>`;
+    <div class="lf-pk"><div><span>Cash in ${H.year}</span><b>${fmt(H.cash)}</b><small>${potW}</small></div><div><span>All EMIs</span><b>${pct(H.pctNow)}</b><small>of today's take-home</small></div><div><span>By ${H.endY}, likely</span><b>${fmt(H.flat)} · ${fmt(H.rent0.after)}</b><small>own · rent and invest</small></div></div>
+    <p class="lf-ans">${ans}</p><p class="lf-act"><button class="btn primary" data-act="lfHomeFull">Open the full check</button> ${H.own?`<span class="ins-chip ok">${ic('okc')}In Goals</span>`:`<button class="btn" data-act="lfHomeGoal">${ic('flag')}Save as a goal</button>`}</p></div>`;
   const box=[];
   if(H.efShort>0) box.push(['warn','Too low',`Emergency money: ${fmt(H.ef.have)} of ${fmt(H.ef.need)}.`]);
   if(H.lifeShort.length) box.push(['crit','Missing',`Life cover: ${listAnd(H.lifeShort.map(z=>`${lfWho(z.m)} ${fmt(z.need-z.have)} more`))}. A new ${fmt(H.loan)} loan raises the aims by ${fmt(H.lifeAdd)} in all.`]);
   for(const s of H.same) box.push([s.plan&&s.plan.covered?'ok':'warn','Same year',`${esc(s.g.name||'A goal')}, ${H.year}: ${fmt(s.cost)}${s.plan&&!s.plan.covered?`, ${fmt(s.plan.sip)} a month`:''}.`]);
-  box.push(['warn','No pot',`${fmt(H.cash)} in cash in ${H.year}: nothing set aside. Saving it takes ${fmt(H.save)} a month; ${H.free>0?`${fmt(H.free)} a month is still free after Your plan`:'nothing is free after Your plan'}.${H.lt>0?` Taking it from your long-term money (${fmt(H.lt)}) would leave ${fmt(Math.max(0,H.ltLeft))}.`:''}`]);
+  if(H.own){const gp=H.ownPlan||{}; box.push([gp.covered?'ok':'warn',gp.covered?'Pot ready':'Pot started',`${esc(H.own.name||'Cash for a bigger home')}, ${H.own.year}: ${fmt(goalCost(H.own))} in Goals${gp.covered?', covered by money set aside':gp.sip?`, ${fmt(gp.sip)} a month in Your plan`:''}.${Math.abs(goalCost(H.own)-H.cash)>.05*H.cash?` The check now needs ${fmt(H.cash)}: change the goal in Goals.`:''}`])}
+  else box.push(['warn','No pot',`${fmt(H.cash)} in cash in ${H.year}: nothing set aside. Saving it takes ${fmt(H.save)} a month; ${H.free>0?`${fmt(H.free)} a month is still free after Your plan`:'nothing is free after Your plan'}.${H.lt>0?` Taking it from your long-term money (${fmt(H.lt)}) would leave ${fmt(Math.max(0,H.ltLeft))}.`:''}`]);
   const kv=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
   return `<div class="card lf-home full"><div class="lf-hd"><div><h2>${ic('house')}Rent or own a bigger home?</h2><p class="sub">Down payment and its pot, EMIs against take-home, and what each leaves you by ${H.endY}.</p></div><button class="btn sm" data-act="lfHomeShut">${ic('x')}Close the check</button></div>
     ${form}<h3>First, the money box</h3><p class="sub">A home is paid for after these, not before.</p><ul class="lf-box">${box.map(([k,t,d])=>`<li>${insChip(k,t)}<span>${d}</span></li>`).join('')}</ul>
@@ -17843,7 +17882,7 @@ function lfHomeCard(full){
     <p class="lf-ans">Renting comes out ahead only if index funds grow more than ${lfPc(H.even*100)} a year while the flat grows ${lfPc(H.reR,0)}. Roots' setting for index funds is ${lfPc(H.eq,0)}.</p>
     <p class="hint">Tax: ${LF_FY}. New regime: no tax relief on a home you live in. Old regime: interest on homes you live in can lower tax, up to ${fmt(+rule('ded.homeInt')||0)} a year for each person who pays, shared with today's home loan.</p>
     <p class="hint">Left out: repairs and property tax (owners pay them), brokerage and moving (renters pay them every few years). Your present home stays yours either way, so it is left out. Both choices are reasonable: owning gives a home no one can ask you to leave; renting keeps money free. Roots works out the figures; it does not choose for you. ${ownNote('real-estate')}</p>
-    <p class="lf-act"><button class="btn primary" data-act="lfHomeGoal">${ic('flag')}Save the cash as a goal</button></p></div>`;
+    <p class="lf-act">${H.own?`<span class="ins-chip ok">${ic('okc')}In Goals</span><button class="btn" data-tab="needs" data-sub="goals">${ic('flag')}Open Goals</button>`:`<button class="btn primary" data-act="lfHomeGoal">${ic('flag')}Save the cash as a goal</button>`}</p></div>`;
 }
 
 /* ================= B2-A: careFund(o) and appliesTo() — things that apply to us =================
@@ -17853,18 +17892,21 @@ function lfHomeCard(full){
 function careFund(o){
   const L=state.levers, i=L.inflation/100, r=(o.rate??L.postRet)/100, k=Math.max(0,o.start-YEAR), n=Math.max(1,Math.round(o.years)), g=(1+i)/(1+r);
   const yearly=o.mo*12*Math.pow(1+i,k), corpus=yearly*(Math.abs(1-g)<1e-9?n:(1-Math.pow(g,n))/(1-g));
-  return {mo:o.mo,start:o.start,years:n,moThen:o.mo*Math.pow(1+i,k),corpus,today:corpus/Math.pow(1+i,k),monthly:sipFor(corpus,Math.max(1,k*12)),rate:r*100};
+  return {mo:o.mo,start:o.start,years:n,moThen:o.mo*Math.pow(1+i,k),corpus,today:corpus/Math.pow(1+i,k),monthly:sipFor(corpus,Math.max(1,k*12)),flat:soon(Math.max(1,k*12)),rate:r*100};
 }
 function appliesTo(){
   if(!state||!state.members.length) return null;
   const A=state.applies||{}, W=state.members.filter(working), ad=adults(), kids=state.members.filter(m=>m.rel==='child'), pars=state.members.filter(m=>m.rel==='parent'&&isDep(m));
   const ef=emergency(), P=protection(), n=needs(), Wp=workPlan(), C=cannotWork()||[];
-  /* one income: what changes if only the higher earner earned (or what Roots already counts when only one does) */
-  const autoOne=W.length===1&&state.members.length>1, one={k:'one',auto:autoOne,on:A.one==='on'||(A.one!=='off'&&autoOne)};
-  if(W.length>=2){const lo=W.slice().sort((a,b)=>a.income-b.income)[0], hi=W.find(m=>m.id!==lo.id), c=C.find(z=>z.m.id===lo.id);
-    const S=withScenario(s=>{const m=s.members.find(z=>z.id===lo.id); m.income=0},()=>{const e=emergency(), p=protection(), r=p.life.find(z=>z.m.id===hi.id); return {need:e.need,months:e.months,life:r?r.need:0}});
-    const r0=P.life.find(z=>z.m.id===hi.id); Object.assign(one,{lo,hi,efFrom:ef.need,efTo:S.need,mFrom:ef.months,mTo:S.months,lifeFrom:r0?r0.need:0,lifeTo:S.life,month:c?c.gap:0})}
-  else if(W.length===1) Object.assign(one,{hi:W[0],mFrom:ef.months,why:(ef.why||[]).find(w=>/Only one person earns/.test(w[0]))});
+  /* one income: what changes if only the top earner earned (or what Roots already counts when only one does). Figures "if it
+     were on" come from Roots' own rules on a copy where the others' pay is 0; with the line on, lfRules() applies the same rules. */
+  const autoOne=W.length===1&&state.members.length>1, one={k:'one',auto:autoOne,on:A.one==='on'||(A.one!=='off'&&autoOne),off:A.one==='off',n:W.length,W};
+  const B0=lfBase(()=>({ef:emergency(),P:protection()}));
+  if(W.length>=2){const hi=W.slice().sort((a,b)=>b.income-a.income)[0], rest=W.filter(m=>m.id!==hi.id), b=budget();
+    const S=withScenario(s=>{for(const m of s.members) if(m.id!==hi.id&&rest.some(r=>r.id===m.id)) m.income=0},()=>lfBase(()=>{const e=emergency(), p=protection(), r=p.life.find(z=>z.m.id===hi.id); return {need:e.need,months:e.months,life:r?r.need:0}}));
+    const r0=B0.P.life.find(z=>z.m.id===hi.id), c=W.length===2?C.find(z=>z.m.id===rest[0].id):null;
+    Object.assign(one,{hi,rest,efFrom:B0.ef.need,mFrom:B0.ef.months,efTo:S.need,mTo:S.months,lifeFrom:r0?r0.need:0,lifeTo:S.life,month:c?c.gap:b.exp+b.pay+b.prem-(hi.income/12+otherIncome())})}
+  else if(W.length===1) Object.assign(one,{hi:W[0],mFrom:B0.ef.months,mNow:ef.months,why:(B0.ef.why||[]).find(w=>/Only one person earns/.test(w[0]))});
   /* a break from work: what a break costs from savings, and what it does to retirement */
   const bk=A.brk||{}, bWho=W.find(m=>m.id===bk.who)||W.slice().sort((a,b)=>a.income-b.income)[0], bMo=Math.max(1,Math.min(120,+bk.months||24));
   let brk={k:'brk',on:!!bk.on,who:bWho,months:bMo};
@@ -17877,19 +17919,27 @@ function appliesTo(){
     return {k:'sn',m,on:!!s.on,mo,until,start,f,guard:gd,aimTo:f&&n?n.corpus+f.corpus:null,aim:n?n.corpus:null,proj:n?n.proj:null,bad:mc,goal:state.goals.find(g=>g.lf==='sn:'+m.id)}});
   /* caring for a parent: on by itself when a parent depends on you */
   const care=pars.map(m=>{const s=(A.care||{})[m.id]||{}, on=s.on!==false, mo=+s.mo||0, at=+s.at||75, yrs=+s.yrs||15, start=Math.max(YEAR+1,m.birth+at);
-    const f=mo?careFund({mo,start,years:yrs,rate:state.levers.returns.fd}):null, cover=P.healthPar>0, md=(P.med&&P.med.par)||0;
-    return {k:'care',m,on,mo,at,yrs,start,f,cover,md,ded:rule('ded.126'),goal:state.goals.find(g=>g.lf==='care:'+m.id)}});
+    const f=mo?careFund({mo,start,years:yrs,rate:state.levers.returns.fd}):null, md=(P.med&&P.med.par)||0;
+    /* a policy of the parent's own: in the parent's name, or one that covers only parents (a family floater does not count) */
+    const pid=new Set(pars.map(x=>x.id)), own=state.policies.filter(p=>p.type==='health'&&!p.employer&&(p.owner===m.id||Array.isArray(p.covered)&&p.covered.includes(m.id)&&p.covered.every(id=>pid.has(id)))).reduce((t,p)=>t+(+p.cover||0),0);
+    return {k:'care',m,on,mo,at,yrs,start,f,cover:own>0,have:own,md,shared:pars.length>1,ded:rule('ded.126'),goal:state.goals.find(g=>g.lf==='care:'+m.id)}});
   const Y=(()=>{try{return ypLines()}catch(e){return null}})();
   return {one,brk,sn,care,huf:(state.hufs||[]).length,free:Y&&Y.rem!=null?Math.max(0,Y.rem):null,efMonths:ef.months};
 }
 function lfApplyView(){
-  const A=appliesTo(); if(!A) return emptyCard('No one added yet','Add your family in People first. Then Roots shows the things that change its rules for you: one income, a break from work, a child who will need care for life, a parent who depends on you.');
+  const A=appliesTo(); if(!A) return `<div class="card lf-empty lf-apc"><h2>Things that apply to us</h2><p class="sub">Add your family in People first. Then Roots shows the things that change its rules for you: one income, a break from work, a child who will need care for life, a parent who depends on you.</p><p style="margin:0"><button class="btn primary" data-tab="guide" data-sub="people">${ic('users')}Open People</button></p></div>`;
   const sw=(k,on,label)=>`<button class="lf-sw" role="switch" aria-checked="${on}" data-act="lfAp" data-k="${k}"><i aria-hidden="true"></i><span>${label}</span></button>`;
   const line=(id,title,on,head,inner,cls='')=>`<section class="lf-ap${on?' on':''} ${cls}" id="lf-ap-${id}"><div class="lf-aph"><h3>${title}</h3>${head}</div>${inner}</section>`;
   const O=A.one, out=[];
   /* 1 one income */
-  out.push(line('one','One income',O.on,sw('one',O.on,O.on?'On':'Off'),O.on?(O.hi?`<p>On: ${O.auto?`only ${lfWho(O.hi)} ${ckYou(O.hi.name)?'have':'has'} take-home pay (Roots saw this in People).`:'you switched this on.'} Roots already keeps ${O.mFrom} months of emergency money${O.why?', 3 of them because one person earns':''}, and sizes ${lfPoss(O.hi)} life cover on the whole family's spending.${O.auto?'':' Roots changes its own rules only when People shows one earner.'}</p>`:'<p>On.</p>')
-    :O.lo?`<p>Off: you both earn. Roots switches this on by itself if only one of you has take-home pay. If it were on: emergency money ${fmt(O.efFrom)} → <b>${fmt(O.efTo)}</b> (${O.mTo} months), ${lfPoss(O.hi)} life cover aim ${fmt(O.lifeFrom)} → <b>${fmt(O.lifeTo)}</b>, and the month would be <b>${O.month>0?fmt(O.month)+' short':fmt(-O.month)+' to spare'}</b>.</p>`:'<p>Off. Add each earner\u2019s take-home pay in People to see what it would change.</p>'));
+  const earnTxt=O.n===2?`${listAnd(O.W.map(lfWho))} both earn`:`${O.n} of you earn`;
+  let oneH;
+  if(!O.n) oneH=`<p>${O.on?'On, but':'Off.'} No one has take-home pay in People now, so this line does not change anything${O.on?'':' for you'}. Roots already keeps money for living from your savings: see Retirement.</p>`;
+  else if(O.n===1) oneH=O.on?`<p>On: only ${lfWho(O.hi)} ${ckYou(O.hi.name)?'have':'has'} take-home pay (Roots saw this in People). Roots keeps ${O.mNow} months of emergency money${O.why?', 3 of them because one person earns':''}, and sizes ${lfPoss(O.hi)} life cover on the whole family's spending.</p>`
+    :`<p>Off: you switched it off${O.off?' (for example, the others have a pension or income of their own)':''}. Roots no longer adds the 3 months of emergency money for one earner: it keeps ${O.mNow} months.</p>`;
+  else if(O.on) oneH=`<p>On: you said the family should plan as if only ${lfWho(O.hi)} earned. Roots now keeps <b>${O.mTo} months</b> of emergency money (${fmt(O.efTo)}, was ${O.mFrom} months) and sizes ${lfPoss(O.hi)} life cover on the whole family's spending: aim <b>${fmt(O.lifeTo)}</b> (was ${fmt(O.lifeFrom)}). The others' pay still counts everywhere else.</p>`;
+  else oneH=`<p>Off: ${earnTxt}. Roots switches this on by itself when only one person has take-home pay; switch it on if one pay may stop for long. If it were on: emergency money ${fmt(O.efFrom)} → <b>${fmt(O.efTo)}</b> (${O.mTo} months), ${lfPoss(O.hi)} life cover aim ${fmt(O.lifeFrom)} → <b>${fmt(O.lifeTo)}</b>, and with only ${lfPoss(O.hi)} pay the month would be <b>${O.month>0?fmt(O.month)+' short':fmt(-O.month)+' to spare'}</b>.</p>`;
+  out.push(line('one','One income',O.on,O.n?sw('one',O.on,O.on?'On':'Off'):'',oneH));
   /* 2 a break from work */
   const B=A.brk; out.push(line('brk','A break from work',B.on,sw('brk',B.on,B.on?'On':'Off'),B.who?`<p>${B.on?'On.':'Off.'} A planned break for one of you (a child, study, caring): Roots shows what it costs and what it does to retirement. ${B.cost!=null?`${lfPoss(B.who).replace(/^./,c=>c.toUpperCase())} ${B.months/12===Math.round(B.months/12)?B.months/12+(B.months===12?' year':' years'):B.months+' months'}: <b>${fmt(B.cost)}</b> from savings; retirement likely ${fmt(B.proj0)} → <b>${fmt(B.proj)}</b> (aim ${fmt(B.aim)}).`:''}</p>
     ${B.on?`<div class="lf-pf lf-apf"><label><span>Who</span><select data-lfa="brk.who">${state.members.filter(working).map(m=>`<option value="${m.id}"${B.who.id===m.id?' selected':''}>${esc(m.name)}</option>`).join('')}</select></label><label><span>How many months</span><input data-lfa="brk.months" inputmode="numeric" value="${B.months}"></label></div>`:''}
@@ -17899,27 +17949,27 @@ function lfApplyView(){
     out.push(line('sn-'+s.m.id,`${esc(s.m.name)} will need care for life`,s.on,sw('sn:'+s.m.id,s.on,s.on?'On':'Off'),s.on?`<p>On. Money for ${nm} must last ${nm}'s whole life, beyond yours, and be held so it is used only for ${nm}.</p>
       <div class="lf-pf lf-apf"><label><span>Care a month, today's prices (₹)</span><input data-lfa="sn.${s.m.id}.mo" inputmode="decimal" value="${s.mo?grp(s.mo):''}" placeholder="you type it"></label><label><span>Until ${nm} is</span><input data-lfa="sn.${s.m.id}.until" inputmode="numeric" value="${s.until}"></label></div>
       ${f?`<dl class="lf-apd"><div><dt>New goal</dt><dd>Care fund for ${nm}: <b>${fmt(f.corpus)}</b> by ${f.start} (${fmt(f.today)} in today's prices), to pay ${fmt(s.mo)} a month in today's prices (${fmt(f.moThen)} in ${f.start}) until ${nm} is ${s.until}, from money earning ${lfPc(f.rate,0)}. ${s.goal?`<span class="ins-chip ok">${ic('okc')}In Goals</span>`:`<button class="btn sm" data-act="lfGoal" data-k="sn" data-id="${s.m.id}">${ic('flag')}Add it to Goals</button>`}</dd></div>
-        <div><dt>Your plan</dt><dd>As its own pot: <b>${fmt(f.monthly)} a month</b> now, rising with pay. Or from your retirement money: aim ${fmt(s.aim)} → <b>${fmt(s.aimTo)}</b> against likely ${fmt(s.proj)}${s.bad!=null?`; in bad markets ${fmt(s.bad)}${s.bad<s.aimTo?', short':s.bad<s.aimTo*1.1?', only just':''}`:''}.</dd></div>
-        <div><dt>Life cover</dt><dd>Keep it until the care fund is built, not only until you stop work.</dd></div>
-        <div><dt>Who holds it</dt><dd>A private trust for ${nm}, set up by a lawyer. A guardian named in both wills (today: ${s.guard?esc(s.guard):'not decided'}), and a legal guardian once ${nm} turns 18.</dd></div>
+        <div><dt>Your plan</dt><dd>As its own pot: <b>${fmt(f.monthly)} a month</b> now, ${f.flat?'the same each month, in an FD, RD or debt fund':'rising with pay'}. Or from your retirement money: aim ${fmt(s.aim)} → <b>${fmt(s.aimTo)}</b> against likely ${fmt(s.proj)}${s.bad!=null?`; in bad markets ${fmt(s.bad)}${s.bad<s.aimTo?', short':s.bad<s.aimTo*1.1?', only just':''}`:''}.</dd></div>
+        <div><dt>Life cover</dt><dd>Keep it until the care fund is built, not only until you stop work. Insurance › Life does not count this yet: check the year your term plan ends.</dd></div>
+        <div><dt>Who holds it</dt><dd>A private trust for ${nm}, set up by a lawyer. A guardian named in both wills (today: ${s.guard?esc(s.guard):'not decided'}), and a legal guardian once ${nm} turns 18. With this line on, Wills &amp; nominees asks for ${lfPoss(s.m)} guardian at any age.</dd></div>
         <div><dt>Tax</dt><dd>A deduction for a dependant with a disability, old regime only (section 127, earlier 80DD); the amount is not in Roots' rules table yet. Tax ${LF_FY}.</dd></div></dl>`:`<p class="hint">Type the monthly cost of ${nm}'s care in today's prices. Care costs vary too much for Roots to guess.</p>`}
       <p class="lf-act"><button class="btn sm" data-act="lfNote" data-k="sn-law:${s.m.id}">${ic('file')}Note for a lawyer</button><button class="btn sm" data-act="lfNote" data-k="sn-ca:${s.m.id}">${ic('file')}Note for a CA</button><span class="hint">a trust, a guardian, the deduction</span></p>`
       :`<p>Off. If ${nm} will need care for life, switch this on: Roots works out a care fund that lasts beyond you, and makes notes for a lawyer and a CA. This stays on this Mac.</p>`))}
   /* 4 caring for a parent */
   for(const c of A.care){const nm=lfWho(c.m), f=c.f, ag=YEAR-c.m.birth;
     out.push(line('care-'+c.m.id,`Caring for ${esc(c.m.name)}`,c.on,sw('care:'+c.m.id,c.on,c.on?'On':'Off'),c.on?`<p>On: ${nm}, ${ag}, depends on you (Roots saw this in People).</p>
-      <dl class="lf-apd"><div><dt>Already counted</dt><dd>1 more month of emergency money. Medical cover of ${ckYou(c.m.name)?'your':'her or his'} own${c.md?`, ${fmt(c.md)}`:''}: ${c.cover?'in place':'missing today, in Your plan\u2019s “Protect first”'}.</dd></div></dl>
+      <dl class="lf-apd"><div><dt>Already counted</dt><dd>1 more month of emergency money. Medical cover of ${nm}'s own: ${c.cover?`${fmt(c.have)}, in place`:'none today, in Your plan\u2019s “Protect first”'}${c.md?` (the aim for ${c.shared?'the parents':nm} is ${fmt(c.md)})`:''}.</dd></div></dl>
       <div class="lf-pf lf-apf"><label><span>Care a month, today's prices (₹)</span><input data-lfa="care.${c.m.id}.mo" inputmode="decimal" value="${c.mo?grp(c.mo):''}" placeholder="you type it"></label><label><span>From age</span><input data-lfa="care.${c.m.id}.at" inputmode="numeric" value="${c.at}"></label><label><span>For how many years</span><input data-lfa="care.${c.m.id}.yrs" inputmode="numeric" value="${c.yrs}"></label></div>
       ${f?`<dl class="lf-apd"><div><dt>New goal</dt><dd>Care for ${nm} from ${f.start} (age ${c.at}): ${fmt(c.mo)} a month in today's prices for ${c.yrs} years needs <b>${fmt(f.corpus)}</b> in ${f.start}, kept in safe places earning ${lfPc(f.rate)}. ${c.goal?`<span class="ins-chip ok">${ic('okc')}In Goals</span>`:`<button class="btn sm" data-act="lfGoal" data-k="care" data-id="${c.m.id}">${ic('flag')}Add it to Goals</button>`}</dd></div>
-        <div><dt>Your plan</dt><dd><b>${fmt(f.monthly)} a month</b>, rising with pay.${A.free!=null?` ${A.free>0?`${fmt(A.free)} is still free after Your plan`:'Nothing is free after Your plan'}${A.free<f.monthly?`, so ${fmt(f.monthly-Math.max(0,A.free))} short`:''}.`:''}</dd></div></dl>`:`<p class="hint">Type what ${nm}'s care would cost a month, in today's prices: an attendant, a care home, medicines.</p>`}
-      <dl class="lf-apd"><div><dt>${ckYou(c.m.name)?'Your':'Her or his'} cover</dt><dd>A senior's health premium may rise at most 10% a year (the insurance regulator, Jan 2025). A premium you pay for a parent: up to ${fmt((c.ded&&c.ded.parents60)||0)} off your income in the old regime if the parent is 60 or more (section 126, earlier 80D). Tax ${LF_FY}.</dd></div></dl>
-      <p class="lf-act"><button class="btn sm" data-act="lfNote" data-k="care-ca:${c.m.id}">${ic('file')}Note for a CA</button><span class="hint">the premium, whose name the policy is in, ${ckYou(c.m.name)?'your':'her or his'} own savings</span></p>`
-      :`<p>Off: you said ${nm} does not need this (for example, a pension of ${ckYou(c.m.name)?'your':'her or his'} own). Roots still counts ${nm} in People.</p>`))}
+        <div><dt>Your plan</dt><dd><b>${fmt(f.monthly)} a month</b>, ${f.flat?'the same each month, in an FD, RD or debt fund':'rising with pay'}.${A.free!=null?` ${A.free>0?`${fmt(A.free)} is still free after Your plan`:'Nothing is free after Your plan'}${A.free<f.monthly?`, so ${fmt(f.monthly-Math.max(0,A.free))} short`:''}.`:''}</dd></div></dl>`:`<p class="hint">Type what ${nm}'s care would cost a month, in today's prices: an attendant, a care home, medicines.</p>`}
+      <dl class="lf-apd"><div><dt>${nm}'s cover</dt><dd>A senior's health premium may rise at most 10% a year (the insurance regulator, Jan 2025). A premium you pay for a parent: up to ${fmt((c.ded&&c.ded.parents60)||0)} off your income in the old regime if the parent is 60 or more (section 126, earlier 80D). Tax ${LF_FY}.</dd></div></dl>
+      <p class="lf-act"><button class="btn sm" data-act="lfNote" data-k="care-ca:${c.m.id}">${ic('file')}Note for a CA</button><span class="hint">the premium, whose name the policy is in, ${nm}'s own savings</span></p>`
+      :`<p>Off: you said ${nm} does not need this (for example, a pension of ${nm}'s own). Roots no longer adds a month of emergency money for ${nm}, and still counts ${nm} in People.</p>`))}
   /* 5–6 notes only */
-  out.push(line('huf','An HUF (Hindu Undivided Family)',false,'<span class="ins-chip warn lf-nr">Note only</span>',`<p>Roots does not plan for an HUF: its rules were not researched yet. An HUF is taxed as a separate person.${A.huf?` Your ${A.huf} HUF${A.huf>1?'s are':' is'} shown in People with what ${A.huf>1?'they hold':'it holds'}.`:''} Roots can make a note for a CA.</p><p class="lf-act"><button class="btn sm" data-act="lfNote" data-k="huf">${ic('file')}Note for a CA</button></p>`,'note'));
-  out.push(line('nri','One of us lives abroad, or is coming back',false,'<span class="ins-chip warn lf-nr">Note only</span>','<p>Roots does not plan for this: the rules (where you count as living for tax, NRE and NRO accounts, tax on a property sale) were not researched yet. Roots can make a note for a CA.</p><p class="lf-act"><button class="btn sm" data-act="lfNote" data-k="nri">'+ic('file')+'Note for a CA</button></p>','note'));
+  out.push(line('huf','An HUF (Hindu Undivided Family)',false,'<span class="lf-tag">Note only</span>',`<p>Roots does not plan for an HUF: its rules were not researched yet. An HUF is taxed as a separate person.${A.huf?` Your ${A.huf} HUF${A.huf>1?'s are':' is'} shown in People with what ${A.huf>1?'they hold':'it holds'}.`:''} Roots can make a note for a CA.</p><p class="lf-act"><button class="btn sm" data-act="lfNote" data-k="huf">${ic('file')}Note for a CA</button></p>`,'note'));
+  out.push(line('nri','One of us lives abroad, or is coming back',false,'<span class="lf-tag">Note only</span>','<p>Roots does not plan for this: the rules (where you count as living for tax, NRE and NRO accounts, tax on a property sale) were not researched yet. Roots can make a note for a CA.</p><p class="lf-act"><button class="btn sm" data-act="lfNote" data-k="nri">'+ic('file')+'Note for a CA</button></p>','note'));
   return `<div class="card lf-apc"><h2>Things that apply to us</h2><p class="sub">Each one changes the rules Roots uses for your plan. Switch on what applies; nothing here leaves this Mac.</p>${out.join('')}
-    <p class="hint lf-apn">Roots changes its own figures when a line is on; it never decides a legal or tax question. The notes are for a CA or a lawyer to read with you. To choose named funds for a care fund, see someone registered with SEBI to give investment advice (a SEBI-registered investment adviser); Roots names kinds only.</p></div>`;
+    <p class="hint lf-apn">A line that is on changes Roots' own rules where it says so: emergency months, the life cover aim, a goal in Goals, the guardian check in Wills &amp; nominees. Roots never decides a legal or tax question. The notes are for a CA or a lawyer to read with you. To choose named funds for a care fund, see someone registered with SEBI to give investment advice (a SEBI-registered investment adviser); Roots names kinds only.</p></div>`;
 }
 /* one short note for a CA or a lawyer (B2): only the figures the note needs, never account numbers */
 function lfNoteHTML(key){
@@ -17935,7 +17985,7 @@ function lfNoteHTML(key){
       :['How much can we deduct each year, and what papers do we need?','Which regime is better for us with this deduction?','How is money held in a trust for our child taxed?']}
   else if(k==='care-ca'){const c=A.care.find(x=>x.m.id===id); if(!c) return ''; const nm=esc(c.m.name);
     t=`For our CA: ${nm}'s cover and care`; want=[`Pay ${nm}'s health premium in the right name and claim what we can.`,`Plan ${nm}'s care from ${c.start}.`];
-    know=[['Medical cover of her or his own',c.cover?'in place':'none today'],['Care cost',c.mo?`${fmt(c.mo)} a month in today's prices from age ${c.at}, ${c.yrs} years`:'not typed yet'],['Care fund aim',c.f?`${fmt(c.f.corpus)} in ${c.f.start}`:'not worked out yet']];
+    know=[[`Medical cover of ${nm}'s own`,c.cover?fmt(c.have):'none today'],['Care cost',c.mo?`${fmt(c.mo)} a month in today's prices from age ${c.at}, ${c.yrs} years`:'not typed yet'],['Care fund aim',c.f?`${fmt(c.f.corpus)} in ${c.f.start}`:'not worked out yet']];
     ask=['Whose name should the policy be in, and who pays the premium?',`Up to how much of the premium is deductible for us (section 126, earlier 80D)?`,`How are ${nm}'s own savings and their interest taxed?`]}
   else if(k==='huf'){t='For our CA: our HUF'; want=['Understand how our HUF is taxed and how it fits our plan.']; know=[['HUFs noted in Roots',String(A.huf||0)]]; ask=['How is income in the HUF taxed?','What should we keep in the HUF, and what outside it?','What happens to the HUF if the karta (its head) dies?']}
   else if(k==='nri'){t='For our CA: one of us lives abroad, or is coming back'; want=['Know where we count as living for tax, and what that changes.']; know=[['Family',who]]; ask=['Where do we count as living for tax this year?','Which accounts should become NRE or NRO accounts, or go back to normal accounts?','How would a property sale be taxed?']}
@@ -17955,12 +18005,32 @@ function lfNoteOpen(key){
 function lfNoteClose(){const d=document.getElementById('lfNoteOv'); if(d) d.remove(); lfNoteK=null}
 
 /* ---- pages and wrappers ---- */
-{const i=SH_SUBS.plan.findIndex(x=>x[0]==='proj'); if(!SH_SUBS.plan.some(x=>x[1]==='years')) SH_SUBS.plan.splice(i<0?SH_SUBS.plan.length:i+1,0,['needs','years','Year by year','calendar','Money in and out, every year']);}
+/* B2: a line that is on changes Roots' own rules (lfBase runs code without them, for the "was" figures).
+   One income on (2+ earners): 3 more months of emergency money, no "two steady salaries" cut, and the top earner's life cover aim
+   on the whole family's spending. One income off (one earner): no 3 months for one earner. Every parent's care off: no extra
+   month for parents. A child who will need care for life: the guardian check in Wills & nominees at any age. */
+let lfNoAp=false;
+function lfBase(fn){const w=lfNoAp; lfNoAp=true; try{return fn()}finally{lfNoAp=w}}
+{const e0=efPlan; efPlan=function(){const r=e0.apply(this,arguments); if(lfNoAp||!state||!r) return r; try{
+  const A=state.applies; if(!A||typeof A!=='object') return r; const W=state.members.filter(working), why=(r.why||[]).slice(), cut=re=>{const i=why.findIndex(w=>re.test(w[0])); if(i<0) return false; why.splice(i,1); return true}; let ch=false;
+  if(A.one==='on'&&W.length>=2){cut(/^Two steady salaries/); why.push(['You chose to plan on one income (Family › Things that apply to us)',3]); ch=true}
+  if(A.one==='off'&&W.length===1) ch=cut(/^Only one person earns/)||ch;
+  const pars=state.members.filter(m=>m.rel==='parent'&&isDep(m)), C=A.care||{};
+  if(pars.length&&pars.every(m=>C[m.id]&&C[m.id].on===false)) ch=cut(/^Parents depend on you/)||ch;
+  if(!ch) return r; const sug=Math.max(3,Math.min(12,6+why.reduce((t,w)=>t+(+w[1]||0),0)));
+  return {...r,why,sug,months:r.set?r.months:sug}}catch(e){console.error(e); return r}}}
+{const p0=protection; protection=function(){const r=p0.apply(this,arguments); if(lfNoAp||!state||!r) return r; try{const A=state.applies; if(!A||A.one!=='on') return r;
+  const W=state.members.filter(working); if(W.length<2) return r; const hi=W.slice().sort((a,b)=>b.income-a.income)[0], x=r.life.find(z=>z.m.id===hi.id); if(!x||!x.earning) return r;
+  const joint=scoped(state.loans,'joint').reduce((t,l)=>t+l.balance,0), n=lifeNeed(hi,[hi],hi.income,joint);
+  if(n&&n.need>x.need) Object.assign(x,n,{lfOne:true})}catch(e){console.error(e)} return r}}
+{const f0=ffMinors; ffMinors=function(){const r=f0.apply(this,arguments); try{const S=(state&&state.applies||{}).sn||{}; for(const m of state.members) if(m.rel==='child'&&S[m.id]&&S[m.id].on&&!r.includes(m)) r.push(m)}catch(e){} return r}}
+/* W2-A sits in Income & spending, after Money out (the mock's place); the old Goals & retirement › Year by year route lands here */
+{const i=SH_SUBS.flow.findIndex(x=>x[1]==='out'); if(!SH_SUBS.flow.some(x=>x[1]==='years')) SH_SUBS.flow.splice(i<0?SH_SUBS.flow.length:i+1,0,['flow','years','Year by year','calendar','Money in and out, every year']);}
 {const i=SH_SUBS.fam.findIndex(x=>x[1]==='people'); if(!SH_SUBS.fam.some(x=>x[1]==='apply')) SH_SUBS.fam.splice(i+1,0,['guide','apply','Things that apply to us','sliders','One income, special needs, a parent']);}
-try{ASK_GO.yearbyyear=['needs','years']; ASK_GO_NAME.yearbyyear='Goals & retirement · Year by year'; ASK_GO.applytous=['guide','apply']; ASK_GO_NAME.applytous='Family · Things that apply to us'}catch(e){}
-{const r0=shRoute; shRoute=function(){const y=tab==='needs'&&sub.needs==='years'; const v=r0.apply(this,arguments); if(y&&tab==='needs') sub.needs='years'; return v}}
-{const n0=navFix; navFix=function(){const y=tab==='needs'&&sub.needs==='years', a=tab==='guide'&&sub.guide==='apply'; const v=n0.apply(this,arguments); if(y&&tab==='needs') sub.needs='years'; if(a&&tab==='guide') sub.guide='apply'; return v}}
-{const v0=vNeeds; vNeeds=function(){if(sub.needs==='years') return shPills('plan')+lfYearsView(); return v0.apply(this,arguments)}}
+try{ASK_GO.yearbyyear=['flow','years']; ASK_GO_NAME.yearbyyear='Income & spending · Year by year'; ASK_GO.applytous=['guide','apply']; ASK_GO_NAME.applytous='Family · Things that apply to us'}catch(e){}
+{const r0=shRoute; shRoute=function(){if(tab==='needs'&&sub.needs==='years'){tab='flow'; sub.flow='years'; sub.needs='goals'} return r0.apply(this,arguments)}}
+{const n0=navFix; navFix=function(){if(tab==='needs'&&sub.needs==='years'){tab='flow'; sub.flow='years'; sub.needs='goals'} const y=tab==='flow'&&sub.flow==='years', a=tab==='guide'&&sub.guide==='apply'; const v=n0.apply(this,arguments); if(y&&tab==='flow') sub.flow='years'; if(a&&tab==='guide') sub.guide='apply'; return v}}
+{const v0=vFlow; vFlow=function(){if(state&&sub.flow==='years') return flowNav()+lfYearsView(); return v0.apply(this,arguments)}}
 {const f0=vFamily; vFamily=function(){if(sub.guide==='apply') return shPills('fam')+lfApplyView(); return f0.apply(this,arguments)}}
 {const o0=insOtherHead; insOtherHead=function(list){try{const h=lfCannotCard(); if(h) return h}catch(e){console.error(e)} return o0.apply(this,arguments)}}
 {const c0=polCard; polCard=function(p){const h=c0.apply(this,arguments); if(!p||p.type!=='endow') return h;
@@ -17971,17 +18041,47 @@ try{ASK_GO.yearbyyear=['needs','years']; ASK_GO_NAME.yearbyyear='Goals & retirem
   const H=state.holdings.filter(x=>x.cls==='ins'&&x.value>0); if(!H.length) return h;
   const cards=H.map(x=>{const open=lfPolOpen===x.id; return `<article class="card lf-insh"><div class="lf-hd"><div><h3>${esc(x.name||'Insurance savings plan')}</h3><p class="sub">Insurance savings plan in Investments · ${esc(ownerName(x.owner))} · worth ${fmt(x.value||0)} if closed today${x.monthly?` · ${fmt(x.monthly*12)} a year`:''}</p></div><button class="btn sm" data-act="lfPol" data-id="${esc(x.id)}" aria-expanded="${open}">${ic('scale')}${open?'Close the check':'Keep, pause or close?'}</button></div>${open?lfPolPanel(x):''}</article>`}).join('');
   const i=h.indexOf('<p class="hint">If a policy also builds savings'); return i>0?h.slice(0,i)+cards+h.slice(i):h+cards}catch(e){console.error(e); return h}}}
+/* B1: the policy form gains the statement fields for a "Life cover with savings" policy; the panel writes the same fields */
+try{Object.assign(FM_RANGE,{'policies:lfFrom':[1950,YEAR,1],'policies:lfTerm':[1,80,1]})}catch(e){}
+{const o=formFields; formFields=function(list,x){const r=o.apply(this,arguments); try{
+  if(list==='policies'&&x&&x.type==='endow'&&!r.some(f=>f[0]==='lfSurr')){const i=r.findIndex(f=>f[0]==='endYear'), at=i<0?r.length:i+1;
+    r.splice(at,0,['lfFrom','First premium paid in (year)','yr','e.g. 2018',0,'From the policy statement. Optional, like the next four: Roots uses them to check whether to keep paying.'],
+      ['lfTerm','Years of premiums in all','yr','e.g. 20',0,''],['lfSurr','If you close it today (₹)','amt','e.g. 2.6L',0,'The close-today (surrender) value. Ask the insurer for it in writing.'],
+      ['lfMat','At maturity (₹)','amt','e.g. 9L',0,''],['lfPu','If paid-up, at maturity (₹)','amt','optional, e.g. 3.6L',0,'What it pays at the end if you stop paying now.'])}}catch(e){console.error(e)} return r}}
 {const s0=shProp; shProp=function(){const h=s0.apply(this,arguments); try{return h+(state.members.length?lfHomeCard(lfHomeFull):'')}catch(e){console.error(e); return h}}}
-{const m0=mmOpen; mmOpen=function(k){if(k==='lfhome'){mmPickClose(); editing=null; tab='data'; sub.data='prop'; lfHomeFull=true; render(); const c=document.querySelector('.lf-home'); if(c) c.scrollIntoView({block:'start'}); return}
+{const m0=mmOpen; mmOpen=function(k){if(k==='lfhome'){mmPickClose(); lfHomeGo(); return}
   if(k==='lfpol'){mmPickClose(); editing=null; tab='data'; sub.data='cover'; const p=state.policies.find(x=>x.type==='endow'), h=state.holdings.find(x=>x.cls==='ins'&&x.value>0); POL.tab='life'; lfPolOpen=(p||h||{}).id||null; render(); const c=document.querySelector('.lf-pol'); if(c) c.scrollIntoView({block:'center'}); return}
   return m0.apply(this,arguments)}}
 if(!MM_PICK.some(g=>g[0]==='Before you decide')) MM_PICK.push(['Before you decide',[['lfhome','house','Rent or own a bigger home?','The money box first, then what each leaves you by the end of the loan'],['lfpol','scale','Keep, pause or close an old policy?','Its yearly return from today against an FD, and a term plan first']]]);
+/* W4-B: Check-up's "More checks" gains one side row, "If an earner cannot work", linking to the card (left out of the score) */
+function lfCkRow(h){const C=cannotWork(); if(!C||!C.length) return h; const at=h.indexOf('<div class="mb-mr"><span class="mb-rt"><b>Accident cover</b>'); if(at<0||h.includes('lf-ckr')) return h;
+  const S=lfCwStatus(C), fig=C.map(x=>`${lfShort(x.m)}: ${x.gap>0?fmt(x.gap)+' a month short':'no gap each month'}${x.short>0?`, ${fmt(x.short)} more disability cover`:''}`).join(' · ');
+  const row=`<div class="mb-mr lf-ckr"><span class="mb-rt"><b>If an earner cannot work</b><span>${fig}</span><span class="hint"><a href="#" data-lfcwgo="1">Open the check in Insurance › Other ›</a></span></span><span class="mb-chip ${S.mb}">${typeof cuChipIc==='function'?cuChipIc(S.mb):''}${S.t}</span></div>`;
+  return (h.slice(0,at)+row+h.slice(at)).replace(/<b>(Two more checks|One more check)<\/b><span>Accident cover/,(m,w)=>`<b>${w==='One more check'?'Two more checks':'Three more checks'}</b><span>If an earner cannot work · Accident cover`)}
+{const m0=mbLadder; mbLadder=function(){const h=m0.apply(this,arguments); try{return lfCkRow(h)}catch(e){console.error(e); return h}}}
+{const c0=cuLadder; cuLadder=function(){const h=c0.apply(this,arguments); try{return lfCkRow(h)}catch(e){console.error(e); return h}}}
+/* B1: Check-up's "Decode it" step opens the keep, pause or close check */
+{const b0=bkAll; bkAll=function(){const r=b0.apply(this,arguments); try{const x=r.find(z=>z.id==='termonly'); if(x&&x.st&&x.st.k!=='ok'&&(state.policies.some(p=>p.type==='endow')||state.holdings.some(h=>h.cls==='ins'&&h.value>0))) x.go={t:'data',s:'cover',l:'Keep, pause or close?',fg:'lfpol'}}catch(e){console.error(e)} return r}}
+function lfPolGo(id){const p=state.policies.find(x=>x.id===id&&x.type==='endow')||state.holdings.find(x=>x.id===id&&x.cls==='ins')||state.policies.find(x=>x.type==='endow')||state.holdings.find(x=>x.cls==='ins'&&x.value>0); if(!p) return;
+  editing=null; mmPickClose&&mmPickClose(); tab='data'; sub.data='cover'; POL.tab='life'; lfPolOpen=p.id; render(); const c=document.querySelector('.lf-pol'); if(c) c.scrollIntoView({block:'center'})}
+function lfHomeGo(){editing=null; tab='data'; sub.data='prop'; lfHomeFull=true; render(); const c=document.querySelector('.lf-home'); if(c) c.scrollIntoView({block:'start'})}
+/* links that sit inside rows which open an edit sheet: caught first, so the row does not open */
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-lfpolgo],[data-foldgo="lfpol"],[data-lfhomego],[data-lfcwgo]'); if(!t||!state||locked) return; e.preventDefault(); e.stopPropagation();
+  if(t.dataset.lfhomego) return lfHomeGo();
+  if(t.dataset.lfcwgo){editing=null; tab='data'; sub.data='cover'; POL.tab='other'; render(); const c=document.querySelector('.lf-cw'); if(c) c.scrollIntoView({block:'start'}); return}
+  lfPolGo(t.dataset.lfpolgo||'')},true);
+/* after each render: the button on Insurance savings plans in Investments, and the home goal's link in Goals */
+function lfAfterRender(){const M=document.getElementById('main'); if(!M||!state||locked) return;
+  if(tab==='data'&&(sub.data||'assets')==='assets') for(const h of state.holdings.filter(x=>x.cls==='ins'&&x.value>0)){for(const nm of M.querySelectorAll(`[data-edit="holdings:${CSS.escape(h.id)}"] .nm`)){if(nm.querySelector('.lf-hpb')) continue;
+    nm.insertAdjacentHTML('beforeend',`<button type="button" class="lnk lf-hpb" data-lfpolgo="${esc(h.id)}">${ic('scale')}Keep, pause or close? ›</button>`)}}
+  if(tab==='needs'&&(sub.needs||'goals')==='goals') for(const g of state.goals.filter(x=>x.lf==='home')){const q=`[data-edit="goals:${CSS.escape(g.id)}"]`, b=M.querySelector('.gl-nm'+q), p=M.querySelector('.pt-gn'+q), r=b&&b.closest('.gl-r'), st=r?r.querySelector('.gl-set'):p&&p.parentElement;
+    if(st&&!st.querySelector('.lf-glk')) st.insertAdjacentHTML('beforeend',`<button type="button" class="lnk lf-glk" data-lfhomego="1">${ic('house')}Rent or own check ›</button>`)}}
 /* events, inputs and buttons */
 function lfApSet(path,val){const A=state.applies=state.applies&&typeof state.applies==='object'?state.applies:{}; const ks=path.split('.'); let o=A; for(let i=0;i<ks.length-1;i++){o[ks[i]]=o[ks[i]]&&typeof o[ks[i]]==='object'?o[ks[i]]:{}; o=o[ks[i]]} o[ks[ks.length-1]]=val}
 document.addEventListener('change',e=>{const el=e.target; if(!el||!el.dataset||!state||locked) return; const d=el.dataset;
   if(d.lfev!==undefined&&lfEvForm){lfEvForm[d.lfev]=el.type==='checkbox'?el.checked:el.value; if(d.lfev==='kind') render(); return}
-  if(d.lfp!==undefined){const x=state.policies.find(p=>p.id===d.id)||state.holdings.find(h=>h.id===d.id); if(!x) return; x.lf=x.lf&&typeof x.lf==='object'?x.lf:{};
-    const v=String(el.value).trim(); if(v===''){delete x.lf[d.lfp]} else {const n=d.lfp==='from'||d.lfp==='term'?Math.round(+v):lfNum(v); if(n==null||!isFinite(n)||n<0){toast('That is not a number Roots can read. Try 2.6L or 260000.'); return} if(d.lfp==='from'&&(n<1950||n>YEAR)){toast('Type the year the first premium was paid, like 2018.'); return} if(d.lfp==='term'&&(n<1||n>80)){toast('Type the number of years of premiums, like 20.'); return} x.lf[d.lfp]=n}
+  if(d.lfp!==undefined){const x=state.policies.find(p=>p.id===d.id)||state.holdings.find(h=>h.id===d.id), K=LF_STMT[d.lfp]; if(!x||!K) return; if(x.lf&&typeof x.lf==='object'){delete x.lf[d.lfp]; if(!Object.keys(x.lf).length) delete x.lf}
+    const v=String(el.value).trim(); if(v===''){delete x[K]} else {const n=d.lfp==='from'||d.lfp==='term'?Math.round(+v):lfNum(v); if(n==null||!isFinite(n)||n<0){toast('That is not a number Roots can read. Try 2.6L or 260000.'); return} if(d.lfp==='from'&&(n<1950||n>YEAR)){toast('Type the year the first premium was paid, like 2018.'); return} if(d.lfp==='term'&&(n<1||n>80)){toast('Type the number of years of premiums, like 20.'); return} x[K]=n}
     save(); render(); return}
   if(d.lfh!==undefined){const H=state.lfHome=state.lfHome&&typeof state.lfHome==='object'?state.lfHome:{}; const v=String(el.value).trim();
     if(v==='') delete H[d.lfh]; else {const n=['price','rent'].includes(d.lfh)?lfNum(v):+v; if(n==null||!isFinite(n)||n<0){toast('That is not a number Roots can read.'); return} if(d.lfh==='year'&&(n<YEAR||n>YEAR+40)){toast(`Type a year from ${YEAR} to ${YEAR+40}.`); return} if(['dp','stamp','rate','rentUp'].includes(d.lfh)&&n>100){toast('Type a percentage under 100.'); return} if(d.lfh==='yrs'&&(n<1||n>40)){toast('Type 1 to 40 years.'); return} H[d.lfh]=n}
@@ -17997,6 +18097,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
     save(); render(); const s=document.getElementById('lf-ap-'+(k.includes(':')?k.replace(':','-'):k)); if(s) s.scrollIntoView({block:'nearest'}); return}
   e.preventDefault();
   if(a==='lfReal'){lfReal=t.dataset.v==='1'; render(); return}
+  if(a==='lfSplit'){lfSplit=t.dataset.v==='1'; render(); return}
   if(a==='lfRange'){const k=t.dataset.k; if(lfOpenR.has(k)) lfOpenR.delete(k); else lfOpenR.add(k); render(); return}
   if(a==='lfEvAdd'){lfEvForm={name:'',kind:'out',amt:'',year:YEAR+1,until:'',invest:true}; render(); const i=document.querySelector('[data-lfev="name"]'); if(i) i.focus(); return}
   if(a==='lfEvCancel'){lfEvForm=null; render(); return}
@@ -18016,15 +18117,19 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(a==='lfGoal'){const A=appliesTo(), k=t.dataset.k, id=t.dataset.id, s=(k==='sn'?A.sn:A.care).find(x=>x.m.id===id); if(!s||!s.f) return;
     const nm=s.m.name, g={id:uid(),owner:id,name:k==='sn'?`Care fund for ${nm}`:`Care for ${nm}`,today:Math.round(s.f.corpus),year:s.f.start,infl:0,lf:k+':'+id}; state.goals.push(g); save(); render();
     toast(`Added “${esc(g.name)}” to Goals.`,()=>{state.goals=state.goals.filter(x=>x.id!==g.id); save(); render()}); return}
-  if(a==='lfTryBrk'){const A=appliesTo(), B=A&&A.brk; if(!B||!B.who) return; state.scenarios=Array.isArray(state.scenarios)?state.scenarios:[];
-    const nm=`${B.who.name}'s ${B.months}-month break`; if(!state.scenarios.some(s=>s.name===nm)) state.scenarios.push({id:uid(),name:nm,patch:{gaps:[{who:B.who.id,from:1,months:B.months,pay:0}]},at:Date.now(),from:'apply'});
+  if(a==='lfTryBrk'){const A=appliesTo(), B=A&&A.brk; if(!B||!B.who) return;
+    const f=new Date(YEAR,NOW.getMonth()+1,1), from=`${f.getFullYear()}-${String(f.getMonth()+1).padStart(2,'0')}`, nm=`${lfPoss(B.who).replace(/^./,c=>c.toUpperCase())} ${B.months%12===0?(B.months/12)+'-year':B.months+'-month'} break`;
+    const patch={gaps:[{who:B.who.id,from,months:B.months,pay:0}]}, what=`${lfWhoC(B.who)}: no pay or SIPs for ${B.months} months, from ${f.toLocaleDateString('en-IN',{month:'short',year:'numeric'})}`;
+    /* D1's "Try a new plan", with the break filled in, when that page is in this build; else saved as a plan to try */
+    if(typeof scNewS!=='undefined'&&SH_SUBS.plan.some(x=>x[1]==='plans')){scNewS={step:'name',patch,what:[what],auto:[nm],err:'',name:nm}; tab='needs'; sub.needs='plans'; render(); const c=document.querySelector('.sc-new'); if(c) c.scrollIntoView({block:'nearest'}); return}
+    state.scenarios=Array.isArray(state.scenarios)?state.scenarios:[]; if(!state.scenarios.some(s=>s.name===nm)) state.scenarios.push({id:uid(),name:nm,patch,what:[what],at:isoOf(Date.now()),from:'apply'});
     save(); toast(`Saved “${esc(nm)}” as a plan to try. It never changes your real figures.`); return}
   if(a==='lfNote'){lfNoteOpen(t.dataset.k); return}
   if(a==='lfNoteX'){lfNoteClose(); return}
   if(a==='lfNotePrint'){document.body.classList.add('lf-printing'); window.print(); setTimeout(()=>document.body.classList.remove('lf-printing'),500); return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('lfNoteOv')){lfNoteClose()}});
-{const r0=render; render=function(){if(!state||locked){lfNoteClose(); lfEvForm=null; lfPolOpen=null} if(!(tab==='data'&&sub.data==='prop')) lfHomeFull=false; if(!(tab==='needs'&&sub.needs==='years')) lfEvForm=null; return r0.apply(this,arguments)}}
+{const r0=render; render=function(){if(!state||locked){lfNoteClose(); lfEvForm=null; lfPolOpen=null} if(!(tab==='data'&&sub.data==='prop')) lfHomeFull=false; if(!(tab==='flow'&&sub.flow==='years')) lfEvForm=null; const v=r0.apply(this,arguments); try{lfAfterRender()}catch(e){console.error(e)} return v}}
 /* p3-life js end */
 /* p3-handoffs js start */
 /* Build plan 3, Wave 4, area handoffs (H1-A, H2-A, H3-B, L13-A). Papers the family hands to someone else.
