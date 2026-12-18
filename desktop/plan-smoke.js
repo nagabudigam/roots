@@ -701,6 +701,69 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
   }
   /* ---- p3-tax end ---- */
 
+  /* ---- p3-draw (Wave 3): D4-A taking money out, W1-A each account's rules, W3-A medical costs, L2-A the spending band.
+     Owner functions: drAccts, drMed, drRet, drShare, drBuckets, drTax, drBand. Made-up families below; sample() is not changed. ---- */
+  { const RETD = `state=defaults();state.sample=false;const a=uid(),b=uid();state.members=[{id:a,name:'You',rel:'self',birth:YEAR-66,retire:60,income:0},{id:b,name:'Meera',rel:'spouse',birth:YEAR-63,retire:60,income:0}];
+      state.holdings=[{id:uid(),owner:a,cls:'fd',name:'Fixed deposits',value:80*LAKH,monthly:0},{id:uid(),owner:b,cls:'debtmf',name:'Debt funds',value:60*LAKH,monthly:0},{id:uid(),owner:a,cls:'eqmf',name:'Index funds',value:120*LAKH,monthly:0},{id:uid(),owner:a,cls:'cash',name:'Savings',value:5*LAKH,monthly:0}];
+      state.expenses=[{id:uid(),name:'Household',amount:70000,kind:'essential',owner:''},{id:uid(),name:'Travel',amount:20000,kind:'lifestyle',owner:''}];
+      state.policies=[{id:uid(),owner:'',type:'health',name:'Senior policy',cover:10*LAKH,premium:60000}];`;
+    await check('p3-draw: drAccts/drRet on the sample: rows add up to the figure with each account’s rules; PF employer share (cautious ₹25,000 answer), NPS 80/20 for you and 60/40 for a government job; nothing saved', `${S}${sane}
+      const before=JSON.stringify(state), X=drRet(), A=X.A, tot=A.rows.reduce((s,r)=>s+r.at-(r.paidOut||0),0), pf=A.rows.find(r=>r.k==='pf'), np=A.pens.map(p=>Math.round(p.ann*100)).sort().join('/');
+      const ok=Math.abs(tot-X.likely)<1&&Math.abs(X.likely-(needs().proj+A.empFV-A.taxFV-A.npsCut))<1&&Math.round(pf.emp)===918&&np==='20/40'&&A.taxFV>0&&A.pens.length===2&&X.steps[0][1]===needs().proj&&JSON.stringify(state)===before&&!walk(X.steps)&&!walk(A.rows.map(r=>r.at));
+      return JSON.stringify({ok,why:'Roots '+fmt(needs().proj)+' → with each account’s rules '+fmt(X.likely)+' (employer '+fmt(A.empFV)+', PF tax '+fmt(A.taxFV)+', NPS pension part '+fmt(A.npsCut)+'); aim '+fmt(needs().corpus)+' → '+fmt(X.aim)})`);
+    await check('p3-draw: the payslip answer: full basic pay adds more than ₹25,000 only; the holding form asks it; the old figure stays Roots’ needs()', `${S}
+      const pf=state.holdings.find(h=>h.cls==='epf'), n0=needs().proj, l0=drRet().likely; pf.pfEmp='full'; const l1=drRet().likely, e1=drPfEmp(pf), ec=drPfEmp(pf,'ceil'); pf.pfEmp='ceil'; const l2=drRet().likely;
+      editing={list:'holdings',id:pf.id}; render(); const f=/What your employer adds/.test(document.querySelector('#sheet').textContent); editing=null; delete pf.pfEmp; render();
+      return JSON.stringify({ok:l1>l2&&Math.abs(l2-l0)<1&&e1>ec&&needs().proj===n0&&f,why:'full '+fmt(l1)+' ('+fmt(e1)+' a month), ₹25,000 only '+fmt(l2)+', form '+f})`);
+    await check('p3-draw: drMed (W3): sample medical costs after work stops ≈ ₹3.12 Cr at 10%, more at 12%, from the one medical assumption; a typed quote replaces the rough figure', `${S}${sane}
+      const M=drMed(), M12=drMed({med:12}), top0=M.top; state.assume={med:12}; const Mi=drMed(); delete state.assume; state.draw={q:{top:15000}}; const Mq=drMed(); delete state.draw;
+      const ok=Math.abs(M.pv-3.12e7)/3.12e7<.01&&M.status==='low'&&M.pars.length===1&&!M.pars[0].has&&M12.pv>M.pv*2&&Math.abs(Mi.pv-M12.pv)<1&&top0===8000&&Mq.top===15000&&Mq.pv>M.pv&&!walk(M.path);
+      return JSON.stringify({ok,why:'at 10% '+fmt(M.pv)+' (premiums '+fmt(M.prem)+' + costs no policy pays '+fmt(M.oop)+'), at 12% '+fmt(M12.pv)+'; top-up rough '+fmt(top0)})`);
+    await check('p3-draw: drShare (L2): trim line = the share that lasts exactly till 90 (needs() sum), raise = 80% of it; Retirement says the same two figures', `${S}
+      const n=needs(), S1=drShare(), L=state.levers, want=1/drAF(Math.max(1,L.life-S1.a0),(1+L.inflation/100)/(1+L.postRet/100)), back=1/drAF(n.span,(1+L.inflation/100)/(1+L.postRet/100)); tab='needs'; sub.needs='retire'; render(); await new Promise(r=>setTimeout(r,150));
+      const t=ydHTML(), P=x=>(x*100).toFixed(1).replace(/\\.0$/,'')+'%';
+      const ok=Math.abs(S1.trim-want)<1e-9&&Math.abs(S1.raise-.8*S1.trim)<1e-12&&S1.plan>0&&S1.plan<S1.trim&&t.includes(P(S1.plan)+'</b> of your likely money')&&t.includes(P(S1.trim)+'</b>')&&t.includes('the trim line on')&&S1.lines[0].age===60&&S1.lines.at(-1).trim>S1.lines[0].trim;
+      return JSON.stringify({ok,why:[Math.abs(S1.trim-want)<1e-9,Math.abs(S1.raise-.8*S1.trim)<1e-12,S1.plan<S1.trim,t.includes(P(S1.plan)+'</b> of your likely money'),t.includes(P(S1.trim)+'</b>'),t.includes('the trim line on'),S1.lines[0].age,S1.lines.at(-1).trim>S1.lines[0].trim].join()+' plan '+P(S1.plan)+', raise '+P(S1.raise)+', trim '+P(S1.trim)+' at '+S1.a0})`);
+    await check('p3-draw: drBuckets (D4 + clash 6): buckets add up; shares follow mx7RetEq after work stops; the floor is SCSS plus the NPS pension', `${S}${sane}
+      const B=drBuckets(), sum=B.b1+B.b2+B.b3+B.outside, P=mixPlan(), eq=mx7RetEq(P.retAge,P.retAge,P.risk)/100;
+      const ok=Math.abs(sum-B.M0)<1&&Math.abs(B.b3/B.M0-eq)<1e-9&&Math.abs(B.b1-3*B.spend)<1&&B.scss.length===2&&Math.abs(B.floor-B.scss.reduce((s,x)=>s+x.mo,0)-B.pen)<1e-6&&Math.round(B.spend/12)===87500&&!walk([B.b1,B.b2,B.b3,B.floor]);
+      return JSON.stringify({ok,why:'today’s prices: money '+fmt(B.M0)+' = '+fmt(B.b1)+' + '+fmt(B.b2)+' + '+fmt(B.b3)+' ('+Math.round(eq*100)+'% shares) + '+fmt(B.outside)+'; floor '+fmt(B.floor)+' a month'})`);
+    await check('p3-draw: drTax reads the rules table (a family’s own tax-free limit changes it); drBand: band in rupees, a 30% fall, the word', `${S}
+      const T=drTax(), N=drBand(); state.rules={'ltcg.limit':{value:50000,from:'2024-07-23'}}; const T2=drTax(); state.rules={};
+      const ok=T.rate===12.5&&T.ex===125000&&T2.normal>T.normal&&N.raiseMo<N.trimMo&&N.spendMo===87500&&N.fallTo<N.money&&['raise','keep','trim'].includes(N.word)&&N.lo>0;
+      return JSON.stringify({ok,why:'tax '+fmt(T.normal)+' a year ('+fmt(T2.normal)+' with a ₹50,000 limit); band '+fmt(N.raiseMo)+'–'+fmt(N.trimMo)+' a month, '+N.word})`);
+    await check('p3-draw: Taking money out page: its tab, the old route, every section, no broken figures; empty family has a way forward', `${S}
+      tab='needs'; sub.needs='draw'; render(); const m=document.getElementById('main'), t=m.innerText, tabOk=!!document.querySelector('.subnav [data-sub="draw"].on')&&/Taking money out/.test(document.querySelector('.subnav').textContent);
+      const parts=['Three buckets','The income floor','Once a year, at the 1 May review','Which account first','Tax each year','Your spending band','Preview','as of FY 2026-27'].every(x=>t.toLowerCase().includes(x.toLowerCase()));
+      const clean=!/NaN|undefined|Infinity|\\[object/.test(t)&&!/\\b(buy|sell|best|recommended)\\b/i.test(t);
+      state=defaults(); state.sample=false; tab='needs'; sub.needs='draw'; render(); const e=document.getElementById('main'), em=!!e.querySelector('.card')&&!!e.querySelector('button.primary[data-sub="people"]')&&sub.needs==='draw';
+      return JSON.stringify({ok:tabOk&&parts&&clean&&em,why:[tabOk,parts,clean,em].join(',')})`);
+    await check('p3-draw: a retired couple: the band is live (no Preview), SCSS for both, a 1 May reminder with no amounts', `${RETD} tab='needs'; sub.needs='draw'; render();
+      const t=document.getElementById('main').innerText, B=drBuckets(), R=shellReminders().filter(x=>x.id.startsWith('draw-refill')), ok=!/Preview/i.test(t)&&B.yrs===0&&B.scss.length===2&&R.length===1&&!/₹|\\d{3}/.test(R[0].title+R[0].body)&&!/NaN|undefined/.test(t);
+      return JSON.stringify({ok,why:'money '+fmt(B.M0)+', floor '+fmt(B.floor)+', reminder '+(R[0]&&R[0].title)})`);
+    /* review fixes (round 2) */
+    await check('p3-draw: drTax counts bucket 1 and 2 interest and the NPS pension at the slab (sample: slab tax due); a retired couple stays under the rebate', `${S}
+      const T=drTax(), B=drBuckets(), sc=B.scss.reduce((s,x)=>s+x.amt,0), want=(B.b1+B.b2-sc)*(state.levers.returns.fd||7)/100;
+      ${RETD} const T2=drTax(); tab='needs'; sub.needs='draw'; openAcc.add(foldId('dr-tax',{})); render(); const t=document.getElementById('main').innerText;
+      const ok=Math.abs(T.fdI-want)<1&&T.per>T.reb&&T.slabTax>0&&Math.abs(T.normal-T.gainTax-T.slabTax)<1&&T2.slabTax===0&&T2.fdI>0&&/Interest and pension: no tax/.test(t);
+      return JSON.stringify({ok,why:'sample: interest '+fmt(T.fdI)+' + SCSS '+fmt(T.scI)+' + pension '+fmt(T.penY)+' → '+fmt(T.per)+' each, slab tax '+fmt(T.slabTax)+'; retired '+fmt(T2.per)+' each'})`);
+    await check('p3-draw: retired couple already over the trim line: the bad-market band is a year on (not the band itself); the what-ifs follow the trim rule', `${RETD} state.expenses[0].amount=120000; const n=drBand(); tab='needs'; sub.needs='draw'; openAcc.add(foldId('dr-band-wi',{})); render(); const t=document.getElementById('main').innerText;
+      const ok=n.live&&n.word==='trim'&&n.lo!=null&&Math.abs(n.loTrim-n.trimMo)>100&&/After a bad year/.test(t)&&/already over the trim line/.test(t)&&!/A trim would come only/.test(t)&&!/so keep\\./.test(t)&&n.goodShare>n.trimAt1&&/still due/.test(t);
+      return JSON.stringify({ok,why:'band '+fmt(n.raiseMo)+'–'+fmt(n.trimMo)+', after a bad year '+fmt(n.loRaise)+'–'+fmt(n.loTrim)+', good year share '+(n.goodShare*100).toFixed(1)+'%'})`);
+    await check('p3-draw: drMed parents follow Insurance: no policy → md.par cover and the premium range by age; a parent’s own policy premium is counted', `${S}
+      const md=medNeed(), M=drMed(), p0=M.pars[0], c=insSeniorCost(age(p0.m)), mid=Math.round((c[0]+c[1])/2/1000)*1000;
+      state.policies.push({id:uid(),owner:p0.m.id,type:'health',name:'Senior policy',cover:5*LAKH,premium:50000}); const M2=drMed(), p1=M2.pars[0]; state.policies.pop();
+      const ok=!p0.has&&p0.cover===md.par&&p0.prem===mid&&p1.has&&p1.paid===50000&&p1.prem===50000;
+      return JSON.stringify({ok,why:p0.m.name+': aim '+fmt(p0.cover)+', '+fmt(p0.prem)+' a year (range '+fmt(c[0])+'–'+fmt(c[1])+'); with a policy: '+fmt(p1.paid)+' counted'})`);
+    await check('p3-draw: copy: first names in rules and the payslip question, past-60 NPS, no “after 45” for retirees, an empty floor says so', `${RETD}
+      let t1,t2,t3,t4; state.holdings.push({id:uid(),owner:state.members[0].id,cls:'nps',name:'NPS',value:12*LAKH,monthly:0}); tab='needs'; sub.needs='draw'; openAcc.add(foldId('dr-order',{})); render(); t1=document.getElementById('main').innerText;
+      sub.needs='retire'; openAcc.add(foldId('dr-acc',{})); openAcc.add(foldId('dr-med',{})); render(); t2=document.getElementById('main').innerText;
+      { ${S} const sp=state.members.find(m=>m.rel==='spouse'); sp.name='Annapoorna Lakshmi Narasimhan'; const pf=state.holdings.find(h=>h.cls==='epf'); pf.owner=sp.id; sp.income=sp.income||12*LAKH; tab='needs'; sub.needs='retire'; render(); t3=document.getElementById('main').innerText; }
+      { ${RETD} state.members.forEach(m=>{m.birth=YEAR-45}); state.members[0].income=10*LAKH; state.members[0].retire=55; state.members[1].retire=55; tab='needs'; sub.needs='draw'; render(); t4=document.getElementById('main').innerText; }
+      const ok=/already past 60, so what is left/.test(t1)&&/Past 60/.test(t2)&&!/after 45/.test(t2)&&/the full aim|enough now/.test(t2)&&/Annapoorna’s employer/.test(t3)&&!/Annapoorna Lakshmi Narasimhan puts/.test(t3)&&/None yet|No pension or SCSS yet/.test(t4)&&!/₹0 a month/.test(t4);
+      return JSON.stringify({ok,why:[/already past 60, so what is left/.test(t1),/Past 60/.test(t2),!/after 45/.test(t2),/Annapoorna’s employer/.test(t3),/None yet|No pension or SCSS yet/.test(t4)].join()})`);
+  }
+  /* ---- p3-draw end ---- */
   /* ---- p3-handoffs: H1-A briefs, H2-A the family pack, H3-B + L13-A the locked read-only copy ---- */
   await check('p3-handoffs: hoEvents: sample has "No Will noted · Child is 5" for a lawyer; empty family none; business and an old Will are noticed', `${S}
     const e=hoEvents(), will=e.find(x=>x.k==='will'); state=defaults(); const e0=hoEvents();
