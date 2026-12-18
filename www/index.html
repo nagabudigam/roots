@@ -4288,6 +4288,86 @@ button.j6-ans:hover{filter:brightness(.96)}
 .b3-ck small{display:block;color:var(--text3);font-size:12.5px;margin-top:2px}
 body.b3-calm .nw-up.dn{background:var(--surface2);color:var(--text)}
 @media print{.h4-panel,.h4-how,.b3-card{display:none!important}}
+/* p3-holdings css */
+/* I3-A owners and kinds in the form, net worth by person; V2-A income from what you own; V5-A since your last file. */
+.hd-own{display:flex;flex-direction:column;gap:8px;padding:2px 0 6px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.hd-own-l{font-size:13px;font-weight:600;color:var(--text2)}
+.hd-seg{display:flex;flex-wrap:wrap;gap:6px}
+.hd-sb{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;line-height:1.2;cursor:pointer;min-height:32px}
+.hd-sb:hover{border-color:var(--accent)}
+.hd-sb.on{background:var(--ink);border-color:var(--ink);color:var(--on-ink);font-weight:600}
+.hd-sb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hd-seg2 .hd-sb{font-size:13px;padding:5px 11px;min-height:28px}
+.hd-split{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px}
+.hd-split label,.hd-first{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text2)}
+.hd-first{max-width:280px}
+.hd-own-n{margin:0;font-size:13.5px;color:var(--text2);line-height:1.5}.hd-own-n b{color:var(--text);font-weight:600}
+.hd-own-n .lnk{padding:0;font-size:inherit;min-height:0;vertical-align:baseline}
+.hd-own-h{margin:0!important}
+.hd-box{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:12px;background:var(--surface2)}
+.hd-box .fgrid{margin:0}
+.hd-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.hd-row .hd-own-l{min-width:130px}
+.hd-yrs{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--text2)}.hd-yrs input{width:56px;text-align:center}
+.hd-vest{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border)}
+.hd-vr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--text3)}
+.hd-vr.on{color:var(--text)}.hd-vd{min-width:110px;font-variant-numeric:tabular-nums}.hd-vn{min-width:120px}
+.hd-px{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);margin-left:auto}.hd-px input{width:110px}
+.hd-vr input[type=date]{width:160px}.hd-vr input[inputmode]{width:110px}
+.hd-vest .btn{align-self:flex-start;margin-top:8px}
+.hd-sum{margin:0;font-size:14px;line-height:1.5}.hd-sum b{font-weight:600}
+.hd-tax{margin:0!important}
+.hd-chk{display:inline-block;padding:0 6px;border-radius:6px;font-size:11px;font-weight:600;line-height:17px;background:color-mix(in srgb,var(--tl-amber) 16%,transparent);color:var(--text2);vertical-align:1px;white-space:nowrap}
+/* net worth by person */
+.hd-people{margin-bottom:14px}
+.hd-pt td:first-child b{display:block;font-weight:600}.hd-pt td small{display:block;font-size:12.5px;color:var(--text3);font-weight:400}
+.hd-pt .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hd-pt tfoot td{font-weight:600;border-top:1.5px solid var(--axis);border-bottom:0}
+.hd-pt .hd-p-h0 td{color:var(--text3)}.hd-pt .lnk{padding:0;font-size:inherit;min-height:0;vertical-align:baseline}
+.hd-nown{margin:12px 0 0}.hd-nown .lnk{padding:0;font-size:inherit;min-height:0;margin-right:10px;vertical-align:baseline}
+.hd-hufs{display:flex;flex-direction:column;margin-top:12px;border-top:1px solid var(--border)}
+.hd-huf{display:flex;align-items:center;gap:10px 14px;padding:9px 0;border-bottom:1px solid var(--border)}.hd-huf>span{flex:1;min-width:0}
+.hd-huf b{display:block;font-weight:600}.hd-huf small{display:block;color:var(--text3);font-size:12.5px}
+.hd-huf-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px;margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--surface2)}
+.hd-huf-f label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text2)}
+.hd-huf-b{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin:0}
+.hd-huf-n{margin:10px 0 0}
+/* income from what you own */
+.hd-fy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}.hd-fy .hd-sp{flex:1}
+.hd-inc,.hd-yard{margin-bottom:14px}
+.hd-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:4px 0 14px}
+.hd-tile{background:var(--surface2);border-radius:12px;padding:12px 14px;min-width:0}
+.hd-tile b{font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.hd-tile>span{margin-left:6px;color:var(--text2);font-size:14px}
+.hd-tile small{display:block;margin-top:3px;font-size:12.5px;color:var(--text2);line-height:1.4}
+.hd-tile.hd-big b{font-size:28px}
+.hd-it td{vertical-align:top}.hd-it td:first-child b{display:block;font-weight:600}.hd-it td small{display:block;font-size:12.5px;color:var(--text3);font-weight:400}
+.hd-it .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hd-it td.hd-tx{font-size:13px;color:var(--text2);line-height:1.45;min-width:170px}
+.hd-it tr.sum td{font-weight:600;border-top:1.5px solid var(--axis)}
+.hd-it tr.hd-gh td{padding-top:16px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3)}
+.hd-cut{margin:0 0 14px}
+.hd-link{margin:10px 0 0}.hd-link a,.hd-inc a{color:var(--accent);font-weight:600;text-decoration:none}
+/* since your last file */
+.hd-since{margin-bottom:14px}
+.hd-sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.hd-sh h2{margin:0}.hd-sh .lnk{padding:0}
+.hd-files{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 8px;font-size:13px;color:var(--text2)}
+.hd-al{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--border)}
+.hd-al.done{opacity:.72}
+.hd-mk{flex:none;width:18px;text-align:center;font-size:14px;line-height:22px}
+.hd-mk-nom,.hd-mk-sip{color:var(--crit)}.hd-mk-cost,.hd-mk-plan,.hd-mk-closed{color:var(--tl-amber)}.hd-mk-kind{color:var(--accent)}
+.hd-alb{flex:1;min-width:0}.hd-alb b{font-weight:600;font-size:14.5px}.hd-alb p{margin:3px 0 8px;font-size:13.5px;line-height:1.5;color:var(--text2)}.hd-alb p b{font-size:inherit;color:var(--text)}
+.hd-ala{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13.5px}.hd-ala a{color:var(--accent);font-weight:600;text-decoration:none}
+.hd-src{margin-left:auto;font-size:12px;color:var(--text3)}
+.hd-ans{display:inline-flex;align-items:center;gap:5px;color:var(--text2)}.hd-ans .ic{width:15px;height:15px;color:var(--tl-green,var(--accent))}
+.hd-ok{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:12px 0 0;border-top:1px solid var(--border)}
+.hd-okh{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-right:4px}
+.hd-okc{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:var(--surface2);font-size:12.5px;color:var(--text2)}.hd-okc .ic{width:13px;height:13px}
+.hd-foot{margin:12px 0 0}
+.hd-past{margin:8px 0 0;font-size:13px}.hd-past summary{cursor:pointer;color:var(--accent);font-weight:600}.hd-past p{margin:4px 0 0}
+.hd-home{margin-bottom:12px}
+.hd-hl{display:flex;align-items:center;gap:10px;width:100%;padding:9px 2px;border:0;border-top:1px solid var(--border);background:none;font:inherit;font-size:13.5px;color:var(--text);text-align:left;cursor:pointer}
+.hd-hl:hover .hd-ht{color:var(--accent)}.hd-ht{flex:1;min-width:0}.hd-hw{color:var(--text3);font-size:12.5px;white-space:nowrap}
+@media (max-width:640px){.hd-it td.hd-tx{min-width:130px}.hd-px{margin-left:0}.hd-src{margin-left:0;flex-basis:100%}.hd-row .hd-own-l{min-width:0;flex-basis:100%}.hd-fy .hd-sp{display:none}.hd-hw{display:none}}
+@media print{body.hd-print #nav,body.hd-print .subnav,body.hd-print .hd-fy .hd-seg,body.hd-print .hd-fy .btn{display:none!important}}
 </style>
 </head>
 <body>
@@ -13001,6 +13081,490 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(b.dataset.b3==='start') try{toast(`The ${b3Policy().wait} days end on ${dateTxt(S.start+b3Policy().wait*864e5)}.`)}catch(x){}},true);
 document.addEventListener('change',e=>{const i=e.target; if(!i||!i.dataset||i.dataset.b3c==null||!state||locked) return; const n=+i.dataset.b3c, S=b3St(); if(n>=0&&n<4){S.chk[n]=i.checked?1:0; save()}},true);
 /* p3-trust js end */
+
+/* p3-holdings js start */
+/* Build plan 3, Wave 2, area holdings.
+   I3-A: every kind of holding, and who owns how much. New kinds PMS and AIF (CLASSES.pms, CLASSES.aif, in KIND_PICK.eq);
+   employer shares learn the grant and the dates shares are given (h.rsu); shares abroad learn the other currency and the rate
+   (h.fx); "Owned by" moves to the top of every holding and loan form (a person, two or more with a split, or an HUF); an HUF
+   is added once under Family › People (state.hufs = [{id, name, karta}], h.huf = its id while h.owner is ''); Family › People
+   shows net worth by person, with Shared and each HUF as their own rows (hdByPerson()).
+   V2-A: Income & spending › From what you own: what the family's holdings paid out in one financial year, by person, how it is
+   taxed and whether TDS was cut (hdIncome(fyStart)). Rules as of FY 2026-27, to check with a CA.
+   V5-A: "Since your last file": each statement, price file or fee file is compared with the last file of the same kind on this
+   Mac, holding by holding (hdFileIn(kind, o), the one hook every file reader calls after it has applied a file). Investments ›
+   Statements lists the changes, Investments carries a count, Home a short card until each line is seen.
+   Owners come from ownersOf / setOwners / firstHolder (Wave 0). Nothing here runs at load except adding entries to the kind
+   tables and wrapping functions (no top-level const declared later is read at load). */
+
+/* ---- I3-A: the new kinds and what the old ones learn ---- */
+Object.assign(CLASSES,{
+  pms:{label:'PMS (portfolio management)',mix:{equity:1},ret:10,g:'eq',w:'A manager picks shares in your own demat account · from ₹50 L'},
+  aif:{label:'AIF (alternative investment fund)',mix:{other:1},ret:9,g:'eq',w:'A pooled fund for large investors · from ₹1 Cr · often locked for years'}});
+CLASSES.rsu.w='ESOP and RSU, with the dates shares are given'; CLASSES.foreign.w='Bought in another country’s market, in both currencies';
+for(const k of ['pms','aif']) if(!KIND_PICK.eq.includes(k)) KIND_PICK.eq.push(k);
+Object.assign(KIND_EMOJI,{pms:'🧑‍💼',aif:'🗂️'});
+Object.assign(VOL,{pms:[20,'eq'],aif:[15,'other']});
+MARKET.add('pms'); LQ_NOW.add('pms'); LQ_LOCK.add('aif');
+Object.assign(FRESH_SHORT,{pms:'PMS',aif:'AIF'}); Object.assign(MIX_SHORT,{pms:'PMS',aif:'AIF'});
+Object.assign(KEPT,{pms:'the portfolio manager',aif:'the fund manager',rsu:'the employer’s share plan',foreign:'the foreign broker or app'});
+Object.assign(FRX_STEP,{pms:'Look at the monthly statement from the portfolio manager and type today’s value.',aif:'Type the latest value from the fund’s statement (most send one every three months).'});
+Object.assign(KIND_HINT2,{
+  pms:'A portfolio manager buys and sells shares for you, in a demat account in your own name. The usual minimum is ₹50 L (as of Dec 2026, to check). Type today’s value from the manager’s monthly statement.',
+  aif:'A fund registered with SEBI for large investors, usually from ₹1 Cr (as of Dec 2026, to check). It may hold shares, loans or property, and is often locked for years. Counted as “other” in your mix.',
+  rsu:'Shares your employer gives you over the years. Only shares already given count in your net worth.',
+  foreign:'Type the amount in the other currency and the rupee rate. Roots does the sum.'});
+Object.assign(CLAIM,{
+  pms:['The portfolio manager, whose agreement you signed.','The death certificate, the nominee’s ID and the details of the demat account.','The shares in the demat account to be moved to the nominee or heirs (transmission). The manager’s agreement then ends.','The shares sit in a demat account in the holder’s own name, so the same claim as for shares applies.'],
+  aif:['The fund manager (the investment manager named in the papers).','The death certificate, the nominee’s ID and the fund’s papers.','The units to be moved to the nominee or heirs.','Many of these funds are locked for years: the money may come only when the fund closes.']});
+{const o=ownTileOf; ownTileOf=function(h){return h&&h.cls==='pms'?'sh':h&&h.cls==='aif'?'oth':o.apply(this,arguments)}}
+
+const HD_CUR={USD:['US dollars','$'],EUR:['euros','€'],GBP:['British pounds','£'],SGD:['Singapore dollars','S$'],AED:['UAE dirhams','AED '],CAD:['Canadian dollars','C$'],AUD:['Australian dollars','A$'],JPY:['Japanese yen','¥'],CHF:['Swiss francs','CHF ']};
+const hdNum=v=>{const n=parseFloat(String(v??'').replace(/[,\s₹$€£¥]/g,'')); return isFinite(n)?n:null};
+const hdDay=at=>{const t=dayMs(at); return isFinite(t)?new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):''};
+const hdShort=at=>typeof frxWhen==='function'?frxWhen(at):hdDay(at);
+const hdRs2=n=>'₹'+(+n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const hdIc=(n,alt)=>ICONS[n]?ic(n):ic(alt||'alert');
+/* Employer shares. h.rsu = {plan:'rsu'|'esop', listed:'in'|'abroad', price, pay (ESOP), grant, on, how:'equal'|'dates', years,
+   px:{date: price that day}, vest:[{d, n, px}]}. Only shares given count; those still to come are shown, not counted. */
+function hdRsu(x){
+  const r=x&&x.rsu&&typeof x.rsu==='object'?x.rsu:{}, price=+r.price>0?+r.price:0, esop=r.plan==='esop', pay=esop&&+r.pay>0?+r.pay:0, today=dayMs(isoOf(Date.now()));
+  let rows=[];
+  if(r.how==='dates') rows=(Array.isArray(r.vest)?r.vest:[]).filter(v=>v&&isFinite(dayMs(v.d))&&+v.n>0).map(v=>({d:v.d,n:Math.round(+v.n),px:+v.px>0?+v.px:0}));
+  else{const g=Math.max(0,Math.round(+r.grant||0)), t0=dayMs(r.on);
+    if(g>0&&isFinite(t0)){const n=Math.min(10,Math.max(1,Math.round(+r.years||4))), each=Math.floor(g/n), d0=new Date(t0), px=r.px&&typeof r.px==='object'?r.px:{};
+      for(let i=1;i<=n;i++){const d=isoOf(new Date(d0.getFullYear()+i,d0.getMonth(),d0.getDate()).getTime()); rows.push({d,n:i===n?g-each*(n-1):each,px:+px[d]>0?+px[d]:0})}}}
+  rows.sort((a,b)=>dayMs(a.d)-dayMs(b.d)); for(const v of rows) v.given=dayMs(v.d)<=today;
+  const total=rows.reduce((s,v)=>s+v.n,0), given=rows.filter(v=>v.given).reduce((s,v)=>s+v.n,0), unit=Math.max(0,price-pay);
+  return {on:price>0&&total>0, price, pay, esop, total, rows, given, togo:total-given, next:rows.find(v=>!v.given)||null, unit, worth:Math.round(given*unit), togoV:Math.round((total-given)*unit)};
+}
+/* Shares and funds abroad. h.fx = {cur, amt, rate, on}: the amount in the other currency, rupees for one unit, the day the rate was typed. */
+function hdFx(x){const f=x&&x.fx&&typeof x.fx==='object'?x.fx:{}, cur=HD_CUR[f.cur]?f.cur:'USD', amt=+f.amt>0?+f.amt:0, rate=+f.rate>0?+f.rate:0;
+  return {on:amt>0&&rate>0,cur,name:HD_CUR[cur][0],sym:HD_CUR[cur][1],amt,rate,on_:f.on||'',worth:Math.round(amt*rate)}}
+const hdFxAmt=f=>f.sym+(+f.amt).toLocaleString('en-IN',{maximumFractionDigits:2});
+/* Keep the value in step with what was typed: given shares × today's price; amount abroad × the rate. */
+function hdSync(x,typed){
+  if(!x) return; let v=null;
+  if(x.cls==='rsu'){const r=hdRsu(x); if(r.on) v=r.worth}
+  if(x.cls==='foreign'){const f=hdFx(x); if(f.on) v=f.worth}
+  if(v===null||v===x.value) return; x.value=v; if(typed){x.asOf=Date.now(); x.src={how:'typed',at:isoOf(Date.now())}}
+}
+/* Shares given since the record was last opened count from the day they are given. */
+{const o=hydrate; hydrate=function(){const s=o.apply(this,arguments); try{for(const h of s.holdings||[]) if(h&&(h.cls==='rsu'&&h.rsu||h.cls==='foreign'&&h.fx))hdSync(h,false)}catch(e){console.error(e)} return s}}
+
+/* ---- I3-A: owners. HUF: state.hufs = [{id, name, karta}]; an item it owns has owner '' and huf = its id. ---- */
+const hdHufs=()=>state&&Array.isArray(state.hufs)?state.hufs.filter(u=>u&&u.id):[];
+const hdHufOf=x=>x&&!member(x.owner)&&x.huf?hdHufs().find(u=>u.id===x.huf)||null:null;
+const hdHufName=u=>(u&&String(u.name||'').trim())||'Your HUF';
+/* Who an item belongs to, in words: "You", "You 50% · Spouse 50%", "Your HUF", "Shared". */
+function hdOwnWords(x){
+  const u=hdHufOf(x); if(u) return hdHufName(u);
+  const O=ownersOf(x), P=O.filter(o=>o.id);
+  if(!P.length) return 'Shared';
+  if(P.length===1&&O.length===1) return ownerName(P[0].id);
+  return P.map(o=>`${ownerName(o.id)} ${Math.round(o.share*100)}%`).join(' · ')+(O.some(o=>!o.id&&o.share>.001)?` · Shared ${Math.round(O.find(o=>!o.id).share*100)}%`:'');
+}
+/* Net worth by person: one row per person with a share in anything, Shared (what is not split), each HUF, and the family. */
+function hdByPerson(){
+  if(!state) return {rows:[],fam:{assets:0,debt:0,net:0}};
+  const fam=totals(), rows=[], H=state.holdings, L=state.loans, isH=x=>!!hdHufOf(x);
+  const incl=(id)=>{const w=[]; for(const x of [...H,...L]){if(member(x.owner)||isH(x)) continue; const p=portion(x,id); if(p>0&&p<1) w.push(`${Math.round(p*100)===50?'half':Math.round(p*100)+'% of'} ${hdThe(x)}`)} return w};
+  for(const m of state.members){const hs=scoped(H,m.id), ls=scoped(L,m.id); if(!hs.length&&!ls.length&&isDep(m)) continue; const t=totals(hs,ls); rows.push({k:'p',id:m.id,name:m.name,...t,incl:incl(m.id)})}
+  const sh=scoped(H.filter(x=>!isH(x)),'joint'), sl=scoped(L.filter(x=>!isH(x)),'joint');
+  if(sh.length||sl.length){const t=totals(sh,sl); rows.push({k:'s',id:'joint',name:'Shared',...t,what:[...sh,...sl].map(x=>hdThe(x,true))})}
+  for(const u of hdHufs()){const hs=H.filter(x=>hdHufOf(x)===u), ls=L.filter(x=>hdHufOf(x)===u); rows.push({k:'h',id:u.id,name:hdHufName(u),...totals(hs,ls),n:hs.length+ls.length})}
+  return {rows,fam};
+}
+/* "the home", "the FD", "the home loan", or the item's own name */
+function hdThe(x,plain){
+  if(x.balance!=null&&x.cls==null) return x.type==='home'?'the home loan':'“'+esc(x.name||LOAN_TYPES[x.type]||'the loan')+'”';
+  if(x.cls==='realestate') return (x.use||'home')==='home'?'the home':'“'+esc(x.name||'the property')+'”';
+  if(x.cls==='fd') return 'the FD'; if(x.cls==='gold'&&ownJewel(x)) return plain?'gold jewellery':'the gold';
+  return '“'+esc((MF_CLS.has(x.cls)?mfName(x):x.name)||CLASSES[x.cls].label)+'”';
+}
+
+/* ---- the form: "Owned by" first, then the kind's own questions ---- */
+let hdSplitTyped=new Set(); /* forms where "Type the split" was chosen */
+{const o=formFields; formFields=function(list,x){const r=o.apply(this,arguments); try{
+  if((list==='holdings'||list==='loans')&&x){const i=r.findIndex(f=>f[0]==='owner'); if(i>=0){r.splice(i,1); r.unshift(['owner',list==='loans'?'Owed by':'Owned by','hdown','',1,''])}}}catch(e){console.error(e)} return r}}
+{const o=fmField; fmField=function(list,x,f){const r=o.apply(this,arguments); try{
+  if(list==='holdings'&&x&&r.length){
+    if(f[0]==='cls'&&x.cls==='rsu') r.push(['rsu','','hdrsu','',1,'']);
+    if(f[0]==='cls'&&x.cls==='foreign') r.push(['fx','','hdfx','',1,'']);
+    if(f[0]==='value'&&((x.cls==='rsu'&&hdRsu(x).on)||(x.cls==='foreign'&&hdFx(x).on))) return [];
+  }}catch(e){console.error(e)} return r}}
+{const o=fieldHTML; fieldHTML=function(list,x,f){try{
+  if(f&&f[2]==='hdown') return hdOwnCtl(list,x,f[1]);
+  if(f&&f[2]==='hdrsu') return hdRsuCtl(list,x);
+  if(f&&f[2]==='hdfx') return hdFxCtl(list,x);
+  }catch(e){console.error(e)} return o.apply(this,arguments)}}
+/* the old "Who owns how much?" section is now the third choice of "Owned by" */
+{const o=sheetHTML; sheetHTML=function(){let r=o.apply(this,arguments); try{
+  if(editing&&(editing.list==='holdings'||editing.list==='loans')) r=r.replace(/<h3 class="sh">Who (?:owns|owes) how much\?<\/h3><div class="fgrid">[\s\S]*?<\/div><p class="hint" style="margin:8px 0 0">[\s\S]*?<\/p>/,'')}catch(e){console.error(e)} return r}}
+function hdOwnMode(x){if(hdHufOf(x)||(!member(x.owner)&&x.huf==='?')) return 'huf'; if(member(x.owner)) return 'one'; return 'two'}
+function hdOwnCtl(list,x,label){
+  const mode=hdOwnMode(x), key=`${list}:${x.id}`, ms=state.members, ad=adults(), B=(v,t,on,cls)=>`<button type="button" class="hd-sb${on?' on':''}${cls?' '+cls:''}" data-hdown="${key}:${v}" aria-pressed="${!!on}">${t}</button>`;
+  let h=`<div class="w hd-own"><span class="hd-own-l">${esc(label)}</span><div class="hd-seg" role="group" aria-label="${esc(label)}">${ms.map(m=>B('m:'+m.id,esc(m.name),mode==='one'&&x.owner===m.id)).join('')}${ms.length>1?B('two','Two or more people',mode==='two'):B('two','Shared',mode==='two')}${list==='holdings'||hdHufs().length?B('huf','An HUF',mode==='huf'):''}</div>`;
+  if(mode==='two'&&ms.length>1){
+    const sp=x.split||{}, a=ad[0], b=ad[1], half=a&&b&&sp[a.id]===50&&sp[b.id]===50&&Object.keys(sp).filter(k=>member(k)&&sp[k]>0).length===2, s73=a&&b&&sp[a.id]===70&&sp[b.id]===30&&Object.keys(sp).filter(k=>member(k)&&sp[k]>0).length===2;
+    const typed=hdSplitTyped.has(key)||(!half&&!s73&&Object.values(sp).some(v=>v>0));
+    h+=`<div class="hd-seg hd-seg2" role="group" aria-label="How it is split">${a&&b?B('half','Half each',half&&!hdSplitTyped.has(key))+B('7030',`${esc(a.name)} 70 / ${esc(b.name)} 30`,s73&&!hdSplitTyped.has(key)):''}${B('type','Type the split',typed)}</div>`;
+    const tot=Object.entries(sp).reduce((s,[k,v])=>s+(member(k)?+v||0:0),0), amt=list==='loans'?x.balance:x.value;
+    if(typed) h+=`<div class="hd-split">${ms.filter(m=>!isDep(m)||sp[m.id]>0).map(m=>`<label>${esc(m.name)} (%)<input type="number" inputmode="decimal" min="0" max="100" data-opt data-bind="${list}:${x.id}:split.${m.id}" value="${sp[m.id]!=null?sp[m.id]:''}" placeholder="e.g. 50"></label>`).join('')}</div>`;
+    const O=ownersOf(x), P=O.filter(o=>o.id), rest=O.find(o=>!o.id);
+    h+=`<p class="hd-own-n">${P.length?P.map(o=>`${esc(ownerName(o.id))} <b>${fmt((amt||0)*o.share)}</b>`).join(' · ')+(amt>0?` of ${fmt(amt)}`:''):'Not split yet: it counts under Shared until you split it.'}${tot>100?' <span class="tl-red">These add up to more than 100%. Lower one of them.</span>':rest&&P.length&&rest.share>.001?` · the other ${Math.round(rest.share*100)}% stays under Shared.`:''}</p>`;
+    if(list==='holdings'&&P.length>1) h+=`<label class="hd-first">First name on the account<select data-bind="${list}:${x.id}:first"><option value="">Not chosen</option>${P.map(o=>`<option value="${o.id}"${x.first===o.id?' selected':''}>${esc(ownerName(o.id))}</option>`).join('')}</select></label>`;
+    h+=`<p class="mn-h hd-own-h">${list==='loans'?'The split says how much of the loan each person owes, for net worth by person.':'How the account is run (“Joint: either one can use it”) stays a separate question under Details for your family. The split says whose money it is, for net worth by person. For tax, the bank’s slip is in the first-named holder’s name, and whose income it is depends on whose money went in: to check with a CA.'}</p>`;
+  }
+  if(mode==='huf'){const U=hdHufs();
+    h+=U.length?`<div class="hd-seg hd-seg2" role="group" aria-label="Which HUF">${U.map(u=>B('huf:'+u.id,esc(hdHufName(u)),x.huf===u.id)).join('')}</div><p class="mn-h hd-own-h">The HUF’s holdings count in the family’s net worth in their own row, never split between people. Its tax (its own PAN, its own slabs) is not worked out in Roots: to check with a CA.</p>`
+      :`<p class="hd-own-n">No HUF added yet. An HUF (Hindu Undivided Family) is added once, under Family › People. <button type="button" class="lnk" data-act="hdHufGo">Add an HUF</button></p>`}
+  return h+'</div>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hdown]'); if(!b||!state||locked) return; e.preventDefault(); e.stopPropagation();
+  const [list,id,...v]=b.dataset.hdown.split(':'), x=itemOf(list,id); if(!x) return; const a=v[0], key=list+':'+id, ad=adults();
+  if(a==='m'){setOwners(x,[{id:v[1],share:1}]); delete x.huf; hdSplitTyped.delete(key)}
+  else if(a==='two'){if(hdOwnMode(x)!=='two'){delete x.huf; const L=state.members.length>1?(member(x.owner)&&!isDep(member(x.owner))?[member(x.owner),...ad.filter(m=>m.id!==x.owner)]:ad).slice(0,2):[]; if(L.length===2) setOwners(x,[{id:L[0].id,share:.5},{id:L[1].id,share:.5}]); else setOwners(x,[])}}
+  else if(a==='half'&&ad.length>1){setOwners(x,[{id:ad[0].id,share:.5},{id:ad[1].id,share:.5}]); delete x.huf; hdSplitTyped.delete(key)}
+  else if(a==='7030'&&ad.length>1){setOwners(x,[{id:ad[0].id,share:.7},{id:ad[1].id,share:.3}]); delete x.huf; hdSplitTyped.delete(key)}
+  else if(a==='type'){hdSplitTyped.add(key); if(!x.split) x.split={}; x.owner=''; delete x.huf}
+  else if(a==='huf'){const U=hdHufs(); x.owner=''; delete x.split; delete x.first; x.huf=v[1]||(U.length===1?U[0].id:U.length?U[0].id:'?')}
+  if(x.huf==='?'&&a!=='huf') delete x.huf;
+  if(isDraft(id)){draft.t.add('owner'); draft.dirty=true} sheetDirty=true; rerender()},true);
+
+/* employer shares: grant, how they are given, price today; the schedule; what counts */
+function hdRsuCtl(list,x){
+  const r=x.rsu||{}, R=hdRsu(x), k=`${list}:${x.id}`, S=(key,v,t)=>`<button type="button" class="hd-sb${(r[key]||(key==='plan'?'rsu':key==='listed'?'in':'equal'))===v?' on':''}" data-hdrset="${k}:${key}:${v}">${t}</button>`;
+  const inp=(key,lab,ph,type)=>`<label>${lab}<input ${type==='date'?'type="date"':`inputmode="decimal" autocomplete="off"`} data-hdr="${k}:${key}" value="${esc(type==='date'?r[key]||'':r[key]!=null&&r[key]!==''?(type==='amt'?(+r[key]).toLocaleString('en-IN',{maximumFractionDigits:2}):r[key]):'')}" placeholder="${esc(ph||'')}"></label>`;
+  let h=`<div class="w hd-box"><div class="hd-row"><span class="hd-own-l">Kind of plan</span><div class="hd-seg">${S('plan','rsu','RSU (given)')}${S('plan','esop','ESOP (you pay)')}</div></div>
+    <div class="hd-row"><span class="hd-own-l">Listed</span><div class="hd-seg">${S('listed','in','In India')}${S('listed','abroad','Abroad')}</div></div>
+    <div class="fgrid">${inp('price',`Price of one share today (₹)`,'e.g. 2,400','amt')}${R.esop?inp('pay','Price you pay for one share (₹)','e.g. 800','amt'):''}${r.how==='dates'?'':inp('grant','Shares granted','e.g. 400')}${inp('on','Granted on','','date')}</div>
+    <div class="hd-row"><span class="hd-own-l">How they are given</span><div class="hd-seg">${S('how','equal','Equal parts each year')}${S('how','dates','Type each date')}</div>${r.how==='dates'?'':`<label class="hd-yrs">over <input inputmode="numeric" data-hdr="${k}:years" value="${esc(r.years||4)}" aria-label="Over how many years"> years</label>`}</div>`;
+  if(r.how==='dates'){const V=Array.isArray(r.vest)?r.vest:[];
+    h+=`<div class="hd-vest">${V.map((v,i)=>`<div class="hd-vr"><input type="date" data-hdr="${k}:vd:${i}" value="${esc(v.d||'')}" aria-label="Date given"><input inputmode="numeric" data-hdr="${k}:vn:${i}" value="${esc(v.n||'')}" placeholder="shares" aria-label="Shares given that day">${dayMs(v.d)<=Date.now()&&+v.n>0?`<input inputmode="decimal" data-hdr="${k}:vp:${i}" value="${esc(v.px||'')}" placeholder="₹ a share that day" aria-label="Price of one share that day">`:'<span class="hint">to come</span>'}<button type="button" class="lnk" data-hdrset="${k}:vdel:${i}">Remove</button></div>`).join('')}<button type="button" class="btn sm" data-hdrset="${k}:vadd:1">${ic('plus')}Add a date</button></div>`}
+  else if(R.rows.length) h+=`<div class="hd-vest">${R.rows.map(v=>`<div class="hd-vr${v.given?' on':''}"><span class="hd-vd">${hdDay(v.d)}</span><span class="hd-vn">${v.n.toLocaleString('en-IN')} · ${v.given?'given ✓':'to come'}</span>${v.given?`<label class="hd-px">₹ a share that day <input inputmode="decimal" data-hdr="${k}:px:${v.d}" value="${esc(v.px||'')}" placeholder="e.g. 2,000"></label>`:''}</div>`).join('')}</div>`;
+  if(R.on){const gv=R.rows.filter(v=>v.given), last=gv.at(-1);
+    h+=`<p class="hd-sum">Worth today: ${R.given.toLocaleString('en-IN')} given × ${R.esop?`(₹${R.price.toLocaleString('en-IN')} − ₹${R.pay.toLocaleString('en-IN')} you pay)`:'₹'+R.price.toLocaleString('en-IN')} = <b>${rs(R.worth)}</b>, counted in your net worth.${R.togo?` ${R.togo.toLocaleString('en-IN')} still to come (${fmt(R.togoV)} at today’s price) are not counted: they are yours only once given, and only if you still work there.`:''}</p>`;
+    if(last){const sal=gv.filter(v=>v.px>0), fy=t=>{const d=new Date(dayMs(t)), y=d.getMonth()>=3?d.getFullYear():d.getFullYear()-1; return `FY ${y}-${String(y+1).slice(2)}`};
+      h+=`<p class="mn-h hd-tax">Tax: to check with a CA. ${sal.length?sal.map(v=>`The ${rs(v.n*v.px)} they were worth on ${hdDay(v.d)} counted as salary for ${fy(v.d)}`).join('; ')+'; your employer took the tax from pay.':'What shares are worth on the day they are given counts as salary in that year; your employer takes the tax from pay. Type the price that day to see it.'} Later, the gain above ${sal.length?`₹${sal.at(-1).px.toLocaleString('en-IN')} a share`:'that day’s price'} is taxed when you cash them in.${r.listed==='abroad'?' Shares listed abroad are listed in the tax return each year, and count as long-term after 24 months.':''} As of FY 2026-27.</p>`}}
+  else h+=`<p class="mn-h">Type today’s price and the grant to see what is given and what is still to come. Until then, type the value of the shares already given in “Worth today”.</p>`;
+  return h+'</div>';
+}
+function hdFxCtl(list,x){
+  const f=hdFx(x), r=x.fx||{}, k=`${list}:${x.id}`;
+  return `<div class="w hd-box"><div class="fgrid"><label>Currency<select data-hdx="${k}:cur">${Object.keys(HD_CUR).map(c=>`<option value="${c}"${f.cur===c?' selected':''}>${HD_CUR[c][0].replace(/^./,s=>s.toUpperCase())}</option>`).join('')}</select></label>
+    <label>Amount in ${esc(f.name)}<input inputmode="decimal" autocomplete="off" data-hdx="${k}:amt" value="${esc(r.amt!=null&&r.amt!==''?(+r.amt).toLocaleString('en-IN',{maximumFractionDigits:2}):'')}" placeholder="e.g. 3,000"></label>
+    <label>Rupees for one ${esc(f.name.replace(/s$/,''))}<input inputmode="decimal" autocomplete="off" data-hdx="${k}:rate" value="${esc(r.rate||'')}" placeholder="e.g. 88.00"></label>
+    <label>Rate typed on<input type="date" data-hdx="${k}:on" value="${esc(r.on||'')}"></label></div>
+    ${f.on?`<p class="hd-sum">Worth today: ${esc(hdFxAmt(f))} × ${hdRs2(f.rate)} = <b>${rs(f.worth)}</b>${r.on?`, at the rate you typed on ${hdDay(r.on)}`:''}.</p>`:'<p class="mn-h">Type the amount and the rate; Roots works out the rupees. Until then, type the value in rupees in “Worth today”.</p>'}
+    <p class="mn-h hd-tax">Roots has no internet, so the rate is yours to type; its date shows so an old rate is noticed. Holdings abroad must be listed in the tax return each year, even with no income from them; gains count as long-term after 24 months. As of FY 2026-27 · to check with a CA.</p></div>`;
+}
+const hdMark=(list,id)=>{if(isDraft(id)){draft.t.add('value'); draft.dirty=true} sheetDirty=true};
+document.addEventListener('change',e=>{const el=e.target, d=el&&el.dataset; if(!d||!state||locked||!(d.hdr||d.hdx)) return;
+  const [list,id,key,sub2]=(d.hdr||d.hdx).split(':'), x=itemOf(list,id); if(!x) return; const v=el.value;
+  if(d.hdx){x.fx=Object.assign({cur:'USD'},x.fx); if(key==='cur') x.fx.cur=HD_CUR[v]?v:'USD'; else if(key==='on') x.fx.on=v; else{const n=hdNum(v); x.fx[key]=n>0?n:null; if(key==='rate'&&n>0) x.fx.on=isoOf(Date.now())}}
+  else{x.rsu=Object.assign({},x.rsu);
+    if(key==='on') x.rsu.on=v;
+    else if(key==='px'){x.rsu.px=Object.assign({},x.rsu.px); const n=hdNum(v); if(n>0) x.rsu.px[sub2]=n; else delete x.rsu.px[sub2]}
+    else if(key==='vd'||key==='vn'||key==='vp'){const V=x.rsu.vest=Array.isArray(x.rsu.vest)?x.rsu.vest.map(o=>Object.assign({},o)):[]; const i=+sub2; if(!V[i]) return; if(key==='vd') V[i].d=v; else{const n=hdNum(v); V[i][key==='vn'?'n':'px']=n>0?n:null}}
+    else{const n=hdNum(v); x.rsu[key]=n>0?(key==='grant'||key==='years'?Math.round(n):n):null}}
+  hdSync(x,true); hdMark(list,id); setTimeout(rerender,0)});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hdrset]'); if(!b||!state||locked) return; e.preventDefault();
+  const [list,id,key,v]=b.dataset.hdrset.split(':'), x=itemOf(list,id); if(!x) return; x.rsu=Object.assign({},x.rsu);
+  if(key==='vadd'){const V=x.rsu.vest=Array.isArray(x.rsu.vest)?x.rsu.vest.slice():[]; if(!V.length&&x.rsu.grant>0&&x.rsu.on){for(const r of hdRsu(Object.assign({},x,{rsu:Object.assign({},x.rsu,{how:'equal'})})).rows) V.push({d:r.d,n:r.n,px:r.px||null})} else V.push({d:'',n:null})}
+  else if(key==='vdel'){x.rsu.vest=(x.rsu.vest||[]).filter((_,i)=>i!==+v)}
+  else{x.rsu[key]=v; if(key==='how'&&v==='dates'&&!(x.rsu.vest||[]).length&&x.rsu.grant>0&&x.rsu.on) x.rsu.vest=hdRsu(Object.assign({},x,{rsu:Object.assign({},x.rsu,{how:'equal'})})).rows.map(r=>({d:r.d,n:r.n,px:r.px||null}))}
+  hdSync(x,true); hdMark(list,id); rerender()});
+
+/* ---- the holdings list says what the form knows ---- */
+{const o=ownMeta; ownMeta=function(h){let r=o.apply(this,arguments); try{
+  const full=state.holdings.find(y=>y.id===h.id)||h, w=hdOwnWords(full), u=hdHufOf(full);
+  if(w!=='Shared'&&r.startsWith('Shared')) r=esc(w)+r.slice(6);
+  else if(u&&r.startsWith(esc(ownerName(h.owner)))) r=esc(hdHufName(u))+r.slice(esc(ownerName(h.owner)).length);
+  const add=s=>{const i=r.indexOf('<span class="own-tag'); r=i<0?r+s:r.slice(0,i)+s+r.slice(i)};
+  const O=ownersOf(full).filter(x=>x.id); if(O.length>1&&!h.share) add(O.every(x=>Math.abs(x.share-O[0].share)<.001)?` · ${fmt(full.value*O[0].share)} each`:` · ${O.map(x=>esc(ownerName(x.id))+' '+fmt(full.value*x.share)).join(' · ')}`);
+  if(h.cls==='rsu'){const R=hdRsu(full); if(R.on){add(` · ${R.given.toLocaleString('en-IN')} of ${R.total.toLocaleString('en-IN')} given${R.next?` · next ${R.next.n.toLocaleString('en-IN')} on ${hdDay(R.next.d)}`:''}`); if(R.togo) r+=`<span class="own-tag">${R.togo.toLocaleString('en-IN')} to come, not counted</span>`}}
+  if(h.cls==='foreign'){const f=hdFx(full); if(f.on) add(` · ${esc(f.name)} · ${esc(hdFxAmt(f))} at ${hdRs2(f.rate)}${full.fx.on?`, typed ${hdShort(full.fx.on)}`:''}`)}
+  }catch(e){console.error(e)} return r}}
+
+/* ---- Family › People: the HUF, and net worth by person ---- */
+let hdHufEd=null; /* {id?, name, karta} while the HUF form is open */
+function hdPeopleCard(){
+  if(!state||!state.members.length) return '';
+  const B=hdByPerson(), R=B.rows, F=B.fam, ln=r=>r.incl&&r.incl.length?`<small>incl. ${r.incl.join(' and ')}</small>`:r.k==='s'?`<small>${r.what.length>3?r.what.slice(0,3).join(', ')+' and more':listAnd(r.what)}</small>`:r.k==='h'?`<small>${r.n} item${r.n===1?'':'s'} in its name</small>`:'';
+  const row=r=>`<tr class="hd-p-${r.k}"><td><b>${r.k==='p'?esc(r.name):r.k==='s'?'Shared, not split':esc(r.name)}</b>${ln(r)}</td><td class="r">${fmt(r.assets)}</td><td class="r">${r.debt?fmt(r.debt):'—'}</td><td class="r"><b>${fmt(r.net)}</b></td></tr>`;
+  const U=hdHufs(), noOwner=state.holdings.filter(h=>h.value>0&&!member(h.owner)&&!hdHufOf(h)&&!(h.split&&Object.keys(h.split).some(k=>member(k)&&h.split[k]>0)));
+  const huf=hdHufEd?`<div class="hd-huf-f"><label>Name of the HUF<input data-hdhuf="name" value="${esc(hdHufEd.name||'')}" placeholder="e.g. Sharma family HUF" autocomplete="off"></label><label>Who runs it (the karta)<select data-hdhuf="karta"><option value="">Not chosen</option>${adults().map(m=>`<option value="${m.id}"${hdHufEd.karta===m.id?' selected':''}>${esc(m.name)}</option>`).join('')}</select></label>
+      <p class="hd-huf-b"><button class="btn primary sm" data-act="hdHufSave">${hdHufEd.id?'Save':'Add the HUF'}</button><button class="btn sm" data-act="hdHufX">Cancel</button>${hdHufEd.id?`<button class="btn sm danger" data-act="hdHufDel" data-id="${esc(hdHufEd.id)}">Remove</button>`:''}</p></div>`:'';
+  const hufRows=U.length?'':`<tr class="hd-p-h0"><td><b>Your HUF</b><small>none added · <button class="lnk" data-act="hdHufNew">Add an HUF as an owner</button></small></td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>`;
+  return `<div class="card hd-people"><h2>Net worth by person</h2><p class="sub">What each person owns minus what they owe, with joint things split as you said. What is not split is on its own row, and so is an HUF.</p>
+    <div class="yp-tw"><table class="own-t hd-pt"><thead><tr><th>Owner</th><th class="r">Owns</th><th class="r">Owes</th><th class="r">Net worth</th></tr></thead><tbody>${R.map(row).join('')}${hufRows}</tbody>
+    <tfoot><tr><td>Family</td><td class="r">${fmt(F.assets)}</td><td class="r">${fmt(F.debt)}</td><td class="r">${fmt(F.net)}</td></tr></tfoot></table></div>
+    ${noOwner.length?`<p class="callout hd-nown">${ic('alert')}<span>${noOwner.length===1?`${esc((noOwner[0].name||CLASSES[noOwner[0].cls].label))} has no owner yet.`:`${noOwner.length} things have no owner yet: ${esc(listAnd(noOwner.slice(0,3).map(h=>h.name||CLASSES[h.cls].label)))}${noOwner.length>3?' and more':''}.`} Say whose ${noOwner.length===1?'it is':'they are'}, so that each person’s figure is whole (it matters for a Will). ${noOwner.slice(0,3).map(h=>`<button class="lnk" data-edit="holdings:${h.id}">Say whose: ${esc(h.name||CLASSES[h.cls].label)}</button>`).join(' ')}</span></p>`:''}
+    ${U.length?`<div class="hd-hufs">${U.map(u=>`<div class="hd-huf"><span><b>${esc(hdHufName(u))}</b><small>An HUF${member(u.karta)?`, run by ${esc(member(u.karta).name)}`:''}. Its tax (its own PAN, its own slabs) is not worked out in Roots: to check with a CA.</small></span><button class="btn sm" data-act="hdHufEdit" data-id="${esc(u.id)}">Change</button></div>`).join('')}</div>`:''}
+    ${huf}${U.length&&!hdHufEd?`<p class="hint hd-huf-n">To give the HUF something it owns, open the item and pick <b>An HUF</b> under “Owned by”.</p>`:''}</div>`;
+}
+{const o=vFamily; vFamily=function(){let r=o.apply(this,arguments); try{
+  if(sub.guide==='people'&&state&&state.members.length){
+    /* the Shared line above leaves out what an HUF owns, which has its own row in the card */
+    const hh=state.holdings.filter(h=>hdHufOf(h)), hl=state.loans.filter(l=>hdHufOf(l));
+    if(hh.length||hl.length){const a=scoped(state.holdings,'joint'), b=scoped(state.loans,'joint'), t0=totals(a,b).net, t1=totals(a.filter(x=>!hdHufOf(x)),b.filter(x=>!hdHufOf(x))).net, n0=a.length+b.length, n1=n0-hh.length-hl.length;
+      r=r.replace(`<b>${fmt(t0)}</b><span>net worth</span>`,`<b>${fmt(t1)}</b><span>net worth</span>`).replace(`(${fmt(t0)})`,`(${fmt(t1)})`).replace(`Not in any one person's name · ${n0} item${n0===1?'':'s'}`,`Not in any one person's name · ${n1} item${n1===1?'':'s'}`)}
+    const c=hdPeopleCard(), i=r.indexOf('<p class="hint">The amount on the right'); r=i>=0?r.slice(0,i)+c+r.slice(i):r+c}
+  }catch(e){console.error(e)} return r}}
+document.addEventListener('input',e=>{const el=e.target; if(el&&el.dataset&&el.dataset.hdhuf&&hdHufEd) hdHufEd[el.dataset.hdhuf]=el.value.slice(0,80)});
+document.addEventListener('change',e=>{const el=e.target; if(el&&el.dataset&&el.dataset.hdhuf&&hdHufEd) hdHufEd[el.dataset.hdhuf]=el.value.slice(0,80)});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act]'); if(!t||!state||locked) return; const a=t.dataset.act; if(!/^hd/.test(a)) return;
+  if(a==='hdHufGo'){e.preventDefault(); e.stopPropagation(); if(editing) fmClose(true); if(editing) return; tab='guide'; sub.guide='people'; hdHufEd={name:'',karta:(adults()[0]||{}).id||''}; render(); const f=document.querySelector('[data-hdhuf="name"]'); if(f){f.scrollIntoView({block:'center'}); f.focus()} return}
+  if(a==='hdHufNew'){hdHufEd={name:'',karta:(adults()[0]||{}).id||''}; render(); const f=document.querySelector('[data-hdhuf="name"]'); if(f) f.focus(); return}
+  if(a==='hdHufEdit'){const u=hdHufs().find(x=>x.id===t.dataset.id); if(u){hdHufEd={id:u.id,name:u.name||'',karta:u.karta||''}; render()} return}
+  if(a==='hdHufX'){hdHufEd=null; render(); return}
+  if(a==='hdHufSave'&&hdHufEd){const nm=String(hdHufEd.name||'').trim().slice(0,80)||'Our HUF', k=member(hdHufEd.karta)?hdHufEd.karta:'';
+    state.hufs=hdHufs(); if(hdHufEd.id){const u=state.hufs.find(x=>x.id===hdHufEd.id); if(u){u.name=nm; u.karta=k}} else state.hufs.push({id:'huf'+uid(),name:nm,karta:k});
+    const wasNew=!hdHufEd.id; hdHufEd=null; save(); render(); toast(wasNew?`Added “${esc(nm)}”. Pick it under “Owned by” on what it owns.`:'Saved.'); return}
+  if(a==='hdHufDel'){const id=t.dataset.id, u=hdHufs().find(x=>x.id===id); if(!u) return; const its=[...state.holdings,...state.loans].filter(x=>x.huf===id);
+    state.hufs=hdHufs().filter(x=>x!==u); for(const x of its) delete x.huf; hdHufEd=null; save(); render();
+    toast(`Removed “${esc(hdHufName(u))}”.${its.length?` ${its.length} item${its.length===1?' it owned is':'s it owned are'} now Shared.`:''}`,()=>{state.hufs=hdHufs().concat(u); for(const x of its) x.huf=id; save(); render()},9000); return}
+});
+
+/* ---- V2-A: what your money paid you this year ---- */
+SH_SUBS.flow.push(['flow','own','From what you own','arrowin','Income from what you own, dividends, interest']);
+try{ASK_GO.ownincome=['flow','own']; ASK_GO_NAME.ownincome='Income & spending · From what you own'}catch(e){}
+{const o=navFix; navFix=function(){const keep=tab==='flow'&&sub.flow==='own'; const r=o.apply(this,arguments); if(keep&&tab==='flow') sub.flow='own'; return r}}
+let hdFY=null; /* the first year of the financial year shown; null = this one */
+const hdFYNow=()=>NOW.getMonth()>=3?YEAR:YEAR-1;
+const hdFYName=y=>`FY ${y}-${String(y+1).slice(2)}`;
+/* A person's top slab, new regime, from the take-home pay Roots knows, worked back to pay before tax (X2 will own this). */
+function hdSlab(id,extra=0){
+  const m=member(id), S=rule('tax.new.slabs')||[[4e5,0],[8e5,5],[12e5,10],[16e5,15],[20e5,20],[24e5,25],[null,30]], sd=((rule('tax.stdded')||{}).new)||75000, rb=rule('tax.new.rebate')||{upto:12e5};
+  const tax=ti=>{if(ti<=rb.upto) return 0; let t=0, lo=0; for(const [hi,r] of S){const top=hi===null?Infinity:hi; if(ti>lo) t+=(Math.min(ti,top)-lo)*r/100; lo=top; if(ti<=top) break} return t*1.04};
+  const net=m&&working(m)?+m.income||0:0; let lo=net, hi=net*2+1e5;
+  for(let i=0;i<60&&net>0;i++){const g=(lo+hi)/2; if(g-tax(Math.max(0,g-sd))<net) lo=g; else hi=g}
+  const gross=net>0?Math.round(hi):0, ti=Math.max(0,gross-sd)+extra;
+  let rate=0; if(ti>rb.upto){let l=0; for(const [h,r] of S){const top=h===null?Infinity:h; if(ti>l) rate=r; l=top; if(ti<=top) break}}
+  return {rate,gross,ti,rebate:ti<=rb.upto};
+}
+/* hdIncome(fy): every line of income the family's holdings pay in one financial year, by person, with how each is taxed. */
+function hdIncome(fy){
+  if(!state) return null; fy=fy||hdFYNow(); const from=`${fy}-04-01`, to=`${fy+1}-03-31`, t0=dayMs(from), t1=dayMs(to), now=fy===hdFYNow();
+  const L=[], In=[], who=h=>{const u=hdHufOf(h); if(u) return {id:u.id,huf:true}; const O=ownersOf(h).filter(o=>o.id); return {id:firstHolder(h),first:O.length>1||h.mode==='joint'||h.mode==='jointall'}};
+  const pct=r=>`${+(+r).toFixed(2)}%`;
+  const txDiv=(state.txns||[]).filter(t=>t&&t.kind==='div'&&+t.amt>0&&dayMs(t.d)>=t0&&dayMs(t.d)<=t1);
+  for(const h of state.holdings.filter(h=>h.value>0)){
+    const r=h.intRate!=null&&h.intRate!==''&&isFinite(h.intRate)?+h.intRate:classRet(h), w=who(h), nm=(MF_CLS.has(h.cls)?mfName(h):h.name)||CLASSES[h.cls].label;
+    if(h.cls==='fd'&&r>0) L.push({k:'fd',t:'Interest on '+(/fd|deposit/i.test(nm)?'the FD':`“${nm}”`),s:`${fmt(h.value)} at ${pct(r)} a year`,...w,amt:Math.round(h.value*r/100),how:'fd',tds:'fd'});
+    else if(h.cls==='post'&&r>0&&h.ptype!=='ppf'&&h.ptype!=='ssy') L.push({k:'post',t:`Interest on “${nm}”`,s:`${fmt(h.value)} at ${pct(r)} a year`,...w,amt:Math.round(h.value*r/100),how:'slab',tds:'post'});
+    else if(h.cls==='bonds'&&r>0) L.push({k:'bond',t:`Interest on “${nm}”`,s:`${fmt(h.value)} at ${pct(r)} a year`,...w,amt:Math.round(h.value*r/100),how:h.btype==='taxfree'?'free':'slab',tds:'bond'});
+    else if(h.cls==='cash'&&r>0) L.push({k:'sav',t:'Interest on savings',s:`${fmt(h.value)} at about ${pct(r)}`,...w,amt:Math.round(h.value*r/100),how:'sav',tds:'none'});
+    else if(h.cls==='epf'||h.cls==='ppf'||h.cls==='ssy'||h.cls==='nps') In.push({k:h.cls,h,...w,amt:Math.round(h.value*r/100),r});
+  }
+  const divH=new Set(txDiv.map(t=>t.h));
+  for(const id of divH){const h=state.holdings.find(x=>x.id===id); if(!h) continue; const xs=txDiv.filter(t=>t.h===id), amt=Math.round(xs.reduce((s,t)=>s+(+t.amt),0));
+    L.push({k:'divx',t:MF_CLS.has(h.cls)?'Payouts from a fund (IDCW)':'Dividends',s:`${esc((MF_CLS.has(h.cls)?mfName(h):h.name)||'')} · ${xs.length} payout${xs.length===1?'':'s'}`,...who(h),amt,how:'slab',tds:'div',got:true})}
+  for(const x of state.incomes||[]){const amt=Math.round(incMonthly(x)*12); if(!(amt>0)) continue;
+    const base={id:member(x.owner)?x.owner:'',amt,s:`${fmt(x.amount)} ${(FREQ[x.freq]||FREQ.m)[0].toLowerCase()}`};
+    if(x.type==='dividend'){if(divH.size) continue; L.push({k:'div',t:x.name||'Dividends',...base,s:'shares and funds held directly',how:'slab',tds:'div'})}
+    else if(x.type==='lent'){const lh=state.holdings.find(h=>h.cls==='lent'&&h.value>0&&(!x.owner||h.owner===x.owner||!member(h.owner)));
+      L.push({k:'lent',t:x.name||'Interest on money you lent',...base,s:`${fmt(incMonthly(x))} a month${lh?` on ${fmt(lh.value)} lent · ${pct(incMonthly(x)*12/lh.value*100)} a year`:''}`,how:'lent',tds:'lent'})}
+    else if(x.type==='interest') L.push({k:'int',t:x.name||'Interest paid out to you',...base,how:'slab',tds:'fd'});
+    else if(x.type==='rent') L.push({k:'rent',t:x.name||'Rent',...base,how:'rent',tds:'rent'})}
+  const by={}; for(const l of L){const k=l.id||''; (by[k]=by[k]||{id:k,amt:0,tax:0,lines:[]}); by[k].amt+=l.amt; by[k].lines.push(l)}
+  for(const k of Object.keys(by)){const P=by[k], tx=P.lines.filter(l=>l.how!=='free').reduce((s,l)=>s+(l.how==='rent'?l.amt*.7:l.amt),0), sl=member(k)?hdSlab(k,tx):null;
+    P.slab=sl; P.rate=sl?sl.rate:null; P.tax=sl&&!sl.rebate?Math.round(tx*sl.rate/100*1.04):0}
+  const total=L.reduce((s,l)=>s+l.amt,0); let spend=0; try{spend=budget().exp}catch(e){}
+  return {fy,from,to,now,lines:L,inside:In,by,total,mo:total/12,spend,pctSpend:spend>0?total/12/spend:null,tax:Object.values(by).reduce((s,p)=>s+p.tax,0),rec:!!txDiv.length};
+}
+const HD_CHK='<span class="hd-chk" title="Not in the research notes yet: to check before relying on it">check</span>';
+function hdTaxTxt(l,P){const r=P&&P.rate!=null?P.rate:null, poss=l.id&&member(l.id)?ckPoss(ownerName(l.id)):'the owner’s', at=r===null?`At ${poss} slab`:P.slab&&P.slab.rebate?`Added to ${poss} income; no tax while the total stays under ₹12 L (the new-regime rebate)`:`At ${poss} slab, ${r}%`;
+  return {fd:`${at}, each year as it is earned, even if the bank pays it only at the end.`,slab:`${at}.`,sav:`${at}. The ₹10,000 savings-interest deduction (section 153, earlier 80TTA) is in the old regime only; Roots works your tax in the new.`,
+    lent:`${at}. Keep a note of what was paid and when.`,rent:`House property: 30% is taken off for repairs, the rest ${r===null?'at the slab':`at ${r}%`}, after the property tax you paid.`,free:'Not taxed (a tax-free bond).'}[l.how]||`${at}.`}
+function hdTdsTxt(l){return {fd:l.amt>5e4?`The bank cuts 10% above ₹50,000 a year ${HD_CHK}`:`None: below the bank’s limit of ₹50,000 a year ${HD_CHK}`,post:`Usually none ${HD_CHK}`,bond:`Depends on the bond ${HD_CHK}`,none:'None',
+  div:l.amt>1e4?`Cut at 10% above ₹10,000 from one company in a year ${HD_CHK}`:`None: under ₹10,000 from each company ${HD_CHK}`,lent:`None: a person paying a relative usually cuts no TDS ${HD_CHK}`,rent:`None unless the rent is over ₹50,000 a month ${HD_CHK}`}[l.tds]||'—'}
+function hdIncView(){
+  const fy=hdFY||hdFYNow(), I=hdIncome(fy); if(!I) return '';
+  const fyBtns=[hdFYNow()-1,hdFYNow()].map(y=>`<button class="hd-sb${y===fy?' on':''}" data-act="hdFY" data-y="${y}">${hdFYName(y)}</button>`).join('');
+  const dt=(s)=>hdDay(s), head=`<div class="hd-fy"><div class="hd-seg" role="group" aria-label="Financial year">${fyBtns}</div><span class="hint">${dt(I.from)} – ${dt(I.to)} · ${I.now?`whole year, as expected on ${hdDay(isoOf(Date.now()))}`:'worked out from today’s amounts'}</span><span class="hd-sp"></span><span class="hint">Rules as of FY 2026-27, to check with a CA</span><button class="btn sm" data-act="hdIncPrint">${ic('file')}For your CA…</button></div>`;
+  if(!I.lines.length&&!I.inside.length) return head+emptyCard('Nothing paid out yet','When you add FDs, savings, shares or money lent, and income like dividends or rent under Money in, Roots shows here what they pay you each year and how it is taxed.');
+  const ppl=[...state.members.filter(m=>!isDep(m)||I.by[m.id]).map(m=>m.id),...Object.keys(I.by).filter(k=>!member(k))].filter((v,i,a)=>a.indexOf(v)===i);
+  const nameOf=k=>member(k)?esc(ownerName(k)):hdHufs().find(u=>u.id===k)?esc(hdHufName(hdHufs().find(u=>u.id===k))):'Shared';
+  const kinds=P=>{const w=[...new Set(P.lines.map(l=>({fd:'FD',post:'post office',bond:'bonds',sav:'savings',div:'dividends',divx:'dividends',lent:'money lent',int:'interest',rent:'rent'}[l.k])))]; return listAnd(w)};
+  const tile=k=>{const P=I.by[k]; if(!P) {const m=member(k); const why=state.holdings.some(h=>portion(h,k)>0&&MF_CLS.has(h.cls))?'the funds are Growth, so nothing is paid out':'nothing in this name pays out'; const ins=I.inside.some(x=>x.id===k)?`; ${I.inside.filter(x=>x.id===k).map(x=>({epf:'PF',ppf:'PPF',ssy:'Sukanya Samriddhi',nps:'NPS'}[x.k])).filter((v,i,a)=>a.indexOf(v)===i).join(' and ')} interest stays inside`:''; return `<div class="hd-tile"><b>₹0</b><span>paid out</span><small>${m?esc(m.name):'Shared'} · ${why}${ins}</small></div>`}
+    return `<div class="hd-tile"><b>${fmt(P.amt)}</b><small>${nameOf(k)} · ${esc(kinds(P))}${P.tax?` · about ${rs(P.tax)} tax at ${member(k)?ckPoss(ownerName(k)):'the'} slab`:P.slab&&P.slab.rebate?' · no tax under the new-regime rebate':!member(k)?' · say whose it is to see the tax':''}</small></div>`};
+  const row=l=>{const P=I.by[l.id||'']; return `<tr><td><b>${esc(l.t)}</b><small>${l.s}${l.got?' · received, from your statements':''}</small></td><td>${nameOf(l.id)}${l.first?'<small>first-named</small>':''}</td><td class="r">${fmt(l.amt)}${l.got?'':'<small>expected</small>'}</td><td class="hd-tx">${hdTaxTxt(l,P)}</td><td class="hd-tx">${hdTdsTxt(l)}</td></tr>`};
+  const sums=ppl.filter(k=>I.by[k]).map(k=>{const P=I.by[k]; return `<tr class="sum"><td>${nameOf(k)}, this year</td><td></td><td class="r">${fmt(P.amt)}</td><td>${P.tax?`Tax about ${rs(P.tax)} at ${P.rate}% + 4% cess ${HD_CHK}`:P.slab&&P.slab.rebate?'No tax: under the new-regime rebate':'—'}</td><td>₹0 cut</td></tr>`}).join('');
+  const inside=I.inside.length?(()=>{const g={}; for(const x of I.inside){(g[x.k]=g[x.k]||[]).push(x)} const lim=rule('pf.taxInt')||{limit:25e4};
+    const rows=Object.entries(g).map(([k,xs])=>{const amt=xs.reduce((s,x)=>s+x.amt,0), ws=[...new Set(xs.map(x=>x.id))], wh=ws.length>1?'Both':nameOf(ws[0]), own=xs.map(x=>(x.h.monthly||0)*12);
+      const how=k==='epf'?(own.every(v=>v<=lim.limit)?`Not taxed: what ${ws.length>1?'each of you puts':'you put'} in each year (${own.filter(v=>v>0).map(v=>fmt(v)).join(' and ')||'nothing typed'}) is under ${fmt(lim.limit)}.`:`The interest on what you put in above ${fmt(lim.limit)} a year is taxed at your slab.`)
+        :k==='nps'?'Not taxed while it grows; the NPS rules at 60 decide what is taxed when it is taken out.':'Not taxed: the interest is tax-free.';
+      return `<tr><td><b>${{epf:'PF interest',ppf:'PPF interest',ssy:'Sukanya Samriddhi interest',nps:'NPS growth'}[k]}</b><small>${xs.map(x=>fmt(x.h.value)).join(' and ')} at ${xs.map(x=>+x.r.toFixed(2)+'%').filter((v,i,a)=>a.indexOf(v)===i).join(' and ')}</small></td><td>${wh}</td><td class="r">about ${fmt(amt)}</td><td class="hd-tx">${how}</td><td>—</td></tr>`}).join('');
+    return `<tr class="hd-gh"><td colspan="5">Grows inside, not paid out · not counted above</td></tr>${rows}<tr><td><b>Gains in funds and shares</b></td><td>${ppl.length>1?'Both':nameOf(ppl[0])}</td><td class="r">—</td><td class="hd-tx">Taxed only when units are taken out.</td><td>—</td></tr>`})():'';
+  const youK=ppl.find(k=>I.by[k]&&I.by[k].tax>0), Y=youK?I.by[youK]:null;
+  const notCut=I.tax>0?`<p class="callout hd-cut">${ic('alert')}<span><b>${rs(I.tax)} is not cut at source.</b> ${ppl.filter(k=>I.by[k]&&I.by[k].tax>0).length>1?'Salary TDS covers salary,':'Your salary’s TDS covers your salary,'} not this. Two common ways: tell the employer about this income so it is added to the salary TDS, or pay advance tax in the year. Which, and by when, is for your CA ${HD_CHK}.</span></p>`:'';
+  const r=Y?Y.rate:0, k=1-r/100*1.04, fd=I.lines.find(l=>l.k==='fd'), sv=I.lines.find(l=>l.k==='sav'), fdR=fd?state.holdings.find(h=>h.cls==='fd'&&h.value>0):null, fdr=fdR?(fdR.intRate!=null&&fdR.intRate!==''?+fdR.intRate:classRet(fdR)):null, svr=state.holdings.filter(h=>h.cls==='cash'&&h.value>0).map(classRet)[0], inf=state.levers.inflation;
+  const yard=Y&&(fdr||svr)?`<div class="card hd-yard"><h2>Interest after tax, against prices</h2><p>At ${ckPoss(ownerName(youK))} ${r}% slab, ${[fdr?`the FD’s ${+fdr.toFixed(2)}% keeps about ${+(fdr*k).toFixed(1)}%`:'',svr?`savings keep about ${+(svr*k).toFixed(1)}%`:''].filter(Boolean).join(' and ')}. Prices rise about ${inf}% a year, so ${Math.max(fdr||0,svr||0)*k<inf?'this money buys a little less each year':'this money keeps up with prices, just'}.</p><p class="hint">Interest is taxed every year at the slab, so after tax it often trails prices. Shares and equity funds are taxed only when units are taken out. Roots does the sums; it does not file a return.</p></div>`:'';
+  return head+`<div class="card hd-inc" id="hdInc"><h2>What your money paid you ${I.now?'this year':'in '+hdFYName(fy)}</h2>
+    <div class="hd-top"><div class="hd-tile hd-big"><b>${fmt(I.total)}</b><small>about ${fmt(Math.round(I.mo/100)*100)} a month${I.pctSpend?` · pays for ${(I.pctSpend*100).toFixed(1)}% of your monthly spending`:''}</small></div>${ppl.map(tile).join('')}</div>
+    <div class="yp-tw"><table class="own-t hd-it"><thead><tr><th>What paid you</th><th>Whose</th><th class="r">${I.now?'This year':hdFYName(fy)}</th><th>How it is taxed</th><th>Tax cut at source (TDS)</th></tr></thead><tbody>${I.lines.map(row).join('')}${sums}${inside}</tbody></table></div>
+    <p class="hint">${I.now?'Expected for the whole year from the amounts in Roots':'Worked out from today’s amounts: Roots keeps no record of last year’s balances'}. FD and savings interest are rate × worth${I.rec?'; dividends are what your statements show as paid':''}. Once bank statements come in, each line can show what was actually paid and on which date. The bank’s interest certificate and the dividend statements are the final word. Interest from Money in is added here; <a href="#" data-tab="flow" data-sub="in">Money in</a> keeps its own list.</p></div>`+notCut+yard;
+}
+{const o=vFlow; vFlow=function(){if(state&&sub.flow==='own') return flowNav()+hdIncView(); let r=o.apply(this,arguments);
+  try{if(sub.flow==='in'&&state&&state.holdings.length) r+=`<p class="hint hd-link">What your FDs, savings, shares and money lent pay you, by person and how it is taxed: <a href="#" data-tab="flow" data-sub="own">From what you own ›</a></p>`}catch(e){console.error(e)} return r}}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act="hdFY"],[data-act="hdIncPrint"]'); if(!t||!state||locked) return; e.preventDefault();
+  if(t.dataset.act==='hdFY'){hdFY=+t.dataset.y===hdFYNow()?null:+t.dataset.y; render(); return}
+  document.body.classList.add('hd-print'); window.print(); setTimeout(()=>document.body.classList.remove('hd-print'),500)});
+
+/* ---- V5-A: since your last file ----
+   hdFileIn(kind, o) is the one hook. Call it after a file has been applied (values, units, transactions saved in state).
+   kind: 'statement' (a holdings file or a consolidated statement), 'prices' (the daily price file), 'fees' (a file of yearly costs).
+   o (all optional): {file: its name, asOf: 'YYYY-MM-DD' or ms (the file's date), ids: [holding ids the file covers],
+     owner: member id, tag: a number to undo with (hdUndo(tag)),
+     folios: [{h, folio, nominee: true|false, opened: 'YYYY-MM-DD', amt, oldNominee}] (a statement that lists folios and nominees),
+     kinds: {holdingId: 'Flexi Cap Fund'} (the kind each fund is listed under), inFile: {holdingId: true|false} (prices),
+     costs: {holdingId: 0.75} (fees: yearly cost, % a year), gone: [holding ids not in this file], fall: true when shares fell 10%}.
+   It compares each holding with what the last file of the same kind said (state.hdFacts[kind][id]), keeps the new facts, adds the
+   changes to state.hdAlerts, saves, and returns the new alerts. Missed SIPs are read from state.txns (kind 'sip'). The first file of
+   a kind is only remembered. Roots keeps the figures it compares (cost, kind, plan, option, folios, nominee yes or no), not the file. */
+const HD_FILE={statement:'Statement',prices:'Price file',fees:'Fee file'};
+const hdKindWord=s=>{let t=String(s||'').replace(/^.*?\(|\)\s*$/g,'').replace(/^[^-–:]*scheme\s*[-–:]\s*/i,'').replace(/^(equity|debt|hybrid|solution oriented|other)\s*[:–-]\s*/i,'').replace(/\bfunds?\b/ig,'').replace(/\s+/g,' ').trim().toLowerCase(); return t.replace(/\b(large|mid|small|flexi|multi) cap\b/g,'$1-cap')};
+const hdRisk=w=>/overnight|liquid|money market/.test(w)?0:/gilt|duration|psu|corporate|debt|bond|floater|credit|banking/.test(w)?1:/conservative|arbitrage|equity savings/.test(w)?1.5:/hybrid|balanced|asset/.test(w)?2:/index|large-cap|etf/.test(w)&&!/mid|small/.test(w)?3:/small|sector|thematic/.test(w)?6:/mid/.test(w)&&!/large/.test(w)?5:/flexi|multi|large & mid|focused|value|contra|elss|dividend yield/.test(w)?4:3;
+function hdFact(h){
+  const i=h&&h.imp||{}, f={};
+  if(i.sub||i.cat) f.cat=String(i.sub||i.cat).slice(0,80);
+  if(MF_CLS.has(h.cls)){const [p,ps]=mfPlan(h), [o,os]=mfOpt(h); if(p&&ps!=='you') f.plan=p; if(o&&os!=='you') f.opt=o}
+  f.folios=Array.isArray(i.folios)?i.folios.slice(0,60).map(String):[];
+  if(i.noms&&typeof i.noms==='object') f.noms=Object.fromEntries(Object.entries(i.noms).slice(0,60).map(([k,v])=>[String(k),!!v]));
+  if(h.code) f.code=String(h.code); if(h.fundFee!=null&&h.fundFee!==''&&isFinite(h.fundFee)) f.cost=+h.fundFee;
+  return f;
+}
+const hdStash=new Map();
+function hdFileIn(kind,o){
+  o=o&&typeof o==='object'?o:{}; if(!state||locked||!HD_FILE[kind]) return [];
+  const at=Date.now(), t=typeof o.asOf==='number'?o.asOf:dayMs(o.asOf), asOf=isoOf(isFinite(t)?Math.min(t,at):at);
+  const F=state.hdFiles=state.hdFiles&&typeof state.hdFiles==='object'?state.hdFiles:{}, FA=state.hdFacts=state.hdFacts&&typeof state.hdFacts==='object'?state.hdFacts:{}, facts=FA[kind]=FA[kind]&&typeof FA[kind]==='object'?FA[kind]:{};
+  let ids=Array.isArray(o.ids)?o.ids.slice():kind==='statement'?state.holdings.filter(h=>h.src&&h.src.how==='statement'&&h.src.at===asOf).map(h=>h.id):kind==='prices'?state.holdings.filter(h=>h.code).map(h=>h.id):Object.keys(o.costs||{});
+  const hs=[...new Set(ids)].map(id=>state.holdings.find(h=>h.id===id)).filter(Boolean), prevF=F[kind]&&F[kind].last||null, out=[], A=state.hdAlerts=Array.isArray(state.hdAlerts)?state.hdAlerts:[];
+  const tag=o.tag??at; hdStash.set(tag,{kind,facts:JSON.stringify(Object.fromEntries(hs.map(h=>[h.id,facts[h.id]||null]))),file:JSON.stringify(F[kind]||null)}); if(hdStash.size>12) hdStash.delete(hdStash.keys().next().value);
+  const add=(k,h,x)=>{const key=[kind,k,h.id,x.was??'',x.now??'',x.d??''].join('|'); if(A.some(a=>a.key===key)||out.some(a=>a.key===key)) return;
+    out.push({id:'hd'+uid(),key,k,kind,h:h.id,who:h.owner||'',name:String((MF_CLS.has(h.cls)?mfName(h):h.name)||CLASSES[h.cls].label).slice(0,120),at,asOf,vs:x.vs||null,file:String(o.file||'').slice(0,80),tag,seen:false,ans:null,...x})};
+  const fl=Array.isArray(o.folios)?o.folios.filter(x=>x&&x.h&&x.folio!=null):[];
+  for(const h of hs){
+    const was=facts[h.id]||null, now=hdFact(h);
+    if(kind==='prices'){if(o.kinds&&o.kinds[h.id]) now.pkind=String(o.kinds[h.id]).slice(0,80); now.inFile=o.inFile&&h.id in o.inFile?!!o.inFile[h.id]:true}
+    if(kind==='statement'&&o.kinds&&o.kinds[h.id]) now.cat=String(o.kinds[h.id]).slice(0,80);
+    if(kind==='fees'&&o.costs&&o.costs[h.id]!=null&&isFinite(o.costs[h.id])) now.cost=+o.costs[h.id];
+    for(const x of fl.filter(x=>x.h===h.id)){now.noms=Object.assign({},now.noms,{[String(x.folio)]:!!x.nominee}); if(!now.folios.includes(String(x.folio))) now.folios.push(String(x.folio))}
+    if(was){const vs=was.asOf||null;
+      if(kind==='statement'||kind==='prices'){const a=kind==='prices'?was.pkind:was.cat, b=kind==='prices'?now.pkind:now.cat;
+        if(a&&b&&hdKindWord(a)!==hdKindWord(b)) add('kind',h,{was:hdKindWord(a),now:hdKindWord(b),vs})}
+      if(kind==='statement'){
+        if(was.plan&&now.plan&&was.plan!==now.plan) add('plan',h,{was:was.plan,now:now.plan,vs,what:'plan'});
+        if(was.opt&&now.opt&&was.opt!==now.opt) add('plan',h,{was:was.opt,now:now.opt,vs,what:'opt'});
+        for(const f of now.folios.filter(f=>!(was.folios||[]).includes(f))){const fx=fl.find(x=>x.h===h.id&&String(x.folio)===f), nm=fx?!!fx.nominee:now.noms&&f in now.noms?now.noms[f]:null;
+          if(nm===false) add('nom',h,{now:f,vs,d:fx&&fx.opened||'',amt:fx&&+fx.amt>0?+fx.amt:0,old:fx&&fx.oldNominee?String(fx.oldNominee).slice(0,60):(was.noms&&Object.values(was.noms).some(Boolean)&&h.nominee?String(h.nominee).slice(0,60):'')})}}
+      if(kind==='prices'&&was.inFile&&now.inFile===false) add('closed',h,{vs,now:'gone'});
+      if(kind==='fees'&&was.cost!=null&&now.cost!=null&&Math.abs(now.cost-was.cost)>=.1-1e-9) add('cost',h,{was:was.cost,now:now.cost,vs,amt:Math.round((h.value||0)*(now.cost-was.cost)/100)});
+    } else if(kind==='statement') for(const x of fl.filter(x=>x.h===h.id&&x.nominee===false)) add('nom',h,{now:String(x.folio),d:x.opened||'',amt:+x.amt>0?+x.amt:0,old:x.oldNominee?String(x.oldNominee).slice(0,60):''});
+    facts[h.id]=Object.assign(now,{asOf});
+  }
+  /* a SIP that did not come in: the transactions say a monthly instalment was due before this file's date */
+  if(kind==='statement') for(const h of hs.filter(h=>h.monthly>0)){
+    const S=(state.txns||[]).filter(x=>x&&x.h===h.id&&x.kind==='sip'&&isFinite(dayMs(x.d))&&dayMs(x.d)<=dayMs(asOf)).sort((a,b)=>dayMs(a.d)-dayMs(b.d)); if(S.length<2) continue;
+    const L=S.at(-1), d=new Date(dayMs(L.d)), due=new Date(d.getFullYear(),d.getMonth()+1,d.getDate()).getTime();
+    if(dayMs(asOf)>due+7*864e5) add('sip',h,{was:L.d,now:isoOf(due),d:isoOf(due),amt:Math.round(+L.amt||0),vs:prevF&&prevF.asOf||null})}
+  const mine=out.map(a=>a.k), ok=[];
+  if(prevF){
+    if(kind==='statement'){if(!mine.includes('kind')) ok.push('No fund changed its kind'); if(!mine.includes('plan')) ok.push(hs.some(h=>MF_CLS.has(h.cls))&&hs.filter(h=>MF_CLS.has(h.cls)).every(h=>mfOpt(h)[0]==='growth')?'Plans and options the same (all Growth)':'Plans and options the same');
+      if(!(o.gone&&o.gone.length)) ok.push(`Every holding from ${hdDay(prevF.asOf)} is in this file`); if(!o.fall) ok.push('Shares and funds not 10% lower');
+      if(hs.some(h=>h.monthly>0&&(state.txns||[]).some(x=>x&&x.h===h.id&&x.kind==='sip'))&&!mine.includes('sip')) ok.push('Every SIP came in')}
+    if(kind==='prices'){if(!mine.includes('kind')) ok.push('No fund changed its kind'); if(!mine.includes('closed')) ok.push(`Every fund from ${hdDay(prevF.asOf)} is in this file`)}
+    if(kind==='fees'&&!mine.includes('cost')) ok.push('No yearly cost moved by 0.1 point or more')}
+  F[kind]={last:{at,asOf,file:String(o.file||'').slice(0,80),n:hs.length,owner:o.owner||'',ok,first:!prevF,tag},prev:prevF?{at:prevF.at,asOf:prevF.asOf,file:prevF.file}:null};
+  state.hdAlerts=A.concat(out).slice(-80);
+  save(); return out;
+}
+/* undo of a file: its changes go, and the facts it replaced come back */
+function hdUndo(tag){const s=hdStash.get(tag); if(!s||!state) return; hdStash.delete(tag);
+  const FA=state.hdFacts||{}, facts=FA[s.kind]||{}; for(const [id,v] of Object.entries(JSON.parse(s.facts))){if(v) facts[id]=v; else delete facts[id]}
+  const f=JSON.parse(s.file); if(state.hdFiles){if(f) state.hdFiles[s.kind]=f; else delete state.hdFiles[s.kind]}
+  state.hdAlerts=(state.hdAlerts||[]).filter(a=>a.tag!==tag)}
+/* the existing readers call the hook */
+{const o=applyImport; applyImport=function(){const r=o.apply(this,arguments); try{const d=imp&&imp.done, j=d&&d.job;
+  if(j&&!j.undone&&!j.hd){j.hd=true; const fall=!!(state.moments&&state.moments.fall&&state.moments.fall.at===j.at);
+    hdFileIn('statement',{file:d.file,asOf:j.asOf,ids:[...j.added,...j.changed.map(c=>c[0])],owner:d.owner||'',gone:j.flagged||[],fall,tag:j.at}); render()}}catch(e){console.error(e)} return r}}
+{const o=impUndo; impUndo=function(job){try{if(job&&job.hd&&!job.undone) hdUndo(job.at)}catch(e){console.error(e)} return o.apply(this,arguments)}}
+/* the price file: the kind each fund is listed under (its section line), kept beside the prices it already reads */
+{const o=prcParse; prcParse=function(text){const P=o.apply(this,arguments); try{const K={}; let cur='';
+  for(const raw of String(text||'').split(/\r?\n/)){const ln=raw.trim(); if(!ln) continue; if(!/[;|\t]/.test(ln)){const m=/schemes?\s*\(([^)]+)\)/i.exec(ln); if(m) cur=m[1].trim().slice(0,80); continue}
+    const c=/^\s*(\d{3,8})\s*[;|\t]/.exec(ln); if(c&&cur&&P.nav[c[1]]) K[c[1]]=cur}
+  P.kinds=K}catch(e){console.error(e)} return P}}
+{const o=prcApply; prcApply=function(){const P=prc; let c=null; try{if(P&&!P.done&&!P.err&&!P.how) c=prcCalc()}catch(e){} const r=o.apply(this,arguments);
+  try{if(c&&prc&&prc.done&&prc.done.job&&!prc.done.job.hd){const j=prc.done.job; j.hd=true; const K=P.kinds||{}, kinds={}, inFile={}, ids=[];
+    for(const h of state.holdings.filter(h=>h.code&&h.value>0)){ids.push(h.id); inFile[h.id]=!!P.nav[h.code]; if(K[h.code]) kinds[h.id]=K[h.code]}
+    hdFileIn('prices',{file:P.file,asOf:P.asOf||Date.now(),ids,kinds,inFile,tag:j.at}); render()}}catch(e){console.error(e)} return r}}
+{const o=prcUndo; prcUndo=function(){try{const j=prc&&prc.done&&prc.done.job; if(j&&j.hd&&!j.undone) hdUndo(j.at)}catch(e){console.error(e)} return o.apply(this,arguments)}}
+
+/* the alerts, in words */
+const hdNew=()=>state&&Array.isArray(state.hdAlerts)?state.hdAlerts.filter(a=>!a.seen&&!a.ans):[];
+const hdLast=()=>{const F=state&&state.hdFiles||{}; return state&&Array.isArray(state.hdAlerts)?state.hdAlerts.filter(a=>F[a.kind]&&F[a.kind].last&&a.at>=F[a.kind].last.at):[]};
+const HD_MARK={nom:'●',sip:'■',cost:'▲',kind:'◆',plan:'◆',closed:'○'};
+function hdWho(a){const h=state.holdings.find(x=>x.id===a.h); return h?esc(hdOwnWords(h)):esc(ownerName(a.who))}
+function hdNm(a){const h=state.holdings.find(x=>x.id===a.h), [p]=h&&MF_CLS.has(h.cls)?mfPlan(h):['']; return `${esc(a.name)}${p?`, ${p==='regular'?'Regular':'Direct'} plan`:''}`}
+function hdGoalOf(h){try{const cl=potClaims(); const g=(cl.get(h.id)||[])[0]; if(g){const G=state.goals.find(x=>x.id===g.g); if(G) return {n:G.name||'a goal',y:G.year-YEAR}} const G=h.goal&&state.goals.find(x=>x.id===h.goal); if(G) return {n:G.name||'a goal',y:G.year-YEAR}}catch(e){}
+  const m=member(h.owner)||adults()[0]; return m?{n:'Retirement',y:Math.max(0,(m.retire||60)-age(m))}:null}
+function hdShortTxt(a){const pl=a.what==='opt'?'option':'plan';
+  return {nom:`A new ${esc(a.name)} folio has no nominee`,sip:`The ${esc(a.name)} SIP did not come in on ${hdShort(a.d)}`,cost:`${esc(a.name)}’s yearly cost: ${a.was}% → ${a.now}%`,kind:`${esc(a.name)} changed its kind: ${esc(a.was)} → ${esc(a.now)}`,
+    plan:`${esc(a.name)}’s ${pl}: ${esc(hdPlanW(a.was))} → ${esc(hdPlanW(a.now))}`,closed:`${esc(a.name)} is not in the latest price file`}[a.k]||esc(a.name)}
+const hdPlanW=w=>({direct:'Direct',regular:'Regular',growth:'Growth',idcw:'IDCW'}[w]||w);
+function hdAlertHTML(a){
+  const h=state.holdings.find(x=>x.id===a.h)||{}, who=hdWho(a), src=`from the ${a.kind==='statement'?'statement':a.kind==='prices'?'price file':'fee file'}`, done=a.ans?`<span class="hd-ans">${ic('okc')}${esc({added:'You added a nominee',stopped:'You stopped it: Roots no longer counts it',moved:'You moved it to another plan',goes:'It goes on',noted:'Noted'}[a.ans]||'Noted')}</span>`:'';
+  const B=(ans,t,pri)=>`<button class="btn sm${pri?' primary':''}" data-hdal="${a.id}:${ans}">${t}</button>`;
+  let t='', p='', act='';
+  if(a.k==='nom'){const G=member(h.owner)&&state.members.find(m=>m.rel==='spouse'&&m.id!==h.owner); t='A new folio has no nominee';
+    p=`${hdNm(a)}, ${who}. A new folio${a.d?` opened on ${hdDay(a.d)}`:''}${a.amt?` holds ${fmt(a.amt)}`:''}. ${a.old?`Your older folio names ${esc(a.old)}; this`:'This'} one names no one. Without a nominee, ${G?esc(G.name):'your family'} would need more papers to claim it.`;
+    act=B('added','Done, I added one',1)+`<a href="#" data-tab="guide" data-sub="wills">How to add a nominee ›</a>`}
+  else if(a.k==='sip'){t='A SIP did not come in'; p=`${hdNm(a)}, ${who}. No instalment on ${hdDay(a.d)}; the last was ${fmt(a.amt)} on ${hdDay(a.was)}.${h.monthly>0?` Roots still counts ${fmt(h.monthly)} a month in your plan and retirement figures.`:''}`;
+    act=h.monthly>0?B('stopped','We stopped it')+B('moved','We moved it to another plan')+B('goes','It will go on'):''}
+  else if(a.k==='cost'){const up=a.now>a.was, [pl]=MF_CLS.has(h.cls)?mfPlan(h):[''], typ=MF_CLS.has(h.cls)?FEE_TYP[pl==='regular'?'regular':'direct'][h.cls]:null; t=`A fund’s yearly cost went ${up?'up':'down'}`;
+    p=`${hdNm(a)}, ${who}: from ${a.was}% to ${a.now}% a year. On ${fmt(h.value||0)}, about ${fmt(Math.abs(a.amt))} a year ${up?'more':'less'}.${typ?` A typical ${pl==='regular'?'Regular':'Direct'} plan of this kind costs about ${typ}%.`:''}`;
+    act=B('noted','Noted')+`<a href="#" data-tab="data" data-sub="funds">What your fund costs take ›</a>`}
+  else if(a.k==='kind'){const up=hdRisk(a.now)>hdRisk(a.was), G=hdGoalOf(h), fit=G?(G.y>=7||hdRisk(a.now)<3):true; t='A fund changed its kind';
+    p=`${hdNm(a)}, ${who}: listed as ${esc(a.was)}${a.vs?` until ${hdDay(a.vs).replace(/^\d+ /,'')}`:''}, now <b>${esc(a.now)}</b>. ${up?`A ${esc(a.now)} fund may hold ${/flexi|multi/.test(a.now)?'mid-sized and small companies too':'riskier shares'}, so it can rise and fall more.`:hdRisk(a.now)<hdRisk(a.was)?'It may rise and fall less than before.':''}${G?` It is kept for ${esc(G.n)}, ${G.y>=25?'25 years or more':yrsTxt(G.y)} away: ${fit?'the kind still fits':'a goal this near needs safer money'}.`:''} A fund that changes its kind writes to its unitholders and lets them leave without an exit load for a time ${HD_CHK}: read the letter.`;
+    act=B('noted','Noted')+`<a href="#" data-tab="needs" data-sub="goals">Does it fit its goal? ›</a>`}
+  else if(a.k==='plan'){t=a.what==='opt'?'A fund’s option changed':'A fund’s plan changed';
+    p=`${hdNm(a)}, ${who}: these units are now ${esc(hdPlanW(a.now))}, not ${esc(hdPlanW(a.was))}.${a.now==='idcw'?' IDCW pays part of your money back to you, taxed at your slab.':a.now==='regular'?' A Regular plan costs more each year than Direct.':''}`; act=B('noted','Noted')}
+  else if(a.k==='closed'){t='A fund is not in the latest price file'; p=`${hdNm(a)}, ${who}: it was in the price file of ${hdDay(a.vs)} but not in the one of ${hdDay(a.asOf)}. A scheme that is merged or closed stops appearing. Your next statement shows where the units went.`; act=B('noted','Noted')}
+  return `<div class="hd-al${a.ans?' done':''}" data-hdid="${a.id}"><span class="hd-mk hd-mk-${a.k}" aria-hidden="true">${HD_MARK[a.k]||'●'}</span><div class="hd-alb"><b>${t}</b><p>${p}</p><div class="hd-ala">${done||act}<span class="hd-src">${src}</span></div></div></div>`;
+}
+function hdSinceCard(){
+  if(!state||!state.hdFiles||!Object.keys(state.hdFiles).length) return '';
+  const F=state.hdFiles, A=hdLast().sort((x,y)=>!!x.ans-!!y.ans||y.at-x.at), past=(state.hdAlerts||[]).filter(a=>!A.includes(a)).slice(-20).reverse(), ks=Object.keys(HD_FILE).filter(k=>F[k]&&F[k].last);
+  const files=ks.map(k=>{const L=F[k].last, P=F[k].prev; return `<span>${HD_FILE[k]} ${hdDay(L.asOf)}${P?` against ${hdDay(P.asOf)}`:' · the first one: the next is compared with it'}</span>`}).join('');
+  const ok=[...new Set(ks.flatMap(k=>F[k].last.ok||[]))];
+  return `<div class="card hd-since" id="hdSince"><div class="hd-sh"><h2>Since your last file${A.length?` · ${A.length===1?'1 thing':A.length+' things'} changed`:''}</h2><span class="hint">compared on this Mac</span></div><div class="hd-files">${files}</div>
+    ${A.length?A.map(hdAlertHTML).join(''):`<p class="hint">${ks.some(k=>!F[k].last.first)?'Nothing changed in what Roots compares.':'Roots compares each new file with the last one of the same kind on this Mac. The next file you bring in is compared with this one.'}</p>`}
+    ${ok.length?`<div class="hd-ok"><span class="hd-okh">Also checked · no change</span>${ok.map(x=>`<span class="hd-okc">${ic('check')}${esc(x)}</span>`).join('')}</div>`:''}
+    <p class="hint hd-foot">These are facts from your own files. Roots names no other fund. Nothing was sent anywhere; the files were read on this Mac and only the changes are kept.</p>
+    ${past.length?`<details class="hd-past"><summary>Past alerts (${past.length})</summary>${past.map(a=>`<p class="hint">${hdDay(a.asOf)} · ${hdShortTxt(a)} · ${hdWho(a)}</p>`).join('')}</details>`:''}</div>`;
+}
+{const o=shStmts; shStmts=function(){const r=o.apply(this,arguments); try{const c=hdSinceCard(); if(c){const i=r.indexOf('<div class="card">'); return i>=0?r.slice(0,i)+c+r.slice(i):r+c}}catch(e){console.error(e)} return r}}
+function hdHomeCard(){
+  const N=hdNew(); if(!N.length) return '';
+  return `<div class="card hd-home"><div class="hd-sh"><h2>Since your last file</h2><button class="lnk" data-act="hdSee">See all ${N.length} ›</button></div>${N.slice(0,5).map(a=>`<button class="hd-hl" data-act="hdOpen" data-id="${a.id}"><span class="hd-mk hd-mk-${a.k}" aria-hidden="true">${HD_MARK[a.k]||'●'}</span><span class="hd-ht">${hdShortTxt(a)}</span><span class="hd-hw">${hdWho(a)}</span></button>`).join('')}</div>`;
+}
+{const o=render; render=function(){const v=o.apply(this,arguments); try{
+  if(state&&!locked&&!setupV&&tab==='dash'&&!scope){const c=hdHomeCard(), t=document.querySelector('#main .hm-top'); if(c&&t&&!document.querySelector('#main .hd-home')) t.insertAdjacentHTML('afterend',c)}
+  if(state&&!locked){const n=hdNew().length, b=document.querySelector('#nav [data-nav="inv"]'), c0=b&&b.querySelector('.hd-cnt'); if(c0){c0.remove(); b.removeAttribute('aria-label')} if(b&&n){b.insertAdjacentHTML('beforeend',`<span class="nav-cnt hd-cnt" aria-hidden="true">${n}</span>`); b.setAttribute('aria-label',`Investments, ${n} change${n===1?'':'s'} since your last file`)}}
+  }catch(e){console.error(e)} return v}}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-hdal],[data-act="hdSee"],[data-act="hdOpen"]'); if(!t||!state||locked) return; e.preventDefault();
+  const go=id=>{tab='data'; sub.data='stmts'; editing=null; render(); const el=id&&document.querySelector(`[data-hdid="${id}"]`)||document.getElementById('hdSince'); if(el){el.scrollIntoView({block:'center'}); el.classList.add('fm-flash'); setTimeout(()=>el.classList.remove('fm-flash'),1800)}};
+  if(t.dataset.act==='hdSee'){go(null); return}
+  if(t.dataset.act==='hdOpen'){const a=(state.hdAlerts||[]).find(x=>x.id===t.dataset.id); if(a){a.seen=true; save()} go(t.dataset.id); return}
+  const [id,ans]=t.dataset.hdal.split(':'), a=(state.hdAlerts||[]).find(x=>x.id===id); if(!a) return; const h=state.holdings.find(x=>x.id===a.h);
+  a.ans=ans; a.seen=true;
+  if(ans==='stopped'&&h&&h.monthly>0){const was=h.monthly; h.monthly=0; save(); render(); toast(`Roots no longer counts ${fmt(was)} a month for “${esc(a.name)}”.`,()=>{h.monthly=was; a.ans=null; save(); render()},9000); return}
+  if(ans==='added'&&h&&h.nomStatus!=='named'){h.nomStatus='named'}
+  save(); render()});
+/* p3-holdings js end */
 
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
