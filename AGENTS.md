@@ -64,7 +64,7 @@ Block markers inside `www/index.html` (search for them):
 | `p3-tax`, `p3-scen`, `p3-loan`, `p3-mix`, `p3-funds`, `p3-spend`, `p3-files` | Tax and gains; plans and stress tests; pay early or invest, credit scores; bands, fit, money rules; fund score and costs; regular payments and limits; file ledger and Ask change cards |
 | `p4-engine`, `p4-agree` | Wave 4: `needs()` is the one retirement answer (each account's rules, medical costs); one owner for the investments total and gain (`agInv`) and the money left over (`agFree`) |
 | `p4-home`, `p4-ask`, `p4-learn` | Wave 4: Home's "Worth a look" and the "Look closer" card; Ask Roots knows every new page; Roots' own Learn notes and four new Family Report parts |
-| `p4-e2e-flow` | Wave 4 end-to-end fixes for Income & spending: salary cuts only for those who work (`e2fCutOk`), a pension and other typed income in tax (`e2fOwnInc`), Undo after saving an expense or income, the narrow bar and the lock screen |
+| `p4-e2e-flow` | Wave 4 end-to-end fixes for Income & spending: salary cuts only for those who work (`e2fCutOk`), a pension and other typed income in tax (`e2fOwnInc`, `e2fPenTax`), a month that costs more than comes in is taken from savings in `simulate()` (so Year by year and Retirement agree), shared income split equally for the tax, titles skipped in short names (`e2fW0`), Undo after saving an expense or income, the narrow bar and the lock screen |
 | `p4-docs` | The last check in `desktop/plan-smoke.js` (no block in `index.html`). A new `p4-<name>` adds a row here and in `docs/LLD.md` §19.4 in the same commit, or plan-smoke fails |
 
 ## Editing the single file
