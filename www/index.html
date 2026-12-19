@@ -6918,7 +6918,7 @@ body[data-sec=flow] .list.pn-wrap>.gh{padding-right:40px}
   .p3-nva.on{display:flex}
   .p3-nva svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   /* Ask sits at the right end of the bottom bar, as it sits in the side bar on a wide window, so it never covers the page */
-  body:has(#askFab):not(.ask-open):not(.is-locked):not(.ob-full):not(:has(.sheetbg,#setp,.mm-pick,.ob-pane)) #nav:not(.ui-nb){right:64px} /* p4-e2e-invest: not when Ask sits inside the bar */
+  body:has(#askFab):not(:has(#nav .ask-nav)):not(.ask-open):not(.is-locked):not(.ob-full):not(:has(.sheetbg,#setp,.mm-pick,.ob-pane)) #nav:not(.ui-nb){right:64px} /* p4-e2e-invest, p4-e2e-home: only while the floating Ask button shows, and not when Ask sits inside the bar */
   .ask-fab{right:0;bottom:0;width:64px;height:var(--p3navh,61px);min-height:0;box-sizing:border-box;flex-direction:column;justify-content:center;gap:3px;padding:0 0 env(safe-area-inset-bottom);border-radius:0;border-top:1px solid var(--border);border-left:1px solid var(--border);background:var(--surface);color:var(--accent);box-shadow:none;font-size:12px}
   .ask-fab .ic{width:22px;height:22px}
 }
@@ -7048,6 +7048,31 @@ body[data-sec=check] .os-m.os-tx{font-style:normal;color:var(--text3)}
   /* the whole family / person pills wrap onto a second line instead of running past the window */
   #main .pg-h .scope{flex-wrap:wrap;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}}
 /* p4-e2e-invest css end */
+/* p4-e2e-home css */
+/* Folded rows, narrow: the subtitle under the title is as tall as its words (its 140px basis became a height in the column) */
+@media (max-width:560px){#main details.fold>summary .ft>span{flex:0 1 auto}}
+/* Narrow window: the page end clears the bottom bar only (the floating Ask button is gone; Ask sits in the bar) */
+@media (max-width:899px){#main{padding-bottom:calc(var(--p3navh,61px) + 28px + env(safe-area-inset-bottom))!important}}
+/* Sub-tabs, narrow: each tab keeps its own width when the row wraps, so a lone last tab is not stretched across the page */
+@media (max-width:899px){#main .subnav:not(.chips)>button{flex:0 1 auto}}
+/* Home, nothing added yet: two plain buttons in place of the ₹0 figures */
+.hero .hm-none{margin-top:16px;gap:8px;flex-wrap:wrap}
+/* Home tiles: the figure sits right under its title and the note at the foot, so a tall row leaves its space above the note, not above the figure */
+@supports (grid-template-rows:subgrid){body[data-sec=home] .hm-k4>.kpi>.kv{align-self:start} body[data-sec=home] .hm-k4>.kpi>.n{align-self:end}}
+/* Check-up money box: its Ask button sits inside the card's corner (the aside beside it left it half over the gap) */
+#main .card.mb-lad>.ask-sp{top:10px;right:10px}
+/* Sign-in setup and the lock screen: no Backup button in the header */
+body.is-locked #status{display:none!important}
+/* Home notices, narrow: only the notice on show takes room (the stack kept the tallest one's height, a blank band under a short one) */
+@media (max-width:599px){.ntc>.ntc-st>.ntc-i:not(.on){display:none!important}}
+/* round 2: the figure under the title; a tall row's extra room goes above the note, not above the figure */
+@supports (grid-template-rows:subgrid){body[data-sec=home] .hm-k4>.kpi>.kv{margin-top:12px} body[data-sec=home] .hm-k4>.kpi>.n{margin-top:calc(2px + var(--p3x,0px))}}
+/* Why the line dips: chips one after the other, not in columns (a long one no longer jumps to the right half) */
+.nw-ms.nw-dips{display:flex;flex-wrap:wrap;justify-content:flex-start}
+.nw-ms.nw-dips>.nw-ms-h{flex:0 0 100%}
+/* a window open over the page: the header's buttons fade, so they do not look clickable behind it */
+body:has(.fresh-ov,.rv-ov,.sheetbg,.mm-pick,#setp,.pal-bg:not([hidden])) header .top :is(button,.btn,a){opacity:.45}
+/* p4-e2e-home css end */
 </style>
 </head>
 <body>
@@ -7567,7 +7592,7 @@ function renderStatus(){
   if(saveErr){el.innerHTML=`<button class="lnk warn bk-bad" data-tab="safe" title="${saveErr==='two'?'This app is open in two places, and this window has a change that is not saved. Click to choose which copy to keep.':'The app could not save your last change on this Mac. Click to see what to do.'}">${ic('alert')}Not saved</button>`;return}
   if(store.dir&&!store.perm) el.innerHTML=`<button class="btn" data-act="reconnect" title="Allow the app to save to the folder “${esc(store.dir.name)}” again">Connect folder again</button>`;
   else if(store.err) el.innerHTML=`<button class="lnk warn" data-tab="safe" title="The last save to your folder did not work. Click to see why.">${ic('alert')}Could not save</button>`;
-  else if(store.dir) el.innerHTML=`<button class="lnk" data-tab="safe" title="Saved to your folder${sec.key?', locked with your password':''}. Click to open Settings, Backup.">${ic(sec.key?'lock':'cloudok')}<span>Saved<span class="cr-when"> ${ago(store.last)}</span></span></button>`;
+  else if(store.dir) el.innerHTML=`<button class="lnk" data-tab="safe" title="Saved to your folder${sec.key?', locked with your passphrase':''}. Click to open Settings, Backup.">${ic(sec.key?'lock':'cloudok')}<span>Saved<span class="cr-when"> ${ago(store.last)}</span></span></button>`;
   else if(!hasData()) el.innerHTML=`<button class="lnk" data-tab="safe" title="Open Settings, Backup: save a copy of your details, or open a backup file">${ic('data')}Backup</button>`;
   else{const own=hasOwn(state), ok=own&&inSync(), old=state.lastExport&&(Date.now()-state.lastExport)/864e5>30;
     el.innerHTML=!own?`<button class="lnk" data-tab="safe" title="${state.sample?'This is the sample family, so there is nothing to back up yet.':'Nothing to back up yet.'} Click to open Settings, Backup.">${ic('data')}Backup</button>`
@@ -8386,7 +8411,7 @@ document.addEventListener('keydown',e=>{
   if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('ask-sp')){e.preventDefault(); e.stopPropagation(); askAct('askFocus',e.target)}
 },true);
 document.addEventListener('input',e=>{if(e.target.id==='askIn'){const t=e.target; t.style.height='auto'; t.style.height=Math.min(140,t.scrollHeight)+'px'}});
-/* ================= Sign-in v2: one random key locks the data. A passphrase, a recovery key, Touch ID and family passcodes each open it. ================= */
+/* ================= Sign-in v2: one random key locks the data. A passphrase, a recovery key, Touch ID and family passphrases each open it. ================= */
 const ITER=600000;
 const RWORDS='able acid aged also area army away baby back bake ball band bank barn base bath bead beam bean bear bell belt bend best bike bird blue boat body bone book boot bowl brick bring brown build bulb busy cake calm camp card care cart cash cave chair chalk cheek chess chief child city clay clean clock cloud coal coat code coin cold cook cool copy corn cotton cream crow cube cup curry dance dark date deer desk dial dish door dove draw dream dress drum duck dust eagle early earth east easy echo edge eight elbow empty engine field fifty film fire fish five flag flat flute foam fold food foot fork form fort four frog fruit game garden gate gift glad glass goat gold good grain grape grass green hair half hall hand happy harbor hat hawk heart hill home honey hope horse hotel house ice idea inch iron island jacket jar jelly juice jump kettle key kind king kite knee knot lake lamp land large leaf lemon lion list lock long lotus lucky mango maple map market meadow melon metal milk mint mirror monkey moon mouse music nail name nest night noble north nose ocean olive onion orange owl paint palm paper park parrot peach pearl pencil pepper piano pillow pink plate plum pond potato quiet rabbit rain river road robin rocket roof rose round ruby sail salt sand scale seed seven shell ship shoe silk silver sky smile snow soap sofa solid south spoon star stone sugar summer sun swan zinc yarn'.split(' ');
 const lockWho={id:'',form:false,note:'',tried:false};
@@ -8424,9 +8449,9 @@ function vLock(){
     <p class="row"><button class="btn" data-act="import">${ic('upload')}Open a backup file</button><button class="btn danger" data-act="eraseAll">Erase everything on ${dev}</button></p></details>
     ${sc?`<div class="bk-safe">${ic('undo')}<div><b>Safety copy</b><div class="hint">What was on ${dev} until ${whenOf(sc.at).replace(/^on /,'')}: ${esc(sc.sum)}.</div></div><button class="btn" data-act="undoOpen">Undo: bring back what was here</button></div>`:''}`;
   const shell=(inner)=>`<div class="lk-wrap"><div class="card lk-card"><div class="lk-logo">${ic('lock')}</div>${inner}</div>${forgot?`<div class="lk-help">${forgot}</div>`:''}</div>`;
-  if(v2&&ppl.length>1&&!lockWho.id) return shell(`<h2>Who's opening Roots?</h2><p class="sub">Each person opens it with their own passcode${bioSt&&bioSt.can?' or Touch ID':''}.</p>
+  if(v2&&ppl.length>1&&!lockWho.id) return shell(`<h2>Who's opening Roots?</h2><p class="sub">Each person opens it with their own passphrase${bioSt&&bioSt.can?' or Touch ID':''}.</p>
     <div class="lk-who">${ppl.map(p=>`<button class="lk-p" data-act="lkWho" data-id="${esc(p.id)}"><span class="lk-av">${lkInit(p.n)}</span><span>${esc(p.n||'You')}</span></button>`).join('')}</div>`);
-  const p=v2?lkPerson():null, isOwner=!p||p.k==='pass', word=v2?(isOwner?'passphrase':'passcode'):'password';
+  const p=v2?lkPerson():null, isOwner=!p||p.k==='pass', word='passphrase'; /* p4-e2e-home: one word for it everywhere */
   const b=v2&&p&&bioSt&&bioSt.can?bioSt.people[p.id]:'', bioReady=b==='ready', showForm=!bioReady||lockWho.form;
   const note=lockWho.note||(b==='week'?'Touch ID needs your '+word+' once a week.':b==='restart'?'Touch ID needs your '+word+' after the Mac restarts.':'');
   return shell(`<h2>Roots is locked</h2><p class="sub">${p&&p.n?esc(p.n)+' · ':''}${bioReady&&!lockWho.form?'Touch the sensor to open':'Enter your '+word+' to open'}</p>
@@ -8474,9 +8499,9 @@ async function bioOpen(auto){
   if(r.ok){try{const raw=unb64(r.key), st=await recOpen(locked,raw); await keyUse(raw,locked.slots,locked.kid); sec.who=p.id; return opened(st)}catch(e){r={ok:false,why:'changed'}}}
   if(r.why==='week'||r.why==='restart'||r.why==='changed'||r.why==='off'){
     if(r.why==='changed') rootsHost.bio.remove(p.id).catch(()=>{});
-    lockWho.form=true; lockWho.note=r.why==='changed'?'Touch ID needs to be turned on again. Use your '+(p.k==='pass'?'passphrase':'passcode')+' this time.':''; await bioRefresh(); render(); return;
+    lockWho.form=true; lockWho.note=r.why==='changed'?'Touch ID needs to be turned on again. Use your '+(p.k==='pass'?'passphrase':'passphrase')+' this time.':''; await bioRefresh(); render(); return;
   }
-  if(!auto){const m=$('#loginMsg'); if(m) m.textContent='Touch ID did not open it. Try again, or use your '+(p.k==='pass'?'passphrase':'passcode')+'.'}
+  if(!auto){const m=$('#loginMsg'); if(m) m.textContent='Touch ID did not open it. Try again, or use your '+(p.k==='pass'?'passphrase':'passphrase')+'.'}
 }
 async function recOpenLock(){
   const w=normRec(($('#recIn')||{}).value||''), m=$('#recMsg'), sl=(locked.slots||[]).find(s=>s.k==='rec');
@@ -8570,7 +8595,7 @@ async function suAct(a){
 function signCard(){
   const dev=DEV();
   if(!sec.key) return `<div class="card" data-r="Off"><h2>Sign-in</h2><p class="sub"><b>Off.</b> Anyone who opens Roots on ${dev}, or finds its files, can read your family's numbers.</p>
-    <ul class="sg-pts"><li>${FP_SVG.replace('width="34" height="34"','width="18" height="18"')}Open with Touch ID, and a passphrase as backup</li><li>${ic('users')}A passcode for each person in the family</li><li>${ic('lock')}Every copy and backup locked with AES-256</li><li>${ic('clock')}Locks itself when the screen locks or the Mac sleeps</li></ul>
+    <ul class="sg-pts"><li>${FP_SVG.replace('width="34" height="34"','width="18" height="18"')}Open with Touch ID, and a passphrase as backup</li><li>${ic('users')}A passphrase for each person in the family</li><li>${ic('lock')}Every copy and backup locked with AES-256</li><li>${ic('clock')}Locks itself when the screen locks or the Mac sleeps</li></ul>
     <p><button class="btn primary" data-act="suStart">${ic('lock')}Set up sign-in</button> <span class="hint">About 1 minute</span></p></div>`;
   if(sec.v!==2) return `<div class="card" data-r="On"><h2>Sign-in</h2><p class="sub">Lock Roots and open it again with your password to move to the stronger sign-in.</p><p><button class="btn" data-act="lockNow">${ic('lock')}Lock now</button></p></div>`;
   const sl=sec.slots||[], own=sl.find(x=>x.k==='pass'), rec=sl.find(x=>x.k==='rec'), mem=sl.filter(x=>x.k==='mem'), me=sl.find(x=>x.id===sec.who)||own;
@@ -8580,14 +8605,14 @@ function signCard(){
   const adults=state.members.filter(m=>!mem.some(x=>x.n===m.name)&&!(own&&own.n===m.name)&&m.rel!=='self'&&!(m.birth&&YEAR-m.birth<12));
   let ed='';
   if(sgEdit==='pass') ed=`<div class="sg-ed"><h3>New passphrase</h3>${pf('sgP','Passphrase',1)}<p id="sgMsg" class="bk-msg tl-red" role="alert"></p><div class="su-act"><button class="btn" data-act="sgCancel">Cancel</button><button class="btn primary" data-act="sgPass">Save passphrase</button></div><p class="hint">Backup files made before now still open with the old passphrase.</p></div>`;
-  if(sgEdit==='mem') ed=`<div class="sg-ed"><h3>Add a person</h3><label class="su-f">Who<select id="sgWho">${adults.map(m=>`<option>${esc(m.name)}</option>`).join('')}<option value="">Someone else…</option></select></label><label class="su-f" id="sgOtherL" ${adults.length?'hidden':''}>Name<input id="sgOther" maxlength="30"></label>${pf('sgC','Their passcode (at least 8 characters)')}<p id="sgMsg" class="bk-msg tl-red" role="alert"></p><div class="su-act"><button class="btn" data-act="sgCancel">Cancel</button><button class="btn primary" data-act="sgMem">Add</button></div><p class="hint">Let them type it themselves. They will see everything in Roots, as you do.</p></div>`;
+  if(sgEdit==='mem') ed=`<div class="sg-ed"><h3>Add a person</h3><label class="su-f">Who<select id="sgWho">${adults.map(m=>`<option>${esc(m.name)}</option>`).join('')}<option value="">Someone else…</option></select></label><label class="su-f" id="sgOtherL" ${adults.length?'hidden':''}>Name<input id="sgOther" maxlength="30"></label>${pf('sgC','Their passphrase (at least 8 characters)')}<p id="sgMsg" class="bk-msg tl-red" role="alert"></p><div class="su-act"><button class="btn" data-act="sgCancel">Cancel</button><button class="btn primary" data-act="sgMem">Add</button></div><p class="hint">Let them type it themselves. They will see everything in Roots, as you do.</p></div>`;
   if(sgEdit==='rec'&&setupV===null&&sgRec) ed=`<div class="sg-ed"><h3>Your new recovery key</h3><div class="su-sheet"><div class="su-ttl">Roots recovery key · made ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div><ol class="su-words">${sgRec.map(w=>`<li>${w}</li>`).join('')}</ol></div><p class="row"><button class="btn" data-act="suPrint">Print it</button></p><p class="hint">Saving it replaces the old key: the old words stop working for this Mac's data. Backup files made earlier still open with the old words.</p><p id="sgMsg" class="bk-msg tl-red" role="alert"></p><div class="su-act"><button class="btn" data-act="sgCancel">Cancel</button><button class="btn primary" data-act="sgRecSave">I have written it down. Save it.</button></div></div>`;
   return `<div class="card" data-r="On"><h2>Sign-in</h2><p class="sub"><b>On.</b> Your data on ${dev} and every backup is locked with AES-256. ${me?`Opened by ${esc(me.n||'you')}.`:''}</p>
     <div class="sg-list">
       ${row(ic('key'),'#0071e3','Passphrase',`${esc(own?own.n:'You')} · set ${whenOf(own&&own.at)}`,`<button class="btn" data-act="sgEdit" data-k="pass">Change</button>`)}
       ${row(FP_SVG.replace('width="34" height="34"','width="18" height="18"'),'#e11d48','Touch ID',bio?(bOn?`On for ${esc(me.n||'you')}${bOn!=='ready'?' · asks for the passphrase next time':''}`:'Off'):`Not available on ${dev}`,bio?(bOn?`<button class="btn" data-act="sgBioOff">Turn off</button>`:`<button class="btn" data-act="sgBio">Turn on</button>`):'')}
       ${row(ic('file'),rec?'#16a34a':'#c5000f','Recovery key',rec?`Made ${whenOf(rec.at)}`:'<span class="tl-red">Not made yet. Without it a forgotten passphrase cannot be undone.</span>',`<button class="btn${rec?'':' primary'}" data-act="sgEdit" data-k="rec">${rec?'Make a new one':'Make one'}</button>`)}
-      ${row(ic('users'),'#0891b2','Family passcodes',mem.length?mem.map(m=>`${esc(m.n)} <button class="lnk" data-act="sgDel" data-id="${esc(m.id)}" aria-label="Remove ${esc(m.n)}">Remove</button>`).join(' · '):'Only you so far. Each person gets their own passcode.',`<button class="btn" data-act="sgEdit" data-k="mem">Add a person</button>`)}
+      ${row(ic('users'),'#0891b2','Family passphrases',mem.length?mem.map(m=>`${esc(m.n)} <button class="lnk" data-act="sgDel" data-id="${esc(m.id)}" aria-label="Remove ${esc(m.n)}">Remove</button>`).join(' · '):'Only you so far. Each person gets their own passphrase.',`<button class="btn" data-act="sgEdit" data-k="mem">Add a person</button>`)}
     </div>${ed}
     <div class="lg-auto"><label for="lockAfter">Lock when Roots has not been used for</label><div class="row"><select id="lockAfter">${[[1,'1 minute'],[5,'5 minutes'],[15,'15 minutes'],[60,'1 hour'],[0,'Only when the screen locks or the Mac sleeps']].map(([v,l])=>`<option value="${v}"${lockMins()===v?' selected':''}>${l}</option>`).join('')}</select><button class="btn" data-act="lockNow">${ic('lock')}Lock now</button></div>${autoLockOn()?'':'<p class="muted" style="margin:6px 0 0">This is a build for this Mac, so Roots does not lock by itself while you work on it. Release builds lock as chosen here. Lock now still locks.</p>'}
     <p class="hint">Roots also locks when the screen locks or the Mac sleeps, and is hidden in screenshots and screen sharing.</p></div></div>`;
@@ -8606,9 +8631,9 @@ async function sgAct(a,t){
   if(a==='sgMem'){const w=$('#sgWho'), n=(w&&w.value)||($('#sgOther')||{}).value||'', c1=$('#sgC1').value, c2=$('#sgC2').value;
     if(!n.trim()) return msg('Choose who, or type their name.'); if(c1.length<8) return msg('Use at least 8 characters.'); if(c1!==c2) return msg('The two do not match.');
     if(sec.slots.some(x=>(x.k==='mem'||x.k==='pass')&&x.n===n.trim())) return msg(n.trim()+' already has one.');
-    sec.slots=[...sec.slots,await slotMake('mem',c1,sec.raw,{n:n.trim().slice(0,30)})]; sgEdit=''; save(); render(); toast(`${n.trim()} can now open Roots with their passcode.`); return}
-  if(a==='sgDel'){const m=sec.slots.find(x=>x.id===t.dataset.id); if(!m||!confirm(`Remove ${m.n}'s passcode? They will no longer be able to open Roots on ${DEV()}.`)) return;
-    sec.slots=sec.slots.filter(x=>x.id!==m.id); if(HAS_BIO()) rootsHost.bio.remove(m.id).catch(()=>{}); save(); render(); toast(`${m.n} can no longer open Roots here. Backup files made earlier still open with their old passcode.`,null,10000); return}
+    sec.slots=[...sec.slots,await slotMake('mem',c1,sec.raw,{n:n.trim().slice(0,30)})]; sgEdit=''; save(); render(); toast(`${n.trim()} can now open Roots with their passphrase.`); return}
+  if(a==='sgDel'){const m=sec.slots.find(x=>x.id===t.dataset.id); if(!m||!confirm(`Remove ${m.n}'s passphrase? They will no longer be able to open Roots on ${DEV()}.`)) return;
+    sec.slots=sec.slots.filter(x=>x.id!==m.id); if(HAS_BIO()) rootsHost.bio.remove(m.id).catch(()=>{}); save(); render(); toast(`${m.n} can no longer open Roots here. Backup files made earlier still open with their old passphrase.`,null,10000); return}
 }
 document.addEventListener('input',e=>{const m=e.target.dataset&&e.target.dataset.meter; if(m){const el=document.getElementById(m); if(el) el.innerHTML=meter(e.target.value)} if(e.target.id==='sgWho'){}});
 document.addEventListener('change',e=>{if(e.target.id==='sgWho'){const l=$('#sgOtherL'); if(l) l.hidden=!!e.target.value}});
@@ -9399,8 +9424,8 @@ const flowNav=()=>shPills('flow');
 function vFamily(){
   if(sub.guide==='people'){const s0=sub.data; sub.data='people'; try{return famNav()+vData()}finally{sub.data=s0}}
   if(sub.guide==='share'){const c=safeCards(), mem=sec.key&&(sec.slots||[]).filter(x=>x.k==='mem').length;
-    return famNav()+c.shareCard+`<div class="card"><h2>Family passcodes</h2><p class="sub">${sec.key?(mem?`${mem} ${mem===1?'person has':'people have'} their own passcode to open Roots on this Mac.`:'Only you can open Roots on this Mac so far. Your husband or wife can have their own passcode, so you never share yours.'):'Turn on sign-in first. Then each grown-up in the family can have their own passcode to open Roots on this Mac.'}</p>
-      <p style="margin:0"><button class="btn" data-sact="open" data-k="security">${ic('lock')}${sec.key?'Manage passcodes in Settings':'Set up sign-in in Settings'}</button></p></div>`}
+    return famNav()+c.shareCard+`<div class="card"><h2>Family passphrases</h2><p class="sub">${sec.key?(mem?`${mem} ${mem===1?'person has':'people have'} their own passphrase to open Roots on this Mac.`:'Only you can open Roots on this Mac so far. Your husband or wife can have their own passphrase, so you never share yours.'):'Turn on sign-in first. Then each grown-up in the family can have their own passphrase to open Roots on this Mac.'}</p>
+      <p style="margin:0"><button class="btn" data-sact="open" data-k="security">${ic('lock')}${sec.key?'Manage passphrases in Settings':'Set up sign-in in Settings'}</button></p></div>`}
   return famNav()+vGuide();
 }
 /* Cash flow: the old Plan › Budget, in three tabs. vNeeds builds it, with the same sums. */
@@ -9737,7 +9762,7 @@ function obBody(k){
       <div class="ob-lbl">Quick add</div><div class="ob-chips">${OB_ADD.map(([id,l])=>`<button type="button" class="ob-chip" data-ob="addm" data-k="${id}"${id==='spouse'&&sp?' disabled':''}>＋ ${l}</button>`).join('')}</div>
       <div class="ob-lbl">Where does your family live?</div><div class="ob-city">${obSeg('data-ob="city"',state.city||'',[['metro','Big city (metro)'],['city','Smaller city'],['town','Town or village']])}</div>
       <p class="ob-est">Hospital bills are higher in big cities, so this sets how much medical cover Roots suggests.</p>
-      ${sp?`<div class="ob-note">${ic('users')}<span>Should ${esc(obNm(sp))} be able to open Roots too? You can give ${esc(obNm(sp))} their <b>own passcode</b> in the last step.</span></div>`:''}`};
+      ${sp?`<div class="ob-note">${ic('users')}<span>Should ${esc(obNm(sp))} be able to open Roots too? You can give ${esc(obNm(sp))} their <b>own passphrase</b> in the last step.</span></div>`:''}`};
   }
   if(k==='pay'){
     const e=state.expenses.find(x=>x.id===o.hh), on=new Set(state.incomes.map(x=>x.type));
@@ -9863,14 +9888,14 @@ function obBody(k){
     const sp=state.members.find(m=>m.rel==='spouse'), spn=sp?esc(obNm(sp)):'someone else', v2=sec.key&&sec.v===2, mem=(sec.slots||[]).filter(x=>x.k==='mem');
     const fs='showDirectoryPicker' in window;
     const memForm=`<div class="ob-mem"><input type="hidden" id="sgWho" value="${sp?esc(obNm(sp)):''}">${sp?'':`<label class="su-f">Their name<input id="sgOther" maxlength="30"></label>`}
-      <label class="su-f">${sp?spn+"'s":'Their'} passcode (at least 8 characters)<input type="password" id="sgC1" autocomplete="new-password"></label><label class="su-f">Type it again<input type="password" id="sgC2" autocomplete="new-password"></label>
+      <label class="su-f">${sp?spn+"'s":'Their'} passphrase (at least 8 characters)<input type="password" id="sgC1" autocomplete="new-password"></label><label class="su-f">Type it again<input type="password" id="sgC2" autocomplete="new-password"></label>
       <label class="bk-show"><input type="checkbox" data-bkshow="sgC1,sgC2"> Show what I type</label><p id="sgMsg" class="bk-msg tl-red" role="alert"></p>
-      <div class="su-act"><button class="btn" data-ob="memx">Cancel</button><button class="btn primary" data-ob="mems">Add passcode</button></div><p class="hint">Let them type it themselves. They will see everything in Roots, as you do.</p></div>`;
+      <div class="su-act"><button class="btn" data-ob="memx">Cancel</button><button class="btn primary" data-ob="mems">Add passphrase</button></div><p class="hint">Let them type it themselves. They will see everything in Roots, as you do.</p></div>`;
     return {e:'Step 6 · Keep it safe',h:'Keep a copy somewhere safe',w:`Right now your record is only on ${dev}. If the Mac is lost, so is the record.${sec.key?' A locked copy can\'t be read without your passphrase.':''}`,
       b:`<div class="ob-doors">
-        ${fs?`<button class="ob-door${store.dir?' ok':' main'}" data-ob="folder"><span class="ob-dic">${store.dir?ic('check'):ic('folder')}</span><span class="ob-dt"><b>${store.dir?'Saving to “'+esc(store.dir.name)+'”':'Save to a folder in iCloud Drive'}</b><span>${store.dir?'Every change is copied there automatically'+(sec.key?', locked':'')+'. Click to choose another folder.':'Every change is copied there automatically'+(sec.key?', locked':'')+'. '+(sp?spn+' can':'Your family can')+' open it on another Mac.'}</span></span></button>`:''}
+        ${fs?`<button class="ob-door${store.dir?' ok':' main'}" data-ob="folder"><span class="ob-dic">${store.dir?ic('check'):ic('folder')}</span><span class="ob-dt"><b>${store.dir?'Saving to “'+esc(store.dir.name)+'”':'Save to a folder you choose'}</b><span>${store.dir?'Every change is copied there automatically'+(sec.key?', locked':'')+'. Click to choose another folder.':'Every change is copied there automatically'+(sec.key?', locked':'')+'. '+(sp?spn+' can':'Your family can')+' open it on another Mac.'}</span></span></button>`:''}
         <button class="ob-door${state.lastExport?' ok':''}" data-ob="export"><span class="ob-dic">${state.lastExport?ic('check'):ic('download')}</span><span class="ob-dt"><b>${state.lastExport?'Backup file saved '+ago(state.lastExport):'Save a backup file now'}</b><span>One ${sec.key?'locked ':''}file, to keep on a pen drive or in email.</span></span></button>
-        ${o.mem&&v2?memForm:`<button class="ob-door${mem.length?' ok':''}" data-ob="mem"${v2?'':' disabled'}><span class="ob-dic">${mem.length?ic('check'):ic('user')}</span><span class="ob-dt"><b>${mem.length?mem.map(m=>esc(m.n)).join(', ')+' can open Roots':'Give '+spn+' their own passcode'}</b><span>${mem.length?'Each person opens Roots with their own passcode. Add more people later in Settings.':v2?'So '+(sp?spn:'they')+' can open Roots too. You can do this later in Settings.':'First lock Roots in step 5, Lock it. Then each person can have their own passcode.'}</span></span></button>`}</div>`,cont:'Finish'};
+        ${o.mem&&v2?memForm:`<button class="ob-door${mem.length?' ok':''}" data-ob="mem"${v2?'':' disabled'}><span class="ob-dic">${mem.length?ic('check'):ic('user')}</span><span class="ob-dt"><b>${mem.length?mem.map(m=>esc(m.n)).join(', ')+' can open Roots':'Give '+spn+' their own passphrase'}</b><span>${mem.length?'Each person opens Roots with their own passphrase. Add more people later in Settings.':v2?'So '+(sp?spn:'they')+' can open Roots too. You can do this later in Settings.':'First lock Roots in step 5, Lock it. Then each person can have their own passphrase.'}</span></span></button>`}</div>`,cont:'Finish'};
   }
   /* the end: your family's picture */
   const t=totals(), f=obFinish(), p=Math.round(f.pct*100), nm=state.members.filter(m=>!isDep(m)&&!obYou(m)).map(m=>esc(obNm(m)));
@@ -10404,27 +10429,27 @@ const NW_NAME={equity:'Shares and equity funds',debt:'PF, FD and bonds',realesta
 const nwMonths=(a,b)=>{const [y1,m1]=a.split('-').map(Number),[y2,m2]=b.split('-').map(Number);return (y2-y1)*12+(m2-m1)};
 function nwCard(o){
   const {t,p,d,crossed,me,HS,fam}=o, sim=simulate({scope,kinds:true}), cur=ymOf(new Date());
-  const ms=milestones(sim.nom).find(m=>!m.done&&!m.miss);
-  const who=me?'You':esc(scopeName()), own=`<button class="nw-a" data-tab="data" data-sub="assets" title="Opens Investments">${fmt(t.assets)}</button>`, owe=`<button class="nw-a" data-tab="data" data-sub="loans" title="Opens Loans">${fmt(t.debt)}</button>`;
+  const ms=e2hNext(sim.nom); /* p4-e2e-home: the chart's milestones */
+  const who=me?'You':esc(agFirst(scopeName())), own=`<button class="nw-a" data-tab="data" data-sub="assets" title="Opens Investments">${fmt(t.assets)}</button>`, owe=`<button class="nw-a" data-tab="data" data-sub="loans" title="Opens Loans">${fmt(t.debt)}</button>`;
   const ret={},add={}; for(const k in BUCKETS){let v=0,r=0,a=0; for(const h of HS){const w=CLASSES[h.cls].mix[k]||0; v+=h.value*w; r+=h.value*w*classRet(h); a+=(h.monthly||0)*w} ret[k]=v?r/v:0; add[k]=a}
   nwData={sim,t,me,ret,add,past:scope?[]:state.history.filter(x=>x.ym<cur).map(x=>({...x,m:-nwMonths(x.ym,cur)}))};
-  const lead=crossed?`<span class="nw-up">You crossed ₹${Math.floor(t.net/CR)} Cr</span>since ${mLabel(p.ym)}.`
+  const lead=crossed&&d!==null?`<span class="nw-up${d<0?' dn':''}">${d>=0?'+':'−'}${fmt(Math.abs(d))}</span>since ${mLabel(p.ym)}, past ₹${trim(e2hCrossed(p.net,t.net)/CR)} Cr.`
     :d!==null?`<span class="nw-up${d<0?' dn':''}">${d>=0?'+':'−'}${fmt(Math.abs(d))}</span>since ${mLabel(p.ym)}.`
     :scope?`${fam.net>0?pct(Math.max(0,t.net)/fam.net):'—'} of the family's ${fmt(fam.net)}.`:'';
-  const s=`${lead} ${who} ${me?'own':'owns'} ${own}${t.debt?` and ${me?'owe':'owes'} ${owe}`:`, and ${me?'owe':'owes'} nothing`}.${ms&&t.net>0?` At this pace ${me?'you reach':'this reaches'} <b>₹${ms.c} Cr in ${dur(ms.month)}</b>.`:''}`;
+  const s=`${lead} ${who} ${me?'own':'owns'} ${own}${t.debt?` and ${me?'owe':'owes'} ${owe}`:`, and ${me?'owe':'owes'} nothing`}.${e2hPace(t,ms,me,d)}`; /* p4-e2e-home: the pace sentence fits the family (spending past income, nothing invested, a fall) */
   /* right side: what moved it since the last record */
   let side;
   if(d!==null&&p){
     const n=Math.max(1,nwMonths(p.ym,cur)), put=t.monthly*n, paid=p.debt!=null?p.debt-t.debt:null, rest=d-put-(paid||0);
-    const rows=[['You put in',put,'var(--s1)'],...(paid!==null&&Math.abs(paid)>=1?[[paid>=0?'Loans paid down':'New loans',paid,paid>=0?'var(--s6)':'var(--crit)']]:[]),['Markets and other changes',rest,rest>=0?'var(--good)':'var(--crit)']];
+    const rows=[...(Math.abs(put)>=1?[['You put in',put,'var(--s1)']]:[]),...(paid!==null&&Math.abs(paid)>=1?[[paid>=0?'Loans paid down':'New loans',paid,paid>=0?'var(--s6)':'var(--crit)']]:[]),['Markets and other changes',rest,rest>=0?'var(--good)':'var(--crit)']];
     const big=Math.max(1,...rows.map(r=>Math.abs(r[1])));
     side=`<div class="nw-wf"><h3>Why it went ${d>=0?'up':'down'} ${fmt(Math.abs(d))}${n>1?` since ${mLabel(p.ym)}`:' this month'}</h3><div class="nw-wfg" role="list">
       <span class="hint">${mLabel(p.ym)}</span><span></span><span class="nw-n hint">${fmt(p.net)}</span>
       ${rows.map(([l,v,c])=>`<span role="listitem">${l}</span><span><i style="width:${Math.max(1,Math.abs(v)/big*100)}%;background:${c}"></i></span><span class="nw-n"${v<0?' style="color:var(--crit)"':''}>${v>=0?'+':'−'}${fmt(Math.abs(v))}</span>`).join('')}
       <span class="nw-t">Now</span><span class="nw-t"></span><span class="nw-n nw-t">${fmt(t.net)}</span></div>
-      <p class="hint">“You put in” is your monthly SIPs, PF and others${n>1?` for ${n} months`:''}. Market moves, interest and anything you added or changed are in “Markets and other changes”.</p></div>`;
+      <p class="hint">${Math.abs(put)>=1?`“You put in” is your monthly SIPs, PF and others${n>1?` for ${n} months`:''}. `:''}Market moves, interest and anything you added or changed are in “Markets and other changes”.</p></div>`;
   }else side=`<div class="nw-wf">${!scope?`<h3>Why it moved</h3><p class="hint" style="margin:0 0 12px">From next month, this shows what changed your net worth: what you put in, loans paid down, and the markets. <a href="#" data-act="ckHist">Add earlier months</a></p>`:''}<div class="split"><button data-tab="data" data-sub="assets" title="Opens Investments">${me?'You own':'Owns'}<b>${fmt(t.assets)}</b></button><button data-tab="data" data-sub="loans" title="Opens Loans">${me?'You owe':'Owes'}<b>${fmt(t.debt)}</b></button><button class="hm-inv" data-act="ckMonthly" title="Shows what makes up this amount">${me?'You invest':'Invests'}<b>${fmt(t.monthly)}<span class="hm-per">/month</span></b></button></div></div>`;
-  return `<div class="hero nw"><div class="nw-top"><div><div class="nw-l">${scope?(scope==='joint'?'Shared net worth':me?'Your net worth':esc(scopeName())+"'s net worth"):'Family net worth'}<span class="nw-def">${me?'what you own minus what you owe':'what is owned minus what is owed'}</span></div>
+  return `<div class="hero nw"><div class="nw-top"><div><div class="nw-l">${scope?(scope==='joint'?'Shared net worth':me?'Your net worth':esc(agFirst(scopeName()))+"'s net worth"):'Family net worth'}<span class="nw-def">${me?'what you own minus what you owe':'what is owned minus what is owed'}</span></div>
     <div class="nw-v">${numEl(t.net,'hero-'+scope)}</div><p class="nw-s">${s}</p></div>${side}</div>
     <div class="nw-row"><p class="nw-head"></p><div class="seg nw-seg" role="group" aria-label="How far ahead to look"></div></div><div class="nw-lg"></div><div class="nw-ch" id="nwChart"></div><div class="nw-ms"></div><div class="nw-ms nw-dips"></div><div class="nw-chips"></div></div>`;
 }
@@ -10464,19 +10489,19 @@ function nwDraw(){
   g+=`<path d="${path(fut)}" fill="none" stroke="${col}" stroke-width="2.5" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/>`; /* p3-ui-shell: crore points go in after the dips are known */
   g+=`<line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${B}" stroke="var(--axis)"/>`;
   /* v12: number each dip (a goal paid for, the salary stopping) and say why under the chart */
-  const dips=[]; if(k==='net'&&sim.ev){const byM=new Map(); for(const e of sim.ev){if(e.m>M||e.m<1) continue; if(!byM.has(e.m)) byM.set(e.m,[]); byM.get(e.m).push(e)}
+  const dips=[]; if(k==='net'&&sim.ev){const byM=new Map(); for(const e of sim.ev){if(e.m>M||e.m<1||e.t==='ret'&&e.m<=1) continue; if(scope&&!(ser[e.m]<ser[e.m-1]-0.5)) continue; /* p4-e2e-home */ if(!byM.has(e.m)) byM.set(e.m,[]); byM.get(e.m).push(e)}
     for(const [m,es] of [...byM].sort((a,b)=>a[0]-b[0])) dips.push({m,es,i:dips.length+1})}
   g+=mlc.filter(c=>!dips.some(d=>Math.hypot(X(d.m)-c.x,Math.min(B-9,Y(ser[d.m]))-c.y)<18)).map(c=>c.s).join(''); /* p3-ui-shell: a crore point under a dip number is left out */
   for(const d of dips){const cx=X(d.m), cy=Math.min(B-9,Y(ser[d.m])); /* p3-ui-shell: the number sits on the dip itself */
-    g+=`<g class="nw-dip"><circle cx="${cx}" cy="${cy}" r="8" fill="var(--tl-amber,#c77700)" stroke="var(--surface)" stroke-width="1.5"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${d.i}</text><title>${d.es.map(e=>e.t==='ret'?'The last salary stops: living costs now come from your investments':esc(e.n)+': '+fmt(e.v)+' taken out').join('; ')}</title></g>`}
+    g+=`<g class="nw-dip"><circle cx="${cx}" cy="${cy}" r="8" fill="var(--tl-amber,#c77700)" stroke="var(--surface)" stroke-width="1.5"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${d.i}</text><title>${d.es.map(e=>e.t==='ret'?'The last salary stops: living costs now come from your investments':scope?esc(e.n)+': paid from the family’s money':esc(e.n)+': '+fmt(e.v)+' taken out').join('; ')}</title></g>`}
   const up=k==='loan'||Y(fut[0].v)>B-30?-14:24;
   g+=`<circle cx="${X(0)}" cy="${Y(fut[0].v)}" r="6" fill="${col}" stroke="var(--surface)" stroke-width="3"/>${Y(fut[0].v)>B-30&&k!=='loan'?`<text x="${X(0)}" y="${H-8}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Today</text>`:`<text x="${X(0)+12}" y="${Y(fut[0].v)+(Y(fut[0].v)>B-30?-14:up)}" font-size="13" font-weight="650" fill="var(--text)" ${halo}>Today ${fmt(fut[0].v)}</text>`}`; /* v9 N2: near the bottom, "Today" goes on the year row so the rising line never crosses it */
-  const e=fut[M]; g+=`<circle cx="${X(M)}" cy="${Y(e.v)}" r="5" fill="${col}" stroke="var(--surface)" stroke-width="2"/><text x="${X(M)-10}" y="${Y(e.v)+(e.v<fut[0].v?24:-12)}" text-anchor="end" font-size="13" font-weight="650" fill="var(--text)" ${halo}>${e.v>0.5?fmt(e.v):'₹0'} in ${yr}</text>`;
+  const e=fut[M]; g+=`<circle cx="${X(M)}" cy="${Y(e.v)}" r="5" fill="${col}" stroke="var(--surface)" stroke-width="2"/><text x="${X(M)-10}" y="${Y(e.v)+(e.v<fut[0].v&&Y(e.v)+24<B-8?24:-12)}" text-anchor="end" font-size="13" font-weight="650" fill="var(--text)" ${halo}>${e.v>0.5?fmt(e.v):'₹0'} in ${yr}</text>`;
   g+=`<line class="nw-x" x1="0" x2="0" y1="${T}" y2="${B}" stroke="var(--text2)" style="display:none"/><circle class="nw-xd" r="4.5" fill="${col}" stroke="var(--surface)" stroke-width="2" style="display:none"/>`;
   const label=k==='net'?'Net worth':k==='loan'?'Loans':NW_NAME[k];
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}: ${fmt(fut[0].v)} today, about ${fmt(e.v)} in ${yr}">${g}</svg><div class="nw-tip"></div>`;
   card.querySelector('.nw-lg').innerHTML=`${past.length?`<span><i style="border-color:${col}"></i>Your records</span>`:''}<span><i class="d" style="border-color:${col}"></i>Expected, if you keep going as now</span><span class="r">In that year's rupees</span>`;
-  {const dl=card.querySelector('.nw-dips'); if(dl) dl.innerHTML=dips.length?`<span class="nw-ms-h">Why the line dips</span>`+dips.map(d=>{const y=YEAR+Math.floor((d.m-1)/12)+(d.m%12===0?1:0); return `<span class="nw-mp nw-dp"><i>${d.i}</i>${d.es.map(e=>e.t==='ret'?`<b>${y}</b> · last salary stops, living costs come from investments`:`<b>${y}</b> · ${esc(e.n)} <b>${fmt(e.v)}</b>`).join(' · ')}</span>`}).join(''):''}
+  {const dl=card.querySelector('.nw-dips'); if(dl) dl.innerHTML=dips.length?`<span class="nw-ms-h">Why the line dips</span>`+dips.map(d=>{const y=YEAR+Math.floor((d.m-1)/12)+(d.m%12===0?1:0); return `<span class="nw-mp nw-dp"><i>${d.i}</i>${d.es.map(e=>e.t==='ret'?`<b>${y}</b> · last salary stops, living costs come from investments`:scope?`<b>${y}</b> · ${e2hClip(e.n)}, a family goal`:`<b>${y}</b> · ${e2hClip(e.n)} <b>${fmt(e.v)}</b>`).join(' · ')}</span>`}).join(''):''}
   {const ms=card.querySelector('.nw-ms'); if(ms) ms.innerHTML=msl.length?`<span class="nw-ms-h">${msl.every((x,i)=>!i||x.c-msl[i-1].c===CR)?'Each crore':'Each milestone'}, and when you reach it</span>`+msl.map(x=>{const d=new Date(NOW.getFullYear(),NOW.getMonth()+x.mi,1); return `<span class="nw-mp"><b>₹${x.c/CR} Cr</b> · ${d.toLocaleString('en-IN',{month:'short'}).replace('Sept','Sep')} ${d.getFullYear()}</span>`}).join(''):''}
   /* point at the chart to read any month */
   const svg=box.querySelector('svg'), tip=box.querySelector('.nw-tip'), xl=svg.querySelector('.nw-x'), xd=svg.querySelector('.nw-xd');
@@ -11701,7 +11726,7 @@ function freshSheet(){
   return `<div class="fresh-sh" role="dialog" aria-modal="true" aria-labelledby="freshT"><div class="fresh-hd"><h2 id="freshT">Update your figures</h2><button class="x" data-fresh="close" aria-label="Close" title="Close (Esc)">${ic('x')}</button></div>
     <p class="sub">Download the holdings file (the list of what you own today) from each app, then add them all here. Each file says whose it is: Roots picks the name and you check it, one file at a time.</p>
     <div class="fresh-ps">${P.map(row).join('')||'<p class="hint">Add your family in Family, People first.</p>'}</div>
-    <button class="fresh-drop" data-act="impStart">${ic('upload')}<b>Choose everyone’s files, all at once</b><span>Excel or CSV from Groww, Zerodha, CAMS, KFintech or another app · up to 20 files. You can also drop them anywhere on this window.</span></button>
+    <button class="fresh-drop" data-act="impStart">${ic('upload')}<b>Choose everyone’s files, all at once</b><span>Excel or CSV from your broker, your fund statements or another money app · up to 20 files. You can also drop them anywhere on this window.</span></button>
     <div class="fresh-rem"><b>${ic('bell')}Remind me${mac?' on this Mac':''}</b><div class="seg" role="radiogroup" aria-label="How often to remind you">${[['m','Every month'],['q','Every 3 months'],['off','Off']].map(([k,l])=>{const on=(rem||'off')===k; return `<button role="radio" aria-checked="${on}" class="${on?'on':''}" data-fresh="${k}">${l}</button>`}).join('')}</div>
     <span class="hint">${rem?`On the 5th${rem==='q'?' of January, April, July and October':' of each month'}, when statements are ready. `:''}${state.remindOff?'Reminders are turned off in Settings, so none will show. ':''}A reminder never shows amounts or fund names.</span></div></div>`;
 }
@@ -12279,7 +12304,7 @@ function mbSum(){
 }
 /* the open step: one sentence, a number from the left-over, one button */
 function mbStepCard(c,S,o={}){
-  return `<div class="mb-next${o.plain?' mb-open':''}"><div class="mb-eye">${o.eye||`Your next step · ${c.n} of 11`}</div><h3>${c.t}${c.gap?`<span class="mb-gap ${c.st}">${c.gap}</span>`:''}</h3>
+  return `<div class="mb-next${o.plain?' mb-open':''}"><div class="mb-eye">${o.eye||`Your next step · ${c.n} of 11 in the money box`}</div><h3>${c.t}${c.gap?`<span class="mb-gap ${c.st}">${c.gap}</span>`:''}</h3>
     ${c.act?`<p class="mb-act">${c.act}</p>`:c.line?`<p class="mb-act">${c.line}.</p>`:''}<div class="mb-btns">${c.btn}${o.home?`<button class="lnk mb-why" data-mb="open" data-k="${c.k}">Open Check-up ›</button>`:mbLearn(c.q)}</div>
     ${o.home?'':(c.note?`<details class="mb-how"><summary>How this is worked out</summary><p>${c.note}</p></details>`:'')+(c.use&&S.free?`<div class="mb-lo">Uses ${fmt(c.use)} of your ${fmt(S.free)} left-over a month. What is still free is in “Your left-over this month”.</div>`:'')}</div>`;
 }
@@ -12457,7 +12482,7 @@ function shStmts(){
   const P=freshInfo().filter(p=>p.mk.length||p.log.length), chip=p=>p.st==='fine'?['ok','Fresh']:p.st==='never'?['bad','Never']:p.st==='due'?['mid','Old']:['na','Nothing to import'];
   const rows=P.map(p=>`<div class="sh-st"><div><b>${esc(p.m.name)}</b><span class="hint">${p.st==='never'?'No statement imported yet':p.asOf?`Figures from ${dateTxt(p.asOf)} · ${freshAge(p.days)}`:'Typed in'}</span>${p.log.length?`<details class="fresh-hist"><summary>Import history (${p.log.length})</summary><ul>${p.log.slice(0,8).map(x=>`<li>${dateTxt(x.at)}${x.held?' · '+esc(x.held):''} · ${[x.upd&&x.upd+' updated',x.add&&x.add+' added',x.gone&&x.gone+' may be sold',x.del&&x.del+' removed'].filter(Boolean).join(', ')||'nothing changed'}</li>`).join('')}</ul></details>`:''}</div><span class="ck-tag ck-${chip(p)[0]}">${chip(p)[1]}</span></div>`).join('');
   return `<div class="toolbar"><button class="btn primary" data-act="impPick">${ic('upload')}Import statement</button><button class="btn" data-fresh="open">${ic('repeat')}Update everyone’s figures</button></div>`
-    +`<div class="card"><h2>Statements, person by person</h2><p class="sub">When each person’s funds and shares were last brought in from a statement file (Excel or CSV from Groww, Zerodha, CAMS, KFintech or another app). Figures older than 45 days are marked Old.</p>${rows||'<p class="hint" style="margin:0">Nothing imported yet.</p>'}</div>`+impHelp();
+    +`<div class="card"><h2>Statements, person by person</h2><p class="sub">When each person’s funds and shares were last brought in from a statement: the PDF statement of all your funds, or an Excel or CSV file from a broker or fund app. Figures older than 45 days are marked Old.</p>${rows||'<p class="hint" style="margin:0">Nothing imported yet.</p>'}</div>`+impHelp();
 }
 function shFundLine(){
   const F=state.holdings.filter(h=>MF_CLS.has(h.cls)&&h.value>0); if(!F.length) return '';
@@ -12465,8 +12490,8 @@ function shFundLine(){
 }
 function shReview(){return (typeof revBanner==='function'?revBanner():'')+(typeof revCard==='function'?revCard():'')}
 function shShare(){const c=safeCards(), mem=sec.key&&(sec.slots||[]).filter(x=>x.k==='mem').length;
-  return c.shareCard+`<div class="card"><h2>Family passcodes</h2><p class="sub">${sec.key?(mem?`${mem} ${mem===1?'person has':'people have'} their own passcode to open Roots on this Mac.`:'Only you can open Roots on this Mac so far. Your husband or wife can have their own passcode, so you never share yours.'):'Turn on sign-in first. Then each grown-up in the family can have their own passcode to open Roots on this Mac.'}</p>
-    <p style="margin:0"><button class="btn" data-sact="open" data-k="security">${ic('lock')}${sec.key?'Manage passcodes in Security':'Set up sign-in in Security'}</button></p></div>`}
+  return c.shareCard+`<div class="card"><h2>Family passphrases</h2><p class="sub">${sec.key?(mem?`${mem} ${mem===1?'person has':'people have'} their own passphrase to open Roots on this Mac.`:'Only you can open Roots on this Mac so far. Your husband or wife can have their own passphrase, so you never share yours.'):'Turn on sign-in first. Then each grown-up in the family can have their own passphrase to open Roots on this Mac.'}</p>
+    <p style="margin:0"><button class="btn" data-sact="open" data-k="security">${ic('lock')}${sec.key?'Manage passphrases in Security':'Set up sign-in in Security'}</button></p></div>`}
 {const f0=vFamily; vFamily=function(){if(sub.guide==='wills') return shPills('fam')+(state.members.length&&typeof ffWills==='function'?ffWills():emptyCard('No one added yet','Add your family in People first. Then this page shows who has a will, who would look after the children, and who gets the money from each policy.')); return f0.apply(this,arguments)}}
 {const v0=vSugg; vSugg=function(){if(sub.sugg==='todo') return shPills('check')+vStart(); if(sub.sugg==='review') return shPills('check')+shReview(); return v0.apply(this,arguments)}}
 {const b0=stBody; stBody=function(k){const h=b0.apply(this,arguments); return k==='backup'&&state?h+shShare():h}}
@@ -16587,7 +16612,6 @@ function casDrop(){
 /* Investments › Statements: the drop card, then the review in place of today's quiet import */
 {const o=shStmts; shStmts=function(){let h=o.apply(this,arguments); try{
   if(!cas) h=h.replace(/<button class="btn primary" data-act="impPick">[\s\S]*?<\/button>/,'');
-  h=h.replace('brought in from a statement file (Excel or CSV from Groww, Zerodha, CAMS, KFintech or another app)','brought in from a statement: the PDF from CAMS and KFintech or NSDL/CDSL, or an Excel or CSV file from a broker or fund app');
   const i=h.indexOf('id="impFile"'), j=i<0?-1:h.indexOf('</div>',i);
   const add=cas?casCard():''; /* p3-lead: the drop place is inDropBox (p3-imports), which lists the CAS kinds too */
   if(j>=0) h=h.slice(0,j+6)+add+h.slice(j+6); else h=add+h;
@@ -17171,7 +17195,7 @@ const RL_GROUPS=[['tax','Income tax','changes each Budget, 1 Feb'],['ded','Deduc
 const RL_BUDGET=new Set(['tax','ded','gains']);
 /* Yardsticks (read by the returns page as rule('yard.<key>')): an index's or a fund kind's return, % a year, dated. Roots ships none yet
    (no RULES rows); the page shows them as "not set", and a family's own value or a rules file fills them in. Plain words, no index names. */
-const RL_YARD={'yard.top50':'Biggest 50 companies','yard.top30':'Biggest 30 companies','yard.top100':'Biggest 100 companies','yard.next50':'Next 50 companies (51st to 100th)',
+const RL_YARD={'yard.top30':'Biggest 30 companies','yard.top50':'Biggest 50 companies','yard.top100':'Biggest 100 companies','yard.next50':'Next 50 companies (51st to 100th)',
   'yard.mid':'Mid-sized companies','yard.small':'Small companies','yard.broad':'The whole share market','yard.abroad':'Shares abroad'};
 function rlIsYard(key){return typeof key==='string'&&(key in RL_YARD||/^yard\.fund\.[a-z0-9][a-z0-9_.&-]{0,40}$/i.test(key))}
 function rlYardName(key){if(RL_YARD[key]) return RL_YARD[key]; const k=String(key).slice(10), n=x=>String(x).toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -17326,7 +17350,7 @@ function rlRowHtml(R,Q,BD){
   const ck=R.checked?`<span class="rl-ck"><span class="rl-ckl">Last checked </span>${R.verified?'<span class="rl-vf">✓ </span>':''}${rlDay(R.checked)}${R.verified?' · checked against the regulator':''}${R.status!=='in force'?' · not used':''}</span>`:R.status!=='in force'?'<span class="rl-ck">not used</span>':'';
   const on=rlUi.ed===R.key;
   return `<tr class="rl-r${on?' on':''}" data-k="${esc(R.key)}"><td class="nm"><b>${esc(rlName(R.key))}</b>${T.s?`<span>${esc(T.s)}</span>`:''}</td><td class="v">${val}${old}${nx}</td><td class="d">${rlFromTxt(R)}</td>
-    <td class="s">${rlChips(R,Q,BD)}</td><td class="src">${why?'—':esc(R.source||'—')}${ck}</td><td class="e"><button type="button" class="lnk" data-act="rlEd" data-k="${esc(R.key)}" aria-expanded="${on}" aria-label="${on?'Close':R.shown==null?'Add':'Edit'} ${esc(rlName(R.key))}">${on?'Close':R.shown==null?'Add':'Edit'}</button></td></tr>${on?rlForm(R):''}`;
+    <td class="s">${rlChips(R,Q,BD)}</td><td class="src">${why?'—':esc(e2hSrc(R))}${ck}</td><td class="e"><button type="button" class="lnk" data-act="rlEd" data-k="${esc(R.key)}" aria-expanded="${on}" aria-label="${on?'Close':R.shown==null?'Add':'Edit'} ${esc(rlName(R.key))}">${on?'Close':R.shown==null?'Add':'Edit'}</button></td></tr>${on?rlForm(R):''}`;
 }
 /* the edit form: one box per number in the value, then valid from, status, source and the day it was checked */
 function rlLeaves(v,path,out){path=path||[]; out=out||[]; if(v!==null&&typeof v==='object'){if(Array.isArray(v)) v.forEach((x,i)=>rlLeaves(x,[...path,i],out)); else for(const k of Object.keys(v)) rlLeaves(v[k],[...path,k],out)} else out.push({path,v}); return out}
@@ -17353,7 +17377,7 @@ function rlForm(R){
     <div class="rl-fs">${L.map(box).join('')}</div>
     <div class="rl-fs"><label><span>Valid from</span><input type="date" data-rlfrom value="${esc(R.from||'')}"></label>
       <label><span>Status</span><select data-rlst>${['in force','approved','proposed'].map(s=>`<option value="${s}"${s===st?' selected':''}>${RL_ST[s][0]}</option>`).join('')}</select></label>
-      <label class="w"><span>Source</span><input data-rlsrc value="" maxlength="160" placeholder="${esc(R.source&&cur!=null?'Now: '+R.source:'e.g. Notice of 31 Dec 2026')}"></label>
+      <label class="w"><span>Source</span><input data-rlsrc value="" maxlength="160" placeholder="${esc(R.source&&cur!=null?'Now: '+e2hSrc(R):'e.g. Notice of 31 Dec 2026')}"></label>
       <label><span>Checked on</span><input type="date" data-rlchk value="${today}" max="${today}"></label></div>
     <p class="hint">Roots’ own value stays, with its dates; yours is used from the day you give. Save without a change to note that you checked it.</p>
     <p class="rl-btns"><button type="button" class="btn primary" data-act="rlSave" data-k="${esc(key)}">Save</button><button type="button" class="btn" data-act="rlCancel">Cancel</button>${R.own.length||R.pend.length||rlMetaOf(key)?`<button type="button" class="btn" data-act="rlReset" data-k="${esc(key)}">Put back Roots’ value</button>`:''}</p></div></td></tr>`;
@@ -24409,7 +24433,7 @@ function chCard(m,i){
     if(A.ef&&A.ef.need>0&&Math.round(A.ef.have)!==Math.round(B.ef.have)) {const l2=chL2(A.ef.need,B.ef.have,B.ef.need-B.ef.have); L.push(['Emergency money',`aim ${l2(A.ef.need)}`,`${l2(A.ef.have)} → <b>${l2(B.ef.have)}</b>`,B.ef.have>=B.ef.need?'enough now':`still ${l2(B.ef.need-B.ef.have)} short`])}
     if(A.mix&&B.mix&&chPct(A.mix.now)!==chPct(B.mix.now)) L.push(['Long-term money in shares',`about ${chPct(A.mix.right)} suits your ages`,`${chPct(A.mix.now)} → <b>${chPct(B.mix.now)}</b>`,'']);
     if(A.ret!=null&&B.ret!=null) L.push(['Retirement, likely','',fmt(A.ret)===fmt(B.ret)?`<b>about ${fmt(B.ret)}</b>`:`${fmt(A.ret)} → <b>about ${fmt(B.ret)}</b>`,fmt(A.ret)===fmt(B.ret)?'about the same':'']);
-    return L.length?`<h4 class="ch-h4">What this does to your plan</h4>${L.map(x=>`<div class="ch-e"><span>${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</span><span class="r">${x[2]}${x[3]?`<small>${x[3]}</small>`:''}</span></div>`).join('')}`:''})();
+    return L.length?`<h4 class="ch-h4">${C.items.length>1?`What all ${C.items.length} changes together do to your plan`:'What this does to your plan'}</h4>${L.map(x=>`<div class="ch-e"><span>${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</span><span class="r">${x[2]}${x[3]?`<small>${x[3]}</small>`:''}</span></div>`).join('')}`:''})();
   const gl=goals.map(x=>{const k=C.items.indexOf(x), G=E&&E.G, A=E&&E.A, B=E&&E.B;
     return `<div class="ch-r"><div><b>${C.edit?`<input class="ch-in ch-nm" data-chname="${i}:${k}" value="${esc(x.name)}" aria-label="Goal name">`:esc(x.name)}</b><span>Whole family · would like (Roots’ usual; you can change it on Goals)</span></div><div class="ch-v"><b>${C.edit?`<input class="ch-in" data-chamt="${i}:${k}" inputmode="decimal" value="${esc(grp(x.today))}" aria-label="Cost in today’s prices">`:rs(x.today)}</b><small>in today’s prices · ${x.year}</small></div></div>
       ${G?`<h4 class="ch-h4">What this does to your plan</h4><div class="ch-e"><span>Cost in ${x.year}<small>prices rise ${state.levers.inflation}% a year</small></span><span class="r"><b>${fmt(G.cost)}</b></span></div>
@@ -25794,6 +25818,108 @@ function e2eMixFit(){const t=Date.now(); if(e2eFitC.s!==state||t-e2eFitC.at>400)
 /* p4-e2e-invest js end */
 /* p4-e2e-invest js: how many funds the books suggest for the money in funds (one owner for Fund health and From the books) */
 function mfRange(T){return T<5*LAKH?[2,'1–2']:T<25*LAKH?[4,'3–4']:T<CR?[5,'4–5']:[10,'6–10']}
+/* p4-e2e-home js start */
+/* End-to-end fixes for Home, the shell, Ask Roots and Settings (19 Dec 2026). Owner functions here:
+   e2hMs() the net worth milestones (the chart's list, in rupees); e2hNext(series) the next one and the month it is reached;
+   e2hCrossed(a,b) the milestone passed between two net worths (0 if none); e2hShort() true when spending, EMIs and what is
+   invested come to more than comes in (agFree), so "at this pace" may not last; e2hAny() the family has typed anything at all;
+   e2hHistN() the months the net worth chart and history show (the saved months, plus this month when it is not saved yet);
+   e2hSrc(R) an India rule's source as described to the family (publishers are not named; the family's own words stay). */
+function e2hMs(){return [1,2,3,4,5,7,10,15,20,25,50,75,100].map(x=>x*CR)}
+function e2hNext(ser){
+  if(!ser||!ser.length) return null; const c=e2hMs().find(v=>v>ser[0]); if(!c) return null;
+  const mi=ser.findIndex(v=>v>=c); return mi>0?{c:c/CR,month:mi}:null;
+}
+function e2hCrossed(a,b){const L=e2hMs().filter(c=>a<c&&c<=b); return L.length?L.at(-1):0}
+function e2hShort(){try{if(!state||scope) return false; const F=agFree(); return !!(F.spent&&F.idle<0&&!F.retired)}catch(e){return false}}
+function e2hShortTxt(t){const F=agFree(); return `Spending, EMIs and what ${scope?'is':'you'} invest${scope?'ed':''} come to <b>${fmt(-F.idle)} a month more than comes in</b>, so the ${fmt(t.monthly)} a month invested may not keep going.`}
+function e2hAny(){if(!state) return false; return !!(state.holdings.length||state.loans.length||state.policies.length||state.expenses.length||(state.incomes||[]).length||state.goals.length||state.members.some(m=>m.income>0))}
+function e2hHistN(){const h=(state&&state.history)||[], now=ymOf(new Date()); return h.length+(h.length&&h.at(-1).ym<now?1:0)}
+function e2hSrc(R){
+  const s=String(R.source||'').trim(); if(!s) return '—'; const b=(RULES.find(x=>x.key===R.key)||{}).source;
+  if(((R.mine&&R.mine.by!=='file')||R.file||R.edited)&&s!==b) return s; /* the family's own words are shown back */
+  return R.verified?'The regulator’s own paper':/disagree|differ/i.test(s)?'Published tax guides, which differ':'Published tax guides and the press';
+}
+function e2hStopYear(){const ys=state.members.filter(m=>!isDep(m)&&m.birth&&m.retire).map(m=>m.birth+m.retire).filter(y=>y<=YEAR); return ys.length?Math.max(...ys):0}
+/* a family that has typed nothing yet: the money box says "Add details", not a red cross (nothing is judged yet) */
+{const o=mbCells; mbCells=function(){const C=o.apply(this,arguments);
+  try{if(state&&!state.sample&&!e2hAny()) for(const c of C) if(c.st==='none'||c.st==='low'){c.st='na'; c.word=MB_WORD.na; c.fill=0; c.gap=''}}catch(e){console.error(e)} return C}}
+/* Work optional, when no one works any more: say when the last salary stopped, not "not on this path yet" */
+{const o=hmFireTile; hmFireTile=function(kpi){
+  try{if(state&&agFree().retired){const y=e2hStopYear(); return kpi('needs','retire','Work stopped',y?String(y):'Yes','no one works now; Retirement shows how long the money lasts')}}catch(e){console.error(e)}
+  return o.apply(this,arguments)}}
+/* one person's (or the shared) Profit or loss names them, not "You" */
+{const o=gainCard; gainCard=function(){let r=o.apply(this,arguments);
+  try{if(r&&scope&&scopeName().toLowerCase()!=='you'){const who=scope==='joint'?'Together you':esc(agFirst(scopeName()));
+    r=r.replace('<p class="sub">You put in ','<p class="sub">'+who+' put in ').replace('<th class="num">You put in</th>','<th class="num">Put in</th>')}}catch(e){console.error(e)} return r}}
+/* the net worth chart's sentence says when the pace assumes investing that the month's money does not cover */
+{const o=nwDraw; nwDraw=function(){const v=o.apply(this,arguments);
+  try{const hd=document.querySelector('.nw .nw-head'); if(hd&&nwSel==='net'&&e2hShort()&&!hd.querySelector('.e2h-sh')) hd.insertAdjacentHTML('beforeend',' <span class="e2h-sh">It assumes what you invest each month keeps going; today more goes out than comes in.</span>')}catch(e){console.error(e)}
+  return v}}
+/* Ask Roots, a family with no past months: no "What changed since last month?" */
+{const o=askSugg; askSugg=function(){const a=o.apply(this,arguments);
+  try{if(Array.isArray(a)&&state&&!(state.history||[]).length) return a.map(q=>/since last month/i.test(q)||e2hNew()&&/on track overall/i.test(q)?'What should we add first?':q).filter((q,i,x)=>x.indexOf(q)===i)}catch(e){} return a}}
+/* Cmd-K: the money box steps (Emergency fund, Health cover …) and every kind you can add are found by name */
+{const o=palAll; palAll=function(q){const out=o.apply(this,arguments);
+  try{const words=String(q||'').toLowerCase().split(/\s+/).filter(Boolean); if(!state||!words.length) return out;
+    const hit=r=>words.every(w=>(r.l+' '+(r.old||'')).toLowerCase().includes(w)), have=new Set(out.map(r=>r.l));
+    const strip=x=>String(x||'').replace(/<[^>]*>/g,'');
+    let mb=[]; try{mb=mbCells().map(c=>({g:'Money box',ic:'shieldcheck',l:'Check-up · '+(typeof P3S_GOALT==='object'&&P3S_GOALT[c.k]||c.t),k:c.word||'',old:c.s+' '+strip(c.line)+' money box step cell',run:()=>palTap({mb:'open',k:c.k})}))}catch(e){}
+    const kinds=Object.keys(CLASSES).map(k=>({g:'Add',ic:'plus',l:'Add '+CLASSES[k].label,k:'',old:'new kind '+k,run:()=>palTap({addk:k})}));
+    const exact=r=>r.l.toLowerCase().split(/[^a-z0-9]+/).some(w=>words.includes(w))?0:1; /* "pf" finds Add PF before Add PPF */
+    const add=[...mb.filter(hit).slice(0,3),...kinds.filter(hit).sort((a,b)=>exact(a)-exact(b)).slice(0,4)].filter(r=>!have.has(r.l)); if(!add.length) return out;
+    let i=out.findIndex(r=>r.ask); if(i<0) i=out.length; out.splice(i,0,...add);
+  }catch(e){console.error(e)} return out}}
+/* Narrow window: the bottom bar has one layout (uiNavBar: whole items, Ask at the right end, its own arrows). The older
+   "show a half item" layout (p3sNavEdge) and its separate arrows (p3nvFix) ran after it on some redraws, cutting a label and
+   doubling the arrows; they now hand the bar back to uiNavBar */
+{const o=p3sNavEdge; p3sNavEdge=function(){const r=o.apply(this,arguments);
+  try{const n=document.getElementById('nav'); if(n&&n.classList.contains('ui-nb')){uiNavBar(); p3nvFix()}}catch(e){console.error(e)} return r}}
+/* the Export menu does not open over a window that is already open (Update your figures, a form, Settings, the palette) */
+{const o=expSet; expSet=function(v){if(v&&document.querySelector('.fresh-ov,.rv-ov,.sheetbg,.mm-pick,#setp,.pal-bg:not([hidden])')) return; return o.apply(this,arguments)}}
+/* Round 2 (re-test of 19 Dec 2026).
+   e2hPace(t,ms,me,d) the hero's pace sentence: spending past income (with or without investing, retired or not), a fall
+   since last month, or nothing invested each month each get their own words; e2hPaceSub() the Next crore tile's note;
+   e2hNew() a family with nothing typed (not the sample) */
+function e2hClip(n){n=String(n||''); return n.length>44?`<span title="${esc(n)}">${esc(n.slice(0,42).replace(/\s+\S*$/,'').replace(/\s+(?:for|at|a|an|the|of|in|to|and|with|on)$/i,''))}…</span>`:esc(n)}
+function e2hNew(){return !!(state&&!state.sample&&!e2hAny())}
+function e2hPace(t,ms,me,d){
+  if(e2hShort()) return ' '+e2hShortTxt(t);
+  const reach=ms&&t.net>0?`${me?'you reach':'this reaches'} <b>₹${ms.c} Cr in ${dur(ms.month)}</b>`:'';
+  let F=null; try{if(!scope) F=agFree()}catch(e){}
+  if(F&&F.spent&&F.idle<0){
+    const gap=`What goes out each month comes to <b>${fmt(-F.idle)} more than comes in</b>`;
+    /* after the last salary the plan already takes the spending from savings, so its milestone still stands */
+    if(F.retired) return ` ${gap}; that part comes from savings.${reach?` Even so, at the plan’s returns ${reach}.`:''}`;
+    return ` ${gap}, so it comes out of savings until it fits.`;
+  }
+  if(!reach) return '';
+  if(d!=null&&d<0) return ` Even so, at the plan’s returns ${reach}.`;
+  return ` ${t.monthly>0?'At this pace':'At the plan’s returns'} ${reach}.`;
+}
+function e2hPaceSub(){
+  let F=null; try{F=agFree()}catch(e){}
+  if(F&&F.spent&&F.idle<0) return F.retired?'after what is spent from savings, at the plan’s returns':'if savings are not used for spending';
+  return 'at the plan’s returns, with nothing new invested';
+}
+/* a family with nothing typed: no "1 not said yet" under the money box, no Did you know about ₹0 cover, no Check-up count */
+{const o=hmBox; hmBox=function(){let v=o.apply(this,arguments); try{if(e2hNew()) v=v.replace(/<p class="os-hsure">[\s\S]*?<\/p>/,'')}catch(e){console.error(e)} return v}}
+{const o=cuDyk; cuDyk=function(){try{if(e2hNew()) return ''}catch(e){} return o.apply(this,arguments)}}
+{const o=shTodo; shTodo=function(){try{if(e2hNew()) return 0}catch(e){} return o.apply(this,arguments)}}
+/* the number ticker: a new family (Start fresh, a family switch) counts from zero, and ₹0 shows at once */
+var e2hTickS=null;
+{const o=ticker; ticker=function(){
+  try{if(state!==e2hTickS){e2hTickS=state; for(const k in lastNum) delete lastNum[k]}
+    for(const el of document.querySelectorAll('.tick[data-n]')) if(+el.dataset.n===0) lastNum[el.dataset.k]=0}catch(e){console.error(e)}
+  return o.apply(this,arguments)}}
+/* the setup's narrow progress names every part, Keep it safe (Lock it, Backup) too, as the wide rail does */
+{const o=vOb; vOb=function(){let s=o.apply(this,arguments);
+  try{const ob=state.onboard, dn=k=>ob.done.includes(k)||ob.skip.includes(k);
+    if(s.includes('class="j2-progl"')&&!s.includes('>Keep it safe</span></span></div>')){
+      s=s.replace(/(<div class="j2-prog" aria-hidden="true">(?:\s*<i[^>]*><\/i>)*)\s*<\/div>/,`$1<i class="${dn('lock')&&dn('backup')?'on':''}"></i></div>`);
+      s=s.replace(/(<div class="j2-progl"><span>[\s\S]*?)(<\/span><\/div>)/,'$1 · <span class="uf-pn">Keep it safe</span>$2')}}catch(e){console.error(e)}
+  return s}}
+/* p4-e2e-home js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
@@ -26015,7 +26141,7 @@ const CLS_IC={stocks:'candle',eqmf:'pie',hybmf:'pie',debtmf:'scale',epf:'safe',p
 const LOAN_IC={home:'house',car:'car',education:'cap',personal:'user',card:'card',secured:'coins',informal:'handshake',other:'receipt'}, POLICY_IC={term:'heart',health:'cross',accident:'zap',other:'shield'};
 const INC_IC={rent:'building',interest:'bank',dividend:'pie',lent:'arrowout',pension:'umbrella',bonus:'star',business:'briefcase',other:'arrowin'};
 const ACC_IC={gain:'trend',own:'users',cls:'pie',owe:'receipt',ins:'shield',hist:'clock',lev:'sliders',ms:'flag',yby:'list',prjhow:'bulb'};
-const TITLE_IC=[['Appearance','sun'],['Family passcodes','users'],['Reminders','bell'],['Ask Roots','sparkles'],['Reading answers aloud','volume'],['Twice-a-year money review','calendar'],['Net worth over time','clock'],['Your data in Excel','list'],['Where the money is','pie'],['Start here','target'],['What if you invested more','plus'],['How the money may grow','trend'],['Money for retirement','umbrella'],['FIRE: when work','flame'],['Where the monthly income goes','wallet'],['Emergency fund','shield'],['People who depend','users'],['Your money check','shieldcheck'],['Family stage','users'],['Do you have enough cover','shield'],['Whole family','pie'],['Family file','book'],['Where the important papers','file'],['Money you can use','key'],['Money families forget','box'],['Find forgotten money','search'],['People who can help','call'],['Bills and auto-payments','repeat'],['Income and which account','arrowin'],['Who depends','users'],['Monthly expenses','receipt'],['If one of us passes away','list'],['How to claim','clipboard'],['Save to your own folder','folder'],['Share with your family','share'],['Use it as an app','phone'],['Sign-in and password lock','lock'],['Sign-in','lock'],['Backup file','download'],['Net worth history','clock'],['Erase everything','alertc'],['Check before adding','upload'],['Your family data is locked','lock'],['Shared','home']];
+const TITLE_IC=[['Appearance','sun'],['Family passphrases','users'],['Reminders','bell'],['Ask Roots','sparkles'],['Reading answers aloud','volume'],['Twice-a-year money review','calendar'],['Net worth over time','clock'],['Your data in Excel','list'],['Where the money is','pie'],['Start here','target'],['What if you invested more','plus'],['How the money may grow','trend'],['Money for retirement','umbrella'],['FIRE: when work','flame'],['Where the monthly income goes','wallet'],['Emergency fund','shield'],['People who depend','users'],['Your money check','shieldcheck'],['Family stage','users'],['Do you have enough cover','shield'],['Whole family','pie'],['Family file','book'],['Where the important papers','file'],['Money you can use','key'],['Money families forget','box'],['Find forgotten money','search'],['People who can help','call'],['Bills and auto-payments','repeat'],['Income and which account','arrowin'],['Who depends','users'],['Monthly expenses','receipt'],['If one of us passes away','list'],['How to claim','clipboard'],['Save to your own folder','folder'],['Share with your family','share'],['Use it as an app','phone'],['Sign-in and password lock','lock'],['Sign-in','lock'],['Backup file','download'],['Net worth history','clock'],['Erase everything','alertc'],['Check before adding','upload'],['Your family data is locked','lock'],['Shared','home']];
 const titleIcon=t=>{const m=TITLE_IC.find(x=>t.startsWith(x[0])); return m?m[1]:state&&state.members.some(p=>p.name===t)?'user':''};
 /* Put the matching icon in front of each card heading. */
 function decorate(){
@@ -26233,7 +26359,7 @@ function nextSteps(){
     {ok:state.expenses.length>0,t:'Add your monthly expenses',why:'Rent, groceries, school fees and other bills. They show how much money you need to retire, and how big your emergency fund should be.',tab:'flow',sub:'out',cta:'Add expenses'},
     {ok:state.policies.length>0,t:'Add your insurance policies',why:'See if your life cover and medical cover are enough for your family.',tab:'data',sub:'cover',cta:'Add policies'},
     {ok:items.length>0&&items.every(i=>complete(i.list,i.x)),t:'Add nominees and where each thing is kept',why:'So your family can find every account and claim the money, even if you are not there to help.',tab:'guide',sub:'file',cta:'Open Family file'},
-    {ok:!!sec.key,t:'Set up sign-in',why:'Lock the app with a password, so that only you and your family can open it.',tab:'safe',sub:'security',cta:'Set up sign-in'},
+    {ok:!!sec.key,t:'Set up sign-in',why:'Lock the app with a passphrase, so that only you and your family can open it.',tab:'safe',sub:'security',cta:'Set up sign-in'},
     {ok:!!(store.dir||state.lastExport),t:'Save a backup copy',why:'Right now your data is only on this Mac. If this Mac is lost, your data is lost too. Keep a copy somewhere else.',tab:'safe',sub:'backup',cta:'Open backup settings'}
   ];
 }
@@ -26241,7 +26367,7 @@ function insights(){
   const out=[], t=totals(), L=state.levers, sim=simulate(), yrs=sim.N/12;
   const yearly=state.holdings.reduce((s,h)=>s+h.value*classRet(h)/100,0);
   if(yearly>0) out.push(`If your investments grow as you expect, they earn about <b>${fmt(yearly/365)} a day</b> for you. That is without adding any new money.`);
-  if(t.net>0){const m=sim.nom.findIndex(v=>v>=2*t.net); if(m>0) out.push(`If you keep investing like now, your family's net worth <b>doubles in ${dur(m)}</b>.`)}
+  if(t.net>0){const m=sim.nom.findIndex(v=>v>=2*t.net); if(m>0) out.push(`${t.monthly>0?'If you keep investing like now':'At the plan’s returns'}, your family's net worth <b>doubles in ${dur(m)}</b>.`)}
   if(state.members.some(m=>m.income>0)) for(let y=0;y<yrs;y++){
     const growth=sim.nom[(y+1)*12]-sim.nom[y*12]-(sim.contrib[(y+1)*12]-sim.contrib[y*12]);
     const sal=state.members.reduce((s,m)=>s+(m.income||0)*Math.pow(1+(m.hike??L.hike)/100,y),0);
@@ -26265,24 +26391,24 @@ function vDash(){
   let spark=''; if(pts.length>=2){const lo=Math.min(...pts), r=(Math.max(...pts)-lo)||1;
     const P=pts.map((v,i)=>[(i/(pts.length-1)*300),(40-(v-lo)/r*34)]), L=P.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '), E=P.at(-1);
     spark=`<svg class="area" viewBox="0 0 300 48" preserveAspectRatio="none" role="img" aria-label="Your net worth month by month, from ${mLabel(past[0].ym)} to now"><defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".16"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#hg)" points="0,48 ${L} 300,48"/><polyline fill="none" stroke="currentColor" stroke-opacity=".9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" points="${L}"/></svg><span class="enddot" style="top:calc(14px + ${(E[1]/48*52).toFixed(1)}px)"></span><div class="hm-ax" aria-hidden="true"><span>${mLabel(past[0].ym)}</span><span>Now</span></div>`}
-  const base=Math.floor(Math.max(0,t.net)/CR), prog=t.net>0?(t.net-base*CR)/CR:0, crossed=d!==null&&t.net>=CR&&Math.floor(t.net/CR)>Math.floor(p.net/CR);
-  const kpi=(tb,sb,l,v,u,p,vis)=>`<button class="kpi" data-tab="${tb}"${sb?` data-sub="${sb}"`:''} title="Opens ${{proj:'Goals & retirement',sugg:'Check-up',needs:'Goals & retirement',guide:'Family',data:'Investments'}[tb]}"><div class="l">${ic({proj:'flag',sugg:'shieldcheck',needs:'umbrella',guide:'book',data:'wallet'}[tb])}${l}</div><div class="kv"><div class="v">${v}</div>${p!=null&&!vis?ring(p,30):''}</div>${vis||''}<div class="n">${u}</div></button>`;
+  const base=Math.floor(Math.max(0,t.net)/CR), prog=t.net>0?(t.net-base*CR)/CR:0, crossed=d!==null&&e2hCrossed(p.net,t.net)>0; /* p4-e2e-home: the chart's milestones */
+  const kpi=(tb,sb,l,v,u,p,vis)=>`<button class="kpi" data-tab="${tb}"${sb?` data-sub="${sb}"`:''} title="Opens ${tb==='data'&&sb==='prop'?'Property':tb==='data'&&sb==='loans'?'Loans':{proj:'Goals & retirement',sugg:'Check-up',needs:'Goals & retirement',guide:'Family',data:'Investments'}[tb]}"><div class="l">${ic({proj:'flag',sugg:'shieldcheck',needs:'umbrella',guide:'book',data:'wallet'}[tb])}${l}</div><div class="kv"><div class="v">${v}</div>${p!=null&&!vis?ring(p,30):''}</div>${vis||''}<div class="n">${u}</div></button>`;
   const AI=agInv(scope), gh=AI.gs, gi=AI.put, gv=AI.worth; /* p4-agree: the same gain as Investments */
   const acc=(id,title,right,inner,st)=>fold(id,title,String(right??'').replace(/^<span class="ck-r2">([\s\S]*)<\/span>$/,'$1').replace(/<small>([\s\S]*?)<\/small>/g,' · $1'),st||null,inner,{icon:ACC_IC[id]||'wallet',page:'dash/'}); /* v7: checkup-home: Home's sections are N10-A folded rows, one line each */
   const cls={}; for(const h of HS) cls[h.cls]=(cls[h.cls]||0)+h.value;
   const me=!scope||scopeName().toLowerCase()==='you', sm=scope?member(scope):null, depV=!!(sm&&isDep(sm)), ck=Object.keys(cls).sort((x,y)=>cls[y]-cls[x]), cp=pc100(ck.map(k=>cls[k])), bk=Object.keys(BUCKETS).filter(k=>b[k]>0), bp=pc100(bk.map(k=>b[k])), gz=gi>0&&Math.abs(gv-gi)/gi<.0005;
   const mon=HS.filter(h=>h.monthly>0).sort((x,y)=>y.monthly-x.monthly), monAcc=mon.length?acc('mon',me?'What you invest every month':'Invested every month',fmt(t.monthly),`<div class="card"><h2>${me?'What you invest every month':'Invested every month'}</h2><p class="sub">The amounts added every month: SIPs, RDs, and the PF or NPS cut from salary. They add up to <b>${fmt(t.monthly)}</b> a month. Click a row to change it.</p><table class="data">${mon.map(h=>`<tr data-edit="holdings:${h.id}" role="button" tabindex="0"><td>${esc(h.name||CLASSES[h.cls].label)}<br><span class="hint">${CLASSES[h.cls].label} · ${esc(ownerName(h.owner))}</span></td><td class="num">${fmt(h.monthly)}</td></tr>`).join('')}<tr><td><b>Total every month</b></td><td class="num"><b>${fmt(t.monthly)}</b></td></tr></table></div>`):'';
-  const hero=`<div class="hero"><div class="l">${scope?(scope==='joint'?'Shared net worth':scopeName().toLowerCase()==='you'?'Your net worth':esc(scopeName())+"'s net worth"):'Family net worth'}<span class="hm-def">${me?'what you own minus what you owe':'what is owned minus what is owed'}</span></div><div class="v">${numEl(t.net,'hero-'+scope)}</div>
-      <div class="n">${crossed?`<span class="up">You crossed ₹${Math.floor(t.net/CR)} Cr</span> since ${mLabel(p.ym)}`:d!==null?`${delta(d,(d>=0?'+':'−')+fmt(Math.abs(d)))} since ${mLabel(p.ym)}`:scope?`${fam.net>0?pct(Math.max(0,t.net)/fam.net):'—'} of the family's ${fmt(fam.net)}`:`${state.members.length} family member${state.members.length===1?'':'s'} · ${state.holdings.length} thing${state.holdings.length===1?'':'s'} you own`}</div>${!scope&&d===null&&!crossed?`<div class="n ck-since">From next month, the app shows here if this went up or down. <a href="#" data-act="ckHist">Add earlier months</a></div>`:''}${spark}
+  const hero=`<div class="hero"><div class="l">${scope?(scope==='joint'?'Shared net worth':scopeName().toLowerCase()==='you'?'Your net worth':esc(agFirst(scopeName()))+"'s net worth"):'Family net worth'}<span class="hm-def">${me?'what you own minus what you owe':'what is owned minus what is owed'}</span></div><div class="v">${numEl(t.net,'hero-'+scope)}</div>
+      <div class="n">${crossed?`${delta(d,(d>=0?'+':'−')+fmt(Math.abs(d)))} since ${mLabel(p.ym)}, past ₹${trim(e2hCrossed(p.net,t.net)/CR)} Cr`:d!==null?`${delta(d,(d>=0?'+':'−')+fmt(Math.abs(d)))} since ${mLabel(p.ym)}`:scope?`${fam.net>0?pct(Math.max(0,t.net)/fam.net):'—'} of the family's ${fmt(fam.net)}`:!t.assets&&!t.debt?'Nothing added yet. Add what you own and what you owe, and your net worth shows here.':`${state.members.length} family member${state.members.length===1?'':'s'} · ${state.holdings.length} thing${state.holdings.length===1?'':'s'} you own`}</div>${!scope&&d===null&&!crossed&&(t.assets||t.debt)?`<div class="n ck-since">From next month, the app shows here if this went up or down. <a href="#" data-act="ckHist">Add earlier months</a></div>`:''}${spark}
       ${t.net>0&&!depV?`<div class="hp" role="img" aria-label="${pct(prog)} of the way ${base?`from ₹${base} crore `:''}to ₹${base+1} crore"><div style="width:${prog*100}%"></div></div><div class="hm-ends" aria-hidden="true"><span>₹${base?base+' Cr':'0'}</span><span>₹${base+1} Cr</span></div><div class="n">${me?'Your':'The'} next milestone is ₹${base+1} Cr. ${me?'You are':'That is'} ${pct(prog)} of the way${base?` from ₹${base} Cr`:''}, with ${fmt((base+1)*CR-t.net)} to go.</div>`:''}
-      <div class="split"><button data-tab="data" data-sub="assets" title="Opens Investments">${me?'You own':'Owns'}<b>${numEl(t.assets,'as-'+scope)}</b></button><button data-tab="data" data-sub="loans" title="Opens Loans">${me?'You owe':'Owes'}<b>${numEl(t.debt,'lo-'+scope)}</b></button><button class="hm-inv" ${mon.length?'data-act="ckMonthly" title="Shows what makes up this amount"':'data-tab="data" data-sub="assets" title="Opens Investments"'}>${me?'You invest':'Invests'}<b>${fmt(t.monthly)}<span class="hm-per">/month</span></b></button></div></div>`;
+      ${!t.assets&&!t.debt&&!t.monthly?`<div class="row hm-none"><button class="btn" data-tab="data" data-sub="assets">${ic('plus')}Add what you own</button><button class="btn" data-tab="data" data-sub="loans">${ic('plus')}Add a loan</button></div>`:`<div class="split"><button data-tab="data" data-sub="assets" title="Opens Investments">${me?'You own':'Owns'}<b>${numEl(t.assets,'as-'+scope)}</b></button><button data-tab="data" data-sub="loans" title="Opens Loans">${me?'You owe':'Owes'}<b>${numEl(t.debt,'lo-'+scope)}</b></button><button class="hm-inv" ${mon.length?'data-act="ckMonthly" title="Shows what makes up this amount"':'data-tab="data" data-sub="assets" title="Opens Investments"'}>${me?'You invest':'Invests'}<b>${fmt(t.monthly)}<span class="hm-per">/month</span></b></button></div>`}</div>`;
   const BL={equity:'Shares and equity funds',debt:'Fixed income: PF, FD, bonds',realestate:'Property'};
-  const alloc=HS.length?`<div class="card"><h2>Where the money is</h2><p class="sub">${me?'Everything you own':'Everything owned'}, ${fmt(t.assets)} in all, split by kind. Loans are not taken off here.</p>${stackBar(b)}<div class="alloc">${Object.keys(BUCKETS).filter(k=>b[k]>0).map(k=>`<button class="chip" data-tab="data" data-sub="assets"><span class="dot" style="background:${cssv(BUCKETS[k].c)}"></span>${BL[k]||BUCKETS[k].label} <b>${ckP(bp[bk.indexOf(k)])}</b> <span class="hm-amt">${fmt(b[k])}</span></button>`).join('')}</div><p class="hint" style="margin:10px 0 0">Click a kind to see it in Investments.${ckMixNote(HS)}</p></div>`:'';
+  const alloc=HS.length?`<div class="card"><h2>Where the money is</h2><p class="sub">${me?'Everything you own':'Everything owned'}, ${fmt(t.assets)} in all, split by kind. Loans are not taken off here.</p>${stackBar(b)}<div class="alloc">${Object.keys(BUCKETS).filter(k=>b[k]>0).map(k=>`<button class="chip" data-tab="data" data-sub="${k==='realestate'?'prop':'assets'}"><span class="dot" style="background:${cssv(BUCKETS[k].c)}"></span>${BL[k]||BUCKETS[k].label} <b>${ckP(bp[bk.indexOf(k)])}</b> <span class="hm-amt">${fmt(b[k])}</span></button>`).join('')}</div><p class="hint" style="margin:10px 0 0">Click a kind to see it in ${HS.every(h=>h.cls==='realestate')?'Property':HS.some(h=>h.cls==='realestate')?'Investments or Property':'Investments'}.${ckMixNote(HS)}</p></div>`:'';
   const gain=gi?acc('gain','Profit or loss so far',`<span class="ck-r2">${gz?'No change':`${gv>=gi?'▲ Up':'▼ Down'} ${(Math.abs(gv-gi)/gi*100).toFixed(1)}%`}${AI.n<AI.of?`<small>for ${AI.n} of ${AI.of} investments</small>`:''}</span>`,gainCard(HS))+monAcc:monAcc;
-  const types=HS.length?acc('cls','What you own, by kind',Object.keys(cls).length+(Object.keys(cls).length===1?' kind':' kinds'),`<p class="sub">${me?'Everything you own':'Everything owned'}, grouped by kind. “Share” is how much of the total each kind makes up.</p><div class="scroll"><table class="data"><tr><th>Kind</th><th class="num">Worth today</th><th class="num">Share</th><th class="num hidem">Added a month</th></tr>${ck.map((k,i)=>`<tr data-go="${k}" role="button" tabindex="0"><td><span class="dot" style="background:${cssv(BUCKETS[Object.keys(CLASSES[k].mix)[0]].c)}"></span>${CLASSES[k].label}</td><td class="num">${fmt(cls[k])}</td><td class="num"><span class="ibar"><i style="width:${cls[k]/tot*100}%"></i></span><span class="ib-p">${ckP(cp[i])}</span></td><td class="num hidem">${fmt(HS.filter(h=>h.cls===k).reduce((s,h)=>s+h.monthly,0))}</td></tr>`).join('')}</table></div><p class="hint" style="margin:8px 0 0">The dot shows the group each kind counts in on the net worth chart: shares, PF and FDs, property, gold and silver, cash or other. Click a kind to open it in Investments.</p>`):'';
+  const types=HS.length?acc('cls','What you own, by kind',Object.keys(cls).length+(Object.keys(cls).length===1?' kind':' kinds'),`<p class="sub">${me?'Everything you own':'Everything owned'}, grouped by kind. “Share” is how much of the total each kind makes up.</p><div class="scroll"><table class="data"><tr><th>Kind</th><th class="num">Worth today</th><th class="num">Share</th><th class="num hidem">Added a month</th></tr>${ck.map((k,i)=>`<tr data-go="${k}" role="button" tabindex="0"><td><span class="dot" style="background:${cssv(BUCKETS[Object.keys(CLASSES[k].mix)[0]].c)}"></span>${CLASSES[k].label}</td><td class="num">${fmt(cls[k])}</td><td class="num"><span class="ibar"><i style="width:${cls[k]/tot*100}%"></i></span><span class="ib-p">${ckP(cp[i])}</span></td><td class="num hidem">${fmt(HS.filter(h=>h.cls===k).reduce((s,h)=>s+h.monthly,0))}</td></tr>`).join('')}</table></div><p class="hint" style="margin:8px 0 0">The dot shows the group each kind mostly counts in on the net worth chart: shares, PF and FDs, property, gold and silver, cash or other. A kind that is part shares and part safe money (NPS, hybrid funds) is split between two groups there. Click a kind to open it in ${HS.every(h=>h.cls==='realestate')?'Property':HS.some(h=>h.cls==='realestate')?'Investments or Property':'Investments'}.</p>`):'';
   if(scope){
     const mine=allItems().filter(i=>inScope(i.x,scope)), ok=mine.filter(i=>complete(i.list,i.x)).length, m=member(scope);
-    return bar+(!depV&&HS.length?nwCard({t,p,d,crossed,me,HS,fam}):hero)+`<div class="kpis">${kpi('data','assets',me?'Things you own':'Things owned',HS.length,LS.length?`and ${LS.length} loan${LS.length===1?'':'s'}, in Loans`:'click to see them in Investments')}${m&&m.income?kpi('data','people','Take-home pay',fmt(m.income/12),`a month · grows ${m.hike??state.levers.hike}% a year`):depV?(dx=>dx?kpi('needs','budget','Costs every month',fmt(dx),'entered for '+esc(m.name)+' in Income & spending'):'')(state.expenses.filter(e=>e.owner===m.id).reduce((s,e)=>s+e.amount,0)):(sm=>kpi('proj','','In '+Math.round(sm.N/12)+' years',fmt(sm.nom.at(-1)),'net worth, if you keep investing like now'))(simulate({scope}))}${kpi('guide','','Family file',mine.length?`${ok} of ${mine.length}`:'—',mine.length?'items have the details your family needs':'nothing added here yet',mine.length?ok/mine.length:null)}${gi&&!gz?kpi('data','assets',gv>=gi?'Profit so far':'Loss so far',`${gv>=gi?'+':'−'}${(Math.abs(gv-gi)/gi*100).toFixed(1)}%`,`${fmt(Math.abs(gv-gi))} ${gv>=gi?'more':'less'} than the amount put in`):depV?'':kpi('proj','','Future growth','Open Growth','for '+esc(scopeName()))}</div>`+alloc+foldList([gain,types]);
+    return bar+(!depV&&HS.length?nwCard({t,p,d,crossed,me,HS,fam}):hero)+`<div class="kpis">${(po=>kpi('data',po?'prop':'assets',me?'Things you own':'Things owned',HS.length,LS.length?`and ${LS.length} loan${LS.length===1?'':'s'}, in Loans`:'click to see them in '+(po?'Property':'Investments')))(HS.length>0&&HS.every(h=>h.cls==='realestate'))}${m&&m.income?kpi('data','people','Take-home pay',fmt(m.income/12),`a month · grows ${m.hike??state.levers.hike}% a year`):depV?(dx=>dx?kpi('needs','budget','Costs every month',fmt(dx),'entered for '+esc(m.name)+' in Income & spending'):'')(state.expenses.filter(e=>e.owner===m.id).reduce((s,e)=>s+e.amount,0)):scope==='joint'&&HS.every(h=>h.cls==='realestate')?kpi('data','prop','Shared property',fmt(t.assets),'owned together; the plan never sells a home'):(sm=>kpi('proj','','In '+Math.round(sm.N/12)+' years',fmt(sm.nom.at(-1)),t.monthly>0?'net worth, if you keep investing like now':'net worth, at the plan’s returns'))(simulate({scope}))}${kpi('guide','','Family file',mine.length?`${ok} of ${mine.length}`:'—',mine.length?'items have the details your family needs':'nothing added here yet',mine.length?ok/mine.length:null)}${gi&&!gz?kpi('data','assets',gv>=gi?'Profit so far':'Loss so far',`${gv>=gi?'+':'−'}${(Math.abs(gv-gi)/gi*100).toFixed(1)}%`,`${fmt(Math.abs(gv-gi))} ${gv>=gi?'more':'less'} than the amount put in`):depV?'':scope==='joint'?kpi('data','loans','Owed together',LS.length?fmt(t.debt):'Nothing',LS.length?`${LS.length} loan${LS.length===1?'':'s'} in both names`:'no loan is in both names'):kpi('proj','','Future growth','Open Growth','for '+esc(agFirst(scopeName())))}</div>`+alloc+foldList([gain,types]);
   }
   const ms=milestones(simulate().nom).find(m=>!m.done), hc=healthChecks().filter(x=>x.ok!==null), n=needs(), items=allItems(), docd=items.filter(i=>complete(i.list,i.x)).length;
   const steps=nextSteps(), todo=steps.find(s=>!s.ok), doneN=steps.filter(s=>s.ok).length;
@@ -26290,7 +26416,7 @@ function vDash(){
   /* v7: checkup-home: "Did you know?" is one line under net worth and the next step (cuDyk), most useful fact first */
   const owners=[...state.members.map(m=>m.id),'joint'].map(id=>{const hs=scoped(state.holdings,id), ls=scoped(state.loans,id);return {id:id==='joint'?'':id,t:totals(hs,ls),n:hs.length+ls.length}}).filter(o=>o.n);
   const maxO=Math.max(1,...owners.map(o=>Math.abs(o.t.net))), pr=protection(), np=owners.filter(o=>o.id).length, op=owners.every(o=>o.t.net>=0)?pc100(owners.map(o=>o.t.net)):owners.map(o=>Math.round(Math.max(0,o.t.net)/(fam.net||1)*100)), lifeWho=pr.life.filter(x=>x.have>0).map(x=>x.m.name);
-  const old=state.holdings.filter(isStale).length, staleNote=old?`<p class="callout">${ic('stale')}<span>The value of <b>${old}</b> investment${old===1?' has':'s have'} not been updated for some time. <a href="#" data-tab="data" data-sub="assets" style="color:var(--accent)">Update ${old===1?'it':'them'} in Money</a></span></p>`:'';
+  const old=state.holdings.filter(isStale).length, staleNote=old?`<p class="callout">${ic('stale')}<span>The value of <b>${old}</b> investment${old===1?' has':'s have'} not been updated for some time. <a href="#" data-tab="data" data-sub="assets" style="color:var(--accent)">Update ${old===1?'it':'them'} in Investments</a></span></p>`:'';
   const ckOn=ckReady()&&hc.length, ckSeg=ckOn?`<div class="hm-seg" aria-hidden="true">${hc.map(x=>`<i style="background:${({ok:'var(--tl-green)',low:'var(--tl-amber)',none:'var(--tl-red)'})[x.st]||'var(--axis)'}"></i>`).join('')}</div>`:'';
   const ffBar=items.length?`<div class="hm-bar" aria-hidden="true"><i style="width:${docd/items.length*100}%"></i></div>`:'';
   const onTrack=n&&n.corpus&&n.proj>=n.corpus;
@@ -26305,15 +26431,15 @@ function vDash(){
   const hero2=t.net>0||t.assets>0?nwCard({t,p,d,crossed,me,HS,fam}):mix?hero.replace('<div class="hero">','<div class="hero hm-2">').replace(/<\/div>$/,mix+'</div>'):hero;
   /* v6: checkup-home-setup (R14): net worth beside your next step, the figures strip (R19) under net worth, the money box, four tiles (FIRE as one), then the chart */
   const S=mbSum(), sp=hmSplit(hero2,d!==null);
-  const owSt=(()=>{const c=hc.find(x=>x.key==='card'&&x.ok===false), e=hc.find(x=>x.key==='emi'&&x.ok===false); return c?{t:'Pay cards first',k:'bad'}:e?{t:'EMIs high',k:'mid'}:null})(), gapN=hc.filter(x=>['life','med','medp'].includes(x.key)&&x.ok===false), inSt=!state.policies.length&&state.members.length?{t:'No cover added',k:'bad'}:gapN.length?{t:`${gapN.length} gap${gapN.length===1?'':'s'}`,k:gapN.some(x=>x.st==='none')?'bad':'mid'}:null; /* v7: checkup-home */
+  const owSt=(()=>{const c=hc.find(x=>x.key==='card'&&x.ok===false), e=hc.find(x=>x.key==='emi'&&x.ok===false); return c?{t:'Pay cards first',k:'bad'}:e?{t:'EMIs high',k:'mid'}:null})(), gapN=hc.filter(x=>['life','med','medp'].includes(x.key)&&x.ok===false), inSt=!state.policies.length&&state.members.length&&e2hAny()?{t:'No cover added',k:'bad'}:gapN.length?{t:`${gapN.length} gap${gapN.length===1?'':'s'}`,k:gapN.some(x=>x.st==='none')?'bad':'mid'}:null; /* v7: checkup-home */
   return bar+`<div class="hm-top">${sp.top}${hmNext(S)}</div>`+cuDyk(S)+(typeof mmBanner==='function'?mmBanner():'')/* v7: moments */+freshStrip()+hmBox(S)
-    +`<div class="kpis hm-k4">${t.monthly>0?kpi('data','assets','You invest every month',fmt(t.monthly),'SIPs, PF, NPS and others'):kpi('proj','',ms?`Reach ₹${ms.c} Cr in`:'Next crore',ms?(ms.miss?state.levers.horizon+'+ years':dur(ms.month)):'—',ms?'if you keep investing like now':'see how your money may grow')}${kpi('needs','retire','Retirement',n&&n.corpus?(onTrack?'<span class="hm-ok">On track</span>':Math.round(n.proj/n.corpus*100)+'%'):'—',n?(onTrack?`likely ${fmt(n.proj)}, aim ${fmt(n.corpus)}`:'of the money you will need'):'add monthly spending to see this',n&&n.corpus&&!onTrack?n.proj/n.corpus:null)}${hmFireTile(kpi)}${kpi('guide','','Family file',items.length?`${docd} of ${items.length}`:'—',items.length?'items have the details your family needs':'add what you own, a loan or a policy to see this',items.length?docd/items.length:null,ffBar)}</div>`
+    +`<div class="kpis hm-k4">${t.monthly>0?kpi('data','assets','You invest every month',fmt(t.monthly),'SIPs, PF, NPS and others'):!t.assets?kpi('proj','','Next crore','—','add what you own to see this'):kpi('proj','',ms?`Reach ₹${ms.c} Cr in`:'Next crore',ms?(ms.miss?state.levers.horizon+'+ years':dur(ms.month)):'—',ms?e2hPaceSub():'see how your money may grow')}${kpi('needs','retire','Retirement',n&&n.corpus?(onTrack?'<span class="hm-ok">On track</span>':Math.round(n.proj/n.corpus*100)+'%'):'—',n?(onTrack?`likely ${fmt(n.proj)}, aim ${fmt(n.corpus)}`:'of the money you will need'):'add monthly spending to see this',n&&n.corpus&&!onTrack?n.proj/n.corpus:null)}${hmFireTile(kpi)}${kpi('guide','','Family file',items.length?`${docd} of ${items.length}`:'—',items.length?'items have the details your family needs':'add what you own, a loan or a policy to see this',items.length?docd/items.length:null,ffBar)}</div>`
     +sp.chart+next+foldList([gain /* v7: checkup-home: one tidy list of folded rows */
-    ,(owners.length>1?acc('own','Who owns what',`${np} ${np===1?'person':'people'}${owners.some(o=>!o.id)?' and shared':''}`,`<p class="sub">Each person's net worth: what they own minus what they owe. The bar shows how it compares with the others.</p><div class="rows">${owners.map((o,i)=>`<button class="li" data-scope="${o.id||'joint'}" data-tab="dash"><span class="ib">${o.id?esc(ownerName(o.id).trim().charAt(0).toUpperCase()):ic('users')}</span><span class="a"><b>${esc(ownerName(o.id))}</b><span><span class="bar" style="display:block;margin-top:5px;width:${Math.max(3,Math.abs(o.t.net)/maxO*100)}%;background:${o.t.net<0?'var(--crit)':'var(--meas)'}"></span></span></span><span class="b"><b>${fmt(o.t.net)}</b><span>${o.t.net<0?'owes more than owns':fam.net>0?ckP(op[i])+' of the family total':''}</span></span>${ic('chev','go')}</button>`).join('')}</div><p class="hint" style="margin:8px 0 0">Click a name to see only that person's money.</p>`):'')
+    ,(owners.length>1?acc('own','Who owns what',`${np} ${np===1?'person':'people'}${owners.some(o=>!o.id)?' and shared':''}`,`<p class="sub">Each person's net worth: what they own minus what they owe. The bar shows how it compares with the others.</p><div class="rows">${owners.map((o,i)=>`<button class="li" data-scope="${o.id||'joint'}" data-tab="dash"><span class="ib">${o.id?esc(ownerName(o.id).trim().charAt(0).toUpperCase()):ic('users')}</span><span class="a"><b>${esc(agFirst(ownerName(o.id)))}</b><span><span class="bar" style="display:block;margin-top:5px;width:${Math.max(3,Math.abs(o.t.net)/maxO*100)}%;background:${o.t.net<0?'var(--crit)':'var(--meas)'}"></span></span></span><span class="b"><b>${fmt(o.t.net)}</b><span>${o.t.net<0?'owes more than owns':fam.net>0?ckP(op[i])+' of the family total':''}</span></span>${ic('chev','go')}</button>`).join('')}</div><p class="hint" style="margin:8px 0 0">Click a name to see only that person's money.</p>`):'')
     ,types
     ,(state.loans.length?acc('owe','What you owe',fmt(t.debt),dashLiab(),owSt):'')
-    ,acc('ins','Insurance',state.policies.length?`<span class="ck-r2">Life cover ${fmt(pr.term)}${lifeWho.length?`<small>for ${esc(lifeWho.join(', '))}</small>`:''}</span>`:'None added',dashIns(),inSt)
-    ,(state.history.length||hasOwn(state)?acc('hist','Net worth over time',state.history.length?state.history.length+(state.history.length===1?' month':' months'):'Add earlier months',histCard()+safeCards().histCardB):'')]);
+    ,(state.policies.length||!e2hNew())?acc('ins','Insurance',state.policies.length?`<span class="ck-r2">Life cover ${fmt(pr.term)}${lifeWho.length?`<small>for ${esc(lifeWho.map(agFirst).join(', '))}</small>`:''}</span>`:inSt?'':'None added',dashIns(),inSt):''
+    ,(state.history.length||hasOwn(state)?acc('hist','Net worth over time',state.history.length?(n=>n+(n===1?' month':' months'))(e2hHistN()):'Add earlier months',histCard()+safeCards().histCardB):'')]);
 }
 function histCard(){
   let h=state.history; if(!h.length) return '';
@@ -26340,9 +26466,9 @@ function safeCards(){
     :!store.perm?`<p>The browser needs your permission again to save to the folder <b>“${esc(store.dir.name)}”</b>. It asks every time you open the browser again.</p><p class="row"><button class="btn primary" data-act="reconnect">Connect folder again</button><button class="btn" data-act="disconnect">Stop using this folder</button></p>`
     :`<p>Saving to the folder <b>“${esc(store.dir.name)}”</b>, in a file named <code>${FILE}</code>. Last saved ${ago(store.last)}.</p><p class="hint">${store.backups} daily backup ${store.backups===1?'copy':'copies'} kept in its “backups” folder: one for each day you change something. The latest ${KEEP} are kept.${store.papers?` Your ${store.papers} policy paper${store.papers===1?' is':'s are'} copied to its “${POL_DIR}” folder, still locked.`:''}</p>${store.err?`<p class="tl-red">${ic('alert')}The last save to this folder did not work (${esc(store.err)}). Your data is still saved on ${dev}. Check that the folder is still there. If the trouble continues, click “Change folder” and choose it again.</p>`:''}<p class="row"><button class="btn" data-act="pickFolder">Change folder</button><button class="btn" data-act="disconnect">Stop using this folder</button></p>`;
   const folderCard=small?`<div class="card" data-r="${isNative()?'On this Mac':'Off'}"><h2>Save to your own folder</h2><p class="sub" style="margin:0">${isNative()?`The app keeps one backup copy for each day inside the app (${store.backups||0} so far), but they go if the app is removed or the phone is lost, so also use “Send a copy” under “Backup file”.`:`Saving every change to a folder works only on a computer, in Chrome or Edge; on ${dev}, use “Send a copy” or “Download backup” under “Backup file”.`}</p></div>`
-    :`<div class="card" data-r="${store.dir?(store.perm?'On':'Needs permission'):'Off'}"><h2>Save to your own folder</h2><p class="sub">Choose a folder on your computer once. After that, every change you make is saved there automatically, in one file. The app also keeps a backup copy for each day. Tip: choose a folder inside Google Drive, iCloud Drive or OneDrive. Then a copy also sits outside this computer, and your family can reach it.</p>
+    :`<div class="card" data-r="${store.dir?(store.perm?'On':'Needs permission'):'Off'}"><h2>Save to your own folder</h2><p class="sub">Choose a folder on ${DESKTOP?'this Mac':'your computer'} once. After that, every change you make is saved there automatically, in one file. The app also keeps a backup copy for each day. Tip: choose a folder that your online storage keeps in step on all your devices. Then a copy also sits outside ${DESKTOP?'this Mac':'this computer'}, and your family can reach it.</p>
     ${folder}
-    <p class="hint" style="margin:10px 0 0">To share with your husband or wife: they open this app on their computer and choose the same folder. Your saved data opens for them. Do not both make changes at the same time. Whoever saves last replaces the other person's changes.</p></div>`;
+    <p class="hint" style="margin:10px 0 0">To share with your husband or wife: they open this app on their ${DESKTOP?'Mac':'computer'} and choose the same folder. Your saved data opens for them. Do not both make changes at the same time. Whoever saves last replaces the other person's changes.</p></div>`;
   const box=(cls,icn,head,text,btns)=>`<div class="alertbox bk-hero ${cls}"><span class="bk-hic" aria-hidden="true">${ic(icn)}</span><div><b>${head}</b><div class="hint">${text}</div></div>${btns?`<div class="bk-btns">${btns}</div>`:''}</div>`;
   const top=saveErr==='two'?box('bk-bad','alert','This app is open in two places',`Something was changed in another tab or window, and this window has a change that is not saved yet. Only one copy can be kept.`,`<button class="btn primary" data-act="twoPlaces">Choose which copy to keep</button>`)
     :saveErr?box('bk-bad','alert',`Your last change could not be saved on ${dev}`,`The storage may be full, or the browser may be blocking it. What you see on the screen is not lost yet, but it will be if you close the app. Download a backup now. The app keeps trying to save.`,dlB(1))
@@ -26353,7 +26479,7 @@ function safeCards(){
       `${state.lastExport?`Your last backup was ${ago(state.lastExport)}${old?', more than a month ago':''}. The changes since then are`:state.syncAt?'The changes are':'Everything you entered is'} saved only on ${dev}. If ${ph?'the phone is lost or broken':'it is lost or breaks'}, or the app's data is cleared, ${state.lastExport||state.syncAt?'they are':'it is'} gone. ${ph?'Send a copy to yourself or to your husband or wife now.':`Download a backup file now${fs&&!store.dir?', or choose a folder below':''}.`}`,ph?sendB(1)+dlB():dlB(1));
   const fact=!own?'':state.lastExport?`You last made a backup ${ago(state.lastExport)}.${ok?' Nothing has changed since.':' <b>You have changed things since.</b>'}`
     :state.opened?`What is here came from a backup file saved ${whenOf(state.opened.file)}. You opened it here ${whenOf(state.opened.at)}.${ok?' Nothing has changed since.':' <b>You have changed things since</b>, and have not made a backup of your own yet.'}`:'You have not made a backup yet.';
-  const fileCard=`<div class="card" data-r="${!own?'':ok?'Up to date':state.lastExport||state.syncAt?'Out of date':'None yet'}"><h2>Backup file</h2><p class="sub">One file with everything in it${state.policies.some(p=>(p.files||[]).length)?', except the policy papers (PDFs)':''}. ${ph?`<b>Send a copy to yourself or to your husband or wife</b> by WhatsApp, email or Google Drive, so that a copy sits outside this phone. “Download backup” puts the file in this phone's Downloads. A backup kept only on this phone does not help if the phone is lost or broken.`:`Keep it on a pen drive, or email it to yourself. A backup kept only on ${dev} does not help if it is lost or breaks.`}</p>
+  const fileCard=`<div class="card" data-r="${!own?'':ok?'Up to date':state.lastExport||state.syncAt?'Out of date':'None yet'}"><h2>Backup file</h2><p class="sub">One file with everything in it${state.policies.some(p=>(p.files||[]).length)?', except the policy papers (PDFs)':''}. ${ph?`<b>Send a copy to yourself or to your husband or wife</b> by a message, email or a cloud folder, so that a copy sits outside this phone. “Download backup” puts the file in this phone's Downloads. A backup kept only on this phone does not help if the phone is lost or broken.`:`Keep it on a pen drive, or email it to yourself. A backup kept only on ${dev} does not help if it is lost or breaks.`}</p>
     ${fact?`<p class="bk-fact">${fact}</p>`:''}
     ${state.policies.some(p=>(p.files||[]).length)?`<p class="callout bk-pdf">${ic('file')}<span><b>Your policy papers (PDFs) are not inside this file.</b> ${store.dir?`They are copied, still locked, into the “${POL_DIR}” folder of your backup folder “${esc(store.dir.name)}”. Keep that folder with this file.`:`To keep a copy of them, set up a backup folder under “Save to your own folder”: Roots copies each paper there, still locked, in a “${POL_DIR}” folder.`}</span></p>`:''}
     <p class="row">${ph?sendB(!ok&&own)+dlB():dlB(!ok&&own)}${openB()}</p>
@@ -26365,7 +26491,7 @@ function safeCards(){
       <li><b>The other opens the newest file to look.</b> If they change something, they send the file back before anyone else changes anything. The app cannot join two sets of changes into one.</li>
       <li><b>Opening a file replaces what is on that ${ph?'phone':DESKTOP?'Mac':'device'}.</b> The app first shows both dates, and warns you clearly when the file is older than what is on the ${ph?'phone':DESKTOP?'Mac':'device'}.</li>
       <li><b>To open the file</b>, they open this app and click “I have a backup file” on the first screen, or open Settings › Backup &amp; sharing and click “Open a backup file”.</li>
-      ${fs&&!ph?`<li><b>${DESKTOP?'On two Macs':'On computers, in Chrome or Edge'}</b>, you can both choose the same ${DESKTOP?'iCloud Drive, Google Drive':'Google Drive, iCloud Drive'} or OneDrive folder under “Save to your own folder”. Do not both make changes at the same time.</li>`:''}
+      ${fs&&!ph?`<li><b>${DESKTOP?'On two Macs':'On computers, in Chrome or Edge'}</b>, you can both choose the same folder in your online storage under “Save to your own folder”. Do not both make changes at the same time.</li>`:''}
       <li><b>Print the Family file</b> and keep it with your important papers.</li>
     </ul>
     <p class="row" style="margin-top:10px"><button class="btn primary" data-act="share">${ic('share')}Send a copy</button><button class="btn" data-tab="guide">Open the Family file</button></p>
@@ -26374,9 +26500,10 @@ function safeCards(){
     ${standalone()?'':installEvt?'<p><button class="btn primary" data-act="install">Install app</button></p>':isIOS()?'<p>On an iPhone or iPad: open this page in Safari, tap the Share button, then tap “Add to Home Screen”.</p>':'<p>On an Android phone: open the browser menu and choose “Install app” or “Add to Home screen”. On a computer: click the install icon in the address bar of Chrome or Edge.</p>'}
     <p class="hint">What you enter stays on this Mac. See the <a href="privacy.html" style="color:var(--accent)">privacy policy</a>.</p></div>`;
   const pwCard=signCard();
-  const histCardB=`<div class="card" data-r="${h.length} month${h.length===1?'':'s'}"><h2>Net worth history</h2><p class="sub">Net worth is what your family owns minus what it owes. The app keeps one figure for each month and updates it whenever you change something in that month. “Change” shows how much it went up or down from the month before it in the list.</p>
+  const hh=h.length&&h.at(-1).ym<nowYm?[...h,{ym:nowYm,net:totals(state.holdings,state.loans).net,now:1}]:h; /* p4-e2e-home: this month, as the chart shows it */
+  const histCardB=`<div class="card" data-r="${hh.length} month${hh.length===1?'':'s'}"><h2>Net worth history</h2><p class="sub">Net worth is what your family owns minus what it owes. The app keeps one figure for each month and updates it whenever you change something in that month. “Change” shows how much it went up or down from the month before it in the list.</p>
     ${h.length?`<div class="scroll"><table class="data stackm hist bk-hist"><tr><th>Month</th><th class="num">Net worth</th><th class="num">Change</th><th></th></tr>
-    ${h.map((x,i)=>({x,d:i?x.net-h[i-1].net:null})).reverse().map(({x,d})=>`<tr><td>${mLabel(x.ym)}${x.ym===nowYm&&auto?'<br><span class="hint">This month. The app keeps it up to date.</span>':''}</td><td class="num">${fmt(x.net)}</td><td class="num">${d===null?'First month':d===0?'No change':(d>0?'▲ Up ':'▼ Down ')+fmt(Math.abs(d))}</td><td class="num">${x.ym===nowYm&&auto?'':`<button class="lnk bk-del" data-delh="${x.ym}" aria-label="Delete ${mLabel(x.ym)}">Delete</button>`}</td></tr>`).join('')}</table></div>`
+    ${hh.map((x,i)=>({x,d:i?x.net-hh[i-1].net:null})).reverse().map(({x,d})=>`<tr><td>${mLabel(x.ym)}${x.now?`<br><span class="hint">This month, as the figures stand now.${state.sample?' Not kept: the app does not record sample data.':''}</span>`:x.ym===nowYm&&auto?'<br><span class="hint">This month. The app keeps it up to date.</span>':''}</td><td class="num">${fmt(x.net)}</td><td class="num">${d===null?'First month':d===0?'No change':(d>0?'▲ Up ':'▼ Down ')+fmt(Math.abs(d))}</td><td class="num">${x.now||x.ym===nowYm&&auto?'':`<button class="lnk bk-del" data-delh="${x.ym}" aria-label="Delete ${mLabel(x.ym)}">Delete</button>`}</td></tr>`).join('')}</table></div>`
       :`<p class="hint">${state.sample?'No months recorded. The app does not record sample data.':'No months recorded yet. The app records a month once you have added an investment or a loan.'}</p>`}
     <p class="hint" style="margin:12px 0 6px">Know the figure for an earlier month? Choose the month, type the net worth, then click “Add month”. To correct a month, add it again with the right figure.</p>
     <div class="row p3-hrow"><label class="p3-lb">Month<input type="month" id="hMonth" style="width:170px" max="${nowYm}" aria-label="Month"></label><label class="p3-lb">Net worth that month<input id="hNet" style="width:170px" placeholder="Example: 85L" aria-label="Net worth for that month, in rupees"></label><button class="btn" data-act="addHist">Add month</button></div>
@@ -26402,13 +26529,13 @@ function dashLiab(){
   const lt={}, d=debtStats(), t=totals(); for(const l of state.loans) if(l.balance>0){const k=LOAN_TYPES[l.type]?l.type:'other';lt[k]=(lt[k]||0)+l.balance}
   const keys=Object.keys(lt).sort((x,y)=>lt[y]-lt[x]);
   return `<div class="card"><h2>What you owe</h2><p class="sub">Your loans and how much you still have to repay. Click a loan to change it.</p>${keys.length?`<table class="data"><tr><th>Loan</th><th class="num">Still to repay</th><th class="num">Share of loans</th></tr>${state.loans.filter(l=>l.balance>0).sort((x,y)=>y.balance-x.balance).map(l=>`<tr data-edit="loans:${l.id}" role="button" tabindex="0"><td>${esc(itemLabel('loans',l))}${l.name&&LOAN_TYPES[l.type]&&l.name!==LOAN_TYPES[l.type]?`<br><span class="hint">${LOAN_TYPES[l.type]}</span>`:''}</td><td class="num">${fmt(l.balance)}</td><td class="num">${pct(l.balance/t.debt)}</td></tr>`).join('')}</table>
-    <p class="hint" style="margin:10px 0 0">You pay ${fmt(d.pay)} a month in EMIs${d.toIncome!==null?`. That is ${pct(d.toIncome)} of your family's income`:''}. Your loans add up to ${pct(d.toAssets)} of what you own.</p><p style="margin:10px 0 0"><button class="btn" data-tab="data" data-sub="loans" title="Opens Money">Open Loans</button></p>`:'<p class="hint">No loan has money left to repay.</p>'}</div>`;
+    <p class="hint" style="margin:10px 0 0">You pay ${fmt(d.pay)} a month in EMIs${d.toIncome!==null?`. That is ${pct(d.toIncome)} of your family's income`:''}. Your loans add up to ${pct(d.toAssets)} of what you own.</p><p style="margin:10px 0 0"><button class="btn" data-tab="data" data-sub="loans" title="Opens Loans">Open Loans</button></p>`:'<p class="hint">No loan has money left to repay.</p>'}</div>`;
 }
 function dashIns(){
   const p=protection();
   return `<div class="card"><h2>Insurance</h2><p class="sub">Insurance protects your family if something goes wrong. “Cover” is the most the insurer will pay. It is not counted in your net worth.</p>${state.policies.length?`<table class="data">
-    ${p.life.filter(x=>x.have>0||x.earning).map(x=>`<tr><td>Life cover (term plan): ${esc(x.m.name)}</td><td class="num">${x.have>0?fmt(x.have):`<span class="tl-red">${ic('alertc')}None</span>`}</td></tr>`).join('')}${(u=>u>0||!p.life.some(x=>x.have>0||x.earning)?`<tr><td>Life cover (term plan)${u>0&&p.term>u?': no person chosen':''}</td><td class="num">${fmt(u)}</td></tr>`:'')(p.term-p.life.reduce((s,x)=>s+x.have,0))}${insMedTr(p)}${p.accident?`<tr><td>Accident or serious illness cover</td><td class="num">${fmt(p.accident)}</td></tr>`:''}
-    <tr><td>Premium you pay in a year</td><td class="num">${fmt(p.premium)}</td></tr></table><p class="hint" style="margin:10px 0 0"><button class="btn" data-tab="data" data-sub="cover" title="Opens Money">Open Insurance</button><a href="#" data-tab="sugg" data-sub="check" title="Opens Check-up" style="color:var(--accent);margin-left:12px">Check if this is enough</a></p>`:'<p class="hint">No insurance policy added yet.</p><p style="margin:8px 0 0"><button class="btn" data-tab="data" data-sub="cover">Add a policy</button></p>'}</div>`;
+    ${p.life.filter(x=>x.have>0||x.earning).map(x=>`<tr><td>Life cover (term plan): ${esc(agFirst(x.m.name))}</td><td class="num">${x.have>0?fmt(x.have):`<span class="tl-red">${ic('alertc')}None</span>`}</td></tr>`).join('')}${(u=>u>0||!p.life.some(x=>x.have>0||x.earning)?`<tr><td>Life cover (term plan)${u>0&&p.term>u?': no person chosen':''}</td><td class="num">${fmt(u)}</td></tr>`:'')(p.term-p.life.reduce((s,x)=>s+x.have,0))}${insMedTr(p)}${p.accident?`<tr><td>Accident or serious illness cover</td><td class="num">${fmt(p.accident)}</td></tr>`:''}
+    <tr><td>Premium you pay in a year</td><td class="num">${fmt(p.premium)}</td></tr></table><p class="hint" style="margin:10px 0 0"><button class="btn" data-tab="data" data-sub="cover" title="Opens Insurance">Open Insurance</button><a href="#" data-tab="sugg" data-sub="check" title="Opens Check-up" style="color:var(--accent);margin-left:12px">Check if this is enough</a></p>`:'<p class="hint">No insurance policy added yet.</p><p style="margin:8px 0 0"><button class="btn" data-tab="data" data-sub="cover">Add a policy</button></p>'}</div>`;
 }
 function vPolicies(){
   return `<div class="card"><h2>Insurance</h2><p class="sub">Life cover (term plan), medical cover (health insurance) and other policies that only protect. If a policy also builds savings (an endowment plan or a ULIP), also add it under Investments as “Insurance savings plan”. Enter what you would get if you closed it today.</p><div class="scroll">
@@ -26806,7 +26933,7 @@ function importCard(){
     <div class="up-rows" role="group" aria-label="Investments found in the file">${show.map((x,i)=>`<div class="up-r${x.bad?' up-bad':''}"><label class="up-ck"><input type="checkbox" data-improw="${i}" ${x.bad?'disabled':imp.off.has(x.key)?'':'checked'} aria-label="Add ${esc(x.name)}"></label><b class="up-n">${esc(x.name)}</b><div class="up-v">${x.bad?'':`<b>${rs(x.value)}</b><span>${c.date?'on '+dateTxt(c.date):'worth today'}</span>`}</div><div class="up-d"><span class="up-st" data-i="${i}">${impTag(c,x)}</span><span>${[x.qty&&`${impQty(x.qty)} ${x.kind==='mf'?'unit':'share'}${x.qty===1?'':'s'}`,x.invested&&`put in ${rs(x.invested)}`,!imp.combine&&x.folios.length&&`folio ${esc(x.folios.join(', '))}`].filter(Boolean).join(' · ')}</span></div>${x.bad?'':`<select data-impcls="${i}" aria-label="Kind of investment: ${esc(x.name)}">${kinds.map(k=>`<option value="${k}" ${impClass(x)===k?'selected':''}>${CLASSES[k].label}</option>`).join('')}</select>`}</div>`).join('')}</div>
     ${items.length>show.length?`<p class="hint">Showing the ${show.length} biggest of ${items.length.toLocaleString('en-IN')}. Every ticked row will be added, also the ones not shown. <button class="btn" data-act="impAll">Show all ${items.length.toLocaleString('en-IN')}</button></p>`:''}
     <div class="fld">${good.length>1?`<label>Wrong kind? Change every row to<select data-impall><option value="">Leave as they are</option>${kinds.map(k=>`<option value="${k}">${CLASSES[k].label}</option>`).join('')}</select></label>`:''}
-      <label>Which broker or app is it kept with?<input data-impheld value="${esc(imp.held)}" placeholder="e.g. Groww, Zerodha, Upstox" autocomplete="off"></label>
+      <label>Which broker or app is it kept with?<input data-impheld value="${esc(imp.held)}" placeholder="The broker or fund app's name" autocomplete="off"></label>
       ${dupes?`<label class="up-opt"><input type="checkbox" data-impopt="combine" ${imp.combine?'checked':''}>Show the same fund as one row, even if it is in many folios</label>`:''}
       ${c.older.size?`<label class="up-opt"><input type="checkbox" data-impopt="older" ${imp.older?'checked':''}><span>Replace the newer figures for ${c.older.size} investment${c.older.size===1?'':'s'} with the figures from this older statement</span></label>`:''}
       ${gn?`<label class="up-opt"><input type="checkbox" data-impopt="prune" ${imp.prune?'checked':''}><span>Also remove ${gn} investment${gn===1?'':'s'} from your earlier statement that ${gn===1?'is':'are'} not in this file (${c.gone.slice(0,3).map(h=>esc(h.name)).join(', ')}${gn>3?` and ${gn-3} more`:''}). Tick this if you have sold ${gn===1?'it':'them'}.</span></label>`:''}</div>
@@ -27600,7 +27727,7 @@ document.addEventListener('click',e=>{
   if(d.act==='doneSheet'||d.act==='addSheet'){fmDone();return}
   if(d.risk){const m=member(d.m); if(m){m.risk=d.risk; save(); render()} return}
   if(d.scope!==undefined){scope=d.scope; if(d.tab){tab=d.tab; if(d.sub) sub[tab]=d.sub} editing=null; render(); window.scrollTo(0,0); return}
-  if(d.go){tab='data'; sub.data='assets'; editing=null; render(); const g=document.querySelector(`.list[data-cls="${d.go}"]`); if(g) g.scrollIntoView({block:'start'}); else window.scrollTo(0,0); return}
+  if(d.go){tab='data'; sub.data=d.go==='realestate'?'prop':'assets'; editing=null; /* p4-e2e-home: a home opens Property */ render(); const g=document.querySelector(`.list[data-cls="${d.go}"]`); if(g) g.scrollIntoView({block:'start'}); else window.scrollTo(0,0); return}
   if(d.tab) ckNote=d.note?{tab:d.tab,sub:d.sub||'',t:d.note}:null;
   if(d.act==='ckMonthly'){openAcc.add('mon');render();document.querySelector('details[data-acc="mon"]')?.scrollIntoView({block:'center'});return}
   if(d.act==='ckHist'){e.preventDefault();openAcc.add('hist');tab='dash';scope='';editing=null;ckNote=null;render();const h=document.querySelector('details[data-acc="hist"] #hMonth')||document.querySelector('details[data-acc="hist"]');if(h)h.scrollIntoView({block:'center'});else window.scrollTo(0,0);return}
