@@ -7096,10 +7096,13 @@ body:has(.fresh-ov,.rv-ov,.sheetbg,.mm-pick,#setp,.pal-bg:not([hidden])) header 
 /* p4-e2e-forms css end */
 /* p4-e2e2-plan css */
 /* Plans at a narrow width: three plans get room enough that one long line does not stretch its row */
-@media (max-width:600px){body[data-sec=plan] table.sc-t.sc-n3{min-width:760px}}
+@media (max-width:600px){body[data-sec=plan] table.sc-t.sc-n3{min-width:960px} body[data-sec=plan] table.sc-t.sc-n3 :is(th,td):first-child{width:150px}} /* round 3b: 760 → 960 and a wider first column, so the longest cells wrap less and rows keep less empty space */
 /* two or more Learn links in a row wrap level with each other */
 body[data-sec=plan] p.p4ln-row{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:4px;align-items:center}
 body[data-sec=plan] .p4ln-row .p4ln+.p4ln{margin-left:0}
+/* round 3b: the hint card under Your plan's head keeps a gap before the next card or button (dark mode shows its background) */
+body[data-sec=plan] .yp-note+.card{margin-top:14px}
+body[data-sec=plan] .yp-note+.yp-cta{margin-top:10px}
 /* p4-e2e2-plan css end */
 </style>
 </head>
@@ -15192,7 +15195,7 @@ function potCardHTML(B,F,base){
     const yrs=g.year-YEAR, bk=gbOf(yrs*12), from=(d[g.id]||[]).map(x=>({h:hs(x.h),a:x.amt})).filter(x=>x.h&&x.a>0), p=P.find(z=>z.id===g.id)||{set:0};
     const eqIn=bk!=='far'&&from.some(x=>eqOf(x.h)>.5), idx=from.some(x=>/\bindex\b|nifty|sensex/i.test(x.h.name||''));
     const why=B.src!=='suggest'||!from.length?'':bk==='far'?(idx?' Index funds are where money for a goal this far off should sit.':' Share funds suit a goal this far off.'):' Safe money that is not your emergency money.';
-    const txt=from.length?from.map(x=>potPart(x.h,x.a)).join('; ')+'.'+why+(eqIn?` <span class="pt-warn">${ic('alert')}This money is in shares, which can fall just when it is needed.</span>`:'')
+    const txt=from.length?from.map(x=>potPart(x.h,x.a)).join('; ')+'.'+why+(eqIn?` <span class="pt-warn">${ic('alert')}${p4e2EqWarn(g,saved)}</span>`/* p4-e2e2-plan */:'')
       :B.src==='suggest'?(bk==='far'?'Nothing yet. No share fund is free for it, so it is paid month by month.':'Nothing yet. Its money should sit in an FD or a debt fund, and Roots found none outside your emergency money. It is paid month by month instead.')
       :'Nothing from today’s money. It is paid month by month.';
     const sub=bk==='far'?`${yrs} years away: shares are fine`:`${yrsTxt(yrs)} away: needs safe money`;
@@ -19304,7 +19307,7 @@ function drView(){
   const order=`<ol class="dr-ol">${drOrderItems(B).map(x=>`<li>${x}</li>`).join('')}</ol>`; /* p4-learn: one list for the page and the Family Report */
   const tax=`<p>Tax might be about <b>${fmt(T.normal)}</b> a year in all (${fmt(T.after)} in the year after a fall, when bucket 2 is paid back).</p>
     <ul class="dr-ol dr-ul"><li><b>Index-fund gains: ${fmt(T.gainTax)}.</b> ${trim(T.rate)}% on gains above ${fmt(T.ex)} a year${T.who>1?' each':''}${T.cess?`, plus ${T.cess}% cess`:''}. Taken: ${fmt(T.draw)} a year from index funds (what the floor does not pay), ${Math.round(DR.gainShare*100)}% of it gain.</li>
-    <li><b>Interest and pension: ${T.slabTax>=1?fmt(T.slabTax):'no tax'}.</b> ${[T.scI>=1&&`SCSS interest ${fmt(T.scI)}`,T.fdI>=1&&`interest on the FDs, savings and debt funds in buckets 1 and 2 ${fmt(T.fdI)} (at ${trim(T.fdR)}% a year)`,T.penY>=1&&`the NPS pension ${fmt(T.penY)}`].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())||'None'}${T.who>1?', split between the two of you':''}: ${T.slabWord}.${T.slabTax>=1?' A debt fund’s gain is taxed only when it is taken out, so money kept there rather than in FDs spreads this tax over the years.':''}</li></ul>
+    <li><b>Interest and pension: ${T.slabTax>=1?fmt(T.slabTax):'no tax'}.</b> ${[T.scI>=1&&`SCSS interest ${fmt(T.scI)}`,T.fdI>=1&&`interest on the FDs, savings and debt funds in buckets 1 and 2 ${fmt(T.fdI)} (at ${trim(T.fdR)}% a year)`,T.penY>=1&&`the NPS pension ${fmt(T.penY)}`,T.penT>=1&&`the pension ${fmt(T.penT)}`].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())||'None'}${T.who>1?(T.penT>=1?'; the interest is split between the two of you, a pension is taxed for the one who gets it':', split between the two of you'):''}${/* p4-e2e2-plan */''}: ${T.slabWord}.${T.slabTax>=1?' A debt fund’s gain is taxed only when it is taken out, so money kept there rather than in FDs spreads this tax over the years.':''}</li></ul>
     <p class="hint">Interest is counted as if paid each year. Today’s rules and slabs, limits assumed to rise with prices; amounts in today’s prices. <span class="tax-asof">As of FY 2026-27 · to check with a CA</span></p>`;
   const folds=foldList([
     fuF('dr-floor','The income floor',B.floor>=1?`${fmt(B.floor)} a month · ${[B.scss.length&&'SCSS',B.pen>0&&'NPS pension'].filter(Boolean).join(' and ')}`:'No pension or SCSS yet','',floorIn,'umbrella'),
@@ -26150,6 +26153,44 @@ function p4e2LoanAge(H){const ad=adults(); if(!H||!ad.length) return ''; const y
 {const m0=e2MustNote; e2MustNote=function(N){try{const b=budget(); if(!N||!b||!b.exp||!(b.ess>0)) return ''; const all=b.ess+(b.prem||0), w=p4e2Inc(), R=retSpend();
   if(Math.abs(all-N.must)<500) return '';
   return `: ${R.pct<100?`${R.pct}% of `:''}your must-pay costs${w?`, less the ${w}, which ${w.includes(' and ')?'pay':'pays'} them first`:''}. Check-up’s ${fmt(all)} a month is all your must-pay costs${b.prem>0?', premiums included':''}.`}catch(e){return m0.apply(this,arguments)}}}
+/* round 3b (second fixes) */
+/* Your plan, retired: why "From savings each month" is smaller than what Taking money out and Retirement say your money pays */
+function p4e2SavGap(){try{const AF=agFree(); if(!AF.retired||!(AF.idle<0)) return ''; const R=retSpend(), b=budget(); let sp=R.base/12; try{const B=drBuckets(); if(B&&B.yrs===0) sp=B.spend/12}catch(e){}
+  if(fmt(sp)===fmt(-AF.idle)) return ''; const oi=(state.incomes||[]).filter(x=>x&&x.type!=='pension'&&x.type!=='rent'&&(incMonthly(x)||0)>0), oth=oi.reduce((s,x)=>s+(incMonthly(x)||0),0), pr=b.prem||0;
+  const parts=[oth>=1&&`count the ${fmt(oth)} a month of ${oi.length===1?esc(oi[0].name||'other income'):'other income'} as part of what your savings earn (not as income on top)`,pr>=1&&`leave out the ${fmt(pr)} of premiums`].filter(Boolean);
+  return parts.length?` Taking money out and Retirement show ${fmt(sp)} a month from your money: they ${parts.join(', and ')}.`:''}catch(e){return ''}}
+{const v1=ypView; ypView=function(){let r=v1.apply(this,arguments); try{const k='spending, premiums and investing past the pension and other income', i=r.indexOf(k); if(i>=0){const t=p4e2SavGap(); if(t) r=r.slice(0,i+k.length)+'.'+t+r.slice(i+k.length)}}catch(e){console.error(e)} return r}}
+/* Goals: a near goal whose pot is in shares: say what to do, and that the split is the family's own */
+function p4e2EqWarn(g,saved){const y=+g.year||YEAR, w=y-YEAR>1?` Move it bit by bit into FDs or debt funds before ${y}, or press Change and pick safer money.`:' Press Change and pick safer money.';
+  return `This goal needs safe money, but ${saved?'your split pays it from':'this money is in'} shares, which can fall just when it is needed.${w}`}
+{const p1=potCardHTML; potCardHTML=function(B){let h=p1.apply(this,arguments); try{if(B&&B.src==='saved') h=h.replace('<p class="sub">Each holding has one job','<p class="sub">The split you saved. Each holding has one job')}catch(e){console.error(e)} return h}}
+/* Taking money out › tax: a pension is income too, taxed for the one who gets it after the standard deduction (as of FY 2026-27, to check with a CA) */
+{const t1=drTax; drTax=function(){const T=t1.apply(this,arguments); try{if(!T||!state) return T; const ad=adults().slice(0,T.who), ps=(state.incomes||[]).filter(x=>x&&x.type==='pension'&&(incMonthly(x)||0)>0);
+  const penT=ps.reduce((s,x)=>s+(incMonthly(x)||0)*12,0); if(!(penT>=1)||!ad.length) return T;
+  const sd=((rule('tax.stdded')||{}).new)||75000, slabs=rule('tax.new.slabs'), S=Array.isArray(slabs)?slabs:[[4e5,0],[8e5,5],[12e5,10],[16e5,15],[20e5,20],[24e5,25],[null,30]];
+  const slab=x=>{if(x<=T.reb) return 0; let tx=0, lo=0; for(const [hi,p] of S){const top=hi==null?Infinity:hi; if(x>lo) tx+=(Math.min(x,top)-lo)*p/100; lo=top; if(x<=top) break} return tx*(1+T.cess/100)};
+  const mine=ps.filter(x=>ad.some(m=>m.id===x.owner)), shared=penT-mine.reduce((s,x)=>s+(incMonthly(x)||0)*12,0);
+  const P=ad.map(m=>{const pen=mine.filter(x=>x.owner===m.id).reduce((s,x)=>s+(incMonthly(x)||0)*12,0)+shared/ad.length, ti=T.inc/T.who+Math.max(0,pen-sd); return {m,pen,ti,tax:slab(ti)}});
+  const slabTax=P.reduce((s,x)=>s+x.tax,0), nm=m=>ckYou(m.name)?'you':esc(agFirst(m.name));
+  const one=x=>`${ad.length>1?nm(x.m)+' about ':'about '}${fmt(x.ti)} a year${x.pen>=1?` (the ${fmt(x.pen)} pension less the ${fmt(Math.min(sd,x.pen))} standard deduction, ${ad.length>1?'plus half the interest':'plus the interest'})`:''}, ${x.ti<=T.nil?`under ${fmt(T.nil)}, so no slab tax in the new regime`:x.ti<=T.reb?`under ${fmt(T.reb)}, so no tax after the new regime’s rebate`:`above the ${fmt(T.reb)} rebate limit, so slab tax of about ${fmt(x.tax)} a year`}`;
+  const w=P.map(one).join('; ');
+  return Object.assign(T,{normal:T.gainTax+slabTax,after:T.after-T.slabTax+slabTax,slabTax,penT,sd,inc:T.inc+penT,per:P.reduce((s,x)=>s+x.ti,0)/P.length,perP:P,slabWord:w.replace(/^./,c=>c.toUpperCase())})}catch(e){console.error(e); return T}}}
+/* If an earner cannot work: no spending typed is not "spending"; the badge is about cover, so it is not red when the money still lasts */
+{const c1=lfCannotCard; lfCannotCard=function(){let h=c1.apply(this,arguments); try{if(!h||!state) return h; const C=cannotWork(); if(!C||!C.length) return h;
+  if(!(budget().exp>0)) h=h.replace(/<small>\(spending, /g,'<small>(').replace(/<small>\(spending\)<\/small>/g,'<small>(no spending typed yet)</small>');
+  const S=lfCwStatus(C); if(S.k!=='crit'||!C.every(x=>x.gap<=0||x.gapMust<=0)) return h;
+  const c0=insChip(S.k,S.t); if(h.indexOf(c0)<0) return h; h=h.replace(c0,insChip('warn','No disability cover'));
+  const sh=C.filter(x=>x.gap>0), who=listAnd(sh.map(x=>ckYou(x.m.name)?'you':esc(agFirst(x.m.name))));
+  const t=sh.length?`If ${who} cannot work, the month is short, but with must-pays only the savings cover the gap for good, so Stress tests can say the money holds. The badge is about cover alone: the rule of thumb looks at pay, not savings, and pay that stops for years still slows goals and retirement.`
+    :`If ${C.length>1?'either of you':'you'} cannot work, more still comes in than goes out, so the family is not short each month. The badge is about cover alone: pay that stops for years still slows goals and retirement.`;
+  const i=h.indexOf('</p>'); if(i>0&&(sh.length||budget().exp>0)) h=h.slice(0,i+4)+`<p class="hint p4e2-cwn">${t}</p>`+h.slice(i+4); /* with no spending typed, the callout says the gap looks smaller than it is */
+}catch(e){console.error(e)} return h}}
+/* Rent or own: a family where no one works lives on a pension, which does not rise with pay */
+function p4e2NoPay(){return !!state&&state.members.some(m=>!isDep(m))&&!state.members.some(m=>!isDep(m)&&working(m))}
+{const h1=homeCheck; homeCheck=function(){const H=h1.apply(this,arguments); try{if(H&&p4e2NoPay()) H.pctThen=H.pctNow}catch(e){console.error(e)} return H}}
+{const l1=lfHomeCard; lfHomeCard=function(){let h=l1.apply(this,arguments); try{if(!h||!p4e2NoPay()) return h; const H=homeCheck(); if(!H) return h; const pc=v=>v==null?'—':Math.round(v*100)+'%';
+  h=h.split("of today's take-home").join("of today's income").replace('EMIs against take-home','EMIs against income');
+  h=h.replace(/<p class="hint">If pay rises [\s\S]*?<\/p>/,`<p class="hint">No one in the family earns a salary, and a pension does not rise with pay, so Roots keeps the income as it is today: in ${H.year} the EMIs are still ${pc(H.pctThen)} of it${H.pctThen!=null&&H.pctThen<.3?': under the 30% line':H.pctThen!=null&&H.pctThen<.4?': above the 30% line, below 40%':': above 40%, too much'}.</p>`)}catch(e){console.error(e)} return h}}
 /* p4-e2e2-plan js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));

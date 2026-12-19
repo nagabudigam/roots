@@ -1854,6 +1854,22 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       tab='data'; sub.data='prop'; lfHomeFull=true; render(); const e=document.querySelector('[data-lfh="year"]'); e.value=String(YEAR+55); e.dispatchEvent(new Event('input',{bubbles:true})); e.dispatchEvent(new Event('change',{bubbles:true})); await new Promise(r=>setTimeout(r,80));
       if(+state.lfHome.year!==YEAR+55) bad.push('year '+state.lfHome.year); lfHomeFull=false;
       return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
+    /* round 3b: second fixes */
+    await check('p4-e2e2-plan: retired: Your plan says why ₹14,833 from savings is not the ₹33,000 Taking money out shows (₹20,000 FD interest, ₹1,833 premiums); the tax counts the ₹7.8 L pension, after the standard deduction, for Ramesh', `${TXT}
+      const bad=[]; L('retired'); let t=T('needs','plan'); if(!t.includes('Taking money out and Retirement show ₹33,000 a month from your money: they count the ₹20,000 a month of FD interest as part of what your savings earn (not as income on top), and leave out the ₹1,833 of premiums.')) bad.push('plan');
+      const X=drTax(); if(Math.round(X.penT)!==780000||X.perP.length!==2) bad.push('penT '+X.penT); const R=X.perP.find(p=>p.pen>0); if(!R||R.ti<=X.nil||R.ti>X.reb||X.slabTax!==0) bad.push('ramesh '+(R&&R.ti));
+      T('needs','draw'); const d=document.getElementById('main').textContent.replace(/[\\u00a0\\u202f]/g,' '); if(!d.includes('the pension ₹7.8 L; the interest is split between the two of you, a pension is taxed for the one who gets it: Ramesh about')||!/less the ₹75,000 standard deduction, plus half the interest\\), under ₹12 L, so no tax after the new regime’s rebate; Lakshmi about ₹2.62 L a year, under ₹4 L/.test(d)) bad.push('draw text');
+      L('sample'); if(/Taking money out and Retirement show/.test(T('needs','plan'))) bad.push('sample plan');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
+    await check('p4-e2e2-plan: Goals: a saved split that pays a near goal from shares says so and what to do (big, single); rent or own for a retired couple: income, no pay rise; cannot work: no red badge when the money lasts', `${TXT}
+      const bad=[]; for(const f of ['big','single']){L(f); const t=T('needs','goals'); if(!t.includes('The split you saved.')||!t.includes('This goal needs safe money, but your split pays it from shares')||!t.includes('into FDs or debt funds before 2030')) bad.push(f)}
+      L('retired'); state.lfHome={price:1.5*CR,year:YEAR+1,rent:40000}; const H=homeCheck(); if(H.pctThen!==H.pctNow) bad.push('pctThen'); tab='data'; sub.data='prop'; lfHomeFull=true; render(); let m=document.getElementById('main').innerText; if(/If pay rises/.test(m)||/take-home/.test(m)||!/a pension does not rise with pay/.test(m)) bad.push('home'); lfHomeFull=false;
+      L('sample'); state.lfHome={price:1.5*CR,year:YEAR+3,rent:40000}; if(homeCheck().pctThen>=homeCheck().pctNow) bad.push('sample pay rise');
+      const cw=h=>{const d=document.createElement('div'); d.innerHTML=h; return d.innerText};
+      L('big'); let c=cw(lfCannotCard()); if(/Not covered/.test(c)||!/No disability cover/.test(c)||!/savings cover the gap for good/.test(c)) bad.push('big cw');
+      L('carer'); c=cw(lfCannotCard()); if(/\\(spending/.test(c)||!/No disability cover/.test(c)||/so the family is not short/.test(c)) bad.push('carer cw');
+      L('sample'); c=cw(lfCannotCard()); if(!/Not covered/.test(c)) bad.push('sample cw');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
   }
   /* ---- p4-e2e2-plan end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
