@@ -2585,6 +2585,24 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       inLot=null; return JSON.stringify({ok,why:'held '+(held?held.textContent:'none')+' · wide shows the in-table line: '+(tw?getComputedStyle(tw.querySelector('tfoot .e3t-hx')).display:'none')})`);
   }
   /* ---- p4-e2e3-tour end ---- */
+  /* ---- p4-e2e3-tour2 ---- */
+  { const FX = require('./fixtures/agree-madeup.js');
+    const TXT = `const T=(t,s)=>{kpOpen=false;editing=null;scope='';tab=t;if(s)sub[t]=s;render();return document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ')}; const f0=x=>fmt(x).replace(/[\\u00a0\\u202f]/g,' ');`;
+    await check('p4-e2e3-tour2: Our mix › Emergency money never says "₹0 to safe money": with nothing free it waits, as the goal rows do; with money free the line is unchanged', `${TXT}
+      const bad=[]; const p={k:'ef',need:17*LAKH,have:3*LAKH};
+      const w=mxNext0({k:'ef',next:{give:0,need:118000},p}).replace(/[\\u00a0\\u202f]/g,' '), g=mxNext0({k:'ef',next:{give:50000,need:118000},p}).replace(/[\\u00a0\\u202f]/g,' ');
+      if(w!=='Waits: '+f0(118000)+' a month once there is free money, into safe money: the savings account, an FD or a liquid fund.') bad.push('wait '+w);
+      if(!g.startsWith(f0(50000)+' to safe money: ')) bad.push('give '+g);
+      for(const k of Object.keys(${JSON.stringify(Object.fromEntries(Object.keys(FX).map(k=>[k,1])))})){({${Object.keys(FX).map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[k](); if(/₹0 to safe money/.test(T('data','mix'))) bad.push(k+' ₹0 line')}
+      state=sample(); render(); return JSON.stringify({ok:!bad.length,why:bad.join('; ')||w})`);
+    await check('p4-e2e3-tour2: Buying lots: a typed lot’s remove button no longer makes its row taller than the others (every width); From the books puts the status under the text at 420 px', `${TXT}
+      state=sample(); state.sample=false; const h=state.holdings.find(x=>x.cls==='stocks'); state.txns=[{h:h.id,d:'2020-06-12',kind:'buy',units:100,amt:90000,nav:900,src:'tradebook',sh:'SHAREA',k:'SHAREA',at:'2026-12-20'},{h:h.id,d:'2021-11-20',kind:'buy',units:60,amt:120000,nav:2000,src:'typed',sh:'Share C',k:'SHAREC',at:'2026-12-20',note:'old account, closed'}];
+      inLot={h:h.id}; tab='data'; sub.data='assets'; render(); const rs=[...document.querySelectorAll('#main .e3t-lots tbody tr')].map(r=>Math.round(r.getBoundingClientRect().height)), b=document.querySelector('#main .e3t-lots .in-x');
+      const css=[...document.styleSheets].flatMap(x=>{try{return [...x.cssRules]}catch(e){return []}}).map(r=>r.cssText).join(' ');
+      const okR=rs.length===2&&b&&Math.abs(rs[0]-rs[1])<=2, okC=/details\\.fold\\.fbk-f > summary > \\.fst \\{[^}]*order: 3/.test(css);
+      inLot=null; state=sample(); render(); return JSON.stringify({ok:okR&&okC,why:'row heights '+rs.join(', ')+' · books css '+okC})`);
+  }
+  /* ---- p4-e2e3-tour2 end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {

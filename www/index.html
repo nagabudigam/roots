@@ -7235,6 +7235,18 @@ body[data-sec=home] .hm-top.hm-top-h.e2h-tall>.hm-hero{align-self:start}
 @media (max-width:899px){#toasts:not(.sh-top){bottom:calc(var(--p3navh,61px) + 10px + env(safe-area-inset-bottom))!important}}
 @media (max-width:560px){#toasts .toast{font-size:13px;border-radius:10px}#toasts .toast>span{padding:4px 0}}
 /* p4-e2e3-tour css end */
+/* p4-e2e3-tour2 css */
+/* Buying lots, every width: the remove button of a typed lot keeps its 44 px touch box from taking the row's height */
+.e3t-lots td .in-x{min-height:28px;min-width:28px;margin-top:-7px;margin-bottom:-7px}
+/* From the books rows at 420 px: the status goes on its own line under the row's text, so the text keeps the full width */
+@media (max-width:560px){
+  details.fold.fbk-f>summary{flex-wrap:wrap;row-gap:6px}
+  details.fold.fbk-f>summary>.ft{flex:1 1 calc(100% - 84px);min-width:0;order:1}
+  details.fold.fbk-f>summary>.fic{order:0}details.fold.fbk-f>summary>.chev{order:2}
+  details.fold.fbk-f>summary>.fst{order:3;margin-left:42px;max-width:calc(100% - 42px)}
+  details.fold.fbk-f>summary>.fbk-chip{order:4}
+}
+/* p4-e2e3-tour2 css end */
 </style>
 </head>
 <body>
@@ -27268,6 +27280,11 @@ function e3tSafeOpen(){try{const S=mbSum(), C=k=>(S.C||[]).find(c=>c.k===k)||{};
   const j=h.indexOf('</table></div>',i); if(j>0){const at=j+'</table></div>'.length; h=h.slice(0,at)+`<p class="e3t-held">${held}</p>`+h.slice(at)}
   }catch(e){console.error(e)} return h}}
 /* p4-e2e3-tour js end */
+/* p4-e2e3-tour2 js start */
+/* Our mix › Emergency money: with no money free this month the row said "₹0 to safe money"; it now waits, as the goal rows do */
+{const o=mxNext0; mxNext0=function(x){const t=o.apply(this,arguments); try{const L=x&&x.next, p=x&&x.p;
+  if(x&&x.k==='ef'&&L&&!(L.give>0)&&p&&p.need>(p.have||0)) return `Waits: ${L.need>0?fmt(L.need)+' a month ':''}once there is free money, into safe money: ${mxSafeKind(p)}.`}catch(e){console.error(e)} return t}}
+/* p4-e2e3-tour2 js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
