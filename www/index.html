@@ -26356,7 +26356,7 @@ function e2cBox(h){const n=e2cFilled(); if(n==null||typeof h!=='string') return 
 {const o=j6NewList; j6NewList=function(A,B){const out=o.apply(this,arguments); try{if(!B||!B.live||!state||!Array.isArray(B.keys)) return out;
   const L=osSteps(), open=x=>x.st==='not'||x.st==='half', txt=x=>String(x.t||'').replace(/<[^>]*>/g,''), lc=s=>s.replace(/^./,c=>c.toLowerCase());
   for(const k of B.keys){const c=B.checks[k]; if(!c) continue; const xs=osRvItems(k,L).filter(open); if(!xs.length) continue; const have=out.find(x=>!x.own&&x.k===k);
-    if(have){if(k==='life'&&xs.length>1){const P=xs.map(x=>lc(txt(x)).replace(' more life cover for ',' more for ').replace(/^(₹[^ ]+ (?:L|Cr) term plan)/,'a $1')); have.t='Life cover: '+listAnd(P); if(!xs.every(x=>String(have.s||'').includes(txt(x).replace(/^.* for /,'')))) have.s=`Each person short needs a term plan of their own: ${listAnd(P)}.`} continue}
+    if(have){if(k==='life'&&xs.length>=1){ /* merge: one person short is named too (owClose can leave only one) */const P=xs.map(x=>lc(txt(x)).replace(' more life cover for ',' more for ').replace(/^(₹[^ ]+ (?:L|Cr) term plan)/,'a $1')); have.t='Life cover: '+listAnd(P); if(!xs.every(x=>String(have.s||'').includes(txt(x).replace(/^.* for /,'')))) have.s=`Each person short needs a term plan of their own: ${listAnd(P)}.`} continue}
     out.push({k,t:`${String(c.t||'').replace(/<[^>]*>/g,'')}: ${listAnd(xs.map(x=>lc(txt(x))))}`,s:c.act?String(c.act).replace(/<[^>]*>/g,''):'',own:false,from:'new',was:null})}
   const ix=k=>B.keys.indexOf(k), mb=out.filter(x=>!x.own&&ix(x.k)>=0).sort((a,b)=>ix(a.k)-ix(b.k)), rest=out.filter(x=>!mb.includes(x));
   return mb.concat(rest)}catch(e){console.error(e); return out}}}
@@ -26526,9 +26526,10 @@ function p4e2LoanAge(H){const ad=adults(); if(!H||!ad.length) return ''; const y
   const i=h.indexOf('</p>'); if(i>0) h=h.slice(0,i+4)+`<p class="callout">${ic('alert')}<span>No monthly spending is typed yet, so “Goes out” has only EMIs, premiums and SIPs, and the gap looks smaller than it is. <a href="#" data-tab="flow" data-sub="out">Add your monthly spending ›</a></span></p>`+h.slice(i+4);
 }catch(e){console.error(e)} return h}}
 /* the Family Report's must-pay line, in the words of the band */
-{const m0=e2MustNote; e2MustNote=function(N){try{const b=budget(); if(!N||!b||!b.exp||!(b.ess>0)) return ''; const all=b.ess+(b.prem||0), w=p4e2Inc(), R=retSpend();
+{const m0=e2MustNote; e2MustNote=function(N){try{const b=budget(); if(!N||!b||!b.exp||!(b.ess>0)) return ''; const ef=emergency(), all=ef&&ef.monthly>0?ef.monthly:b.ess+(b.prem||0), w=p4e2Inc(), R=retSpend(); /* merge: p4-e2e2-check's figure (Check-up's emergency fund card: must-pay, EMIs and premiums) */
   if(Math.abs(all-N.must)<500) return '';
-  return `: ${R.pct<100?`${R.pct}% of `:''}your must-pay costs${w?`, less the ${w}, which ${w.includes(' and ')?'pay':'pays'} them first`:''}. Check-up’s ${fmt(all)} a month is all your must-pay costs${b.prem>0?', premiums included':''}.`}catch(e){return m0.apply(this,arguments)}}}
+  const inc=[b.pay>0?'EMIs':'',b.prem>0?'premiums':''].filter(Boolean), what=ef&&ef.opt?'all your living costs, optional spending too':'all your must-pay costs';
+  return `: ${R.pct<100?`${R.pct}% of `:''}your must-pay costs${w?`, less the ${w}, which ${w.includes(' and ')?'pay':'pays'} them first`:''}. Check-up’s ${fmt(all)} a month is ${what}${inc.length?`, ${listAnd(inc)} included; this line counts spending only`:''}.`}catch(e){return m0.apply(this,arguments)}}}
 /* round 3b (second fixes) */
 /* Your plan, retired: why "From savings each month" is smaller than what Taking money out and Retirement say your money pays */
 function p4e2SavGap(){try{const AF=agFree(); if(!AF.retired||!(AF.idle<0)) return ''; const R=retSpend(), b=budget(); let sp=R.base/12; try{const B=drBuckets(); if(B&&B.yrs===0) sp=B.spend/12}catch(e){}

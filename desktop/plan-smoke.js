@@ -1952,7 +1952,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       L('retired'); if(!/Retirement money, work stopped/.test(T('sugg','review'))) bad.push('retired tile');
       L('sample'); if(!/Retirement, likely by 2053, when the last pay stops/.test(T('sugg','review'))) bad.push('sample tile');
       L('empty'); const e=NL().map(x=>x.k).join(','); if(!/^cf,med,/.test(e)) bad.push('empty '+e);
-      L('carer'); const lf=(NL().find(x=>x.k==='life')||{}).t||''; if(!/Farhana/.test(lf)||!/Joseph/.test(lf)) bad.push('carer life '+lf);
+      L('carer'); const lf=(NL().find(x=>x.k==='life')||{}).t||''; if(!/Farhana/.test(lf)) bad.push('carer life '+lf); /* merge: Joseph's ₹5 L shortfall is inside the aim's rounding (owClose), so only Farhana is short */
       return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'empty '+e+' · '+lf})`);
     await check('p4-e2e2-check: Money box and To do words: cash flow names only what goes out, an empty family’s health line, one date format, goal money left out of the emergency fund, the family’s own months, "in Insurance › Other", "3 of 4 goals"', `${TXT} ${LD}
       const bad=[]; L('retired'); const cf=String(mbCells().find(c=>c.k==='cf').act).replace(/[\u00a0\u202f]/g,' '); if(!/^Spending and premiums come to ₹14,833 a month more than your pension/.test(cf)) bad.push('cf '+cf.slice(0,60)); if(/investing past/.test(H(agLoCard(mbSum(),1)))) bad.push('retired left-over');
@@ -2033,7 +2033,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
   /* ---- p4-e2e2-tour2 end ---- */
   /* ---- p4-e2e2-plan: round-3 end-to-end fixes for Goals & retirement, on the made-up families ---- */
   { const FX = require('./fixtures/agree-madeup.js'), FAM = Object.keys(FX);
-    const TXT = `const FMT0=window.fmt; const T=(t,s)=>{kpOpen=false;editing=null;tab=t;if(s)sub[t]=s;render();return document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ')}, fmt=x=>FMT0(x).replace(/[\\u00a0\\u202f]/g,' '); const L=f=>({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();`;
+    const TXT = `const FMT0=window.fmt; const T=(t,s)=>{kpOpen=false;editing=null;scope='';ypMode='goes';tab=t;if(s)sub[t]=s;render();return document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ')}, fmt=x=>FMT0(x).replace(/[\\u00a0\\u202f]/g,' '); const L=f=>({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();`;
     await check('p4-e2e2-plan: an empty family is not told its safety net is in place; the retired couple’s must-pay from savings is ₹3,000 on Work optional and the band (pension first)', `${TXT}
       const bad=[]; L('empty'); let t=T('needs','plan'); if(/Your safety net is in place/.test(t)||!/Add the details below/.test(t)) bad.push('empty heading');
       L('retired'); const f=fire(), lean=f.rows.find(r=>r.name==='Lean FIRE'), N=drBand(); if(Math.round(N.must)!==3000||Math.round(lean.target/f.mult/12)!==3000) bad.push('must '+Math.round(N.must)+' lean '+Math.round(lean.target/f.mult/12));
