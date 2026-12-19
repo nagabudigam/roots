@@ -130,6 +130,33 @@ Roots never downloads models itself. An optional whisper.cpp server on port 8178
 | Microphone | Spoken questions | `systemPreferences.askForMediaAccess`, `getUserMedia` |
 | Screen capture | Keep the window out of screenshots and sharing | `BrowserWindow.setContentProtection(true)` |
 
+### 4.6 Feature blocks (build plan 3)
+
+Work after 1.2.3 is added as marked blocks inside `www/index.html` (`/* p3-<name> … */`, and `/* p4-<name> … */`
+for Wave 4). Most blocks have a CSS part and a JS part; a few have only one (`p3-w0` and `p3-lead`
+have no CSS, `p3-lead-ui` has no JS). Each adds to the app by wrapping existing functions, and keeps its new fields
+optional so any older record still opens. The blocks, their owner functions and their state fields are
+listed in [LLD.md](LLD.md) §19; `AGENTS.md` lists the markers.
+
+```mermaid
+flowchart LR
+  w0["p3-w0: shared owners<br/>potPlan · retirePool · mixNow<br/>retOf · rule · simulate"] --> pages[Pages: Goals, Your plan,<br/>Our mix, Tax, Plans, Loans …]
+  w0 --> out[Briefs, pack, Family Report,<br/>Ask Roots]
+  files[Statement and price files<br/>read on the Mac] --> w0
+  pages --> st[(state: one record)]
+  st --> save["save() → persist()<br/>roots.json, sealed when sign-in is on"]
+```
+
+- **One owner per figure.** A number shown on a page, in a brief, in the Family Report and in Ask Roots comes from
+  the same function, so they cannot disagree.
+- **One record.** Every new field lives in `state` and is saved by `save()`; no block keeps its own file or uses
+  `localStorage`. Lists that grow (file ledger, alerts, copies) are capped.
+- **Files, not links.** Consolidated statements, EPF, NPS, bank statements, tradebooks, price files, fund lists and
+  rules files are read in the page from a file the family drops in. A locked PDF's password is used once in memory.
+  The ledger in Statements keeps what each file changed, without its name, and an Undo.
+- **Proposals, not changes.** Ask Roots may propose a change from a short list; nothing is saved until the family
+  approves it (§5.3).
+
 ## 5. Data flows
 
 ### 5.1 Save and load
@@ -238,6 +265,10 @@ flowchart LR
 
 Nothing is sent anywhere; the file is read with `File.arrayBuffer()` in the page.
 
+On `main` (not yet released) PDFs are read too: consolidated fund and share statements (`p3-cas`), EPF and NPS
+statements and bank statements (`p3-imports`), with pdf.js in the page. Each file that changes figures is written to
+the file ledger (`p3-files`) with an Undo. See [LLD.md](LLD.md) §19.
+
 ### 5.5 Export
 
 | Export | Made by | Locked? |
@@ -296,9 +327,11 @@ These paths are kept because removing them is risky in a single file, but new wo
 
 | Decision | Reason | Cost |
 |---|---|---|
-| One HTML file, no framework | No build step, no dependencies to audit, the app opens in any browser for checks. | A 600 KB file; edits must be careful (see [DEVELOPMENT.md](DEVELOPMENT.md)). |
+| One HTML file, no framework | No build step, no dependencies to audit, the app opens in any browser for checks. | A 3 MB file; edits must be careful (see [DEVELOPMENT.md](DEVELOPMENT.md)). |
 | Re-render from strings | Simple mental model; state is the only source of truth. | Focus and scroll must be restored by hand (`focusKey`, `focusBack`). |
 | Envelope encryption with slots | Several people and a recovery key can open the same data without re-encrypting it. | Slot names are visible in the file header (needed for the "Who's opening?" screen). |
 | LLM in the main process | The page stays fully offline; only `host.js` can reach `127.0.0.1`. | Streaming has to be relayed over IPC. |
 | Hand-written xlsx reader and writer | No third-party parser for untrusted files; small. | Covers the common cases only (no `.xls`, no PDF). |
 | Ad-hoc signing | No paid developer account needed to build. | Gatekeeper warning on other Macs; Keychain access is tied to an ad-hoc identity. |
+| Feature blocks that wrap, with one owner per figure (build plan 3) | Waves can be built side by side and merged without touching each other's code; a figure cannot disagree between pages. | Many small wrappers around `render` and `hydrate`; order of blocks matters, so new blocks go last, before `pageHead()`. |
+| A comparison page on the website, re-made from data (`site/compare.html`, `docs/COMPARISON.md`) | Honest standing against other apps and a planner, dated, with sources; competitor names stay off the app. | Must be re-made at each release; "built on main" is shown apart from what is released. |
