@@ -1175,9 +1175,9 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
       const M=mixMonth(), Y=ypLines(), give=Y.L.filter(x=>x.k==='ef'||x.k==='goal').reduce((t,x)=>t+(x.give||0),0), car=state.goals.find(g=>g.name==='Car upgrade'), c=M.by['g:'+car.id];
       const ok=M.has&&Math.round(M.by.ef.safe)===35000&&Math.abs(M.safe+M.eq-M.total)<2&&Math.abs(M.total-give)<2&&c&&Math.round(c.give)===27826&&Math.round(c.eq)===5565&&Math.round(M.safe)===57261&&Math.round(M.eq)===29579;
       return JSON.stringify({ok,why:'safe '+fmt(M.safe)+', shares '+fmt(M.eq)+', of '+fmt(M.total)+' · '+mixMonthLine(mixBands()).slice(0,120)})`);
-    await check('p3-mix: mixMoveTax(): oldest units first, from the exit worksheet’s split: the index fund’s long-term units carry 37p of gain per ₹1, so about ₹4,630 per ₹1 L and ₹3.37 L moves inside the ₹1.25 L room', `${S}
-      const T=mixMoveTax(), ix=T.rows.find(r=>r.h.name==='Index fund SIPs'), E=mrExit(ix.h), fr=T.free.find(f=>f.h===ix.h);
-      const ok=T.room===rule('ltcg.limit')&&T.rate===rule('ltcg.rate')&&Math.round(ix.gain)===5e5&&Math.abs(ix.frac-E.ltG/E.ltW)<1e-9&&Math.round(ix.per1L)===4630&&fr&&Math.abs(fr.amt*ix.frac-T.room)<2&&fr.amt<=E.ltW;
+    await check('p3-mix: mixMoveTax(): oldest units first, as Gains counts them (p4-e2e-invest): about ₹2.83 L moves inside the ₹1.25 L room, the same as the Gains step; tax per ₹1 L moved past the room includes cess', `${S}
+      const T=mixMoveTax(), ix=T.rows.find(r=>r.h.name==='Index fund SIPs'), E=mrExit(ix.h), fr=T.free.find(f=>f.h===ix.h), st=txStep().people.find(r=>r.items.some(i=>i.h===ix.h)), it=st&&st.items.find(i=>i.h===ix.h);
+      const ok=T.room===rule('ltcg.limit')&&T.rate===rule('ltcg.rate')&&Math.round(ix.gain)===5e5&&Math.abs(ix.frac-E.ltG/E.ltW)<1e-9&&Math.round(ix.per1L)===Math.round(ix.frac*LAKH*T.rate/100*(1+txCessPc()/100))&&fr&&it&&Math.abs(fr.amt-it.out)<2&&Math.round(fr.amt/1000)===283&&fr.amt<=E.ltW;
       return JSON.stringify({ok,why:T.rows.map(r=>r.h.name+' '+fmt(r.per1L)+' per ₹1 L').join(', ')+'; free '+(fr&&fmt(fr.amt))})`);
     await check('p3-mix: one fall figure everywhere: wlFallAt() is 30% of today’s shares (Our money rules part 3, the bullet under it, the Family card) on the sample and two made-up families', `${BAD}
       const out=[]; for(const f of [()=>{state=sample()},()=>{${FX.single}},()=>{${FX.retired}}]){f(); const R=mrRules(), w=wlFallAt(), line=wlRuleLine();
@@ -1185,7 +1185,7 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
         out.push({ok:w===R.fall.loss&&Math.abs(w-R.fall.eq*.3)<1&&c.includes(fmt(w))&&(!line||line.includes(fmt(w))),w:fmt(w),eq:fmt(R.fall.eq)})}
       return JSON.stringify({ok:out.every(o=>o.ok),why:out.map(o=>o.w+' of '+o.eq+(o.ok?'':' MISMATCH')).join(', ')})`);
     await check('p3-mix: the exit worksheet’s 12-month column counts the units that turn long-term: sample index fund, long-term tax on all ₹5 L of gain', `${S}
-      const h=state.holdings.find(x=>x.name==='Index fund SIPs'), E=mrExit(h,{}), want=Math.max(0,E.ltG+E.stG-E.room)*E.lr/100;
+      const h=state.holdings.find(x=>x.name==='Index fund SIPs'), E=mrExit(h,{}), want=Math.max(0,E.ltG+E.stG-E.room)*E.lr/100*(1+txCessPc()/100);
       const ok=Math.abs(E.lt12Tax-want)<1&&E.lt12Tax>E.ltTax&&Math.abs(E.wait12-E.lt12Tax)<1&&E.whose==='your';
       return JSON.stringify({ok,why:'now '+fmt(E.ltTax)+', in 12 months '+fmt(E.lt12Tax)+' ('+E.whose+')'})`);
     await check('p3-mix: mixMoveStep(): a pot new money cannot fix gets a move step with the tax as a fact (single family’s car: ₹2.4 L of a mid-cap fund); nothing on the sample; the This month line names pots outside their band even with no free money', `${S}
@@ -1221,9 +1221,9 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
       const R=mrRules(), F=R.fall; ypMode='rules'; tab='needs'; sub.needs='plan'; render(); const m=document.getElementById('main'), t=m.innerText;
       const ok=F.pc===30&&Math.round(F.eq/1e5)===36&&Math.abs(F.after-F.eq*.7)<1&&F.sip===60000&&m.querySelectorAll('.mr-sig').length===2&&/Our money rules/.test(t)&&t.includes(fmt(F.after))&&!junk(t)&&!words(t);
       ypMode='goes'; render(); return JSON.stringify({ok,why:fmt(F.eq)+' → '+fmt(F.after)+', SIPs '+fmt(F.sip)})`);
-    await check('p3-mix: mrExit(): a made-up Regular plan worth ₹4 L moving to Direct: short-term tax on about a year of SIPs, long-term inside the room, pays back in about 6 months', `${FX.single};
-      const h=state.holdings.find(x=>/Regular Plan/.test(x.name)), X=mrExit(h,{load:0,now:1.5,next:.7});
-      const ok=X.reg&&X.to==='Direct plan of the same scheme'&&Math.round(X.diff)===3200&&X.ltTax===0&&X.stTax>0&&X.be>=5&&X.be<=7&&Math.abs(X.moveNow-(X.stTax+X.ltTax+X.loadAmt))<1;
+    await check('p3-mix: mrExit(): a made-up Regular plan worth ₹4 L moving to Direct: short-term tax on the units under a year old (dated as Gains dates them, p4-e2e-invest), long-term inside the room, pays back in about 3 months', `${FX.single};
+      const h=state.holdings.find(x=>/Regular Plan/.test(x.name)), X=mrExit(h,{load:0,now:1.5,next:.7}), L=txLots(h), st=L.lots.filter(l=>!l.lt).reduce((t,l)=>t+l.gain,0);
+      const ok=X.reg&&X.to==='Direct plan of the same scheme'&&Math.round(X.diff)===3200&&X.ltTax===0&&X.stTax>0&&Math.abs(X.stG-st)<1&&X.be>=2&&X.be<=4&&Math.abs(X.moveNow-(X.stTax+X.ltTax+X.loadAmt))<1;
       return JSON.stringify({ok,why:'move now '+fmt(X.moveNow)+', saves '+fmt(X.diff)+' a year, pays back in '+X.be+' months'})`);
     await check('p3-mix: signing: “We signed it” writes state.policy (signed by each adult, fall rules as text) for Wave 0’s fall page; Change a rule changes the wait and band', `${S}
       ypMode='rules'; tab='needs'; sub.needs='plan'; mxPol().printed=Date.now(); render(); document.querySelector('[data-act=mrSigned]').click(); await new Promise(r=>setTimeout(r,50));
@@ -2011,6 +2011,74 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:ms<1500,why:Math.round(ms)+' ms'})`);
   }
   /* ---- p4-e2e-plan end ---- */
+  /* p4-e2e-invest */
+  /* ---- p4-e2e-invest: the end-to-end test's Investments fixes: one short/long-term split, one goal-fit verdict, one level of
+     funds, the retired couple never asked for take-home pay, and the figures each page shows for the same holding ---- */
+  { const FX = require('./fixtures/agree-madeup.js');
+    const BAD = `const junk=t=>/NaN|undefined|Infinity|\\[object/.test(t);`;
+    await check('p4-e2e-invest: Gains, the exit worksheet and Our mix split each holding’s gain the same way (sample, big): short- and long-term from txLots, oldest units first', `
+      const out=[]; for(const f of [()=>{${FX.sample}},()=>{${FX.big}}]){f(); const G=txGains(), T=mixMoveTax(), S=txStep(), off=[];
+        for(const p of G.people) for(const x of p.held){const E=mrExit(x.h); if(Math.abs(E.stG-x.st)>1||Math.abs(E.ltG-x.lt)>1) off.push(x.h.name+' st '+Math.round(E.stG)+'/'+Math.round(x.st)+' lt '+Math.round(E.ltG)+'/'+Math.round(x.lt))}
+        for(const fr of T.free){const it=S.people.flatMap(r=>r.items).find(i=>i.h===fr.h); if(it&&Math.abs(it.out-fr.amt)>2) off.push('free '+fr.h.name+' '+Math.round(fr.amt)+' vs step '+Math.round(it.out))}
+        out.push(off)}
+      return JSON.stringify({ok:out.every(o=>!o.length),why:out.map(o=>o.length?o.join('; '):'agree').join(' | ')})`);
+    await check('p4-e2e-invest: the exit worksheet says how much gain is past the room and adds cess; Our mix’s tax per ₹1 L adds cess too', `${FX.sample}
+      ypMode='rules'; mrEdit=false; tab='needs'; sub.needs='plan'; const h=state.holdings.find(x=>x.name==='Index fund SIPs'); state.policy=state.policy||{}; state.policy.exit={h:h.id}; render();
+      document.querySelectorAll('#main details').forEach(d=>d.open=true); const t=document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' '), E=mrExit(h,{}), c=1+txCessPc()/100, f=x=>fmt(x).replace(/[\\u00a0\\u202f]/g,' ');
+      const ok=t.includes(f(E.ltG-E.room)+' past your')&&Math.abs(E.ltTax-(E.ltG-E.room)*E.lr/100*c)<1&&/cess of \\d+% on the tax is included/.test(t)&&!/oldest units: /.test(t);
+      tab='dash'; render(); return JSON.stringify({ok,why:'past the room '+f(E.ltG-E.room)+', tax '+f(E.ltTax)})`);
+    await check('p4-e2e-invest: a fund’s “Fits its goal” score follows Our mix’s fit table: the big and single families’ share fund kept for a car in 4 years scores 0, as Holdings says “Too risky”', `
+      const out=[]; for(const f of [()=>{${FX.big}},()=>{${FX.single}}]){f(); const S=fhScore({inner:true}), F=mixFit(), bad=[];
+        for(const r of F.rows.filter(r=>r.p.k==='goal'&&/^Too risky/.test(r.fit.t))){const x=S.funds.find(q=>q.h.id===r.h.id); if(x&&(x.c.fit.pts!==0||!/Too risky/.test(x.c.fit.t))) bad.push(r.h.name)}
+        out.push({n:F.rows.filter(r=>r.p.k==='goal'&&/^Too risky/.test(r.fit.t)).length,bad})}
+      return JSON.stringify({ok:out.every(o=>o.n>0&&!o.bad.length),why:out.map(o=>o.n+' risky, '+(o.bad.length?'score disagrees: '+o.bad.join(', '):'scores agree')).join(' | ')})`);
+    await check('p4-e2e-invest: Fund health’s level counts only kinds it knows: the sample is at level 1 (index; one fund of unknown kind), never “hybrid, large and mid cap … in place”, and points to Our mix’s level', `${FX.sample}
+      tab='data'; sub.data='funds'; render(); document.querySelectorAll('#main details').forEach(d=>d.open=true); const t=document.getElementById('main').innerText;
+      const ok=/You are here: Level 1 of 5/.test(t)&&!/hybrid, large and mid cap funds are in place/i.test(t)&&/of a kind Roots does not know yet/.test(t)&&/Our mix works to level \\d/.test(t)&&mfKind(state.holdings.find(h=>h.name==='Index fund SIPs')).sub==='Index'&&mfFee(state.holdings.find(h=>h.name==='Index fund SIPs'))[0]===.2;
+      tab='dash'; render(); return JSON.stringify({ok,why:(t.match(/You are here[^\\n]*/)||['no level'])[0]})`);
+    await check('p4-e2e-invest: emergency money short of its aim is “Short” on Our mix, not “Inside”; the glide fold’s status is the retirement pot’s band status (big)', `${FX.sample}
+      const B=mixBands(), ef=B.pots.find(x=>x.k==='ef'), sh=ef.p.need>ef.p.have; ${FX.big}; tab='data'; sub.data='mix'; render();
+      const r=mixBands().pots.find(x=>x.k==='ret'), d=[...document.querySelectorAll('#main details.fold')].find(x=>/Retirement money as you get older/.test(x.querySelector('summary').innerText)), st=d&&d.querySelector('summary .fst');
+      const ok=sh&&ef.st.t==='Short'&&!!st&&st.textContent.trim()===r.st.t; tab='dash'; render();
+      return JSON.stringify({ok,why:'emergency '+ef.st.t+', glide '+(st&&st.textContent.trim())+' vs band '+r.st.t})`);
+    await check('p4-e2e-invest: Holdings adds up on one set: the journey’s growth is the gain on the top line (jewellery left out), Family stage leaves jewellery out, and jewellery’s gain is “not counted”', `${BAD}${FX.sample}
+      tab='data'; sub.data='assets'; scope=''; mKind=''; render(); document.querySelectorAll('#main details').forEach(d=>d.open=true); const t=document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' '), A=agInv(''), f=x=>fmt(x).replace(/[\\u00a0\\u202f]/g,' ');
+      const jr=(t.match(/Of the (₹[\\d.,]+ ?[LCr]*) these are worth, (₹[\\d.,]+ ?[LCr]*) is growth/)||[]);
+      tab='sugg'; sub.sugg='mix'; render(); const st=(document.getElementById('main').innerText.match(/Not counting property[^,]*, your family owns ₹[\\d.,]+ ?[LCr]*/)||[''])[0];
+      const ok=jr[2]===f(A.gain)&&jr[1]===f(A.worth)&&/not counted/.test(t)&&!junk(t); tab='dash'; render();
+      return JSON.stringify({ok,why:'journey '+jr.slice(1).join(' / ')+' · top '+f(A.worth)+' / '+f(A.gain)+' · '+st})`);
+    await check('p4-e2e-invest: an aggressive hybrid fund is taxed as equity in Gains; a retired couple is not told to start a SIP or to move a lump sum into funds', `${FX.sample}
+      state.holdings.push({id:'hyb1',owner:state.members[0].id,cls:'hybmf',name:'Aggressive hybrid fund',fundKind:'Aggressive Hybrid',value:4e5,invested:3e5,since:'2020-01-01',monthly:0,asOf:Date.now()});
+      const g=txGains().people.some(p=>p.held.some(x=>x.h.id==='hyb1')); ${FX.retired}; tab='data'; sub.data='funds'; render(); document.querySelectorAll('#main details').forEach(d=>d.open=true); const t=document.getElementById('main').innerText;
+      tab='data'; sub.data='assets'; render(); document.querySelectorAll('#main details').forEach(d=>d.open=true); const t2=document.getElementById('main').innerText;
+      const ok=g&&osRetired()&&!/Set up a monthly SIP/.test(t)&&!/a month into your funds for 9 months/.test(t2)&&!/No monthly investing is entered yet/.test(t+t2); tab='dash'; render();
+      return JSON.stringify({ok,why:'hybrid in gains '+g+', retired '+osRetired()})`);
+    await check('p4-e2e-invest: guided setup asks a retired couple for no take-home pay (each one shows as Retired) and says what comes in now; a working family is still asked', `${FX.retired}
+      state.sample=false; state.onboard=null; obOpen('pay'); const t=document.body.innerText, sel=[...document.querySelectorAll('select.ob-job')].map(s=>s.value);
+      ${FX.sample} state.sample=false; state.onboard=null; obOpen('pay'); const t2=document.body.innerText; state.onboard=null; state=sample(); tab='dash'; render();
+      const ok=!/take-home pay/i.test(t)&&/retired/i.test(t)&&sel.length===2&&sel.every(v=>v==='retired')&&/take-home pay/.test(t2);
+      return JSON.stringify({ok,why:'retired selects '+sel.join(',')})`);
+    await check('p4-e2e-invest: first names, never an honorific: the big family’s tax step names Venkata; the fund level, the jewellery row and the empty Gains copy read right', `${FX.big}
+      const R=txReviewStep(), a=R?R.t:''; ${FX.empty}; tab='data'; sub.data='gains'; render(); const e=document.getElementById('main').innerText;
+      ypMode='rules'; tab='needs'; sub.needs='plan'; render(); const pdf=!!document.querySelector('#main [data-act=mrPrint]'); tab='dash'; render();
+      const ok=/Venkata/.test(a)&&!/\\bSri\\b/.test(a)&&!/for each of you/.test(e)&&!pdf;
+      return JSON.stringify({ok,why:a.slice(0,80)+' · pdf button '+pdf})`);
+    await check('p4-e2e-invest: the holding form refuses a start date in the future and a minus amount with their own words; Cancel on a typed new investment offers Undo', `${FX.sample}
+      tab='data'; sub.data='assets'; const h=state.holdings.find(x=>x.name==='Index fund SIPs'); editing={list:'holdings',id:h.id}; render(); const was=h.since;
+      const set=(sel,v)=>{const e=document.querySelector(sel); e.value=v; e.dispatchEvent(new Event('change',{bubbles:true}))};
+      set('[data-bind$=":since"]','2031-01-01'); const fu=fErr['holdings:'+h.id+':since'], kept=h.since===was; set('[data-bind$=":value"]','-500'); const ng=fErr['holdings:'+h.id+':value'];
+      fErr={}; editing=null; render(); document.querySelector('[data-add=holdings],[data-act=ownAdd]')?.click(); let ok2=false;
+      if(!editing){draft={list:'holdings',x:fmNew('holdings',''),t:new Set()}; editing={list:'holdings',id:draft.x.id}; render()}
+      draft.x.name='Test fund'; draft.dirty=true; fmClose(false); const tb=[...document.querySelectorAll('#toasts .toast')].find(x=>/Closed without adding/.test(x.innerText)); ok2=!!(tb&&tb.querySelector('.lnk'));
+      if(tb) tb.querySelector('.lnk').click(); const back=!!(editing&&draft&&draft.x.name==='Test fund'); draft=null; editing=null; render();
+      const ok=fu&&/future/.test(fu.msg)&&kept&&ng&&/below zero/.test(ng.msg)&&ok2&&back;
+      return JSON.stringify({ok,why:'future '+!!fu+', minus '+!!ng+', undo '+ok2+', back '+back})`);
+    await check('p4-e2e-invest: the same bank statement as a PDF and a CSV is counted once', `${FX.empty}
+      inx={files:[],ans:{}}; const L=[{t:Date.parse('2026-11-01'),amt:12000,bal:3e5,nar:'UPI'},{t:Date.parse('2026-11-30'),amt:1000,bal:3e5,nar:'x'}], d=()=>({kind:'bank',acct:'4321',close:3e5,to:Date.parse('2026-11-30'),asOf:Date.parse('2026-11-30'),from:Date.parse('2026-11-01'),lines:L.map(x=>({...x})),bad:0});
+      inAdd({name:'bank-madeup.pdf',how:'PDF',d:d()}); inAdd({name:'bank-madeup.csv',how:'CSV',d:d()}); const n=inx.files.length, nm=inx.files[0]&&inx.files[0].name; inx=null; render();
+      return JSON.stringify({ok:n===1&&nm==='bank-madeup.csv',why:n+' file(s): '+nm})`);
+  }
+  /* ---- p4-e2e-invest end ---- */
   /* ---- p4-docs: every block marker is documented; the comparison page stays local and names no bank ---- */
   { const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
     const src = rd('www/index.html'), lld = rd('docs/LLD.md'), agents = rd('AGENTS.md');
