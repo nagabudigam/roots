@@ -1843,6 +1843,23 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const g=fmt(b.gross), ok=t.includes(g+' before the PF and NPS cuts')&&sm.includes('('+g+')')&&(tx.match(/PF cut from pay, a month/g)||[]).length===2&&!/Own PF share|Your PF share/.test(tx)&&!/not in the India rules table/.test(tx)
         &&/left in today's prices \\(/.test(yy)&&!!sv&&/Type a name and an amount a month first/.test(toastT)&&!(state.spLimits||[]).length;
       spUi.lim=null; tab='dash'; render(); return JSON.stringify({ok,why:'gross '+g+', PF labels '+(tx.match(/PF cut from pay, a month/g)||[]).length+', save toast “'+toastT+'”'})`);
+    /* round 3, second fixes */
+    await check('p4-e2e2-flow (2): a toast from before the lock goes as the lock screen comes up, a later one stays; Tax names the extra NPS row the same for each person and says “each of you” only with two or more; Money in says “under 1%” for a share under half a percent', `${FX.sample};
+      document.querySelectorAll('#toasts .toast').forEach(x=>x.remove()); render(); toast('Type a name and an amount a month first, like Eating out and 10,000.'); const was=locked; locked=true; render(); const gone=!document.querySelector('#toasts .toast');
+      toast('A message on the lock screen'); render(); const kept=!!document.querySelector('#toasts .toast'); locked=was; render(); document.querySelectorAll('#toasts .toast').forEach(x=>x.remove());
+      tab='flow'; sub.flow='tax'; render(); const tx=document.querySelector('#main').innerText, two=/each of you chooses separately/.test(tx), nps=(tx.match(/Own NPS, extra/g)||[]).length, your=/Your own NPS, extra/.test(tx);
+      ${FX.single}; tab='flow'; sub.flow='tax'; render(); const one=!/each of you/.test(document.querySelector('#main').innerText);
+      const u=e22fPct(.003)==='under 1%'&&e22fPct(0.25)==='25%';
+      tab='dash'; render(); const ok=gone&&kept&&two&&one&&nps>=1&&!your&&u; return JSON.stringify({ok,why:'gone '+gone+', kept '+kept+', each-of-you two '+two+' one '+one+', NPS rows '+nps+', “Your own” '+your+', under1 '+u})`);
+    await check('p4-e2e2-flow (2): retired: Year by year shows the typed FD interest as money in after work stops (₹2.4 L of 2027’s ₹4.56 L from savings), the path unchanged (money runs out in 2051); the note says no one draws a salary now, not 70%', `${FX.retired};
+      const Y=lifeYears(), r=Y.rows[0]; tab='flow'; sub.flow='years'; render(); const h=document.querySelector('#main .lf-how').textContent;
+      const ok=Math.round(r.intIn)===240000&&Math.round(r.fromSav)===216000&&/pension and interest/.test(r.penL)&&Y.out&&Y.out.y===2051&&/no one draws a salary now/.test(h)&&!/70% of today/.test(h)&&/shown as money in, as Summary does/.test(h);
+      tab='dash'; render(); return JSON.stringify({ok,why:'interest '+Math.round(r.intIn)+', from savings '+Math.round(r.fromSav)+', runs out '+(Y.out&&Y.out.y)})`);
+    await check('p4-e2e2-flow (2): carer (no spending typed): Money out does not show expenses ₹0, and the books’ limits row says Add spending in Money out; single: the safe-to-spend callout says optional spending alone cannot close the gap', `${FX.carer};
+      tab='flow'; sub.flow='out'; render(); const o=(document.querySelector('#main .fl-outtop')||{}).innerText||''; bkRuleList=null; const lm=bkRules().find(r=>r.id==='limits').fn(bkCtx());
+      ${FX.single}; tab='flow'; sub.flow='sum'; render(); const c=(document.querySelector('#main .e22f-pre')||{}).innerText||'';
+      const ok=/spending not typed yet/.test(o)&&!/expenses ₹0/.test(o)&&/Money out/.test(lm.step)&&lm.st.t==='Add spending'&&c.includes('cannot close it alone')&&c.includes(fmt(61000)+' a month is still short')&&/Lower the SIPs already running/.test(c);
+      tab='dash'; render(); return JSON.stringify({ok,why:'money out “'+o.slice(0,60)+'”, limits '+lm.st.t+', callout “'+c.slice(60,200)+'”'})`);
   }
   /* ---- p4-e2e2-flow end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
