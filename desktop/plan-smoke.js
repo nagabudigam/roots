@@ -1816,6 +1816,46 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'all read right'})`);
   }
   /* ---- p4-e2e-check end ---- */
+  /* ---- p4-e2e2-plan: round-3 end-to-end fixes for Goals & retirement, on the made-up families ---- */
+  { const FX = require('./fixtures/agree-madeup.js'), FAM = Object.keys(FX);
+    const TXT = `const FMT0=window.fmt; const T=(t,s)=>{kpOpen=false;editing=null;tab=t;if(s)sub[t]=s;render();return document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ')}, fmt=x=>FMT0(x).replace(/[\\u00a0\\u202f]/g,' '); const L=f=>({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();`;
+    await check('p4-e2e2-plan: an empty family is not told its safety net is in place; the retired couple’s must-pay from savings is ₹3,000 on Work optional and the band (pension first)', `${TXT}
+      const bad=[]; L('empty'); let t=T('needs','plan'); if(/Your safety net is in place/.test(t)||!/Add the details below/.test(t)) bad.push('empty heading');
+      L('retired'); const f=fire(), lean=f.rows.find(r=>r.name==='Lean FIRE'), N=drBand(); if(Math.round(N.must)!==3000||Math.round(lean.target/f.mult/12)!==3000) bad.push('must '+Math.round(N.must)+' lean '+Math.round(lean.target/f.mult/12));
+      t=T('needs','draw'); if(!/Your money pays/.test(t)||/You plan to spend\\n/.test(t)) bad.push('tile label'); if(!/Must-pay from your money/.test(t)||!t.includes('₹68,000 of must-pay costs, less the pension')) bad.push('band label');
+      if(!/It comes out of your money, not on top of it/.test(t)||/more than your spending today/.test(t)) bad.push('floor');
+      const d=document.createElement('div'); d.innerHTML=reportHTML(); const r=d.textContent.replace(/[\\u00a0\\u202f]/g,' '); if(!/less the pension, which pays them first/.test(r)||/the must-pay share/.test(r)) bad.push('report must');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'must '+fmt(N.must)})`);
+    await check('p4-e2e2-plan: stress badges follow the money (big family: dies and accident hold, the cover step says so); retired: accident card protects life and accident cover; middle run beside the likely figure', `${TXT}
+      const bad=[]; L('big'); let X=scStress(), by=k=>X.tests.find(x=>x.k===k);
+      for(const k of ['dies','accident']){const x=by(k); if(x.v!=='holds') bad.push(k+' '+x.v); if(!/^In this test the money lasts even without more cover/.test(x.step)) bad.push(k+' step')}
+      L('retired'); X=scStress(); if(by('accident').prot!=='Life cover and accident cover') bad.push('retired prot '+by('accident').prot);
+      L('sample'); X=scStress(); if(by('dies').v!=='breaks'||by('accident').v!=='breaks') bad.push('sample still breaks'); const t=T('needs','stress');
+      if(fmt(X.MC.mid)!==fmt(X.MC.likely)&&!t.includes('Retirement’s likely figure, with no ups and downs, is '+fmt(X.MC.likely))) bad.push('middle');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
+    await check('p4-e2e2-plan: Plans: the spouse’s 2-year break needs ₹92,621 a month for the goals after, more than the ₹57,250 free after the emergency fund and cover: "Goals fall behind"', `${TXT}
+      const bad=[]; L('sample'); const sp=scEarners()[1], F=scFigures({gaps:[{who:sp.id,from:(YEAR+1)+'-01',months:24,pay:0}]});
+      if(F.verdict.t!=='Goals fall behind') bad.push('verdict '+F.verdict.t); if(Math.round(F.gap.room)!==57250) bad.push('room '+Math.round(F.gap.room)); if(Math.round(F.gap.catchUp)!==92621) bad.push('catch '+Math.round(F.gap.catchUp));
+      const T0=scFigures({}); if(T0.verdict.t!=='Works, with room') bad.push('today '+T0.verdict.t);
+      const t=T('needs','plans'); if(!t.includes('₹92,621 a month for the goals, more than the ₹57,250 free after the emergency fund and cover')||/to catch up/.test(t)) bad.push('text'); if(!/goals only; Your plan adds the emergency fund and cover/.test(t)) bad.push('label');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||F.verdict.t})`);
+    await check('p4-e2e2-plan: Work optional says "Investments less loans" (sample ₹23 L = ₹63 L less ₹40 L); carer with no spending: Goals and cannot work say so', `${TXT}
+      const bad=[]; L('sample'); let t=T('needs','fire'); if(!t.includes('Investments less loans ₹23 L')||!t.includes('the ₹63 L you have invested less the ₹40 L still owed on loans')) bad.push('fire');
+      L('single'); t=T('needs','fire'); if(!t.includes('Investments less loans ₹12 L')) bad.push('single');
+      L('carer'); t=T('needs','goals'); if(/not yet invested/.test(t)||!/add your monthly spending to see what is free/.test(t)) bad.push('goals tile');
+      const row=[...document.querySelectorAll('#main tr')].find(r=>/^Emergency money/.test(r.innerText)); if(!row||!/—/.test(row.innerText)) bad.push('ef row');
+      const h=lfCannotCard(); if(!/Savings you can reach in days \\(/.test(h)||!/No monthly spending is typed yet/.test(h)||/Emergency money \\(/.test(h)) bad.push('cannot work');
+      L('sample'); if(/No monthly spending is typed yet/.test(lfCannotCard())) bad.push('sample note');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
+    await check('p4-e2e2-plan: rent or own: a retired couple is told a 20-year loan runs past about 70; the sample (34 in 2027) is not; years to YEAR+60 as goals', `${TXT}
+      const bad=[]; L('retired'); state.lfHome={price:1.5*CR,year:YEAR+1,rent:40000}; let H=homeCheck(); const w=p4e2LoanAge(H); if(!/the younger of you would be 6\\d, so a 20-year loan would run till 8\\d/.test(w)) bad.push('retired '+w);
+      tab='data'; sub.data='prop'; lfHomeFull=true; render(); if(!/Loan length/.test(document.getElementById('main').innerText)) bad.push('box');
+      L('sample'); state.lfHome={price:1.5*CR,year:YEAR+1,rent:40000}; if(p4e2LoanAge(homeCheck())) bad.push('sample');
+      tab='data'; sub.data='prop'; lfHomeFull=true; render(); const e=document.querySelector('[data-lfh="year"]'); e.value=String(YEAR+55); e.dispatchEvent(new Event('input',{bubbles:true})); e.dispatchEvent(new Event('change',{bubbles:true})); await new Promise(r=>setTimeout(r,80));
+      if(+state.lfHome.year!==YEAR+55) bad.push('year '+state.lfHome.year); lfHomeFull=false;
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
+  }
+  /* ---- p4-e2e2-plan end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {

@@ -73,6 +73,7 @@ Block markers inside `www/index.html` (search for them):
 | `p4-docs` | The last check in `desktop/plan-smoke.js` (no block in `index.html`). A new `p4-<name>` adds a row here and in `docs/LLD.md` §19.4 in the same commit, or plan-smoke fails |
 | `p4-e2e-owe` | End-to-end fixes on Loans and Insurance: one life-cover gap everywhere, a shortfall inside the aim's rounding is not a gap, a retired family is not asked for term plans or take-home pay, long names wrap or shorten (`owClose`, `owNoEarner`, `owMedWay`) |
 | `p4-e2e-family` | End-to-end fixes: Family's wills list agrees everywhere, the pack's gaps, the copies' retired wording and shortfall, Learn opens the note itself and searches whole words; round 2: the books card and Check-up step 11 count every grown-up, Learn cells name their Check-up step, phrase-first search, one-person and retired phone page |
+| `p4-e2e2-plan` | Round-3 end-to-end fixes for Goals & retirement: "safety net in place" only when it is, the Plans verdict checks the goals after a break, stress badges follow the money, must-pay from your money nets the pension first (Work optional and the spending band agree), Work optional says "investments less loans", nothing free until spending is typed, a home loan past about 70; small edits in place are marked `p4-e2e2-plan` |
 
 ## Editing the single file
 
