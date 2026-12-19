@@ -6652,6 +6652,25 @@ body[data-sec=plan] #needsOut .sc-rl a{text-decoration:none;font-weight:600;colo
 .hm-pgl:hover b{text-decoration:underline}
 .hm-pgl:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 /* p4-home css end */
+/* p4-learn css */
+/* Roots' own notes: the "Learn · <note> ›" link a page's help line carries, and the notes' group in Learn. Scoped to .p4ln* and .rn-* */
+.p4ln{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-weight:600;font-size:12.5px;cursor:pointer;white-space:nowrap;border-radius:6px;padding:0 2px;vertical-align:baseline}
+.p4ln:hover{text-decoration:underline}.p4ln:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.p4ln .ic{width:13px;height:13px;margin:0;flex:none}
+p.p4ln-row{margin:6px 0 8px;font-size:12.5px;color:var(--text2)}
+.p4ln-in{margin-left:6px}
+.rn-intro p{margin:6px 0 0;color:var(--text2);font-size:13px;max-width:72ch}
+.ln-tp[data-id^="rn-"] .ln-india b{white-space:nowrap}
+.p4ln-row .p4ln+.p4ln{margin-left:16px}
+@media (max-width:520px){.p4ln{white-space:normal}.p4ln-in{margin-left:0;display:inline-flex}.lnc-top .seg .rn-n{display:none}}
+.p4ln-sum{display:block;margin-top:3px;line-height:1.3}
+.fold .ft>.p4ln-sum{flex:none;width:auto;min-width:0;overflow:visible;margin-top:0;font-size:12.5px}
+.ln-tp [data-rnat]{justify-content:flex-start;text-align:left;max-width:100%}
+.ln-tp [data-rnat] .ic{flex:none}
+.ln-tp [data-rnat] .rn-at{text-align:left;min-width:0}
+@media (max-width:520px){:root .ln-tp [data-rnat]{height:auto!important;min-height:32px!important;white-space:normal;padding:6px 14px!important;line-height:1.3;align-items:flex-start;border-radius:12px!important}.ln-tp [data-rnat] .ic{margin-top:1px}}
+@media print{.p4ln,p.p4ln-row,.p4ln-sum{display:none!important}}
+/* p4-learn css end */
 </style>
 </head>
 <body>
@@ -6677,6 +6696,7 @@ body[data-sec=plan] #needsOut .sc-rl a{text-decoration:none;font-weight:600;colo
 <script src="knowledge/psychology-of-money.js"></script>
 <script src="knowledge/little-book-common-sense-investing.js"></script>
 <script src="knowledge/library.js"></script>
+<script src="knowledge/roots-notes.js"></script>
 <script>
 /* ---------- constants ---------- */
 const BUCKETS={equity:{label:'Shares',c:'--s1'},debt:{label:'Fixed income',c:'--s2'},realestate:{label:'Property',c:'--s3'},gold:{label:'Gold and silver',c:'--s4'},cash:{label:'Cash',c:'--s5'},other:{label:'Other',c:'--s6'}};
@@ -18763,14 +18783,7 @@ function drView(){
     <li>From index funds, take gains of up to ${fmt(ex)} each${adults().length>1?` (${listAnd(adults().slice(0,2).map(m=>ckYou(m.name)?'yours':esc(m.name)+'’s'))})`:''} first: those gains are tax-free. <span class="tax-asof">As of FY 2026-27 · to check with a CA</span></li>
     <li>When an SCSS term ends after 5 years, renew it from bucket 2.</li></ol><p class="hint">${live?'Roots reminds you on this Mac before each 1 May review.':'Once work stops, Roots reminds you on this Mac before each 1 May review.'}</p>`;
   const nps=X.A.rows.filter(r=>r.k==='nps'), pf=X.A.rows.filter(r=>r.k==='pf');
-  const order=`<ol class="dr-ol">${B.v.cash>=1?`<li>Savings and FDs → bucket 1.</li>`:''}${pf.length?`<li>PF${pf.length>1?', both':''} (${fmt(B.v.pf)}, tax-free after 5 years’ work) → the rest of bucket 1, then bucket 2. PF stops paying interest some time after the last money goes in, so it is not left there. <span class="tax-asof">Rule to check</span></li>`:''}
-    ${nps.map(r=>{const w=drWho(r.who).toLowerCase()==='you'?'yours':esc(r.who)+'’s';
-      return r.past?`<li>NPS, ${w}: already past 60, so what is left → bucket 2, taken out as the scheme allows.</li>`
-        :r.ann>0?`<li>NPS, ${w}: the lump sum (${100-r.ann}%) → bucket 2; the other ${r.ann}% is paid as a pension for life (an annuity), which counts in the floor. The lump sum is tax-free up to 60% of the NPS money; the pension is taxed as income each year. <span class="tax-asof">As of FY 2026-27 · to check with a CA</span></li>`
-        :`<li>NPS, ${w}: small enough to take all of it as a lump sum at 60 → bucket 2. <span class="tax-asof">To check with a CA</span></li>`}).join('')}
-    ${B.scss.length?'<li>SCSS for each of you who is 60 or more, from bucket 2 → the income floor.</li>':''}
-    <li>Index funds and other funds stay in bucket 3 and are drawn once a year, by rule 2.</li>
-    <li>${B.v.post>=1?'PPF and post office schemes: draw them last; PPF keeps growing tax-free.':'PPF-style accounts: none today. If you open one, draw it last: it keeps growing tax-free.'}</li></ol>`;
+  const order=`<ol class="dr-ol">${drOrderItems(B).map(x=>`<li>${x}</li>`).join('')}</ol>`; /* p4-learn: one list for the page and the Family Report */
   const tax=`<p>Tax might be about <b>${fmt(T.normal)}</b> a year in all (${fmt(T.after)} in the year after a fall, when bucket 2 is paid back).</p>
     <ul class="dr-ol dr-ul"><li><b>Index-fund gains: ${fmt(T.gainTax)}.</b> ${trim(T.rate)}% on gains above ${fmt(T.ex)} a year${T.who>1?' each':''}${T.cess?`, plus ${T.cess}% cess`:''}. Taken: ${fmt(T.draw)} a year from index funds (what the floor does not pay), ${Math.round(DR.gainShare*100)}% of it gain.</li>
     <li><b>Interest and pension: ${T.slabTax>=1?fmt(T.slabTax):'no tax'}.</b> ${[T.scI>=1&&`SCSS interest ${fmt(T.scI)}`,T.fdI>=1&&`interest on the FDs, savings and debt funds in buckets 1 and 2 ${fmt(T.fdI)} (at ${trim(T.fdR)}% a year)`,T.penY>=1&&`the NPS pension ${fmt(T.penY)}`].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())||'None'}${T.who>1?', split between the two of you':''}: ${T.slabWord}.${T.slabTax>=1?' A debt fund’s gain is taxed only when it is taken out, so money kept there rather than in FDs spreads this tax over the years.':''}</li></ul>
@@ -18778,7 +18791,7 @@ function drView(){
   const folds=foldList([
     fuF('dr-floor','The income floor',B.floor>=1?`${fmt(B.floor)} a month · ${[B.scss.length&&'SCSS',B.pen>0&&'NPS pension'].filter(Boolean).join(' and ')}`:'No pension or SCSS yet','',floorIn,'umbrella'),
     fuF('dr-rule','Once a year, at the 1 May review','Top bucket 1 back up · four rules','',rules,'calendar'),
-    fuF('dr-order',live?'Which account first':'Which account first, when work stops',[B.v.cash>=1&&'Savings and FDs',pf.length&&'PF',nps.length&&'NPS','funds last'].filter(Boolean).join(' → '),'',order,'list'),
+    fuF('dr-order',live?'Which account first':'Which account first, when work stops',[B.v.cash>=1&&'Savings and FDs',pf.length&&'PF',nps.length&&'NPS','funds once a year',B.v.post>=1&&'PPF last'].filter(Boolean).join(' → '),'',order,'list'),
     fuF('dr-tax','Tax each year, roughly',`about ${fmt(T.normal)} a year · as of FY 2026-27`,'',tax,'receipt')]);
   return `<p class="dr-lead">${lead}</p>${tiles}${bk}${folds}${drBandHTML(N)}
     <p class="hint dr-fine">Roots works from the figures you entered and common rules of thumb. It names kinds of account, never a company or a fund. Roots is not a SEBI-registered investment adviser; talk to one before a big decision.</p>`;
@@ -20804,7 +20817,7 @@ function txStepCard(S){
   const G=S.G, rs1=S.people.filter(r=>member(r.id)), show=rs1.filter(r=>r.book>0&&r.mark!=='skip'), skip=rs1.filter(r=>r.book>0&&r.mark==='skip'); if(!show.length&&!skip.length) return '';
   let C=[]; try{C=mbCells()}catch(e){} const prot=C.filter(c=>['ef','med','life'].includes(c.k)&&(c.st==='none'||c.st==='low'));
   /* amounts worked out from what was typed (not from statements) are shown rounded, "about …" */
-  const A=(v,ap)=>ap?'about '+fmt(Math.round(v/1000)*1000):rs(v);
+  const A=txAmt; /* p4-learn: shared with the Family Report */
   const per=r=>{const pots=[...new Set(r.items.flatMap(it=>it.pots.map(g=>`${esc(g.name)} ${g.year}`)))], you=ckYou(ownerName(r.id)), ap=r.approx;
     const what=r.items.map(it=>{const per=txPeriod(it.from,it.to), nm=esc(it.h.name||CLASSES[it.h.cls].label);
       return it.regular?`Move ${A(it.out,it.approx)} of ${txPoss(r.id)} Regular-plan units of ${nm} from ${per} to the Direct plan of the same scheme. This is the same move the exit worksheet in Our money rules prices: one move, one room. <button type="button" class="lnk" data-act="txExit" data-h="${esc(it.h.id)}">Its costs, in the worksheet ›</button>`
@@ -24588,6 +24601,251 @@ function askSugg(){
   return ASK_SUGG[tab==='data'&&sub.data==='cover'?'cover':tab]||ASK_SUGG.dash;
 }
 /* p4-ask js end */
+/* p4-learn js start */
+/* Wave 4 · learn (build plan 3, "join it all up"). Two things.
+   (1) Roots' own notes (www/knowledge/roots-notes.js: one "book", id roots-notes, own:true, with a note for each idea a family meets on
+       the newer pages). Learn reads them as a third view, "Roots’ notes", grouped by the part of Roots; search finds them with the
+       books; the money box and the library shelves keep to the books. Each newer page's card carries a "Learn · <note> ›" link to its
+       note (RN_HELP, after every render). Tax figures in a note are filled from the India rules (rule()) when shown, never typed.
+   (2) The Family Report PDF (reportHTML, desktop/report.js) gains Your plan, Tax, Our money rules and Taking money out, after the
+       plan snapshot and before the Family file. Its "not locked" warning stays (exportReport's question, unchanged) and the cover says
+       it too. Figures come only from the owner functions: ypLines, mixPlan, txFamily, txGains, txStep, txAsOf, mrRules, wlRuleLine,
+       drBuckets, drBand, drTax, needs.
+   Owner functions here: rnBook(), rnTopics(), rnFill(s), rnHelp() (the links on the pages), rpt4Sections() (the four report parts),
+   txAmt(v,approx) (the Gains step's amounts, shared with txStepCard), rpt4Step(r) (the step in one report cell), drOrderItems(B) ("Which
+   account first", shared with drView), rnTitleHits(q) (search: a Roots note's title match first), rnGoKey(id) (Ask Roots GO: note…).
+   Wrapped, not edited: lnTopic, lnList, vLearn, lnOpenTopic, lnFull, lnTopics, lnShelfOf, bkNote, kbText, reportHTML, render, pageHead, askGoTo.
+   Edited outside (one line each): txStepCard's A → txAmt; drView's order list → drOrderItems(B), its fold line ends "funds once a year → PPF last".
+   No new state. Function declarations and wrappers only: nothing here reads a later const at load. */
+function rnBook(){try{return lnBooks().find(b=>b&&b.own)||null}catch(e){return null}}
+function rnTopics(){const b=rnBook(); return b?(b.topics||[]).map(t=>({...t,book:b})):[]}
+/* {{key}} → the India rules value as money, {{key%}} → as a percentage, {{a.b.c}} → rule('a.b')['c'], {{FY}} → the financial year */
+function rnFill(s){
+  return String(s==null?'':s).replace(/\{\{([A-Za-z0-9.]+?)(%?)\}\}/g,(m,k,p)=>{
+    if(k==='FY') return typeof rlFY==='function'?rlFY():'this financial year';
+    let v; try{v=rule(k); if(v==null&&k.includes('.')){const i=k.lastIndexOf('.'), o=rule(k.slice(0,i)); v=o&&typeof o==='object'?o[k.slice(i+1)]:undefined}}catch(e){v=undefined}
+    if(typeof v!=='number'||!isFinite(v)) return 'the figure in Settings › India rules';
+    return p?trim(v)+'%':fmt(v)})}
+function rnFillT(x){if(!x||!x.book||!x.book.own) return x; const f=a=>(a||[]).map(rnFill); return {...x,summary:rnFill(x.summary),rules:f(x.rules),ok:f(x.ok),india:f(x.india),dated:f(x.dated)}}
+/* the page a note belongs to, in the sidebar's words: "Income & spending · Tax" */
+function rnAtName(t){const a=t&&t.at; if(!Array.isArray(a)) return ''; let it=null; try{it=SH_ITEMS.find(x=>x.k===shItemOf(a[0],a[1]))}catch(e){}
+  const sb=it&&SH_SUBS[it.k]?SH_SUBS[it.k].find(x=>x[0]===a[0]&&x[1]===(a[1]||'')):null; return it?(it.title||it.l)+(sb&&SH_SUBS[it.k].length>1?' · '+sb[2]:''):''}
+const RN_GROUPS=['Income & spending','Investments','Loans','Insurance','Property','Goals & retirement','Family'];
+function rnList(){const ts=rnTopics(); if(!ts.length) return '<div class="ln-none">Roots’ notes did not load.</div>';
+  const gs=[...RN_GROUPS,...new Set(ts.map(t=>t.chl).filter(c=>!RN_GROUPS.includes(c)))]; let out='';
+  for(const g of gs){const xs=ts.filter(t=>(t.chl||'')===g); if(!xs.length) continue; out+=`<div class="ln-ch">${esc(g)}</div>`+xs.map(t=>lnTopic(t)).join('')}
+  return out}
+function rnSeg(mode){const n=rnTopics().length, lib=lnLib().length, b=[['box','Your money box'],['own',`Roots’ notes<span class="rn-n"> · ${n}</span>`],['lib',`Library<span class="rn-n"> · ${lib} books</span>`]];
+  return `<div class="seg" role="radiogroup" aria-label="How to read">${b.map(([k,l])=>`<button role="radio" aria-checked="${mode===k}" class="${mode===k?'on':''}" data-lnmode="${k}">${l}</button>`).join('')}</div>`}
+/* Learn: the money box and the library keep to the books; Roots' notes are their own view */
+{const f0=lnFull; lnFull=function(){return f0.apply(this,arguments).filter(b=>!b.own)}}
+{const f0=lnTopics; lnTopics=function(){return f0.apply(this,arguments).filter(t=>!(t.book&&t.book.own))}}
+{const f0=lnShelfOf; lnShelfOf=function(b){return b&&b.own?'own':f0.apply(this,arguments)}}
+{const f0=bkNote; bkNote=function(x){const t=x&&x.book?x:(typeof bkTopic==='function'?bkTopic(x&&x.id):null); if(t&&t.book&&t.book.own) return ''; return f0.apply(this,arguments)}}
+{const f0=kbText; kbText=function(x){return f0.call(this,rnFillT(x))}}
+{const f0=lnTopic; lnTopic=function(x){
+  if(!x||!x.book||!x.book.own) return f0.apply(this,arguments);
+  const y=rnFillT(x); let h=f0.call(this,y);
+  h=h.replace('<h4>Rules of thumb</h4>','<h4>How Roots works it out</h4>').replace(/<div class="ln-india"><b>In India:<\/b>/g,'<div class="ln-india"><b>Tax rules:</b>').replace(/data-learn="ask"/g,'data-learn="rnask"');
+  const nm=rnAtName(y), go=nm?`<button class="btn" data-rnat="${esc(y.id)}">${ic('chev')}<span class="rn-at">See it in Roots: ${esc(nm)}</span></button>`:'';
+  if(go) h=h.includes('<div class="ln-btns">')?h.replace('<div class="ln-btns">','<div class="ln-btns">'+go):h.replace(/<\/div><\/details>\s*$/,`<div class="ln-btns">${go}</div></div></details>`);
+  return h}}
+/* a search: Roots' notes whose title has every word come first (a title match beats a match in a book note's text); the rest as before */
+function rnTitleHits(q){const ws=String(q||'').toLowerCase().split(/\s+/).filter(Boolean); return ws.length?rnTopics().filter(t=>{const h=String(t.title||'').toLowerCase(); return ws.every(w=>h.includes(w))}):[]}
+{const f0=lnList; lnList=function(){
+  if(!lnQ.q) return lnS.mode==='own'?rnList():f0.apply(this,arguments);
+  const top=rnTitleHits(lnQ.q), K=window.ROOTS_KB; if(!top.length||!K||!Array.isArray(K.books)) return f0.apply(this,arguments);
+  const ids=new Set(top.map(t=>t.id)), b0=K.books; let rest='';
+  try{K.books=b0.map(b=>b&&b.own?{...b,topics:(b.topics||[]).filter(t=>!ids.has(t.id))}:b); rest=f0.apply(this,arguments)}finally{K.books=b0}
+  if(/^<div class="ln-none">/.test(rest)) rest='';
+  let out='', last=null; for(const t of top){if(t.chl!==last){out+=`<div class="ln-ch">${esc(t.chl||'')} · <b>${esc(t.book.title)}</b></div>`; last=t.chl} out+=lnTopic(t)}
+  return out+rest}}
+{const p0=pageHead; pageHead=function(){const v=p0.apply(this,arguments); try{if(tab==='learn'&&lnS.mode==='own'&&rnBook()){const q=document.querySelector('#main>.pg-h .pg-q'); if(q) q.textContent='How Roots works out your figures, in plain English'}}catch(e){} return v}}
+/* Ask Roots can open a note: GO: note<name> (noteregime, notegains, …) */
+function rnGoKey(id){return 'note'+String(id).replace(/^rn-/,'').replace(/[^a-z]/g,'')}
+try{for(const t of rnTopics()){ASK_GO[rnGoKey(t.id)]=['learn','']; ASK_GO_NAME[rnGoKey(t.id)]='Learn · '+t.title}}catch(e){}
+{const g0=askGoTo; askGoTo=function(key){const t=/^note/.test(key||'')?rnTopics().find(x=>rnGoKey(x.id)===key):null; if(!t) return g0.apply(this,arguments); ask.focus=null; if(innerWidth<900) ask.open=false; lnOpenTopic(t.id)}}
+{const v0=vLearn; vLearn=function(){
+  if(!rnBook()) return v0.apply(this,arguments);
+  const n=lnBooks().filter(b=>!b.own).length;
+  if(lnS.mode==='own') return `<div class="card ln-intro lnc-intro rn-intro"><div class="lnc-top">${rnSeg('own')}<span class="hint">${rnTopics().length} short notes on Roots’ own pages</span></div>
+      <p>What each idea on Roots’ newer pages means, how Roots works it out, and when your family is on track. Each note opens its page; each page’s “Learn ·” link opens its note.</p>
+      <input class="ln-q" type="search" placeholder="Search all ${n} books and Roots’ notes" aria-label="Search the notes" value="${esc(lnQ.q)}" data-learn-q></div>
+    <div id="lnList">${lnList()}</div>
+    <p class="ln-src">Roots’ own notes, written for this app. General education, not personal advice. Tax figures come from Settings › India rules, as of ${esc(typeof rlFY==='function'?rlFY():'this year')} · to check with a CA. For specific products, tax or legal questions, talk to a SEBI-registered investment adviser or a CA.</p>`;
+  let h=v0.apply(this,arguments);
+  const box=lnS.mode!=='lib';
+  h=h.replace(/<div class="seg" role="radiogroup" aria-label="How to read">[\s\S]*?<\/div>/,rnSeg(box?'box':'lib')).replace(/Search all \d+ books/,`Search all ${n} books and Roots’ notes`);
+  return h}}
+{const o0=lnOpenTopic; lnOpenTopic=function(id){
+  const t=rnTopics().find(x=>x.id===id); if(!t) return o0.apply(this,arguments);
+  if(typeof stg!=='undefined'&&stg.open) stClose(); if(typeof ask!=='undefined'&&ask.open) askAct('askClose');
+  tab='learn'; lnQ.q=''; lnS.mode='own'; editing=null; render();
+  const d=[...document.querySelectorAll('#lnList details.ln-tp')].find(x=>x.dataset.id===id); if(d){d.open=true; d.scrollIntoView({block:'start'}); window.scrollBy(0,-70)} else window.scrollTo(0,0)}}
+/* "See it in Roots" and "Ask Roots" on a Roots note */
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-rnat],[data-learn="rnask"]'); if(!b||!state||locked) return; e.preventDefault();
+  if(b.dataset.rnat){const t=rnTopics().find(x=>x.id===b.dataset.rnat); if(!t||!Array.isArray(t.at)) return; tab=t.at[0]; if(t.at[1]) sub[tab]=t.at[1]; if(t.id==='rn-cannotwork'&&typeof POL!=='undefined') POL.tab='other'; editing=null; render(); window.scrollTo(0,0);
+    const c=document.querySelector(`#main [data-p4ln="${CSS.escape(t.id)}"]`); if(c){let d=c.closest('details'); while(d){if(!d.open){d.open=true; if(d.dataset.acc&&typeof openAcc!=='undefined') openAcc.add(d.dataset.acc)} d=d.parentElement&&d.parentElement.closest('details')} c.scrollIntoView({block:'center'})} return}
+  const q=`Roots’ note “${b.dataset.t}”: how does our family measure up, and what should we do next?`;
+  askOpen(null);
+  if(ask.st&&ask.st.running&&ask.model&&!ask.busy) askSend(q); else setTimeout(()=>{const i=$('#askIn'); if(i){i.value=q; i.focus()}},50);
+});
+/* ---- each newer page's help: a "Learn · <note> ›" link in the card where the idea lives ---- */
+const rnQ=s=>document.querySelector('#main '+s), rnQA=s=>[...document.querySelectorAll('#main '+s)];
+function rnHelpMap(){return [
+  ['flow','tax','rn-regime',()=>rnQ('.tx-card')],
+  ['data','gains','rn-gains',()=>rnQ('#txStep')],
+  ['data','gains','rn-losses',()=>rnQ('#txLoss')],
+  ['needs','stress','rn-stress',()=>rnQ('.sc-mc')],
+  ['data','prepay','rn-prepay',()=>rnQ('.pl-calc')],
+  ['data','loans','rn-credit',()=>{const e=rnQ('.cr-ps'), d=e&&e.closest('details.fold'); return d&&d.querySelector(':scope>summary .ft')}],
+  ['needs','draw','rn-buckets',()=>rnQA('.dr-card')[0]],
+  ['needs','draw','rn-band',()=>rnQA('.dr-card')[1]],
+  ['data','mix','rn-bands',()=>rnQ('.mx7.p3mx')||rnQ('.p3mx')],
+  ['guide','people','rn-willing',()=>rnQ('#wlCard')],
+  ['data','funds','rn-fundscore',()=>rnQ('#fhScore>.fh-hd')],
+  ['flow','years','rn-years',()=>rnQ('.lf-yy')],
+  ['data','cover','rn-cannotwork',()=>rnQ('.lf-cw')],
+  ['data','prop','rn-rentown',()=>rnQ('.lf-home')],
+  ['flow','sum','rn-safe',()=>rnQ('#spSafe')],
+  ['data','stmts','rn-ledger',()=>rnQ('#flCard')],
+  ['needs','plan','rn-briefs',()=>rnQ('#hoHelp')],
+  ['guide','pack','rn-pack',()=>rnQ('p.ho-ptop')||rnQ('.ho-bar')]]}
+function rnChip(t){return `<span class="p4ln" role="link" tabindex="0" data-lnwhy="${esc(t.id)}" data-p4ln="${esc(t.id)}" title="Open the note in Learn">${ic('book')}Learn · ${esc(t.title)} ›</span>`}
+function rnPlace(el,t){
+  if(!el||!t||el.querySelector(`[data-p4ln="${CSS.escape(t.id)}"]`)) return false;
+  /* a closed fold's title line: the link shows under its figure, so it is seen without opening the fold (a click on it opens the note, not the fold) */
+  if(el.matches('summary .ft')){el.insertAdjacentHTML('beforeend',`<span class="p4ln-sum">${rnChip(t)}</span>`); return true}
+  /* a card's header row (title and status chip): the link goes on its own line under it, before the card's text */
+  if(el.matches('.fh-hd')){if(el.parentNode.querySelector(`:scope>.p4ln-row [data-p4ln="${CSS.escape(t.id)}"]`)) return false; el.insertAdjacentHTML('afterend',`<p class="p4ln-row noprint">${rnChip(t)}</p>`); return true}
+  if(el.tagName==='P'){el.insertAdjacentHTML('beforeend',` <span class="p4ln-in">${rnChip(t)}</span>`); return true}
+  const host=el.matches('details')?(el.querySelector(':scope > .in')||el):el;
+  const p=[...host.querySelectorAll('p.sub')].find(x=>{const d=x.closest('details'); return !d||d===el})||[...host.children].find(c=>c.tagName==='P'&&(c.className===''||/\blede\b|-lede\b/.test(c.className))&&c.textContent.trim().length>30);
+  if(p&&p.textContent.trim()){p.insertAdjacentHTML('beforeend',` <span class="p4ln-in">${rnChip(t)}</span>`); return true}
+  const h=host.querySelector('h2,h3');
+  if(h&&!el.matches('details')) h.insertAdjacentHTML('afterend',`<p class="p4ln-row noprint">${rnChip(t)}</p>`); else host.insertAdjacentHTML('afterbegin',`<p class="p4ln-row noprint">${rnChip(t)}</p>`);
+  return true}
+function rnHelp(){
+  if(!state||locked||setupV) return 0; const ts=rnTopics(); if(!ts.length) return 0;
+  const def={flow:'sum',data:'assets',needs:'goals',guide:'people'}, cur=sub[tab]||def[tab]||''; let n=0;
+  const miss=[];
+  /* the cannot-work card shows only on Insurance › Other and only with an earner; a family with no earner gets its link on the first card */
+  let noEarner=false; try{noEarner=!cannotWork()}catch(e){}
+  for(const [t,s,id,q] of rnHelpMap()){if(t!==tab||s!==cur) continue; const x=ts.find(z=>z.id===id); let el=null; try{el=q()}catch(e){} if(el){if(rnPlace(el,x)) n++} else if(x&&(id!=='rn-cannotwork'||noEarner)&&!rnQ(`[data-p4ln="${CSS.escape(id)}"]`)) miss.push(x)}
+  /* the page's own card is not there (an empty family, no salaried earner): the links go on the first card, so the idea is still one click away */
+  const host=miss.length&&rnQ('.card'); if(host){host.insertAdjacentHTML('beforeend',`<p class="p4ln-row noprint">${miss.map(rnChip).join('')}</p>`); n+=miss.length}
+  return n}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{rnHelp()}catch(e){console.error(e)} return v}}
+
+/* ---- (2) the Family Report: Your plan, Tax, Our money rules, Taking money out ---- */
+function rpt4Sec(eb,title,lead,body){return `<section class="sec"><p class="eyebrow">${eb}</p><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}${body}</section>`}
+function rpt4Tbl(cols,rows,tot){return `<table><thead><tr>${cols.map(c=>c[0]==='#'?`<th class="n">${c.slice(1)}</th>`:`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>cols[i]&&cols[i][0]==='#'?`<td class="n">${c}</td>`:`<td style="overflow-wrap:break-word">${c}</td>`).join('')}</tr>`).join('')}${tot||''}</tbody></table>`}
+const RPT4_PILL={ok:'p-ok',low:'p-low',none:'p-none',na:'p-na'};
+function rpt4Plan(eb){
+  const muted=t=>rpt4Sec(eb,'Your plan','',`<p class="muted">${t}</p>`);
+  if(!state.members.length) return muted('Add the people in your family in Roots. Your plan then shows what to protect first and where each month’s free money goes.');
+  const P=ypLines(), C=k=>P.S.C.find(c=>c.k===k)||{}, S=P.S, noSp=S.inc>0&&!(budget().exp>0), inc=noSp?0:S.inc, short=P.need-P.free, L=P.L;
+  const kp=inc?`<div class="kpis"><div><span>Free each month</span><b>${fmt(P.free)}</b></div><div><span>Given a job below</span><b>${fmt(P.given)}</b></div>${short>0?`<div><span>Short each month</span><b class="todo">${fmt(short)}</b></div>`:`<div><span>Still free</span><b>${fmt(P.rem)}</b></div>`}<div><span>Lines in the plan</span><b>${L.length}</b></div></div>`
+    :`<p class="muted">${noSp?'Add your monthly spending in Roots':'Add each earner’s take-home pay and your monthly spending in Roots'}: then it knows what is free each month and can share it out.</p>`;
+  /* life cover replaces a salary: when every adult has stopped work, it is not needed (ypLines asks for take-home pay instead) */
+  const work=state.members.some(m=>!isDep(m)&&age(m)<m.retire);
+  const safe=['ef','med','life'].map(C).filter(c=>c.k).map(c=>c.k==='life'&&!work&&c.st!=='ok'?{...c,st:'na',word:'Not needed',line:'Everyone in the family has stopped work, so there is no salary for life cover to replace.',gap:'',act:''}:c);
+  const prot=safe.length?`<h2>1 · Protect first</h2>${rpt4Tbl(['What','Status','Where you stand'],safe.map(c=>[`<b>${c.t}</b>`,`<span class="pill ${RPT4_PILL[c.st]||'p-na'}">${c.word||'—'}</span>`,`${c.line||''}${c.gap?' · '+String(c.gap).replace(/^./,x=>x.toLowerCase()):''}${c.act&&c.st!=='ok'?`<span class="s">${c.act}</span>`:''}`]))}`:'';
+  const stw=x=>x.give>=x.need?'in full':x.give>0?`${fmt(x.need-x.give)} short`:'waits';
+  const lines=inc?(L.length?`<h2>2 · Where the free money goes each month</h2><p class="note" style="margin:0 0 4px">In this order. If money is short, the lines at the bottom wait.</p>${rpt4Tbl(['For','#Needs a month','#From your free money','Where it should sit'],L.map(x=>[`<b>${x.t}</b><span class="s">${x.d}</span>`,fmt(x.need)+(x.rough?'<span class="s">rough</span>':''),`${fmt(x.give)}<span class="s">${stw(x)}</span>`,x.keep]),`<tr class="tot"><td>In all</td><td class="n">${fmt(P.need)}</td><td class="n">${fmt(P.given)}</td><td>of ${fmt(P.free)} free</td></tr>`)}`
+    :`<p>${P.GP.length?'Nothing more is needed each month: the money already set aside covers your goals.':'No goals yet, so there is nothing to share out.'}</p>`):'';
+  let mp=null; try{const m=mixPlan(), r=m&&m.pots&&m.pots.find(x=>x.k==='ret'); mp=r&&r.money>0?r:null}catch(e){}
+  const later=mp?`<h2>3 · Long-term mix</h2><p>${pct(mp.now)} of long-term money is in shares now; about ${pct(mp.right)} suits ${mp.cap!=null?'your family, held there by your answers about a market fall':'your ages'}.</p>`:'';
+  return rpt4Sec(eb,'Your plan',`Your plan in the money box’s order, as on Goals &amp; retirement › Your plan. Roots suggests kinds of investment, never a company or a fund.`,kp+prot+lines+later);
+}
+/* the Gains page's step in one cell: the same amounts (txAmt: "about …" when worked out from what was typed) and the same move
+   (Regular-plan units go to the Direct plan of the same scheme), or why there is no step */
+function txAmt(v,ap){return ap?'about '+fmt(Math.round(v/1000)*1000):rs(v)}
+const RPT4_WHY={who:'None: the holding has no owner named in Roots',full:'None: this year’s tax-free room is already used',none:'None: no long-term gain to book',
+  pot:'None: the units with a gain are kept for a goal under 3 years away',young:'None yet: no units over 12 months old with a gain to book'};
+function rpt4Step(r){
+  if(!r) return '—';
+  if(r.book>0){const A=v=>txAmt(v,r.approx), mv=r.items.map(it=>it.regular?`Move ${txAmt(it.out,it.approx)} of Regular-plan units to the Direct plan of the same scheme`:`Take out ${txAmt(it.out,it.approx)} and put the same back`).map((x,i)=>i?x.charAt(0).toLowerCase()+x.slice(1):x).join('; ');
+    return `${mv}${r.mark==='done'?' · done':r.mark==='skip'?' · not this year':''}<span class="s">books ${A(r.book)} of gain at no tax; at most ${A(r.save)} less tax later</span>`}
+  if(r.why==='carry') return `None: a carried loss of ${fmt(r.carLeft||0)} is set off first`;
+  return RPT4_WHY[r.why]||'—'}
+function rpt4Tax(eb){
+  let F=null, G=null, St=null; try{F=txFamily()}catch(e){} try{G=txGains()}catch(e){} try{St=txStep()}catch(e){}
+  const asOf=typeof txAsOf==='function'?txAsOf():'To check with a CA', X=F?F.X:[];
+  const who=id=>member(id)?esc(member(id).name):'Shared';
+  const reg=X.length?`<h2>Old or new regime, for each earner</h2>${rpt4Tbl(['Earner','#Salary before tax','#Old regime','#New regime','Lower'],X.map(x=>[`<b>${esc(x.I.m.name)}</b><span class="s">employer cuts tax under the ${x.I.regime==='old'?'old':'new'} regime</span>`,fmt(x.gross)+(x.est?'<span class="s">worked back from take-home pay</span>':''),fmt(x.old.total),fmt(x.new.total),x.lower==='same'?'The same':`<b>${x.lower==='old'?'Old':'New'} regime</b><span class="s">${fmt(x.diff)} less a year</span>`]),X.length>1?`<tr class="tot"><td>Family</td><td></td><td class="n">${fmt(F.oldT)}</td><td class="n">${fmt(F.newT)}</td><td>${fmt(F.best)} with the lower one each</td></tr>`:'')}
+    ${X.some(x=>x.est)?'<p class="note">A salary worked back from take-home pay is an estimate: type the figure from Form 16 in Roots to be sure.</p>':''}`
+    :`<p class="muted">No salaried earner in Roots, so no regime to compare.</p>`;
+  const oth=F&&F.other&&F.other.length?`<p class="note">Not worked out here: ${listAnd(F.other.map(m=>esc(m.name)))} (business or other income). Rent, interest, pension and business income are left out of this page.</p>`:'';
+  let gains='';
+  if(G){const ps=G.people.filter(p=>p.id===''||member(p.id));
+    gains=`<h2>Gains this year, ${esc(typeof txFYName==='function'?txFYName(G.fy):'')}</h2>`+(ps.length?rpt4Tbl(['Person','#Long-term gains taken out','#Tax-free room left','#Short-term gains','#Tax on gains','This year’s step'],ps.map(p=>{const r=St&&St.people.find(z=>z.id===p.id);
+        const step=rpt4Step(r);
+        return [`<b>${who(p.id)}</b>${p.approx?'<span class="s">partly from what was typed</span>':''}`,fmt(Math.max(0,p.ltG-p.ltL)),fmt(p.left),fmt(Math.max(0,p.stNet)),p.tax>0?fmt(p.tax):'None',step]}))
+      +`<p class="note">Long-term gains inside the tax-free room of ${fmt(G.lim)} a person pay no tax; above it ${trim(G.ltRate)}%; short-term gains ${trim(G.stRate)}%. Oldest units first.</p>`
+      :'<p class="muted">No equity funds or shares with gains in Roots, so nothing to show for this year.</p>')}
+  return rpt4Sec(eb,'Tax',`Roots does the sums from the figures you entered; it files nothing. ${esc(asOf)}.`,reg+oth+gains);
+}
+function rpt4Rules(eb){
+  let R=null; try{R=mrRules()}catch(e){}
+  if(!R||!state.members.length) return rpt4Sec(eb,'Our money rules','',`<p class="muted">Add your family and investments in Roots to write your money rules.</p>`);
+  const A=R.adults, two=A.length>1, we=two?'we':'I', We=two?'We':'I', our=two?'our':'my', F=R.fall, wl=(()=>{try{return wlRuleLine()}catch(e){return ''}})();
+  const pots=R.B&&R.B.pots.length?rpt4Tbl(['Pot','#In shares','#Band','Changes'],R.B.pots.map(x=>{const p=x.p, pc=Math.round(x.right*100);
+      return [x.k==='ef'?`Emergency money${p.need>0?` (${fmt(p.need)})`:''}`:x.k==='goal'?`${esc(x.name)}, ${x.g.year}`:'Retirement and long-term money',`${x.k==='goal'&&x.yrs>10&&pc===100?'up to ':''}${pc}%`,`${Math.round(x.lo*100)}–${Math.round(x.hi*100)}%`,esc(mxGlide(p,true))||'—']})):'<p class="muted">Add your investments, and each pot’s share and band are filled in here.</p>';
+  const looks=R.looks.length?listAnd(R.looks.map(esc)):'twice a year';
+  const signed=R.stale?`<span class="todo">Changed on ${dateTxt(R.changed)}, after it was signed: print it from Your plan and sign again.</span>`:R.signed.length?`Signed${two&&R.signed.length>1?' by both of you':''} on ${dateTxt(dayMs(R.signed.at(-1).at))}.`:'<span class="todo">Not signed yet.</span> Your plan › Our money rules prints a page with signature lines.';
+  const fall=F.eq>0?`<div class="kpis"><div><span>${our[0].toUpperCase()+our.slice(1)} shares now</span><b>${fmt(F.eq)}</b></div><div><span>After a ${F.pc}% fall</span><b>${fmt(F.after)}</b></div><div><span>Less on paper</span><b>${fmt(F.loss)}</b></div><div><span>Net worth then</span><b>${fmt(F.netAfter)}</b></div></div>`:'';
+  const body=`<p>${signed}</p><h2>1 · How much of each pot is in shares</h2>${pots}
+    <h2>2 · When ${we} look, and what ${we} do</h2><ul><li>${We} look twice a year: ${looks}.</li><li>Inside the band, ${we} leave it.</li><li>Outside, new money goes to the short side first.</li><li>${We} move money only if it is still outside at the next look, and ${we} work out the tax first.</li></ul>
+    <h2>3 · If shares fall ${F.pc}%</h2>${fall}<ul>${wl?`<li>${esc(wl)}</li>`:''}${F.sip?`<li>${We} keep every SIP going: ${fmt(F.sip)} a month.</li>`:`<li>${We} keep investing every month.</li>`}<li>${We} look at ${our} goals first, not the news.</li></ul>
+    <h2>4 · Before ${we} take money out of any investment</h2><ul><li>${We} have waited ${R.wait} days since ${we} first thought of it.</li>${two?'<li>Both of us agree.</li>':''}<li>Something real changed: a goal, its year, or the holding no longer fits its goal. Not a news story.</li><li>${We} filled in the exit worksheet: exit load, tax, cost difference, months to break even.</li></ul>`;
+  const ok=R.signed.length&&!R.stale;
+  return rpt4Sec(eb,'Our money rules',`${ok?`The rules ${we} agreed for ${our} family’s investments, as on Your plan › Our money rules.`:`The rules Roots suggests for ${our} family’s investments, as on Your plan › Our money rules. Not signed yet.`} Roots names kinds of investment, never a fund. Tax rules as of ${esc(typeof rlFY==='function'?rlFY():'this year')} · to check with a CA.`,body);
+}
+function rpt4Draw(eb){
+  let n=null, B=null, T=null, N=null; try{n=needs()}catch(e){}
+  const muted=t=>rpt4Sec(eb,'Taking money out','',`<p class="muted">${t}</p>`);
+  if(!state.members.length) return muted('Add your family in Roots. Taking money out works from who is in the family, when each salary stops and what you spend.');
+  if(!n) return muted('Add your monthly spending in Roots to plan how money comes out once work stops.');
+  try{B=drBuckets(); T=drTax(); N=drBand()}catch(e){console.error(e)}
+  if(!B||!(B.M0>0)) return muted('Add your investments in Roots. Then it shows how the money comes out once work stops: an income floor, three buckets and a spending band.');
+  const live=B.yrs===0, F=k=>B.src.filter(x=>x.bk===k).map(x=>`${esc(x.what)} ${fmt(x.amt)}`).join(', ')||'—', sc=B.scss.reduce((s,x)=>s+x.amt,0);
+  const kp=`<div class="kpis"><div><span>You plan to spend</span><b>${fmt(B.spend/12)}</b><span>a month</span></div><div><span>${live?'Your money, likely':'Money then, likely'}</span><b>${fmt(B.M0)}</b></div><div><span>Income floor</span><b>${B.floor>=1?fmt(B.floor):'None yet'}</b>${B.floor>=1?'<span>a month</span>':''}</div><div><span>Tax a year, roughly</span><b>${T?fmt(T.normal):'—'}</b></div></div>`;
+  const bk=`<h2>Three buckets</h2>${rpt4Tbl(['Bucket','For','#Amount','Filled from'],[
+      ['<b>1</b> Savings, FDs, liquid funds',`the next ${DR.b1Years} years; pays what the floor does not`,fmt(B.b1),F(1)],
+      ['<b>2</b> Steady money',`years ${DR.b1Years+1} to 10${sc>0?`; SCSS ${fmt(sc)}`:''}`,fmt(B.b2),F(2)],
+      ['<b>3</b> Index funds','10 years and more; left alone to grow',fmt(B.b3),F(3)]].concat(B.outside>=1?[['Outside the buckets','gold, kept as it is',fmt(B.outside),'—']]:[]),`<tr class="tot"><td colspan="2">In all</td><td class="n">${fmt(B.M0)}</td><td></td></tr>`)}
+    <p class="note">Spending comes out of bucket 1 only. In a good year bucket 3 refills it; in a bad year bucket 2 does, and is paid back later, so shares are not cashed at a low.${B.pen>0?` The NPS money that buys the pension (${fmt(B.penMoney)}) is not in these figures; its pension is part of the floor.`:''}</p>`;
+  let order=[]; try{order=drOrderItems(B).map(x=>x.replace(/<span class="tax-asof">([^<]*)<\/span>/g,'<span class="muted">($1)</span>'))}catch(e){console.error(e)}
+  const band=N?`<h2>Your spending band${live?'':' (a preview until work stops)'}</h2><dl class="kv"><dt>You plan to spend</dt><dd>${fmt(N.spendMo)} a month · ${drP(N.share)} of your money a year · <b>${N.word==='raise'?'room for a raise':N.word==='trim'?'trim':'keep'}</b></dd><dt>Raise line</dt><dd>${fmt(N.raiseMo)} a month (${drP(N.S.raise)} a year)</dd><dt>Trim line</dt><dd>${fmt(N.trimMo)} a month (${drP(N.S.trim)} a year): the most that lasts till age ${state.levers.life}</dd><dt>Must-pay spending</dt><dd>${fmt(N.must)} a month, never trimmed below this</dd>${N.lo!=null?`<dt>After a bad market</dt><dd>a band of about ${fmt(N.loRaise)} to ${fmt(N.loTrim)} a month (1 path in 10)</dd>`:''}</dl>`:'';
+  const tax=T?`<h2>Tax each year, roughly</h2><p>About <b>${fmt(T.normal)}</b> a year (${fmt(T.after)} in the year after a fall): index-fund gains ${fmt(T.gainTax)}, interest and pension ${T.slabTax>=1?fmt(T.slabTax):'no tax'}. As of ${esc(typeof rlFY==='function'?rlFY():'this year')} · to check with a CA.</p>`:'';
+  return rpt4Sec(eb,'Taking money out',`${live?'Work has stopped, so this is the plan from now.':`From ${B.retY}, when the last salary stops.`} All amounts in today’s prices. Checked once a year, at the 1 May review.`,kp+bk+(order.length?`<h2>Which account first</h2><ol>${order.map(x=>`<li>${x}</li>`).join('')}</ol>`:'')+band+tax);
+}
+/* "Which account first": the Taking money out page's list (drView) and the report's, one source. B = drBuckets(). */
+function drOrderItems(B){
+  const rows=(B&&B.S&&B.S.X&&B.S.X.A&&B.S.X.A.rows)||[], nps=rows.filter(r=>r.k==='nps'), pf=rows.filter(r=>r.k==='pf');
+  return [B.v.cash>=1&&`Savings and FDs → bucket 1.`,
+    pf.length&&`PF${pf.length>1?', both':''} (${fmt(B.v.pf)}, tax-free after 5 years’ work) → the rest of bucket 1, then bucket 2. PF stops paying interest some time after the last money goes in, so it is not left there. <span class="tax-asof">Rule to check</span>`,
+    ...nps.map(r=>{const w=drWho(r.who).toLowerCase()==='you'?'yours':esc(r.who)+'’s';
+      return r.past?`NPS, ${w}: already past 60, so what is left → bucket 2, taken out as the scheme allows.`
+        :r.ann>0?`NPS, ${w}: the lump sum (${100-r.ann}%) → bucket 2; the other ${r.ann}% is paid as a pension for life (an annuity), which counts in the floor. The lump sum is tax-free up to 60% of the NPS money; the pension is taxed as income each year. <span class="tax-asof">As of FY 2026-27 · to check with a CA</span>`
+        :`NPS, ${w}: small enough to take all of it as a lump sum at 60 → bucket 2. <span class="tax-asof">To check with a CA</span>`}),
+    B.scss.length&&'SCSS for each of you who is 60 or more, from bucket 2 → the income floor.',
+    'Index funds and other funds stay in bucket 3 and are drawn once a year, by rule 2.',
+    B.v.post>=1?'PPF and post office schemes: draw them last; PPF keeps growing tax-free.':'PPF-style accounts: none today. If you open one, draw it last: it keeps growing tax-free.'].filter(Boolean)}
+/* the four parts, numbered from n (owner function for the report's new pages) */
+function rpt4Sections(n){n=n||7; const out=[]; const parts=[['Your plan',rpt4Plan],['Tax',rpt4Tax],['Our money rules',rpt4Rules],['Taking money out',rpt4Draw]];
+  for(const [t,f] of parts){try{out.push(f(`${n+out.length} · ${t}`))}catch(e){console.error(e); out.push(rpt4Sec(`${n+out.length} · ${t}`,t,'','<p class="muted">Roots could not work this part out.</p>'))}}
+  return out}
+{const r0=reportHTML; reportHTML=function(){let h=r0.apply(this,arguments); try{
+  const S=rpt4Sections(7), at=h.indexOf('<section class="sec"><p class="eyebrow">7 · Family file</p>');
+  if(at<0) return h;
+  h=h.slice(0,at)+S.join('')+h.slice(at).split('<p class="eyebrow">7 · Family file</p>').join('<p class="eyebrow">11 · Family file</p>');
+  h=h.replace('<span>Summary · What you own · Loans · Insurance · Check-up · Plan · Family file</span>','<span>Summary · What you own · Loans · Insurance · Check-up · Plan · Tax · Money rules · Taking money out · Family file</span>')
+     .replace('<span>Private · made on this Mac</span>','<span>Private · made on this Mac · this PDF is not locked</span>');
+  }catch(e){console.error(e)} return h}}
+/* p4-learn js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */

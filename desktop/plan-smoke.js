@@ -802,7 +802,7 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
       return JSON.stringify({ok,why:'You '+fmt(y.gap)+' short, lasts '+y.lasts+'; Spouse '+fmt(s.gap)+', lasts '+s.lasts})`);
     await check('p3-life: cannotWork(): empty family gives no earners and the old accident card; one earner has nothing still coming in', `state=defaults(); state.sample=false; const e=cannotWork(); tab='data'; sub.data='cover'; POL.tab='other'; render(); const pg=document.querySelector('#main').innerText;
       state=sample(); state.members[1].income=0; const one=cannotWork();
-      const ok=(!e||!e.length)&&/ACCIDENT COVER|Accident cover/.test(pg)&&!/If an earner cannot work/.test(pg)&&one.length===1&&one[0].still<3000&&one[0].gap>65750;
+      const ok=(!e||!e.length)&&/ACCIDENT COVER|Accident cover/.test(pg)&&!document.querySelector('#main .lf-cw')&&one.length===1&&one[0].still<3000&&one[0].gap>65750;
       return JSON.stringify({ok,why:'empty '+JSON.stringify(e)+'; one earner: still '+fmt(one[0].still)+', short '+fmt(one[0].gap)})`);
     await check('p3-life: polCheck(): made-up endowment: keep 0.56%, paid-up 2.75%, since −1%; by 2038 FD ₹12.5 L / ₹11.7 L, index funds ₹18.7 L / ₹14.8 L', `${S}${END}
       const P=polCheck(endow);
@@ -1779,6 +1779,59 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:ok?'':(d+' || '+st+' || '+g).slice(0,600)})`);
   }
   /* ---- p4-ask end ---- */
+  /* p4-learn */
+  /* ---- p4-learn (Wave 4): Roots' own Learn notes (www/knowledge/roots-notes.js), the "Learn ·" links on each new page,
+     and the Family Report's Your plan, Tax, Our money rules and Taking money out. Made-up families: desktop/fixtures/mix-madeup.js ---- */
+  { const FX = require('./fixtures/mix-madeup.js');
+    const BAD = `const junk=t=>/NaN|undefined|Infinity|\\[object|\\{\\{/.test(t), words=t=>/\\b(buy|buying|sell|selling|sold|best|recommended)\\b/i.test(t);`;
+    await check('p4-learn: 18 Roots’ notes load, each opens a real page, its tax figures come from Settings › India rules, and no note names a buy, a sell or a best', `${S} ${BAD}
+      const T=rnTopics(), subs=Object.values(SH_SUBS).flat(), bad=T.filter(t=>!Array.isArray(t.at)||!rnAtName(t)||(SH_SUBS[shItemOf(t.at[0],t.at[1])]&&!subs.some(x=>x[0]===t.at[0]&&x[1]===t.at[1])));
+      const txt=T.map(t=>{const y=rnFillT(t); return [y.title,y.summary,...(y.rules||[]),y.ok||'',y.india||''].join(' ')}).join(' ');
+      const reg=rnFillT(T.find(t=>t.id==='rn-gains')), lim=fmt(rule('ltcg.limit'));
+      const ok=T.length===18&&new Set(T.map(t=>t.id)).size===18&&!bad.length&&!junk(txt)&&!words(txt)&&(reg.summary+(reg.rules||[]).join(' ')+(reg.india||'')).includes(lim)&&/to check with a CA/.test(txt)&&rnBook().own===true;
+      return JSON.stringify({ok,why:T.length+' notes; bad routes '+bad.map(t=>t.id).join(',')+'; gains note shows '+lim})`);
+    await check('p4-learn: the money box and the library keep to the books: 4 read in full, 77 in the library, no Roots’ note in either; Ask Roots still finds the notes', `${S}
+      const full=lnFull(), lib=lnLib(), tp=lnTopics(), k=kbFind('old or new tax regime'), tx=kbText(kbTopics().find(t=>t.id==='rn-gains'));
+      const ok=full.length===4&&lib.length===77&&!full.some(b=>b.own)&&!lib.some(b=>b.own)&&!tp.some(t=>t.book.own)&&k.some(t=>t.id==='rn-regime')&&!/\\{\\{/.test(tx)&&tx.includes(fmt(rule('ltcg.limit')));
+      return JSON.stringify({ok,why:full.length+' in full, '+lib.length+' in the library; Ask finds '+(k[0]&&k[0].id)})`);
+    await check('p4-learn: Learn › Roots’ notes lists all 18 in groups with “How Roots works it out” and “See it in Roots”; a page’s Learn link opens its note', `${S} ${BAD}
+      tab='learn'; lnS.mode='own'; lnQ.q=''; render(); const m=document.getElementById('main'), t=m.textContent, n=m.querySelectorAll('#lnList details.ln-tp').length, see=m.querySelectorAll('[data-rnat]').length, seg=m.querySelector('.seg').innerText.replace(/\\s+/g,' ');
+      lnS.mode='box'; tab='needs'; sub.needs='draw'; render(); const c=document.querySelector('#main [data-p4ln="rn-buckets"]'); c&&c.click(); await new Promise(r=>setTimeout(r,60));
+      const open=tab==='learn'&&lnS.mode==='own'&&[...document.querySelectorAll('#lnList details.ln-tp')].some(d=>d.open&&d.dataset.id==='rn-buckets');
+      const ok=n===18&&see===18&&/How Roots works it out/.test(t)&&/Roots’ notes · 18/.test(seg)&&/Library · 77 books/.test(seg)&&!!c&&open&&!junk(t)&&!words(t);
+      lnS.mode='box'; return JSON.stringify({ok,why:n+' notes, '+see+' “See it” buttons; chip '+!!c+', opens '+open})`);
+    await check('p4-learn: every new page carries its “Learn ·” link on the sample, the made-up big family and a made-up single earner; a family with no earner (retired, empty) gets the cannot-work link on Insurance’s first card; the credit-score link shows on the closed fold’s title line', `${BAD}
+      const out=[]; for(const f of [()=>{state=sample()},()=>{${FX.big}},()=>{${FX.single}},()=>{${FX.retired}},()=>{${FX.empty}}]){f(); const miss=[]; let t='';
+        for(const [tb,sb,id] of rnHelpMap()){tab=tb; sub[tb]=sb; POL.tab=id==='rn-cannotwork'?'other':'health'; render(); const c=document.querySelector('#main [data-p4ln="'+id+'"]'); if(!c) miss.push(id); else t+=c.innerText+' '}
+        out.push({miss,j:junk(t)})}
+      state=sample(); tab='data'; sub.data='loans'; render(); const cr=document.querySelector('#main [data-p4ln="rn-credit"]'), crOk=!!cr&&!!cr.closest('summary')&&cr.getBoundingClientRect().height>0;
+      POL.tab='health'; tab='dash'; render(); const ok=out.every(o=>!o.miss.length&&!o.j)&&crOk;
+      return JSON.stringify({ok,why:out.map((o,i)=>['sample','big','single','retired','empty'][i]+' '+(18-o.miss.length)+'/18'+(o.miss.length?' (no '+o.miss.join(',')+')':'')).join(', ')+'; credit link on the fold title '+crOk})`);
+    await check('p4-learn: the report’s tax step says what the Gains page says (Regular to Direct, “at most about”, a reason for no step), its account order is the Draw page’s list, its rules lead follows signing, and no earner means no life cover asked', `${BAD}
+      ${FX.single}; const S=txStep(), reg=S.people.find(r=>r.items.some(i=>i.regular)), h1=reportHTML().replace(/<[^>]+>/g,' ');
+      const regOk=!reg||(/Regular-plan units to the Direct plan/.test(h1)&&h1.includes('at most '+txAmt(reg.save,reg.approx)));
+      tab='needs'; sub.needs='draw'; render(); const pg=[...document.querySelectorAll('#main .dr-ol')].find(o=>/drawn once a year, by rule 2/.test(o.textContent)), items=drOrderItems(drBuckets()), ordOk=!!pg&&pg.querySelectorAll('li').length===items.length;
+      const rl=/The rules Roots suggests/.test(h1)===!/Signed/.test((h1.match(/9 · Our money rules[\\s\\S]{0,400}/)||[''])[0]);
+      ${FX.retired}; const h2=reportHTML().replace(/<[^>]+>/g,' '), why=/None( yet)?: [a-z]/.test(h2)||/Book|Take out|Move /.test(h2), p7=(h2.match(/7 · Your plan[\\s\\S]*?8 · Tax/)||[''])[0], life=!/Add the take-home pay of each earner/.test(p7)&&/Life cover Not needed/.test(p7.replace(/\\s+/g,' '));
+      const dashes=(h2.match(/8 · Tax[\\s\\S]*?9 · Our money rules/)||[''])[0].match(/ — /g);
+      state=sample(); tab='dash'; render(); const ok=regOk&&ordOk&&rl&&why&&life&&!dashes&&!junk(h1+h2);
+      return JSON.stringify({ok,why:'regular '+!!reg+' '+regOk+', order '+items.length+' '+ordOk+', rules lead '+rl+', reasons '+why+', life '+life+', dashes '+(dashes?dashes.length:0)})`);
+    await check('p4-learn: a search puts a Roots note whose title matches first, Learn › Roots’ notes has its own subtitle, and Ask Roots can GO: to each note', `${S}
+      tab='learn'; lnS.mode='box'; lnQ.q='spending band'; render(); const first=document.querySelector('#lnList details.ln-tp'), rk=first&&first.dataset.id==='rn-band';
+      lnQ.q=''; lnS.mode='own'; render(); const sub=(document.querySelector('#main .pg-q')||{}).textContent||'';
+      const keys=rnTopics().map(t=>rnGoKey(t.id)), go=keys.every(k=>ASK_GO[k]&&/^Learn · /.test(ASK_GO_NAME[k]))&&new Set(keys).size===18;
+      tab='dash'; render(); askGoTo('notecredit'); const op=tab==='learn'&&[...document.querySelectorAll('#lnList details.ln-tp')].some(d=>d.open&&d.dataset.id==='rn-credit');
+      lnS.mode='box'; tab='dash'; render(); const ok=rk&&/How Roots works out your figures/.test(sub)&&go&&op;
+      return JSON.stringify({ok,why:'first '+(first&&first.dataset.id)+', subtitle “'+sub+'”, '+keys.length+' GO keys, opens '+op})`);
+    await check('p4-learn: the Family Report has 7 · Your plan, 8 · Tax, 9 · Our money rules, 10 · Taking money out and 11 · Family file, says the PDF is not locked, and is clean for five families', `${BAD}
+      const out=[]; for(const f of [()=>{state=sample()},()=>{${FX.single}},()=>{${FX.retired}},()=>{${FX.big}},()=>{${FX.empty}}]){f(); const h=reportHTML();
+        const a=h.indexOf('7 · Your plan'), b=h.indexOf('11 · Family file'), mid=h.slice(a,b).replace(/<[^>]+>/g,' ');
+        const eb=['7 · Your plan','8 · Tax','9 · Our money rules','10 · Taking money out'].every(x=>h.includes('<p class="eyebrow">'+x+'</p>'));
+        out.push({ok:eb&&a>0&&b>a&&!/7 · Family file/.test(h)&&/this PDF is not locked/.test(h)&&!/could not work this part out/.test(h)&&!junk(mid)&&!words(mid)&&/to check with a CA/.test(mid),n:mid.length})}
+      const s=(()=>{state=sample(); return reportHTML()})(), tax=s.includes(fmt(rule('ltcg.limit')))&&/Old or new regime, for each earner/.test(s)&&/Three buckets/.test(s)&&/Which account first/.test(s);
+      return JSON.stringify({ok:out.every(o=>o.ok)&&tax,why:out.map((o,i)=>['sample','single','retired','big','empty'][i]+(o.ok?' ok ':' BAD ')+o.n).join(', ')})`);
+  }
+  /* ---- p4-learn end ---- */
 
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
