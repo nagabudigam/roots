@@ -1853,6 +1853,18 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const put=left>=1?pt.includes(fmt(p.inv.put)+' put in over '+p.base.n+' months: '+fmt(p.X)+' a month, plus '+fmt(left)):pt.includes(fmt(p.inv.put)+' put in over');
       const ok=tip&&sal&&em&&bo&&put&&!junk(ln+rt+pt)&&!words(ln+rt+pt);
       return JSON.stringify({ok,why:'tip '+tip+', retired salary day gone '+sal+', emi '+em+', box '+bo+', put in '+fmt(p.inv.put)+' (last month '+fmt(left)+') '+put})`);
+    await check('p4-e2e2-owe (second fixes): keep or close says "after tax" only when the FD is taxed (retired: no tax; empty: no income typed, shown before tax and asked for); no internal "rules table" line; credit habits: no pension for a family with no pay typed; Life chart with no end year; no "rule to agree" in Retirement › Medical', `${BAD} ${EN} ${LD}
+      LD('retired'); addE(); const r=pan(); ${FX.empty}; addE(); const e=pan(); state=sample(); addE(); const s=pan(), sk=owe2FdKind(polCheck(state.policies.find(p=>p.id==='oe2E')));
+      const rOk=!/after your tax|FD after tax/.test(r)&&/no tax at this income/.test(r)&&/no tax on it at/.test(r);
+      const eOk=!/after your tax|FD after tax|no tax on it|under the taxable limit/.test(e)&&/before any tax/.test(e)&&/no income is typed for you/.test(e);
+      const sOk=sk!=='tax'||/after your tax/.test(s), rules=!/rules table/.test(r+e+s)&&/ask a CA/.test(r);
+      ${FX.empty}; tab='data'; sub.data='loans'; render(); const el=document.getElementById('main').textContent, pd=!/pension/.test(el)&&owe2PayDay()==='the day your pay or income comes in';
+      LD('retired'); const rp=owe2PayDay()==='the day your pension or income comes in';
+      LD('big'); const ne=protection().life.filter(z=>z.earning&&insLife(z).pols.length&&!insLife(z).lastEnd); let ch=ne.length>0;
+      for(const z of ne){const d=document.createElement('div'); d.innerHTML=insLifeCard(z); if(/stays the same till the plan ends/.test(d.textContent)||!/add the year it ends/.test(d.textContent)) ch=false}
+      LD('sample'); tab='needs'; sub.needs='retire'; openAcc.add(foldId('dr-med',{})); render(); const mt=document.getElementById('main').textContent, med=!/rule to agree/.test(mt)&&/Roots’ own estimate, not a rule/.test(mt);
+      const ok=rOk&&eOk&&sOk&&rules&&pd&&rp&&ch&&med&&!junk(r+e+s+el)&&!words(r+e+s);
+      return JSON.stringify({ok,why:'retired '+rOk+', empty '+eOk+' (“'+e.slice(e.indexOf('An FD earns'),e.indexOf('An FD earns')+60)+'”), sample '+sk+' '+sOk+', rules '+rules+', pay day '+pd+'/'+rp+', chart '+ch+' ('+ne.length+' with no end), medical '+med})`);
   }
   /* ---- p4-e2e2-owe end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
