@@ -7280,6 +7280,18 @@ body[data-sec=home] .hm-top.hm-top-h.e2h-tall>.hm-hero{align-self:start}
 .ho-mo .e3f-acc{display:block;font-weight:400;color:var(--text3,#6e6e73);font-size:.85em;margin-top:2px}
 @media (max-width:520px){.ho-cp .bk-btns{flex-wrap:wrap}.ho-cp .bk-btns .btn{flex:1 1 0;justify-content:center;margin-left:0}.ho-cp .bk-btns .btn.primary{order:-1;flex:1 1 100%}}
 /* p4-e2e3-family css end */
+/* p4-e2e3-forms css */
+/* guided setup's money box: a key under the pills says which colour counts as filled */
+.p4e3-lg{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}.p4e3-lg span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.p4e3-lg i{display:inline-block;width:12px;height:6px;border-radius:3px;background:var(--good)}.p4e3-lg i.low{background:var(--warn)}.p4e3-lg i.none{background:var(--crit)}.p4e3-lg i.na{background:color-mix(in srgb,var(--text) 12%,transparent)}
+.p4e3-lg+.p4e3-pp{display:block;margin-top:3px}
+/* the sign-in step: the step label is said once, by the step itself, at every width (the other steps' rails show none either) */
+.ob-wz:has(.ob-inner:is([data-step=lock],[data-step=backup])) .ob-rail .ob-pt{display:none}
+/* the edit form's "Kept for which goal?" box sits where the new-holding form asks it, after Growth */
+.fgrid>.pt-kept{grid-column:1/-1;margin:2px 0 0}
+/* the Home chart: a note when net worth goes below ₹0 */
+.p4e3-neg{margin:6px 0 0;font-size:13px;color:var(--text2)}.p4e3-neg b{color:var(--crit)}
+/* p4-e2e3-forms css end */
 </style>
 </head>
 <body>
@@ -10681,13 +10693,13 @@ function nwDraw(){
     :k==='loan'?`<b>Loans</b>: ${fmt(ser[0])} today${ser[M]>0.5?`, ${fmt(ser[M])} left in ${yr}`:paidYr?`, <b>all paid off by ${paidYr}</b>`:''}.`
     :`<b>${NW_NAME[k]}</b>: ${fmt(ser[0])} today, about <b>${fmt(ser[M])}</b> in ${yr}. ${k==='realestate'?'Prices':'It'} ${k==='realestate'?'are':'is'} expected to grow about ${ra(k)}% a year${D.add[k]>0?`, and ${me?'you add':'adds'} ${fmt(D.add[k])} a month`:''}.${k!=='realestate'&&sim.tookG+sim.tookL>0?' Money for goals and living costs comes out along the way.':''}`;
   card.querySelector('.nw-seg').innerHTML=hs.map(h=>`<button data-nwh="${h}" class="${h===nwHor?'on':''}" aria-pressed="${h===nwHor}">${h} years</button>`).join('');
-  const chip=(id,l,c,a,z,neg)=>`<button class="nw-chip${id===k?' on':''}" data-nwk="${id}" aria-pressed="${id===k}" title="Show ${l} on the chart"><span><em><i style="background:${c}"></i>${l}</em><b${neg?' style="color:var(--crit)"':''}>${neg?'−':''}${fmt(a)}</b><small>→ ${z>0.5?(neg?'−':'')+fmt(z):neg&&paidYrOf(sim.debt)?'paid off '+paidYrOf(sim.debt):'₹0'}</small></span></button>`;
+  const chip=(id,l,c,a,z,neg)=>`<button class="nw-chip${id===k?' on':''}" data-nwk="${id}" aria-pressed="${id===k}" title="Show ${l} on the chart"><span><em><i style="background:${c}"></i>${l}</em><b${neg?' style="color:var(--crit)"':''}>${neg?'−':''}${fmt(a)}</b><small>→ ${Math.abs(z)>0.5?(neg?'−':'')+fmt(z):neg&&paidYrOf(sim.debt)?'paid off '+paidYrOf(sim.debt):'₹0'}</small></span></button>`;
   card.querySelector('.nw-chips').innerHTML=chip('net','Net worth','var(--text)',sim.nom[0],sim.nom[M])+ks.map(x=>chip(x,x==='debt'?'PF, FDs':BUCKETS[x].label,cssv(BUCKETS[x].c),K[x][0],K[x][M])).join('')+(hasL?chip('loan','Loans','var(--crit)',sim.debt[0],sim.debt[M],1):'');
   /* the chart */
   const W=Math.max(300,Math.round(box.clientWidth||600)), narrow=W<520, H=(narrow?240:290)+(narrow?0:+e2hChX||0)/* p4-e2e2-home: grows beside a taller side column */, fut=[]; for(let m=0;m<=M;m++) fut.push({m,v:ser[m]});
-  const m0=Math.min(-1,...past.map(x=>x.m)), all=[...past,...fut].map(x=>x.v), mx=Math.max(1,...all), st=niceStep(mx*1.1,narrow?3:4), top=Math.ceil(mx*1.1/st)*st;
-  const ticks=[]; for(let v=0;v<=top+st/2;v+=st) ticks.push(v);
-  const L=Math.max(...ticks.map(v=>(v?fmt(v):'₹0').length))*7.2+16, R=W-(narrow?10:20), T=22, B=H-30, X=m=>L+(R-L)*(m-m0)/(M-m0), Y=v=>B-(B-T)*v/top;
+  const m0=Math.min(-1,...past.map(x=>x.m)), all=[...past,...fut].map(x=>x.v), mx=Math.max(1,...all), mn=Math.min(0,...all)/* p4-e2e3-forms: below ₹0 is drawn */, st=niceStep((mx-mn)*1.1,narrow?3:4), top=Math.ceil(mx*1.1/st)*st, bot=mn<0?-Math.ceil(-mn*1.1/st)*st:0;
+  const ticks=[]; for(let v=bot;v<=top+st/2;v+=st) ticks.push(v);
+  const L=Math.max(...ticks.map(v=>(v?fmt(v):'₹0').length))*7.2+16, R=W-(narrow?10:20), T=22, B=H-30, X=m=>L+(R-L)*(m-m0)/(M-m0), Y=v=>B-(B-T)*(v-bot)/(top-bot);
   const halo='paint-order="stroke" stroke="var(--surface)" stroke-width="5" stroke-linejoin="round"';
   let g=ticks.map(v=>`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'var(--grid)':'var(--axis)'}"/><text x="${L-10}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--text2)">${v?fmt(v):'₹0'}</text>`).join('');
   const step=nwHor>10?5:nwHor>5?2:1; for(let y=step;y<=nwHor;y+=step){if(y!==nwHor&&X(y*12)+14>X(M)-34) continue;/* p4-e2e2-home: half a label + the end label's width */ /* p3-ui-shell: no year label right against the end label */ g+=`<text x="${X(y*12)}" y="${H-8}" text-anchor="${y===nwHor?'end':'middle'}" font-size="12" fill="var(--text2)">${YEAR+y}</text>`}
@@ -10696,7 +10708,7 @@ function nwDraw(){
   let ml='', msl=[], mlc=[]; if(k==='net'){for(const c of [1,2,3,4,5,7,10,15,20,25,50,75,100].map(x=>x*CR)){if(c<=ser[0]) continue; const mi=ser.findIndex(v=>v>=c); if(mi<0||mi>M) continue; msl.push({c,mi});
     ml+=`<circle cx="${X(mi)}" cy="${Y(c)}" r="3.5" fill="var(--surface)" stroke="${col}" stroke-width="1.5"/>`; mlc.push({x:X(mi),y:Y(c),s:`<circle cx="${X(mi)}" cy="${Y(c)}" r="3.5" fill="var(--surface)" stroke="${col}" stroke-width="1.5"/>`})}}
   const path=a=>a.map((q,i)=>(i?'L':'M')+X(q.m).toFixed(1)+' '+Y(q.v).toFixed(1)).join('');
-  g+=`<path d="${path(fut)}L${X(M)} ${B}L${X(0)} ${B}Z" fill="${col}" opacity=".08"/>`;
+  g+=`<path d="${path(fut)}L${X(M)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="${col}" opacity=".08"/>`;
   if(past.length) g+=`<path d="${path([...past,fut[0]])}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
   g+=`<path d="${path(fut)}" fill="none" stroke="${col}" stroke-width="2.5" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/>`; /* p3-ui-shell: crore points go in after the dips are known */
   g+=`<line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${B}" stroke="var(--axis)"/>`;
@@ -10708,7 +10720,7 @@ function nwDraw(){
     g+=`<g class="nw-dip"><circle cx="${cx}" cy="${cy}" r="8" fill="var(--tl-amber,#c77700)" stroke="var(--surface)" stroke-width="1.5"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${d.i}</text><title>${d.es.map(e=>e.t==='ret'?'The last salary stops: living costs now come from your investments':scope?esc(e.n)+': paid from the family’s money':esc(e.n)+': '+fmt(e.v)+' taken out').join('; ')}</title></g>`}
   const up=k==='loan'||Y(fut[0].v)>B-30?-14:24;
   g+=`<circle cx="${X(0)}" cy="${Y(fut[0].v)}" r="6" fill="${col}" stroke="var(--surface)" stroke-width="3"/>${Y(fut[0].v)>B-30&&k!=='loan'?`<text x="${X(0)}" y="${H-8}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Today</text>`:`<text x="${X(0)+12}" y="${Y(fut[0].v)+(Y(fut[0].v)>B-30?-14:up)}" font-size="13" font-weight="650" fill="var(--text)" ${halo}>Today ${fmt(fut[0].v)}</text>`}`; /* v9 N2: near the bottom, "Today" goes on the year row so the rising line never crosses it */
-  const e=fut[M]; g+=`<circle cx="${X(M)}" cy="${Y(e.v)}" r="5" fill="${col}" stroke="var(--surface)" stroke-width="2"/><text x="${X(M)-10}" y="${Y(e.v)+(e.v<fut[0].v&&Y(e.v)+24<B-8?24:-12)}" text-anchor="end" font-size="13" font-weight="650" fill="var(--text)" ${halo}>${e.v>0.5?fmt(e.v):'₹0'} in ${yr}</text>`;
+  const e=fut[M]; g+=`<circle cx="${X(M)}" cy="${Y(e.v)}" r="5" fill="${col}" stroke="var(--surface)" stroke-width="2"/><text x="${X(M)-10}" y="${Y(e.v)+(e.v<fut[0].v&&Y(e.v)+24<B-8?24:-12)}" text-anchor="end" font-size="13" font-weight="650" fill="var(--text)" ${halo}>${Math.abs(e.v)>0.5?fmt(e.v):'₹0'} in ${yr}</text>`;
   g+=`<line class="nw-x" x1="0" x2="0" y1="${T}" y2="${B}" stroke="var(--text2)" style="display:none"/><circle class="nw-xd" r="4.5" fill="${col}" stroke="var(--surface)" stroke-width="2" style="display:none"/>`;
   const label=k==='net'?'Net worth':k==='loan'?'Loans':NW_NAME[k];
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}: ${fmt(fut[0].v)} today, about ${fmt(e.v)} in ${yr}">${g}</svg><div class="nw-tip"></div>`;
@@ -10721,7 +10733,7 @@ function nwDraw(){
     let q=m>=0?fut[Math.min(M,m)]:past.reduce((a,b)=>Math.abs(b.m-m)<Math.abs(a.m-m)?b:a,past[0]||fut[0]); if(!q) return;
     const px=X(q.m), dt=new Date(NOW.getFullYear(),NOW.getMonth()+q.m,1);
     xl.setAttribute('x1',px); xl.setAttribute('x2',px); xl.style.display=''; xd.setAttribute('cx',px); xd.setAttribute('cy',Y(q.v)); xd.style.display='';
-    tip.innerHTML=`${dt.toLocaleString('en-IN',{month:'short'}).replace('Sept','Sep')} ${dt.getFullYear()} · <b>${q.v>0.5?fmt(q.v):'₹0'}</b>`; tip.style.display='block'; tip.style.left=Math.min(Math.max(px/W*100,8),92)+'%'};
+    tip.innerHTML=`${dt.toLocaleString('en-IN',{month:'short'}).replace('Sept','Sep')} ${dt.getFullYear()} · <b>${Math.abs(q.v)>0.5?fmt(q.v):'₹0'}</b>`; tip.style.display='block'; tip.style.left=Math.min(Math.max(px/W*100,8),92)+'%'};
   svg.onmouseleave=()=>{xl.style.display='none'; xd.style.display='none'; tip.style.display='none'};
 }
 function paidYrOf(a){const i=a.findIndex((v,j)=>j>0&&v<=0.5&&a[j-1]>0.5); return i>0?YEAR+Math.ceil(i/12):0}
@@ -27697,6 +27709,73 @@ function e3fWillsWord(){try{if(hoKids().length) return ''; return p4e2fOne()?'A 
 {const c0=rnChip; rnChip=function(t){try{if(t&&t.id==='rn-pack'&&state&&p4e2fOne()) return c0.call(this,{...t,title:'If you are not there'})}catch(e){} return c0.apply(this,arguments)}}
 {const f0=fuFile; fuFile=function(){const v=f0.apply(this,arguments); try{const w=e3fWillsWord(), p=w&&document.querySelector('#main p#ffWills>span'); if(p&&p.firstChild&&p.firstChild.nodeType===3) p.firstChild.nodeValue=p.firstChild.nodeValue.replace('Wills, guardians and nominees have',w)}catch(e){console.error(e)} return v}}
 /* p4-e2e3-family js end */
+/* p4-e2e3-forms js start */
+/* End-to-end round 4 (20 Dec 2026): forms, guided setup and sign-in setup. Wrappers only; nothing runs at load but the wrapping.
+   1 guided setup's money box: "N of 11 filled" (the count every other screen says) with a colour key, so amber and red pills are
+     not read as filled, and a count that drops after a step (a loan with no EMI, a new cover need) is explained by the key.
+   2 Home's net worth chart: below ₹0 is drawn, not cut off at ₹0 (simulate() keeps its floor for every other figure; only the
+     chart's copy of the path is filled in from the parts it already has, kinds − loans), with a line saying when and how far.
+   3 sign-in setup: the message sits under the box it is about, the typed name and passphrase stay (a mismatch clears only the
+     second box), Back keeps its place on the left, and at narrow widths the step label is shown once.
+   4 holding form: one date line (the "This figure: typed …" line under Worth today), "Kept for which goal?" after Growth.
+   5 guided setup's owner boxes: first names (agFirst), the full name as the box's tooltip. */
+function p4e3Raw(sim){ /* the chart's net worth path without the ₹0 floor: what is owned (every kind) less what is owed */
+  if(!sim||!sim.kinds||!Array.isArray(sim.nom)||!Array.isArray(sim.debt)) return null; const ks=Object.keys(sim.kinds);
+  return sim.nom.map((v,m)=>{if(v>0.5) return v; let a=0; for(const k of ks) a+=sim.kinds[k][m]||0; return Math.min(0,a-(sim.debt[m]||0))})}
+function p4e3Yr(m){return YEAR+Math.floor((m-1)/12)+(m%12===0?1:0)}
+{const o=nwCard; nwCard=function(){const h=o.apply(this,arguments); try{if(nwData&&nwData.sim){const r=p4e3Raw(nwData.sim); if(r&&r.some(v=>v<-0.5)) nwData.sim=Object.assign({},nwData.sim,{nom:r})}}catch(e){console.error(e)} return h}}
+{const o=nwDraw; nwDraw=function(){const r=o.apply(this,arguments); try{const box=document.getElementById('nwChart'), card=box&&box.closest('.nw'); if(!card) return r;
+  card.querySelectorAll('.p4e3-neg').forEach(e=>e.remove()); const D=nwData; if(!D||nwSel!=='net') return r;
+  const M=nwHor*12, s=D.sim.nom.slice(0,M+1), neg=s.map((v,m)=>v<-0.5?m:-1).filter(m=>m>0); if(!neg.length) return r;
+  const lo=Math.min(...neg.map(m=>s[m])), y1=p4e3Yr(neg[0]), y2=p4e3Yr(neg[neg.length-1]);
+  box.insertAdjacentHTML('afterend',`<p class="p4e3-neg">The line goes below ₹0 ${y1===y2?'in '+y1:`from ${y1} to ${y2}`}: after the money taken out for goals, what is owed would be up to <b>${fmt(-lo)}</b> more than what is owned${D.sim.debt.some(v=>v>0.5)?'. Paying loans down, or moving a goal, lifts it':'. Moving a goal, or putting more aside, lifts it'}.</p>`)}catch(e){console.error(e)} return r}}
+{const o=vOb; vOb=function(){let s=o.apply(this,arguments); try{if(typeof s!=='string') return s;
+  s=s.replace(/(<div class="ob-mt"><span>Your money box<\/span><b)>(\d+) of (\d+)(?: checks)?(<\/b>)/,'$1 title="Green is filled. Amber is too low, red is missing. Grey is not counted yet: it needs a detail (such as a loan’s EMI) or its step comes later.">$2 of $3 filled$4')
+   .replace(/(\d+) of (\d+) checks are in place/g,'$1 of $2 filled').replace(/All (\d+) checks are in place/g,'All $1 filled').replace('Fix the first check that isn’t in place before moving on.','Fix the first one that isn’t filled before moving on.') /* second fixes: the page says "filled" as the rail and Home do */
+   .replace(/<div class="ob-ms">([\s\S]*?)<\/div>/,(m,t)=>`<div class="ob-ms"><span class="p4e3-lg"><span><i></i>filled</span><span><i class="low"></i>too low</span><span><i class="none"></i>missing</span><span><i class="na"></i>not counted yet</span></span>${/^From papers/.test(t)?`<span class="p4e3-pp">${t}</span>`:''}</div>`)}catch(e){console.error(e)} return s}}
+{const o=vSetup; vSetup=function(){let h=o.apply(this,arguments); try{const s=setupV; if(!s||s.step!==1||!s.err||typeof h!=='string') return h;
+  const re=/<p id="suMsg" class="bk-msg tl-red" role="alert">[\s\S]*?<\/p>/, m=h.match(re); if(!m) return h; let msg=m[0], mis=/do not match/.test(s.err);
+  if(mis) msg=msg.replace('The two do not match. Type them again.','The two do not match. Type the passphrase again in the second box.');
+  h=h.replace(re,''); const at=mis?h.indexOf('<label class="bk-show">'):h.indexOf('<label class="su-f">Type it again');
+  return at<0?h.replace(/(<div class="su-act">)/,msg+'$1'):h.slice(0,at)+msg+h.slice(at)}catch(e){console.error(e)} return h}}
+{const o=suAct; suAct=async function(a){const v=id=>{const e=document.getElementById(id); return e?e.value:null}, was=setupV&&setupV.step===1&&a==='suNext'?{n:v('suName'),p1:v('suP1'),p2:v('suP2')}:null, w2=setupV&&setupV.step===2&&a==='suNext'?{w1:v('suW1'),w2:v('suW2')}:null;
+  const r=await o.apply(this,arguments);
+  try{if(was&&setupV&&setupV.step===1&&setupV.err){const mis=/do not match/.test(setupV.err), put=(id,x)=>{const e=document.getElementById(id); if(e&&x!=null){e.value=x; e.dispatchEvent(new Event('input',{bubbles:true}))}};
+    put('suName',was.n); put('suP1',was.p1); put('suP2',mis?'':was.p2);
+    const f=document.getElementById(mis||!was.p1?(mis?'suP2':'suP1'):'suP1'); if(f) f.focus({preventScroll:true});
+    const m=document.getElementById('suMsg'); if(m) requestAnimationFrame(()=>m.scrollIntoView({block:'nearest'}))}
+    if(w2&&setupV&&setupV.step===2&&setupV.err){for(const id of ['suW1','suW2']){const e=document.getElementById(id); if(e&&w2[id==='suW1'?'w1':'w2']!=null) e.value=w2[id==='suW1'?'w1':'w2']}} /* the recovery words typed stay too */
+  }catch(e){console.error(e)} return r}}
+{const o=sheetHTML; sheetHTML=function(){let h=o.apply(this,arguments); try{if(typeof h!=='string'||!editing||editing.list!=='holdings') return h;
+  /* one date: the line under Worth today already says when the figure was typed */
+  if(/This figure: /.test(h)) h=h.replace(/<p class="hint" style="margin:6px 0 0">This value was last updated on [^<]*?\.\s*([\s\S]*?)<\/p>/,(m,rest)=>rest.trim()?`<p class="hint" style="margin:6px 0 0">${rest.trim()}</p>`:'');
+  /* "Kept for which goal?" after Growth, as on a new holding */
+  const km=h.match(/<div class="pt-kept">[\s\S]*?<\/div>/), b=h.search(/data-bind="holdings:[^"]*:ret"/);
+  if(km&&b>=0){const end=h.indexOf('</label>',b); if(end>0){const g=h.replace(km[0],''), b2=g.search(/data-bind="holdings:[^"]*:ret"/), e2=g.indexOf('</label>',b2)+8; h=g.slice(0,e2)+km[0]+g.slice(e2)}}
+}catch(e){console.error(e)} return h}}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{
+  /* the sign-in step's Back keeps its place on the left of the footer */
+  const ft=document.querySelector('.ob-inner[data-step=lock] .ob-foot'), bk=ft&&ft.querySelector('[data-act=suBack]'); if(bk&&ft.firstElementChild!==bk) ft.prepend(bk);
+  /* guided setup's owner boxes: first names, the full name on hover */
+  for(const sel of document.querySelectorAll('.ob-inner select[data-obf$=":owner"]')){for(const op of sel.options){const m=state&&state.members.find(z=>z.id===op.value); if(m){const full=obNm(m), fn=agFirst(full); if(fn&&fn!==full){op.textContent=fn; op.title=full}}}
+    const m=state.members.find(z=>z.id===sel.value); sel.title=m?obNm(m):''}
+}catch(e){console.error(e)} return v}}
+/* second fixes (20 Dec 2026):
+   6 Home's chart: a dip number that falls on the end point (a goal paid in the last year shown) is drawn over the end dot, not under it.
+   7 the goal form: while the year box shows a year Roots cannot use, the cost line does not work things out for the old year.
+   8 sign-in setup's recovery words: wrong words bring the message (under the Word boxes) into view at narrow widths too. */
+{const o=nwDraw; nwDraw=function(){const r=o.apply(this,arguments); try{const svg=document.querySelector('#nwChart svg'); if(!svg) return r;
+  const ends=[...svg.querySelectorAll(':scope>circle[r="5"]')]; if(!ends.length) return r; const end=ends.reduce((a,b)=>+b.getAttribute('cx')>+a.getAttribute('cx')?b:a), ex=+end.getAttribute('cx'), ey=+end.getAttribute('cy');
+  let at=end.nextElementSibling&&end.nextElementSibling.tagName.toLowerCase()==='text'?end.nextElementSibling:end;
+  for(const d of svg.querySelectorAll(':scope>g.nw-dip')){const c=d.querySelector('circle'); if(!c) continue; if(Math.hypot(+c.getAttribute('cx')-ex,+c.getAttribute('cy')-ey)<14){at.after(d); at=d}}
+}catch(e){console.error(e)} return r}}
+{const o=sheetHTML; sheetHTML=function(){let h=o.apply(this,arguments); try{if(typeof h!=='string'||!editing||editing.list!=='goals') return h;
+  const b=`goals:${editing.id}:`, bad=['year','today'].filter(k=>fErr[b+k]); if(!bad.length) return h;
+  h=h.replace(/<p class="hint" style="margin:10px 0 0">Prices rise every year, so in \d+ this will cost about [\s\S]*?<\/p>/,`<p class="hint" style="margin:10px 0 0">Once the ${bad.includes('year')?'year':'amount'} above is one Roots can use, it works out what this will cost then and what to put aside each month.</p>`)
+}catch(e){console.error(e)} return h}}
+{const o=suAct; suAct=async function(a){const st=setupV&&setupV.step; const r=await o.apply(this,arguments);
+  try{if(st===2&&a==='suNext'&&setupV&&setupV.step===2&&setupV.err) requestAnimationFrame(()=>{const m=document.getElementById('suMsg'), w=document.getElementById('suW1'); if(w) w.focus({preventScroll:true}); if(m&&m.textContent.trim()) m.scrollIntoView({block:'center'})})}catch(e){console.error(e)} return r}}
+/* p4-e2e3-forms js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
