@@ -7292,6 +7292,31 @@ body[data-sec=home] .hm-top.hm-top-h.e2h-tall>.hm-hero{align-self:start}
 /* the Home chart: a note when net worth goes below ₹0 */
 .p4e3-neg{margin:6px 0 0;font-size:13px;color:var(--text2)}.p4e3-neg b{color:var(--crit)}
 /* p4-e2e3-forms css end */
+/* p4-e2e3-tour css */
+/* Buying lots at 420 px: the "Held" line sits under the table, where it wraps, and the "Where from" note stays on one line, so no row grows tall */
+.e3t-held,.e3t-scr,.e3t-lots .e3t-hs{display:none}
+@media (max-width:560px){
+  .e3t-lots tfoot .e3t-hx{display:none}.e3t-lots tfoot .e3t-hs{display:inline}
+  .e3t-held{display:block;margin:8px 0 0;font-weight:600;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+  .e3t-scr{display:block;margin:0 0 6px;font-size:12px}
+  .e3t-lots td:last-child{white-space:nowrap}.e3t-lots td:last-child .in-x{vertical-align:middle;min-height:30px;padding-top:0;padding-bottom:0}
+}
+/* Toasts on a narrow window: Ask now sits inside the bottom bar, so a toast sits just above the bar and covers less of the page */
+@media (max-width:899px){#toasts:not(.sh-top){bottom:calc(var(--p3navh,61px) + 10px + env(safe-area-inset-bottom))!important}}
+@media (max-width:560px){#toasts .toast{font-size:13px;border-radius:10px}#toasts .toast>span{padding:4px 0}}
+/* p4-e2e3-tour css end */
+/* p4-e2e3-tour2 css */
+/* Buying lots, every width: the remove button of a typed lot keeps its 44 px touch box from taking the row's height */
+.e3t-lots td .in-x{min-height:28px;min-width:28px;margin-top:-7px;margin-bottom:-7px}
+/* From the books rows at 420 px: the status goes on its own line under the row's text, so the text keeps the full width */
+@media (max-width:560px){
+  details.fold.fbk-f>summary{flex-wrap:wrap;row-gap:6px}
+  details.fold.fbk-f>summary>.ft{flex:1 1 calc(100% - 84px);min-width:0;order:1}
+  details.fold.fbk-f>summary>.fic{order:0}details.fold.fbk-f>summary>.chev{order:2}
+  details.fold.fbk-f>summary>.fst{order:3;margin-left:42px;max-width:calc(100% - 42px)}
+  details.fold.fbk-f>summary>.fbk-chip{order:4}
+}
+/* p4-e2e3-tour2 css end */
 </style>
 </head>
 <body>
@@ -27776,6 +27801,36 @@ function p4e3Yr(m){return YEAR+Math.floor((m-1)/12)+(m%12===0?1:0)}
 {const o=suAct; suAct=async function(a){const st=setupV&&setupV.step; const r=await o.apply(this,arguments);
   try{if(st===2&&a==='suNext'&&setupV&&setupV.step===2&&setupV.err) requestAnimationFrame(()=>{const m=document.getElementById('suMsg'), w=document.getElementById('suW1'); if(w) w.focus({preventScroll:true}); if(m&&m.textContent.trim()) m.scrollIntoView({block:'center'})})}catch(e){console.error(e)} return r}}
 /* p4-e2e3-forms js end */
+/* p4-e2e3-tour js start */
+/* Idle cash: X is the amount above the emergency money's need, never the total. When FDs and other safe money already cover the need, all the cash is extra and the sentence says so */
+function e3tIdle(){try{const e=emergency(), x=mmIdle(); if(!x||!e.need) return null; const cash=e.items.filter(h=>h.cls==='cash').reduce((s,h)=>s+h.value,0); return {x,cash,need:e.need,all:x>=cash-0.5}}catch(e){return null}}
+{const o=mmNotice; mmNotice=function(){const L=o.apply(this,arguments); try{const I=e3tIdle(); if(I) for(const x of L||[]) if(x&&x.k==='idle'&&typeof x.h==='string'){
+  const nw=I.all?`your FDs and other safe money already cover your emergency money (${fmt(I.need)}), so all <b>${fmt(I.x)}</b> in savings accounts is extra`:`savings accounts hold <b>${fmt(I.x)}</b> more than your emergency money needs (${fmt(I.need)})`;
+  x.h=x.h.replace(/<b>[^<]+<\/b> in savings accounts is more than your emergency money needs \([^)]*\)/,nw).replace(/savings and cash hold <b>[^<]+<\/b> more than your emergency money needs \([^)]*\)/,nw)}}catch(e){console.error(e)} return L}}
+{const o=mmCards; mmCards=function(){const C=o.apply(this,arguments); try{const I=e3tIdle(), b=(C||[]).find(c=>c.k==='bonus'); if(I&&b&&typeof b.you==='string'){
+  const nw=I.all?` All <b>${fmt(I.x)}</b> in savings accounts is extra: your FDs and other safe money already cover it.`:` Savings accounts hold <b>${fmt(I.x)}</b> more than it needs.`;
+  b.you=b.you.replace(/ <b>[^<]+<\/b> of the money in savings accounts is more than it needs\./,nw).replace(/ Savings and cash hold <b>[^<]+<\/b> more than it needs\./,nw)}}catch(e){console.error(e)} return C}}
+/* Our mix: "the safety net is covered" only when Your plan says it is in place (emergency money, health cover, life cover); savings that pay part of each month are named */
+function e3tSafeOpen(){try{const S=mbSum(), C=k=>(S.C||[]).find(c=>c.k===k)||{}; return ['ef','med','life'].map(C).filter(c=>c.k&&(c.st==='low'||c.st==='none'))}catch(e){return []}}
+{const o=mixMonthLine; mixMonthLine=function(B){let t=o.apply(this,arguments); try{const k='Nothing needs new money this month: the safety net and the goals are covered. ';
+  if(typeof t==='string'&&t.includes(k)){const op=e3tSafeOpen(), AF=agFree(), nm=op.map(c=>String(c.t||'').replace(/<[^>]*>/g,'').replace(/^./,x=>x.toLowerCase())), g=state.goals.some(x=>x.today>0&&x.year>=YEAR);
+    let r=AF.retired&&AF.idle<0?`No new money goes into the pots this month: savings pay ${fmt(-AF.idle)} of each month. `:'No new money goes into the pots this month. ';
+    r+=op.length?`${listAnd(nm).replace(/^./,x=>x.toUpperCase())} ${op.length===1?'is':'are'} not in place yet: see Your plan. `:`The safety net is in place${g?' and the goals are covered':''}. `;
+    t=t.replace(k,r)}}catch(e){console.error(e)} return t}}
+/* Buying lots: at 420 px the "Held" line moves under the table, and a line says the table slides sideways */
+{const o=inLotsPage; inLotsPage=function(){let h=o.apply(this,arguments); try{if(typeof h!=='string') return h;
+  const m=h.match(/<div class="yp-tw"><table class="own-t in-t"><thead><tr><th>Share<\/th><th>Date<\/th>[\s\S]*?<tfoot><tr><td colspan="4">(Held: [\s\S]*?)<\/td>/); if(!m) return h;
+  const i=m.index, held=m[1];
+  let seg=m[0].replace('<div class="yp-tw">','<p class="hint e3t-scr">Slide the table sideways to see the price, cost, worth and where each lot came from ›</p><div class="yp-tw e3t-lots">').replace(`<td colspan="4">${held}</td>`,`<td colspan="4"><span class="e3t-hx">${held}</span><span class="e3t-hs">All lots</span></td>`);
+  h=h.slice(0,i)+seg+h.slice(i+m[0].length);
+  const j=h.indexOf('</table></div>',i); if(j>0){const at=j+'</table></div>'.length; h=h.slice(0,at)+`<p class="e3t-held">${held}</p>`+h.slice(at)}
+  }catch(e){console.error(e)} return h}}
+/* p4-e2e3-tour js end */
+/* p4-e2e3-tour2 js start */
+/* Our mix › Emergency money: with no money free this month the row said "₹0 to safe money"; it now waits, as the goal rows do */
+{const o=mxNext0; mxNext0=function(x){const t=o.apply(this,arguments); try{const L=x&&x.next, p=x&&x.p;
+  if(x&&x.k==='ef'&&L&&!(L.give>0)&&p&&p.need>(p.have||0)) return `Waits: ${L.need>0?fmt(L.need)+' a month ':''}once there is free money, into safe money: ${mxSafeKind(p)}.`}catch(e){console.error(e)} return t}}
+/* p4-e2e3-tour2 js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
