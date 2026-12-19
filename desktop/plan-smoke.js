@@ -2559,6 +2559,49 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:'free '+fmt(F.total)+' · '+e.map(x=>fmt(x.base)+' → '+fmt(x.need)).join(', ')+' · cell '+C.st+' '+C.line})`);
   }
   /* ---- p4-rule-cover end ---- */
+  /* ---- p4-e2e3-forms ---- */
+  /* End-to-end round 4 on the forms, guided setup and sign-in setup. Made-up families only (desktop/fixtures/agree-madeup.js). */
+  { const FX = require('./fixtures/agree-madeup.js');
+    const TXT = `const L=f=>({${Object.keys(FX).map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f](), tx=s=>String(s||'').replace(/[\\u00a0\\u202f]/g,' '), W=ms=>new Promise(r=>setTimeout(r,ms));
+      const clean=()=>{setupV=null; if(state) state.onboard=null; kpOpen=false; editing=null; draft=null; tab='dash'; scope=''; render()};`;
+    await check('p4-e2e3-forms: Home’s net worth chart goes below ₹0 when a goal costs more than is free (made up: a ₹10 L fund, a ₹10 L loan with no EMI, an ₹8 L goal in 3 years); simulate() keeps its floor; the chart says when and how far', `${TXT} const d=defaults(); d.sample=false; const me=uid(); d.members=[{id:me,name:'You',rel:'self',birth:YEAR-35,retire:60,income:0}];
+      d.holdings=[{id:uid(),owner:me,cls:'eqmf',name:'Made-up fund',value:10e5,invested:10e5,monthly:0,asOf:Date.now()}]; d.loans=[{id:uid(),type:'personal',name:'Made-up loan',owner:me,balance:10e5,emi:0,rate:0}];
+      d.goals=[{id:uid(),owner:'',kind:'other',name:'Big made-up goal',today:8e5,year:YEAR+3,infl:0}]; state=hydrate(JSON.parse(JSON.stringify(d))); scope='';
+      nwSel='net'; nwHor=10; tab='dash'; render(); nwDraw(); const raw=nwData.sim.nom, plain=simulate({kinds:true}).nom, neg=raw.filter(v=>v<-0.5).length;
+      const svg=document.querySelector('#nwChart svg'), labels=[...svg.querySelectorAll('text')].map(t=>t.textContent), note=document.querySelector('.nw .p4e3-neg');
+      const ok=neg>0&&plain.every(v=>v>=0)&&labels.some(t=>/^−₹/.test(t))&&!!note&&/below ₹0/.test(note.textContent)&&!/NaN|undefined/.test(svg.outerHTML+note.textContent);
+      clean(); return JSON.stringify({ok,why:neg+' months below ₹0 · axis '+labels.filter(t=>/₹/.test(t)).slice(0,4).join(' ')+' · '+(note?tx(note.textContent).slice(0,120):'no note')})`);
+    await check('p4-e2e3-forms: the sample with nothing below ₹0 draws the chart as before (axis from ₹0, no note)', `${TXT} state=sample(); scope=''; nwSel='net'; nwHor=10; tab='dash'; render(); nwDraw();
+      const labels=[...document.querySelectorAll('#nwChart svg text')].map(t=>t.textContent), ok=!labels.some(t=>/^−/.test(t))&&labels.includes('₹0')&&!document.querySelector('.nw .p4e3-neg');
+      clean(); return JSON.stringify({ok,why:labels.filter(t=>/₹/.test(t)).slice(0,5).join(' ')})`);
+    await check('p4-e2e3-forms: guided setup’s money box says "N of 11 filled" (mbSum().filled, as every screen) with a colour key, never "checks" or "Fills as you answer"', `${TXT} state=sample(); state.sample=false; state.onboard=null; obNew(); obOpen('safety'); render();
+      const mini=document.querySelector('.ob-mini'), t=mini?tx(mini.textContent):'', n=mbSum().filled;
+      const ok=!!mini&&t.includes(n+' of 11 filled')&&/filled\\s*too low\\s*missing/.test(t.replace(/\\s+/g,' '))&&!/checks|Fills as you answer/.test(t);
+      clean(); return JSON.stringify({ok,why:t.replace(/\\s+/g,' ').trim()})`);
+    await check('p4-e2e3-forms: sign-in setup: a short passphrase keeps the name and both boxes and the message sits under the passphrase; a mismatch clears only the second box; wrong recovery words stay; Back is first in the footer', `${TXT} state=sample(); state.sample=false; state.onboard=null; obNew(); state.onboard.done=['family','pay','safety','own']; obOpen('lock'); render(); await W(50);
+      const set=(id,v)=>{const e=document.getElementById(id); e.value=v; e.dispatchEvent(new Event('input',{bubbles:true}))}, g=id=>document.getElementById(id).value, bad=[];
+      set('suName','Test parent'); set('suP1','abc'); set('suP2','abc'); await suAct('suNext'); await W(30);
+      const m=document.getElementById('suMsg'), lab=[...document.querySelectorAll('label.su-f')].find(l=>/Type it again/.test(l.textContent));
+      if(g('suName')!=='Test parent'||g('suP1')!=='abc'||g('suP2')!=='abc') bad.push('short: values'); if(!m||!/longer/.test(m.textContent)||!(m.compareDocumentPosition(lab)&Node.DOCUMENT_POSITION_FOLLOWING)) bad.push('short: message place');
+      set('suP1','mango river seven lamp'); set('suP2','mango river seven lampx'); await suAct('suNext'); await W(30);
+      if(g('suP1')!=='mango river seven lamp'||g('suP2')!==''||!/second box/.test(document.getElementById('suMsg').textContent)) bad.push('mismatch');
+      setupV={step:2,ob:true,words:recWords(),ask:[0,12]}; render(); await W(30); const ft=document.querySelector('.ob-inner[data-step=lock] .ob-foot');
+      if(!ft||!ft.firstElementChild||ft.firstElementChild.dataset.act!=='suBack') bad.push('back place');
+      set('suW1','wrong'); set('suW2','words'); await suAct('suNext'); await W(30); if(g('suW1')!=='wrong'||g('suW2')!=='words') bad.push('words kept');
+      clean(); return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'name, passphrase and words kept; message under its box; Back first'})`);
+    await check('p4-e2e3-forms: the investment form says the date once ("This figure: …") and asks "Kept for which goal?" after Growth (big family, retired family)', `${TXT} const out=[], bad=[];
+      for(const f of ['big','retired']){L(f); tab='data'; sub.data='assets'; render(); const x=state.holdings.filter(h=>h.cls!=='realestate').sort((a,b)=>b.value-a.value)[0]; editing={list:'holdings',id:x.id}; render();
+        const sh=document.querySelector('.sheet'), t=tx(sh.textContent), k=sh.querySelector('.pt-kept'), gr=sh.querySelector('[data-bind$=":ret"]');
+        if(/This figure: /.test(t)&&/last updated on/.test(t)) bad.push(f+' two dates'); if(k&&gr&&!(gr.compareDocumentPosition(k)&Node.DOCUMENT_POSITION_FOLLOWING)) bad.push(f+' goal box before growth');
+        out.push(f+(k?' box after Growth':' no box')+(/This figure: /.test(t)?' · one date':''))}
+      clean(); return JSON.stringify({ok:!bad.length,why:bad.join(', ')||out.join(' · ')})`);
+    await check('p4-e2e3-forms: guided setup’s owner boxes show first names (agFirst), the full name on hover', `${TXT} state=sample(); state.sample=false; const sp=state.members.find(m=>m.rel==='spouse'); sp.name='Meera Raghunathan Venkatesh'; state.onboard=null; obNew(); obOpen('own'); render();
+      for(const k of ['eqmf','fd']){const b=document.querySelector('[data-ob="kind"][data-k="'+k+'"]'); if(b){b.click(); await W(150)}} for(const s of document.querySelectorAll('.ob-inner select[data-obf$=":owner"]')){s.value=sp.id; s.dispatchEvent(new Event('change',{bubbles:true})); await W(100); break} render();
+      const sel=[...document.querySelectorAll('.ob-inner select[data-obf$=":owner"]')], ops=sel.flatMap(s=>[...s.options]).filter(o=>o.value===sp.id);
+      const ok=sel.length>0&&ops.length>0&&ops.every(o=>o.textContent==='Meera'&&o.title==='Meera Raghunathan Venkatesh');
+      clean(); return JSON.stringify({ok,why:sel.length+' owner boxes · '+(ops[0]?ops[0].textContent+' / '+ops[0].title:'no option')})`);
+  }
+  /* ---- p4-e2e3-forms end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
