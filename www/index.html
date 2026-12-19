@@ -7195,6 +7195,9 @@ body[data-sec=plan] .yp-note+.yp-cta{margin-top:10px}
 .p4e2f-hemi>.btn{flex:none}
 @media (max-width:640px){.p4e2f-hemi{flex-wrap:wrap}.p4e2f-hemi>.btn{margin-left:30px}}
 /* p4-e2e2-forms css end */
+/* p4-rule-fdint css */
+/* no styles of its own: Money in's hint keeps the .hint look */
+/* p4-rule-fdint css end */
 </style>
 </head>
 <body>
@@ -12813,7 +12816,7 @@ function ioIn(b){
     <div class="io-lab">Rent, interest, pension and other income</div>${oth}
     <div class="toolbar"><button class="btn primary" data-add="incomes">${ic('plus')}Add money coming in</button></div>
     <p class="hint">If you let out a flat, add the rent here and pick “Rent you receive”: only rent is taken off the money you need after you stop working.</p>
-    ${pas&&b.exp?`<p class="hint">${fmt(pas)} a month comes in without working, like rent, interest, dividends and pension. It pays for <b>${e22fPct(pas/e22fSpend()) /* p4-e2e2-flow */}</b> of the ${fmt(e22fSpend())} a month that goes on ${e22fOn(b)}. This is only what is typed here; From what you own also works out what your FDs, savings and bonds pay over the year, so the two shares can differ. There, interest typed here that is the same money as an FD’s is counted once. For the plan, if an FD pays its interest into your bank account, set that FD’s growth to 0 in Investments, so the interest is not counted twice.</p>`:''}`;
+    ${pas&&b.exp?`<p class="hint">${fmt(pas)} a month comes in without working, like rent, interest, dividends and pension. It pays for <b>${e22fPct(pas/e22fSpend()) /* p4-e2e2-flow */}</b> of the ${fmt(e22fSpend())} a month that goes on ${e22fOn(b)}. This is only what is typed here; From what you own also works out what your FDs, savings and bonds pay over the year, so the two shares can differ. There, interest typed here that is the same money as an FD’s is counted once. ${fdiHint() /* p4-rule-fdint: the plan counts it once on its own; no more “set that FD’s growth to 0” */}</p>`:''}`;
 }
 function ioRoList(title,total,rows,note,link,go){
   return `<div class="list pn-wrap io-ro"><div class="gh"><span>${title}</span><span>${fmt(total)} a month</span></div>${rows.map(([t,m,v,icn])=>`<div class="li io-r"><span class="ib">${ic(icn)}</span><span class="a"><b>${t}</b><span>${m}</span></span><span class="b"><b>${fmt(v)}</b><span>a month</span></span></div>`).join('')}<div class="io-rf"><span>${note} Shown here, changed there.</span><a href="#" data-tab="data" data-sub="${go}">${link} ›</a></div></div>`;
@@ -26880,6 +26883,44 @@ function p4e2fEmiNote(cls){const L=p4e2fEmiGap(); if(!L.length) return ''; const
     if(b.b.includes(from)) b.b=b.b.replace(from,`<label class="j2-f" title="${full}"><span>${esc(agFirst(obNm(m)))}${t?`<span class="p4e2f-nw">${t}</span>`:''}</span><input`)}
  }}catch(e){console.error(e)} return b}}
 /* p4-e2e2-forms js end */
+/* p4-rule-fdint js start */
+/* Owner rule (19 Dec 2026, "go with all your recommendations"): interest typed in Money in (kind “Interest”) that is the same
+   money as an FD, post office deposit or bond's interest is counted once in the plan too. The match is p4-e2e2-flow's own
+   e22fIntOnce(), the rule From what you own and Tax already use: a holding of the income's owner, or any holding when the income is
+   in no one's name; HUF holdings never; each holding's interest is filled in turn. While anyone still works, the typed interest is
+   money in (Money in, the budget), so the part of the holding's interest that is typed does not also grow: a holding whose whole
+   interest is typed stays at its value until work stops (one with only part of it typed grows by the rest). After the last salary
+   stops nothing changes: the path pays living costs from savings, the typed interest is not taken off them, and the holdings grow
+   at the "after you stop" rate as before (Year by year shows the typed interest as money in then, p4-e2e2-flow), so it is still
+   counted once.
+   fdiShares(): Map holding id → the share (0–1) of its yearly interest that is typed. fdiWith(fn): runs fn with those holdings'
+   growth lowered (h.ret set for the call, put back after). Wrappers: simulate (so needsRaw, needs(), lifeYears(), Growth, Work
+   optional, Stress tests, the market test) and drGrow (Taking money out's accounts, which needs() reads). fdiHint(): Money in's
+   sentence (it replaces the hint that asked the family to set the FD's growth to 0). fdiOff turns the rule off (plan-smoke). */
+var fdiOff=false, fdiNest=0;
+function fdiShares(){const M=new Map(); if(fdiOff||!state||!(state.incomes||[]).some(x=>x&&x.type==='interest')) return M; const L=[]; /* most families: no typed interest, nothing to do (simulate runs 300 times in the market test) */
+  for(const h of state.holdings||[]){if(!(h&&h.value>0)) continue;
+    const k=h.cls==='fd'?'fd':h.cls==='post'&&h.ptype!=='ppf'&&h.ptype!=='ssy'?'post':h.cls==='bonds'?'bond':''; if(!k) continue;
+    const r=h.intRate!=null&&h.intRate!==''&&isFinite(h.intRate)?+h.intRate:classRet(h); if(!(r>0)) continue; /* the same lines as hdIncome() */
+    const u=hdHufOf(h); L.push({k,h,id:u?u.id:firstHolder(h),huf:!!u,amt:Math.round(h.value*r/100),s:''})}
+  if(!L.length) return M;
+  for(const x of state.incomes||[]){if(!x||x.type!=='interest') continue; const amt=Math.round((incMonthly(x)||0)*12); if(amt>0) e22fIntOnce(L,x,amt)}
+  for(const l of L) if(l.typedIn>0&&l.amt>0) M.set(l.h.id,Math.min(1,l.typedIn/l.amt));
+  return M}
+function fdiWith(fn){if(fdiNest||!state) return fn(); let M; try{M=fdiShares()}catch(e){console.error(e); return fn()} if(!M.size) return fn();
+  const keep=[]; fdiNest++;
+  try{for(const h of state.holdings) if(M.has(h.id)){const r=classRet(h); keep.push([h,Object.prototype.hasOwnProperty.call(h,'ret'),h.ret]); h.ret=(+r||0)*(1-M.get(h.id))}
+    return fn()}
+  finally{for(const [h,own,v] of keep){if(own) h.ret=v; else delete h.ret} fdiNest--}}
+{const o=simulate; simulate=function(){return fdiWith(()=>o.apply(this,arguments))}}
+{const o=drGrow; drGrow=function(){return fdiWith(()=>o.apply(this,arguments))}}
+/* Money in: what the plan does with typed interest that is an FD's own */
+function fdiHint(){if(!state) return ''; let M; try{M=fdiShares()}catch(e){return ''} if(!M.size) return '';
+  const HS=state.holdings.filter(h=>M.has(h.id)), nm=h=>`“${esc(h.name||CLASSES[h.cls].label)}”`, all=HS.every(h=>M.get(h.id)>=.999);
+  const names=listAnd(HS.slice(0,3).map(nm).concat(HS.length>3?[`${HS.length-3} more`]:[])), one=HS.length===1, W=workPlan();
+  if(!(W.R>0)) return `In your plan this interest is part of what ${names} ${one?'earns':'earn'} as ${one?'it grows':'they grow'}, and that pays your living costs from savings, so it is counted once there too.`;
+  return `In your plan, until work stops, ${names} ${all?(one?'stays':'stay')+' at '+(one?'its':'their')+' value':(one?'grows':'grow')+' only by the interest not typed here'} and the interest typed here is the money in, so it is not counted twice.`}
+/* p4-rule-fdint js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */

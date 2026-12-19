@@ -2270,6 +2270,46 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:JSON.stringify({went,once,box,cf:[cf.st,cf.word,cf.line],boxNote,gdone,jr,bar,w,dn,home,gone,sampleQuiet,fn,chips})})`);
   }
   /* ---- p4-e2e2-forms end ---- */
+  /* ---- p4-rule-fdint ---- */
+  /* Owner rule (19 Dec 2026): typed interest that is an FD, post office deposit or bond's own interest (e22fIntOnce's match) stops
+     that part of the holding's growth while anyone works, in simulate(), drGrow() and so needs() and lifeYears(). Made-up families:
+     desktop/fixtures/agree-madeup.js. None of the six has a working path with such a line (the retired couple's FD interest is
+     matched, but no one works), so their figures are the same with the rule on or off; the sample and big families get a line here. */
+  { const FX = require('./fixtures/agree-madeup.js'), FAM = Object.keys(FX);
+    const FIG = `const fig=()=>{const n=needs(), s=simulate({months:600,skipRE:true}), Y=lifeYears(); return {proj:n?n.proj:null,corpus:n?n.corpus:null,raw:n?n.raw&&n.raw.proj:null,out:n?n.out:null,nom:s.nom[Math.min(s.N,240)],yrs:Y?Y.rows.map(r=>Math.round(r.savings)).join(','):''}};
+      const both=()=>{fdiOff=true; let a; try{a=fig()}finally{fdiOff=false} return [a,fig()]}; const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);`;
+    /* the sample family's FD (₹5 L, the FD rate) with its whole interest typed in Money in, in no one's name */
+    const ADD = (who, part) => `var fd=state.holdings.find(h=>h.cls==='fd'); {const yr=Math.round(fd.value*classRet(fd)/100); state.incomes.push({id:uid(),owner:${who},type:'interest',name:'FD interest',amount:Math.round(yr*${part}/12*100)/100,freq:'m',account:'Savings account'})}`;
+    await check('p4-rule-fdint: all six made-up families: with no typed interest matched while anyone works, needs(), simulate() and Year by year are the same with the rule on or off; the retired couple’s FD interest is matched (part of the FD’s interest) and changes nothing, as no one works', `
+      const out=[]; let ok=true; for(const [k,c] of [${FAM.map(k => `['${k}',()=>{${FX[k]}}]`).join(',')}]){c(); ${FIG} const [a,b]=both(), M=fdiShares(); const sh=[...M.values()].map(v=>+v.toFixed(3));
+        const want=k==='retired'?sh.length===1&&sh[0]>0&&sh[0]<1:!M.size; if(!same(a,b)||!want) ok=false; out.push(k+' '+(same(a,b)?'same':'DIFF')+' '+JSON.stringify(sh))}
+      state=sample(); tab='dash'; render(); return JSON.stringify({ok,why:out.join(' · ')})`);
+    await check('p4-rule-fdint: sample with the FD’s whole interest typed (no owner): the FD stays at its value until work stops, then grows at the after-you-stop rate; retirement money likely falls, the aim does not move; the holding’s own growth is put back after each sum', `${FX.sample}; ${ADD("''", 1)} ${FIG}
+      const before=JSON.stringify(state.holdings), M=fdiShares(), W=workPlan(), g=drGrow(fd,fd.value,0,W.R+12,W), [a,b]=both(), after=JSON.stringify(state.holdings);
+      const post=Math.pow(1+state.levers.postRet/100,1/12)-1;
+      const ok=M.size===1&&M.get(fd.id)===1&&Math.abs(g[W.R]-fd.value)<1e-6&&Math.abs(g[W.R+12]-fd.value*Math.pow(1+post,12))<1e-3&&b.proj<a.proj&&b.raw<a.raw&&Math.abs(b.corpus-a.corpus)<1e-6&&b.nom<a.nom&&before===after&&!('ret' in fd&&fd.ret!==JSON.parse(before).find(h=>h.id===fd.id).ret);
+      state=sample(); tab='dash'; render(); return JSON.stringify({ok,why:'likely '+fmt(a.proj)+' → '+fmt(b.proj)+' ('+fmt(b.proj-a.proj)+'), aim '+fmt(a.corpus)+' → '+fmt(b.corpus)+', FD at the year work stops '+fmt(g[W.R])})`);
+    await check('p4-rule-fdint: the match is From what you own’s: the FD owner’s income matches, another person’s does not, a part typed stops that part only, and an HUF’s FD never matches', `${FX.sample}; const a0=state.members[0].id, b0=state.members[1].id;
+      ${ADD('a0', 1)} const own=fdiShares().get(fd.id); state.incomes.pop();
+      ${ADD('b0', 1)} const other=fdiShares().size; state.incomes.pop();
+      ${ADD("''", 0.5)} const half=fdiShares().get(fd.id); const W=workPlan(), g=drGrow(fd,fd.value,0,W.R,W)[W.R], g0=(()=>{fdiOff=true; try{return drGrow(fd,fd.value,0,W.R,W)[W.R]}finally{fdiOff=false}})();
+      const halfOk=g>fd.value&&g<g0&&Math.abs(g/(fd.value*Math.pow(1+classRet(fd)*(1-half)/100,W.R/12))-1)<1e-9;
+      state.hufs=[{id:'hufX',name:'Made-up HUF',karta:a0}]; Object.assign(fd,{owner:'',huf:'hufX'}); const huf=fdiShares().size;
+      const ok=own===1&&other===0&&Math.abs(half-.5)<.01&&halfOk&&huf===0;
+      state=sample(); tab='dash'; render(); return JSON.stringify({ok,why:JSON.stringify({own,other,half:+(half||0).toFixed(3),g:Math.round(g),g0:Math.round(g0),huf})})`);
+    await check('p4-rule-fdint: Money in no longer asks to set the FD’s growth to 0: sample says the FD stays at its value until work stops; retired says it is counted once in the plan too; empty has no such sentence', `
+      const txt=()=>{tab='flow'; sub.flow='in'; render(); return document.querySelector('#main').innerText};
+      ${FX.sample}; ${ADD("''", 1)} const s=txt(); ${FX.retired}; const r=txt(); ${FX.empty}; const e=txt();
+      const ok=!/growth to 0/.test(s+r+e)&&s.includes('In your plan, until work stops, “Fixed deposits” stays at its value and the interest typed here is the money in, so it is not counted twice.')&&/In your plan this interest is part of what “.+” earns as it grows, and that pays your living costs from savings, so it is counted once there too\\./.test(r)&&!/In your plan/.test(e);
+      state=sample(); tab='dash'; render(); return JSON.stringify({ok,why:JSON.stringify([(s.match(/In your plan[^\\n]*/)||[''])[0],(r.match(/In your plan[^\\n]*/)||[''])[0]])})`);
+    await check('p4-rule-fdint: big family with an FD interest line: retirement money likely falls a little, the aim and the year by year rows stay sane; Your plan, Retirement and Year by year draw with no error', `${FX.big}; const fdH=state.holdings.find(h=>h.cls==='fd'||h.cls==='bonds'||(h.cls==='post'&&h.ptype!=='ppf'&&h.ptype!=='ssy'));
+      if(!fdH) return JSON.stringify({ok:false,why:'no FD in the big family'}); const yr=Math.round(fdH.value*(fdH.intRate!=null&&fdH.intRate!==''?+fdH.intRate:classRet(fdH))/100);
+      state.incomes.push({id:uid(),owner:'',type:'interest',name:'FD interest',amount:Math.round(yr/12),freq:'m',account:'Savings account'}); ${FIG} const [a,b]=both();
+      let err=''; for(const [t,s] of [['needs','plan'],['needs','retire'],['flow','years'],['flow','in']]){try{tab=t; sub[t]=s; render()}catch(e){err+=t+'/'+s+': '+e.message}}
+      const ok=fdiShares().size>=1&&b.proj<a.proj&&b.proj>a.proj*.9&&Math.abs(b.corpus-a.corpus)<1e-6&&!err&&!/NaN|undefined/.test(document.querySelector('#main').innerText);
+      state=sample(); tab='dash'; render(); return JSON.stringify({ok,why:'likely '+fmt(a.proj)+' → '+fmt(b.proj)+' '+err})`);
+  }
+  /* ---- p4-rule-fdint end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
