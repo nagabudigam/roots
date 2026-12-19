@@ -2563,9 +2563,9 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
   { const FX = require('./fixtures/agree-madeup.js'), FAM = Object.keys(FX), LD = `const L=f=>({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();`;
     const TXT = `const T=(t,s)=>{kpOpen=false;editing=null;osOpen=null;mbOpen=null;tab=t;if(s)sub[t]=s;render();return document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ')}, H=h=>{const d=document.createElement('div'); d.innerHTML=h; return (d.textContent||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ')};`;
     await check('p4-e2e3-check: the report’s spending band names the money in today’s prices (drBand’s figure, never above "Money then, likely"); the gains note and the regime table carry the tax date', `${TXT} ${LD}
-      const bad=[], out=[]; for(const f of ['sample','single','big','retired']){L(f); const N=drBand(), B=drBuckets(); if(!N) continue; const r=H(reportHTML()), want='('+fmt(N.money).replace(/[\\u00a0\\u202f]/g,' ')+', after the medical costs Roots sets aside)';
-        if(!r.includes(want)) bad.push(f+' band'); if(N.money>B.M0*1.0001) bad.push(f+' above all'); if(N.S&&N.S.money>N.money*1.01&&r.includes('('+fmt(N.S.money).replace(/[\\u00a0\\u202f]/g,' ')+')')) bad.push(f+' future rupees'); out.push(f+' '+fmt(N.money)+' of '+fmt(B.M0))}
-      L('sample'); const r=H(reportHTML()); if(!/Oldest units first\\. As of FY \\d{4}-\\d\\d · to check with a CA\\./.test(r)) bad.push('gains tag'); if(!/standard deduction and the deductions in both columns: As of FY/.test(r)) bad.push('regime tag');
+      const bad=[], out=[]; for(const f of ['sample','single','big','retired']){L(f); const N=drBand(), B=drBuckets(); if(!N) continue; const h0=reportHTML(), r=H(h0), want='('+fmt(N.money).replace(/[\\u00a0\\u202f]/g,' ')+', after the medical costs Roots sets aside)';
+        if(!r.includes(want)) bad.push(f+' band'); if(f==='big'&&(!/<td class="n"><span class="nw">\\d+–\\d+%<\\/span><\\/td>/.test(h0)||!/@media screen\\{\\.sec\\{margin-top/.test(h0))) bad.push('big: band nowrap or section gap'); if(N.money>B.M0*1.0001) bad.push(f+' above all'); if(N.S&&N.S.money>N.money*1.01&&r.includes('('+fmt(N.S.money).replace(/[\\u00a0\\u202f]/g,' ')+')')) bad.push(f+' future rupees'); out.push(f+' '+fmt(N.money)+' of '+fmt(B.M0))}
+      L('sample'); const r=H(reportHTML()); if(!/Oldest units first\\. As of FY \\d{4}-\\d\\d · to check with a CA\\./.test(r)) bad.push('gains tag'); if(!/standard deduction and the deductions in both columns are as of FY/.test(r)) bad.push('regime tag'); /* second fixes: "…both columns: As of" → "…both columns are as of" */ if(/it files nothing\\. As of FY/.test(r)) bad.push('tag repeated in the intro');
       return JSON.stringify({ok:!bad.length,why:(bad.join(' | ')||'today’s prices')+' · '+out.join(', ')})`);
     await check('p4-e2e3-check: To do: goal and retirement amounts wait until spending fits the pay (single overspends); a one-person family’s health step is a policy of your own', `${TXT} ${LD}
       const bad=[]; L('single'); const over=-agFree().idle, S=osBase(), xs=S.filter(x=>!x.ok&&x.amt&&(['near','mid','far','ret'].includes(x.k)));
@@ -2582,6 +2582,15 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       if(/ of ₹0\\b/.test(y)||!/savings meet the aim/.test(y)) bad.push('big you '+y.slice(0,90)); if(/Raise term cover for each earner/.test(st)) bad.push('big steps');
       const ef=mbCells().find(x=>x.k==='ef'); if(ef&&ef.st==='ok'&&/Plan it in Income/.test(ef.btn)) bad.push('ef button');
       return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'big: '+y.slice(0,80)})`);
+    await check('p4-e2e3-check (second fixes): Life changes: the raise and fall cards wait on spending that fits the pay (single); no fund steps for a family with no shares (empty); the retirement card more than 5 years away is "Five years before retirement"', `${TXT} ${LD}
+      const bad=[]; L('single'); let C=mmCards(), c=k=>C.find(x=>x.k===k); const over=e3cOver();
+      if(!(over>0)) bad.push('single not over'); const ry=H(c('raise').you), rs=c('raise').steps.join(' ');
+      if(!/once spending fits the pay\\./.test(ry)||!ry.includes('First bring spending within your take-home pay: '+fmt(over).replace(/[\\u00a0\\u202f]/g,' '))) bad.push('raise you '+ry.slice(0,120)); if(/^Raise your SIPs by at least half the raise/.test(c('raise').steps[0])) bad.push('raise step');
+      if(!/Bring spending within the pay first/.test(c('fall').steps[0])) bad.push('fall step'); if(!/take-home pay/.test(H(c('fall').you))) bad.push('fall you');
+      L('sample'); C=mmCards(); if(/once spending fits/.test(c('raise').you+c('fall').steps.join(' '))) bad.push('sample has the wait');
+      L('empty'); C=mmCards(); const es=c('fall').steps.concat(c('rise').steps).join(' '); if(/Leave the funds invested|Rebalance|new money on the safe side|SIP/.test(es)) bad.push('empty steps: '+es.slice(0,90)); if(!/^Nothing to do today/.test(c('fall').steps[0])) bad.push('empty fall');
+      for(const f of ['single','big']){L(f); C=mmCards(); const r=c('retire'), y=String(r.you).match(/starts in <b>(\\d{4})<\\/b>/); if(y&&+y[1]>YEAR&&!/^Five years before retirement$/.test(r.t)) bad.push(f+' '+r.t); if(/^Retirement within 5 years$/.test(r.t)&&y) bad.push(f+' title')}
+      return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'single '+fmt(over)+' over · big: '+c('retire').t})`);
   }
   /* ---- p4-e2e3-check end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
