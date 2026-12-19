@@ -1792,6 +1792,23 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const bad=[]; for(const f of ${JSON.stringify(FAM)}){ ({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();
         for(const s of ['check','todo','review','life']){const x=T('sugg',s); if(/NaN|undefined|\\[object|Infinity|cells/.test(x)) bad.push(f+' '+s)}}
       return JSON.stringify({ok:v6&&!bad.length,why:'v6 '+v6+(bad.length?' · '+bad.join(', '):' · clean')})`);
+    await check('p4-e2e-check round 2: report cover shares add to 100, first names in Tax, First steps and the NPS line, no "keep investing" with no new money, must-pay and floor explained', `${TXT}
+      const bad=[], R=f=>{({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f](); const d=document.createElement('div'); d.innerHTML=reportHTML(); return d};
+      let d=R('retired'), t=d.textContent.replace(/[\u00a0\u202f]/g,' '); const lg=[...d.querySelectorAll('.legend span')].map(x=>+((x.textContent.match(/(\\d+)%/)||[])[1]||0)), sum=lg.reduce((a,b)=>a+b,0);
+      if(lg.length&&sum!==100) bad.push('cover '+sum); if(/keep investing every month/.test(t)) bad.push('keep investing'); if(!/Check-up’s ₹69,833 a month is all your must-pay costs/.test(t)) bad.push('must-pay'); if(!/The income floor of ₹36,230 a month is the interest from/.test(t)) bad.push('floor');
+      if(/guardians named for children/.test(t)) bad.push('guardians');
+      d=R('big'); const H=d.innerHTML, sec=k=>(H.match(new RegExp('<p class="eyebrow">\\\\d+ · '+k+'</p>[\\\\s\\\\S]*?</section>'))||[''])[0];
+      if(/Sri Venkata Satya/.test(sec('Tax')+sec('First steps'))) bad.push('full name'); if(!/NPS, Venkata’s/.test(d.textContent)) bad.push('nps name');
+      const S=[...H.matchAll(/class="c-foot"/g)].length; if(!S) bad.push('no foot');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'cover '+lg.join('/')})`);
+    await check('p4-e2e-check round 2: Check-up words: health fix does not ask for a policy the family has (carer), first names in the cover note, goal money left out of the emergency ticks, empty family cards, old setup record keeps the Lock step', `${TXT}
+      const bad=[], L=f=>({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();
+      L('carer'); const md=mbCells().find(c=>c.k==='med'), mt=String(md.act).replace(/[\u00a0\u202f]/g,' '); if(/Get a family policy of your own/.test(mt)||!/super top-up on the ₹10 L policy you have/.test(mt)) bad.push('carer '+mt.slice(0,80));
+      L('single'); const ck=T('sugg','check'); if(/Family, People/.test(ck)||/If Ananya Venkataraman-Iyer earns/.test(ck)) bad.push('single note'); const dv=document.createElement('div'); dv.innerHTML=efCard(); if(!/kept for a goal in Your plan, so not counted/.test(dv.textContent)) bad.push('ef tick');
+      L('empty'); const rc=mmCards().find(c=>c.k==='retire'); if(rc&&rc.t!=='Retirement within 5 years') bad.push('empty '+rc.t); if(bkScore()!=='') bad.push('empty score');
+      L('retired'); if((bkAll().find(x=>x.id==='will')||{}).chk!=='A will for each adult') bad.push('will chk');
+      state=sample(); state.sample=false; state.onboard={open:false,step:'pay',done:['pay'],skip:[],hold:{},loan:{},pol:{},goal:{},ans:{},hh:'',at:Date.now()}; obOpen('lock'); const st=state.onboard.step; if(st!=='lock') bad.push('old record '+st); try{setupV=null}catch(e){} state.onboard.open=false; render();
+      return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'all read right'})`);
   }
   /* ---- p4-e2e-check end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
