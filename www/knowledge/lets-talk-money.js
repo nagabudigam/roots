@@ -138,7 +138,7 @@ window.ROOTS_KB.books.push({
 
 { id: 'life-insurance-term', ch: 5, title: 'Life insurance: a term plan, and nothing else', go: 'insurance',
   tags: ['life insurance','term insurance','term plan','term cover','life cover','how much life cover','sum assured','if i die','die','death','dependants','dependents','protect family','insurance cover amount','online term','claim settlement ratio','do i need life insurance'],
-  summary: 'The only reason to buy life insurance is to protect people who depend on your income if you die early. A pure term plan does exactly that, cheaply: if you die during the term your family gets the cover; if you live, nothing comes back, and that is fine. It is the price of protection, not a waste.',
+  summary: 'The only reason to take life insurance is to protect people who depend on your income if you die early. A pure term plan does exactly that, cheaply: if you die during the term your family gets the cover; if you live, nothing comes back, and that is fine. It is the price of protection, not a waste.',
   rules: [
     'Cover needed: 8-10 times your yearly take-home income, or 15-20 times your yearly spending.',
     'Add cover equal to your loans (home, car, personal, education, card). For a big home loan, buy a separate term cover for the full loan rather than the bank\'s reducing cover tied to the EMI.',

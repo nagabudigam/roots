@@ -1816,6 +1816,50 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'all read right'})`);
   }
   /* ---- p4-e2e-check end ---- */
+  /* ---- p4-e2e2-family: round 3 for Family, the copies and Learn (made-up families: desktop/fixtures/agree-madeup.js) ---- */
+  { const FX = require('./fixtures/agree-madeup.js'), FAM = Object.keys(FX);
+    const TX = `const FMT0=window.fmt, fmtS=x=>FMT0(x).replace(/[\\u00a0\\u202f]/g,' '), tx=h=>{const d=document.createElement('div'); d.innerHTML=typeof h==='string'?h:(h&&(h.html||h.body))||''; return (d.textContent||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ')};
+      const ALL={${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}}; const TK={about:1,flow:1,inv:1,loans:1,ins:1,plan:1,file:1,net:1,next:1,missing:1,goals:1,fall:1,first:1,items:1,lines:1};`;
+    await check('p4-e2e2-family: a 30% fall is one figure on all shares: the phone page, People › Ups and downs and Our money rules give the same shares total and the same loss (six families)', `${TX}
+      const bad=[], out=[]; for(const f of Object.keys(ALL)){ ALL[f](); const f0=wlFallAt(), P=mixPlan(), eq=P&&P.eqAmt||0, R=mrRules();
+        const ph=tx(hoPhone({ticks:TK})); let pe=''; try{pe=tx(wlCard())}catch(e){bad.push(f+' wlCard threw')}
+        if(R&&Math.round(R.fall.loss)!==Math.round(f0)) bad.push(f+': rules '+R.fall.loss+' vs '+f0);
+        if(f0>0){if(!ph.includes(fmtS(eq)+' in shares')||!ph.includes(fmtS(f0)+' less')) bad.push(f+': phone'); if(pe&&(!pe.includes(fmtS(eq)+' with goal money counted')||!pe.includes(fmtS(f0)+' less'))) bad.push(f+': People')}
+        else if(!/in shares yet/.test(ph)) bad.push(f+': phone empty');
+        if(/long-term money would show/.test(ph)) bad.push(f+': old phone words'); out.push(f+' '+fmtS(f0)+' on '+fmtS(eq))}
+      return JSON.stringify({ok:!bad.length,why:(bad.length?bad.join(' | ')+' · ':'')+out.join(', ')})`);
+    await check('p4-e2e2-family: no spending typed (carer): the full copy, the phone page, the copy dialog and the pack say it is not known, never ₹0 free or a month "over"', `${TX}
+      ALL.carer(); const fl=tx(hoFull({ticks:TK})), ph=tx(hoPhone({ticks:TK})), hint=hoCopyParts('phone').find(x=>x[0]==='next')[2], pk=tx(hoPackPages(true));
+      const ok=/Free after all of these ?not known yet/.test(fl)&&!/Free after all of these ₹/.test(fl)&&!/Free after spending/.test(ph)&&/not typed in Roots yet/.test(ph)&&/not typed yet/.test(hint)&&!/Each month ?₹[\\d,.]+( L| Cr)? (over|short)/.test(pk)&&/Must-pay spending each month ?not typed yet/.test(pk);
+      return JSON.stringify({ok,why:hint+' · '+(fl.match(/Free after all of these[^A-Z]{0,20}/)||['?'])[0]})`);
+    await check('p4-e2e2-family: a retired couple is not told about EMIs, SIPs or a life insurer: phone page, Check-up step 1 and the first steps', `${TX}
+      ALL.retired(); const ph=tx(hoPhone({ticks:TK})), cf=(mbCells().find(c=>c.k==='cf')||{}).act||'', st=hoPack().steps.join(' ');
+      const ok=!/EMIs, premiums and SIPs|Keep every SIP|SIPs ₹/.test(ph)&&!/what you invest|EMIs/.test(cf)&&/^Spending and premiums come to/.test(cf)&&!/insurer of any life cover|last salary/.test(st)&&/pension office/.test(st)&&/Leave the funds invested/.test(ph);
+      return JSON.stringify({ok,why:cf.slice(0,60)+' · '+(st.match(/Call [^.]*\\./)||['?'])[0]})`);
+    await check('p4-e2e2-family: a one-person family (empty): no "husband or wife", take-home words (not pension) for a 30-year-old, "If you…" titles, and "nothing to check yet" on the phone', `${TX}
+      ALL.empty(); const fl=hoFull({who:'spouse',ticks:TK}), ft=tx(fl.body), ph=tx(hoPhone({ticks:TK})); hoUI={k:'copy',who:'spouse',kind:'phone',ticks:{}}; const cb=tx(hoCopyBody()); hoUI=null;
+      const lb=hoCopyParts('phone').find(x=>x[0]==='first')[1], fu=tx(fuWills()), pk=tx(hoPackPages(true));
+      const ok=!/husband or wife/i.test(ft+cb)&&/For a family member/.test(ft)&&!/Pension and other income/.test(ft)&&/^If you pass away/.test(lb)&&/If you are not there, is everything in order/.test(fu)&&!/one of us/.test(pk)&&!/Nothing missing: 0 of/.test(ph)&&/Nothing to check yet/.test(ph);
+      return JSON.stringify({ok,why:fl.title+' · '+lb})`);
+    await check('p4-e2e2-family: the full copy’s Investments table and the dialog leave out property and jewellery (agInv’s rule) and say so; PF and NPS are named under the month (sample)', `${TX}
+      ALL.sample(); const H=state.holdings.filter(h=>h.value>0&&h.cls!=='realestate'&&!ownJewel(h)), sum=H.reduce((s,h)=>s+h.value,0), fl=tx(hoFull({ticks:TK})), hint=hoCopyParts('full').find(x=>x[0]==='inv')[2];
+      const inv=(fl.match(/Investments ?Holding.*?Not in this table[^.]*\\./)||[''])[0], b=budget(), cnt=H.length+' holdings'+fmtS(sum);
+      const ck={noApt:!/Apartment/.test(inv),cnt:inv.includes(cnt),note:/Not in this table, but counted in What you own at the top: property/.test(inv),hint:hint.replace(/[\\u00a0\\u202f]/g,' ')===H.length+' holdings, '+fmtS(sum),pf:b.cut>0&&fl.includes('PF and NPS, '+fmtS(b.cut)+' a month')}, ok=Object.values(ck).every(Boolean);
+      return JSON.stringify({ok,why:hint+' · '+Object.keys(ck).filter(k=>!ck[k]).join(',')+' · '+(inv.match(/Not in this table[^.]*/)||['?'])[0]})`);
+    await check('p4-e2e2-family: Wills & nominees says the PDF is not in Roots (not "no paper"); children keep their whole names; the pack says "Section 5, in part 2"; Things that apply say the aim is for one person', `${TX}
+      ALL.sample(); state.members.push({id:'p4e2kid',name:'Test Kid',rel:'child',birth:YEAR-5,income:0}); const w=tx(ffWills()), fu=tx(fuWills()), pk=tx(hoPackPages(true));
+      tab='guide'; sub.guide='apply'; render(); const ap=document.getElementById('main').textContent.replace(/\\s+/g,' '); tab='dash'; render();
+      const ok=!/no policy paper kept yet/.test(w)&&/the policy PDF is not in Roots yet/.test(w)&&/Test Kid/.test(fu)&&!/for Child and Test\\b(?! Kid)/.test(fu)&&!/under 5, Every item/.test(pk)&&/Section 5, in part 2/.test(pk)&&!/[a-z] and [^,.]+ and others/.test(pk)&&/life cover aim on you alone/.test(ap);
+      return JSON.stringify({ok,why:(fu.match(/guardian for [^;.]*/)||['?'])[0]})`);
+    await check('p4-e2e2-family: Learn: the Library tab counts every book it shows, and no book blurb or flagged note says "best", "buy" or "sell"', `
+      tab='learn'; lnS.mode='lib'; lnS.lb=''; lnQ.q=''; render(); const m=document.getElementById('main'), cards=m.querySelectorAll('.ln-grid > *').length, seg=m.querySelector('.seg').innerText.replace(/\\s+/g,' '), n=+(seg.match(/Library · (\\d+) books/)||[0,0])[1];
+      const bl=lnBooks().map(b=>b.blurb||'').join(' '), T=kbTopics(), tt=id=>{const t=T.find(x=>x.id===id); return t?t.title+' '+t.summary:''};
+      const flag=['life-insurance-term','ggwm-protect','fg-complexity','apoa-investor-education'].map(tt).join(' ');
+      lnS.mode='box'; tab='dash'; render();
+      const ok=n>0&&n===cards&&!/\\bBest for\\b/.test(bl)&&!/\\b(buy|best|sell|selling|advisers)\\b/i.test(flag);
+      return JSON.stringify({ok,why:'tab '+n+' books, '+cards+' cards'})`);
+  }
+  /* ---- p4-e2e2-family end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
@@ -1852,11 +1896,12 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const full=lnFull(), lib=lnLib(), tp=lnTopics(), k=kbFind('old or new tax regime'), tx=kbText(kbTopics().find(t=>t.id==='rn-gains'));
       const ok=full.length===4&&lib.length===77&&!full.some(b=>b.own)&&!lib.some(b=>b.own)&&!tp.some(t=>t.book.own)&&k.some(t=>t.id==='rn-regime')&&!/\\{\\{/.test(tx)&&tx.includes(fmt(rule('ltcg.limit')));
       return JSON.stringify({ok,why:full.length+' in full, '+lib.length+' in the library; Ask finds '+(k[0]&&k[0].id)})`);
+    /* p4-e2e2-family: the Library tab counts every book its page shows (4 read in full + 77 as short notes): 77 → 81 */
     await check('p4-learn: Learn › Roots’ notes lists all 18 in groups with “How Roots works it out” and “See it in Roots”; a page’s Learn link opens its note', `${S} ${BAD}
       tab='learn'; lnS.mode='own'; lnQ.q=''; render(); const m=document.getElementById('main'), t=m.textContent, n=m.querySelectorAll('#lnList details.ln-tp').length, see=m.querySelectorAll('[data-rnat]').length, seg=m.querySelector('.seg').innerText.replace(/\\s+/g,' ');
       lnS.mode='box'; tab='needs'; sub.needs='draw'; render(); const c=document.querySelector('#main [data-p4ln="rn-buckets"]'); c&&c.click(); await new Promise(r=>setTimeout(r,60));
       const open=tab==='learn'&&lnS.mode==='own'&&[...document.querySelectorAll('#lnList details.ln-tp')].some(d=>d.open&&d.dataset.id==='rn-buckets');
-      const ok=n===18&&see===18&&/How Roots works it out/.test(t)&&/Roots’ notes · 18/.test(seg)&&/Library · 77 books/.test(seg)&&!!c&&open&&!junk(t)&&!words(t);
+      const ok=n===18&&see===18&&/How Roots works it out/.test(t)&&/Roots’ notes · 18/.test(seg)&&/Library · 81 books/.test(seg)&&!!c&&open&&!junk(t)&&!words(t);
       lnS.mode='box'; return JSON.stringify({ok,why:n+' notes, '+see+' “See it” buttons; chip '+!!c+', opens '+open})`);
     await check('p4-learn: every new page carries its “Learn ·” link on the sample, the made-up big family and a made-up single earner; a family with no earner yet (empty) gets the cannot-work link on Insurance’s first card and a retired family does not; the credit-score link shows on the closed fold’s title line', `${BAD}
       const out=[]; for(const f of [()=>{state=sample()},()=>{${FX.big}},()=>{${FX.single}},()=>{${FX.retired}},()=>{${FX.empty}}]){f(); const miss=[]; let t='';

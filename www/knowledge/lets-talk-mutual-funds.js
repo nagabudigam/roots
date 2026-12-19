@@ -72,7 +72,7 @@ window.ROOTS_KB.books.push({
 
 { id: 'equity-fund-categories', ch: 4, title: 'Equity fund categories: which ones a family needs', go: 'mix',
   tags: ['equity fund','equity funds','large cap','largecap','mid cap','midcap','small cap','smallcap','multi cap','multicap','flexi cap','flexicap','large and mid cap','focused fund','value fund','contra','dividend yield','sectoral','thematic','elss','market cap'],
-  summary: 'Large-caps are the top 100 listed companies, mid-caps the 101st to 250th, and small-caps the rest. Small-caps swing the most, and you need to hold them for a decade. Of the 11 equity categories the book finds six useful: large-cap (best taken as a Sensex or Nifty 50 index fund), mid-cap, small-cap, large-and-mid-cap, multi-cap and ELSS.',
+  summary: 'Large-caps are the top 100 listed companies, mid-caps the 101st to 250th, and small-caps the rest. Small-caps swing the most, and you need to hold them for a decade. Of the 11 equity categories the book finds six useful: large-cap (simplest as a Sensex or Nifty 50 index fund), mid-cap, small-cap, large-and-mid-cap, multi-cap and ELSS.',
   rules: [
     'Most active large-cap funds no longer beat their benchmark: use a low-cost Sensex or Nifty 50 index fund instead.',
     'Prefer multi-cap (at least 25% each in large, mid and small) to flexi-cap, which tends to sit mostly in large-caps.',
