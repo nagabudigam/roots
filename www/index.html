@@ -6614,6 +6614,40 @@ body[data-sec=plan] #needsOut .sc-rl a{text-decoration:none;font-weight:600;colo
 .ch-log{display:flex;flex-direction:column}.ch-lr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0;border-top:1px solid var(--border);font-size:13px}
 .ch-lt{color:var(--text3);font-size:12px;min-width:104px;font-variant-numeric:tabular-nums}.ch-lb{flex:1;min-width:200px}.ch-lu{opacity:.7}.ch-lr .btn{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:2px 10px;font-size:12.5px}.ch-lr .btn .ic{width:13px;height:13px;margin:0}
 /* p3-files css end */
+/* p4-home css: Wave 4 home. "Worth a look" under the next step (Home), its fold in Check-up, the "Look closer" page card. Scoped to .hm-look, .hm-lk*, .hm-pg* */
+.hm-look{margin-top:14px;padding-top:12px;border-top:1px solid var(--grid)}
+.hm-look.hm-lkall{margin:0;padding:0;border:0}
+.hm-look.hm-lkall>.hint{margin:0 0 4px}
+.hm-lkh{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}
+.hm-lkh>b{font-size:13px;font-weight:600;color:var(--text2)}
+.hm-lkh>.lnk{margin-left:auto;font-size:13px;white-space:nowrap;padding:0;min-height:0}
+.hm-lk{all:unset;box-sizing:border-box;display:flex;align-items:flex-start;gap:9px;width:100%;padding:8px 0;font-size:13.5px;line-height:1.4;color:var(--text);cursor:pointer;text-wrap:pretty}
+.hm-lk+.hm-lk{border-top:1px solid var(--grid)}
+.hm-lk>.ic:first-child{width:15px;height:15px;flex:none;margin-top:2px;color:var(--text2)}
+.hm-lk.bad>.ic:first-child{color:var(--tl-red)}
+.hm-lk.mid>.ic:first-child{color:var(--tl-amber)}
+.hm-lk.ok>.ic:first-child{color:var(--tl-green)}
+.hm-lk>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.hm-lk>span>b{font-weight:600}
+.hm-lk>.ic:last-child{width:14px;height:14px;flex:none;margin-top:3px;color:var(--axis)}
+.hm-lk:hover>span{color:var(--accent)}
+.hm-lk:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.hm-lkp{margin:6px 0 0}
+.card.hm-pg{margin-top:14px}
+.hm-pg>.sub{margin-bottom:12px}
+.hm-pgg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px}
+@media (max-width:1180px){.hm-pgg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.hm-pgg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.hm-pgl small{display:none}.hm-pgl{padding:5px 0}.hm-pgl b{font-size:13.5px}}
+.hm-pgc{min-width:0}
+.hm-pgh{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text2);margin:0 0 4px}
+.hm-pgl{all:unset;box-sizing:border-box;display:flex;align-items:flex-start;gap:9px;width:100%;padding:6px 0;cursor:pointer;min-width:0}
+.hm-pgl>.ic{width:16px;height:16px;flex:none;margin-top:2px;color:var(--text2)}
+.hm-pgl>span{display:flex;flex-direction:column;min-width:0}
+.hm-pgl b{font-size:14px;font-weight:600;color:var(--accent)}
+.hm-pgl small{font-size:12.5px;line-height:1.35;color:var(--text2);overflow-wrap:anywhere}
+.hm-pgl:hover b{text-decoration:underline}
+.hm-pgl:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+/* p4-home css end */
 </style>
 </head>
 <body>
@@ -23920,6 +23954,165 @@ function chLogCard(){
 {const o=stBody; stBody=function(k){const r=o.apply(this,arguments); try{if(k==='ask'&&state&&typeof ASK_ON!=='undefined'&&ASK_ON) return r+chLogCard()}catch(e){console.error(e)} return r}}
 /* p3-files js end */
 
+/* p4-home js start */
+/* Wave 4 · home (19 Dec 2026), the join-up wave. Home stays calm: "Your next step" as before, then a short "Worth a look" list
+   of at most 3 lines, watch-outs first, taken from the Wave 3 pages' own owner functions. Everything else is one click away:
+   Check-up › Money box gets a "Worth a look" fold with every line, and a "Look closer" card that opens each new page; Your plan
+   gets the same card. ⌘K lists every new page by a plain name (the ones that sit inside a page too).
+   Owner functions (every screen calls these): hmLooks() (the lines, ranked), hmPageList() (the 18 new pages, by sidebar section),
+   hmGoTo(k) (opens a page or line). hmStressWord() keeps the five stress tests' worst word, worked out once after Home has
+   drawn (the tests run the 300-run market test several times), then fills the list in place.
+   Nothing here runs at load except wrapping functions and adding listeners. No new state. */
+let hmStM={k:'',v:null}, hmStT=0;
+function hmStKey(){try{const S=state; return hashTxt(JSON.stringify([S.members,S.holdings,S.loans,S.goals,S.expenses,S.incomes,S.policies.map(p=>[p.premium,p.type,p.owner,p.cover,p.who]),S.levers,S.assume||null,S.efMonths,S.efOpt,S.city,S.applies||null,YEAR,NOW.getMonth()]))}catch(e){return ''}}
+/* the stress tests' worst result: {w,t,more} · null when they do not apply · undefined while not worked out yet (now=false) */
+function hmStressWord(now){
+  if(!state||typeof scStress!=='function') return null; const k=hmStKey(); if(k&&hmStM.k===k) return hmStM.v;
+  if(!now){hmStLater(); return undefined}
+  let v=null; try{const X=scStress(); if(X&&X.tests&&X.tests.length){const T=X.tests.filter(x=>x.v!=='na').slice().sort((a,b)=>SC_RANK[a.v]-SC_RANK[b.v]); const w=T[0];
+    if(w) v={w:w.v,t:String(w.t||''),more:T.filter(x=>x!==w&&SC_RANK[x.v]<=SC_RANK.short&&SC_RANK[w.v]<=SC_RANK.short).length}}}catch(e){console.error(e)}
+  hmStM={k,v}; return v;
+}
+function hmStLater(){clearTimeout(hmStT); hmStT=setTimeout(()=>{try{if(!state||locked||editing) return; hmStressWord(true); hmLookPatch()}catch(e){console.error(e)}},450)}
+/* every new page from Wave 3, by the sidebar section it sits in: k, group, plain name, a short question, where it sits, icon */
+function hmPageList(){
+  return [
+    ['safe','Money in & out','Safe to spend','What we can spend this month','Income & spending › Summary','wallet'],
+    ['years','Money in & out','Year by year','Money in and out, every year','Income & spending › Year by year','calendar'],
+    ['tax','Money in & out','Tax','Old or new regime, and the tax each of you pays','Income & spending › Tax','scale'],
+    ['gains','What you own','Gains','This year’s gains and the tax-free room','Investments › Gains','trend'],
+    ['bands','What you own','Our mix bands','Is each pot of money inside its band?','Investments › Our mix','pie'],
+    ['funds','What you own','Fund health','A score out of 100 for your funds','Investments › Fund health','bars'],
+    ['ledger','What you own','Statement files','Every file you dropped, and what it changed','Investments › Statements','file'],
+    ['home','What you own','Rent or own','Rent or own a bigger home: what each leaves you','Property','house'],
+    ['prepay','What you owe','Pay early or invest','Pay the home loan early, or invest the money?','Loans › Pay early or invest','scale'],
+    ['credit','What you owe','Credit scores','What your scores mean for your loans','Loans › Your loans','gauge'],
+    ['cw','Protection','If an earner cannot work','What comes in if an accident or illness stops a salary','Insurance › Other','umbrella'],
+    ['plans','Your future','Plans side by side','Try a what-if next to today','Goals & retirement › Plans','clipboard'],
+    ['stress','Your future','Stress tests','Five things that could go wrong','Goals & retirement › Stress tests','gauge'],
+    ['draw','Your future','Taking money out','An income from your savings once work stops','Goals & retirement › Taking money out','repeat'],
+    ['rules','Your future','Our money rules','What we agreed to do when markets fall','Goals & retirement › Your plan','list'],
+    ['briefs','Your future','Briefs for a professional','For a CA, a lawyer or a SEBI-registered investment adviser','Goals & retirement › Your plan','handshake'],
+    ['pack','Family','If one of us is not there','What to do in the first 30 days','Family › If one of us is not there','clipboard'],
+    ['ro','Family','Read-only copy','A locked page someone can read but not change','Settings › Backup & sharing','lock']
+  ].map(([k,g,l,q,w,i])=>({k,g,l,q,w,ic:ICONS[i]?i:'file',kw:({safe:'budget limits optional',ledger:'ledger files dropped import history undo',credit:'cibil report',cw:'disability accident illness income',rules:'exit worksheet signed policy market fall',ro:'share phone locked page',briefs:'ca lawyer adviser handoff',plans:'what if compare scenarios',stress:'what if goes wrong',draw:'swp buckets pension income',home:'buy house rent',prepay:'prepay part payment',pack:'death first 30 days'})[k]||''}));
+}
+/* where each page or line opens: a tab and sub-tab (and the card to scroll to), or the page's own opener */
+function hmGoSpec(k){
+  return ({safe:{t:'flow',s:'sum',el:'#spSafe'},years:{t:'flow',s:'years'},tax:{t:'flow',s:'tax'},spout:{t:'flow',s:'out'},
+    gains:{t:'data',s:'gains'},txstep:{t:'data',s:'gains',el:'#txStep'},bands:{t:'data',s:'mix'},funds:{t:'data',s:'funds'},ledger:{t:'data',s:'stmts',el:'#flCard'},
+    home:{fn:()=>typeof lfHomeGo==='function'?lfHomeGo():hmGoTab('data','prop')},prepay:{t:'data',s:'prepay'},credit:{fn:()=>foldGo('credit','data','loans')},
+    cw:{tap:{lfcwgo:'1'}},plans:{t:'needs',s:'plans'},stress:{t:'needs',s:'stress'},draw:{t:'needs',s:'draw'},retire:{t:'needs',s:'retire'},
+    rules:{tap:{act:'mrGo'}},briefs:{t:'needs',s:'plan',el:'#hoHelp',pre:()=>{if(typeof ypMode!=='undefined') ypMode='goes'}},
+    pack:{t:'guide',s:'pack'},ro:{tap:{ho:'sheet'}},wl:{tap:{act:'wlGo'}},look:{fn:()=>foldGo('hm-look','sugg','check')}})[k]||null;
+}
+function hmGoTab(t,s,el){editing=null; tab=t; if(s) sub[t]=s; render();
+  if(!el){window.scrollTo(0,0); return} setTimeout(()=>{const e=document.querySelector(el); if(e){e.scrollIntoView({block:'start'}); window.scrollBy(0,-70)} else window.scrollTo(0,0)},40)}
+function hmGoTo(k){
+  const G=hmGoSpec(k); if(!G||!state||locked) return false; editing=null;
+  try{kpOpen=false}catch(e){}
+  if(G.pre) G.pre(); if(G.fn){G.fn(); return true} if(G.tap){palTap(G.tap); return true}
+  hmGoTab(G.t,G.s,G.el); return true;
+}
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-hmgo]'); if(!b||!state||locked) return; e.preventDefault(); e.stopPropagation(); hmGoTo(b.dataset.hmgo)},true);
+/* the lines worth a look, ranked: watch-outs (bad, then mid) before the rest, each kind in protection-first order.
+   w: 'bad' | 'mid' (watch-outs, red / amber with an icon) · 'info' (worth a look) · 'ok' (all is well: Check-up only).
+   Each line: {k, w, ic, h (HTML, data escaped), go (hmGoTo key), o (order)}. Returns {all, top (Home's 3), watch, pending}. */
+function hmLooks(){
+  const L=[], add=(k,w,i,h,go,o)=>L.push({k,w,ic:ICONS[i]?i:'eye',h,go,o}), T=s=>String(s==null?'':s).replace(/<[^>]+>/g,''); let pending=false;
+  if(!state||!hasData()) return {all:[],top:[],watch:0,pending:false};
+  /* 1 · stress tests (scen): the worst word */
+  try{const S=hmStressWord(false); if(S===undefined) pending=true; else if(S&&SC_V[S.w]){const V=SC_V[S.w];
+    add('stress',S.w==='holds'?'ok':S.w==='tight'?'mid':'bad','gauge',`<b>Stress tests:</b> ${S.w==='holds'?'every test holds':`${V[0]} · ${esc(S.t)}${S.more?` · ${S.more} more ${S.more===1?'test does':'tests do'} not hold`:''}`}`,'stress',1)}}catch(e){console.error(e)}
+  /* 2 · optional spending (spend): past what is safe this month; else the top check on regular payments */
+  try{const Lm=typeof spLimitsNow==='function'?spLimitsNow():null, S=Lm?Lm.S:typeof spSafe==='function'?spSafe():null, cfNext=(()=>{try{const n=mbSum().next; return !!n&&n.k==='cf'}catch(e){return false}})();
+    /* when the next step is cash flow, "Your next step" already says the spending runs past the pay: no second line */
+    if(cfNext&&((Lm&&Lm.past>0)||(S&&S.safe<=0))){}
+    else if(Lm&&Lm.past>0) add('spend','bad','wallet',`<b>Optional spending:</b> about ${fmt(Lm.past)} past what is safe to spend in ${esc(S.mon)}`,'safe',2);
+    else if(S&&S.safe<=0&&S.take>0) add('spend','bad','wallet',`<b>Optional spending:</b> no room this month`,'safe',2);
+    else{const C=typeof spChecks==='function'?spChecks():[]; const c=C[0], x=c&&spCheckHtml(c,false); if(x&&x.h) add('spchk','info','receipt',`<b>Money out:</b> ${T(x.h)}`,'spout',2)}}catch(e){console.error(e)}
+  /* 3 · retirement with each account's rules and medical costs (draw) */
+  try{const X=typeof drRet==='function'?drRet():null; if(X&&isFinite(X.likely)&&isFinite(X.aim)&&X.aim>0)
+    add('retire',X.ok?'ok':'bad','umbrella',X.ok?`<b>Retirement:</b> still on track with each account’s rules and medical costs · ${fmt(X.likely)} likely against ${fmt(X.aim)} needed`:`<b>Retirement:</b> short once each account’s rules and medical costs are counted · ${fmt(X.likely)} likely against ${fmt(X.aim)} needed`,'retire',3)}catch(e){console.error(e)}
+  /* 4 · our mix bands (mix) */
+  try{const B=typeof mixBands==='function'?mixBands():null; if(B&&B.pots.some(p=>p.has)){const n=B.out.length;
+    add('bands',n?'mid':'ok','pie',n?`<b>Our mix:</b> ${n===1?'one pot is':n+' pots are'} outside ${n===1?'its':'their'} band · new money goes to the short side first`:'<b>Our mix:</b> every pot is inside its band','bands',4)}}catch(e){console.error(e)}
+  /* 5 · able and willing (mix): the questions about ups and downs */
+  try{if(typeof willFam==='function'&&state.holdings.some(h=>h.value>0&&h.cls!=='realestate')&&adults().some(m=>working(m)||m.rel==='self')){const W=willFam(); if(!W.any) add('willing','info','sliders','<b>Ups and downs:</b> answer three questions, so Roots can set how much goes into shares','wl',5)}}catch(e){console.error(e)}
+  /* 6 · this year's tax-free gains (tax) */
+  try{const X=typeof txReviewStep==='function'?txReviewStep():null; if(X&&X.t) {const m=/:\s*(.+)$/.exec(String(X.t)); add('tx-gains','info','trend',m?`<b>Tax-free gains to book this year:</b> ${esc(m[1])}`:esc(X.t),'txstep',6)}}catch(e){console.error(e)}
+  /* 7 · statements due (files): counts only, no amounts */
+  try{const F=typeof flNext==='function'?flNext():[], due=F.filter(r=>!(r.t>Date.now())), n=due.reduce((s,r)=>s+(r.n||1),0);
+    if(n) add('files','info','file',`<b>Statements:</b> ${n===1?'one is':n+' are'} due · drop ${n===1?'it':'them'} in Investments › Statements`,'ledger',7)}catch(e){console.error(e)}
+  /* 8 · credit scores (loan), only with a loan */
+  try{if(state.loans.some(l=>l.balance>0)&&typeof creditScores==='function'){const C=creditScores(); const t=C&&C.status&&C.status.t;
+    if(t==='Old'||t==='Not typed') add('credit','info','gauge',`<b>Credit scores:</b> ${t==='Old'?'the last report is old':'not typed yet'} · type them from a fresh free report`,'credit',8)}}catch(e){console.error(e)}
+  /* 9 · home loan: pay early or invest (loan), when a home loan has an EMI and a rate */
+  try{const P=typeof prepayPlan==='function'?prepayPlan():null; if(P&&!P.none&&P.verdict){const v=P.verdict==='tie'?'close to a tie':P.verdict==='invest'?'investing is likely ahead':'paying early is likely ahead';
+    add('prepay','info','scale',`<b>Home loan:</b> pay early or invest? On your figures, ${v}`,'prepay',9)}}catch(e){console.error(e)}
+  /* 10 · fund health score (funds) */
+  try{const F=typeof fhScore==='function'?fhScore():null; if(F&&F.ok&&isFinite(F.score)){const n=(F.lost||[]).length;
+    add('funds',n?'info':'ok','bars',`<b>Fund health:</b> your funds score ${Math.round(F.score)} out of 100${n?` · ${n} ${n===1?'thing':'things'} to look at`:''}`,'funds',10)}}catch(e){console.error(e)}
+  const R={bad:0,mid:1,info:2,ok:3}; L.sort((a,b)=>R[a.w]-R[b.w]||a.o-b.o);
+  return {all:L,top:L.filter(x=>x.w!=='ok').slice(0,3),watch:L.filter(x=>x.w==='bad'||x.w==='mid').length,pending};
+}
+function hmLkIc(x){return ic(x.w==='bad'?'alertc':x.w==='mid'?'alert':x.w==='ok'?'okc':x.ic)}
+function hmLkWord(w){return {bad:'Watch out',mid:'Watch out',info:'Worth a look',ok:'In place'}[w]||''}
+function hmLkRow(x){return `<button type="button" class="hm-lk ${x.w}" data-hmgo="${esc(x.go)}" data-hmk="${esc(x.k)}" aria-label="${esc(hmLkWord(x.w))}: ${esc(x.h.replace(/<[^>]+>/g,''))}">${hmLkIc(x)}<span>${x.h}</span>${ic('chev')}</button>`}
+/* Home: under "Your next step", at most 3 lines; "See all" opens the full list in Check-up */
+function hmLookHTML(X){
+  X=X||hmLooks(); if(!X.top.length) return X.pending?'<div class="hm-look hm-lkw" data-hml="home" hidden></div>':'';
+  const more=X.all.length-X.top.length;
+  return `<div class="hm-look" data-hml="home"><div class="hm-lkh"><b>Worth a look</b>${more>0?`<button type="button" class="lnk" data-hmgo="look">See all ${X.all.length} ›</button>`:''}</div>${X.top.map(hmLkRow).join('')}</div>`;
+}
+/* Check-up: every line, in one fold */
+function hmLookFold(){
+  const X=hmLooks(); if(!X.all.length&&!X.pending) return '';
+  const st=X.watch?{t:`${X.watch} watch-out${X.watch>1?'s':''}`,k:X.all.some(x=>x.w==='bad')?'bad':'mid'}:{t:'Nothing urgent',k:'na'};
+  const fig=X.all.filter(x=>x.w!=='ok').length?`${X.all.filter(x=>x.w!=='ok').length} to look at${X.all.some(x=>x.w==='ok')?` · ${X.all.filter(x=>x.w==='ok').length} in place`:''}`:'all in place';
+  const inner=`<div class="hm-look hm-lkall" data-hml="all"><p class="hint">From the pages that go deeper than the money box. Watch-outs first; each line opens its page.</p>${X.all.map(hmLkRow).join('')}${X.pending?'<p class="hint hm-lkp">Working out the stress tests…</p>':''}</div>`;
+  return fold('hm-look','Worth a look',fig,st,inner,{icon:'eye'});
+}
+/* after the stress tests are worked out: redraw the lists in place (no full render, so the page does not jump) */
+function hmLookPatch(){
+  for(const el of document.querySelectorAll('#main [data-hml]')){const X=hmLooks();
+    if(el.dataset.hml==='home'){const h=hmLookHTML(X); if(h) el.outerHTML=h; else el.remove()}
+    else{const d=el.closest('details.fold'); if(d){const t=document.createElement('template'); t.innerHTML=hmLookFold(); const n=t.content.firstElementChild; if(n){n.open=d.open; d.replaceWith(n)}}}}
+  try{if(typeof p3sBalance==='function') p3sBalance()}catch(e){}
+}
+/* the "Look closer" card: every new page, by sidebar section */
+function hmPagesCard(where){
+  const P=hmPageList(), G=[...new Set(P.map(p=>p.g))];
+  return `<div class="card hm-pg noprint" id="hmPages"><h2>Look closer</h2><p class="sub">${where==='plan'?'The pages behind this plan':'The pages behind these checks'}, by where they sit. Each opens the page itself.</p>
+    <div class="hm-pgg">${G.map(g=>`<div class="hm-pgc"><div class="hm-pgh">${esc(g)}</div>${P.filter(p=>p.g===g).map(p=>`<button type="button" class="hm-pgl" data-hmgo="${p.k}" title="${esc(p.w)}">${ic(p.ic)}<span><b>${esc(p.l)}</b><small>${esc(p.q)}</small></span></button>`).join('')}</div>`).join('')}</div></div>`;
+}
+/* Home: the list joins the next-step card (after Our steps' late line, if any) */
+{const h0=hmNext; hmNext=function(S){const v=h0.apply(this,arguments);
+  try{if(!state||tab!=='dash'||scope||!hasData()) return v; const L=hmLookHTML(); if(!L) return v; const i=v.lastIndexOf('</div>'); return i>0?v.slice(0,i)+L+v.slice(i):v}catch(e){console.error(e); return v}}}
+/* Check-up › Money box: the fold leads "More checks"; the card ends the page (the rules-of-thumb line still comes last) */
+{const c0=cuLadder; cuLadder=function(){let h=c0.apply(this,arguments);
+  try{if(!state||!hasData()||typeof h!=='string') return h; const f=hmLookFold();
+    if(f){const m='<div class="cu-more"><div class="fold-l">', i=h.indexOf(m);
+      if(i>=0) h=h.slice(0,i+m.length)+f+h.slice(i+m.length);
+      else{const j=h.indexOf('<p class="hint" style="margin:10px 0 14px">'), blk=`<div class="mb-g cu-mg">More checks</div><div class="cu-more">${foldList([f])}</div>`; h=j>=0?h.slice(0,j)+blk+h.slice(j):h+blk}}
+    h+=hmPagesCard('check')}catch(e){console.error(e)} return h}}
+/* Your plan: the same card, above "Get help from a professional" */
+{const o=vNeeds; vNeeds=function(){let r=o.apply(this,arguments);
+  try{if(state&&hasData()&&sub.needs==='plan'&&(typeof ypMode==='undefined'||ypMode!=='rules')&&typeof r==='string'&&!r.includes('id="hmPages"')){const c=hmPagesCard('plan');
+    const i=['<div class="card ho-help','<div class="yp-fine">'].map(m=>r.indexOf(m)).find(x=>x>=0); r=i>=0?r.slice(0,i)+c+r.slice(i):r+c}}catch(e){console.error(e)} return r}}
+/* ⌘K: every new page by its plain name; a page inside a page opens at its card */
+{const p0=palAll; palAll=function(q){const out=p0.apply(this,arguments);
+  try{if(!state) return out; const words=String(q||'').toLowerCase().split(/\s+/).filter(Boolean), have=new Set(out.map(r=>r.l));
+    const sec={'Income & spending':1,'Investments':1,'Loans':1,'Insurance':1,'Goals & retirement':1,'Family':1,'Property':1,'Settings':1};
+    const rows=hmPageList().map(p=>{const s=p.w.split(' › ')[0], l=(sec[s]?s+' · ':'')+p.l, G=hmGoSpec(p.k), same=G&&G.t&&!G.el&&shPages().find(x=>x[0]===G.t&&x[1]===G.s&&String(x[2]).endsWith(' · '+p.l));
+      return {g:'Pages',ic:p.ic,l:same?same[2]:l,k:'',old:p.l+' '+p.q+' '+p.w+' '+p.kw,run:()=>hmGoTo(p.k),same:!!same}});
+    const hit=r=>words.every(w=>(r.l+' '+r.old+' '+r.g).toLowerCase().includes(w));
+    const add=words.length?rows.filter(r=>hit(r)&&!(r.same&&have.has(r.l))).slice(0,4):rows.filter(r=>!r.same&&!have.has(r.l));
+    if(!add.length) return out;
+    if(words.length){let i=out.findIndex(r=>r.g!=='Pages'); if(i<0) i=out.length; out.splice(i,0,...add.map(r=>{r.same=undefined; return r})); return out}
+    for(const r of add){const s=r.l.split(' · ')[0]; let i=-1; out.forEach((x,j)=>{if(x.g==='Pages'&&x.l.split(' · ')[0]===s) i=j}); if(i<0) i=out.map(x=>x.g).lastIndexOf('Pages'); out.splice(i+1,0,r)}
+  }catch(e){console.error(e)} return out}}
+/* p4-home js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
