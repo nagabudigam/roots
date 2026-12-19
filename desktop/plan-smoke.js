@@ -652,7 +652,7 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
       const s=txStep(); const sb=s.people.map(p=>Math.round(p.book)).join(','), you=s.live[0], oldest=you.items[0];
       ${MU} const m=txStep(), mi=m.live[0].items[0];
       state.taxLoss.push({id:uid(),who:a,fy:txFYNow()-2,st:0,lt:500000}); const c=txStep(), cr=c.people[0];
-      const ok=sb==='125000,125000'&&oldest.gain>0&&Math.round(you.book)===125000&&Math.round(m.book)===79000&&Math.round(m.save)===9875&&mi.h.cls==='eqmf'&&mi.approx===false&&/Large cap index/.test(mi.h.name)&&cr.why==='carry'&&cr.book===0&&c.live.length===0;
+      const ok=sb==='125000,125000'&&oldest.gain>0&&Math.round(you.book)===125000&&Math.round(m.book)===79000&&Math.round(m.save)===10270&&/* p4-e2e2-invest: 9875 → 10270: less tax later now adds the 4% cess (79,000 × 12.5% × 1.04), as the exit worksheet does */mi.h.cls==='eqmf'&&mi.approx===false&&/Large cap index/.test(mi.h.name)&&cr.why==='carry'&&cr.book===0&&c.live.length===0;
       return JSON.stringify({ok,why:'sample '+sb+'; made-up '+fmt(m.book)+' from '+mi.h.name.slice(0,12)+'… (statement units first), less tax later '+fmt(m.save)+'; with ₹5 L carried: '+cr.why})`);
     await check('p3-tax: a goal under 3 years away keeps its pot out of the step; "We did it" and "Not this year" are kept per year', `${S}
       const g=state.goals[0], ix=state.holdings.find(h=>h.name==='Index fund SIPs'); g.pot={from:[{h:ix.id,amt:ix.value}]}; g.year=YEAR+1; const s=txStep(); const usesIx=s.live.some(p=>p.items.some(x=>x.h.id===ix.id));
@@ -1816,6 +1816,45 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'all read right'})`);
   }
   /* ---- p4-e2e-check end ---- */
+  /* ---- p4-e2e2-invest: round 3 end-to-end fixes in Investments, Property and Our money rules (made-up families: desktop/fixtures/agree-madeup.js) ---- */
+  { const FX = require('./fixtures/agree-madeup.js');
+    const TXT = `const tx=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ');`;
+    await check('p4-e2e2-invest: Our mix never asks more funds to get new money than the level’s top count (every family); a retired couple with no SIP is offered no new kind and keeps only what it holds', `${TXT}
+      const out=[], bad=[];
+      for(const f of ['sample','single','carer','retired','big']){ ({sample:()=>{${FX.sample}},single:()=>{${FX.single}},carer:()=>{${FX.carer}},retired:()=>{${FX.retired}},big:()=>{${FX.big}}})[f]();
+        const P=mixPlan(), R=mx7Funds(P), t=tx(R.html), m=t.match(/(\\d+) (get new money|to keep)/), n=m?+m[1]:-1, top=MX7_LV[R.lvl].n[1], adds=(t.match(/not held yet/g)||[]).length;
+        if(n<0||n>Math.max(top,R.L.length)) bad.push(f+' '+n+'>'+top); if(f==='retired'&&(m[2]!=='to keep'||adds||n>R.L.length)) bad.push('retired '+m[0]+', adds '+adds);
+        out.push(f+' '+R.L.length+'→'+n+' (top '+top+')')}
+      return JSON.stringify({ok:!bad.length,why:(bad.length?bad.join('; ')+' · ':'')+out.join(', ')})`);
+    await check('p4-e2e2-invest: single: the flexi cap fund does the large & mid cap part, so no Large & mid cap row; Fund health’s “Fewer is fine” points to Our mix', `${TXT} ${FX.single}
+      bkRuleList=null; const R=mx7Funds(mixPlan()), t=tx(R.html), fc=bkAll().find(x=>x.id==='fundcount'), st=fc?tx(fc.step):'';
+      const ok=!/\\+ Large & mid cap/.test(t)&&/does the job of the large & mid cap part/.test(t)&&/5 get new money/.test(t)&&/Our mix shows the kinds/.test(st);
+      return JSON.stringify({ok,why:(t.match(/\\d+ get new money[^.;]*/)||[''])[0]+' · '+st.slice(0,80)})`);
+    await check('p4-e2e2-invest: retired couple: How it may grow does not say “as your pay”; Family stage does not suggest a mid-cap fund; the journey’s fold year is the card’s year', `${TXT} ${FX.retired}
+      tab='data'; sub.data='assets'; scope=''; render(); const HS=state.holdings, g=tx(growCard(HS)), j=tx(journeyCard(HS.filter(h=>!ownJewel(h)))), m=document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ');
+      sub.sugg='mix'; const v=tx(vSugg()), fy=(m.match(/investing since (\\d{4})/)||[])[1], jy=(j.match(/investing since (\\d{4})/)||[])[1];
+      const ok=!/as your pay/.test(g)&&/nothing more added/.test(g)&&!/mid-sized companies/.test(v)&&!!fy&&fy===jy;
+      return JSON.stringify({ok,why:'grow: '+(g.match(/At the growth[^.]*/)||[''])[0].slice(0,110)+' · fold '+fy+' / card '+jy})`);
+    await check('p4-e2e2-invest: Fund health’s cost card runs to the year the last salary stops, as Our mix and Property (single, sample, carer)', `${TXT}
+      const out=[], bad=[];
+      for(const f of ['single','sample','carer']){ ({single:()=>{${FX.single}},sample:()=>{${FX.sample}},carer:()=>{${FX.carer}}})[f]();
+        const C=fhCosts(), R=retireInfo(), ry=Math.round(R.year); if(!C||C.retired||Math.abs(C.end-ry)>1) bad.push(f+' '+(C&&C.end)+' vs '+ry); out.push(f+' '+(C&&C.end)+'/'+ry)}
+      return JSON.stringify({ok:!bad.length,why:out.join(', ')})`);
+    await check('p4-e2e2-invest: this year’s step: “less tax later” adds cess, and Together is the sum of the amounts shown; Gains and Tax say nothing of a “first build”', `${TXT} ${FX.sample}
+      const S=txStep(), c=1+txCessPc()/100, okS=S.live.every(r=>Math.abs(r.save-r.book*S.G.ltRate/100*c)<1); tab='data'; sub.data='gains'; render();
+      const t=document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' '), each=[...t.matchAll(/Less tax later, at most\\s*(?:about )?₹([\\d,]+)/g)].map(m=>+m[1].replace(/,/g,'')), tog=(t.match(/Up to (?:about )?₹([\\d,]+) less tax later/)||[])[1];
+      const sum=each.reduce((a,b)=>a+b,0), ok=okS&&each.length>=2&&!!tog&&+tog.replace(/,/g,'')===sum&&!/first build/.test(t)&&!/first build/.test(tx(vTax()));
+      return JSON.stringify({ok,why:'each '+each.join(' + ')+' = '+sum+', together '+tog})`);
+    await check('p4-e2e2-invest: the import error card no longer says bank statements do not work; the CAS done line counts purchases as the preview does', `${TXT} ${FX.empty}
+      imp={err:'Made-up error for the test.',fileName:'made-up.pdf'}; const t=tx(importCard()); imp=null; const k1=e2iTxKept({tx:178,buys:177}), k2=e2iTxKept({tx:5,buys:5}), k3=e2iTxKept({tx:3});
+      const ok=/bank statements, EPF passbooks/i.test(t)&&!/Bank statements and Excel files locked with a password do not work/.test(t)&&k1==='177 purchases and 1 other transaction'&&k2==='5 purchases'&&k3==='3 transactions';
+      return JSON.stringify({ok,why:k1+' · '+(t.match(/What works:[^.]*\\.[^.]*\\./)||[''])[0].slice(0,120)})`);
+    await check('p4-e2e2-invest: Property for a retired couple: no “close to retirement” line, and the bigger-home check says what a loan means now', `${TXT} ${FX.retired}
+      tab='data'; sub.data='prop'; scope=''; render(); document.querySelectorAll('#main details').forEach(d=>d.open=true); const t=document.getElementById('main').innerText, h=tx(lfHomeCard());
+      const ok=!/close to retirement/.test(t)&&/With work stopped, avoid a new property loan/.test(t)&&/Work has stopped, so a new loan/.test(h);
+      return JSON.stringify({ok,why:(h.match(/Work has stopped[^.]*/)||['no note'])[0].slice(0,90)})`);
+  }
+  /* ---- p4-e2e2-invest end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
