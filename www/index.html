@@ -25517,7 +25517,7 @@ function rpt4Tax(eb){
   const asOf=typeof txAsOf==='function'?txAsOf():'To check with a CA', X=F?F.X:[];
   const who=id=>member(id)?esc(member(id).name):'Shared';
   const reg=X.length?`<h2>Old or new regime, for each earner</h2>${rpt4Tbl(['Earner','#Salary before tax','#Old regime','#New regime','Lower'],X.map(x=>[`<b>${esc(x.I.m.name)}</b><span class="s">employer cuts tax under the ${x.I.regime==='old'?'old':'new'} regime</span>`,fmt(x.gross)+(x.est?'<span class="s">worked back from take-home pay</span>':''),fmt(x.old.total),fmt(x.new.total),x.lower==='same'?'The same':`<b>${x.lower==='old'?'Old':'New'} regime</b><span class="s">${fmt(x.diff)} less a year</span>`]),X.length>1?`<tr class="tot"><td>Family</td><td></td><td class="n">${fmt(F.oldT)}</td><td class="n">${fmt(F.newT)}</td><td>${fmt(F.best)} with the lower one each</td></tr>`:'')}
-    ${X.some(x=>x.est)?'<p class="note">A salary worked back from take-home pay is an estimate: type the figure from Form 16 in Roots to be sure.</p>':''}`
+    <p class="note">Slabs, the standard deduction and the deductions in both columns are ${esc(asOf.replace(/^As /,'as '))/* p4-e2e3-check */}.</p>${X.some(x=>x.est)?'<p class="note">A salary worked back from take-home pay is an estimate: type the figure from Form 16 in Roots to be sure.</p>':''}`
     :`<p class="muted">No salaried earner in Roots, so no regime to compare.</p>`;
   const oth=F&&F.other&&F.other.length?`<p class="note">Not worked out here: ${listAnd(F.other.map(m=>esc(m.name)))} (business or other income). Rent, interest, pension and business income are left out of this page.</p>`:'';
   let gains='';
@@ -25525,9 +25525,9 @@ function rpt4Tax(eb){
     gains=`<h2>Gains this year, ${esc(typeof txFYName==='function'?txFYName(G.fy):'')}</h2>`+(ps.length?rpt4Tbl(['Person','#Long-term gains taken out','#Tax-free room left','#Short-term gains','#Tax on gains','This year’s step'],ps.map(p=>{const r=St&&St.people.find(z=>z.id===p.id);
         const step=rpt4Step(r);
         return [`<b>${who(p.id)}</b>${p.approx?'<span class="s">partly from what was typed</span>':''}`,fmt(Math.max(0,p.ltG-p.ltL)),fmt(p.left),fmt(Math.max(0,p.stNet)),p.tax>0?fmt(p.tax):'None',step]}))
-      +`<p class="note">Long-term gains inside the tax-free room of ${fmt(G.lim)} a person pay no tax; above it ${trim(G.ltRate)}%; short-term gains ${trim(G.stRate)}%. Oldest units first.</p>`
+      +`<p class="note">Long-term gains inside the tax-free room of ${fmt(G.lim)} a person pay no tax; above it ${trim(G.ltRate)}%; short-term gains ${trim(G.stRate)}%. Oldest units first. ${esc(asOf)/* p4-e2e3-check */}.</p>`
       :'<p class="muted">No equity funds or shares with gains in Roots, so nothing to show for this year.</p>')}
-  return rpt4Sec(eb,'Tax',`Roots does the sums from the figures you entered; it files nothing. ${esc(asOf)}.`,reg+oth+gains);
+  return rpt4Sec(eb,'Tax',`Roots does the sums from the figures you entered; it files nothing.${/to check with a CA/.test(reg+gains)?'':' '+esc(asOf)+'.'/* p4-e2e3-check: the tables carry the date */}`,reg+oth+gains);
 }
 function rpt4Rules(eb){
   let R=null; try{R=mrRules()}catch(e){}
@@ -25560,7 +25560,7 @@ function rpt4Draw(eb){
       ['<b>3</b> Index funds'+(B.b3safe>=1?' and safe money for later':''),'10 years and more; left alone to grow'+(B.b3safe>=1?`; ${fmt(B.b3safe)} of it in debt funds`:''),fmt(B.b3),F(3)]].concat(B.outside>=1?[['Outside the buckets','gold, kept as it is',fmt(B.outside),'—']]:[]),`<tr class="tot"><td colspan="2">In all</td><td class="n">${fmt(B.M0)}</td><td></td></tr>`)}
     <p class="note">Spending comes out of bucket 1 only. In a good year bucket 3 refills it; in a bad year bucket 2 does, and is paid back later, so shares are not cashed at a low.${B.pen>0?` The NPS money that buys the pension (${fmt(B.penMoney)}) is not in these figures; its pension is part of the floor.`:''}</p>`;
   let order=[]; try{order=drOrderItems(B).map(x=>x.replace(/<span class="tax-asof">([^<]*)<\/span>/g,'<span class="muted">($1)</span>'))}catch(e){console.error(e)}
-  const band=N?`<h2>Your spending band${live?'':' (a preview until work stops)'}</h2><dl class="kv"><dt>${e2DrawLab()}</dt><dd>${fmt(N.spendMo)} a month · ${drP(N.share)} a year of your money after the medical costs Roots sets aside${N.S&&N.S.money>0?` (${fmt(N.S.money)})`:''} · <b>${N.word==='raise'?'room for a raise':N.word==='trim'?'trim':'keep'}</b></dd><dt>Raise line</dt><dd>${fmt(N.raiseMo)} a month (${drP(N.S.raise)} a year)</dd><dt>Trim line</dt><dd>${fmt(N.trimMo)} a month (${drP(N.S.trim)} a year): the most that lasts till age ${state.levers.life}</dd><dt>Must-pay spending</dt><dd>${fmt(N.must)} a month, never trimmed below this${e2MustNote(N)}</dd>${N.lo!=null?`<dt>After a bad market</dt><dd>a band of about ${fmt(N.loRaise)} to ${fmt(N.loTrim)} a month (1 path in 10)</dd>`:''}</dl>`:'';
+  const band=N?`<h2>Your spending band${live?'':' (a preview until work stops)'}</h2><dl class="kv"><dt>${e2DrawLab()}</dt><dd>${fmt(N.spendMo)} a month · ${drP(N.share)} a year of your money${/* p4-e2e3-check: today's prices, as drBand */N.money>0?` (${fmt(N.money)}, after the medical costs Roots sets aside)`:' after the medical costs Roots sets aside'} · <b>${N.word==='raise'?'room for a raise':N.word==='trim'?'trim':'keep'}</b></dd><dt>Raise line</dt><dd>${fmt(N.raiseMo)} a month (${drP(N.S.raise)} a year)</dd><dt>Trim line</dt><dd>${fmt(N.trimMo)} a month (${drP(N.S.trim)} a year): the most that lasts till age ${state.levers.life}</dd><dt>Must-pay spending</dt><dd>${fmt(N.must)} a month, never trimmed below this${e2MustNote(N)}</dd>${N.lo!=null?`<dt>After a bad market</dt><dd>a band of about ${fmt(N.loRaise)} to ${fmt(N.loTrim)} a month (1 path in 10)</dd>`:''}</dl>`:'';
   const tax=T?`<h2>Tax each year, roughly</h2><p>About <b>${fmt(T.normal)}</b> a year (${fmt(T.after)} in the year after a fall): index-fund gains ${fmt(T.gainTax)}, interest and pension ${T.slabTax>=1?fmt(T.slabTax):'no tax'}. As of ${esc(typeof rlFY==='function'?rlFY():'this year')} · to check with a CA.</p>`:'';
   return rpt4Sec(eb,'Taking money out',`${live?'Work has stopped, so this is the plan from now.':`From ${B.retY}, when the last salary stops.`} All amounts in today’s prices. Checked once a year, at the 1 May review.`,kp+e2DrawNote(B)+bk+(order.length?`<h2>Which account first</h2><ol>${order.map(x=>`<li>${x}</li>`).join('')}</ol>`:'')+band+tax);
 }
@@ -27611,6 +27611,48 @@ function e3pCoastHow(f,C){if(!f||!C||!C.target||C.e3pAfterR||!(C.e3pAt>0)||C.e3p
 {const y1=ypView; ypView=function(){let r=y1.apply(this,arguments); try{const ck='<a href="#" data-tab="sugg" data-sub="check">Open Check-up</a>';
   if(r&&r.includes(ck)) r=r.replace(/<div class="yp-r">([\s\S]*?)<a href="#" data-tab="sugg" data-sub="check">Open Check-up<\/a><\/div>/g,(m,body)=>/Income (&amp;|&) spending/.test(body)&&!/<div class="yp-r">/.test(body)?`<div class="yp-r">${body}<a href="#" data-tab="flow" data-sub="out">Open Income &amp; spending</a></div>`:m)}catch(e){console.error(e)} return r}}
 /* p4-e2e3-plan js end */
+/* p4-e2e3-check js start */
+/* End-to-end round 4 for Check-up, the Family Report and the Excel export:
+   osBase (To do: goal and retirement amounts wait until spending fits the pay; a one-person family's health step is "of your own"),
+   mmCards (Life changes: no "Keep every SIP going" for a family with no SIP; the child card's term cover when savings meet the aim),
+   mbCells (step 2 in place: the button only looks, it does not plan), reportHTML (a narrow window: tables fit). */
+function e3cOver(){try{const F=agFree(); return !F.retired&&F.spent&&F.idle<0?-F.idle:0}catch(e){return 0}}
+function e3cSip(){return !!state&&state.holdings.some(h=>h&&h.monthly>0&&MF_CLS.has(h.cls))}
+function e3cOne(){return !!state&&state.members.length===1}
+{const o=osBase; osBase=function(){const out=o.apply(this,arguments); try{
+  const over=e3cOver(), one=e3cOne(), lead=over?`First bring spending within your take-home pay: ${fmt(over)} a month more goes out than comes in now.`:'';
+  for(const s of out||[]){if(!s||typeof s.t!=='string') continue;
+    if(over&&!s.ok&&s.amt&&(['near','mid','far'].includes(s.k)&&/^Start /.test(s.t)||s.k==='ret'&&/^Invest about /.test(s.t))){
+      s.t+=', once spending fits the pay'; s.sees=lead+(s.sees?' '+String(s.sees):'')}
+    if(one&&s.k==='med') s.t=s.t.replace(/ more medical cover for the family$/,' more medical cover for you').replace(/^Medical cover of (.+) for the family$/,'A health policy of $1 of your own')}
+  }catch(e){console.error(e)} return out}}
+{const o=mmCards; mmCards=function(){const C=o.apply(this,arguments); try{
+  const F=agFree(), sip=e3cSip(), by=k=>(C||[]).find(c=>c.k===k);
+  if(!sip){const f=by('fall'); if(f&&Array.isArray(f.steps)) f.steps=f.steps.map(x=>/^Keep every SIP going/.test(x)?(F.retired?'Leave the funds invested and take this year’s money from the safe part, as Taking money out plans.':'Leave the funds invested: a fall is a loss on paper until you take the money out.'):x);
+    const r=by('rise'); if(r&&Array.isArray(r.steps)) r.steps=r.steps.map(x=>x==='Steer new SIPs to the safe side first.'?(F.retired?'In a good year, top up the safe part from the shares part, as Taking money out plans.':'Put any new money on the safe side first.'):x)}
+  const k=by('child'), P=protection(), ern=(P.life||[]).filter(x=>x.earning), met=x=>x.need<=0&&x.free>0;
+  if(k&&ern.length&&ern.some(met)){
+    k.you=String(k.you).replace(/^Term cover: .*?\.(?= Loans | [^ ]+ (?:has|have) no health cover|$)/,'Term cover: '+ern.map(x=>`${esc(agFirst(x.m.name))} <b>${x.have?fmt(x.have):'none'}</b>${met(x)?': savings meet the aim':` of ${fmt(x.need)}`}`).join(', ')+'.');
+    if(ern.every(met)&&Array.isArray(k.steps)) k.steps=k.steps.map(x=>/^Raise term cover for each earner/.test(x)?'Your savings meet the life cover aim today. A new child or a parent to support raises the aim, so look at Insurance › Life again once they are added.':x)}
+  }catch(e){console.error(e)} return C}}
+{const o=mbCells; mbCells=function(){const C=o.apply(this,arguments); try{const c=(C||[]).find(x=>x.k==='ef'); if(c&&c.st==='ok'&&typeof c.btn==='string') c.btn=c.btn.replace('>Plan it in Income &amp; spending<','>See it in Income &amp; spending<').replace('>Plan it in Income & spending<','>See it in Income & spending<')}catch(e){console.error(e)} return C}}
+/* second fixes: Life changes for a family that spends past its pay (the raise and fall cards say spending must fit first),
+   for a family that holds no shares (the market cards have nothing to do), and the retirement card's title when it is more than 5 years away */
+{const o=mmCards; mmCards=function(){const C=o.apply(this,arguments); try{
+  const F=agFree(), over=e3cOver(), E=(()=>{try{return mmEq().E}catch(e){return 0}})(), by=k=>(C||[]).find(c=>c.k===k), fl=by('fall'), ri=by('rise'), ra=by('raise'), rc=by('retire');
+  if(over>0){const gap=`${fmt(over)} a month more goes out than comes in now`;
+    if(ra&&typeof ra.you==='string'&&/^Take-home /.test(ra.you)){ra.you=ra.you.replace(/(means investing at least <b>[^<]+<\/b> more)\./,'$1, once spending fits the pay.')+` First bring spending within your take-home pay: ${gap}.`;
+      if(Array.isArray(ra.steps)) ra.steps=ra.steps.map(x=>/^Raise your SIPs by at least half the raise/.test(x)?'First bring spending within your take-home pay; a raise can help close the gap. Once it fits, raise your SIPs by at least half of any raise, the month it starts.':x)}
+    if(fl&&E>0){if(typeof fl.you==='string') fl.you+=` First bring spending within your take-home pay: ${gap}, so part of each month is paid from savings.`;
+      if(Array.isArray(fl.steps)) fl.steps=fl.steps.map(x=>/^Keep every SIP going/.test(x)?'Keep every SIP going: in a fall they get the most units. Bring spending within the pay first, so they are not paid from savings.':x)}}
+  if(!(E>0)){
+    if(fl) fl.steps=['Nothing to do today: a fall moves only shares and equity funds, and you hold none.','Do not take money out of savings or FDs because of market news.'];
+    if(ri) ri.steps=['Nothing to do today: you hold no shares or equity funds.','Rising markets tempt you to jump in: no “hot” new funds or last year’s winners. Start from your goals in Goals & retirement.']}
+  if(rc&&!F.retired&&rc.t==='Retirement within 5 years'&&/this moment starts in <b>\d{4}<\/b>/.test(String(rc.you))) rc.t='Five years before retirement';
+  }catch(e){console.error(e)} return C}}
+const E3C_RPT_CSS='@media screen{.sec{margin-top:30px}.nw{white-space:nowrap}}@media screen and (max-width:600px){td+td{border-left:1px solid #f0f0f3}table{background:linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left/24px 100% no-repeat local,linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right/24px 100% no-repeat local,linear-gradient(to right,rgba(0,0,0,.14),rgba(0,0,0,0)) left/10px 100% no-repeat scroll,linear-gradient(to left,rgba(0,0,0,.14),rgba(0,0,0,0)) right/10px 100% no-repeat scroll}body{padding:0 8px}table.fx{table-layout:auto}td{overflow-wrap:break-word;word-break:normal}table{font-size:8pt;display:block;overflow-x:auto;max-width:100%}th{letter-spacing:0;padding:5px 3px;font-size:7pt}td{padding:5px 3px}td.n{white-space:normal}.kpis{grid-template-columns:repeat(2,1fr)}.c-kpis{grid-template-columns:1fr 1fr}dl.kv{grid-template-columns:38% 62%}.c-also,.c-foot{flex-wrap:wrap}}';
+{const o=reportHTML; reportHTML=function(){const h=o.apply(this,arguments); try{return typeof h==='string'?h.replace('</style>',E3C_RPT_CSS+'</style>').replace(/<td class="n">(\d+–\d+%)<\/td>/g,'<td class="n"><span class="nw">$1</span></td>'):h}catch(e){return h}}}
+/* p4-e2e3-check js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
