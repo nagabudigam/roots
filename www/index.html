@@ -7309,7 +7309,7 @@ function needsRaw(){
 }
 function fire(){
   const L=state.levers, b=budget(); if(!b.exp) return null;
-  const mult=100/L.swr, i=L.inflation/100, rent=rentIncome()*12, yearly=b.exp*12, net=x=>Math.max(0,x-rent);
+  const mult=100/L.swr, i=L.inflation/100, rent=rentIncome()*12, pen=penIncome()*12, yearly=b.exp*12, net=x=>Math.max(0,x-rent-pen); /* p4-engine: a pension is netted like rent */
   const fin=state.holdings.filter(h=>retCounts(h).on), fv=fin.reduce((s,h)=>s+h.value,0); /* p3-fix1: retirement money only */
   const ret=fv?fin.reduce((s,h)=>s+h.value*classRet(h),0)/fv:L.returns.eqmf, g=(1+ret/100)/(1+i);
   const W=workPlan(), known=isFinite(W.R), yrs=known?W.yrs:25, R=known?W.R:600;
@@ -7322,7 +7322,7 @@ function fire(){
   const row=(name,what,spend,at0)=>{const at=m=>at0(m)+G(m); let month=null,late=null; for(let m=0;m<=R;m++) if(av(sim,m)>=at(m)){month=m;break}
     if(month===null&&keep) for(let m=R+1;m<=600;m++) if(av(keep,m)>=at(m)){late=m;break}
     return {name,what,spend,target:at(0),month,late,then:month===null?0:at(month)*Math.pow(1+i,month/12)}};
-  return {ret,yrs,R,known,mult,rent,goals:gl,goalNow:G(0),have:av(sim,0),inv:sim.real[0],owe:sim.owe[0],rows:[
+  return {ret,yrs,R,known,mult,rent,pen,goals:gl,goalNow:G(0),have:av(sim,0),inv:sim.real[0],owe:sim.owe[0],rows:[
     row('Traditional FIRE','Pays for the life your family lives today, for good.',yearly,()=>trad),
     row('Lean FIRE','Pays only for your must-pay expenses. This is the earliest that work becomes optional.',b.ess*12,()=>net(b.ess*12)*mult),
     row('Fat FIRE',`Pays for a more comfortable life: ${L.fatPct}% of what your family spends today.`,yearly*L.fatPct/100,()=>net(yearly*L.fatPct/100)*mult),
@@ -7367,12 +7367,15 @@ function simulate(o={}){
      pool when the last salary stops (each account's rules: employer PF, PF tax, the NPS part that buys a pension), and adj.flows[j]
      is added to year j's spending after that (medical costs, less the NPS pension), so this path lasts exactly when needs() says so. */
   const AJ=o.adj&&!o.keep&&isFinite(R)?o.adj:null;
-  let evP=null; const evMk=()=>{if(evP) return evP; const G=new Map(); for(const h of hs) if(!h.re&&!h.pot&&h.v>0){const k=h.f||'', g=G.get(k)||{f:k,v:0,b:0,vol:0,mix:{}}; g.v+=h.v; g.b+=h.v*h.b; g.vol+=h.v*h.vol; for(const q in h.mix||{other:1}) g.mix[q]=(g.mix[q]||0)+h.v*(h.mix||{other:1})[q]; G.set(k,g)}
+  /* p4-engine: the kinds and their growth are fixed from the pool as it is today; each amount is split by the pool's mix when it
+     arrives (each holding's own share in a one-person view) */
+  let evP=null; const evMk=()=>{if(evP) return evP; const G=new Map(); for(const h of hs) if(!h.re&&!h.pot&&h.v*h.w>0){const k=h.f||'', u=h.v*h.w, g=G.get(k)||{f:k,v:0,b:0,vol:0,mix:{}}; g.v+=u; g.b+=u*h.b; g.vol+=u*h.vol; for(const q in h.mix||{other:1}) g.mix[q]=(g.mix[q]||0)+u*(h.mix||{other:1})[q]; G.set(k,g)}
     const tot=[...G.values()].reduce((s,g)=>s+g.v,0), eb=Math.log(1+L.returns.eqmf/100);
-    evP=tot>0?[...G.values()].map(g=>{const b=g.b/g.v, mx={}; for(const q in g.mix) mx[q]=g.mix[q]/g.v; return {w:1,v:0,c:0,r:Math.exp(b/12)-1,s:0,stop:0,b,vol:g.vol/g.v,f:g.f,mix:mx,sh:g.v/tot}})
-      :[{w:1,v:0,c:0,r:Math.pow(1+L.returns.eqmf/100,1/12)-1,s:0,stop:0,b:eb,vol:VOL.eqmf[0]/100*L.swing/100,f:'eq',mix:{equity:1},sh:1}];
+    evP=tot>0?[...G.values()].map(g=>{const b=g.b/g.v, mx={}; for(const q in g.mix) mx[q]=g.mix[q]/g.v; return {w:1,v:0,c:0,r:Math.exp(b/12)-1,s:0,stop:0,b,vol:g.vol/g.v,f:g.f,mix:mx,sh:g.v/tot,ev:1}})
+      :[{w:1,v:0,c:0,r:Math.pow(1+L.returns.eqmf/100,1/12)-1,s:0,stop:0,b:eb,vol:VOL.eqmf[0]/100*L.swing/100,f:'eq',mix:{equity:1},sh:1,ev:1}];
     for(const x of evP) hs.push(x); return evP};
-  const evIn=x=>{if(!(x>0)) return; for(const p of evMk()) p.v+=x*p.sh};
+  const evIn=x=>{if(!(x>0)) return; const P=evMk(), cur=new Map(); for(const h of hs) if(!h.ev&&!h.re&&!h.pot&&h.v*h.w>0){const k=h.f||''; cur.set(k,(cur.get(k)||0)+h.v*h.w)}
+    const ws=P.map(p=>cur.get(p.f)||0), T=ws.reduce((a,b)=>a+b,0); P.forEach((p,j)=>{p.v+=x*(T>0?ws[j]/T:p.sh)})};
   if(EV.some(e=>e.v>0)||(AJ&&AJ.lump>0)) evMk();
   const ajLump=()=>{if(!AJ||!AJ.lump) return; if(AJ.lump>0) evIn(AJ.lump); else take(-AJ.lump)};
   if(o.extra) hs.push({w:1,v:0,c:o.extra,r:Math.pow(1+L.returns.eqmf/100,1/12)-1,s:L.hike/100,stop:R,b:Math.log(1+L.returns.eqmf/100),vol:0,f:'',mix:{equity:1}});
@@ -7505,7 +7508,7 @@ function healthChecks(){
   add('save','Monthly investing','The part of your pay that you invest each month.',b.gross?'You invest '+pct(b.saveRate)+(b.cut?' of your pay, counting the PF or NPS cut from salary':' of take-home pay'):'Not known yet',b.gross?'at least 20% of your pay':'Add your take-home pay to see this',b.gross?b.saveRate>=.2:null,b.gross?b.saveRate/.2:0,b.gross?`Invest ${fmt(Math.max(0,b.gross*.2-b.inv))} more a month. That takes you to 20% of your pay.`:'',
     {pri:5,none:b.inv<=0,gap:b.gross?fmt(Math.max(0,b.gross*.2-b.inv))+' a month short':'',because:'What you invest every month is what builds everything else.'});
   add('ret','Money for retirement','Money to run your home after the salary stops.',n?'Likely to have '+fmt(n.proj):'Not known yet',n?fmt(n.corpus)+(n.yrs?` when the last salary stops in ${YEAR+n.yrs}, in that year's rupees`:' now'):'Add your monthly expenses to see this',n?n.gap<=0:null,n&&n.corpus?n.proj/n.corpus:0,n&&n.gap>0?`You are likely to be short by ${fmt(n.gap)}. Open Plan, Retirement to see how much more to invest every month.`:'',
-    {note:n&&n.annual?`In years of spending (Let’s Talk Money's yardstick): the aim is ${trim(n.corpus/n.annual)}× a year's spending then, and you are likely to have ${trim(n.proj/n.annual)}×. The book's marks: 18× uses the money up, 26× leaves about half, 35× leaves all of it.`:'',pri:7,none:!!n&&n.proj<=0,gap:n&&n.gap>0?'short by '+fmt(n.gap):'',because:'A small amount added every month now grows for many years.'});
+    {note:n&&n.annual?`In years of spending (Let’s Talk Money's yardstick): the aim is ${trim(engYears(n).aim)}× a year's spending then, and you are likely to have ${trim(engYears(n).of(n.proj))}×. The book's marks: 18× uses the money up, 26× leaves about half, 35× leaves all of it.`:'',pri:7,none:!!n&&n.proj<=0,gap:n&&n.gap>0?'short by '+fmt(n.gap):'',because:'A small amount added every month now grows for many years.'});
   add('will','Will and family details','So your money reaches your family quickly, the way you want.',`${done} of ${items.length} items have the details your family needs. ${hasWill()?'Will noted.':'No Will noted yet.'}`,items.length?'a Will, and the details your family needs for every item':'Add your investments, policies and loans to see this',items.length?done===items.length&&!!hasWill():null,items.length?done/items.length*(hasWill()?1:.9):0,(hasWill()?'':'Make a Will, and say in the Family file where it is kept. ')+(done<items.length?`Fill in the missing details for the other ${items.length-done} item${s1(items.length-done)}. The Family file lists what is missing for each.`:''),
     {pri:6,word:'Not complete',none:!done&&!hasWill(),because:'Without a Will and these details, your family may wait many months to get the money.'});
   return c;
@@ -10627,7 +10630,7 @@ function retireInfo(){
   const verb=who.length>1||you(who[0]||'')?'stop':'stops';
   return {year,R:W.R,each,who,multi:others.length>0,whoTxt:cap(whoTxt),whoLow:whoTxt,verb,othersTxt,lastTxt:`${cap(whoTxt)} ${verb} last; ${othersTxt}`};
 }
-function nwIn(y,sc){const s=simulate({scope:sc||''}); return s.nom[Math.min(s.N,Math.round((y||10)*12))]||0}
+function nwIn(y,sc){const s=simulate({scope:sc||'',adj:sc?null:engAdjNow()}); /* p4-engine: the whole family's path is Retirement's */ return s.nom[Math.min(s.N,Math.round((y||10)*12))]||0}
 function leftOver(){const b=budget(), spend=b.exp+b.pay+b.prem; return {income:b.income,spend,invest:b.income-spend,sip:b.invTake,idle:b.left}}
 function gbOf(mo){return mo<36?'near':mo<84?'mid':'far'}
 function gBucket(k){return ({near:{t:'Almost there',w:'under 3 years',keep:'liquid fund, money market fund or FD',dot:'crit'},mid:{t:'In some time',w:'3 to 7 years',keep:'banking & PSU debt fund, conservative hybrid fund or FD',dot:'warn'},far:{t:'Far away',w:'7 years or more',keep:'index funds first, then other equity funds',dot:'good'}})[k]}
@@ -10729,7 +10732,7 @@ function swpLasts(C,rate,g,i,cap){let v=C,w=rate*C; for(let y=0;y<cap;y++){if(v<
 function ydHTML(){
   const n=needs(), L=state.levers, b=budget(); if(!n||!n.annual||!n.corpus) return '';
   const A=n.annual, yr=YEAR+n.yrs, mc=monteCarlo({months:(n.yrs+n.span)*12,skipRE:true,adj:n.adj}), R=workPlan().R, lo=Math.min(mc.p10[R]??n.proj,n.proj);
-  const xA=n.corpus/A, xL=n.proj/A, xB=lo/A, top=Math.min(100,Math.max(50,Math.ceil(Math.max(xL,xA)*1.08/10)*10)), at=x=>Math.max(0,Math.min(100,x/top*100)), X=x=>trim(Math.round(x*10)/10)+'×';
+  const YS=engYears(n), xA=YS.aim, xL=YS.of(n.proj), xB=YS.of(lo), top=Math.min(100,Math.max(50,Math.ceil(Math.max(xL,xA)*1.08/10)*10)), at=x=>Math.max(0,Math.min(100,x/top*100)), X=x=>trim(Math.round(x*10)/10)+'×';
   const band=x=>x<18?'below the book’s 18×':x<26?'between the book’s 18× and 26×':x<35?'between the book’s 26× and 35×':'past the book’s top mark of 35×';
   const marks=[[18,'enough if you plan to use the money up'],[26,'leaves about half for your children'],[35,'leaves all of it to your heirs']];
   const ruler=`<div class="yd-rl" role="img" aria-label="Ruler from 0 to ${top} times a year's spending. The book's marks are 18, 26 and 35 times. Roots' aim is ${X(xA)}; your path is ${X(xB)} in bad markets and ${X(xL)} likely.">
@@ -10753,23 +10756,23 @@ function ydHTML(){
       <p class="hint" style="margin:6px 0 0">${nmY} at ${age0}: ${fmt(fin)} in savings and investments (home and other property not counted) ÷ ${fmt(pay)} take-home a year ≈ ${X(x0)}.${nx&&nx.x!=null?` If you keep investing ${fmt(b.inv)} a month and pay rises ${L.hike}% a year, you reach about ${X(nx.x)} by ${nx.a}${nx.x>=nx.t?`: past ${nx.t}×.`:`: short of ${nx.t}×.`}${x2!=null?(x2>=nx.t?` Investing the ${fmt(idle)} not yet invested would take you past it.`:` Investing the ${fmt(idle)} not yet invested would take you to about ${X(x2)}.`):''}`:''} Goals and living costs are taken out on the way, as in Growth.</p></div>`;
   }
   /* SWP check: the plan's own first-year rate against 7%, which funds and agents often suggest */
-  const g=L.postRet/100, i=L.inflation/100, rate=A/n.corpus, young=ad.slice().sort((x,y)=>y.birth-x.birth)[0], a0=young?age(young)+n.yrs:60, cap=Math.max(1,L.life-a0);
-  const yPlan=swpLasts(n.corpus,rate,g,i,cap+20), alt=rate<.07?.07:Math.min(.12,rate+.02), yAlt=swpLasts(n.corpus,alt,g,i,cap+20), nmYg=young&&!/^you$/i.test(young.name)?esc(young.name)+' is':'you are';
-  const ages=cap, ser=rt=>{let v=n.corpus,w=rt*n.corpus; const pts=[[0,v]]; for(let y=1;y<=ages;y++){v=Math.max(0,(v-w)*(1+g)); w*=1+i; pts.push([y,v])} return pts}, S1=ser(rate), S2=ser(alt);
-  const W=420,H=170,l=58,r=10,t=10,bt=26, top1=Math.max(n.corpus,...S1.map(p=>p[1]),...S2.map(p=>p[1])), mx=top1*1.05, sx=y=>l+(W-l-r)*Math.min(y,ages)/ages, sy=v=>t+(H-t-bt)*(1-Math.max(0,v)/mx);
+  const C=YS.live, g=L.postRet/100, i=L.inflation/100, rate=A/C, young=ad.slice().sort((x,y)=>y.birth-x.birth)[0], a0=young?age(young)+n.yrs:60, cap=Math.max(1,L.life-a0);
+  const yPlan=swpLasts(C,rate,g,i,cap+20), alt=rate<.07?.07:Math.min(.12,rate+.02), yAlt=swpLasts(C,alt,g,i,cap+20), nmYg=young&&!/^you$/i.test(young.name)?esc(young.name)+' is':'you are';
+  const ages=cap, ser=rt=>{let v=C,w=rt*C; const pts=[[0,v]]; for(let y=1;y<=ages;y++){v=Math.max(0,(v-w)*(1+g)); w*=1+i; pts.push([y,v])} return pts}, S1=ser(rate), S2=ser(alt);
+  const W=420,H=170,l=58,r=10,t=10,bt=26, top1=Math.max(C,...S1.map(p=>p[1]),...S2.map(p=>p[1])), mx=top1*1.05, sx=y=>l+(W-l-r)*Math.min(y,ages)/ages, sy=v=>t+(H-t-bt)*(1-Math.max(0,v)/mx);
   const line=rt=>(rt===rate?S1:S2).map(([y,v])=>`${sx(y).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
   const tk=[0,.5,1].map(f=>f?+(f*top1).toPrecision(2):0), xt=[0,Math.round(ages/3),Math.round(2*ages/3),ages];
   const chart=`<svg class="yd-sw" viewBox="0 0 ${W} ${H}" role="img" aria-label="Money left by age: your plan lasts till about ${Math.round(a0+yPlan)}, taking out ${(alt*100).toFixed(0)}% a year runs out at about ${Math.round(a0+yAlt)}.">${tk.map(v=>`<line x1="${l}" x2="${W-r}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}" style="stroke:var(--grid)"/><text x="${l-6}" y="${(sy(v)+4).toFixed(1)}" text-anchor="end" class="yd-ax">${v?fmt(v):'0'}</text>`).join('')}${xt.map(y=>`<text x="${sx(y).toFixed(1)}" y="${H-8}" text-anchor="middle" class="yd-ax">${a0+y}</text>`).join('')}<polyline points="${line(rate)}" fill="none" style="stroke:var(--good)" stroke-width="2.5"/><polyline points="${line(alt)}" fill="none" style="stroke:var(--crit)" stroke-width="2.5" stroke-dasharray="5 4"/></svg>`;
   const P=x=>(x*100).toFixed(1).replace(/\.0$/,'')+'%';
   const swp=`<div class="card yd"><h2>Taking money out after you stop</h2><p class="sub">A systematic withdrawal plan (SWP) takes a fixed amount out of your funds every month. How fast you take it out decides how long it lasts.</p>
     <div class="yd-swp"><div>${chart}<div class="yd-lg"><span><i class="yd-l g"></i>Your plan · ${P(rate)} a year</span><span><i class="yd-l c"></i>${P(alt)} a year</span></div></div>
-      <div><p class="yd-line"><span class="gl-chip ${yPlan>=cap-.5?'good':'warn'}">${yPlan>=cap-.5?'OK':'Short'}</span><span>Your plan takes out <b>${P(rate)}</b> in the first year: ${fmt(A)} of ${fmt(n.corpus)}, raised each year with prices. It lasts till about ${Math.round(Math.min(a0+yPlan,a0+cap+20))}.</span></p>
-        <p class="yd-line"><span class="gl-chip warn">${P(alt)}</span><span>Taking out ${P(alt)} a year is faster than your money grows. On ${fmt(n.corpus)} that is ${fmt(alt*n.corpus)} in the first year; it would last about ${yrsTxt(Math.round(yAlt))}, till ${nmYg} ${Math.round(a0+yAlt)}.</span></p>
+      <div><p class="yd-line"><span class="gl-chip ${yPlan>=cap-.5?'good':'warn'}">${yPlan>=cap-.5?'OK':'Short'}</span><span>Your plan takes out <b>${P(rate)}</b> in the first year: ${fmt(A)} of ${fmt(C)}, raised each year with prices. It lasts till about ${Math.round(Math.min(a0+yPlan,a0+cap+20))}.</span></p>
+        <p class="yd-line"><span class="gl-chip warn">${P(alt)}</span><span>Taking out ${P(alt)} a year is faster than your money grows. On ${fmt(C)} that is ${fmt(alt*C)} in the first year; it would last about ${yrsTxt(Math.round(yAlt))}, till ${nmYg} ${Math.round(a0+yAlt)}.</span></p>
         <p class="hint">Funds and agents often suggest an SWP of 7–8% a year. For you, about ${P(rate)} a year is the rate that lasts till ${L.life}.</p></div></div>
     <p class="hint" style="margin:8px 0 0">Assumes money grows ${L.postRet}% a year after you stop and prices rise ${L.inflation}% a year. Amounts in that year's rupees. Tax on what you take out is not counted.</p></div>`;
   return `<div class="card yd"><h2>In years of spending</h2><p class="sub">Let’s Talk Money's yardstick: how many years of spending you have when you stop. One year of spending in ${yr} is ${fmt(A)}.</p>${ruler}
     <div class="yd-mk">${marks.map(([m,t])=>`<div><b>${m}×</b> · ${t}</div>`).join('')}</div>
-    <p class="callout" style="margin:12px 0 0">${ic('bulb')}<span>Roots’ aim of ${fmt(n.corpus)} is <b>${X(xA)} of spending</b>: ${band(xA)}. It is worked out from your own numbers: money that lasts till ${L.life}${n.goalsAfter||n.loansAtR?', with goals and loans still to pay':''}. Your likely path, ${X(xL)}, is ${band(xL)}.${xL<26?` To leave about half for your children, aim for 26×: ${fmt(26*A)} in ${yr}.`:''}</span></p></div>`+ck+swp;
+    <p class="callout" style="margin:12px 0 0">${ic('bulb')}<span>Roots’ aim of ${fmt(n.corpus)} is <b>${X(xA)} of spending</b>: ${band(xA)}. It is worked out from your own numbers: money that lasts till ${L.life}${n.goalsAfter||n.loansAtR?', with goals and loans still to pay':''}. Your likely path, ${X(xL)}, is ${band(xL)}.${xL<26?` To leave about half for your children, aim for 26×: ${fmt(Math.max(0,26*A+YS.more))} in ${yr}.`:''}${YS.note?' '+YS.note:''}</span></p></div>`+ck+swp;
 }
 {const rn0=renderNeedsOut; renderNeedsOut=function(){const v=rn0.apply(this,arguments); const el=$('#ydOut'); if(el){try{el.innerHTML=ydHTML()}catch(e){el.innerHTML=''; console.error(e)}} return v}}
 /* R5: "Kept for which goal?" in the holding form */
@@ -12736,7 +12739,7 @@ renderFire=function(){
   const base=T?Math.max(0,T.target-f.goalNow):0;
   const hero=`<div class="fu-wo-hero"><div><div class="fu-wo-big">${big}</div><p>${lead}</p></div>
     ${T&&T.target?`<div><div class="fu-wo-have"><span>You have <b>${fmt(f.have)}</b> of <b>${fmt(T.target)}</b></span><span class="hint">${pct(p)}</span></div><div class="fu-meas" role="img" aria-label="You have ${pct(p)} of ${fmt(T.target)}"><i style="width:${(p*100).toFixed(1)}%"></i></div>
-      <p class="hint">${fmt(T.target)} is ${trim(f.mult)} years of today’s spending${f.rent?` after the rent you get`:''} (${fmt(base)})${f.goalNow?`, plus ${fmt(f.goalNow)} for your goals`:''}, in today’s rupees. Your home and other property are not counted: you live in one, and the others are not easy to sell.</p></div>`:''}</div>`;
+      <p class="hint">${fmt(T.target)} is ${trim(f.mult)} years of today’s spending${f.rent||f.pen?` after the ${listAnd([f.rent&&'rent',f.pen&&'pension'].filter(Boolean))} you get`:''} (${fmt(base)})${f.goalNow?`, plus ${fmt(f.goalNow)} for your goals`:''}, in today’s rupees. Your home and other property are not counted: you live in one, and the others are not easy to sell.${engFireNote()}</p></div>`:''}</div>`;
   const rows=f.rows.slice().sort((a,b)=>FU_ORDER.indexOf(a.name)-FU_ORDER.indexOf(b.name));
   const when=r=>{const k=tl(r);
     if(!r.target) return '<span class="hint">Mark some expenses as must-pay to see this</span>';
@@ -12755,7 +12758,7 @@ renderFire=function(){
       fuF('goals','Your goals are included',gl.length?`${fmt(f.goalNow)} for ${gl.length} goal${gl.length===1?'':'s'}, in today’s rupees`:'No goals added yet',gl.length?'':{t:'Add goals',k:'mid'},
         `<p class="hint" style="margin:0">${gl.length?`Each level includes <b>${fmt(f.goalNow)}</b> for your future plans (${gl.map(g=>esc(g.name||'Goal')+' '+g.year).join(', ')}), in today’s prices. Once a goal is paid for, it drops out.`:'No future plans are added, so these levels leave out a home, education or a wedding. Add them so the levels count them.'} <a href="#" data-tab="needs" data-sub="goals">${gl.length?'Change goals ›':'Add goals ›'}</a></p>`,'flag'),
       fuF('counted','What counts, and what is left out',`${fmt(f.have)} counted${f.owe>0?' · investments minus loans':''}`,'',`<p class="hint" style="margin:0">${fireVsNet(f)}</p>`,'scale'),
-      fuF('how','How this is worked out',`${trim(f.mult)} × a year’s spending · ${L.swr}% taken out a year`,'',`<p class="hint" style="margin:0">${f.rent?`Rent of ${fmt(f.rent)} a year is taken off your expenses first, because property is not counted in your invested money. `:''}Each amount is your yearly expenses multiplied by ${trim(f.mult)}, in today’s prices. Why ${trim(f.mult)}? If you take out ${L.swr}% of the money each year to live on, you need ${trim(f.mult)} times one year’s expenses. 4% is the well-known rule of thumb; many Indian planners use 3–3.5%, because prices rise faster here. This asks for more than the Retirement tab: all of what you spend today${L.retPct<100?`, not ${L.retPct}% of it`:''}, and money that lasts for good, not only till age ${L.life}. “On your path” assumes you keep investing as set in Growth till you stop working, and that you pay for your goals on the way.${f.yrs?` “Stop adding, still fine later” assumes your present mix of investments keeps growing ${trim(f.ret)}% a year.`:''}</p>`,'bulb')].join('');
+      fuF('how','How this is worked out',`${trim(f.mult)} × a year’s spending · ${L.swr}% taken out a year`,'',`<p class="hint" style="margin:0">${f.rent?`Rent of ${fmt(f.rent)} a year is taken off your expenses first, because property is not counted in your invested money. `:''}${f.pen?`The pension of ${fmt(f.pen)} a year is taken off too. `:''}Each amount is your yearly expenses multiplied by ${trim(f.mult)}, in today’s prices. Why ${trim(f.mult)}? If you take out ${L.swr}% of the money each year to live on, you need ${trim(f.mult)} times one year’s expenses. 4% is the well-known rule of thumb; many Indian planners use 3–3.5%, because prices rise faster here. This asks for more than the Retirement tab: all of what you spend today${L.retPct<100?`, not ${L.retPct}% of it`:''}, and money that lasts for good, not only till age ${L.life}. “On your path” assumes you keep investing as set in Growth till you stop working, and that you pay for your goals on the way.${f.yrs?` “Stop adding, still fine later” assumes your present mix of investments keeps growing ${trim(f.ret)}% a year.`:''}</p>`,'bulb')].join('');
   }
 };
 
@@ -13686,7 +13689,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ntc]'); if
   const w=top.filter(x=>x.st.k==='bad'||x.st.k==='mid').length, bad=top.some(x=>x.st.k==='bad');
   const stt=w?`<span class="fst fst-${bad?'bad':'mid'}">${ic(bad?'alertc':'alert')}${w} watch-out${w>1?'s':''}</span>`:`<span class="fst fst-na">${ic('okc')}No watch-outs</span>`; /* p3-lead: the book notes have no watch-out; not a verdict on the plan, so not green */
   const inner=h.replace(/^<section class="fbk-strip noprint" aria-label="From the books">/,'').replace(/<\/section>$/,'').replace(/<div class="fbk-h">[\s\S]*?<\/div>/,'');
-  return `<details class="fbk-one noprint" data-fbk="${esc(screen)}"${fbkOpen.has(screen)?' open':''}><summary class="fbk-sum"><span class="fbk-si">${ic('book')}</span><b>From the books</b><span class="fbk-sn">${top.length} note${top.length>1?'s':''} for ${esc(BK_NAMES[screen]||'this page')}</span>${stt}<span class="fbk-ch">${ic('chev')}</span></summary><section class="fbk-strip" aria-label="From the books">${inner}</section></details>`}}
+  return `<details class="fbk-one noprint" data-fbk="${esc(screen)}"${fbkOpen.has(screen)?' open':''}><summary class="fbk-sum"><span class="fbk-si">${ic('book')}</span><b>From the books</b><span class="fbk-sn">${top.length} note${top.length===1?'':'s'} for ${esc(BK_NAMES[screen]||'this page')}</span>${stt}<span class="fbk-ch">${ic('chev')}</span></summary><section class="fbk-strip" aria-label="From the books">${inner}</section></details>`}}
 document.addEventListener('toggle',e=>{const d=e.target; if(!(d instanceof HTMLElement)||!d.matches('.fbk-one')) return; const k=d.dataset.fbk; if(d.open) fbkOpen.add(k); else fbkOpen.delete(k)},true);
 /* v11: motion (phase 4) — page change fade, fold reveal, notice cross-fade */
 let fxLast='', fxSumT=0;
@@ -15154,7 +15157,7 @@ function h4RetAim(){
       ...(n.yrs?[`× ${h4Pow(1+i,n.yrs)} (${h4Num(f)}) = ${fmt(n.annual)} a year in ${yr}`]:[]),
       `${span} years, rising ${L.inflation}%, money earning ${L.postRet}%: × ${h4Num(F)}`,
       ...(parts?[`${fmt(n.annual*F)}${parts}`]:[]),
-      ...(n.raw&&Math.abs(n.corpus-n.raw.corpus)>=1?[`= ${fmt(n.raw.corpus)} for living`,`${[n.eng.pen>=1&&`− what the NPS pension pays ${fmt(n.eng.pen)}`,n.eng.med>=1&&`+ medical costs after work stops ${fmt(n.eng.med)}`].filter(Boolean).join(' ')}`]:[]),`= <b>${fmt(n.corpus)}</b>${n.yrs?` · in today’s prices ${fmt(n.today)}`:''}`],
+      ...(n.raw&&Math.abs(n.corpus-n.raw.corpus)>=1?[`= ${fmt(n.raw.corpus)} ${engLivingL(n,'for living')}`,`${[n.eng.pen>=1&&`− what the NPS pension pays ${fmt(n.eng.pen)}`,n.eng.med>=1&&`+ medical costs after work stops ${fmt(n.eng.med)}`].filter(Boolean).join(' ')}`]:[]),`= <b>${fmt(n.corpus)}</b>${n.yrs?` · in today’s prices ${fmt(n.today)}`:''}`],
     src:`Roots’ Retirement settings${['retPct','postRet','life','inflation'].some(k=>L[k]!==D[k])?', with the ones you changed':', unchanged by you'}. Tax when you take money out is not counted.`};
 }
 /* ef: emergency() and efPlan(), and Check-up's step from mbCells() */
@@ -18555,9 +18558,9 @@ function drMed(o){
 /* the retirement figure with each account's rules and medical costs. p4-engine: needs() now returns these (likely, aim) as THE
    retirement answer; n here is Roots' one-pool figure (needsRaw), the first step. */
 function drRet(){
-  const A=drAccts(); if(!A) return null; const M=drMed(), n=A.n, aim=n.corpus-A.penPV+(M?M.pv:0);
+  const A=drAccts(); if(!A) return null; const M=drMed(), n=A.n, PN=engPen(A,M,n), aim=n.corpus-PN.pv+(M?M.pv:0); /* p4-engine: the pension counted only up to each year's spending and medical costs */
   const steps=[['Roots’ figure: one pool, all of it spendable',n.proj,'base'],['+ what the employer adds to PF',A.empFV,'emp'],['− tax on PF interest above the yearly limit',-A.taxFV,'tax'],['− the part of NPS that becomes a pension',-A.npsCut,'nps']].filter(x=>x[2]==='base'||Math.abs(x[1])>=1);
-  return {likely:A.likely,aim,steps,aimSteps:[['Money needed for living',n.corpus],['− what the NPS pension pays of it',-A.penPV],['+ medical costs after work stops',M?M.pv:0]].filter((x,i)=>!i||Math.abs(x[1])>=1),A,M,n,ok:A.likely>=aim};
+  return {likely:A.likely,aim,steps,pen:PN,aimSteps:[[engLivingL(n,'Money needed for living'),n.corpus],['− what the NPS pension pays of it',-PN.pv],['+ medical costs after work stops',M?M.pv:0]].filter((x,i)=>!i||Math.abs(x[1])>=1),A,M,n,ok:A.likely>=aim};
 }
 /* L2: the share of money taken out each year; the trim line is the share that, raised with prices and growing at the
    "after you stop" rate, lasts exactly till "Money must last till"; the raise line is 80% of it */
@@ -18790,8 +18793,8 @@ function drBandHTML(N){
   const T=[...el.querySelectorAll('.tile')], f=re=>T.find(x=>re.test((x.querySelector('.l')||{}).textContent||''));
   const aim=f(/^Money needed/), lk=f(/^Investments (by then|today)/);
   /* p4-engine: the tiles now show these figures (needs()); the note only says what they count */
-  const aimW=[X.A.penPV>=1&&'less what the NPS pension pays',X.M&&X.M.pv>=1&&'plus medical costs after work stops'].filter(Boolean), lkW=[X.A.empFV>=1&&'the employer’s PF share',X.A.taxFV>=1&&'the tax on PF interest',X.A.npsCut>=1&&'the NPS money that buys a pension'].filter(Boolean);
-  if(aim&&!aim.querySelector('.dr-tn')&&aimW.length) aim.querySelector('.n').insertAdjacentHTML('beforeend',` <span class="dr-tn">Money for living ${fmt(X.n.corpus)}, ${aimW.join(', ')} (below).</span>`);
+  const aimW=[X.pen.pv>=1&&'less what the NPS pension pays',X.M&&X.M.pv>=1&&'plus medical costs after work stops'].filter(Boolean), lkW=[X.A.empFV>=1&&'the employer’s PF share',X.A.taxFV>=1&&'the tax on PF interest',X.A.npsCut>=1&&'the NPS money that buys a pension'].filter(Boolean);
+  if(aim&&!aim.querySelector('.dr-tn')&&aimW.length) aim.querySelector('.n').insertAdjacentHTML('beforeend',` <span class="dr-tn">${engLivingL(X.n,'Money for living')} ${fmt(X.n.corpus)}, ${aimW.join(', ')} (below).</span>`);
   if(lk&&!lk.querySelector('.dr-tn')&&lkW.length) lk.querySelector('.n').insertAdjacentHTML('beforeend',` <span class="dr-tn">With each account’s rules: ${listAnd(lkW)} (below).</span>`);
   /* the headline verdict still comes from needs(); when the figures with each account's rules and medical costs say otherwise, say so
      beside it (moving the headline itself needs a change in the shared needs(): listed for the lead) */
@@ -18855,6 +18858,10 @@ function lifeYears(o={}){
   const b=budget(); if(!b.exp) return null;
   const L=state.levers, i=L.inflation/100, W=workPlan(), P=simPre(), R=W.R; if(!isFinite(R)) return null;
   let NA=null, NE=null; try{const n=needs(); NA=n&&n.adj||null; NE=n&&n.eng||null}catch(e){} /* p4-engine: the same path as Retirement: each account's rules, medical costs after work stops */
+  /* p4-engine: once work stops, rent and a pension show as money in and living costs stay whole (spending + medical costs), so
+     "from savings" is the difference; the path itself is unchanged (it nets them, as needs() does) */
+  const RS=retSpend(), X0=state.expenses.reduce((s,e)=>s+(+e.amount||0),0)*12*RS.pct/100, off0=Math.min(X0,(RS.rent+RS.pen)*12);
+  const offL=[(RS.pen>0||(NE&&NE.pen>=1))&&'pension',RS.rent>0&&'rent'].filter(Boolean).join(' and ');
   const ad=adults(), young=ad.slice().sort((x,y)=>y.birth-x.birth)[0], K=Math.max(1,Math.min(80,L.life-age(young))), N=K*12;
   const earn=W.earn.map(m=>({m,pay:m.income/12,s:(m.hike??L.hike)/100,stop:W.stopOf(m)}));
   const hs=state.holdings.filter(h=>h.monthly>0).map(h=>{const m=member(h.owner); return {c:h.monthly,s:(h.stepup??(m&&m.hike!=null?m.hike:L.hike))/100,stop:payStop(h,W),pf:PAYROLL.has(h.cls),o:h.owner}});
@@ -18864,15 +18871,15 @@ function lifeYears(o={}){
   const rows=[], SE=[], SV=[];
   for(let k=0;k<K;k++){
     const y=YEAR+k+1, up=Math.pow(1+i,k), m0=12*k+1, m1=12*k+12;
-    let pay=0, cut=0, other=0, living=0, emi=0, inv=0; const by={};
+    let pay=0, cut=0, other=0, living=0, emi=0, inv=0, penIn=0; const by={};
     for(let m=m0;m<=m1;m++){
       for(const e of earn) if(m<=e.stop){const v=e.pay*Math.pow(1+e.s,k); pay+=v; by[e.m.id]=(by[e.m.id]||0)+v}
       for(const h of hs) if(m<=h.stop){const v=h.c*Math.pow(1+h.s,k); inv+=v; if(h.pf){cut+=v; if(h.o) by[h.o]=(by[h.o]||0)+v}}
-      if(m<=R){other+=P.other*up; living+=(P.exp+P.prem)*up} else if((m-R)%12===1) living+=Math.max(0,P.need*up+(NA&&NA.flows?NA.flows[(m-R-1)/12]||0:0));
+      if(m<=R){other+=P.other*up; living+=(P.exp+P.prem)*up} else if((m-R)%12===1){const j=(m-R-1)/12; living+=(P.need+off0)*up+(NA&&NA.med?NA.med[j]||0:0); penIn+=off0*up+(NA&&NA.nps?NA.nps[j]||0:0)}
       for(const x of ls) if(x.b>0){if(x.flat){emi+=x.e; continue} const due=Math.min(x.e,x.b*(1+x.r)); emi+=due; x.b=Math.max(0,x.b*(1+x.r)-x.e); if(x.b<=0) x.last=m}
     }
-    const work=m0<=R, retired=m0>R, inc=pay+cut+other;
-    let left=work?inc-living-emi-inv:0, fromSav=retired?living+emi:0; const evIn=[], evOut=[], goals=[];
+    other+=penIn; const work=m0<=R, retired=m0>R, inc=pay+cut+other;
+    let left=work?inc-living-emi-inv:0, fromSav=retired?Math.max(0,living+emi-penIn):0; const evIn=[], evOut=[], goals=[];
     if(work&&left<0&&earn.some(e=>e.stop<m1)){fromSav+=-left; left=0} /* someone has stopped: Roots' path takes the rest from savings */
     for(const e of EVS){const a=+e.year, z=e.until&&+e.until>a?+e.until:a; if(y<a||y>z) continue; const v=+e.amt*up;
       if(e.kind==='in'){evIn.push({n:e.name,v,inv:!!e.invest}); if(e.invest){inv+=v; SE.push({year:y,amt:v})} else left+=v}
@@ -18880,7 +18887,7 @@ function lifeYears(o={}){
     for(const g of gs) if(g.m>=m0&&g.m<=m1){goals.push({n:g.g.name||'A goal',v:g.c,pot:!!g.g.pot}); fromSav+=g.c}
     if(o.saved&&work&&left>0) SV.push({year:y,amt:left});
     const gsum=goals.reduce((s,x)=>s+x.v,0), osum=evOut.reduce((s,x)=>s+x.v,0), insum=evIn.reduce((s,x)=>s+x.v,0);
-    rows.push({k,y,up,work,retired,ages:ad.map(m=>[m,y-m.birth]),pay,cut,other,by,evIn,evOut,goals,gsum,osum,inv,left,fromSav,living,emi,
+    rows.push({k,y,up,work,retired,ages:ad.map(m=>[m,y-m.birth]),pay,cut,other,penIn,penL:offL||'pension',by,evIn,evOut,goals,gsum,osum,inv,left,fromSav,living,emi,
       moneyIn:inc+insum+fromSav,short:work&&left<0,tags:[]});
   }
   const sim=simulate({months:N,skipRE:true,events:SE.concat(SV),adj:NA}), base=EVS.length||SV.length?simulate({months:N,skipRE:true,adj:NA}):sim;
@@ -18915,7 +18922,7 @@ function lfYearsView(){
   const split=lfSplit&&Y.earners.length>1;
   /* the three answers */
   const tiles=[];
-  if(!Y.working){const f=R.find(r=>r.fromSav>0||r.gap>0)||R[0]; tiles.push(['Every year','Paid from savings since retiring',`${rv(f,f.fromSav+f.gap)} in ${f.y} for living${Y.med?' and medical':''} costs${f.emi>0?' and EMIs':''}, rising with prices`,''])}
+  if(!Y.working){const f=R.find(r=>r.fromSav>0||r.gap>0)||R[0]; tiles.push(['Every year','Paid from savings since retiring',`${rv(f,f.fromSav+f.gap)} in ${f.y} for living${Y.med?' and medical':''} costs${f.emi>0?' and EMIs':''}${f.penIn>0?`, after ${rv(f,f.penIn)} ${f.penL}`:''}, rising with prices`,''])}
   else if(Y.lastShort.length) tiles.push(['Tight years',Y.lastShort.slice(0,3).join(', ')+(Y.lastShort.length>3?' and more':''),'more goes out than comes in; the rest is short','mid']);
   else tiles.push([`Every year till ${Y.Ry}`,'More in than out',Y.max?`left over each year: ${rv(Y.first,Y.first.left)} (${Y.first.y}) rising to ${rv(Y.max,Y.max.left)} (${Y.max.y})`:'nothing left over in the working years','ok']);
   const dipTxt=Y.dips.length?`savings dip ${Y.dips.length===1?'only in '+Y.dips[0].y:'in '+listAnd(Y.dips.slice(0,3).map(ys))}`:!Y.retDips.length?'savings never dip':Y.working?`savings never dip while ${Y.earners.length>1?'anyone works':`${lfWho(Y.earners[0])} ${ckYou(Y.earners[0].name)?'work':'works'}`}; they fall from ${Y.retDips[0].y}, as they pay for living`:`savings fall from ${Y.retDips[0].y}, as they pay for living`;
@@ -18937,7 +18944,7 @@ function lfYearsView(){
   /* the table */
   const bar=r=>{const parts=[['living',r.living],['emi',r.emi],['goal',r.gsum+r.osum],['inv',r.inv],['left',Math.max(0,r.left)]].filter(x=>x[1]>0), t=parts.reduce((s,x)=>s+x[1],0)||1;
     return `<span class="lf-bar" role="img" aria-label="${parts.map(([k,v])=>`${LF_PART[k]} ${Math.round(v/t*100)}%`).join(', ')}">${parts.map(([k,v])=>`<i class="lf-${k}" style="flex:${(v/t).toFixed(4)}"></i>`).join('')}</span>`};
-  const payParts=r=>{if(!(r.work&&r.pay+r.cut+r.other>0)) return [];
+  const payParts=r=>{if(!(r.work&&r.pay+r.cut+r.other>0)) return r.penIn>0?[`${r.penL} ${rv(r,r.penIn)}`]:[]; /* p4-engine: after work stops */
     if(!split) return [`pay${r.other>0?' and other':''} ${rv(r,r.pay+r.cut+r.other)}`];
     const a=Y.earners.filter(m=>(r.by[m.id]||0)>0).map(m=>`${lfPoss(m)} pay ${rv(r,r.by[m.id])}`), rest=r.pay+r.cut-Y.earners.reduce((s,m)=>s+(r.by[m.id]||0),0)+r.other;
     if(rest>1) a.push(`other ${rv(r,rest)}`); return a};
@@ -20939,7 +20946,7 @@ function scBase(){
   const s=simulate({months:(n.yrs+n.span)*12,skipRE:true,adj:n.adj}), V=[], C=[], N=new Array(K+1).fill(0);
   for(let k=0;k<=K;k++) V.push(Math.max(0,s.nom[Math.min(s.N,R+12*k)]||0));
   const need0=retSpend().base;
-  for(let k=0;k<K;k++) C.push(V[k+1]>0?Math.max(0,V[k]-V[k+1]/(1+p)):need0*Math.pow(1+i,n.yrs+k));
+  for(let k=0;k<K;k++) C.push(V[k+1]>0?Math.max(0,V[k]-V[k+1]/(1+p)):Math.max(0,need0*Math.pow(1+i,n.yrs+k)+(n.adj&&n.adj.flows?n.adj.flows[k]||0:0))); /* p4-engine: + medical costs, − the NPS pension */
   for(let k=K-1;k>=0;k--) N[k]=C[k]+N[k+1]/(1+p);
   return {n,R,K,p,i,V,C,N,s,yr0:YEAR+n.yrs,d:k=>Math.pow(1+i,n.yrs+k)};
 }
@@ -20959,7 +20966,7 @@ function scFigures(patch){
     const n=needs(); if(!n) return null;
     const L=state.levers, i=L.inflation/100, W=workPlan(), R=W.R, b=budget(), d=Math.pow(1+i,n.yrs), yg=scYoung();
     const mc=monteCarlo({months:(n.yrs+n.span)*12,skipRE:true,adj:n.adj}), lasted=Math.round(mc.lasted*RUNS);
-    const outYr=n.out?YEAR+Math.floor((n.out-1)/12):null, goalsMo=scGoalsMo(), free=b.left;
+    const outYr=n.out?YEAR+Math.ceil(n.out/12):null, goalsMo=scGoalsMo(), free=b.left;
     let gap=null; const G=((S._sim&&S._sim.gaps)||[]).find(g=>g&&+g.months>0);
     if(G){const m=member(G.who), a=simMonth(G.from), k=Math.max(1,Math.round(+G.months)), end=a+k-1, pay=m&&working(m)?m.income/12:0;
       const short=b.exp+b.pay+b.prem+scSips(W,G.who)-(b.income-pay), took=simulate({months:Math.max(1,end),skipRE:true}).tookL;
@@ -21066,7 +21073,7 @@ function scStress(){
   const box=k=>{const c=cell(k); return c?`Box ${c.n} · ${esc(c.t)}`:''}, act=k=>{const c=cell(k); return c&&c.st!=='ok'?scTxt(c.act):''};
   const MC={lasted:Math.round(mc.lasted*RUNS),lo:Math.min(mc.p10[R]??n.proj,n.proj),mid:mc.p50[R]??n.proj,hi:Math.max(mc.p90[R]??n.proj,n.proj),need:n.corpus,yr,likely:n.proj,swing:Math.round(VOL.eqmf[0]*L.swing/100),odds:mc.lasted};
   const run=patch=>withScenario(patch,()=>{const x=needs(); if(!x) return null; const m=monteCarlo({months:(x.yrs+x.span)*12,skipRE:true,adj:x.adj}), s=simulate({months:(x.yrs+x.span)*12,skipRE:true,adj:x.adj});
-    return {n:x,lasted:Math.round(m.lasted*RUNS),out:x.out?YEAR+Math.floor((x.out-1)/12):null,nom:s.nom,real:s.real,N:s.N,goalsMo:scGoalsMo(),aim:x.corpus,likely:x.proj,extra:x.extra,gap:x.gap,ef:emergency()}});
+    return {n:x,lasted:Math.round(m.lasted*RUNS),out:x.out?YEAR+Math.ceil(x.out/12):null,nom:s.nom,real:s.real,N:s.N,goalsMo:scGoalsMo(),aim:x.corpus,likely:x.proj,extra:x.extra,gap:x.gap,ef:emergency()}});
   const tests=[], outTxt=y=>`the investments run out in <b>${y}</b>${adults().length?`, when ${scAges(y)}`:''}`;
   /* the years that matter: goals, the last salary, the year it runs out, the end; in today's prices */
   const yy=cols=>{const ev=new Map(), add=(y,t)=>{if(y<YEAR||y>YEAR+M/12) return; ev.set(y,ev.has(y)?ev.get(y)+'; '+t:t)};
@@ -23959,11 +23966,40 @@ function chLogCard(){
 var engRawN=null;
 function engRaw(){return engRawN||needsRaw()}
 function engAdj(X,n){
-  const flows=[], add=(j,v)=>{if(j>=0&&j<n.span) flows[j]=(flows[j]||0)+v};
-  if(X.M) for(const p of X.M.path) if(p.y>X.M.retY) add(p.y-X.M.retY-1,p.nom);
-  for(const p of X.A.pens) for(let k=p.y0;k<p.sp;k++) add(k,-12*p.pen);
-  for(let j=0;j<flows.length;j++) if(flows[j]===undefined) flows[j]=0;
-  return {lump:X.likely-n.proj,flows};
+  const P=X.pen||engPen(X.A,X.M,n), K=Math.max(P.med.length,P.by.length), med=[], nps=[], flows=[];
+  for(let j=0;j<K;j++){med[j]=P.med[j]||0; nps[j]=P.by[j]||0; flows[j]=med[j]-nps[j]}
+  return {lump:X.likely-n.proj,flows,med,nps};
+}
+/* engPen(A,M,n): medical costs (med[j]) and the NPS pension (by[j]) in spending year j after the last salary stops, in that
+   year's rupees, and pv, the pension's worth when work stops. A year's pension is counted only up to that year's spending plus
+   medical costs: the path cannot spend more than that, so the aim must not count it either. */
+function engPen(A,M,n){
+  const L=state.levers, r=L.postRet/100, i=L.inflation/100, sp=Math.max(1,n.span), med=[], by=[]; let pv=0;
+  if(M) for(const p of M.path) if(p.y>M.retY){const j=p.y-M.retY-1; if(j>=0&&j<sp) med[j]=(med[j]||0)+p.nom}
+  for(const p of A.pens) for(let k=p.y0;k<p.sp;k++) by[k]=(by[k]||0)+12*p.pen;
+  for(let k=0;k<by.length;k++){const v=Math.min(by[k]||0,n.annual*Math.pow(1+i,k)+(med[k]||0)); by[k]=v; pv+=v/Math.pow(1+r,k)}
+  for(let k=0;k<med.length;k++) med[k]=med[k]||0;
+  return {pv,by,med};
+}
+/* needs() for a screen that only reads it: null when there is no answer or it fails */
+function engNow(){try{return needs()||null}catch(e){console.error(e); return null}}
+function engAdjNow(){const n=engNow(); return n&&n.adj||null}
+/* engYears(n): Let's Talk Money's yardstick, in years of LIVING spending (n.annual). aim = Roots' one-pool aim ÷ a year's spending
+   (as before Wave 4); of(v) puts a figure on the same scale as the headline (v against needs().corpus), so the path is above the
+   aim exactly when the headline says on track. live = the living part only (no goals or loans): the SWP rate that lasts. more =
+   what medical costs add and the NPS pension takes off the aim, in rupees. */
+function engYears(n){
+  const A=n.annual||1, raw=n.raw||n, C0=raw.corpus||0, lv=C0-(n.goalsAfter||0)-(n.loansAtR||0), aim=C0/A, k=n.corpus>0?aim/n.corpus:1/A, more=n.corpus-C0;
+  const pen=n.eng&&n.eng.pen>=1, med=n.eng&&n.eng.med>=1;
+  return {aim,of:v=>v*k,live:lv>0?lv:C0,more,note:Math.abs(more)>=1&&(pen||med)?`The multiples are years of living spending: your path is set against the aim as in the headline, with ${listAnd([med&&'medical costs after work stops',pen&&'the NPS pension'].filter(Boolean))} counted on both sides.`:''};
+}
+/* Work optional is a rule of thumb (a multiple of a year's spending); Retirement's answer also counts these. Said where it shows. */
+function engFireNote(){const n=engNow(), e=n&&n.eng; if(!e) return ''; const w=[e.med>=1&&'medical costs after work stops',(e.emp>=1||e.tax>=1||e.nps>=1)&&'each account’s rules (PF, NPS)'].filter(Boolean);
+  return w.length?` A rule of thumb: Retirement’s answer also counts ${listAnd(w)}.`:''}
+/* the name of Roots' one-pool aim: money for living, and the goals after work stops and loans still owed that it also holds */
+function engLivingL(n,t){
+  const g=n&&n.goalsAfter>=1, l=n&&n.loansAtR>=1;
+  return t+(g&&l?', goals and loans still owed':g?' and goals':l?' and loans still owed':'');
 }
 function needs(){
   const n=needsRaw(); if(!n) return n;
@@ -23974,7 +24010,7 @@ function needs(){
     const sim=simulate({months:(n.yrs+n.span)*12,skipRE:true,adj});
     return Object.assign({},n,{proj,corpus,gap,extra:gap>0&&n.yrs>0?sipFor(gap,R):0,today:corpus/Math.pow(1+i,n.yrs),out:sim.out,adj,
       raw:{proj:n.proj,corpus:n.corpus,gap:n.gap,extra:n.extra,today:n.today,out:n.out},
-      eng:{emp:X.A.empFV,tax:X.A.taxFV,nps:X.A.npsCut,pen:X.A.penPV,med:X.M?X.M.pv:0}});
+      eng:{emp:X.A.empFV,tax:X.A.taxFV,nps:X.A.npsCut,pen:X.pen.pv,med:X.M?X.M.pv:0}});
   }catch(e){console.error(e); return n}
   finally{engRawN=keep}
 }
@@ -23987,6 +24023,15 @@ function careTermY(){
     if(yr>y) y=yr}
   return y;
 }
+/* Retirement › Taking money out after you stop: the fold's chip says what the card's own line says (the draw block rewrites that
+   line after the fold is built) */
+{const y0=ydHTML; ydHTML=function(){const h=y0.apply(this,arguments); if(!h||h.indexOf('fold')<0) return h; try{
+  const t=document.createElement('template'); t.innerHTML=h; let hit=false;
+  for(const d of t.content.querySelectorAll('details.fold')){const ti=((d.querySelector('summary .ft b')||{}).textContent||'').trim(); if(!/^Taking money out/.test(ti)) continue;
+    const ch=d.querySelector('.in .yd-line .gl-chip'); if(!ch) continue; const ok=ch.classList.contains('good'), k=ok?'ok':'mid', st=d.querySelector('summary .fst');
+    const html=`<span class="fst fst-${k}">${FOLD_ST[k]?ic(FOLD_ST[k]):''}${ok?'Lasts':'Runs short'}</span>`;
+    if(st) st.outerHTML=html; else {const cv=d.querySelector('summary .chev'); if(cv) cv.insertAdjacentHTML('beforebegin',html)} hit=true}
+  return hit?t.innerHTML:h}catch(e){console.error(e); return h}}}
 /* p4-engine js end */
 
 function pageHead(){
@@ -25107,14 +25152,14 @@ function renderFire(){
   const gNote=`<p class="callout${f.goals.length?'':' fl-ef'}">${ic(f.goals.length?'flag':'alert')}<span>${f.goals.length?`Each level includes <b>${fmt(f.goalNow)}</b> for your future plans (${f.goals.map(g=>esc(g.name||'Goal')+' '+g.year).join(', ')}), in today's prices. Once a goal is paid for, it drops out.`:'No future plans are added, so these levels leave out a home, education or a wedding. Add them so FIRE counts them.'} <a href="#" data-tab="needs" data-sub="goals">${f.goals.length?'Change goals':'Add goals'}</a></span></p>`;
   el.innerHTML=gNote+meter+`${rows.map(r=>{const p=r.target?Math.max(0,Math.min(1,f.have/r.target)):0;
       return `<div class="fire"><div class="row" style="justify-content:space-between;align-items:baseline;flex-wrap:nowrap"><b>${r.name}</b><span><span class="hint">you need </span><b>${r.target?fmt(r.target):'—'}</b></span></div>
-        <div class="hint">${r.what} Worked out for expenses of ${fmt(r.spend)} a year${f.rent&&r.target?`, less the ${fmt(f.rent)} a year you get as rent`:''}, in today's prices.</div>
+        <div class="hint">${r.what} Worked out for expenses of ${fmt(r.spend)} a year${(f.rent||f.pen)&&r.target?`, less the ${listAnd([f.rent&&fmt(f.rent)+' a year you get as rent',f.pen&&fmt(f.pen)+' a year of pension'].filter(Boolean))}`:''}, in today's prices.</div>
         <div class="prog" data-tl style="margin:8px 0 4px"><div style="width:${p*100}%;background:var(--tl-${tlOf(r)==='na'?'amber':tlOf(r)})"></div></div>
         <div class="row" style="justify-content:space-between;font-size:13px;gap:2px 12px"><span>You have <b>${pct(p)}</b> of this</span><span>${when(r)}</span></div>
         ${r.month?`<div class="hint">Ages then: ${who(r.month)}. Prices will be higher by then, so you will need ${fmt(r.then)} in ${yearIn(r.month)}, in that year's rupees.</div>`
           :r.target&&r.month===null&&!stopped&&near(r)?`<div class="hint">If you kept working and investing as you do now, you would get there in ${yearIn(r.late)} (ages then: ${who(r.late)}).</div>`
           :r.target&&r.month===null&&!stopped?`<div class="hint">Your investments do not reach this amount before you stop working in ${stopYr}, or in the 10 years after it if you kept working.</div>`:''}</div>`}).join('')}
     <p class="hint" style="margin:10px 0 0">${fireVsNet(f)}</p>
-    <details class="why pn-why"><summary>How this is worked out</summary><p class="hint" style="margin:8px 0 0">${f.rent?`Rent of ${fmt(f.rent)} a year is taken off your expenses first, because property is not counted in your invested money. `:''}Each amount is your yearly expenses multiplied by ${trim(f.mult)}, in today's prices. Why ${trim(f.mult)}? If you take out ${L.swr}% of the money each year to live on, you need ${trim(f.mult)} times one year's expenses. 4% is the well-known rule of thumb. Many Indian planners use 3–3.5%, because prices rise faster here. “You get there in” assumes you keep investing as set in Goals &amp; retirement › Growth till you stop working, and that you pay for your goals on the way. ${f.yrs?`Coast FIRE assumes your present mix of investments keeps growing ${trim(f.ret)}% a year.`:''}</p></details>`;
+    <details class="why pn-why"><summary>How this is worked out</summary><p class="hint" style="margin:8px 0 0">${f.rent?`Rent of ${fmt(f.rent)} a year is taken off your expenses first, because property is not counted in your invested money. `:''}${f.pen?`The pension of ${fmt(f.pen)} a year is taken off too. `:''}Each amount is your yearly expenses multiplied by ${trim(f.mult)}, in today's prices. Why ${trim(f.mult)}? If you take out ${L.swr}% of the money each year to live on, you need ${trim(f.mult)} times one year's expenses. 4% is the well-known rule of thumb. Many Indian planners use 3–3.5%, because prices rise faster here. “You get there in” assumes you keep investing as set in Goals &amp; retirement › Growth till you stop working, and that you pay for your goals on the way. ${f.yrs?`Coast FIRE assumes your present mix of investments keeps growing ${trim(f.ret)}% a year.`:''}</p></details>`;
 }
 /* plain names for the loans the plan holds as they are, for a warning line */
 const flatNote=list=>list.length?`<p class="hint pn-note">${list.map(l=>{const nm='“'+esc(l.name||LOAN_TYPES[l.type]||'A loan')+'”'; return l.emi>0?`<span class="tl-amber">${ic('alert')}</span>The EMI on ${nm} does not cover its interest, so in real life this loan keeps growing. The plan keeps the ${fmt(l.balance)} you owe as it is. Check the EMI and the interest in Loans.`:`${nm} has no EMI, so the plan takes it that you still owe the same ${fmt(l.balance)} later. When you repay it, change it in Money, Loans.`}).join('<br>')}</p>`:'';
@@ -25125,21 +25170,22 @@ function renderNeedsOut(){
   if(!n){el.innerHTML=(state.members.length?'<p class="hint">Add your monthly expenses in Income &amp; spending. Then you will see this.</p>':'<p class="hint">Add your family members under Family › People, and your monthly expenses in Income &amp; spending. Then you will see this.</p>')+(state.members.length?`<p class="row" style="margin:10px 0 0"><button class="btn primary" data-tab="flow" data-sub="out">${ic('plus')}Add monthly spending</button></p>`:`<p class="row" style="margin:10px 0 0"><button class="btn primary" data-tab="guide" data-sub="people">${ic('plus')}Add your family</button></p>`);return}
   const W=workPlan(), R=W.R, yr=YEAR+n.yrs, b=budget(), ad=adults(), young=ad.slice().sort((x,y)=>y.birth-x.birth)[0], at=m=>ad.map(x=>esc(x.name)+' '+ageIn(x,m)).join(', ');
   const ok=n.gap<=0, p=n.corpus?Math.min(1,n.proj/n.corpus):1, thatYr=n.yrs?`in ${yr}, in that year's rupees`:'today';
+  const OV=(n.rent||0)+(n.pen||0)-state.expenses.reduce((s,e)=>s+(+e.amount||0),0)*n.pct/100; /* p4-engine: rent and pension above spending after work stops */
   const mc=monteCarlo({months:(n.yrs+n.span)*12,skipRE:true,adj:n.adj}), odds=mc.lasted, lo=Math.min(mc.p10[R],n.proj), hi=Math.max(mc.p90[R],n.proj);
   const k10=odds>=1?10:odds<=0?0:Math.min(9,Math.max(1,Math.round(odds*10))), in10=odds>=1?'10 times in 10':odds<=0?'0 times in 10':odds>.95?'more than 9 times in 10':odds<.05?'less than 1 time in 10':`about ${k10} time${k10===1?'':'s'} in 10`;
   /* who stops when: said plainly when the earners stop in different years, or have already stopped */
   const gone=W.earn.filter(m=>!working(m)), stops=[...new Set(W.earn.map(W.stopOf))].length>1?W.earn.filter(working).map(m=>`${/^you$/i.test(m.name)?'You stop':esc(m.name)+' stops'} working in ${YEAR+W.stopOf(m)/12}`).join(', ')+'. ':'';
   const goneTxt=gone.length?`${gone.map(m=>esc(m.name)).join(' and ')} ${gone.length>1?'have':'has'} reached retirement age (${gone.map(m=>m.retire).join(', ')}), so no salary and no new monthly investing is counted for ${gone.length>1?'them':esc(gone[0].name)} from now. If that is not right, change the retirement age in Family › People. `:'';
-  const outYr=n.out?YEAR+Math.floor((n.out-1)/12):0, outTxt=n.out?`On this path your investments run out in <b>${outYr}</b>${young?`, when ${esc(young.name)} is ${outYr-young.birth}`:''}.`:`On this path the money lasts till ${young?esc(young.name)+' is ':'age '}${L.life}.`;
-  const f=fire(), trad=f&&f.rows[0], early=trad&&trad.target&&trad.month!==null&&yearIn(trad.month)<yr, RI=retireInfo();
+  const outYr=n.out?YEAR+Math.ceil(n.out/12):0, outTxt=n.out?`On this path your investments run out in <b>${outYr}</b>${young?`, when ${esc(young.name)} is ${outYr-young.birth}`:''}.`:`On this path the money lasts till ${young?esc(young.name)+' is ':'age '}${L.life}.`;
+  const f=fire(), trad=f&&f.rows[0], early=ok&&trad&&trad.target&&trad.month!==null&&yearIn(trad.month)<yr, RI=retireInfo(); /* p4-engine: never "optional" beside a Short headline */
   const lead=!n.yrs?`You have stopped working. ${ok?`Your investments can pay for your family till age ${L.life}.`:`Your investments may not last till age ${L.life}.`}`
-    :(RI.multi?`Your family's last salary stops in <b>${yr}</b>, when ${RI.whoLow} ${RI.verb} working (${RI.othersTxt}). `:`${RI.who.length===1&&!/^you$/i.test(RI.who[0])?esc(RI.who[0])+' plans':'You plan'} to stop working in <b>${yr}</b>. `)+(early?(trad.month===0?'Your investments can already pay for the life you live today, so work is optional now.':`On your current path work could become optional from <b>${yearIn(trad.month)}</b> (${at(trad.month)}).`)
+    :(RI.multi?`Your family's last salary stops in <b>${yr}</b>, when ${RI.whoLow} ${RI.verb} working (${RI.othersTxt}). `:`${RI.who.length===1&&!/^you$/i.test(RI.who[0])?esc(RI.who[0])+' plans':'You plan'} to stop working in <b>${yr}</b>. `)+(early?(trad.month===0?'Your investments can already pay for the life you live today, so work is optional now.':`On your current path work could become optional from <b>${yearIn(trad.month)}</b> (${at(trad.month)}), by the rule of thumb on Work optional.`)
       :ok?`On your current path your investments can pay for your family from then till age ${L.life}.`
       :trad&&trad.late!==null&&trad.late-R<=120?`On your current path the money will be short then. If you kept working and investing, work could become optional from <b>${yearIn(trad.late)}</b>.`
       :'On your current path the money will be short then. See below what would close the gap.');
   el.innerHTML=`<p class="pn-lead">${lead}</p>${goneTxt||(stops&&!RI.multi)?`<p class="hint pn-note">${goneTxt}${RI.multi?'':stops}</p>`:''}<div class="tiles" style="margin-bottom:12px">
     <div class="tile"><div class="l">${n.yrs?(RI.multi?'Last salary stops in':`${RI.who.length===1&&!/^you$/i.test(RI.who[0])?esc(RI.who[0])+' stops':'You stop'} working in`):'You stop working'}</div><div class="v">${n.yrs?yr:'Now'}</div><div class="n">${n.yrs?`${RI.multi?`${RI.lastTxt} · `:''}${yrsTxt(n.yrs)} from now · ages then: ${at(R)}`:'You have stopped working, so today\'s figures are used'}</div></div>
-    <div class="tile"><div class="l">${n.yrs?'Monthly expenses then':'Monthly expenses now'}</div><div class="v">${fmt(n.annual/12)}</div><div class="n">What your investments must pay each month ${thatYr}. ${n.yrs?`That is ${n.pct}% of today's ${fmt(b.exp)}`:`That is what you spend today, ${fmt(b.exp)}`}${n.rent||n.pen?`, less ${listAnd([n.rent&&fmt(n.rent)+' rent',n.pen&&fmt(n.pen)+' pension'].filter(Boolean))}`:''}${n.yrs?`, after prices rise ${L.inflation}% a year (${fmt(n.base/12)} in today's prices)`:''}.</div></div>
+    <div class="tile"><div class="l">${n.yrs?'Monthly expenses then':'Monthly expenses now'}</div><div class="v">${fmt(n.annual/12)}</div><div class="n">What your investments must pay each month ${thatYr}. ${n.yrs?`That is ${n.pct}% of today's ${fmt(b.exp)}`:`That is what you spend today, ${fmt(b.exp)}`}${n.rent||n.pen?`, less ${listAnd([n.rent&&fmt(n.rent)+' rent',n.pen&&fmt(n.pen)+' pension'].filter(Boolean))}`:''}${OV>=1?`, which is more than that, so nothing is left for your investments to pay`:n.yrs?`, after prices rise ${L.inflation}% a year (${fmt(n.base/12)} in today's prices)`:''}.</div></div>
     <div class="tile"><div class="l">${n.yrs?'Money needed then':'Money needed now'}</div><div class="v">${fmt(n.corpus)}</div><div class="n">${n.yrs?`In ${yr}, in that year's rupees. Same as ${fmt(n.today)} in today's prices. `:''}Enough to last ${yrsTxt(n.span)}, till age ${L.life}.${n.goalsAfter?` Includes ${fmt(n.goalsAfter)} for your goals after ${n.yrs?'that':'today'}.`:''}${n.loansAtR>0?` Includes ${fmt(n.loansAtR)} still owed on loans${n.yrs?' then':''}.`:''}</div></div>
     <div class="tile"><div class="l">${n.yrs?'Investments by then':'Investments today'}</div><div class="v">${fmt(n.proj)}</div><div class="n">${n.yrs?`What yours may grow to in ${yr}, in that year's rupees. `:''}${retNotTxt()}${n.goalsBefore?(n.short>0?` Your goals before then cost ${fmt(n.goalsBefore)}, which is more than you will have.`:` After paying ${fmt(n.goalsBefore)} for goals before then.`):''}</div></div></div>
     <div class="nd-cap"><span>Of the money needed, you may have</span><b>${p>=1?'All of it':pct(p)}</b></div><div class="prog"><div style="width:${p*100}%"></div></div>
@@ -25150,7 +25196,7 @@ function renderNeedsOut(){
     ${n.yrs&&hi-lo>n.proj*.01?`<p class="hint" style="margin:4px 0 0">In ${yr}, in bad markets (only 1 in 10 did worse) you may have ${fmt(lo)}. In good markets (only 1 in 10 did better) you may have ${fmt(hi)}. You need ${fmt(n.corpus)}. All in that year's rupees.</p>`:''}
     ${n.short>0?`<p style="margin:8px 0 0;color:var(--crit)">⚠ Your goals cost ${fmt(n.short)} more than the investments you will have when it is time to pay for them. Check the amounts and years in Goals.</p>`:''}
     ${flatNote(n.flat)}
-    <p class="hint pn-note">${n.rent||n.pen?`Rent and pension are taken off your expenses (${listAnd([n.rent&&`rent ${fmt(n.rent)}`,n.pen&&`pension ${fmt(n.pen)}`].filter(Boolean))} a month).`:'Rent and pension are taken off your expenses: none is added yet.'} Add them in Income &amp; spending › Money in, with “Add money coming in”. ${n.eng&&n.eng.pen>=1?'The NPS pension is counted in “Where your retirement money sits” below. ':''}Any other income after you stop working is not counted${n.yrs?': to allow for it, lower “Expenses after retirement” below':''}.</p>
+    <p class="hint pn-note">${n.rent||n.pen?`Taken off your expenses: ${listAnd([n.rent&&`rent ${fmt(n.rent)}`,n.pen&&`pension ${fmt(n.pen)}`].filter(Boolean))} a month, from Income &amp; spending › Money in.${OV>=1?` The ${fmt(OV)} a month above your expenses is not counted as savings.`:''}`:'No rent or pension added yet: add them in Income &amp; spending › Money in, with “Add money coming in”.'} ${n.eng&&n.eng.pen>=1?'The NPS pension is counted in “Where your retirement money sits” below. ':''}Any other income after you stop working is not counted${n.yrs?': to allow for it, lower “Expenses after retirement” below':''}.</p>
     <details class="why pn-why"><summary>How this is worked out</summary><p class="hint" style="margin:8px 0 0">Till you stop working, this uses the growth rates and the yearly pay rise you set in Growth. It takes it that every monthly amount rises each year as your pay does. After that, Roots takes it that your investments grow ${L.postRet}% a year, and that each year's expenses are taken out at the start of the year. Growth shows the same path. Your home and other property are not counted, because your family usually lives in it${n.rent?`. But the rent of ${fmt(n.rent)} a month is taken off your expenses, and Roots takes it that the rent rises as prices rise`:''}. Home, car and other loans are not taken off your investments, and their EMIs after you stop working are not counted. Tax you may pay when you take money out is not counted.</p></details>`;
 }
 function detBtn(list,x){const o=openRows.has(x.id);return `<button class="lnk" data-det="${x.id}" aria-expanded="${o}" title="Where it is kept, who the nominee is, where the papers are">${o?'▾':'▸'} Details${complete(list,x)?'':' <span style="color:var(--crit)" title="Some details are not filled in yet">· some missing</span>'}</button>`}
@@ -25502,13 +25548,13 @@ function vProj(){
 }
 function renderProjOut(){
   const el=$('#projOut'); if(!el) return;
-  const L=state.levers, sim=simulate({scope}), series=state.real?sim.real:sim.nom, ms=milestones(series);
+  const NX=scope?null:engNow(), NA=NX&&NX.adj||null, L=state.levers, sim=simulate({scope,adj:NA}), series=state.real?sim.real:sim.nom, ms=milestones(series); /* p4-engine: the whole family's path is Retirement's (each account's rules, medical costs) */
   const first=ms[0], end=sim.N, H=end/12, R=sim.R, inf=1+L.inflation/100, rs=state.real?"in today's prices":"in that year's rupees";
-  const hasR=isFinite(R)&&R>0&&R<=end, stopped=R===0, stopYr=YEAR+R/12, endYr=YEAR+H, t=totals(SH(),SL()), outYr=sim.out&&sim.out<=end?YEAR+Math.floor((sim.out-1)/12):0;
+  const hasR=isFinite(R)&&R>0&&R<=end, stopped=R===0, stopYr=YEAR+R/12, endYr=YEAR+H, t=totals(SH(),SL()), outYr=sim.out&&sim.out<=end?YEAR+Math.ceil(sim.out/12):0; /* p4-engine: month 1–12 is next year, as on Retirement and Year by year */
   const when=m=>{const d=new Date(YEAR,NOW.getMonth()+m,1);return d.toLocaleString('en-IN',{month:'short',year:'numeric'})};
   const ages=m=>adults().map(x=>`${esc(x.name)} ${ageIn(x,m)}`).join(', ');
   const firstTxt=first.done?'Reached':first.miss?`${H}+ years`:dur(first.month);
-  const mc=monteCarlo({scope}), dfl=(v,m)=>state.real?v/Math.pow(inf,m/12):v, band={lo:mc.p10.map((v,m)=>dfl(Math.min(v,sim.nom[m]),m)),hi:mc.p90.map((v,m)=>dfl(Math.max(v,sim.nom[m]),m))};
+  const mc=monteCarlo({scope,adj:NA}), dfl=(v,m)=>state.real?v/Math.pow(inf,m/12):v, band={lo:mc.p10.map((v,m)=>dfl(Math.min(v,sim.nom[m]),m)),hi:mc.p90.map((v,m)=>dfl(Math.max(v,sim.nom[m]),m))};
   const msLo=milestones(band.lo), msHi=milestones(band.hi), pLo=Math.min(mc.p10[end],sim.nom[end]), pHi=Math.max(mc.p90[end],sim.nom[end]), spread=pHi-pLo>sim.nom[end]*.005;
   const alt=(list,c)=>{const x=list.find(y=>y.c===c); return !x||x.miss?`<span class="hint">More than ${H} years</span>`:x.done?'Already reached':dur(x.month)};
   const hT='Time for this step', hF='Time from today', hR='Reached in (ages then)', hLo='From today, bad markets', hHi='From today, good markets';
@@ -25519,15 +25565,16 @@ function renderProjOut(){
   const gl=state.goals.filter(g=>g.year>=YEAR&&g.today>0&&(g.year-YEAR)*12<=end).sort((a,b)=>a.year-b.year), S=retSpend(), n1=S.base/12*Math.pow(inf,R/12);
   const gTxt=gl.length?(gl.length<=2?gl.map(g=>`${esc(g.name||'a goal')} (${fmt(goalCost(g))} in ${g.year})`).join(' and '):`your ${gl.length} goals (${fmt(gl.reduce((s,g)=>s+goalCost(g),0))} in all)`):'';
   const lTxt=!S.base?'':stopped?`your family's expenses from now: ${fmt(S.base/12)} a month${S.rent||S.pen?` after ${listAnd([S.rent&&fmt(S.rent)+' rent',S.pen&&fmt(S.pen)+' pension'].filter(Boolean))}`:''}, rising ${L.inflation}% a year with prices`:hasR?`from ${stopYr}, when the salary stops, your family's expenses: ${fmt(n1)} a month in that year's rupees (${S.pct}% of what you spend today${S.rent||S.pen?`, less ${listAnd([S.rent&&fmt(S.rent)+' rent',S.pen&&fmt(S.pen)+' pension'].filter(Boolean))}`:''}), rising ${L.inflation}% a year with prices`:'';
-  const takes=gTxt||lTxt?`<b>Taken out along the way:</b> ${[gTxt,lTxt].filter(Boolean).join('; and ')}.${lTxt?` After the salary stops the investments are taken to grow ${L.postRet}% a year. These are the same figures as in Retirement.`:''}${scope?' The money shown here pays its share of these.':''}`:(state.expenses.length?'':'Add your monthly expenses in Income &amp; spending. The path can then take out what your family spends once the salary stops.');
+  const takes=gTxt||lTxt?`<b>Taken out along the way:</b> ${[gTxt,lTxt].filter(Boolean).join('; and ')}.${lTxt?` After the salary stops the investments are taken to grow ${L.postRet}% a year. ${NX&&NX.eng&&(NX.eng.med>=1||NX.eng.pen>=1)?` ${NX.eng.med>=1?'Medical costs after work stops are added to them':''}${NX.eng.med>=1&&NX.eng.pen>=1?', and the':'The'}${NX.eng.pen>=1?' NPS pension pays part of them':''}.`:''} These are the same figures as in Retirement.`:''}${scope?' The money shown here pays its share of these.':''}`:(state.expenses.length?'':'Add your monthly expenses in Income &amp; spending. The path can then take out what your family spends once the salary stops.');
   const neg=t.net<0?`<p class="callout">${ic('alert')}<span>Today ${scope?'this person owes':'you owe'} ${fmt(-t.net)} more than ${scope?'they own':'you own'}. The chart shows ₹0 until what is owned is more than what is owed.</span></p>`:'';
   const outNote=outYr?`<p class="callout pn-out">${ic('alertc')}<span><b>On this path the investments run out in ${outYr}</b> (${ages(sim.out-1)}). ${sim.nom[end]>0?'After that only the home and other property are left. ':''}See Retirement for what would close the gap.</span></p>`:'';
   let wi=''; const wiMax=Math.max(50000,Math.ceil((budget().inv||0)/2/50000)*50000); /* p3-ui-plan: the try-out reaches half of what the family already invests each month */
   if(whatIf&&stopped) wi=`<p style="margin:10px 0 0">You have stopped working, so there is no salary to invest more from.</p>`;
-  else if(whatIf){const s2=simulate({scope,extra:whatIf}), ser2=state.real?s2.real:s2.nom, tgt=ms.find(m=>!m.done&&!m.miss&&m.month>=12), m2=tgt&&milestones(ser2).find(x=>x.c===tgt.c), at=hasR?R:end, atYr=YEAR+at/12;
+  else if(whatIf){const s2=simulate({scope,extra:whatIf,adj:NA}), ser2=state.real?s2.real:s2.nom, tgt=ms.find(m=>!m.done&&!m.miss&&m.month>=12), m2=tgt&&milestones(ser2).find(x=>x.c===tgt.c), at=hasR?R:end, atYr=YEAR+at/12;
     wi=`<p style="margin:10px 0 0">You would have <b>${fmt(ser2[at]-series[at])} more</b> in ${atYr}${hasR?', when the salary stops':''} (${rs}${state.real?'':`; that is ${fmt(s2.real[at]-sim.real[at])} in today's prices`})${m2&&m2.month&&tgt.month>m2.month?`, and reach ₹${tgt.c} Cr <b>${dur(tgt.month-m2.month)} sooner</b>`:''}.</p><p class="hint" style="margin:6px 0 0">${hasR?`The extra is added only for the ${yrsTxt(R/12)} you still earn. `:''}We take it that the extra goes into ${CLASSES.eqmf.label.toLowerCase()} growing ${L.returns.eqmf}% a year, and that you raise it ${L.hike}% every year.</p>`}
   const whatCard=`<div class="card"><h2>What if you invested more?</h2><p class="sub" style="margin:0">See what putting in a little more every month would do. This is only a try-out. Your records and the numbers above stay the same.</p><div class="pn-wi"><span class="gr-cap" style="margin:0">Invest more each month</span><b id="wiOut">${whatIf?'+'+fmt(whatIf):'Nothing extra'}</b></div><input type="range" class="pn-range" data-wirange min="0" max="${wiMax}" step="${wiMax/10}" value="${Math.min(whatIf,wiMax)}" aria-label="Extra you invest every month"><div class="pn-ends hint"><span>Nothing extra</span><span>+${fmt(wiMax)}</span></div>${wi}</div>`;
-  const stopTile=hasR?`<div class="tile"><div class="l">Investments when the salary stops</div><div class="v">${fmt(sim.fin[R])}</div><div class="n">In ${stopYr}, in that year's rupees (${fmt(sim.fin[R]/Math.pow(inf,R/12))} in today's prices). Property not counted.${scope?'':' The same figure as “Investments by then” in Retirement.'}</div></div>`
+  const potR=hasR?Math.max(0,sim.fin[R]-sim.pool[R]):0, atR=hasR?sim.fin[R]-potR:0; /* p4-engine: money kept in goal pots is not retirement money, as on Retirement */
+  const stopTile=hasR?`<div class="tile"><div class="l">Investments when the salary stops</div><div class="v">${fmt(atR)}</div><div class="n">In ${stopYr}, in that year's rupees (${fmt(atR/Math.pow(inf,R/12))} in today's prices). Property not counted.${potR>=1?` ${fmt(potR)} more is kept for goals.`:''}${scope?'':' The same figure as “Investments by then” in Retirement.'}</div></div>`
     :`<div class="tile"><div class="l">In today's prices</div><div class="v">${fmt(sim.real[end])}</div><div class="n">What ${fmt(sim.nom[end])} in ${endYr} would buy today, if prices rise ${L.inflation}% a year</div></div>`;
   el.innerHTML=`<p class="gr-p">This page shows how ${scope?(scopeName().toLowerCase()==='you'?'your':esc(scopeName())+"'s"):"your family's"} net worth (what you own minus what you owe) may change over the years. It takes out your goals when they fall due, and what your family spends once the salary stops. It is an estimate, not a promise.</p>
     <p class="gr-p">Roots takes it that every monthly amount (SIP, PF and others) ${L.hike?`rises ${L.hike}% each year, as your pay rises`:'stays the same every year'}${isFinite(R)&&!stopped?`, and stops when ${state.members.filter(m=>m.income>0).length>1?'each person stops':'you stop'} working`:''}. You can change this under Assumptions below (“Your pay rises every year by”), or for one investment in Investments.</p>${neg}${outNote}${flatNote(sim.flat)}<div class="tiles">

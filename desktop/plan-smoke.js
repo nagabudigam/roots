@@ -1551,7 +1551,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:'one pool '+fmt(n.raw.proj)+' → '+fmt(n.proj)+'; market test '+Math.round(mc.lasted*300)+' of 300; p10 then '+fmt(mc.p10[R])})`);
     await check('p4-engine: a pension is taken off retirement spending like rent (retired couple on a ₹65,000 pension): Retirement, Year by year, the aim sheet', `${FAMS} FAMS.retired();
       const S=retSpend(), n=needs(), Y=lifeYears(), A=h4RetAim(); tab='needs'; sub.needs='retire'; render(); const t=document.getElementById('needsOut').innerText;
-      const ok=S.pen===65000&&S.base===(110000-65000)*12&&n.pen===65000&&Math.abs(Y.rows[0].living-S.base-n.adj.flows[0])<1&&/pension ₹65,000 a month/.test(t)&&t.includes('less '+fmt(65000)+' pension')&&A.in.some(r=>r[0]==='Pension coming in')&&A.math[0].includes('− pension '+fmt(65000*12))&&n.out===null;
+      const ok=S.pen===65000&&S.base===(110000-65000)*12&&n.pen===65000&&/* p4-engine fix: living stays whole and the pension shows as money in */Math.abs(Y.rows[0].living-(S.base+65000*12)-n.adj.med[0])<1&&Math.abs(Y.rows[0].penIn-65000*12-n.adj.nps[0])<1&&Math.abs(Y.rows[0].fromSav-(Y.rows[0].living-Y.rows[0].penIn))<1&&/pension ₹65,000 a month/.test(t)&&t.includes('less '+fmt(65000)+' pension')&&A.in.some(r=>r[0]==='Pension coming in')&&A.math[0].includes('− pension '+fmt(65000*12))&&n.out===null;
       FAMS.sample(); const s0=retSpend(); state.incomes.push({id:'pz',type:'pension',name:'Made-up pension',amount:20000,freq:'m'}); const s1=retSpend();
       return JSON.stringify({ok:ok&&s0.pen===0&&s1.base===s0.base-240000,why:'spending from savings '+fmt(S.base)+' a year (₹1.1 L − ₹65,000 a month); likely '+fmt(n.proj)+' vs aim '+fmt(n.corpus)})`);
     await check('p4-engine: one-off money arrives at the start of its month (a retired family with nothing saved is not short in month 1) and swings like the family’s own mix', `
@@ -1569,6 +1569,44 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const T1=insLife(x()), V1=insLifeVerdict(T1); tab='guide'; sub.guide='apply'; render(); const pg=document.querySelector('#main').innerText;
       const ok=T0.careY===0&&V0.t!=='Ends too early'&&T1.careY===YEAR+32&&T1.endY>=YEAR+32&&V1.t==='Ends too early'&&V1.d.includes(String(YEAR+32))&&/care fund/.test(V1.d)&&!/does not count this yet/.test(pg)&&/Insurance › Life counts this/.test(pg);
       return JSON.stringify({ok,why:V0.t+' → '+V1.t+': '+V1.d.replace(/<[^>]+>/g,'')})`);
+    /* p4-engine review fixes (Wave 4) */
+    await check('p4-engine: Growth runs Retirement’s path: “Investments when the salary stops” is needs()’ likely (sample, single earner with goal pots, big family, parent to care for)', `${FAMS}
+      const bad=[], out=[];
+      for(const k of ['sample','single','big','parent']){FAMS[k](); const n=needs(); scope=''; tab='proj'; render(); const T=[...document.querySelectorAll('#projOut .tile')].find(x=>/Investments when the salary stops/.test(x.innerText));
+        const v=T&&T.querySelector('.v').textContent.trim(), t=document.getElementById('projOut').innerText;
+        if(v!==fmt(n.proj)) bad.push(k+' tile '+v+' vs '+fmt(n.proj)); if(/NaN|undefined/.test(t)) bad.push(k+' NaN');
+        const R=workPlan().R, s=simulate({adj:n.adj}); if(Math.abs(s.pool[R]-n.proj)>1e-6*n.proj) bad.push(k+' path');
+        out.push(k+' '+v)}
+      return JSON.stringify({ok:!bad.length,why:(bad.length?'bad: '+bad.join(', ')+' · ':'')+out.join(' · ')})`);
+    await check('p4-engine: one month-to-year rule for running out: Retirement, Year by year, Growth and the scenarios say the same year (single earner)', `${FAMS} FAMS.single();
+      const n=needs(), y=YEAR+Math.ceil(n.out/12), Y=lifeYears(); tab='needs'; sub.needs='retire'; render(); const t=document.getElementById('needsOut').innerText;
+      scope=''; tab='proj'; render(); const g=document.getElementById('projOut').innerText; const F=scFigures();
+      const ok=n.out!==null&&t.includes('run out in '+y)&&Y.out.y===y&&(n.out>planYears()*12||g.includes('run out in '+y))&&(!F||F.outYr==null||F.outYr===y);
+      /* Growth shows it only within “Years to look ahead”: look further to see it there too */
+      state.levers.horizon=60; scope=''; tab='proj'; render(); const g2=document.getElementById('projOut').innerText;
+      return JSON.stringify({ok:ok&&g2.includes('run out in '+y),why:'runs out in '+y+' (month '+n.out+'); scenarios '+(F&&F.outYr)})`);
+    await check('p4-engine: the yardstick and the SWP fold agree with the headline (sample, single, big, retired): years of living spending, the fold chip says what its card says', `${FAMS}
+      const bad=[], out=[];
+      for(const k of ['sample','single','big','retired']){FAMS[k](); const n=needs(), Ys=engYears(n); tab='needs'; sub.needs='retire'; render(); const y=document.getElementById('ydOut');
+        if(Math.abs(Ys.aim-n.raw.corpus/n.annual)>1e-9) bad.push(k+' aim');
+        if((Ys.of(n.proj)>=Ys.aim-1e-9)!==(n.gap<=0)) bad.push(k+' path vs aim');
+        const f=[...y.querySelectorAll('details.fold')].find(d=>/Taking money out/.test(d.querySelector('summary').innerText)), ch=f&&f.querySelector('.in .yd-line .gl-chip'), st=f&&f.querySelector('summary .fst');
+        if(!f||!ch||!st||(ch.classList.contains('good')?!/Lasts/.test(st.textContent):!/Runs short/.test(st.textContent))) bad.push(k+' swp chip');
+        const lg=f&&(f.querySelector('.yd-lg span')||{}).textContent||'', S=drShare(); if(S&&!lg.includes(drP(S.trim))) bad.push(k+' trim '+lg+' vs '+drP(S.trim));
+        out.push(k+' '+trim(Ys.aim)+'×/'+trim(Ys.of(n.proj))+'× '+(st&&st.textContent))}
+      return JSON.stringify({ok:!bad.length,why:(bad.length?'bad: '+bad.join(', ')+' · ':'')+out.join(' · ')})`);
+    await check('p4-engine: an NPS pension larger than a year’s spending is counted only up to that year’s spending and medical costs (sample, spending ×0.15, NPS ×6)', `${FAMS} FAMS.sample();
+      for(const e of state.expenses) e.amount*=.15; for(const h of state.holdings) if(h.cls==='nps'){h.value*=6; h.monthly*=6}
+      const n=needs(), X=drRet(), i=state.levers.inflation/100; let under=0; n.adj.flows.forEach((v,j)=>{if(n.annual*Math.pow(1+i,j)+v< -1) under++});
+      const ok=under===0&&X.pen.pv<X.A.penPV-1&&Math.abs(n.corpus-(n.raw.corpus-X.pen.pv+X.M.pv))<1&&n.eng.pen===X.pen.pv;
+      return JSON.stringify({ok,why:'pension counted '+fmt(X.pen.pv)+' of '+fmt(X.A.penPV)+'; years below zero '+under})`);
+    await check('p4-engine: wording: “Money for living and goals”, the pension note, a pension above spending, Work optional nets the pension, 0 notes', `${FAMS} FAMS.single();
+      const n=needs(); tab='needs'; sub.needs='retire'; render(); const t=document.getElementById('needsOut').innerText;
+      const a=n.goalsAfter>=1&&/Money for living and goals/.test(t)&&/No rent or pension added yet/.test(t);
+      FAMS.retired(); const f=fire(); state.incomes[0].amount=150000; render(); const r=document.getElementById('needsOut').innerText;
+      const b=f.pen===65000*12&&/nothing is left for your investments to pay/.test(r)&&/₹40,000 a month above your expenses is not counted as savings/.test(r)&&!/Add them in Income/.test(r);
+      FAMS.empty(); tab='needs'; sub.needs='retire'; render(); const e=document.querySelector('#main').innerText, c=!/\\b0 note for/.test(e)&&!/NaN|undefined/.test(e);
+      return JSON.stringify({ok:a&&b&&c,why:[a,b,c].join(' ')})`);
   }
   /* ---- p4-engine end ---- */
 
