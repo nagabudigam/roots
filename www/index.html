@@ -6614,6 +6614,30 @@ body[data-sec=plan] #needsOut .sc-rl a{text-decoration:none;font-weight:600;colo
 .ch-log{display:flex;flex-direction:column}.ch-lr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0;border-top:1px solid var(--border);font-size:13px}
 .ch-lt{color:var(--text3);font-size:12px;min-width:104px;font-variant-numeric:tabular-nums}.ch-lb{flex:1;min-width:200px}.ch-lu{opacity:.7}.ch-lr .btn{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:2px 10px;font-size:12.5px}.ch-lr .btn .ic{width:13px;height:13px;margin:0}
 /* p3-files css end */
+/* p3-ui-fix-flowfamily css */
+/* Income & spending › your three accounts: the Income box is as tall as its figures (it stretched to both right-hand boxes and left a big empty band); centred between the two arrows */
+@media (min-width:721px){body[data-sec=flow] .fa-flow>.fa-inc{align-self:center} body[data-sec=flow] .fa-flow>.fa-inc>.fa-split{margin-top:6px}}
+/* Money out and Money in lists: the total in a list's heading lines up with the amounts under it (rows keep a chevron gutter, read-only rows pad to match) */
+body[data-sec=flow] .list.pn-wrap>.gh{padding-right:40px}
+/* Summary › Emergency fund row, narrow: the "Open in Check-up" words are hidden there, so the row shows a chevron to say it opens */
+@media (max-width:560px){body[data-sec=flow] .io-go .io-lk{display:inline-flex;font-size:0;color:var(--text3)} body[data-sec=flow] .io-go .io-lk::after{content:'›';font-size:20px;line-height:1}}
+/* sub-tabs, dark: the chosen tab painted its own grey over the sliding pill, so no tab looked chosen (shared rule; scoped here to these pages) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(body[data-sec=flow],body[data-sec=fam],body[data-view=learn]) .subnav.slide button.on{background:transparent}}
+:root[data-theme="dark"] :is(body[data-sec=flow],body[data-sec=fam],body[data-view=learn]) .subnav.slide button.on{background:transparent}
+/* Family pages and Learn, narrow: the page end clears the floating Ask button (as Income & spending does) */
+@media (max-width:899px){:is(body[data-sec=fam],body[data-view=learn]) main.wrap{padding-bottom:calc(140px + env(safe-area-inset-bottom))}}
+/* Settings › India rules, narrow: the "rules changed" note keeps Close at the top right and Undo under the text (Close wrapped onto its own row) */
+@media (max-width:600px){
+  #setp .rl-done{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;column-gap:10px;row-gap:8px}
+  #setp .rl-done>.ic{grid-column:1;grid-row:1;margin-top:1px}
+  #setp .rl-done>span{grid-column:2;grid-row:1;min-width:0;overflow-wrap:anywhere}
+  #setp .rl-done>[data-act="rlUndo"]{grid-column:2;grid-row:2;justify-self:start}
+  #setp .rl-done>.x{grid-column:3;grid-row:1;margin:-4px -6px 0 0}
+}
+/* From the books › From the library, narrow: a long note title wraps inside its chip (the chip ran past the card's edge) */
+:is(body[data-sec=flow],body[data-sec=fam]) .fbk-lib .fbk-chip{flex:0 1 auto;max-width:100%;min-width:0;overflow-wrap:anywhere}
+@media (max-width:600px){:is(body[data-sec=flow],body[data-sec=fam]) .fbk-lib .fbk-chip{display:block;border-radius:12px!important;padding:3px 10px} :is(body[data-sec=flow],body[data-sec=fam]) .fbk-lib .fbk-chip .ic{display:inline-block;vertical-align:-1px;margin-right:5px}}
+/* p3-ui-fix-flowfamily css end */
 </style>
 </head>
 <body>
@@ -23920,6 +23944,23 @@ function chLogCard(){
 {const o=stBody; stBody=function(k){const r=o.apply(this,arguments); try{if(k==='ask'&&state&&typeof ASK_ON!=='undefined'&&ASK_ON) return r+chLogCard()}catch(e){console.error(e)} return r}}
 /* p3-files js end */
 
+/* p3-ui-fix-flowfamily js start */
+/* From the books, on Income & spending and Family: with no notes for the page the fold said "0 note … No watch-outs"; it now says how many library notes it holds, with no status */
+{const b1=bookStrip; bookStrip=function(screen){let h=b1.apply(this,arguments); try{
+  if(h&&(screen==='flow'||screen==='family')&&!bkAll().some(x=>x.screens.includes(screen))){const n=bkLib(screen).length;
+    h=h.replace(/<span class="fbk-sn">0 notes? for [^<]*<\/span><span class="fst[^"]*">[\s\S]*?<\/span>/,`<span class="fbk-sn">${n} note${n===1?'':'s'} to read in Learn</span>`)}
+  }catch(e){console.error(e)} return h}}
+/* From what you own: the empty state says what the page is about; with one person, their tile repeated the family total, so the two become one tile */
+{const o=hdIncView; hdIncView=function(){let r=o.apply(this,arguments); try{
+  r=r.replace(/<h2>Nothing paid out yet<\/h2>/,'<h2>No interest, dividends or rent yet</h2>');
+  const t=document.createElement('template'); t.innerHTML=r; const top=t.content.querySelector('.hd-top'), T=top?[...top.children].filter(e=>e.classList.contains('hd-tile')):[];
+  if(T.length===2&&T[0].classList.contains('hd-big')){const a=T[0].querySelector('b'), b=T[1].querySelector('b'), sa=T[0].querySelector('small'), sb=T[1].querySelector('small');
+    if(a&&b&&sa&&sb&&a.textContent.trim()===b.textContent.trim()&&!T[1].querySelector(':scope>span')){sa.insertAdjacentHTML('beforeend',' · '+sb.innerHTML); T[1].remove(); r=t.innerHTML}}
+  }catch(e){console.error(e)} return r}}
+/* Money out › optional spending split into limits: many optional lines were listed one by one in a run-on sentence; past three, the count is given instead */
+{const o=spLimitEdit; spLimitEdit=function(){let r=o.apply(this,arguments); try{const n=state.expenses.filter(e=>e.kind==='lifestyle'&&e.amount>0).length;
+  if(r&&n>3) r=r.replace(/(<p class="sub">)[\s\S]*? · optional · /,`$1${n} optional lines · `)}catch(e){console.error(e)} return r}}
+/* p3-ui-fix-flowfamily js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
