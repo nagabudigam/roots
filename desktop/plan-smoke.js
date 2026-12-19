@@ -1758,6 +1758,27 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:!miss.length&&!dup.length,why:(miss.length?'missing '+miss.join(', '):'all 18 found')+(dup.length?' · twice: '+dup.join(', '):'')})`);
   }
   /* ---- p4-home end ---- */
+  /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
+  { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
+    for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
+      await check(`p4-ask: p4AskLines() on the ${fam}: a line for every new page, read from the owner functions, no NaN or HTML; the tax lines say "as of FY 2026-27 · to check with a CA"`, `${code}
+        const out={}, bad=[]; for(const k of ${JSON.stringify(K)}){const L=p4AskLines(k), t=L.join(' '); out[k]=L.length; if(/NaN|undefined|\\[object|Infinity|<\\/?[a-z]/.test(t)) bad.push(k)}
+        const tx=p4AskLines('tax').join(' '), miss=Object.keys(out).filter(k=>!out[k]&&!(${JSON.stringify(fam)}==='empty family'&&k==='safespend'));
+        const ok=!bad.length&&!miss.length&&/as of FY 2026-27 · to check with a CA/i.test(tx);
+        return JSON.stringify({ok,why:ok?Object.values(out).reduce((a,b)=>a+b,0)+' lines on '+Object.keys(out).length+' pages':'bad '+bad.join()+'; none '+miss.join()+'; tax '+tx.slice(0,120)})`);
+    }
+    /* a made-up family with two earners whose first names clash: each keeps a full name, so the model cannot mix their figures */
+    await check('p4-ask: two earners named Lakshmi keep their full names in the tax and cannot-work lines; a leading "Sri" is never the name', `${S}
+      state.members[0].name='Lakshmi Venkataraman'; state.members[1].name='Lakshmi Narayanan Iyer'; state.members[1].income=12*LAKH; state.members[2].name='Sri Ravi Teja Kondapalli'; render();
+      const t=[...p4AskLines('cannotwork'),...p4AskLines('tax')].join(' | '), ok=/- Lakshmi Venkataraman: /.test(t)&&/- Lakshmi Narayanan Iyer: /.test(t)&&!/- Lakshmi: /.test(t)&&p4Nm(state.members[2])==='Ravi';
+      return JSON.stringify({ok,why:ok?'':t.slice(0,300)})`);
+    /* the retired couple: no "when the last salary stops", no bad/middle/good spread, and the gains they cannot date are not read as none */
+    await check('p4-ask: retired couple: the draw, stress and year lines speak of now; gains without dates are said to be unknown, not ₹0', `${FX4.retired}; render();
+      const d=p4AskLines('draw').join(' '), st=p4AskLines('stress').join(' '), y=p4AskLines('yearbyyear').join(' '), g=p4AskLines('gains').join(' ');
+      const ok=!/last salary stops/.test(d+st+y)&&!/a bad run gives/.test(st)&&/Work has stopped/.test(d)&&/does not know when/.test(g)&&!/No step this year/.test(g);
+      return JSON.stringify({ok,why:ok?'':(d+' || '+st+' || '+g).slice(0,600)})`);
+  }
+  /* ---- p4-ask end ---- */
 
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
