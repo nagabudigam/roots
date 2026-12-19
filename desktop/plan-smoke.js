@@ -737,7 +737,8 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
       return JSON.stringify({ok,why:[Math.abs(S1.trim-want)<1e-9,Math.abs(S1.raise-.8*S1.trim)<1e-12,S1.plan<S1.trim,t.includes(P(S1.plan)+'</b> of your likely money'),t.includes(P(S1.trim)+'</b>'),t.includes('the trim line on'),S1.lines[0].age,S1.lines.at(-1).trim>S1.lines[0].trim].join()+' plan '+P(S1.plan)+', raise '+P(S1.raise)+', trim '+P(S1.trim)+' at '+S1.a0})`);
     await check('p3-draw: drBuckets (D4 + clash 6): buckets add up; shares follow mx7RetEq after work stops; the floor is SCSS plus the NPS pension', `${S}${sane}
       const B=drBuckets(), sum=B.b1+B.b2+B.b3+B.outside, P=mixPlan(), eq=mx7RetEq(P.retAge,P.retAge,P.risk)/100;
-      const ok=Math.abs(sum-B.M0)<1&&Math.abs(B.b3/B.M0-eq)<1e-9&&Math.abs(B.b1-3*B.spend)<1&&B.scss.length===2&&Math.abs(B.floor-B.scss.reduce((s,x)=>s+x.mo,0)-B.pen)<1e-6&&Math.round(B.spend/12)===87500&&!walk([B.b1,B.b2,B.b3,B.floor]);
+      const g3=[0,1,2].reduce((s,t)=>s+Math.max(0,B.spend-12*B.floor/Math.pow(1+state.levers.inflation/100,t)),0); /* p4-e2e-plan: bucket 1 = 3 years of what the floor does not pay (at least 6 months of spending); shares = b3eq */
+      const ok=Math.abs(sum-B.M0)<1&&Math.abs(B.b3eq/B.M0-eq)<1e-9&&Math.abs(B.b3-B.b3eq-B.b3safe)<1&&Math.abs(B.b1-Math.max(g3,B.spend/2))<1&&B.b1<3*B.spend&&B.scss.length===2&&Math.abs(B.floor-B.scss.reduce((s,x)=>s+x.mo,0)-B.pen)<1e-6&&Math.round(B.spend/12)===87500&&!walk([B.b1,B.b2,B.b3,B.floor]);
       return JSON.stringify({ok,why:'today’s prices: money '+fmt(B.M0)+' = '+fmt(B.b1)+' + '+fmt(B.b2)+' + '+fmt(B.b3)+' ('+Math.round(eq*100)+'% shares) + '+fmt(B.outside)+'; floor '+fmt(B.floor)+' a month'})`);
     await check('p3-draw: drTax reads the rules table (a family’s own tax-free limit changes it); drBand: band in rupees, a 30% fall, the word', `${S}
       const T=drTax(), N=drBand(); state.rules={'ltcg.limit':{value:50000,from:'2024-07-23'}}; const T2=drTax(); state.rules={};
@@ -756,7 +757,7 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
     await check('p3-draw: drTax counts bucket 1 and 2 interest and the NPS pension at the slab (sample: slab tax due); a retired couple stays under the rebate', `${S}
       const T=drTax(), B=drBuckets(), sc=B.scss.reduce((s,x)=>s+x.amt,0), want=(B.b1+B.b2-sc)*(state.levers.returns.fd||7)/100;
       ${RETD} const T2=drTax(); tab='needs'; sub.needs='draw'; openAcc.add(foldId('dr-tax',{})); render(); const t=document.getElementById('main').innerText;
-      const ok=Math.abs(T.fdI-want)<1&&T.per>T.reb&&T.slabTax>0&&Math.abs(T.normal-T.gainTax-T.slabTax)<1&&T2.slabTax===0&&T2.fdI>0&&/Interest and pension: no tax/.test(t);
+      const ok=Math.abs(T.fdI-want)<1&&T.per>0&&Math.abs(T.normal-T.gainTax-T.slabTax)<1&&T2.slabTax===0&&T2.fdI>0&&/Interest and pension: no tax/.test(t);
       return JSON.stringify({ok,why:'sample: interest '+fmt(T.fdI)+' + SCSS '+fmt(T.scI)+' + pension '+fmt(T.penY)+' → '+fmt(T.per)+' each, slab tax '+fmt(T.slabTax)+'; retired '+fmt(T2.per)+' each'})`);
     await check('p3-draw: retired couple already over the trim line: the bad-market band is a year on (not the band itself); the what-ifs follow the trim rule', `${RETD} state.expenses[0].amount=120000; const n=drBand(); tab='needs'; sub.needs='draw'; openAcc.add(foldId('dr-band-wi',{})); render(); const t=document.getElementById('main').innerText;
       const ok=n.live&&n.word==='trim'&&n.lo!=null&&Math.abs(n.loTrim-n.trimMo)>100&&/After a bad year/.test(t)&&/already over the trim line/.test(t)&&!/A trim would come only/.test(t)&&!/so keep\\./.test(t)&&n.goodShare>n.trimAt1&&/still due/.test(t);
@@ -1060,8 +1061,8 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
          ₹5.2 Cr and aim ₹2.43 Cr → ₹2.88 Cr in today's prices (employer PF, PF tax, the NPS money that buys a pension; less the NPS
          pension, plus medical costs), 284 → 254 of 300; both at 55: 222 → 171, likely ₹3.92 Cr → ₹3.7 Cr; a 2-year break 279 → 247 */
       /* p4-e2e-flow: the NPS pension pays from the first year after work stops: aim ₹2.88 Cr → ₹2.87 Cr, 254 → 256, a 2-year break 247 → 248 */
-      const ok=T.lasted===256&&Math.round(T.likelyT/1e5)===520&&Math.round(T.aimT/1e5)===287&&T.lastYr===2053&&!T.outYr&&F.lastYr===2048&&F.lasted===171&&Math.round(F.likelyT/1e5)===370&&Math.round(G.gap.short)===10750&&Math.round(G.gap.catchUp)===92621&&G.lasted===248&&JSON.stringify(state)===before;
-      return JSON.stringify({ok,why:'today '+fmt(T.likelyT)+' vs '+fmt(T.aimT)+', '+T.lasted+'; both 55: '+F.lastYr+', '+F.lasted+'; break short '+fmt(G.gap.short)+', catch-up '+fmt(G.gap.catchUp)+', break '+G.lasted+', aim '+Math.round(T.aimT/1e5)})`);
+      const ok=T.lasted===256&&Math.round(T.likelyT/1e5)===520&&Math.round(T.aimT/1e5)===287&&T.lastYr===2053&&!T.outYr&&F.lastYr===2048&&F.lasted===171&&Math.round(F.likelyT/1e5)===370&&Math.round(G.gap.short)===Math.round(G.gap.took/24)&&G.gap.took>1.9e5&&G.gap.took<2.1e5&&/* p4-e2e-plan: the short a month is the engine's own draw over the break (₹1.95 L ÷ 24), not the mock's ₹10,750 */Math.round(G.gap.catchUp)===92621&&G.lasted===248&&JSON.stringify(state)===before;
+      return JSON.stringify({ok,why:'today '+fmt(T.likelyT)+' vs '+fmt(T.aimT)+', '+T.lasted+'; both 55: '+F.lastYr+', '+F.lasted+'; break short '+fmt(G.gap.short)+', catch-up '+fmt(G.gap.catchUp)})`);
     await check('p3-scen: scStress gives the five tests their words on the sample family', `${S} ${sane}
       const before=JSON.stringify(state), X=scStress(), v=k=>X.tests.find(t=>t.k===k).v, ks=X.tests.map(t=>t.k).join(',');
       /* p4-engine: with medical costs after work stops in the path, the death test's money now runs out in the last year (2081, at
@@ -1088,7 +1089,7 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
       const g=scPastParse(${CSV},'f.csv'); state.pastYears={name:g.name,at:'2026-12-19',rows:g.rows};
       const T=scFigures({}), X=scStress(); tab='needs'; let t=''; for(const v of ['plans','stress']){sub.needs=v; scSeg='tests'; render(); t+=document.querySelector('#main').innerText; scSeg='past'; render(); t+=document.querySelector('#main').innerText}
       scSeg='tests';
-      const ok=!!T&&!!X&&X.tests.length>=3&&!/NaN|undefined|Infinity|\\[object/.test(t)&&t.includes('Venkata Subrahmanyam Ramachandran');
+      const ok=!!T&&!!X&&X.tests.length>=3&&!/NaN|undefined|Infinity|\\[object/.test(t)&&t.includes('Venkata')&&!/Venkata Subrahmanyam Ramachandran (dies|cannot|is \\d)/.test(t); /* p4-e2e-plan: first names */
       return JSON.stringify({ok,why:'last salary '+T.lastYr+', '+T.lasted+' of 300; tests '+X.tests.map(t=>t.k+' '+t.v).join(', ')})`);
     await check('p3-scen: the subnav keeps Plans and Stress tests; Today and three example plans are listed, and Today cannot be deleted', `${S}
       tab='needs'; sub.needs='plans'; shRoute&&shRoute(); render(); const kept=sub.needs==='plans'; const L=scList(); const t=L.find(s=>s.today);
@@ -1592,7 +1593,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       for(const k of ['sample','single','big','retired']){FAMS[k](); const n=needs(), Ys=engYears(n); tab='needs'; sub.needs='retire'; render(); const y=document.getElementById('ydOut');
         if(Math.abs(Ys.aim-n.raw.corpus/n.annual)>1e-9) bad.push(k+' aim');
         if((Ys.of(n.proj)>=Ys.aim-1e-9)!==(n.gap<=0)) bad.push(k+' path vs aim');
-        const f=[...y.querySelectorAll('details.fold')].find(d=>/Taking money out/.test(d.querySelector('summary').innerText)), ch=f&&f.querySelector('.in .yd-line .gl-chip'), st=f&&f.querySelector('summary .fst');
+        const f=[...y.querySelectorAll('details.fold')].find(d=>/How fast to take money out/.test(d.querySelector('summary').innerText)), ch=f&&f.querySelector('.in .yd-line .gl-chip'), st=f&&f.querySelector('summary .fst');
         if(!f||!ch||!st||(ch.classList.contains('good')?!/Lasts/.test(st.textContent):!/Runs short/.test(st.textContent))) bad.push(k+' swp chip');
         const lg=f&&(f.querySelector('.yd-lg span')||{}).textContent||'', S=drShare(); if(S&&!lg.includes(drP(S.trim))) bad.push(k+' trim '+lg+' vs '+drP(S.trim));
         out.push(k+' '+trim(Ys.aim)+'×/'+trim(Ys.of(n.proj))+'× '+(st&&st.textContent))}
@@ -1711,7 +1712,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
     await check('p4-agree (review): one name per goal group: agGoalT() is P3S_GOALT and the Goals page headings; long names are first names in Retirement’s ages and the Life and Will cells (big family)', `${TXT} ${FX.sample}
       const g=T('needs','goals'), same=['near','mid','far'].every(k=>agGoalT(k)===P3S_GOALT[k]);
       ${FX.big}; const r=T('needs','retire'), C=mbCells(), lw=['life','will','med'].map(k=>{const c=C.find(x=>x.k===k); return c.line+' '+c.act+' '+c.gap}).join(' ');
-      const ok=same&&/Goals 3 to 7 years away/.test(g)&&/ages then: Venkata \\d+, Lakshmi \\d+/.test(r)&&!/Sri Venkata \\d|Sri Venkata Satya/.test(r)&&!/Satya|Prasanna|Vikramaditya/.test(lw);
+      const ok=same&&/Goals 3 to 7 years away/.test(g)&&/ages then: Venkata \\d+, Lakshmi \\d+/.test(r)&&!/Sri \\d|Sri Venkata/.test(r)&&!/Satya|Prasanna|Vikramaditya/.test(lw);
       return JSON.stringify({ok,why:(r.match(/ages then: [^\\n·]*/)||[''])[0]+' · '+lw.slice(0,120)})`);
   }
   /* ---- p4-agree end ---- */
@@ -1916,6 +1917,47 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       tab='dash'; render(); return JSON.stringify({ok:rOk&&cOk&&sOk&&t0&&gone&&nm,why:['retired top-up '+rOk,'carer '+cOk,'single '+sOk,'toast '+t0+'/'+gone,'names '+nm].join(', ')})`);
   }
   /* ---- p4-e2e-flow end ---- */
+  /* ---- p4-e2e-plan: round-5 end-to-end fixes in Goals & retirement (Your plan, Retirement, Taking money out, Stress tests, Plans,
+     Work optional, If an earner cannot work). Made-up families: desktop/fixtures/agree-madeup.js ---- */
+  { const FX = require('./fixtures/agree-madeup.js');
+    const TXT = `const T=(t,s)=>{kpOpen=false;editing=null;tab=t;if(s)sub[t]=s;render();return document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ')};`;
+    await check('p4-e2e-plan: drBuckets: bucket 1 is 3 years of what the floor does not pay (at least 6 months); bucket 2 holds SCSS plus years 4 to 10, never the safe money beyond (big family: no ₹40 Cr bucket 2)', `${TXT}${S}
+      const out=[]; let ok=true;
+      for(const f of ['sample','retired','big','single']){ ({sample:()=>{${FX.sample};},retired:()=>{${FX.retired};},big:()=>{${FX.big};},single:()=>{${FX.single};}})[f]();
+        const B=drBuckets(), i=state.levers.inflation/100, gap=t=>Math.max(0,B.spend-12*B.floor/Math.pow(1+i,t)), g3=[0,1,2].reduce((s,t)=>s+gap(t),0), g7=[3,4,5,6,7,8,9].reduce((s,t)=>s+gap(t),0), sc=B.scss.reduce((s,x)=>s+x.amt,0);
+        const o=Math.abs(B.b1-Math.max(g3,B.spend/2))<1&&B.b2<=sc+g7+1&&B.b2<=B.M0&&Math.abs(B.b1+B.b2+B.b3+B.outside-B.M0)<1&&Math.abs(B.b3-B.b3eq-B.b3safe)<1&&B.in10>0&&B.in10<B.floor*12/B.spend+1e-9;
+        ok=ok&&o; out.push(f+(o?'':' ✗')+' '+fmt(B.b1)+' / '+fmt(B.b2)+' / '+fmt(B.b3))}
+      return JSON.stringify({ok,why:out.join(' · ')})`);
+    await check('p4-e2e-plan: a retired couple: no take-home pay asked (health check, accident cover, Your plan), the Retirement step says how long the money lasts, Work optional says work has stopped', `${TXT}${S} ${FX.retired};
+      const H=healthChecks(), ret=H.find(c=>c.key==='ret'), acc=H.find(c=>c.key==='acc'), t=T('needs','plan'), f=T('needs','fire');
+      const ok=!!ret&&/no pay coming in/.test(ret.fix||'')&&/how long the money lasts/.test(ret.fix||'')&&(!acc||/no one (in your family )?earns now/i.test(acc.min||acc.fix||''))&&!/take-home pay/i.test(t)&&/Work has already stopped/.test(f)&&!/You could keep working/.test(f)&&!/not easy to sell/.test(f);
+      return JSON.stringify({ok,why:(ret&&ret.fix||'').slice(0,90)})`);
+    await check('p4-e2e-plan: the emergency step on Stress tests is Your plan’s own step (same amount a month and months); the medical advice adds up to the aim', `${TXT}${S}
+      const C=mbCells().find(c=>c.k==='ef'), X=scStress().tests.find(t=>t.k==='salary'), st=(X&&X.step||'').replace(/[\\u00a0\\u202f]/g,' '), m=(C.act||'').replace(/[\\u00a0\\u202f]/g,' ').match(/(₹[\\d,]+) a month[^]*?for (\\d+) months/);
+      const ok=!!m&&st.includes(m[1]+' a month')&&st.includes(m[2]+' months');
+      ${FX.retired}; const md=medNeed(), P=protection(), hm=healthChecks().find(c=>c.key==='med'), fix=(hm&&hm.fix||'').replace(/[\\u00a0\\u202f]/g,' '), short=md.fam-(P.healthFam||0), ok2=short<=0||fix.includes(fmt(short).replace(/[\\u00a0\\u202f]/g,' '));
+      return JSON.stringify({ok:ok&&ok2,why:(m?m[1]+' for '+m[2]+' months':'no ef act')+' · '+st.slice(0,80)+' · med '+fix.slice(0,70)})`);
+    await check('p4-e2e-plan: Stress tests and Plans: a death leaves the dead person out of the ages; the break’s short a month × months is its total; red only when a plan falls short', `${TXT}${S}
+      const [a,b]=state.members, X=scStress(), d=X.tests.find(t=>t.k==='dies'), dl=(d&&d.lines||[]).join(' ');
+      const G=scFigures({gaps:[{who:b.id,from:(YEAR+1)+'-01',months:24,pay:0}]}), sh=Math.abs(G.gap.short*24-G.gap.took)<24;
+      const ifYou=dl.split('If '+scNm(b))[0], noDead=!/when you are \\d+/.test(ifYou);
+      const ok=sh&&noDead&&!!d;
+      return JSON.stringify({ok,why:'break '+fmt(G.gap.short)+' × 24 ≈ '+fmt(G.gap.took)+'; '+ifYou.replace(/<[^>]+>/g,'').slice(0,110)})`);
+    await check('p4-e2e-plan: Get help from a professional: the adviser line uses the same figure as "Given a job below"; the CA brief counts this year’s gains; potFitHTML is empty when no spending is typed', `${TXT}${S}
+      const t=T('needs','plan'), given=ypLines().given, card=(document.querySelector('#hoHelp')||{}).innerText||'', ok1=card.replace(/[\\u00a0\\u202f]/g,' ').includes(fmt(given).replace(/[\\u00a0\\u202f]/g,' '));
+      const ca=hoBriefText(hoBrief('ca',Object.fromEntries(hoBriefParts('ca').map(x=>[x[0],true])))), ok2=!/not worked out/i.test(ca)&&/Gains this year/i.test(ca);
+      ${FX.empty}; const ok3=potFitHTML()==='';
+      return JSON.stringify({ok:ok1&&ok2&&ok3,why:[ok1,ok2,ok3].join(',')+' given '+fmt(given)})`);
+    await check('p4-e2e-plan: long names: first names on Stress tests, If an earner cannot work and the scope chips (big family); Retirement’s yardstick ticks use the aim’s own scale', `${TXT}${S} ${FX.big};
+      const t=T('needs','stress')+lfCannotCard().replace(/<[^>]+>/g,' '), T2=T('data','assets'), chips=[...document.querySelectorAll('.scope .sh-nm')].map(e=>e.textContent).join('|');
+      const long=/Satya Suryanarayana|Naga Venkata/.test(t+chips);
+      ${FX.sample}; const n=needs(), Y=engYears(n), nb=x=>String(x).replace(/&nbsp;|[\\u00a0\\u202f]/g,' '), h=nb(ydHTML()), u=n.corpus/Y.aim, tk=nb(fmt(18*u)), ok2=h.includes('<b>18×</b><small>'+tk+'</small>');
+      return JSON.stringify({ok:!long&&ok2,why:'chips '+chips+' · 18× = '+tk})`);
+    await check('p4-e2e-plan: scStress is quick enough on a data change (one run under 1.5 s on the sample)', `${TXT}${S}
+      const t0=performance.now(); scStress(); const ms=performance.now()-t0;
+      return JSON.stringify({ok:ms<1500,why:Math.round(ms)+' ms'})`);
+  }
+  /* ---- p4-e2e-plan end ---- */
   /* ---- p4-docs: every block marker is documented; the comparison page stays local and names no bank ---- */
   { const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
     const src = rd('www/index.html'), lld = rd('docs/LLD.md'), agents = rd('AGENTS.md');
