@@ -7276,6 +7276,10 @@ body[data-sec=home] .hm-top.hm-top-h.e2h-tall>.hm-hero{align-self:start}
 .fu-lr small.e3p-cst{display:block;contain:inline-size} /* round 4b: the note wraps inside the amount's column; it no longer widens it (420 px squeezed the level name) */
 @media (max-width:640px){.fu-lr small.e3p-cst{min-width:11em}}
 /* p4-e2e3-plan css end */
+/* p4-e2e3-family css */
+.ho-mo .e3f-acc{display:block;font-weight:400;color:var(--text3,#6e6e73);font-size:.85em;margin-top:2px}
+@media (max-width:520px){.ho-cp .bk-btns{flex-wrap:wrap}.ho-cp .bk-btns .btn{flex:1 1 0;justify-content:center;margin-left:0}.ho-cp .bk-btns .btn.primary{order:-1;flex:1 1 100%}}
+/* p4-e2e3-family css end */
 </style>
 </head>
 <body>
@@ -20831,7 +20835,7 @@ function hoFirstMonths(id){
   const m=member(id); if(!m) return null; const liq=state.holdings.filter(h=>HO_ACCT.has(h.cls)&&h.value>0), sum=a=>a.reduce((s,h)=>s+h.value,0);
   const mine=liq.filter(h=>h.owner===id), can=liq.filter(h=>h.owner!==id||h.mode==='joint'), stopped=mine.filter(h=>h.mode==='sole'||h.mode==='jointall'), unknown=mine.filter(h=>!h.mode);
   const claim=[...state.policies.filter(p=>p.owner===id&&p.type!=='health'&&p.cover>0).sort((a,b)=>(a.type==='accident')-(b.type==='accident')||b.cover-a.cover).map(p=>({t:esc(itemLabel('policies',p)),amt:p.cover,acc:p.type==='accident'})),
-    ...state.holdings.filter(h=>h.owner===id&&h.value>0&&!HO_ACCT.has(h.cls)&&!['realestate','gold','silver','lent'].includes(h.cls)).sort((a,b)=>b.value-a.value).map(h=>({t:esc(itemLabel('holdings',h)),amt:h.value}))];
+    ...state.holdings.filter(h=>h.owner===id&&h.value>0&&!HO_ACCT.has(h.cls)&&e3fClaim(h)).sort((a,b)=>b.value-a.value).map(h=>({t:esc(itemLabel('holdings',h)),amt:h.value}))]; /* p4-e2e3-family: gold bonds, ETFs and funds are claimed (e3fClaim) */
   const b=budget(), must=b.ess+b.pay, ENDS=['pension','business','bonus'], lbl=x=>esc(x.name||INCOME_TYPES[x.type]||'Income');
   const keep=[...state.members.filter(x=>x.id!==id&&working(x)).map(x=>({t:`${ckYou(x.name)?'Your':esc(x.name)+'’s'} pay`,amt:x.income/12})),
     ...(state.incomes||[]).filter(x=>incMonthly(x)>0&&!(x.owner===id&&ENDS.includes(x.type))).map(x=>({t:lbl(x),amt:incMonthly(x)}))];
@@ -20954,8 +20958,8 @@ async function hoPackPdf(){
   const X=hoPackPages();
   if(!(window.rootsHost&&rootsHost.report)){window.print(); return}
   if(!state.pdfOk){const a=await bkAsk('Before you make the PDF','<p>This PDF is not locked. Anyone who opens the file can read where your family’s money is kept. Print it, keep the paper with your important papers, and delete the file.</p>',[['','Cancel'],['ok','Make the PDF','primary']]); if(a!=='ok'||locked||!state) return; state.pdfOk=true; save()}
-  const doc=`<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>If one of us is not there</title><style>${RPT_CSS}${HO_PACK_CSS}</style></head><body>${X.html}</body></html>`;
-  try{const r=await rootsHost.report.pdf(doc,{foot:`Roots · If one of us is not there · ${X.when.replace(/ · page.*/,'')} · not locked`,name:'If one of us is not there'});
+  const doc=`<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${p4e2fIfT()}</title><style>${RPT_CSS}${HO_PACK_CSS}</style></head><body>${X.html}</body></html>`;
+  try{const r=await rootsHost.report.pdf(doc,{foot:`Roots · ${p4e2fIfT()} · ${X.when.replace(/ · page.*/,'')} · not locked`,name:p4e2fIfT()}); /* p4-e2e3-family: one grown-up is "If you are not there" */
     if(r&&r.ok){toast('Saved to '+esc(String(r.path||'').split('/').pop())+'. Print it and keep it with your papers.',()=>rootsHost.report.reveal&&rootsHost.report.reveal(),9000); const b=[...document.querySelectorAll('#toasts .toast[data-kind="undo"] .lnk')].pop(); if(b) b.textContent='Show in Finder'}
     else if(r&&!r.cancelled) toast('Could not make the PDF. '+esc(r.error||''))}catch(e){toast('Could not make the PDF. '+esc(e&&e.message||e))}
 }
@@ -21052,7 +21056,7 @@ function hoPhone(o){
       ${signed?`<p class="m">${one?'The rule':'Our rule'}, signed ${esc(hoDay(dayMs(pol.signed.at(-1).at)))}:</p><ul>${pol.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:`<p class="m">The books’ steps (${one?'no money rules signed yet':'we have not signed our own rules yet'}):</p><ul><li>${p4e2fKeep()}</li><li>Look at ${one?'the':'our'} goals first, not the news.</li><li>Do not take money out to “wait it out”.</li></ul>`}
       <p class="m">${one?`${signed?'Part 4 of the rules: before':'Before'} taking money out, wait ${pol.wait} days and think it over.`:`${signed?'Part 4 of our rules: before':'Before'} we take money out, we wait ${pol.wait} days and both agree.`}</p>`)}
   if(on('first')) out+=card(p4fFirstT(),`<ol>${hoPack().steps.map(s=>`<li>${s}</li>`).join('')}</ol>`);
-  if(on('items')){const IR=hoRows().filter(r=>r.list==='holdings'); out+=card('Each holding, with its nominee',IR.length?`<ul class="it">${IR.map(r=>`<li><span><b>${r.what}</b><span class="m">${r.whose}${r.noms&&r.noms!=='—'?' · nominee '+r.noms:''}</span></span><span class="n">${fmt(r.amt)}</span></li>`).join('')}</ul>`:'<p class="m">No investments or accounts added yet.</p>')} /* p4-e2e-family: an empty card says so */
+  if(on('items')){const IR=hoRows().filter(r=>r.list==='holdings'); out+=card('Each holding, with its nominee',IR.length?`<ul class="it">${IR.map(r=>`<li><span><b>${r.what}</b><span class="m">${r.whose}${r.noms&&r.noms!=='—'?' · nominee '+r.noms:r.noms===''?e3fNoNom(r):''}</span></span><span class="n">${fmt(r.amt)}</span></li>`).join('')}</ul>`:'<p class="m">No investments or accounts added yet.</p>')} /* p4-e2e-family: an empty card says so */ /* p4-e2e3-family: no nominee says so */
   if(on('lines')) out+=card('Loans and insurance',!state.loans.some(l=>l.balance>0)&&!state.policies.length?'<p class="m">No loans or insurance added yet.</p>':`<ul class="it">${state.loans.filter(l=>l.balance>0).map(l=>`<li><span><b>${esc(itemLabel('loans',l))}</b><span class="m">${l.emi?fmt(l.emi)+' a month':''}</span></span><span class="n">${fmt(l.balance)} owed</span></li>`).join('')}${state.policies.map(p=>`<li><span><b>${esc(itemLabel('policies',p))}</b><span class="m">${p.owner&&member(p.owner)?'on '+hoWho(p.owner):'whole family'}${p.premium?' · '+fmt(p.premium)+' a year':''}</span></span><span class="n">${fmt(p.cover)} cover</span></li>`).join('')}</ul>`);
   const who=hoForName(o.who), mk=(hoAdults().find(m=>m.rel==='self')||hoAdults()[0]), maker=mk&&!ckYou(mk.name)?mk.name:'the family';
   const body=`<header class="top"><b>${one?'Money at a glance':'Our money'}</b><span>read-only · made ${made}, <span data-ago>today</span></span></header>${out}
@@ -27653,6 +27657,46 @@ function e3cOne(){return !!state&&state.members.length===1}
 const E3C_RPT_CSS='@media screen{.sec{margin-top:30px}.nw{white-space:nowrap}}@media screen and (max-width:600px){td+td{border-left:1px solid #f0f0f3}table{background:linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left/24px 100% no-repeat local,linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right/24px 100% no-repeat local,linear-gradient(to right,rgba(0,0,0,.14),rgba(0,0,0,0)) left/10px 100% no-repeat scroll,linear-gradient(to left,rgba(0,0,0,.14),rgba(0,0,0,0)) right/10px 100% no-repeat scroll}body{padding:0 8px}table.fx{table-layout:auto}td{overflow-wrap:break-word;word-break:normal}table{font-size:8pt;display:block;overflow-x:auto;max-width:100%}th{letter-spacing:0;padding:5px 3px;font-size:7pt}td{padding:5px 3px}td.n{white-space:normal}.kpis{grid-template-columns:repeat(2,1fr)}.c-kpis{grid-template-columns:1fr 1fr}dl.kv{grid-template-columns:38% 62%}.c-also,.c-foot{flex-wrap:wrap}}';
 {const o=reportHTML; reportHTML=function(){const h=o.apply(this,arguments); try{return typeof h==='string'?h.replace('</style>',E3C_RPT_CSS+'</style>').replace(/<td class="n">(\d+–\d+%)<\/td>/g,'<td class="n"><span class="nw">$1</span></td>'):h}catch(e){return h}}}
 /* p4-e2e3-check js end */
+/* p4-e2e3-family js start */
+/* End-to-end round 4 for Family (If one of us is not there, Wills & nominees), the read-only copies and the guided setup's last steps.
+   Function declarations and wrappers only: nothing here reads a later const at load.
+   Owners: e3fClaim(h) (a holding claimed through its nominee after 30 days: not property, not money lent, and gold or silver only
+   when it is held as bonds, an ETF, a fund or digital gold; jewellery, coins and bars are kept at home), e3fNoNom(r) (the phone
+   page's "nominee not written"), e3fGuardMiss() (children under 18 with no guardian named), e3fAccSum(F) (accident cover that pays
+   only on an accidental death, kept out of the sure total and shown under it).
+   Edited in place (marked p4-e2e3-family): hoFirstMonths (the claim filter calls e3fClaim), hoPhone (the items card calls e3fNoNom).
+   Wrapped: hoPack (a guardian not named is a gap), hoRefreshBody (a Guardian row), hoMonthsHTML (the accident amount under the
+   total), hoPackPages and hoFull ("Wills" with no child under 18), hoCopyParts (the phone's holdings count says property and
+   jewellery are in it), vOb (Lock it and Backup show the same step bar as the other steps).
+   Second fixes: hoPackPdf edited in place (p4e2fIfT names the PDF); rnChip and fuFile wrapped (e3fWillsWord). */
+function e3fClaim(h){if(!h||h.cls==='realestate'||h.cls==='lent') return false;
+  if(h.cls==='gold') return ['sgb','etf','fund','digital'].includes(h.gtype);
+  if(h.cls==='silver') return typeof silverType==='function'&&silverType(h)==='etf';
+  return true}
+function e3fNoNom(r){return r&&r.x&&r.x.nomStatus==='optout'?' · no nominee, by choice':' · <b class="w low">nominee not written</b>'}
+function e3fGuardMiss(){try{const g=(state.guide||{}).guard||{}; return hoKids().filter(k=>!String(g[k.id]||'').trim())}catch(e){return []}}
+function e3fAccSum(F){return F&&Array.isArray(F.claim)?F.claim.filter(c=>c.acc).reduce((s,c)=>s+c.amt,0):0}
+{const p0=hoPack; hoPack=function(){const K=p0.apply(this,arguments); try{if(K) K.gaps+=e3fGuardMiss().length}catch(e){} return K}}
+{const r0=hoRefreshBody; hoRefreshBody=function(){let h=r0.apply(this,arguments); try{const G=e3fGuardMiss(); if(G.length){
+  const row=`<div class="ho-gi"><span><b>Guardian</b><span class="hint">No guardian named yet for ${listAnd(G.map(k=>esc(k.name)))}</span></span><button type="button" class="btn sm" data-ho="go" data-k="wills">Fill in</button></div>`;
+  h=h.replace('<p>No gaps. Mark it refreshed, then print a new copy for the folder.</p>','').replace(/(<\/div>\s*<div class="row bk-btns">)/,row+'$1')}}catch(e){console.error(e)} return h}}
+{const m0=hoMonthsHTML; hoMonthsHTML=function(F){const h=m0.apply(this,arguments); try{const a=e3fAccSum(F); if(a>0)
+  return h.replace(/(To claim, after 30 days:[\s\S]*?)(<\/td><td class="n">)/,(m,x,y)=>`${x}<span class="s e3f-acc">Not in this total: ${fmt(a)} more if the death is an accident</span>${y}`)}catch(e){console.error(e)} return h}} /* second fixes: under the list, not in the narrow amount column */
+function e3fWillsH(h){try{if(hoKids().length) return h; const one=typeof p4e2fOne==='function'&&p4e2fOne(); return h.split('Wills and a guardian</h3>').join(one?'A will</h3>':'Wills</h3>')}catch(e){return h}}
+{const p0=hoPackPages; hoPackPages=function(){const X=p0.apply(this,arguments); try{if(X&&X.html) X.html=e3fWillsH(X.html)}catch(e){} return X}}
+{const f0=hoFull; hoFull=function(){const X=f0.apply(this,arguments); try{if(X&&X.body) X.body=e3fWillsH(X.body)}catch(e){} return X}}
+{const c0=hoCopyParts; hoCopyParts=function(kind){const L=c0.apply(this,arguments); try{if(kind==='phone'){const it=L.find(x=>x[0]==='items'), H=state.holdings.filter(h=>h.value>0);
+  const re=H.some(h=>h.cls==='realestate'), jw=H.some(h=>h.cls!=='realestate'&&typeof p4e2fIsInv==='function'&&!p4e2fIsInv(h));
+  if(it&&(re||jw)) it[2]=`${fmCnt(H.length,'holding','holdings')}, ${re&&jw?'property and gold at home':re?'property':'gold and silver at home'} included`}}catch(e){console.error(e)} return L}}
+{const o=vOb; vOb=function(){let s=o.apply(this,arguments); try{const ob=state&&state.onboard, cur=ob&&ob.step;
+  if((cur==='lock'||cur==='backup')&&!s.includes('class="j2-prog')&&typeof p4fBar==='function'){const B=p4fBar(ob);
+    s=s.replace(/(<div class="ob-inner ob-in" data-step="[a-z]+">)/,m=>m+B.html)}}catch(e){console.error(e)} return s}} /* the rail's own bar and count hide themselves when this bar is on the page (CSS: body:has(.j2-prog)) */
+/* second fixes: the Learn link above a one-person family's pack says "If you are not there", as the tab and the pack do;
+   the Family file banner names guardians only when there is a child under 18 */
+function e3fWillsWord(){try{if(hoKids().length) return ''; return p4e2fOne()?'A will and nominees have':'Wills and nominees have'}catch(e){return ''}}
+{const c0=rnChip; rnChip=function(t){try{if(t&&t.id==='rn-pack'&&state&&p4e2fOne()) return c0.call(this,{...t,title:'If you are not there'})}catch(e){} return c0.apply(this,arguments)}}
+{const f0=fuFile; fuFile=function(){const v=f0.apply(this,arguments); try{const w=e3fWillsWord(), p=w&&document.querySelector('#main p#ffWills>span'); if(p&&p.firstChild&&p.firstChild.nodeType===3) p.firstChild.nodeValue=p.firstChild.nodeValue.replace('Wills, guardians and nominees have',w)}catch(e){console.error(e)} return v}}
+/* p4-e2e3-family js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */

@@ -2807,6 +2807,49 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'single '+fmt(over)+' over · big: '+c('retire').t})`);
   }
   /* ---- p4-e2e3-check end ---- */
+  /* ---- p4-e2e3-family: round 4 for Family, the copies and the setup's last steps (made-up families: desktop/fixtures/agree-madeup.js) ---- */
+  { const FX = require('./fixtures/agree-madeup.js'), FAM = Object.keys(FX);
+    const TX = `const FMT0=window.fmt, fmtS=x=>FMT0(x).replace(/[\\u00a0\\u202f]/g,' '), tx=h=>{const d=document.createElement('div'); d.innerHTML=typeof h==='string'?h:(h&&(h.html||h.body))||''; return (d.textContent||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ')};
+      const ALL={${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}}; const TK={net:1,next:1,missing:1,goals:1,fall:1,first:1,items:1,lines:1};`;
+    await check('p4-e2e3-family: To claim, after 30 days counts gold bonds, gold ETFs and funds in the person’s name, never jewellery or property (sample, carer)', `${TX}
+      const bad=[], out=[]; for(const f of ['sample','carer']){ALL[f](); for(const m of hoAdults()){const F=hoFirstMonths(m.id), mine=state.holdings.filter(h=>h.owner===m.id&&h.value>0&&!HO_ACCT.has(h.cls));
+        const want=mine.filter(h=>h.cls==='gold'&&['sgb','etf','fund','digital'].includes(h.gtype)), jw=mine.filter(h=>ownJewel(h)||h.cls==='realestate'||h.cls==='lent');
+        const T=F.claim.map(c=>c.t).join('|'); for(const h of want) if(!T.includes(esc(itemLabel('holdings',h)))) bad.push(f+': '+m.name+' misses '+h.name);
+        for(const h of jw) if(F.claim.some(c=>c.t===esc(itemLabel('holdings',h)))) bad.push(f+': '+m.name+' claims '+h.name);
+        const sure=F.claim.filter(c=>!c.acc).reduce((s,c)=>s+c.amt,0); if(sure!==F.claimSure) bad.push(f+': total'); if(want.length) out.push(f+' '+agFirst(m.name)+' '+fmtS(F.claimSure))}}
+      ALL.sample(); const sp=state.members.find(m=>m.rel==='spouse'), F=hoFirstMonths(sp.id); if(F.claimSure!==16*LAKH) bad.push('sample spouse '+F.claimSure+' (₹13 L funds and NPS + ₹3 L gold bonds = ₹16 L)');
+      return JSON.stringify({ok:!bad.length&&out.length>=2,why:(bad.join(' | ')||'')+' '+out.join(', ')})`);
+    await check('p4-e2e3-family: the accident amount the sure total leaves out is shown under the claim list ("Not in this total: ₹X more if the death is an accident"), and the amount column holds only the sure total (every family with accident cover)', `${TX}
+      const bad=[], out=[]; for(const f of Object.keys(ALL)){ALL[f](); for(const F of hoPack().months){const a=e3fAccSum(F); if(!(a>0)) continue; const h=tx(hoMonthsHTML(F)), d=document.createElement('div'); d.innerHTML=hoMonthsHTML(F);
+        const row=[...d.querySelectorAll('tr')].find(r=>/To claim, after 30 days/.test(r.textContent)), n=row&&tx(row.querySelector('td.n').innerHTML).trim(); /* second fixes: was "₹X+ ₹Y if …" in the amount cell, which wrapped to 3 or 4 lines */
+        if(!h.includes('Not in this total: '+fmtS(a)+' more if the death is an accident')||n!==fmtS(F.claimSure)) bad.push(f+': '+F.m.name+' ['+n+']'); else out.push(f+' '+fmtS(F.claimSure)+' + '+fmtS(a))}}
+      return JSON.stringify({ok:!bad.length&&out.length>0,why:(bad.join(' | ')||'')+' '+out.join(', ')})`);
+    await check('p4-e2e3-family: a child with no guardian is a gap in the pack and a Guardian row in Refresh the pack; with one named, neither (sample)', `${TX}
+      ALL.sample(); const K=hoKids(), g0=hoPack().gaps, r0=tx(hoRefreshBody()); state.guide.guard={}; for(const k of K) state.guide.guard[k.id]='An aunt'; const g1=hoPack().gaps, r1=tx(hoRefreshBody());
+      const ok=K.length>0&&g0===g1+K.length&&/Guardian ?No guardian named yet for/.test(r0)&&!/No guardian named/.test(r1);
+      return JSON.stringify({ok,why:'gaps '+g0+' → '+g1+' with a guardian named'})`);
+    await check('p4-e2e3-family: the phone page says "nominee not written" for a holding with none, as the computer copy and the pack do; the copy dialog says property and jewellery are in its count (sample)', `${TX}
+      ALL.sample(); const ph=tx(hoPhone({ticks:TK})), R=hoRows().filter(r=>r.list==='holdings'&&r.noms===''), hint=hoCopyParts('phone').find(x=>x[0]==='items')[2].replace(/[\\u00a0\\u202f]/g,' ');
+      const n=(ph.match(/nominee not written/g)||[]).length, ok=R.length>0&&n===R.filter(r=>r.x.nomStatus!=='optout').length&&/^\\d+ holdings, property and gold at home included$/.test(hint);
+      return JSON.stringify({ok,why:n+' not written · '+hint})`);
+    await check('p4-e2e3-family: no child under 18: the pack and the full copy say "Wills" (one person: "A will"), not "Wills and a guardian" (empty, retired)', `${TX}
+      ALL.empty(); const a=tx(hoPackPages(true).html), b=tx(hoFull({ticks:{file:1}}).body); ALL.retired(); const c=tx(hoPackPages(true).html);
+      const ok=!/Wills and a guardian/.test(a+b+c)&&/6A will/.test(a)&&/6Wills/.test(c)&&/A will/.test(b);
+      return JSON.stringify({ok,why:(c.match(/6Wills[^:]{0,20}/)||['?'])[0]})`);
+    await check('p4-e2e3-family: guided setup: Lock it and Backup show the same step bar as the other steps (no second rail bar)', `
+      state=defaults(); state.sample=false; state.members=[{id:'e3f',name:'You',rel:'self',birth:YEAR-30,retire:60,income:0}]; obNew(); obGo('backup'); const b=vOb(), rb=!!document.querySelector('.ob-pane .j2-prog'); obGo('lock'); const l=vOb(); obGo('safety'); const sf=vOb();
+      state.onboard.open=false; setupV=null; state=sample(); tab='dash'; render(); /* the lock step starts the sign-in setup (setupV): leave none behind */
+      const ok=rb&&[b,l,sf].every(x=>(x.match(/class="j2-prog p4f-prog"/g)||[]).length===1); return JSON.stringify({ok,why:'backup, lock and safety'})`);
+    await check('p4-e2e3-family: one grown-up: the Learn link above the pack and the PDF say "If you are not there"; the Family file banner names guardians only with a child under 18 (empty, carer, sample)', `${TX}
+      const bad=[]; const at=(s)=>{tab='guide'; sub.guide=s; render(); return ((document.getElementById('main')||{}).textContent||'').replace(/\\s+/g,' ')};
+      ALL.empty(); const pk=at('pack'); if(!/Learn · If you are not there/.test(pk)||/one of us is not there/i.test(pk)) bad.push('empty pack: '+(pk.match(/Learn · [^›]*/)||['no link'])[0]);
+      const fe=at('file'); if(!/A will and nominees have their own tab/.test(fe)) bad.push('empty banner');
+      if(!/p4e2fIfT\\(\\)/.test(String(hoPackPdf))) bad.push('PDF name');
+      ALL.carer(); const fc=at('file'); if(!/Wills and nominees have their own tab/.test(fc)||/guardians/.test(fc)) bad.push('carer banner'); const pc=at('pack'); if(!/Learn · If one of us is not there/.test(pc)) bad.push('carer link');
+      ALL.sample(); const fs=at('file'); if(!/Wills, guardians and nominees have their own tab/.test(fs)) bad.push('sample banner');
+      tab='dash'; render(); return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'empty, carer, sample'})`);
+  }
+  /* ---- p4-e2e3-family end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
@@ -3165,7 +3208,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:!bad.length,why:(bad.length?bad.join(' | ')+' · ':'')+out.join(', ')})`);
     await check('p4-e2e-family: gold and property get a “where it is kept / where the papers are” gap in the pack; the gaps total counts them; no “For a locker” after “Ask for”', `${TX}
       ALL.sample(); const R=hoRows(), P=hoPack(), g=R.filter(r=>r.gaps.includes('where it is kept')), p=R.filter(r=>r.gaps.includes('where the papers are'));
-      const sum=R.reduce((s,r)=>s+r.gaps.length,0)+(P.cs.length?0:1)+ffAdults().filter(m=>ffWill(m).st!=='yes').length, pk=tx(hoPackPages(true));
+      const sum=R.reduce((s,r)=>s+r.gaps.length,0)+(P.cs.length?0:1)+ffAdults().filter(m=>ffWill(m).st!=='yes').length+e3fGuardMiss().length, pk=tx(hoPackPages(true)); /* p4-e2e3-family: a child with no guardian is a gap too (the pack prints it in orange): sample 23 → 24 gaps */
       const ok=g.length>=2&&p.length>=1&&P.gaps===sum&&!/Ask for For /.test(pk)&&!/term plan and term plan/.test(pk);
       return JSON.stringify({ok,why:g.length+' gold, '+p.length+' property gaps; '+P.gaps+' gaps in all'})`);
     await check('p4-e2e-family: Learn links open the note: mbLearnTopic() and ranked search (“will” never finds “willing” first; “term plan” finds the term-plan note first)', `
