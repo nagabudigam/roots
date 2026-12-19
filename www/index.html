@@ -7222,6 +7222,10 @@ body[data-sec=home] .hm-top.hm-top-h.e2h-tall>.hm-hero{align-self:start}
 /* p4-rule-cover css */
 .h4-math b{white-space:nowrap}
 /* p4-rule-cover css end */
+/* p4-e2e3-invest css */
+/* Our money rules › Choosing an index fund: at narrow widths the ₹, % and Cr stay on the line of their box */
+@media (max-width:760px){.mr-ix td:not(:first-child){white-space:nowrap}.mr-ix .mr-in:not(.w){max-width:42px;padding-left:5px;padding-right:5px}.mr-ix th:not(:first-child){white-space:nowrap}}
+/* p4-e2e3-invest css end */
 </style>
 </head>
 <body>
@@ -27230,6 +27234,47 @@ function rcHowTxt(x){
   return t.includes(k)?t.replace(k,k+' Roots then takes off the investments not set aside for goals, retirement (PF, NPS) or emergencies, leaving out the home and jewellery, because the family could use them.'):t;
 }}
 /* p4-rule-cover js end */
+/* p4-e2e3-invest js start */
+/* End-to-end round 4 for Investments (Holdings, Gains, Our mix, Fund health, Statements), Property and Our money rules
+   (20 Dec 2026). Wraps only; functions and literals, nothing read at load.
+   · mfRange (the books' fund count for Fund health and From the books) follows Our mix's level cap for a retired family
+     (p4-rule-mixcap: level 2 needs 2–3), so the two screens give one count.
+   · Our mix: an emergency pot with no aim yet (no spending typed) is "No aim yet", not a green "Inside"; with no free money
+     its next-month cell says it waits, as the goal rows do, not "₹0 to safe money"; the step "Fill emergency money first"
+     says what This month puts in (e3iEfStep); a family with no new money is not told new money keeps the pots on course;
+     "Why not just 100 − age?" says what the retirement pot really uses (e3iWhyTail); first names in Person by person;
+     the gold row's narrow label is "Band".
+   · Holdings' yardstick table and Get help's lines use first names (agNames, p4-agree's rule).
+   · Exit worksheet: no "0 point × ₹X". Gains: the protection note and the losses line read as sentences.
+   · Rent or own with no loan by default (p4-rule-loan70): Loan years shows "no loan", not 20. */
+function e3iEf(B){try{B=B||mixBands(); return B?B.pots.find(x=>x.k==='ef')||null:null}catch(e){return null}}
+function e3iEfStep(){const x=e3iEf(); if(!x) return null; const p=x.p, L=x.next, B=mixBands();
+  if(!(L&&L.give>0)||!(p.need>p.have)) return null; const gap=p.need-p.have, mo=Math.ceil(gap/L.give), rest=B&&B.month?B.month.total-L.give:0;
+  return `Put ${fmt(L.give)} a month of new savings into an FD or a liquid fund until it holds ${fmt(p.need)}, about ${p.months} months of must-pay spending and EMIs: ${agMonths(mo)}.${rest>=1e3?` The other ${fmt(rest)} of this month’s money goes to the goals, as This month above shows.`:''}`}
+function e3iWhyTail(P){try{const r=P&&P.ret; if(!r) return null;
+  if(r.retired) return `With work stopped, the retirement pot uses about ${mx7P(r.right)} in shares, not ${P.byAge}%.`;
+  if(r.cap!=null) return `For the retirement pot, your answers about ups and downs hold it at ${r.cap}% in shares, below the guide’s ${P.byAge}%.`;
+  return null}catch(e){return null}}
+{const o=mfRange; mfRange=function(T){const r=o.apply(this,arguments); try{if(typeof rmcOn==='function'&&rmcOn()&&r[0]>MX7_LV[2].n[1]){const n=MX7_LV[2].n; return [n[1],`${n[0]}–${n[1]}`]}}catch(e){console.error(e)} return r}}
+{const o=mixBands; mixBands=function(){const B=o.apply(this,arguments); try{const x=e3iEf(B); if(x&&!(x.p.need>0)&&x.st&&x.st.k==='ok') x.st={t:'No aim yet',k:'na'}}catch(e){console.error(e)} return B}}
+{const o=mxNext0; mxNext0=function(x){try{if(x&&x.k==='ef'){const L=x.next, p=x.p;
+    if(!(p.need>0)) return 'Add your monthly spending in Income & spending: the aim is a few months of it.';
+    if(L&&!(L.give>0)&&p.have<p.need) return `Waits: ${L.need>0?fmt(L.need)+' a month':'new savings'} once there is free money. ${fmt(p.need-p.have)} still to fill.`}}catch(e){console.error(e)} return o.apply(this,arguments)}}
+{const o=mx7Steps; mx7Steps=function(P){const S=o.apply(this,arguments); try{for(const s of S||[]) if(/^Fill emergency money first/.test(s.t||'')){const x=e3iEfStep(); if(x) s.x=x}}catch(e){console.error(e)} return S}}
+{const o=mxRows; mxRows=function(B){let h=o.apply(this,arguments); try{h=h.replace('data-l="0–10% of all"','data-l="Band"')}catch(e){console.error(e)} return h}}
+{const o=mx7Page; mx7Page=function(){let r=o.apply(this,arguments); try{if(typeof r!=='string') return r; const P=mixPlan();
+  if(typeof e2iNoNew==='function'&&e2iNoNew()) r=r.replace('Nothing to move: new money keeps each pot on course','Nothing to move: each pot is on course');
+  const t=e3iWhyTail(P); if(t) r=r.replace(' The rough guide is still used for the retirement pot.',' '+t);
+  if(P&&P.A>=60) r=r.replace('Money needed in a few years should not swing with the market, even when you are young.','Money needed in a few years should not swing with the market.');
+  r=r.replace(/(<div class="mx7-pp"><div><b>)([^<]*)/g,(m,a,b)=>a+agNames(b))}catch(e){console.error(e)} return r}}
+{const o=rtYardFold; rtYardFold=function(){const r=o.apply(this,arguments); try{return r?agNames(r):r}catch(e){return r}}}
+{const o=hoHelpCard; hoHelpCard=function(){const r=o.apply(this,arguments); try{return typeof r==='string'?agNames(r):r}catch(e){return r}}}
+{const o=mrExitFold; mrExitFold=function(){const r=o.apply(this,arguments); try{return typeof r==='string'?r.replace(/>0 point × [^<]*</,'>the same yearly cost before and after<'):r}catch(e){return r}}}
+{const o=txStepCard; txStepCard=function(S){const r=o.apply(this,arguments); try{return typeof r==='string'?r.replace('This step uses no new money, so it can wait for them.','This step uses no new money, so it does not have to wait for that.'):r}catch(e){return r}}}
+{const o=txLossCard; txLossCard=function(){const r=o.apply(this,arguments); try{return typeof r==='string'?r.replace(/Whether a loss is set off before or after the ([^<]*?) room (<span class="hd-chk tx-chk"[^>]*>[^<]*<\/span>)\./,'That a carried loss is set off before the $1 room is Roots’ reading of the rule $2.'):r}catch(e){return r}}}
+{const o=lfHomeCard; lfHomeCard=function(){let h=o.apply(this,arguments); try{if(!h||!state) return h; const x=state.lfHome||{}, yT=+x.yrs>0, dT=x.dp!=null&&x.dp!=='';
+  if(!yT&&!dT){const R=rlLoan(+x.year||YEAR+1); if(R&&R.none) h=h.replace(/(data-lfh="yrs" inputmode="decimal" value="" placeholder=")\d+(")/,'$1no loan$2')}}catch(e){console.error(e)} return h}}
+/* p4-e2e3-invest js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */

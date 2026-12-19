@@ -2559,6 +2559,32 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:'free '+fmt(F.total)+' · '+e.map(x=>fmt(x.base)+' → '+fmt(x.need)).join(', ')+' · cell '+C.st+' '+C.line})`);
   }
   /* ---- p4-rule-cover end ---- */
+  /* ---- p4-e2e3-invest ---- */
+  /* End-to-end round 4 for Investments, Property and Our money rules, on the made-up families (desktop/fixtures/agree-madeup.js) */
+  { const FX = require('./fixtures/agree-madeup.js'), FAM = Object.keys(FX), LD = `const L=f=>({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();`;
+    const TXT = `const T=(t,s)=>{kpOpen=false;editing=null;osOpen=null;mbOpen=null;scope='';tab=t;if(s)sub[t]=s;render();document.querySelectorAll('#main details').forEach(d=>d.open=true);return document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ')}, fmt0=x=>fmt(x).replace(/[\\u00a0\\u202f]/g,' ');`;
+    await check('p4-e2e3-invest: one fund count: a retired family is told 2–3 on Fund health and From the books, as Our mix’s level 2 says; the sample keeps 4–5 on both', `${TXT} ${LD}
+      const bad=[]; L('retired'); const f=T('data','funds'), m=T('data','mix'); if(!/level 2 of 5 needs 2–3/.test(m)) bad.push('mix'); if(/4–5/.test(f)||!/no more than 2–3 at this size/.test(f)||!/no more than 2–3 funds with/.test(f)) bad.push('funds');
+      L('sample'); const f2=T('data','funds'), m2=T('data','mix'); if(!/level 3 of 5 needs 4–5/.test(m2)||!/no more than 4–5/.test(f2)) bad.push('sample');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'retired 2–3, sample 4–5'})`);
+    await check('p4-e2e3-invest: Our mix’s emergency row: no aim with no spending typed (carer: not a green Inside), waits for free money (single: not ₹0), and the step agrees with This month (sample: ₹35,000 a month)', `${TXT} ${LD}
+      const bad=[]; L('carer'); let B=mixBands(), x=B.pots.find(p=>p.k==='ef'); if(x.st.t!=='No aim yet'||/Inside/.test(T('data','mix').split('Emergency money')[1].split('Car upgrade')[0])) bad.push('carer '+x.st.t);
+      L('single'); B=mixBands(); x=B.pots.find(p=>p.k==='ef'); const sm=T('data','mix'); if(/₹0 to safe money/.test(sm)||!/Waits: .*? once there is free money\\. ₹14\\.2 L still to fill/.test(sm)) bad.push('single');
+      L('sample'); const s=mx7Steps(mixPlan()).find(z=>/^Fill emergency/.test(z.t)); if(!s||!s.x.includes('Put '+fmt(35000)+' a month')||/Then invest the rest/.test(s.x)) bad.push('sample step');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||s.x.slice(0,120)})`);
+    await check('p4-e2e3-invest: retired Our mix: no "new money keeps" title, Why not 100 − age names the 30% pot; big: held at 50% by the answers; long names are first names in the yardstick table, Person by person and Get help', `${TXT} ${LD}
+      const bad=[]; L('retired'); const r=T('data','mix'); if(/new money keeps each pot/.test(r)||/rough guide is still used/.test(r)||/even when you are young/.test(r)||!/uses about 30% in shares, not 35%/.test(r)) bad.push('retired');
+      L('big'); const b=T('data','mix'), h=T('data','assets'); if(!/hold it at 50% in shares, below the guide’s 66%/.test(b)) bad.push('big why'); if(/Chakravarthula/.test(b)||/Chakravarthula/.test(h)) bad.push('long names');
+      sub.needs='plan'; ypMode='rules'; mrEdit=false; const g=T('needs','plan'); if(/Vikramaditya Chakravarthula is/.test(g)) bad.push('get help');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
+    await check('p4-e2e3-invest: small words: Gains’ protection note and losses line, the exit worksheet with equal costs, "no loan" Loan years for a family with no earner', `${TXT} ${LD}
+      const bad=[]; L('sample'); const g=T('data','gains'); if(/can wait for them/.test(g)||/Whether a loss is set off before or after/.test(g)||!/does not have to wait for that/.test(g)) bad.push('gains');
+      const ix=state.holdings.find(h=>h.name==='Index fund SIPs'); state.policy=state.policy||{}; state.policy.exit={h:ix.id,now:0.2,next:0.2}; const ex=mrExitFold(); if(/0 point ×/.test(ex)||!/the same yearly cost before and after/.test(ex)) bad.push('exit');
+      L('empty'); state.lfHome={}; const c=lfHomeCard(true); if(!/data-lfh="yrs"[^>]*placeholder="no loan"/.test(c)) bad.push('loan years');
+      L('sample'); state.lfHome={}; const c2=lfHomeCard(true); if(/placeholder="no loan"/.test(c2)) bad.push('sample has a loan');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
+  }
+  /* ---- p4-e2e3-invest end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
