@@ -25359,7 +25359,7 @@ function p3nvFix(){
   p3nvArrows();
 }
 {const o=p3sNavEdge; p3sNavEdge=function(){const r=o.apply(this,arguments); try{p3nvFix()}catch(e){console.error(e)} return r}}
-{let ro=null; const hook=()=>{const n=document.getElementById('nav'); if(n&&!ro&&typeof ResizeObserver!=='undefined'){ro=new ResizeObserver(()=>{try{p3nvFix()}catch(e){}}); ro.observe(n)}}; try{hook()}catch(e){}
+{let ro=null; const hook=()=>{const n=document.getElementById('nav'); if(n&&!ro&&typeof ResizeObserver!=='undefined'){ro=new ResizeObserver(()=>requestAnimationFrame(()=>{try{p3nvFix()}catch(e){}})); ro.observe(n)}}; try{hook()}catch(e){}
   const r0=render; render=function(){const v=r0.apply(this,arguments); try{hook()}catch(e){} return v}}
 /* p3-ui-fix-flowfamily js end */
 /* p4-e2e-home js start */
