@@ -2592,10 +2592,28 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       tab='data'; sub.data='prepay'; render(); const s=document.getElementById('main').textContent;
       const tOk=/Tax: as of FY 2026-27 · to check with a CA\\./.test(s)&&!/As of FY 2026-27\\.\\s*$/m.test(s)&&!/what-if/.test(s);
       LD('single'); tab='data'; sub.data='prepay'; render(); const g=document.getElementById('main').textContent, F=agFree(), wOk=F.idle<0&&g.includes(fmt(-F.idle)+' a month more goes out than comes in now')&&/what-if/.test(g);
-      const nOk=owe3NeedY(500,450)===530&&owe3NeedY(500,300)===390&&owe3NeedY(500,600)===390&&owe3NeedY(60,20)===90;
+      const nOk=owe3NeedY(500,450)===340&&owe3NeedY(500,300)===390&&owe3NeedY(500,600)===390&&owe3NeedY(60,20)===-90; /* round 2: 530 → 340 and 90 → -90: when the cover line runs just over the need, the label now sits above the cover line (its box no longer hides the start of the need line); below 0 is above the plot (an-top) */
       tab='dash'; render();
       const ok=pOk&&bOk&&tOk&&wOk&&nOk&&!junk(pay+ban+s+g)&&!words(pay+ban);
       return JSON.stringify({ok,why:'pay '+pOk+' (“'+pay.slice(0,90)+'”), banner '+bOk+', tax line '+tOk+', what-if '+wOk+', need label '+nOk})`);
+    await check('p4-e2e3-owe round 2: the Life chart with no end year (single) is solid till work stops, dotted after, with no drop to ₹0; axis years never sit closer than 12% (17% for the last); a narrow suggested box puts "short by" in the need label (sample); savings that meet the aim (big) leave no "Type in a term plan"; first names on Papers, keep or close, the PDF check chips and the premiums set aside; "a second term plan" when one is held', `${BAD} ${LD}
+      LD('single'); const x=protection().life.find(z=>z.earning), T=insLife(x), h=insChart(T), c=tx(insLifeCard(x));
+      const cov=(h.match(/<path class="cov" d="([^"]*)"/)||[])[1]||'', unk=/<path class="cov unk"/.test(h)&&/End year not known/.test(h);
+      const xl=[...h.matchAll(/<span class="xl[^"]*" style="left:([\\d.]+)%">/g)].map(m=>+m[1]), sp=xl.every((v,i)=>!i||v-xl[i-1]>=(v>=96?17:12));
+      const dOk=unk&&!/V1000\\.0 H/.test(cov)&&/dotted after that as the end year is not known/.test(c)&&sp;
+      const fix=tx(JSON.stringify(bkAll().find(b=>b.id==='lifecover')||{})), two=/a second term plan/.test(fix)&&!/term plan of their own/.test(fix);
+      LD('sample'); const S=protection().life.find(z=>z.earning), sh=insChart(insLife(S)), sIn=/Need today [^<]* · short by/.test(sh)&&!/class="an warn"/.test(sh);
+      LD('big'); const B=protection().life.filter(z=>z.earning), bt=B.map(z=>insLifeCard(z)).join(''), nb=B.every(z=>z.need>0)||!/Type in a term plan/.test(bt);
+      const long=state.members.filter(m=>agFirst(m.name)!==m.name).map(m=>m.name);
+      tab='data'; sub.data='cover'; POL.tab='papers'; render(); const pp=document.getElementById('main').textContent;
+      state.holdings.push({id:'oe3H',owner:state.members[0].id,cls:'ins',name:'Old savings plan',value:180000}); POL.tab='life'; render(); const kc=[...document.querySelectorAll('#main .lf-insh .sub')].map(e=>e.textContent).join(' ');
+      const d=polParse('Family health policy\\nSum Insured: Rs. 10,00,000\\nInsured persons: '+state.members.map(m=>m.name).join(', ')+'\\n','x.pdf'); Object.assign(d,{text:'',pages:['x'],file:{name:'x.pdf',size:1,pages:1},keep:true,scan:false}); d.features=d.features||[]; d.people=d.people||[]; d.type='health'; d.covered=d.covered||[];
+      POL.d=d; POL.step='review'; render(); const pk=[...document.querySelectorAll('.pol-pk')].map(e=>e.textContent).join(' ');
+      POL.d=null; POL.step=null; POL.tab=''; const ha=spHealthAside().parts.map(p=>p.t).join(' ');
+      const full=long.filter(n=>pp.includes(n)||kc.includes(n)||pk.includes(n)||ha.includes(n));
+      state.holdings=state.holdings.filter(h=>h.id!=='oe3H'); tab='dash'; render();
+      const ok=dOk&&two&&sIn&&nb&&!full.length&&!!kc&&!!pk&&!junk(c+pp+kc+pk+ha)&&!words(c);
+      return JSON.stringify({ok,why:'single dotted '+dOk+' (axis '+xl.join(',')+'), second plan '+two+', sample short-by inline '+sIn+', big no term-plan buttons '+nb+', long names left '+full.length+', keep or close “'+kc.slice(0,90)+'”, chips “'+pk.slice(0,90)+'”, junk '+junk(c+pp+kc+pk+ha)})`);
   }
   /* ---- p4-e2e3-owe end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
