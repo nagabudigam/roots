@@ -7114,6 +7114,10 @@ body:has(.fresh-ov,.rv-ov,.sheetbg,.mm-pick,#setp,.pal-bg:not([hidden])) header 
 .tx-sp1 .e2i-mv{display:block}
 .tx-sp1 .e2i-mv+.e2i-mv{margin-top:8px}
 /* p4-e2e2-invest css end */
+/* p4-e2e2-check css */
+/* To do › Your own steps: on a narrow window the input takes the whole line, so its example is not cut */
+@media (max-width:600px){.os-add input{flex:1 1 100%}.os-add .btn{margin-left:auto}}
+/* p4-e2e2-check css end */
 </style>
 </head>
 <body>
@@ -26249,6 +26253,115 @@ function e2iPutBack(it,amt,unit){const mv=e2iMoveOf(it.h); if(!mv) return ` and 
 /* Statements › Where your figures come from: long family names as first names, as in Holdings and Gains */
 {const o=flCard; flCard=function(){const r=o.apply(this,arguments); try{return typeof agNames==='function'?agNames(r):r}catch(e){return r}}}
 /* p4-e2e2-invest js end */
+/* p4-e2e2-check js start */
+/* End-to-end round 3 (19 Dec 2026): Check-up (Money box, To do, Review, Life changes). Fixes only, no new state. Wrappers only, no
+   later const read at load. Owner helpers: e2cFilled() (the money box's "N of 11 filled", the one count every screen says),
+   e2cOut(ret) (the words for what goes out each month, naming only the parts the family has). Wrapped: osPage, cuTodo, vStart,
+   obHomeCard (the money box is "N of 11 filled" everywhere; the weighted figure only draws the bar), mbCells (cash flow names only
+   what goes out; a quiet empty family's health line), agLoCard (the same words; "3 of 4 goals"), mmCards (the bonus card's surplus
+   is in savings accounts; the retired family's new-dependant steps; one year and a first name on the grown-up card; the last pay's
+   year on the retirement card), mmNotice (the same surplus words), j6NewList (every money-box step To do lists, one person each for
+   life cover), j6Page (the retirement tile says whose year it is; papers in To do), osDueTxt (one date format), osSure (goal money
+   left out of the emergency fund), liqCard (the family's own months), hmPagesCard ("in Insurance › Other"). */
+function e2cFilled(){try{return mbSum().filled}catch(e){return null}}
+function e2cOut(ret){let b=null; try{b=budget()}catch(e){} if(!b) return {t:'Spending',one:true};
+  const P=[b.exp>0?'spending':'',!ret&&b.pay>0?'EMIs':'',b.prem>0?'premiums':'',b.invTake>0?'what you invest':''].filter(Boolean); if(!P.length) P.push('spending');
+  const t=listAnd(P); return {t:t.charAt(0).toUpperCase()+t.slice(1),one:P.length===1}}
+function e2cBox(h){const n=e2cFilled(); if(n==null||typeof h!=='string') return h;
+  return h.replace(/([Yy])our money box is \d+% filled/g,(m,y)=>`${y}our money box: ${n} of 11 filled`).replace(/money box \d+% filled/g,`money box ${n} of 11 filled`)
+    .replace('Weighted by what protects the family most:','The bar is weighted by what protects the family most:').replace('The figure is weighted by what protects the family most:','The bar is weighted by what protects the family most:')}
+{const o=osPage; osPage=function(){let h=o.apply(this,arguments); try{h=e2cBox(h).replace('placeholder="A step of your own, e.g. Ask the cousin when the ₹2 L comes back"','placeholder="e.g. Ask the cousin about the ₹2 L loan"')}catch(e){console.error(e)} return h}}
+{const o=cuTodo; cuTodo=function(){let h=o.apply(this,arguments); try{h=e2cBox(h)}catch(e){console.error(e)} return h}}
+{const o=vStart; vStart=function(){let h=o.apply(this,arguments); try{h=e2cBox(h)}catch(e){console.error(e)} return h}}
+{const o=obHomeCard; obHomeCard=function(){let h=o.apply(this,arguments); try{if(h){const f=obFinish(), p=Math.round(f.pct*100), n=e2cFilled(); if(n!=null) h=e2cBox(h.replace(ring(f.pct,46,p+'%'),ring(n/11,46,n+'/11')))}}catch(e){console.error(e)} return h}}
+/* cash flow: name only what goes out (a retired couple invests nothing); a family with nothing typed sees "no policy added yet" */
+{const o=mbCells; mbCells=function(){const C=o.apply(this,arguments); try{
+  const c=C.find(x=>x.k==='cf'); if(c&&typeof c.act==='string'){const m=c.act.match(/^Spending, (?:EMIs, )?premiums and what you invest come to /); if(m){const W=e2cOut(agFree().retired); c.act=`${W.t} ${W.one?'comes':'come'} to `+c.act.slice(m[0].length)}}
+  const md=C.find(x=>x.k==='med'); if(md&&md.st==='na'&&!state.sample&&!state.policies.some(p=>p.type==='health')&&typeof md.line==='string'&&/^₹0, aim /.test(md.line)) md.line=md.line.replace(/^₹0, aim /,'No health policy added yet · aim ')
+  }catch(e){console.error(e)} return C}}
+{const o=agLoCard; agLoCard=function(S,cu){let h=o.apply(this,arguments); try{const F=agFree();
+  h=h.replace(/<span>Spending, (?:EMIs, )?premiums and investing past what comes in<\/span>/,()=>{const W=e2cOut(F.retired); return `<span>${W.t.replace(/what you invest$/,'investing')} past what comes in</span>`});
+  let Y=null, PP=[]; try{Y=ypLines(); PP=potPlan().filter(p=>p.g&&p.g.today>0&&p.g.year>=YEAR)}catch(e){} if(Y&&Array.isArray(Y.L)){const giv=Y.L.filter(x=>x.k==='goal'&&x.give>0), z=PP.filter(p=>!giv.some(x=>x.id===p.id));
+    if(giv.length&&z.length){const lab=giv.length===1?'1 goal':giv.length+' goals', nm=z.map(p=>esc(p.g.name||'Goal')), set=z.every(p=>p.set>0);
+      h=h.replace(`<span>${lab}</span>`,`<span>${giv.length} of ${giv.length+z.length} goals</span>`);
+      const i=h.lastIndexOf('<p class="hint"><a href="#" data-tab="needs" data-sub="plan">'); if(i>0) h=h.slice(0,i)+`<p class="hint">${listAnd(nm)} ${nm.length===1?'needs':'need'} nothing from this month’s left-over${set?`: ${nm.length===1?'its':'their'} money is already set aside`:''}.</p>`+h.slice(i)}}
+  }catch(e){console.error(e)} return h}}
+/* Life changes */
+{const o=mmCards; mmCards=function(){const C=o.apply(this,arguments); try{
+  const F=agFree(), by=k=>C.find(c=>c.k===k);
+  const b=by('bonus'); if(b&&typeof b.you==='string') b.you=b.you.replace(/ Savings and cash hold <b>([^<]+)<\/b> more than it needs\./,' <b>$1</b> of the money in savings accounts is more than it needs.');
+  const k=by('child'); if(k&&F.retired){const kids=state.members.some(m=>m.rel==='child'&&m.birth&&YEAR-m.birth<18);
+    k.steps=['Check that the health cover includes them, or that they have their own policy.',kids?'Name guardians for the children in each of your wills, and update the nominees.':'Update your wills and nominees so the person who depends on you is looked after.','Add their costs to your monthly spending, so the emergency money and Retirement count them.']}
+  const g=by('grown'); if(g){const kid=state.members.filter(m=>m.rel==='child'&&m.birth).sort((a,c)=>a.birth-c.birth)[0];
+    g.when=kid&&kid.birth+18>YEAR?`Roots reminds you in ${kid.birth+18}, the year ${esc(agFirst(kid.name))} turns 18, a few years before this comes.`:''}
+  const r=by('retire'); if(r&&!F.retired){const ad=state.members.filter(m=>!isDep(m)&&m.birth&&m.income>0).map(m=>({m,y:YEAR+(m.retire||60)-age(m)})).sort((a,c)=>a.y-c.y);
+    if(ad.length>1&&ad[ad.length-1].y>ad[0].y&&typeof r.you==='string') r.you+=` The last pay in the family stops in <b>${ad[ad.length-1].y}</b>: Retirement and Review work to that year.`}
+  for(const c of C) if(typeof c.when==='string') c.when=agNames(c.when);
+  }catch(e){console.error(e)} return C}}
+{const o=mmNotice; mmNotice=function(){const L=o.apply(this,arguments); try{for(const x of L||[]) if(typeof x.h==='string') x.h=agNames(x.h.replace(/savings and cash hold <b>([^<]+)<\/b> more than your emergency money needs/,'<b>$1</b> in savings accounts is more than your emergency money needs'))}catch(e){console.error(e)} return L}}
+/* Review: the to-do list has every money-box step To do lists (steps with details to add, goals that come later), life cover per person */
+{const o=j6NewList; j6NewList=function(A,B){const out=o.apply(this,arguments); try{if(!B||!B.live||!state||!Array.isArray(B.keys)) return out;
+  const L=osSteps(), open=x=>x.st==='not'||x.st==='half', txt=x=>String(x.t||'').replace(/<[^>]*>/g,''), lc=s=>s.replace(/^./,c=>c.toLowerCase());
+  for(const k of B.keys){const c=B.checks[k]; if(!c) continue; const xs=osRvItems(k,L).filter(open); if(!xs.length) continue; const have=out.find(x=>!x.own&&x.k===k);
+    if(have){if(k==='life'&&xs.length>1){const P=xs.map(x=>lc(txt(x)).replace(' more life cover for ',' more for ').replace(/^(₹[^ ]+ (?:L|Cr) term plan)/,'a $1')); have.t='Life cover: '+listAnd(P); if(!xs.every(x=>String(have.s||'').includes(txt(x).replace(/^.* for /,'')))) have.s=`Each person short needs a term plan of their own: ${listAnd(P)}.`} continue}
+    out.push({k,t:`${String(c.t||'').replace(/<[^>]*>/g,'')}: ${listAnd(xs.map(x=>lc(txt(x))))}`,s:c.act?String(c.act).replace(/<[^>]*>/g,''):'',own:false,from:'new',was:null})}
+  const ix=k=>B.keys.indexOf(k), mb=out.filter(x=>!x.own&&ix(x.k)>=0).sort((a,b)=>ix(a.k)-ix(b.k)), rest=out.filter(x=>!mb.includes(x));
+  return mb.concat(rest)}catch(e){console.error(e); return out}}}
+{const o=j6Page; j6Page=function(){let h=o.apply(this,arguments); try{
+  const F=agFree(); h=h.replace(/<div class="j6-tl">Retirement, likely by (\d{4})<\/div>/,(m,y)=>{
+    if(F.retired) return '<div class="j6-tl">Retirement money, work stopped</div>';
+    const ys=new Set(state.members.filter(x=>x.income>0&&x.birth).map(x=>YEAR+(x.retire||60)-age(x)).filter(v=>v>YEAR)); return ys.size>1?`<div class="j6-tl">Retirement, likely by ${y}, when the last pay stops</div>`:m});
+  if(h.includes('data-cu="rvdone"')){const L=osSteps(), N=j6NewList(j6View(j6Last()),j6View(j6Live())), ks=new Set(N.map(x=>x.k));
+    const shown=x=>ks.has(x.k)||(/^life:/.test(x.k)&&ks.has('life'))||(x.k==='medp'&&ks.has('med'))||(/^gain:/.test(x.k)&&ks.has('tx-gains'));
+    const more=L.all.filter(x=>x.isOpen&&!x.own&&!shown(x)).length;
+    if(more) h=h.replace('<p class="sub">In money-box order.',`<p class="sub">In money-box order. ${more} more step${more===1?'':'s'} for family papers and the money Roots found ${more===1?'is':'are'} in <a href="#" data-tab="sugg" data-sub="todo">To do</a>.`)}
+  }catch(e){console.error(e)} return h}}
+/* To do: one date format on every step */
+{const o=osDueTxt; osDueTxt=function(x){try{if(x&&x.k==='ef'&&!x.dueSet&&!x.late&&x.st!=='done'&&x.st!=='nfu'&&isFinite(x.due)) return `by ${dateTxt(x.due)}`}catch(e){} return o.apply(this,arguments)}}
+/* For Roots to be sure: FDs and savings kept for a goal are not emergency money, so say why the step counts less */
+{const o=osSure; osSure=function(){const U=o.apply(this,arguments); try{const e=emergency(), bank=state.holdings.filter(h=>h.value>0&&osPaper(h)==='bank'&&osTyped(h)), tot=bank.reduce((s,h)=>s+h.value,0);
+  if(e.need>0&&tot>0&&e.have<tot-1000){const why=e.potCut>0?`${fmt(e.potCut)} of it is kept for a goal, so the emergency fund counts ${fmt(e.have)}`:`the emergency fund counts ${fmt(e.have)} of it`;
+    const it=(U.items||[]).find(x=>x.k==='bank'); if(it&&typeof it.chT==='string') it.chT=it.chT.replace(/ in FDs and savings (are|is) as you typed\./,(m,v)=>` in FDs and savings ${v} as you typed; ${why}.`);
+    const c=U.cells&&U.cells.ef; if(c&&typeof c.line==='string') c.line=c.line.replace(', as you typed;',`, as you typed (${why});`)}
+  }catch(e){console.error(e)} return U}}
+/* Money you can use quickly: the guideline's 6 months next to the family's own months */
+{const o=liqCard; liqCard=function(){let h=o.apply(this,arguments); try{if(h){const e=emergency(); if(e.need>0&&e.months&&e.months!==6)
+  h=h.replace('<li>Keep 6 months of must-pay expenses and EMIs in savings, FDs or debt funds. This is your emergency fund.</li>',`<li>Keep about 6 months of must-pay expenses and EMIs in savings, FDs or debt funds: this is your emergency fund. ${e.set?`You chose ${e.months} months`:`For your family Roots suggests ${e.months} months`} (${fmt(e.need)}), as in the emergency fund card.</li>`)}}catch(e){console.error(e)} return h}}
+/* Look closer: the page's place reads "in Insurance › Other", not "in Other" */
+{const o=hmPagesCard; hmPagesCard=function(){let h=o.apply(this,arguments); try{h=String(h).replace('<i class="hm-pgin">in Other</i>','<i class="hm-pgin">in Insurance › Other</i>')}catch(e){console.error(e)} return h}}
+/* Your plan (screen and report): when more than one earner is short of life cover, the premium line is the cost for each of them */
+{const o=ypLines; ypLines=function(){const Y=o.apply(this,arguments); try{for(const x of (Y&&Y.L)||[]) if(x.k==='life'&&typeof x.d==='string'&&/^A rough cost for the biggest gap \(.* in all\)$/.test(x.d)) x.d=x.d.replace('A rough cost for the biggest gap','A rough cost for each person’s gap')}catch(e){console.error(e)} return Y}}
+/* the Family Report's retirement box: "now" once work has stopped; "the last salary" when two people stop in different years, as on Review */
+{const o=reportHTML; reportHTML=function(){let h=o.apply(this,arguments); try{
+  h=h.replace(/<dt>Years until the salary stops<\/dt><dd>Already stopped<\/dd><dt>Money needed then<\/dt><dd>([^<]*) <span class="muted">\([^)]*\)<\/span><\/dd>/,'<dt>Work stopped</dt><dd>Already, for everyone</dd><dt>Money needed now</dt><dd>$1</dd>');
+  const ys=new Set(state.members.filter(x=>x.income>0&&x.birth).map(x=>YEAR+(x.retire||60)-age(x)).filter(v=>v>YEAR)); if(ys.size>1) h=h.replace('<dt>Years until the salary stops</dt>','<dt>Years until the last salary stops</dt>');
+  }catch(e){console.error(e)} return h}}
+/* the Excel export's summary: "1 loan", not "1 loans" */
+{const o=xlSheets; xlSheets=function(){const X=o.apply(this,arguments); try{const S=(X||[]).find(x=>x&&x.name==='Summary'); for(const r of (S&&S.rows)||[]){if(r[2]==='1 loans') r[2]='1 loan'; if(r[2]==='1 investments and other things') r[2]='1 investment or other thing'}}catch(e){console.error(e)} return X}}
+/* round 3, second fixes. The report's must-pay line names the same figure as Check-up's emergency fund card (must-pay
+   expenses, EMIs and premiums), so the two numbers no longer look as if they disagree */
+e2MustNote=function(N){try{const b=budget(), ef=emergency(); if(!N||!b||!b.exp||!(b.ess>0)||!ef||!(ef.monthly>0)) return ''; const pct=Math.round(b.ess/b.exp*100), all=ef.monthly;
+  if(Math.abs(all-N.must)<500) return '';
+  const inc=[b.pay>0?'EMIs':'',b.prem>0?'premiums':''].filter(Boolean), what=ef.opt?'all your living costs, optional spending too':'all your must-pay costs';
+  let R=null; try{R=retSpend()}catch(e){}
+  return `: the must-pay share (${pct}%) of the ${fmt(N.spendMo)} your money pays. Check-up’s ${fmt(all)} a month is ${what}${inc.length?`, ${listAnd(inc)} included`:''}${inc.length?'; this line counts spending only':''}${R&&(R.pen>0||R.rent>0)?`; the ${R.pen>0&&R.rent>0?'pension and rent pay':R.pen>0?'pension pays':'rent pays'} the rest of your spending`:''}.`}catch(e){return ''}};
+/* Life changes: a card that does not apply says so and offers the page that would make it apply */
+{const o=mmCards; mmCards=function(){const C=o.apply(this,arguments); try{const F=agFree(), by=k=>C.find(c=>c.k===k);
+  const g=by('grown'); if(g&&!state.members.some(m=>m.rel==='child'&&m.birth)){const any=state.members.some(m=>m.rel==='child');
+    g.tags=[]; g.when=''; g.go='data-mm="go" data-t="guide" data-s="people"'; g.gl='Open Family';
+    if(any) g.you='Add each child’s year of birth in Family to see when this comes.';
+    else{g.you='No children added in Family, so this does not apply. If you add a child, this card shows when they are likely to stand on their own.'; g.steps=[]}}
+  const r=by('raise'); if(r&&F.retired){r.go='data-mm="go" data-t="flow" data-s="in"'; r.gl='Open Money in'}
+  }catch(e){console.error(e)} return C}}
+{const o=mmCard; mmCard=function(){return String(o.apply(this,arguments)).replace('<ol></ol>','')}}
+/* the Family Report's Your plan: part 2 keeps its heading when there is nothing to share out, so the parts run 1, 2, 3 */
+{const o=reportHTML; reportHTML=function(){let h=o.apply(this,arguments); try{
+  const a=h.indexOf('<h2>1 · Protect first</h2>'), z=a>=0?h.indexOf('</section>',a):-1; if(a<0||z<0) return h; let s=h.slice(a,z);
+  if(!s.includes('<h2>2 · ')){const p=['<p>No goals yet, so there is nothing to share out.</p>','<p>Nothing more is needed each month: the money already set aside covers your goals.</p>'].find(x=>s.includes(x));
+    if(p) s=s.replace(p,'<h2>2 · Where the free money goes each month</h2>'+p.replace('share out.</p>','share out. Add what your family is saving for in Goals &amp; retirement.</p>'));
+    else s=s.replace('<h2>3 · Long-term mix</h2>','<h2>2 · Long-term mix</h2>')}
+  h=h.slice(0,a)+s+h.slice(z)}catch(e){console.error(e)} return h}}
+/* p4-e2e2-check js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
