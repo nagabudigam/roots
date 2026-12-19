@@ -6614,10 +6614,10 @@ body[data-sec=plan] #needsOut .sc-rl a{text-decoration:none;font-weight:600;colo
 .ch-log{display:flex;flex-direction:column}.ch-lr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0;border-top:1px solid var(--border);font-size:13px}
 .ch-lt{color:var(--text3);font-size:12px;min-width:104px;font-variant-numeric:tabular-nums}.ch-lb{flex:1;min-width:200px}.ch-lu{opacity:.7}.ch-lr .btn{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:2px 10px;font-size:12.5px}.ch-lr .btn .ic{width:13px;height:13px;margin:0}
 /* p3-files css end */
-/* p3-ui-fix-investowe css: layout fixes found after the UI branches were merged (Investments, Property, Loans, Insurance only) */
-/* Sub-tabs in dark: one pill, the sliding one. The selected button drew its own darker pill over it, leaving a light edge (and a second pill while it slid) */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(body[data-sec=inv],body[data-sec=prop],body[data-sec=loans],body[data-sec=cover]) #main .subnav.slide>button.on{background:transparent!important;box-shadow:none!important}}
-:root[data-theme="dark"] :is(body[data-sec=inv],body[data-sec=prop],body[data-sec=loans],body[data-sec=cover]) #main .subnav.slide>button.on{background:transparent!important;box-shadow:none!important}
+/* p3-ui-fix-investowe css: layout fixes found after the UI branches were merged (Investments, Property, Loans, Insurance, and the shared rules they rely on) */
+/* Sub-tabs in dark, on every page: one pill, the sliding one. The selected button drew its own darker pill over it, leaving a light edge (and a second pill while it slid) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #main .subnav.slide>button.on{background:transparent!important;box-shadow:none!important}}
+:root[data-theme="dark"] #main .subnav.slide>button.on{background:transparent!important;box-shadow:none!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body[data-sec=cover] #main .ins-tabs .ind{background:color-mix(in srgb,var(--text) 18%,var(--surface2))!important;border-color:transparent!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 22%,transparent)}}
 :root[data-theme="dark"] body[data-sec=cover] #main .ins-tabs .ind{background:color-mix(in srgb,var(--text) 18%,var(--surface2))!important;border-color:transparent!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 22%,transparent)}
 /* From the library chips: they wrap inside the card on a narrow window instead of running off its right edge */
@@ -6626,8 +6626,10 @@ body[data-sec=plan] #needsOut .sc-rl a{text-decoration:none;font-weight:600;colo
 @media (max-width:560px){:is(body[data-sec=inv],body[data-sec=prop],body[data-sec=loans],body[data-sec=cover]) #main .fbk-lib .fbk-chip{border-radius:12px!important;padding-top:3px;padding-bottom:3px}}
 /* From the library (no notes from the books yet): a count, no status; the summary already says "From the library" */
 .fbk-one.ui-fbk0 .fbk-lib>span:first-child{display:none}
-/* Person chips on Property, Loans and Insurance: whole names at every desktop width */
+/* Person chips on Investments, Property, Loans and Insurance: whole names at every desktop width */
 :is(body[data-sec=prop],body[data-sec=loans],body[data-sec=cover]) :is(.pg-h,.pn-scope) .scope .sh-nm{max-width:none!important}
+@media (min-width:900px){body[data-sec=inv] :is(.pg-h,.pn-scope) .scope .sh-nm{max-width:none!important}}
+/* ...and when whole names and the page's buttons do not fit on one row, the buttons take the row under the names (uiHeadStack) */
 /* Loans: the chevron lines up with "still to repay" on every row, tall rows too */
 @media (min-width:561px){body[data-sec=loans] .list>.li>.go{align-self:flex-start;margin-top:24px}}
 /* Insurance › Other: the rule above the note runs the card's width; the note keeps a readable length */
@@ -6646,6 +6648,32 @@ body[data-sec=inv] .in-h .ui-addwhy{font-size:12.5px;color:var(--text2);text-ali
 body[data-sec=inv] .in-done .in-bk>b .frx-ln{white-space:nowrap}
 /* Mutual fund statement review: the In Roots column has room for its chip and the holding it goes to */
 @media (min-width:900px){body[data-sec=inv] .cas-t :is(th,td):last-child{min-width:150px}}
+/* Fold rows on Investments, narrow window: a phrase in the summary keeps together when it fits, and wraps inside itself
+   when it is longer than the line, so it never runs under the status on the right; when the phrases do not share a
+   line, each takes its own line (no blank line left by a hidden separator) */
+@media (max-width:560px){body[data-sec=inv] #main .fold .ft>span .ui-fp{display:inline-block;max-width:100%;white-space:normal!important;vertical-align:top}}
+@media (max-width:560px){body[data-sec=inv] #main .fold .ft>span.ui-fst>.ui-fp{display:block} body[data-sec=inv] #main .fold .ft>span.ui-fst>.ui-fs{display:none}}
+/* Mutual fund statement review: "Needs your word" is amber with its icon, as on the other statement reviews */
+body[data-sec=inv] .cas-kpis>.kpi.ui-kneed,body[data-sec=inv] .cas-kpis>.kpi.ui-kneed:hover{border-color:color-mix(in srgb,var(--tl-amber) 45%,var(--border));background:color-mix(in srgb,var(--tl-amber) 6%,var(--surface))}
+body[data-sec=inv] .cas-kpis>.kpi.ui-kneed .l{display:inline-flex;align-items:center;gap:4px;color:var(--tl-amber)}
+body[data-sec=inv] .cas-kpis>.kpi.ui-kneed .l .ic{margin:0;width:14px;height:14px;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;color:currentColor!important}
+/* Narrow window: Ask Roots sits at the right end of the bottom bar, not as a button floating over the page; the bar
+   shows whole items only (no word cut at the edge) and a soft edge with an arrow on the side that has more */
+@media (max-width:899px){
+  body:has(#nav .ask-nav) .ask-fab{display:none!important}
+  #nav.ui-nb{padding-left:0!important;padding-right:0!important;scroll-padding-inline:var(--uinb-l,12px) var(--uinb-r,74px)!important;-webkit-mask-image:none!important;mask-image:none!important}
+  #nav.ui-nb>button:not(.ask-nav){flex:0 0 var(--p3nw)!important;width:var(--p3nw)!important;min-width:0!important;max-width:none!important;margin:0!important;scroll-snap-align:start}
+  #nav.ui-nb::before{content:"";position:sticky;left:0;z-index:2;flex:0 0 var(--uinb-l,12px);align-self:stretch;margin:-4px 0 calc(-4px - env(safe-area-inset-bottom));background:var(--surface)}
+  #nav.ui-nb.p3-fl::before{content:"‹";display:flex;align-items:center;justify-content:center;padding-bottom:14px;box-sizing:border-box;font-size:22px;line-height:1;color:var(--text3)}
+  #nav.ui-nb .ask-nav{display:flex!important;position:sticky;right:0;z-index:2;order:9;flex:0 0 var(--uinb-r,74px)!important;width:var(--uinb-r,74px)!important;min-width:0!important;margin:0!important;padding-left:12px!important;box-sizing:border-box;border-radius:0!important;background:var(--surface)!important;color:var(--accent)!important}
+  #nav.ui-nb .ask-nav :is(svg,.ic){color:var(--accent)!important}
+  #nav.ui-nb .ask-nav::before{content:"";position:absolute;left:12px;top:14px;bottom:14px;width:1px;background:var(--border)}
+  #nav.ui-nb .ask-nav::after{content:"";position:absolute;left:0;top:0;bottom:14px;width:12px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;color:var(--text3);pointer-events:none}
+  #nav.ui-nb.p3-fr .ask-nav::after{content:"›"}
+  #nav.ui-nb:not(:has(>.ask-nav))::after{content:"";position:sticky;right:0;z-index:2;order:9;flex:0 0 var(--uinb-r,12px);align-self:stretch;margin:-4px 0 calc(-4px - env(safe-area-inset-bottom));padding-bottom:14px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;color:var(--text3);background:var(--surface)}
+  #nav.ui-nb.p3-fr:not(:has(>.ask-nav))::after{content:"›"}
+  #nav.ui-nb>button:not(.ask-nav) .nav-cnt{left:calc(50% + 11px);top:0;box-shadow:0 0 0 2px var(--surface)}
+}
 /* p3-ui-fix-investowe css end */
 </style>
 </head>
@@ -7847,7 +7875,7 @@ function askPaint(){const b=$('#askLog'); if(!b){askRender();return} const near=
 /* A3: a small sparkle on each card asks about that card */
 function askDecorate(){
   if(!ASK_ON) return; askIcons();
-  const nav=$('#nav'); if(nav&&!nav.querySelector('.ask-nav')) nav.insertAdjacentHTML('beforeend',`<button class="ask-nav" data-act="askOpen" title="Ask Roots (⌘J)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS.sparkles}</svg><span>Ask Roots</span></button>`);
+  const nav=$('#nav'); if(nav&&!nav.querySelector('.ask-nav')) nav.insertAdjacentHTML('beforeend',`<button class="ask-nav" data-act="askOpen" title="Ask Roots (⌘J)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS.sparkles}</svg><span class="nl">Ask Roots</span><span class="ns">Ask</span></button>`);
   for(const c of document.querySelectorAll('#main .card, #main .ck-card, #main .kpi, #main .tile, #main .ffx-tile')){
     if(c.querySelector(':scope>.ask-sp')||c.closest('.pg-h,.sh-ex')||c.parentElement.closest('.ck-card,.kpi,.tile')) continue;
     if(getComputedStyle(c).position==='static') c.style.position='relative';
@@ -13667,7 +13695,7 @@ function pgLede(){
   const h=document.querySelector('#main>.pg-h'); let k='';
   try{k=shCur()}catch(e){}
   document.body.dataset.sec=(tab==='dash'?'home':k)||'';
-  if(!h||!hasData()||h.querySelector('.pg-q')) return;
+  if(!h||(!hasData()&&tab==='dash')||h.querySelector('.pg-q')) return; /* the page's question shows on an empty page too, so a page's heading does not change from tab to tab */
   const it=SH_ITEMS.find(x=>x.k===k), q=it&&it.q; if(!q||tab==='safe'||tab==='ask') return;
   const t=h.querySelector('.pg-t'); if(t) t.insertAdjacentHTML('afterend',`<p class="pg-q">${esc(q)}</p>`);
 }
@@ -23953,10 +23981,10 @@ function chLogCard(){
 {const o=stBody; stBody=function(k){const r=o.apply(this,arguments); try{if(k==='ask'&&state&&typeof ASK_ON!=='undefined'&&ASK_ON) return r+chLogCard()}catch(e){console.error(e)} return r}}
 /* p3-files js end */
 
-/* p3-ui-fix-investowe js start: layout fixes found after the UI branches were merged (Investments, Property, Loans, Insurance) */
-/* From the books with no book notes for this page: not "0 note · No watch-outs", but the library notes with a count and no status */
+/* p3-ui-fix-investowe js start: layout fixes found after the UI branches were merged (Investments, Property, Loans, Insurance, and the shared rules they rely on) */
+/* From the books with no book notes for the page (any page): not "0 note · No watch-outs", but the library notes with a count and no status */
 {const o=bookStrip; bookStrip=function(screen){const h=o.apply(this,arguments); try{
-  if(!h||!['holdings','funds','property','loans','insurance'].includes(screen)||bkAll().some(x=>x.screens.includes(screen))) return h;
+  if(!h||bkAll().some(x=>x.screens.includes(screen))) return h;
   const lib=bkLibLine(screen); if(!lib) return '';
   const n=(lib.match(/class="fbk-chip/g)||[]).length;
   return `<details class="fbk-one noprint ui-fbk0" data-fbk="${esc(screen)}"${fbkOpen.has(screen)?' open':''}><summary class="fbk-sum"><span class="fbk-si">${ic('book')}</span><b>From the library</b><span class="fbk-sn">${n} note${n===1?'':'s'} to read</span><span class="fbk-ch">${ic('chev')}</span></summary><section class="fbk-strip" aria-label="From the library">${lib}</section></details>`;
@@ -23972,6 +24000,47 @@ function chLogCard(){
   r=r.replace(/<button class="btn primary" data-act="inAdd" disabled>/,()=>{let why='Tick a statement to add it first'; try{if(inNeeds().some(n=>n.sel&&!n.done)) why='Say whose file it is first'}catch(e){} return `<span class="ui-addwhy">${why}</span><button class="btn primary" data-act="inAdd" disabled title="${why}">`});
   r=r.replace(/<td class="nm"><b>(Ending [^<]*? · (?:current|earlier) job)<\/b>/g,'<td class="nm"><b class="ui-nw">$1</b>');
 }catch(e){console.error(e)} return r}}
+/* Book and library chips: the closing arrow is tied to the last word, so it never sits alone on a line */
+{const o=bkChip; bkChip=function(){const r=o.apply(this,arguments); return typeof r==='string'?r.replace(/ ›<\/span>$/,'&nbsp;›</span>'):r}}
+{const o=bkLibLine; bkLibLine=function(){const r=o.apply(this,arguments); return typeof r==='string'?r.replace(/<\/i> ›<\/span>/g,'</i>&nbsp;›</span>'):r}}
+/* Mutual fund statement review: "Needs your word" with something to answer is amber with its icon */
+{const o=casCard; casCard=function(){let r=o.apply(this,arguments); try{
+  r=r.replace(/<div class="kpi cas-k"><div class="l">Needs your word<\/div><div class="v">([1-9]\d*)<\/div>/,(m,n)=>`<div class="kpi cas-k ui-kneed"><div class="l">${ic('alert')}Needs your word</div><div class="v">${n}</div>`);
+}catch(e){console.error(e)} return r}}
+/* Fold rows on Investments, narrow window: phrases that do not fit side by side are stacked, one per line */
+{const o=uiFoldSep; uiFoldSep=function(m){const ss=m?[...m.querySelectorAll('details.fold .ft>span.ui-fst')]:[]; ss.forEach(x=>x.classList.remove('ui-fst')); const r=o.apply(this,arguments); try{
+  if(m&&document.body.dataset.sec==='inv'&&innerWidth<=560) for(const x of m.querySelectorAll('details.fold .ft>span[data-uisep]')) if([...x.querySelectorAll(':scope>.ui-fs')].some(d=>d.style.visibility==='hidden')) x.classList.add('ui-fst');
+}catch(e){console.error(e)} return r}}
+/* Page header: the person chips and the page's buttons share a row only when both fit whole */
+function uiHeadStack(){for(const h of document.querySelectorAll('#main>.pg-h.pg-one')){
+  const sc=h.querySelector(':scope>.scope'), tb=h.querySelector(':scope>.toolbar'); h.classList.remove('ui-stk'); /* p3sHead has just reset the layout */
+  if(!sc||!tb||innerWidth<900) continue;
+  const a=sc.getBoundingClientRect(), b=tb.getBoundingClientRect(); if(!(a.width&&b.width&&a.right+12>b.left&&a.top<b.bottom&&b.top<a.bottom)) continue;
+  const rows=(getComputedStyle(h).gridTemplateAreas.match(/"[^"]*"/g)||[]).map(r=>r.slice(1,-1).trim().split(/\s+/)), i=rows.findIndex(r=>r.includes('c')&&r.includes('a'));
+  if(i<0) continue; const n=rows[i].length; rows[i]=rows[i].map(x=>x==='a'?'c':x); rows.splice(i+1,0,Array(n).fill('a'));
+  h.style.setProperty('grid-template-areas',rows.map(r=>'"'+r.join(' ')+'"').join(' '),'important'); h.classList.add('ui-stk')}}
+/* runs right after the header layout (p3sHead) each time it runs: on render and when the window changes size */
+{const o=p3sHead; p3sHead=function(){const r=o.apply(this,arguments); try{uiHeadStack()}catch(e){console.error(e)} return r}}
+/* Narrow window: the bottom bar shows whole items between a small left edge and Ask at the right; it stops on whole
+   items and keeps the page you are on in view */
+function uiNavBar(){
+  const n=document.getElementById('nav'); if(!n) return;
+  const ask=n.querySelector(':scope>.ask-nav'), nar=matchMedia('(max-width:899px)').matches;
+  const bs=[...n.children].filter(b=>b.tagName==='BUTTON'&&!b.classList.contains('ask-nav')&&getComputedStyle(b).display!=='none');
+  if(!nar||!bs.length||locked||setupV){n.classList.remove('ui-nb'); return}
+  n.classList.add('ui-nb'); n.classList.remove('p3-snap');
+  const L=12, R=ask?74:12; n.style.setProperty('--uinb-l',L+'px'); n.style.setProperty('--uinb-r',R+'px');
+  const w=n.clientWidth-L-R, k=Math.max(1,Math.min(bs.length,Math.floor(w/64))), nw=w/k;
+  n.style.setProperty('--p3nw',nw.toFixed(3)+'px');
+  const i=bs.findIndex(b=>b.classList.contains('on')), maxP=bs.length-k;
+  let p=Math.round(n.scrollLeft/nw); if(i>=0&&(i<p||i>=p+k)) p=i-Math.floor((k-1)/2);
+  p=Math.max(0,Math.min(maxP,p)); n.style.scrollSnapType='none'; n.scrollLeft=Math.round(p*nw); n.style.scrollSnapType='';
+  n.classList.toggle('p3-fl',p>0); n.classList.toggle('p3-fr',p<maxP);
+  if(!n.dataset.uinb){n.dataset.uinb='1'; n.addEventListener('scroll',()=>{if(!n.classList.contains('ui-nb')) return; const W=parseFloat(n.style.getPropertyValue('--p3nw'))||1, m=[...n.children].filter(b=>b.tagName==='BUTTON'&&!b.classList.contains('ask-nav')).length, kk=Math.round((n.clientWidth-(parseFloat(n.style.getPropertyValue('--uinb-l'))||0)-(parseFloat(n.style.getPropertyValue('--uinb-r'))||0))/W);
+    n.classList.toggle('p3-fl',n.scrollLeft>4); n.classList.toggle('p3-fr',n.scrollLeft<(m-kk)*W-4)},{passive:true})}
+}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{uiNavBar()}catch(e){console.error(e)} return v}}
+addEventListener('resize',()=>{try{uiNavBar()}catch(e){}});
 /* p3-ui-fix-investowe js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
