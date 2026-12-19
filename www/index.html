@@ -26198,6 +26198,29 @@ function e2cBox(h){const n=e2cFilled(); if(n==null||typeof h!=='string') return 
   }catch(e){console.error(e)} return h}}
 /* the Excel export's summary: "1 loan", not "1 loans" */
 {const o=xlSheets; xlSheets=function(){const X=o.apply(this,arguments); try{const S=(X||[]).find(x=>x&&x.name==='Summary'); for(const r of (S&&S.rows)||[]){if(r[2]==='1 loans') r[2]='1 loan'; if(r[2]==='1 investments and other things') r[2]='1 investment or other thing'}}catch(e){console.error(e)} return X}}
+/* round 3, second fixes. The report's must-pay line names the same figure as Check-up's emergency fund card (must-pay
+   expenses, EMIs and premiums), so the two numbers no longer look as if they disagree */
+e2MustNote=function(N){try{const b=budget(), ef=emergency(); if(!N||!b||!b.exp||!(b.ess>0)||!ef||!(ef.monthly>0)) return ''; const pct=Math.round(b.ess/b.exp*100), all=ef.monthly;
+  if(Math.abs(all-N.must)<500) return '';
+  const inc=[b.pay>0?'EMIs':'',b.prem>0?'premiums':''].filter(Boolean), what=ef.opt?'all your living costs, optional spending too':'all your must-pay costs';
+  let R=null; try{R=retSpend()}catch(e){}
+  return `: the must-pay share (${pct}%) of the ${fmt(N.spendMo)} your money pays. Check-up’s ${fmt(all)} a month is ${what}${inc.length?`, ${listAnd(inc)} included`:''}${inc.length?'; this line counts spending only':''}${R&&(R.pen>0||R.rent>0)?`; the ${R.pen>0&&R.rent>0?'pension and rent pay':R.pen>0?'pension pays':'rent pays'} the rest of your spending`:''}.`}catch(e){return ''}};
+/* Life changes: a card that does not apply says so and offers the page that would make it apply */
+{const o=mmCards; mmCards=function(){const C=o.apply(this,arguments); try{const F=agFree(), by=k=>C.find(c=>c.k===k);
+  const g=by('grown'); if(g&&!state.members.some(m=>m.rel==='child'&&m.birth)){const any=state.members.some(m=>m.rel==='child');
+    g.tags=[]; g.when=''; g.go='data-mm="go" data-t="guide" data-s="people"'; g.gl='Open Family';
+    if(any) g.you='Add each child’s year of birth in Family to see when this comes.';
+    else{g.you='No children added in Family, so this does not apply. If you add a child, this card shows when they are likely to stand on their own.'; g.steps=[]}}
+  const r=by('raise'); if(r&&F.retired){r.go='data-mm="go" data-t="flow" data-s="in"'; r.gl='Open Money in'}
+  }catch(e){console.error(e)} return C}}
+{const o=mmCard; mmCard=function(){return String(o.apply(this,arguments)).replace('<ol></ol>','')}}
+/* the Family Report's Your plan: part 2 keeps its heading when there is nothing to share out, so the parts run 1, 2, 3 */
+{const o=reportHTML; reportHTML=function(){let h=o.apply(this,arguments); try{
+  const a=h.indexOf('<h2>1 · Protect first</h2>'), z=a>=0?h.indexOf('</section>',a):-1; if(a<0||z<0) return h; let s=h.slice(a,z);
+  if(!s.includes('<h2>2 · ')){const p=['<p>No goals yet, so there is nothing to share out.</p>','<p>Nothing more is needed each month: the money already set aside covers your goals.</p>'].find(x=>s.includes(x));
+    if(p) s=s.replace(p,'<h2>2 · Where the free money goes each month</h2>'+p.replace('share out.</p>','share out. Add what your family is saving for in Goals &amp; retirement.</p>'));
+    else s=s.replace('<h2>3 · Long-term mix</h2>','<h2>2 · Long-term mix</h2>')}
+  h=h.slice(0,a)+s+h.slice(z)}catch(e){console.error(e)} return h}}
 /* p4-e2e2-check js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));

@@ -1852,6 +1852,14 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       L('big'); r=H(reportHTML()); if(!/Years until the last salary stops27 years/.test(r)) bad.push('big years'); if(!/A rough cost for each person’s gap/.test(r)) bad.push('big premium line');
       const S=xlSheets().find(x=>x.name==='Summary'), ow=S.rows.find(x=>x[0]==='What you owe'); if(!ow||ow[2]!=='1 loan') bad.push('excel '+(ow&&ow[2]));
       return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'report and export read right'})`);
+    await check('p4-e2e2-check second fixes: the report names Check-up’s must-pay figure with EMIs; Life changes cards that do not apply say so with the right button; the report’s Your plan parts run 1, 2, 3', `${TXT} ${LD}
+      const bad=[], out=[]; for(const f of ['sample','big','retired']){L(f); const r=H(reportHTML()), m=r.match(/Check-up’s (₹[\\d,.]+(?: L| Cr)?) a month is all your must-pay costs/), ef=fmt(emergency().monthly).replace(/[\u00a0\u202f]/g,' ');
+        if(m&&m[1]!==ef) bad.push(f+' must '+m[1]+' vs '+ef); if(f!=='retired'&&budget().pay>0&&m&&!/EMIs and premiums included; this line counts spending only/.test(r)) bad.push(f+' emi words'); out.push(f+' '+(m?m[1]:'-'))}
+      for(const f of ['retired','carer','empty']){L(f); const C=mmCards(), g=C.find(x=>x.k==='grown'); if(!state.members.some(m=>m.rel==='child')&&(g.steps.length||/See their goals/.test(g.gl)||!/does not apply/.test(g.you)||!/data-t="guide"/.test(g.go))) bad.push(f+' grown')}
+      L('retired'); const rs=mmCards().find(x=>x.k==='raise'); if(/Raise the SIPs/.test(rs.gl)||!/data-s="in"/.test(rs.go)) bad.push('retired raise '+rs.gl); if(/<ol><\\/ol>/.test(mmCard(mmCards().find(x=>x.k==='grown')))) bad.push('empty ol');
+      const rp=reportHTML(), a=rp.indexOf('<h2>1 · Protect first</h2>'), sec=rp.slice(a,rp.indexOf('</section>',a)), hs=[...sec.matchAll(/<h2>(\\d) · /g)].map(x=>x[1]).join(''); if(hs!=='123'&&hs!=='12') bad.push('plan parts '+hs);
+      L('sample'); const g2=mmCards().find(x=>x.k==='grown'); if(!/See their goals/.test(g2.gl)||!g2.steps.length) bad.push('sample grown');
+      return JSON.stringify({ok:!bad.length,why:(bad.join(' | ')||'read right')+' · '+out.join(', ')+' · retired parts '+hs})`);
   }
   /* ---- p4-e2e2-check end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
