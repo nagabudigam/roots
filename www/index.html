@@ -7242,6 +7242,13 @@ body[data-sec=home] .hm-top.hm-top-h.e2h-tall>.hm-hero{align-self:start}
 /* Our money rules › Choosing an index fund: at narrow widths the ₹, % and Cr stay on the line of their box */
 @media (max-width:760px){.mr-ix td:not(:first-child){white-space:nowrap}.mr-ix .mr-in:not(.w){max-width:42px;padding-left:5px;padding-right:5px}.mr-ix th:not(:first-child){white-space:nowrap}}
 /* p4-e2e3-invest css end */
+/* p4-e2e3-owe css */
+.ins-tlx span.owe3-r{transform:translateX(-100%)}
+.pl-wif{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0}
+.pl-wif .ic{flex:none;margin-top:2px;width:16px;height:16px}
+.ins-plot .cov.unk{stroke-dasharray:2 6;opacity:.75}
+.ins-leg i.cov.unk{background:none;border-top:3px dotted var(--s1);border-radius:0;height:0;align-self:center}
+/* p4-e2e3-owe css end */
 </style>
 </head>
 <body>
@@ -8119,7 +8126,7 @@ function healthChecks(){
   const earn=p.life.filter(x=>x.earning);
   for(const x of earn){const nm=esc(x.m.name), u=ckYou(x.m.name), sh=Math.max(0,x.need-x.have), yl=x.m.retire-age(x.m), sp=Math.round((x.share||1)*100);
     const aimW=insLifeAimW(x), how=insLifeHow(x); /* v7: insurance: the books' yardstick, one text for every screen */
-    add('life','Life cover: '+nm,`A term plan is life insurance. It pays your family if ${u?'you pass':nm+' passes'} away. It replaces the salary and clears the loans.`,'Cover now: '+fmt(x.have),x.need<=0&&x.free>0?`none for now: the ${fmt(x.free)} not set aside meets the ${fmt(x.base)} yardstick`/* p4-rule-cover */:fmt(x.need)+` (${aimW})`,x.have>=x.need||owClose(x.need,x.have),x.need?x.have/x.need:1,`${x.have>0?`Add ${fmt(sh)} more life cover`:`Add ${fmt(sh)} of term life cover`} for ${u?'yourself':nm} with a term plan of ${u?'your':'their'} own.` /* p4-e2e2-owe */,
+    add('life','Life cover: '+nm,`A term plan is life insurance. It pays your family if ${u?'you pass':nm+' passes'} away. It replaces the salary and clears the loans.`,'Cover now: '+fmt(x.have),x.need<=0&&x.free>0?`none for now: the ${fmt(x.free)} not set aside meets the ${fmt(x.base)} yardstick`/* p4-rule-cover */:fmt(x.need)+` (${aimW})`,x.have>=x.need||owClose(x.need,x.have),x.need?x.have/x.need:1,`${x.have>0?`Add ${fmt(sh)} more life cover`:`Add ${fmt(sh)} of term life cover`} for ${u?'yourself':nm} with ${state.policies.some(q=>q.owner===x.m.id&&q.type==='term'&&!q.employer)?'a second term plan':`a term plan of ${u?'your':'their'} own`}.` /* p4-e2e2-owe; p4-e2e3-owe: a second plan when one is held */,
       {pri:others>0?1:8,amt:sh,none:x.have<=0,word:x.have+x.work>=x.need&&x.have<x.need?owWorkWord(x.have):'Too low',gap:short(x.need,x.have),now:fmt(x.have)+insTill(x.m)+(x.work?` + ${fmt(x.work)} from work`:''),aim:x.need<=0&&x.free>0?'₹0 (savings meet it)':fmt(x.need),rcMet:x.need<=0&&x.free>0,rcNone:!(x.have>0)/* p4-rule-cover */,because:(earn.length===1?`${u?'You are':nm+' is'} the only earner${others>0?`, and ${others} ${others===1?'person depends':'people depend'} on that income`:''}. If that salary stops, nothing else replaces it.`:x.have<=0?`${u?'You have':nm+' has'} no life cover of ${u?'your':'their'} own. If that salary stops, the family gets nothing in its place.`:`This is the biggest gap in your family's life cover.`),
        note:[how,x.work?`Not counted: ${fmt(x.work)} of cover from work, because it stops when the job stops.`:'',yl<=10?`${u?'You plan':nm+' plans'} to retire in ${yl} year${s1(yl)}. Close to retirement, a family with savings and no loans often needs less.`:''].filter(Boolean).join(' ')})}
   if(!earn.length) add('life','Life cover','A term plan is life insurance. It pays your family if an earner passes away. It replaces the salary and clears the loans.',owNoEarner()?'Not needed':'Not known yet',owNoEarner()?'Not needed: no one in your family earns now, so there is no pay to replace':'Add the take-home pay of each earner in Income & spending › Money in to see this',null); /* p4-e2e-flow: pay is typed in Money in now; p4-e2e-owe: a retired family needs none */
@@ -11163,7 +11170,7 @@ function polReview(){
       ${inp('start','Starts on','date')}${inp('end',life?'Cover ends on':'Ends on','date')}
       ${inp('nominee','Nominee')}
     </div>
-    <div class="pol-who"><span>${d.type==='health'?'Who is covered':'Whose life is insured'} ${tag(d.type==='health'?'covered':'owner')}</span><div>${state.members.map(m=>{const on=d.type==='health'?d.covered.includes(m.id):d.owner===m.id; return `<label class="pol-pk${on?' on':''}"><input type="${d.type==='health'?'checkbox':'radio'}" name="polwho" data-pwho="${m.id}"${on?' checked':''}>${polAv(m,0)}${esc(m.name)}</label>`}).join('')}</div>
+    <div class="pol-who"><span>${d.type==='health'?'Who is covered':'Whose life is insured'} ${tag(d.type==='health'?'covered':'owner')}</span><div>${state.members.map(m=>{const on=d.type==='health'?d.covered.includes(m.id):d.owner===m.id; return `<label class="pol-pk${on?' on':''}"><input type="${d.type==='health'?'checkbox':'radio'}" name="polwho" data-pwho="${m.id}"${on?' checked':''}>${polAv(m,0)}${esc(agFirst(m.name))/* p4-e2e3-owe */}</label>`}).join('')}</div>
       ${(d.people||[]).filter(x=>!x.mid).length?`<p class="hint">Also named in the paper, not in your family list: ${(d.people||[]).filter(x=>!x.mid).map(x=>esc(x.n)+(x.rel?` (${esc(x.rel)})`:'')).join(', ')}. Add them in Family, People to see their cover.</p>`:''}</div>
     ${d.features.length?`<div class="pol-who"><span>What else the paper says</span><ul class="pol-feat">${d.features.map(x=>`<li>${ic('check')}<span><b>${esc(x.t)}</b> ${esc(x.d||'')}</span></li>`).join('')}</ul></div>`:''}
     <label class="pol-keep"><input type="checkbox" data-pf="keep"${d.keep?' checked':''}> Keep this PDF with the policy, locked on this Mac, so you can open it and Ask Roots can read it</label>
@@ -11658,20 +11665,22 @@ function insChart(T){
   const yst=(()=>{const r=top/3, e=Math.pow(10,Math.floor(Math.log10(r))), f=r/e; return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e})(), mx=Math.ceil(top/yst)*yst; /* p3-ui-owe: round steps on the money axis */
   const X=y=>(y-Y0)/Math.max(1,Y1-Y0)*1000, Yv=v=>1000-v/mx*1000, f=n=>n.toFixed(1);
   const area=`M${f(X(Y0))} 1000 `+N.map(n=>`L${f(X(n.y))} ${f(Yv(n.v))}`).join(' ')+` L${f(X(Y1))} 1000 Z`, line=N.map((n,i)=>`${i?'L':'M'}${f(X(n.y))} ${f(Yv(n.v))}`).join(' ');
-  let cov=`M${f(X(Y0))} ${f(Yv(C[0].v))}`; for(let i=1;i<C.length;i++) cov+=` H${f(X(C[i].y))} V${f(Yv(C[i].v))}`;
+  const unk=owe3Unk(T,C,X,Yv,f), cN=unk?C.findIndex(c=>c.y===T.stopY)+1:C.length; /* p4-e2e3-owe: end year not known: solid till the stop-work year, dotted after */
+  let cov=`M${f(X(Y0))} ${f(Yv(C[0].v))}`; for(let i=1;i<cN;i++) cov+=` H${f(X(C[i-1].y))} V${f(Yv(C[i].v))}`; cov+=` H${f(X(unk?T.stopY:Y1))}`; /* p4-e2e3-owe: cover drops at its last year, as the timeline's bar */
   const gaps=[]; let run=[]; N.forEach((n,i)=>{if(n.v>C[i].v+1) run.push(i); else if(run.length){gaps.push(run); run=[]}}); if(run.length) gaps.push(run);
   const gp=gaps.map(r=>{const i0=Math.max(0,r[0]-(r[0]?1:0)), i1=Math.min(N.length-1,r.at(-1)+1), ix=[]; for(let i=i0;i<=i1;i++) ix.push(i);
     return `<path class="gap" d="M${ix.map(i=>`${f(X(N[i].y))} ${f(Yv(Math.max(N[i].v,C[i].v)))}`).join(' L')} L${ix.slice().reverse().map(i=>`${f(X(C[i].y))} ${f(Yv(C[i].v))}`).join(' L')} Z"/>`}).join('');
   const sug=T.gapMax&&T.gapEnd>Y0?`<path class="sug" d="M${f(X(Y0))} ${f(Yv(C[0].v+T.gapMax))} H${f(X(Math.min(T.gapEnd,Y1)))} V${f(Yv(C[0].v))}"/>`:'';
   const stop=T.stopY>Y0&&T.stopY<=Y1?`<path class="stop" d="M${f(X(T.stopY))} 0 V1000"/>`:'';
-  const xs=[]; {let last=-1e9; for(const y of [...new Set([Y0,T.loanY,T.kidY,T.stopY].filter(y=>y&&y>=Y0&&y<=Y1))].sort((a,b)=>a-b)){if(X(y)-last>=90){xs.push(y); last=X(y)}}} /* p3-ui-owe: the same years as the timeline's markers above */
+  const xs=owe3Xs([...new Set([Y0,T.loanY,T.kidY,T.stopY].filter(y=>y&&y>=Y0&&y<=Y1))].sort((a,b)=>a-b),X,Y0,T.stopY>Y0&&T.stopY<=Y1?T.stopY:0); /* p4-e2e3-owe: wider gaps, the stop year labelled at the top gives way */ /* p3-ui-owe: the same years as the timeline's markers above */
   const yl=Array.from({length:Math.round(mx/yst)+1},(_,i)=>i*yst).map(v=>`<span class="yl" style="top:${(Yv(v)/10).toFixed(1)}%">${v?fmt(v):'₹0'}</span>`).join('');
   const lab=(x,y,t,c)=>`<span class="an ${c||''}" style="left:${Math.min(80,x/10).toFixed(1)}%;top:${Math.max(0,Math.min(88,y/10)).toFixed(1)}%">${t}</span>`;
   const g0=owClose(N[0].v,C[0].v)?0:N[0].v-C[0].v; /* p4-e2e-owe: a shortfall inside the aim's rounding is not labelled */
-  return `<div class="ins-ch" role="img" aria-label="What your family would need each year, against your life cover"><div class="ins-plot"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="need" d="${area}"/><path class="needl" d="${line}"/>${gp}${sug}<path class="cov" d="${cov}"/>${stop}</svg>
+  const nY=owe3NeedY(Yv(N[0].v),Yv(C[0].v)), sIn=Yv(C[0].v)-Yv(N[0].v)<170||!!(T.gapMax&&X(Math.min(T.gapEnd,Y1))<400), cX=Yv(C[0].v)<Yv(N[0].v)&&nY<Yv(C[0].v)?.75:.55; /* p4-e2e3-owe: short by inside the need label when the suggested box is narrow; the cover label moves right when the need label sits above the line */
+  return `<div class="ins-ch" role="img" aria-label="What your family would need each year, against your life cover"><div class="ins-plot"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="need" d="${area}"/><path class="needl" d="${line}"/>${gp}${sug}<path class="cov" d="${cov}"/>${unk}${stop}</svg>
     ${yl}${xs.map(y=>`<span class="xl${X(y)>=960?' xl-end':''}" style="left:${(X(y)/10).toFixed(1)}%">${y}</span>`).join('')}
-    ${lab(X(Y0)+12,Math.max(0,Yv(N[0].v)-110),`Need today ${fmt(N[0].v)}${g0>LAKH&&Yv(C[0].v)-Yv(N[0].v)<170?` · short by ${fmt(g0)}`:''}`,Yv(N[0].v)<110?'an-top':'')}${g0>LAKH&&Yv(C[0].v)-Yv(N[0].v)>=170?lab(X(Y0)+12,(Yv(N[0].v)+Yv(C[0].v))/2-30,`short by ${fmt(g0)}`,'warn'):''}${C[0].v?lab(X(Y1)*.55,Yv(C[0].v)>=110?Yv(C[0].v)-110:Yv(C[0].v)+40,`Your cover ${fmt(C[0].v)}`,'cov'):''}${stop?`<span class="an dim an-end" style="left:${Math.max(22,X(T.stopY)/10-1).toFixed(1)}%;top:4%">stop work ${T.stopY}</span>`:''}</div></div>
-    <p class="ins-leg"><span><i class="need"></i>What the family would need</span><span><i class="cov"></i>${insYou(T.m)?'Your':esc(agFirst(T.m.name))+'’s'} life cover</span>${T.gapMax?`<span><i class="sug"></i>Suggested ${T.pols.length?'second ':''}plan</span>`:''}</p>`;
+    ${lab(X(Y0)+12,nY/* p4-e2e3-owe */,`Need today ${fmt(N[0].v)}${g0>LAKH&&sIn?` · short by ${fmt(g0)}`:''}`,nY<0?'an-top':'')}${g0>LAKH&&!sIn?lab(X(Y0)+12,(Yv(N[0].v)+Yv(C[0].v))/2-30,`short by ${fmt(g0)}`,'warn'):''}${C[0].v?lab(X(Y1)*cX,Yv(C[0].v)>=110?Yv(C[0].v)-110:Yv(C[0].v)+40,`Your cover ${fmt(C[0].v)}`,'cov'):''}${stop?`<span class="an dim an-end" style="left:${Math.max(22,X(T.stopY)/10-1).toFixed(1)}%;top:4%">stop work ${T.stopY}</span>`:''}</div></div>
+    <p class="ins-leg"><span><i class="need"></i>What the family would need</span><span><i class="cov"></i>${insYou(T.m)?'Your':esc(agFirst(T.m.name))+'’s'} life cover</span>${T.gapMax?`<span><i class="sug"></i>Suggested ${T.pols.length?'second ':''}plan</span>`:''}${unk?'<span><i class="cov unk"></i>End year not known</span>':''}</p>`;
 }
 function insLifeCard(x){
   const T=insLife(x), V=insLifeVerdict(T), you=ckYou(x.m.name), nm=esc(agFirst(x.m.name)), p0=T.pols[0]; /* p4-e2e-owe: first names, as the person pills */
@@ -20048,7 +20057,7 @@ try{ASK_GO.yearbyyear=['flow','years']; ASK_GO_NAME.yearbyyear='Income & spendin
 {const p0=polPage; polPage=function(PS){const h=p0.apply(this,arguments); try{
   if(!/class="[^"]*pol-hero life|No life cover added yet/.test(h)&&!(POL.tab==='life')) return h;
   const H=state.holdings.filter(x=>x.cls==='ins'&&x.value>0); if(!H.length) return h;
-  const cards=H.map(x=>{const open=lfPolOpen===x.id; return `<article class="card lf-insh"><div class="lf-hd"><div><h3>${esc(x.name||'Insurance savings plan')}</h3><p class="sub">Insurance savings plan in Investments · ${esc(ownerName(x.owner))} · worth ${fmt(x.value||0)} if closed today${x.monthly?` · ${fmt(x.monthly*12)} a year`:''}</p></div><button class="btn sm" data-act="lfPol" data-id="${esc(x.id)}" aria-expanded="${open}">${ic('scale')}${open?'Close the check':'Keep, pause or close?'}</button></div>${open?lfPolPanel(x):''}</article>`}).join('');
+  const cards=H.map(x=>{const open=lfPolOpen===x.id; return `<article class="card lf-insh"><div class="lf-hd"><div><h3>${esc(x.name||'Insurance savings plan')}</h3><p class="sub">Insurance savings plan in Investments · ${esc(agFirst(ownerName(x.owner)))/* p4-e2e3-owe */} · worth ${fmt(x.value||0)} if closed today${x.monthly?` · ${fmt(x.monthly*12)} a year`:''}</p></div><button class="btn sm" data-act="lfPol" data-id="${esc(x.id)}" aria-expanded="${open}">${ic('scale')}${open?'Close the check':'Keep, pause or close?'}</button></div>${open?lfPolPanel(x):''}</article>`}).join('');
   const i=h.indexOf('<p class="hint">If a policy also builds savings'); return i>0?h.slice(0,i)+cards+h.slice(i):h+cards}catch(e){console.error(e); return h}}}
 /* B1: the policy form gains the statement fields for a "Life cover with savings" policy; the panel writes the same fields */
 try{Object.assign(FM_RANGE,{'policies:lfFrom':[1950,YEAR,1],'policies:lfTerm':[1,80,1]})}catch(e){}
@@ -22355,7 +22364,7 @@ function plView(){
     <li>Paying early and investing are judged “close to a tie” when they end within ${fmt(k1(p.tieBand))} of each other (₹10,000 or 2% of the larger figure)${p.costly?'; a costly loan is never called a tie when paying it early comes out ahead':''}.</li></ul></details>`;
   const calc=`<div class="card pl-calc"><h2>Pay off ${p.home?'the home loan':'this loan'} early, or invest?</h2>${inputs}${answer}${costly}<div class="pl-two">${pre}${inv}</div>
     <p class="pl-be">${beL}</p>
-    <p class="pl-tax">${ic('file')}<span><b>Tax: to check with a CA.</b> ${tax} As of FY 2026-27.</span></p>
+    <p class="pl-tax">${ic('file')}<span><b>Tax: as of FY 2026-27 · to check with a CA.</b> ${tax}${''/* p4-e2e3-owe */}</span></p>
     <p class="hint pl-fine">Both choices keep the money in the family. Roots does not choose: some families value being free of debt sooner; others prefer the likely extra. Roots is not a SEBI-registered investment adviser; talk to one before a big decision.</p>
     ${how}<div class="own-foot">${ownNote('money-killers')}${ownNote('equity')}</div></div>`;
   return `<div class="pl">${box}${calc}</div>`;
@@ -23878,7 +23887,7 @@ function spHealthAside(){
   const md=P.med||{}, med=hc.find(x=>x.key==='med'), mid=([a,b])=>Math.round((a+b)/2/500)*500, hp=state.policies.filter(p=>p.type==='health'&&!p.employer);
   const bare=(md.parents||[]).filter(m=>!hp.some(p=>{try{return insMedWho(p).includes(m.id)}catch(e){return false}}));
   if(bare.length){const old=Math.max(...bare.map(m=>age(m)).filter(isFinite),60), c=insSeniorCost(old), r=bare.length>1?c.map(x=>Math.round(x*1.7/1000)*1000):c;
-    z.parts.push({k:'par',t:`a policy of ${listAnd(bare.map(m=>esc(m.name)))}’s own`,yr:mid(r)})}
+    z.parts.push({k:'par',t:`a policy of ${listAnd(bare.map(m=>esc(agFirst(m.name))))/* p4-e2e3-owe */}’s own`,yr:mid(r)})}
   if(med&&med.ok===false){const o=md.old||40;
     if(P.healthFam>0) z.parts.push({k:'top',t:'a top-up for the family',yr:mid(o<45?[3000,6000]:o<60?[6000,12000]:[12000,25000])});
     else z.parts.push({k:'fam',t:'a family policy of your own',yr:mid(o<45?[15000,25000]:o<60?[25000,40000]:insSeniorCost(o))})}
@@ -27375,6 +27384,64 @@ const E3I_LV2=' With work stopped, Roots keeps to level 2 of the books’ 5 mode
   if(L&&L.give>0&&x.p.need>x.p.have){const rest=B&&B.month?B.month.total-L.give:0;
     r=r.replace(/Build it up to (\d+ months?) \(([^)]+)\) before you take more risk\./,(m,a,b)=>`Build it up to ${a} (${b}): ${fmt(L.give)} a month of new savings goes there first${rest>=1e3?`, and the other ${fmt(rest)} to the goals`:''}, as the step above says.`)}}catch(e){console.error(e)} return r}}
 /* p4-e2e3-invest js end */
+/* p4-e2e3-owe js start */
+/* End-to-end round 4, Loans, Pay early or invest, credit scores and Insurance (from the final screenshot tour):
+   owe3Txt(html): every long family name in the text of a piece of HTML as its first name (agNames on text only, so data-n, aria and
+     input values keep the full name); used on Insurance's Life folds, the cover heroes, the policy cards' people chips, the cover banner
+     and the credit scores, so one page never mixes "Venkata" in the pills with "Venkata Lakshmi Narasimhan" in the cards.
+   owe3NeedY(n,c): the y of Life chart's "Need today" label, put under the need line when the cover line would run through it.
+   The rest wraps owners: the Life card's next step names the year work stops (not "till 60", an age next to years), the timeline's
+   last year label stays inside the card, "Premium and your pay" says "no life cover of their own" (not "0.0% · ₹0"), the Insurance
+   banner says "your life cover" (not "life cover for You"), the books' Life cover card uses first names, and Pay early or invest
+   says the answer is a what-if while more goes out each month than comes in. */
+function owe3Txt(h){if(typeof h!=='string'||!h) return h; try{return h.replace(/>([^<]+)</g,(m,t)=>'>'+agNames(t)+'<')}catch(e){console.error(e); return h}}
+function owe3NeedY(n,c){return c<n&&c>n-125?c-110:n-110} /* round 2: above the cover line when it runs just over the need (no box over the need line); below 0 means above the plot */
+function owe3Xs(ys,X,Y0,stopY){const out=[]; for(const y of ys){const end=X(y)>=960, gap=end?170:120, p=out.at(-1);
+    if(p==null||X(y)-X(p)>=gap){out.push(y); continue}
+    if(p===stopY&&p!==Y0){out[out.length-1]=y}} /* the stop-work year has its own label at the top, so the later year keeps the axis label */
+  return out}
+function owe3Unk(T,C,X,Yv,f){const U=(T.ends||[]).filter(e=>!e.y).reduce((s,e)=>s+(e.p.cover||0),0), Y1=C.at(-1).y, si=C.findIndex(c=>c.y===T.stopY);
+  if(!(U>0)||si<0||T.stopY>=Y1) return ''; let d=`M${f(X(T.stopY))} ${f(Yv(C[si].v))}`; for(let i=si+1;i<C.length;i++) d+=` H${f(X(C[i-1].y))} V${f(Yv(C[i].v+U))}`;
+  return `<path class="cov unk" d="${d} H${f(X(Y1))}"/>`}
+{const o=insLifeCard; insLifeCard=function(x){let h=o.apply(this,arguments);
+  try{if(x&&x.m&&/costs less than another plan till \d+\./.test(h)){const you=ckYou(x.m.name), nm=esc(agFirst(x.m.name)), stopY=YEAR+Math.max(0,(x.m.retire||60)-age(x.m));
+    h=h.replace(/costs less than another plan till \d+\./,`costs less than another plan till ${you?'you stop':nm+' stops'} working in ${stopY}.`)}}catch(e){console.error(e)} return h}}
+{const o=insTimeline; insTimeline=function(T,noX){const h=o.apply(this,arguments);
+  try{return h.replace(/<div class="ins-tlx">([\s\S]*?)<\/div>/,(m,s)=>'<div class="ins-tlx">'+s.replace(/<span style="left:(\d+(?:\.\d+)?)%">/g,(q,v)=>+v>=94?`<span class="owe3-r" style="left:${v}%">`:q)+'</div>')}catch(e){console.error(e); return h}}}
+{const o=insPayCard; insPayCard=function(){const h=o.apply(this,arguments);
+  try{return owe3Txt(h.replace(/<li><b>([^<]*)<\/b> 0(?:\.0)?% · ₹0 of ([^<]*?) a year<\/li>/g,(m,n,inc)=>`<li><b>${n}</b> no life cover of ${/^you$/i.test(n.trim())?'your':'their'} own yet · take-home ${inc} a year</li>`))}catch(e){console.error(e); return h}}}
+{const o=insLifeFolds; insLifeFolds=function(){const h=o.apply(this,arguments); return owe3Txt(typeof h==='string'?h.replace(/: aim ₹0<\/b>/g,': savings meet the aim</b>'):h)}}
+{const o=polHero; polHero=function(){return owe3Txt(o.apply(this,arguments))}}
+{const o=polCard; polCard=function(){const h=o.apply(this,arguments);
+  try{return typeof h==='string'?h.replace(/<span class="pol-ppl">[\s\S]*?<\/span><\/span><\/div>/,s=>owe3Txt(s)):h}catch(e){console.error(e); return h}}}
+{const o=coverCard; coverCard=function(){const h=o.apply(this,arguments); return typeof h==='string'?owe3Txt(h.replace(/life cover for You /g,'your life cover ')):h}}
+{const o=crFold; crFold=function(){return owe3Txt(o.apply(this,arguments))}}
+{const o=bkRules; bkRules=function(){const L=o.apply(this,arguments); if(!L||L.owe3) return L; L.owe3=true;
+  for(const R of L){if(!R||typeof R.fn!=='function'||!(R.screens||[]).some(k=>k==='loans'||k==='insurance')) continue; const f0=R.fn;
+    R.fn=C=>{const r=f0(C); try{if(r){if(R.id==='homeloanterm'&&C&&C.P){const E=C.P.life.filter(x=>x.earning); if(E.length&&E.every(x=>!(x.need>0))&&E.some(x=>x.free>0)){
+        const HL=state.loans.filter(l=>l.type==='home'&&l.balance>0).reduce((s,l)=>s+l.balance,0), have=E.reduce((s,x)=>s+x.have,0);
+        r.fig=`${fmt(HL)} home loan · term cover ${fmt(have)}; investments not set aside meet the aim, which counts the loan`;
+        r.step='The investments not set aside for goals or retirement already cover the loan. Keep the term cover till the loan is repaid, in case that money goes to a goal or a new loan.'}}
+      for(const k of ['fig','step','t']) if(typeof r[k]==='string') r[k]=agNames(r[k])}}catch(e){console.error(e)} return r}}
+  return L}}
+{const o=insHealthMore; insHealthMore=function(){return owe3Txt(o.apply(this,arguments))}}
+/* round 2: Papers' policy lines in first names; the Life card says how an unknown end year is drawn, and has no "add a term plan" buttons when savings meet the aim */
+{const o=insPolLine; insPolLine=function(){const h=o.apply(this,arguments); try{return typeof h==='string'?agNames(h):h}catch(e){console.error(e); return h}}}
+{const o=insLifeCard; insLifeCard=function(x){let h=o.apply(this,arguments);
+  try{if(typeof h!=='string'||!x||!x.m) return h; const T=insLife(x), you=ckYou(x.m.name), nm=esc(agFirst(x.m.name));
+    if(T.pols.length&&!T.lastEnd&&T.stopY<T.endY&&T.ends.some(e=>!e.y)) h=h.replace(/stays the same; add the year it ends to see when it stops\./,`stays the same; Roots counts it till ${you?'you stop':nm+' stops'} working in ${T.stopY}, dotted after that as the end year is not known. Add the year it ends to see when it stops.`);
+    if(!(x.need>0)&&x.free>0&&!T.gapMax) h=h.replace(/<p class="ins-btns">[\s\S]*?<\/p>/,'')}catch(e){console.error(e)} return h}}
+/* keep, pause or close: when investments not set aside already meet the owner's life-cover aim (lifeNeed's p4-rule-cover), stopping
+   the policy leaves no gap, so there is no "term plan first" (the policy panel and Insurance › Life agree) */
+{const o=polCheck; polCheck=function(x){const C=o.apply(this,arguments);
+  try{if(C&&C.ready&&C.earning&&C.cover>0&&C.owner){const lr=protection().life.find(z=>z.m.id===C.owner.id); if(lr&&!(lr.need>0)&&lr.free>0){C.lifeNeedNew=0; C.lifeGap=0; C.owe3Sav=true}}}catch(e){console.error(e)} return C}}
+{const o=lfPolPanel; lfPolPanel=function(x){const h=o.apply(this,arguments);
+  try{const C=polCheck(x); if(C&&C.owe3Sav&&typeof h==='string') return h.replace(/[^.>]* other cover already meets the aim without it, so stopping it leaves the family covered\./,' Investments not set aside for goals or retirement already meet the aim (Insurance › Life), so stopping it leaves no gap in life cover.')}catch(e){console.error(e)} return h}}
+{const o=plView; plView=function(){const h=o.apply(this,arguments);
+  try{const F=agFree(); if(F&&F.inc&&F.spent&&F.idle<0&&typeof h==='string'&&h.includes('<p class="pl-ans">')){
+    const w=F.retired?`${fmt(-F.idle)} a month comes from your savings now`:`${fmt(-F.idle)} a month more goes out than comes in now`;
+    return h.replace(/(<p class="pl-ans">[\s\S]*?<\/p>)/,`$1<p class="hint pl-wif">${ic('bulb')}<span>${w}, so no extra amount is free yet: read this as a what-if for when money frees up.</span></p>`)}}catch(e){console.error(e)} return h}}
+/* p4-e2e3-owe js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
