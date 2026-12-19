@@ -73,6 +73,7 @@ Block markers inside `www/index.html` (search for them):
 | `p4-docs` | The last check in `desktop/plan-smoke.js` (no block in `index.html`). A new `p4-<name>` adds a row here and in `docs/LLD.md` §19.4 in the same commit, or plan-smoke fails |
 | `p4-e2e-owe` | End-to-end fixes on Loans and Insurance: one life-cover gap everywhere, a shortfall inside the aim's rounding is not a gap, a retired family is not asked for term plans or take-home pay, long names wrap or shorten (`owClose`, `owNoEarner`, `owMedWay`) |
 | `p4-e2e-family` | End-to-end fixes: Family's wills list agrees everywhere, the pack's gaps, the copies' retired wording and shortfall, Learn opens the note itself and searches whole words; round 2: the books card and Check-up step 11 count every grown-up, Learn cells name their Check-up step, phrase-first search, one-person and retired phone page |
+| `p4-e2e2-tour` | Round-3 fixes from the standing tour (every page, dark/light, 420 px): Our mix's tax lines dated, India rules says the cess is used as 4% until added, one money-box "filled" count (`e2tBox`), What you hold today multiplies the number held (`e2tNowW`, `e2tLotW`), Our steps honours `owClose`, the person form asks pay a month (`e2tMo`), Home chips list every grown-up, steady notice strip at 420 px |
 
 ## Editing the single file
 

@@ -7094,6 +7094,14 @@ body:has(.fresh-ov,.rv-ov,.sheetbg,.mm-pick,#setp,.pal-bg:not([hidden])) header 
 .ob-su #suMsg{scroll-margin-bottom:110px}
 .p4f-prog .p4f-pg{display:flex;gap:3px;min-width:0}.p4f-prog .p4f-pg i{min-width:0}
 /* p4-e2e-forms css end */
+/* p4-e2e2-tour css */
+/* Home notices, narrow: the strip keeps one height (the tallest notice's), so the page below does not jump on Next;
+   a shorter notice sits in the middle of that room, not above a blank band */
+@media (max-width:599px){#main .ntc>.ntc-st>.ntc-i:not(.on){display:block!important}
+  #main .ntc>.ntc-st>.ntc-i{align-self:center}}
+/* a "See Fund health ›" link inside a sentence keeps its arrow on its own line */
+#main a.lnk[data-sub=funds]{white-space:nowrap}
+/* p4-e2e2-tour css end */
 </style>
 </head>
 <body>
@@ -18265,7 +18273,7 @@ function inLotsPage(){
   const sameP=h.invested>0&&inNear(h.invested,D.cost,1);
   const head=`<div class="card in-card in-lots"><div class="in-h"><div><h2>${esc(h.name||CLASSES[h.cls].label)}</h2><span class="in-mut">${esc(ownerName(h.owner))} · worth ${fmt(h.value)} ${esc(frxText(h,f))}</span></div><span class="in-sp"></span>
       <button class="btn" data-act="impPick">${ic('upload')}Bring in a broker file</button><button class="btn primary" data-act="inLotNew">${ic('plus')}Add a lot</button></div>
-    ${D.tx.length?`<div class="in-kpis"><div class="in-kpi"><span class="l">Cost of what you hold</span><b>${rs(D.cost)}</b><span>${D.tx.filter(t=>t.kind!=='sell').length} buying lot${D.tx.filter(t=>t.kind!=='sell').length===1?'':'s'} · ${sameP?`${ic('okc')}same as “put in”`:h.invested>0?`“put in” says ${rs(h.invested)} <button class="lnk" data-act="inLotPut">Use ${rs(D.cost)}</button>`:`<button class="lnk" data-act="inLotPut">Use as “put in”</button>`}</span></div>
+    ${D.tx.length?`<div class="in-kpis"><div class="in-kpi"><span class="l">Cost of what you hold</span><b>${rs(D.cost)}</b><span>${e2tLotsTxt(D)/* p4-e2e2-tour */} · ${sameP?`${ic('okc')}same as “put in”`:h.invested>0?`“put in” says ${rs(h.invested)} <button class="lnk" data-act="inLotPut">Use ${rs(D.cost)}</button>`:`<button class="lnk" data-act="inLotPut">Use as “put in”</button>`}</span></div>
       <div class="in-kpi"><span class="l">Gain</span><b>${gain==null?'—':`<span class="${gain>=0?'own-up':'own-dn'}">${gain>=0?'▲':'▼'} ${rs(Math.abs(gain))}</span>`}</b><span>${gain==null?'type the price today of each share below':`long-term ${rs(D.lt)} · short-term ${rs(D.st)}`}</span></div>
       <div class="in-kpi"><span class="l">Each year</span><b>${r&&r.rate!=null?(r.approx?'≈ ':'')+(r.rate*100).toFixed(1)+'%':'—'}</b><span>counting when each rupee went in${was&&was.rate!=null&&was.approx?` · was ≈ ${(was.rate*100).toFixed(1)}%`:''}</span></div></div>`:''}</div>`;
   const lot=(g,l)=>{const t=l.t, src=t.src==='tradebook'?'from tradebook':t.src==='contract'?'from contract note':t.src==='bonus'?'bonus shares, typed':`typed${t.at?' '+inShort(dayMs(t.at)):''}${t.note?' · '+esc(t.note):''}`;
@@ -18460,7 +18468,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(a==='inLotSkipQ'){h.lotSkip=[...new Set([...(h.lotSkip||[]),t.dataset.k])]; save(); render(); return}
   if(a==='inLotDel'){const x=(state.txns||[]).find(y=>y.h===h.id&&y.d===t.dataset.d&&(y.k||impNorm(y.sh||h.name))===t.dataset.k&&String(y.units)===t.dataset.u&&y.src!=='tradebook'); if(!x) return; state.txns=state.txns.filter(y=>y!==x); save(); render(); toast('Lot removed.',()=>{state.txns.push(x); save(); render()},6000); return}
   if(a==='inLotPut'){const D=inLotData(h), was=h.invested; h.invested=Math.round(D.cost); save(); render(); toast(`“Put in” is now ${rs(D.cost)}.`,()=>{h.invested=was; save(); render()},6000); return}
-  if(a==='inLotWorth'){const D=inLotData(h); if(!D.known) return; const was={value:h.value,asOf:h.asOf,src:h.src}; h.value=Math.round(D.worth); h.asOf=Date.now(); h.src={how:'typed',at:isoOf(Date.now())}; save(); render(); toast(`Worth is now ${rs(D.worth)}.`,()=>{Object.assign(h,was); save(); render()},6000); return}
+  if(a==='inLotWorth'){const D=inLotData(h), W=e2tLotW(D); /* p4-e2e2-tour: the number held × today's price, as the table shows */ if(W==null) return; const was={value:h.value,asOf:h.asOf,src:h.src}; h.value=Math.round(W); h.asOf=Date.now(); h.src={how:'typed',at:isoOf(Date.now())}; save(); render(); toast(`Worth is now ${rs(W)}.`,()=>{Object.assign(h,was); save(); render()},6000); return}
 },true);
 /* p3-imports js end */
 /* p3-ui-flow js start: Income & spending (Summary, Money in, Money out, From what you own) */
@@ -26109,6 +26117,56 @@ function p4fBar(ob){const cur=ob.step, ix=OB_K.indexOf(cur), G=[]; for(const x o
 {const o=suAct; suAct=async function(a){const before=setupV&&setupV.err; const r=await o.apply(this,arguments);
   try{if(setupV&&setupV.err&&(setupV.err!==before||a==='suNext')) requestAnimationFrame(()=>{const m=document.getElementById('suMsg'); if(m&&m.textContent.trim()) m.scrollIntoView({block:'nearest'})})}catch(e){} return r}}
 /* p4-e2e-forms js end */
+/* p4-e2e2-tour js start */
+/* Round 3, the standing tour (every page, dark and light, 420 px): fixes found across pages.
+   1 Our mix: the move step's tax line carries the dated tag, as every tax line does. */
+{const o=mxMoveTxt; mxMoveTxt=function(x,S){const t=o.apply(this,arguments);
+  return typeof t==='string'&&/Tax, as a fact/.test(t)&&!/to check with a CA/.test(t)?`${t} ${taxAsOf()}`:t}}
+/* 2 India rules: the cess has no settled value, yet tax figures add TX_CESS_GUESS (4%) of the tax (txCessPc, taxParams). The row
+   and the page's notes say so, instead of "not used". */
+function e2tCessGuess(){let c=null; try{c=rule('tax.cess')}catch(e){} return !(typeof c==='number'&&isFinite(c))}
+{const o=rlRowHtml; rlRowHtml=function(R){let h=o.apply(this,arguments);
+  try{if(R&&R.key==='tax.cess'&&e2tCessGuess()){const w=`used as ${TX_CESS_GUESS}% of the tax until you add it`;
+    h=h.replace('<span class="rl-ck">not used</span>',`<span class="rl-ck">${w}</span>`).replace(' · not used</span>',` · ${w}</span>`)}}catch(e){console.error(e)} return h}}
+{const o=rlView; rlView=function(){let h=o.apply(this,arguments);
+  try{if(typeof h==='string'&&e2tCessGuess()) h=h.replace('Roots does its sums with rules marked <b>In force</b> only.',`Roots does its sums with rules marked <b>In force</b> only, and adds a ${TX_CESS_GUESS}% cess to tax figures until you add the cess here.`)
+    .replace('Roots does not use it until one is filled in and marked In force.',`Roots does not use it until one is filled in and marked In force. The one exception is the cess: tax figures add ${TX_CESS_GUESS}% of the tax for it until you fill it in.`)}catch(e){console.error(e)} return h}}
+/* 3 the money box: "4 of 11 filled" is the one count (Money box tab, Home, the report); the weighted % that counts part-filled
+   steps is shown beside it as "48% of the way", never as a second "filled" figure */
+function e2tBox(h){
+  if(typeof h!=='string'||!/% filled/.test(h)) return h; let S; try{S=mbSum()}catch(e){return h}
+  const n=`${S.filled} of ${S.C.length} filled`;
+  return h.replace(/([Yy]our) money box is (\d+)% filled/g,(m,y,p)=>`${y} money box: ${n}, ${p}% of the way`).replace(/money box (\d+)% filled/g,(m,p)=>`money box ${n}, ${p}% of the way`)
+    .replace('The figure is weighted by what protects the family most','The % counts part-filled steps too, weighted by what protects the family most')
+    .replace('<p class="sub">Weighted by what protects the family most','<p class="sub">The % counts part-filled steps too, weighted by what protects the family most')}
+{const o=cuTodo; cuTodo=function(){return e2tBox(o.apply(this,arguments))}}
+{const o=osPage; osPage=function(){return e2tBox(o.apply(this,arguments))}}
+{const o=obHomeCard; obHomeCard=function(){return e2tBox(o.apply(this,arguments))}}
+{const o=vStart; vStart=function(){const r=o.apply(this,arguments); try{if(typeof r==='string') return e2tBox(r); if(r&&typeof r.body==='string') r.body=e2tBox(r.body)}catch(e){console.error(e)} return r}}
+/* 4 Buying lots: "What you hold today" multiplies the number held by today's price (the lots' own worth stays for the gain);
+   the head counts the lots sold, which sit under Shares sold, not in the table */
+function e2tNowW(g){return g&&g.px?(g.qtyNow!=null?g.qtyNow:g.held)*g.px:null}
+function e2tLotW(D){return D&&D.held&&D.held.length&&D.held.every(g=>e2tNowW(g)!=null)?D.held.reduce((s,g)=>s+e2tNowW(g),0):null}
+function e2tLotsTxt(D){const n=D.tx.filter(t=>t.kind!=='sell').length, held=D.held.reduce((s,g)=>s+g.lots.filter(l=>l.left>1e-9).length,0), sold=Math.max(0,n-held);
+  return `${n} buying lot${n===1?'':'s'}${sold?` · ${sold} sold, under Shares sold`:''}`}
+{const o=inLotNow; inLotNow=function(h,D){if(!D||D.single||!D.held||!D.held.length) return o.apply(this,arguments);
+  const held=D.held.map(g=>({...g,worth:e2tNowW(g)})); return o.call(this,h,{...D,held,known:held.every(g=>g.worth!=null)})}}
+/* 5 Our steps / To do: a life-cover shortfall inside the aim's rounding is not a gap (owClose, as Insurance and Check-up) */
+{const o=osBase; osBase=function(){const out=o.apply(this,arguments);
+  try{const P=protection(); for(const s of out){if(!s||s.ok||typeof s.k!=='string'||!s.k.startsWith('life:')) continue;
+    const x=(P.life||[]).find(y=>y&&y.m&&'life:'+y.m.id===s.k); if(!x||!(x.have>0)||!owClose(x.need,x.have)) continue;
+    Object.assign(s,{ok:true,open:false,half:false,t:String(s.t).replace(/^.*? more life cover for /,'Life cover for '),sees:`${s.sees} Close enough: the aim is rounded, so this counts as in place.`})}}catch(e){console.error(e)}
+  return out}}
+/* 6 the person form asks take-home pay a month, as guided setup and Money in do; it is still kept a year (income) */
+function e2tMo(x){
+  if(!x||typeof x!=='object'||Object.getOwnPropertyDescriptor(x,'incomeMo')) return;
+  Object.defineProperty(x,'incomeMo',{configurable:true,enumerable:false,get(){return x.income>0?Math.round(x.income/12):x.income},set(v){x.income=v>0?Math.round(v*12):v}})}
+{const o=fmField; fmField=function(list,x,f){const r=o.apply(this,arguments);
+  if(list!=='members'||!f||f[0]!=='income'||!Array.isArray(r)) return r; e2tMo(x);
+  return r.map(g=>g&&g[0]==='income'?['incomeMo','Take-home pay a month (₹)','amt','e.g. 80,000 or 80k',1,'The salary that reaches the bank each month, after tax. Leave at 0 for someone who does not earn.']:g)}}
+/* 7 Home's person chips: every grown-up, as on Insurance and Loans (someone with nothing in their own name shows ₹0) */
+{const o=scopeBar; scopeBar=function(){if(!state||tab==='data') return o.apply(this,arguments); const t=tab; tab='data'; try{return o.apply(this,arguments)}finally{tab=t}}}
+/* p4-e2e2-tour js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
