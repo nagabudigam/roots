@@ -7222,6 +7222,22 @@ body[data-sec=home] .hm-top.hm-top-h.e2h-tall>.hm-hero{align-self:start}
 /* p4-rule-cover css */
 .h4-math b{white-space:nowrap}
 /* p4-rule-cover css end */
+/* p4-e2e3-home css */
+/* Home notices: the shown notice sits in the middle of the strip's room (the tallest notice's height), at every width */
+@container hm-main (max-width:860px){#main .ntc>.ntc-st>.ntc-i{align-self:center}}
+/* a small kind in "Where the money is" keeps its % while its part of the bar has room */
+.ck-pbar>div{container-type:inline-size}
+/* round 4b: the older rule (max-width:46px) hid every label; a small kind's % (one digit, under 8%) is tighter and shows whole
+   (never "3…") down to about 19px, then hides */
+.ck-pbar .e3h-sm{display:inline;padding:0 1px;margin:0 auto;font-size:10.5px;letter-spacing:-.2px;text-overflow:clip}
+@container (max-width:18px){.ck-pbar .e3h-sm{display:none}}
+/* a person with nothing in their name: one short card instead of ₹0 tiles */
+.e3h-none .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+/* the net worth card's "what is owned minus what is owed" goes on its own line on a narrow window, not one word alone */
+@media (max-width:599px){.nw .nw-l .nw-def{display:block;margin-left:0}}
+/* the change card's "Left each month" note wraps inside the card */
+.ch-e.e2h-lf>span:first-child{flex:1 1 auto;min-width:0}.ch-e.e2h-lf>span:first-child small{white-space:normal}
+/* p4-e2e3-home css end */
 </style>
 </head>
 <body>
@@ -7991,7 +8007,7 @@ function simulate(o={}){
   /* a loan whose EMI does not cover its interest (or that has no EMI) is held as it is: it must not grow for ever */
   const ls=state.loans.map(l=>{const b=+l.balance||0, r=(+l.rate||0)/1200, e=+l.emi||0; return {x:l,w:wt(l),b,r,e,sec:l.type==='secured',flat:b>0&&e<=b*r}});
   const earn=W.earn.map(m=>({id:m.id,pay:m.income/12,s:(m.hike??L.hike)/100,stop:W.stopOf(m)})), gapYears=!o.keep&&isFinite(R)&&earn.some(e=>e.stop<R);
-  const SHORT=!o.keep&&!o.scope&&isFinite(R)&&earn.length>0; /* p4-e2e-flow: a month that costs more than comes in is paid from savings */
+  const SHORT=!o.keep&&isFinite(R)&&earn.length>0; /* p4-e2e-flow: a month that costs more than comes in is paid from savings; p4-e2e3-home: in a one-person or shared view too */
   const tk=[], nom=[],real=[],fin=[],contrib=[],owe=[],pin=[0],earned=[0],taken=[0],debt=[],pool=[], kinds=o.kinds?Object.fromEntries(Object.keys(BUCKETS).map(k=>[k,[]])):null; let cum=0,short=0,out=null,tookG=0,tookL=0; const ev=[]; /* v12: what makes the line dip: goals paid for, the last salary stopping */
     const take=(x,nopf)=>{let p=0; for(const h of hs) if(!h.re&&!h.pot&&!(nopf&&h.pf)) p+=h.v; const f=p>x?1-x/p:0; for(const h of hs) if(!h.re&&!h.pot&&!(nopf&&h.pf)) h.v*=f; return Math.min(p,x)}; /* p4-e2e-forms: nopf leaves PF and NPS alone */
   const spend=(x,m)=>{if(x<=0) return; let got=take(x); if(got<x-1&&out===null) out=m;
@@ -27230,6 +27246,61 @@ function rcHowTxt(x){
   return t.includes(k)?t.replace(k,k+' Roots then takes off the investments not set aside for goals, retirement (PF, NPS) or emergencies, leaving out the home and jewellery, because the family could use them.'):t;
 }}
 /* p4-rule-cover js end */
+/* p4-e2e3-home js start: end-to-end round 4 for Home, the shell, Ask Roots and Settings (20 Dec 2026).
+   simulate() pays a month that costs more than comes in from savings in a one-person or shared view too (edited in place, marked
+   p4-e2e3-home), so the people's paths add up to the family's; e3hShort() the family's shortfall, shown in every view;
+   the change card's "Left each month" names the shortfall Home shows and Your plan's steps; the health step ties the badge's gap
+   (today's aim) to the super top-up (the aim after 45); a family with only names typed is told so in Backup; long goal names in
+   the dips chips; a small kind in "Where the money is" keeps its %; the "In N years" tile says goals and living costs are paid */
+function e3hFamShort(){if(!state) return null; const sc=scope; try{scope=''; const F=agFree(); return F&&F.spent&&F.idle<0&&!F.retired?F:null}catch(e){return null}finally{scope=sc}}
+{const o=e2hShort; e2hShort=function(){try{if(state&&scope) return !!e3hFamShort()}catch(e){} return o.apply(this,arguments)}}
+{const o=e2hShortTxt; e2hShortTxt=function(t){try{if(scope){const F=e3hFamShort(); if(F) return `For the whole family, spending, EMIs and what is invested come to <b>${fmt(-F.idle)} a month more than comes in</b>. The plan takes that from savings, so ${scope==='joint'?'the shared part':'this person’s part'} grows more slowly.`}}catch(e){console.error(e)} return o.apply(this,arguments)}}
+/* Ask Roots change card: "Left each month" starts from the shortfall Home shows, then Your plan's steps; the label says both */
+{const o=chCard; chCard=function(){let h=o.apply(this,arguments);
+  try{if(typeof h==='string'&&h.includes('e2h-lf')){const F=agFree(), Y=ypLines(), k='<small>after Your plan’s steps</small>';
+    if(F.spent&&F.idle<0&&!F.retired&&Y.need>0) h=h.replace(k,`<small>${fmt(-F.idle)} a month already goes out past what comes in (as on Home), plus ${fmt(Y.need)} a month for Your plan’s steps</small>`);
+    else if(F.spent&&F.idle<0&&!F.retired) h=h.replace(k,`<small>${fmt(-F.idle)} a month already goes out past what comes in, as on Home</small>`);
+    else if(Y.need>0) h=h.replace(k,`<small>after Your plan’s steps (${fmt(Y.need)} a month)</small>`)}}catch(e){console.error(e)} return h}}
+/* health cover: the badge's gap is to today's aim; the super top-up also reaches the larger aim after 45, and the step says so */
+{const o=mbCells; mbCells=function(){const C=o.apply(this,arguments);
+  try{const c=(C||[]).find(x=>x.k==='med'); if(c&&typeof c.act==='string'&&c.act.includes('enough after 45 too.')){const M=drMed();
+    if(M&&M.aimLater>M.aim){const k=`That is ${fmt(M.aimLater)} in all, enough after 45 too.`;
+      c.act=c.act.replace(k,M.have<M.aim?`That is ${fmt(M.aimLater)} in all: ${fmt(M.aim-M.have)} closes today’s gap to the ${fmt(M.aim)} aim, and the other ${fmt(M.aimLater-M.aim)} covers the larger aim of ${fmt(M.aimLater)} after 45.`
+        :`That is ${fmt(M.aimLater)} in all. Today’s aim of ${fmt(M.aim)} is met; this is for the larger aim after 45.`)}}}catch(e){console.error(e)} return C}}
+/* Backup: a family that has typed only names (nothing with an amount) is told that, not "everything you entered" */
+{const o=safeCards; safeCards=function(){const r=o.apply(this,arguments);
+  try{const h=r&&r.top; if(typeof h==='string'&&state&&!state.sample&&!e2hAny()&&h.includes('Everything you entered is saved only'))
+    r.top=h.replace(/Everything you entered is saved only on ([^.]*?)\. If /,(m,d)=>`So far only your family’s names are here, saved only on ${d}. Once you add amounts, a backup matters more. If `)}catch(e){console.error(e)} return r}}
+/* the dips chips: a goal's name is shown whole up to 90 letters (the chip wraps), longer ones are shortened */
+{const o=e2hClip; e2hClip=function(n){n=String(n||''); if(n.length<=90) return esc(n);
+  return `<span title="${esc(n)}">${esc(n.slice(0,86).replace(/\s+\S*$/,'').replace(/\s+(?:for|at|a|an|the|of|in|to|and|with|on)$/i,''))}…</span>`}}
+/* Where the money is: a kind under 8% keeps its % when its part of the bar has room for it (css hides it when too narrow) */
+{const o=stackBar; stackBar=function(){let h=o.apply(this,arguments);
+  try{h=h.replace(/(<div title="[^"]*\((\d+)%\)" style="[^"]*">)(<\/div>)/g,(m,a,p,z)=>+p>=3?`${a}<span class="e3h-sm">${p}%</span>${z}`:m)}catch(e){console.error(e)} return h}}
+/* the "In N years" tile on a person's or the shared view: the year, and that goals and living costs come out on the way */
+{const o=vDash; vDash=function(){let h=o.apply(this,arguments);
+  try{if(typeof h==='string'&&scope){const sm=simulate({scope}), n=Math.round(sm.N/12);
+    if(sm.tookG+sm.tookL>0) h=h.replace(/(In \d+ years<\/div><div class="kv"><div class="v">[^<]*<\/div><\/div><div class="n">)net worth, (?:if you keep investing like now|at the plan’s returns)(<\/div>)/,
+      (m,a,z)=>`${a}net worth in ${YEAR+n}, after goals and living costs are paid, at the plan’s returns${z}`)}}catch(e){console.error(e)} return h}}
+/* round 4b (re-test of 20 Dec 2026). e3hFamShortR() the family's shortfall when no one works any more (the retired case,
+   which e3hFamShort leaves to Home's own retired wording): a one-person or shared view and the chart line name it too;
+   a grown-up with nothing in their name sees one short card, not "In N years ₹0" and a Future growth tile */
+function e3hFamShortR(){if(!state) return null; const sc=scope; try{scope=''; const F=agFree(); return F&&F.spent&&F.idle<0&&F.retired?F:null}catch(e){return null}finally{scope=sc}}
+{const o=e2hPace; e2hPace=function(t,ms,me,d){
+  try{if(state&&scope){const F=e3hFamShortR(); if(F){const reach=ms&&t.net>0?`this reaches <b>₹${ms.c} Cr in ${dur(ms.month)}</b>`:'';
+    return ` For the whole family, <b>${fmt(-F.idle)} a month more goes out than comes in</b>; the plan takes that from savings, and ${scope==='joint'?'the shared part':esc(agFirst(scopeName()))+'’s part'} pays its share.${reach?` Even so, at the plan’s returns ${reach}.`:''}`}}}catch(e){console.error(e)}
+  return o.apply(this,arguments)}}
+{const o=nwDraw; nwDraw=function(){const v=o.apply(this,arguments);
+  try{const hd=document.querySelector('.nw .nw-head'); if(hd&&nwSel==='net'&&!hd.querySelector('.e2h-sh')&&e3hFamShortR()) hd.insertAdjacentHTML('beforeend',` <span class="e2h-sh">${scope?'For the whole family, today':'Today'} more goes out than comes in; the plan takes that from savings.</span>`)}catch(e){console.error(e)}
+  return v}}
+{const o=vDash; vDash=function(){let h=o.apply(this,arguments);
+  try{const m=scope&&scope!=='joint'?member(scope):null;
+    if(typeof h==='string'&&m&&!isDep(m)&&!SH().length&&!SL().length){const nm=esc(agFirst(scopeName())), J=totals(scoped(state.holdings,'joint'),scoped(state.loans,'joint')), sh=scoped(state.holdings,'joint').length>0;
+      h=h.replace(/<button class="kpi"[^>]*>(?:(?!<\/button>)[\s\S])*?<\/button>/g,b=>/>(?:Things owned|In \d+ years|Future growth)</.test(b.replace(/<svg[\s\S]*?<\/svg>/g,''))?'':b).replace(/<div class="kpis"><\/div>/,'');
+      const card=`<div class="card e3h-none"><h2>Nothing in ${nm}’s name yet</h2><p class="sub">No investment, property, account or loan is in ${nm}’s name, so there is nothing here to grow.${sh?` What the family owns together, ${fmt(J.net)} after shared loans, is under Shared.`:''} Anything added in ${nm}’s name shows here, with how it may grow.</p>${sh?`<div class="row"><button class="btn" data-scope="joint" data-tab="dash">${ic('users')}See the shared part</button></div>`:''}</div>`;
+      const i=h.indexOf('<div class="kpis">'); h=i>=0?h.slice(0,i)+card+h.slice(i):h+card}}catch(e){console.error(e)}
+  return h}}
+/* p4-e2e3-home js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
