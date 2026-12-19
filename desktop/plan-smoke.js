@@ -1681,7 +1681,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const R=[['dash',''],['data','assets'],['data','loans'],['data','prepay'],['flow','sum'],['needs','plan'],['needs','retire'],['needs','fire'],['sugg','check'],['sugg','todo']], bad=[];
       for(const f of ${JSON.stringify(FAM)}){ ({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();
         for(const [t,s] of R){const x=T(t,s); if(/NaN|undefined|\\[object|Infinity/.test(x)) bad.push(f+' '+t+'/'+s)}
-        const S=mbSum(), h=T('dash',''); if(S.next&&!h.includes('Your next step · money box cell '+S.next.n)) bad.push(f+' next step')} /* p4-e2e-home: Home names the cell */
+        const S=mbSum(), h=T('dash',''); if(S.next&&!h.includes('Your next step · '+S.next.n+' of 11 in the money box')) bad.push(f+' next step')} /* p4-e2e-home: Home and Check-up name the step the same way */
       return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'clean'})`);
     await check('p4-agree (review): Ask Roots’ Each month line follows agFree(): carer (no spending) gives no left-over figure; retired says the ₹14,833 comes from savings; single says ₹83,000 more than comes in; sample quotes the money box’s free', `${TXT}
       const out=[], bad=[];
@@ -1863,12 +1863,31 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
     await check('p4-e2e-home: ⌘K finds money box steps and kinds to add (“emergency” → Check-up · Emergency fund; “pf” → Add PF and Add PPF); a new setup opens on the step asked for', `${TXT}
       state=sample(); const a=palAll('emergency').map(r=>r.l), b=palAll('pf').map(r=>r.l);
       const ob=obNew();
-      const ok=a.some(l=>/^Check-up · Emergency/.test(l))&&b.filter(l=>/^Add P/.test(l)).length>=2&&ob.v6===1;
+      const ok=a.some(l=>/^Check-up · Emergency/.test(l))&&b.filter(l=>/^Add P/.test(l)).length>=2&&b.indexOf('Add PF')<b.indexOf('Add PPF')&&ob.v6===1;
       return JSON.stringify({ok,why:a.slice(0,3).join(' / ')+' · '+b.slice(0,4).join(' / ')})`);
     await check('p4-e2e-home: rules sources name no publisher; the yardsticks run Top 30, Top 50, Top 100; lock and setup say passphrase', `${TXT}
       state=sample(); const src=RULES.map(R=>e2hSrc(R)).join(' | '), yard=Object.keys(RL_YARD).slice(0,3).join(','), lock=String(vLock).match(/word='(\\w+)'/);
       const ok=!/Taxmann|ClearTax|Economic Times|Livemint|Moneycontrol|Business Standard/i.test(src)&&yard==='yard.top30,yard.top50,yard.top100'&&lock&&lock[1]==='passphrase'&&!/passcode/i.test(document.documentElement.innerHTML);
       return JSON.stringify({ok,why:yard+' · '+(lock&&lock[1])})`);
+    await check('p4-e2e-home (round 2): a retired couple who spend more than comes in: the hero says it comes from savings and the Next crore tile does not say “keep investing”', `${TXT} ${FX.retired}
+      const t=T('dash'), F=agFree();
+      const ok=F.retired&&F.idle<0&&t.includes(fmt(-F.idle)+' more than comes in')&&/comes from savings/.test(t)&&!/At this pace/.test(t)&&!/if you keep investing like now/.test(t);
+      return JSON.stringify({ok,why:'idle '+F.idle})`);
+    await check('p4-e2e-home (round 2): a family that has typed nothing: no Insurance fold, no Did you know, no “not said yet”, no Check-up count, no “on track overall” chip', `${TXT} ${FX.empty}
+      const t=T('dash'), chips=(typeof askSugg==='function'?askSugg():[]).join(' | ');
+      const ok=!/Insurance\\s/.test(t.replace(/^[\\s\\S]*?Your money box/,''))&&!/Did you know/.test(t)&&!/not said yet/.test(t)&&shTodo()===0&&!/on track overall/i.test(chips);
+      return JSON.stringify({ok,why:'todo '+shTodo()+' · '+chips})`);
+    await check('p4-e2e-home (round 2): a fall since last month is not followed by “at this pace” (carer); the scoped hero uses the first name (big: Venkata)', `${TXT} ${FX.carer}
+      const t=T('dash'); const a=!/At this pace/.test(t)&&/Even so, at the plan’s returns/.test(t);
+      ${FX.big}; scope=state.members[0].id; render(); const h=document.getElementById('main').innerText; scope='';
+      const ok=a&&/Venkata's net worth/.test(h)&&!/Sri Venkata Satya/.test(h);
+      return JSON.stringify({ok,why:a+' · '+(h.match(/\\S+'s net worth/)||[''])[0]})`);
+    await check('p4-e2e-home (round 2): no cloud or broker brand in the page (backup step, Statements); the rule form names no publisher; the setup progress names Keep it safe', `${TXT}
+      state=sample(); const R=RULES.find(r=>r.source), ph=e2hSrc(R), html=document.documentElement.innerHTML;
+      state.sample=false; state.onboard=null; obOpen('family'); const pg=((document.querySelector('.j2-progl')||{}).innerText||'').replace(/\\s+/g,' ');
+      try{state.onboard.open=false}catch(e){} state=sample(); render();
+      const ok=!/iCloud|Google Drive|Dropbox|OneDrive|Groww, Zerodha/.test(html)&&!/Taxmann|Business Today/i.test(ph)&&String(rlForm).includes("'Now: '+e2hSrc(R)")&&/Your plan · Keep it safe/.test(pg);
+      return JSON.stringify({ok,why:ph+' · '+pg})`);
   }
   /* ---- p4-e2e-home end ---- */
   /* ---- p4-docs: every block marker is documented; the comparison page stays local and names no bank ---- */
