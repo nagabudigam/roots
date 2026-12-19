@@ -8813,6 +8813,7 @@ function reportHTML(){
   let n0=null, ms=null; try{n0=needs()}catch(e){} try{ms=H.length?milestones(simulate({}).nom).find(m=>!m.done&&!m.miss):null}catch(e){}
   let hc=[]; try{hc=healthChecks()}catch(e){}
   const known=hc.filter(x=>x.ok!==null), good=known.filter(x=>x.ok).length;
+  let S=null; try{S=state.members.length?mbSum():null}catch(e){} /* p4-agree: the money box count, as Home and Check-up show it */
   /* cover */
   const bk=byBucket(H), bkK=Object.keys(BUCKETS).filter(k=>bk[k]>0), bkT=bkK.reduce((a,k)=>a+bk[k],0);
   const bar=bkT?`<div class="bar">${bkK.map(k=>`<i style="flex:${bk[k]};background:${RPT_COL[k]}"></i>`).join('')}</div><div class="legend">${bkK.map(k=>`<span><i style="background:${RPT_COL[k]}"></i>${BUCKETS[k].label} ${Math.round(bk[k]/bkT*100)}%</span>`).join('')}</div>`:'';
@@ -8821,7 +8822,7 @@ function reportHTML(){
     <div class="c-lab">Family net worth</div><div class="c-net">${fmt(t.net)}</div>
     <div class="c-kpis"><div><span>What you own</span><b>${fmt(t.assets)}</b></div><div><span>What you owe</span><b>${fmt(t.debt)}</b></div><div><span>You invest each month</span><b>${fmt(t.monthly)}</b></div></div>
     ${bar}
-    <div class="c-also">${known.length?`<span>Check-up: <b>${good} of ${known.length}</b> essentials in place</span>`:''}${n0?`<span>Retirement: <b>${n0.gap<=0?'on track':'short by '+fmt(n0.gap)}</b></span>`:''}</div>
+    <div class="c-also">${S?`<span>Money box: <b>${S.filled} of 11</b> filled</span>`:''}${n0?`<span>Retirement: <b>${n0.gap<=0?'on track':'short by '+fmt(n0.gap)}</b></span>`:''}</div>
     <div class="c-foot"><span>Private · made on this Mac</span><span>Summary · What you own · Loans · Insurance · Check-up · Plan · Family file</span></div></div>`;
   /* 1. summary */
   const who=ids.map(id=>{const h=scoped(H,id||'joint'), l=scoped(L,id||'joint'), x=totals(h,l); return {id,x,n:h.length+l.length}}).filter(r=>r.id||r.n);
@@ -8848,8 +8849,9 @@ function reportHTML(){
   const ins=sec('4 · Insurance','Insurance',`Cover is what the policy pays. It is not counted in net worth.`,P.length?tbl(['Policy','Insurer','For','#Cover','#Premium a year','Next renewal','Nominee'],P.map(p=>`<tr><td>${esc(itemLabel('policies',p))}<span class="s">${esc(kindOf('policies',p))}</span></td><td>${p.inst?esc(p.inst):'<span class="todo">Not written</span>'}${p.ref?`<span class="s">${esc(p.ref)}</span>`:''}</td><td>${p.owner?esc(ownerName(p.owner)):'Whole family'}</td>${n(fmt(p.cover))}${n(p.premium?fmt(p.premium):dash)}<td>${renew(p)}</td><td>${pnom(p)}</td></tr>`),`<tr class="tot"><td colspan="4">Premiums each year</td>${n(fmt(P.reduce((s,p)=>s+(+p.premium||0),0)))}<td colspan="2"></td></tr>`):'<p class="muted">No insurance added yet.</p>',L.length<8);
   /* 5. check-up */
   const pc={ok:'p-ok',low:'p-low',none:'p-none',na:'p-na'};
-  const check=sec('5 · Check-up','Money check-up',known.length?`${good} of ${known.length} essentials are in place. These are common rules of thumb, not advice made for your family.`:'Add more details in Roots to see the check-up.',
-    hc.length?tbl(['Essential','Status','Now','Aim for'],hc.map(x=>`<tr><td><b>${x.name}</b>${x.fix?`<span class="s">${x.fix}</span>`:''}</td><td><span class="pill ${pc[x.st]}">${x.word}</span></td><td>${x.now||x.have}</td><td>${x.aim||x.min}</td></tr>`)):'');
+  const tx=v=>String(v||'').replace(/<[^>]*>/g,'');
+  const check=sec('5 · Check-up','Your money box',S?`${S.filled} of 11 filled, in the order Check-up shows them: safety first, then goals and growth. These are common rules of thumb, not advice made for your family.`:'Add more details in Roots to see the check-up.',
+    S?tbl(['Step','Status','Now','What to do next'],S.C.map(c=>`<tr><td><b>${c.n} · ${tx(c.t)}</b></td><td><span class="pill ${pc[c.st]||'p-na'}">${tx(c.word||MB_WORD[c.st]||'')}</span></td><td>${tx(c.line)}${c.gap?`<span class="s">${tx(c.gap)}</span>`:''}</td><td>${c.st==='ok'?dash:tx(c.act)||dash}</td></tr>`)):''); /* p4-agree: the same 11 steps as Home and Check-up */
   /* 6. plan */
   const plan=sec('6 · Plan','Plan snapshot','Worked out by Roots from the amounts and the growth rates in your plan. Markets go up and down, so treat these as a guide.',
     (n0?`<div class="box ${n0.gap<=0?'ok':'bad'}"><b class="big">${n0.gap<=0?'Retirement is on track':'Retirement: short by '+fmt(n0.gap)}</b><dl class="kv"><dt>Years until the salary stops</dt><dd>${n0.yrs>0?yrsTxt(Math.round(n0.yrs)):'Already stopped'}</dd><dt>Money needed then</dt><dd>${fmt(n0.corpus)} <span class="muted">(${fmt(n0.today)} in today's prices)</span></dd><dt>Likely to have</dt><dd>${fmt(n0.proj)}</dd>${n0.extra>0?`<dt>To close the gap</dt><dd>Invest about ${fmt(n0.extra)} more each month</dd>`:''}</dl></div>`:'<p class="muted">Add your monthly expenses in Income &amp; spending to see whether retirement is on track.</p>')
@@ -9716,7 +9718,7 @@ function homeFire(){
   if(scope||!state.members.length) return '';
   const f=fire(); if(!f) return `<div class="card hm-fire"><h2>When could work become optional?</h2><p class="sub" style="margin:0">Add your monthly expenses in Income &amp; spending and your goals in Goals &amp; retirement. Roots then shows how far you are from financial freedom (FIRE), and when you may get there.</p><p style="margin:10px 0 0"><button class="btn" data-tab="flow" data-sub="out">Add expenses</button></p></div>`;
   const b=budget(), W=workPlan(), rows=f.rows.filter(r=>r.target).sort((a,b)=>a.target-b.target);
-  const who=m=>adults().map(x=>esc(x.name)+' '+ageIn(x,m)).join(', ');
+  const who=m=>adults().map(x=>esc(agFirst(x.name))+' '+ageIn(x,m)).join(', ');
   const when=r=>r.month===0?`<span class="tl-green">${ic('okc')}You are there</span>`:r.month!==null?`<b>${dur(r.month)}</b> · ${yearIn(r.month)}<small>${who(r.month)}</small>`:r.late!==null?`<span class="tl-amber">${ic('alert')}${yearIn(r.late)}</span><small>only if you keep working</small>`:`<span class="tl-red">${ic('alertc')}Not on this path</span>`;
   const gl=f.goals||[];
   return `<div class="card hm-fire"><div class="hf-h"><h2>Work optional</h2><button class="lnk" data-tab="needs" data-sub="fire">Details${ic('chev')}</button></div>
@@ -10656,7 +10658,7 @@ function goalsView(){
       <div class="gl-mo" data-l="A month">${p.bk==='past'?'<b>—</b>':p.covered?`<b class="tl-green">Covered</b><small>by the money set aside</small>`:`<b>${p.sip?fmt(p.sip):'—'}</b><small>${p.sip?(near?'the same each month, in an FD, RD or debt fund':`rising ${L.hike}% a year, in equity funds`):yrs?'':'due this year'}${p.set&&p.was>p.sip+1?` · was ${fmt(p.was)}`:''}</small>`}</div>
       <div class="gl-set" data-l="Set aside">${p.set?`<b>${fmt(p.set)}</b> <span class="hint">of ${fmt(p.cost)}</span><div class="gl-where">${chip}${hl}</div>`:'<span class="hint">Nothing set aside yet</span>'}${p.bk==='past'?'':pick(p)}</div>${flag}</div>`};
   const groups=['near','mid','far'].map(k=>{const ps=live.filter(p=>p.bk===k); if(!ps.length) return ''; const B=gBucket(k);
-    return `<div class="gl-b"><div class="gl-bh"><span class="gl-dot ${B.dot}"></span><h3>${B.t}</h3><span class="hint">${B.w}</span><span class="gl-keep">Keep in: <b>${B.keep}</b></span></div>${ps.map(row).join('')}</div>`}).join('');
+    return `<div class="gl-b"><div class="gl-bh"><span class="gl-dot ${B.dot}"></span><h3>${agGoalT(k)}</h3><span class="hint">${B.t}</span><span class="gl-keep">Keep in: <b>${B.keep}</b></span></div>${ps.map(row).join('')}</div>`}).join('');
   const past=P.filter(p=>p.bk==='past'), n=needs(), short=n?n.short:simulate({months:Math.max(12,...gl.map(g=>(g.year-YEAR)*12)),skipRE:true}).short;
   return sum+`<div class="card gl"><h2>Your family's goals</h2><p class="sub">Grouped by when you need the money. The nearer the goal, the safer the place to keep it. To keep a holding for a goal, choose it under the goal, or open the holding in Investments and use “Kept for which goal?”.</p>
     <div class="gl-hd" aria-hidden="true"><span>Goal</span><span>Cost then</span><span>A month</span><span>Set aside · where it sits</span></div>${groups}
@@ -10775,8 +10777,11 @@ function planAskLines(){
   const L=[], b=budget(), RI=retireInfo(), lo=leftOver(), ef=emergency(), n=needs(), y10=Math.min(10,planYears());
   if(RI.year) L.push(`- When the salary stops: the family's last salary stops in ${RI.year}${RI.who.length?` (${RI.who.join(' and ')})`:''}${RI.othersTxt?`; ${RI.othersTxt}`:''}. Plan, Retirement uses this year.`);
   L.push(`- Net worth in ${y10} years (${YEAR+y10}): ${fmt(nwIn(y10,''))} in that year's rupees, after goals and living costs (the figure on Home, Plan and Money).`);
-  if(b.income){L.push(`- Each month: money in ${fmt(b.income)}; Spend-it account (expenses, EMIs, premiums) ${fmt(lo.spend)}; Invest-it account ${fmt(lo.invest)}, of which already invested ${fmt(Math.max(0,lo.sip))} and NOT YET INVESTED ${fmt(Math.max(0,lo.idle))}. "Left over" means the not-yet-invested figure.`);
-    L.push(`- Book limits: living costs ${pct(b.exp/b.income)} of take-home (limit 50%); EMIs ${pct(b.pay/b.income)} (limit 30%); saving ${b.gross?pct(b.inv/b.gross):'—'} of pay (aim 20% or more).`)}
+  if(b.income){const F=agFree(), inW=F.retired?'pension and other income':'take-home pay'; /* p4-agree: the left-over from agFree(), as Check-up, Your plan and the money box say it */
+    L.push(!F.spent?`- Each month: money in ${fmt(b.income)} (${inW}). No monthly spending is typed yet, so there is NO left-over figure: do not quote one; ask the family to add their spending in Income & spending.`
+      :F.idle<0?`- Each month: money in ${fmt(b.income)} (${inW}); spending, ${state.loans.some(l=>l.balance>0&&l.emi>0)?'EMIs, ':''}premiums and investing come to ${fmt(-F.idle)} a month MORE than comes in, so nothing is left over.${F.retired?` That ${fmt(-F.idle)} a month comes from savings.`:''}`
+      :`- Each month: money in ${fmt(b.income)}; Spend-it account (expenses, EMIs, premiums) ${fmt(lo.spend)}; Invest-it account ${fmt(lo.invest)}, of which already invested ${fmt(Math.max(0,lo.sip))} and NOT YET INVESTED ${fmt(F.free)}. "Left over" means the not-yet-invested figure.`);
+    L.push(`- Book limits: ${F.spent?`living costs ${pct(b.exp/b.income)} of ${inW} (limit 50%)`:'living costs not typed yet'}; EMIs ${pct(b.pay/b.income)} (limit 30%); saving ${b.gross?pct(b.inv/b.gross):'—'} of pay (aim 20% or more).`)}
   if(ef.need) L.push(`- Emergency fund: have ${fmt(ef.have)}, aim ${fmt(ef.need)} (${ef.months} months of ${ef.opt?'all living costs':'must-pay costs'}, EMIs and premiums). Keep only about one month in a savings account, the rest in FDs or a liquid fund.`);
   if(n&&n.annual) L.push(`- Retirement in years of spending (Let's Talk Money): aim ${trim(n.corpus/n.annual)}x a year's spending, likely ${trim(n.proj/n.annual)}x; the book's marks are 18x (uses it up), 26x (leaves half), 35x (leaves all). The plan takes out ${(n.annual/n.corpus*100).toFixed(1)}% in the first year; an SWP of 7% a year runs out much sooner.`);
   L.push(`- Spending after retirement is taken as ${state.levers.retPct}% of today's (the book's starting rule is 70%).`);
@@ -11710,7 +11715,7 @@ function mbCells(){
     else if(idle<0){st='none'; act=`Spending, EMIs, premiums and what you invest come to ${fmt(-idle)} a month more than your take-home pay. Trim optional spending first, or invest a little less until it fits.`}
     else if(emi&&emi.ok===false){st='low'; act=emi.fix}
     add({k:'cf',n:1,t:'Cash flow',s:'Cash flow',st,r:emi?emi.r:.5,word:!inc||!F.spent?'':card?'Pay cards first':idle<0?(ret?'From savings':'Spending too much'):st==='low'?emi.word:'',
-      line:!inc?(ret?'Add your pension and other income to see this':'Add each earner’s take-home pay to see this'):!F.spent?'Add your monthly spending to see what is left over':idle<0&&ret?`${fmt(-idle)} a month comes from savings${E}`:`${fmt(free)} left over a month (${pct(free/inc)})${E}`,
+      line:!inc?(ret?'Add your pension and other income to see this':'Add each earner’s take-home pay to see this'):!F.spent?'Add your monthly spending to see what is left over':idle<0&&ret?`${fmt(-idle)} a month comes from savings${E}`:idle<0?`${fmt(-idle)} a month more than comes in${E}`:`${fmt(free)} left over a month (${pct(free/inc)})${E}`,
       gap:card?cap(card.gap):st==='low'&&emi&&!(idle<0&&ret)?cap(emi.gap):'',act:act||(inc?'':ret?'Add your pension and other income, and your monthly spending. Every other step is paid for from what is left over.':'Add the take-home pay of each earner and your monthly spending. Every other step is paid for from what is left over.'),
       why:'Salary splits into what you spend and what you invest. Every other cell is filled from what is left over.',q:'three accounts',
       btn:`<button class="btn primary" data-tab="flow">${inc?'Open Income & spending':'Add pay and spending'}</button>`})}
@@ -11722,7 +11727,7 @@ function mbCells(){
     add({k:'ef',n:2,t:'Emergency fund',s:'Emergency',st,r:x&&x.r,line:e.need?`${fmt(e.have)} of ${fmt(e.need)}`:'Add your monthly spending to see this',gap:st!=='ok'&&gap>0&&e.need?'Short by '+fmt(gap):'',act,use,
       note:x&&x.note,why:x&&x.because,q:'emergency fund',btn:`<button class="btn primary" data-tab="flow">${st==='na'?'Add spending':'Plan it in Income & spending'}</button>`})}
   /* 3 health cover (the family's and the parents') */
-  {const md=by('med'), mp=by('medp'), xs=[md,mp].filter(Boolean), st=worstSt(xs.map(stOf)), P=protection(), par=((P.med&&P.med.parents)||[]).map(m=>esc(m.name));
+  {const md=by('med'), mp=by('medp'), xs=[md,mp].filter(Boolean), st=worstSt(xs.map(stOf)), P=protection(), par=((P.med&&P.med.parents)||[]).map(m=>esc(agFirst(m.name)));
     const worst=xs.filter(x=>x.ok===false).sort((a,b)=>(a.r||0)-(b.r||0))[0];
     add({k:'med',n:3,t:'Health cover',s:'Health',st,r:xs.length?xs.reduce((s,x)=>s+(x.r||0),0)/xs.length:0,
       line:md&&md.ok!==null?`${md.now}, aim ${md.aim}${mp&&mp.ok===false?` · ${listAnd(par)} ${mp.st==='none'?(par.length>1?'have':'has')+' none':'too low'}`:''}`:md?md.min:'Add your family to see this',
@@ -11733,7 +11738,7 @@ function mbCells(){
     const none=F.retired&&!main.some(x=>x.ok!==null&&x.ok!==undefined), st=none?'ok':main.length?worstSt(main.map(stOf)):'na', worst=main.filter(x=>x.ok===false).sort((a,b)=>(a.pri-b.pri)||(b.amt-a.amt)||(a.r-b.r))[0]; /* p4-agree: no one earns now, so no pay to replace */
     let act=worst?worst.fix:'', use=0; if(worst&&worst.amt>0){use=mbTermCost(mem(worst),worst.amt); act+=` Roughly ${fmt(use)} a month${from}.`}
     add({k:'life',n:4,t:'Life cover',s:'Life',st,r:none?1:main.length?main.reduce((s,x)=>s+(x.r||0),0)/main.length:0,word:none?'Not needed':'',
-      line:none?'No one earns now, so there is no pay to replace':main.some(x=>x.ok!==null)?[...main.map(x=>`${nm(x)} ${String(x.now||'').replace(/ \+ .*$/,'')} of ${x.aim}`),...opt.map(x=>`${nm(x)}: optional`)].join(' · '):(L[0]?L[0].min:'Add each earner’s take-home pay to see this'),
+      line:none?'No one earns now, so there is no pay to replace':main.some(x=>x.ok!==null)?[...main.map(x=>`${agFirst(nm(x))} ${String(x.now||'').replace(/ \+ .*$/,'')} of ${x.aim}`),...opt.map(x=>`${agFirst(nm(x))}: optional`)].join(' · '):(L[0]?L[0].min:'Add each earner’s take-home pay to see this'),
       gap:worst?cap(worst.gap):'',act,use,note:worst&&worst.note,why:worst&&worst.because,q:'term insurance',
       btn:mbPolBtns('life','How to choose a term plan','term insurance',worst&&mem(worst))})}
   /* 5–7 goals by when the money is needed; they come after the safety net */
@@ -11768,7 +11773,7 @@ function mbCells(){
       btn:`<button class="btn" data-tab="data" data-sub="prop">Open Property</button>`})}
   /* 11 will */
   {const ok=typeof hasWill==='function'&&!!hasWill(), ad=state.members.filter(m=>!isDep(m));
-    add({k:'will',n:11,t:'Will',s:'Will',st:ok?'ok':'none',word:ok?'':'Not done',line:ok?(()=>{const no=ad.filter(m=>ffWill(m).st!=='yes'); return no.length&&ad.length>1?'Will noted · not yet for '+listAnd(no.map(m=>esc(m.name))):'Will noted in the Family file'})():'No Will noted yet'+(ad.length>1?' for '+listAnd(ad.map(m=>esc(m.name))):''),
+    add({k:'will',n:11,t:'Will',s:'Will',st:ok?'ok':'none',word:ok?'':'Not done',line:ok?(()=>{const no=ad.filter(m=>ffWill(m).st!=='yes'); return no.length&&ad.length>1?'Will noted · not yet for '+listAnd(no.map(m=>esc(agFirst(m.name)))):'Will noted in the Family file'})():'No Will noted yet'+(ad.length>1?' for '+listAnd(ad.map(m=>esc(agFirst(m.name)))):''),
       act:ok?'':'Make a Will for each adult with savings, and note in the Family file where it is kept. Roots can’t write one, but the Family file lists what to put in it.',why:'Without a Will, your family may wait many months to get the money.',q:'will',
       btn:`<button class="btn primary" data-tab="guide" data-sub="wills">Open Wills & nominees</button>`})}
   return C;
@@ -12125,15 +12130,17 @@ function ioSummary(b,sumC){
   const lo=leftOver(), out=lo.spend, free=lo.invest, idle=Math.max(0,lo.idle), now=new Date(), mon=now.toLocaleDateString('en-IN',{month:'long'});
   if(!b.income&&!out) return `<div class="card io-top"><h2>Start with what comes in</h2><p class="sub">Type each salary in Money in and your monthly costs in Money out. Roots then shows where your money goes each month and how much is left to invest.</p><p class="io-acts"><button class="btn primary" data-tab="flow" data-sub="in">Type your salary</button><button class="btn" data-tab="flow" data-sub="out">Add your expenses</button></p></div>`;
   const sg=(c,l,v,go)=>`<${go?`button type="button" data-tab="flow" data-sub="${go}" title="Open ${go==='in'?'Money in':'Money out'}"`:'span'} class="io-s"><i style="background:var(${c})"></i>${l} <b>${fmt(v)}</b></${go?'button':'span'}>`;
-  const chip=!b.income?`<span class="gl-chip warn">${ic('alert')}Add your income in Money in</span>`:free<0?`<span class="gl-chip warn">${ic('alert')}${fmt(-free)} more going out than comes in</span>`:idle>0?`<span class="gl-chip warn">${ic('alert')}${fmt(idle)} not yet invested</span>`:`<span class="gl-chip good">${ic('okc')}Every rupee has a job</span>`;
+  const noSp=b.income>0&&!(b.exp>0); /* p4-agree: no spending typed, so no left-over figure (as Check-up and Your plan) */
+  const chip=!b.income?`<span class="gl-chip warn">${ic('alert')}Add your income in Money in</span>`:noSp?`<span class="gl-chip warn">${ic('alert')}Add your monthly spending</span>`:free<0?`<span class="gl-chip warn">${ic('alert')}${fmt(-free)} more going out than comes in</span>`:idle>0?`<span class="gl-chip warn">${ic('alert')}${fmt(idle)} not yet invested</span>`:`<span class="gl-chip good">${ic('okc')}Every rupee has a job</span>`;
   const top=`<div class="card io-top"><div class="io-eb">${mon} · your three accounts, a month</div><div class="io-a3">${sg('--s1','Income',b.income,'in')}<span class="io-ar" aria-hidden="true">→</span>${sg('--s2','Spend-it',out,'out')}<span class="io-ar" aria-hidden="true">+</span>${sg('--s4','Invest-it',Math.max(0,free))}<span class="io-sp"></span>${chip}</div>${b.income&&(b.invTake||b.cut)?`<p class="io-n">${b.invTake?`${fmt(b.invTake)} already goes into SIPs and other investing from take-home pay.`:''}${b.cut?` PF and NPS ${fmt(b.cut)} are cut from salary before it reaches the bank.`:''}</p>`:''}</div>`;
   const rows=[], acc=flowAccounts({gs:false,bare:true});
   if(acc){const pd=state.payday&&state.payday.ym===ymOf(now)?state.payday.d||[]:[], dn=[0,1,2].filter(i=>pd[i]).length;
     rows.push(fold('acc','Your three accounts',`Salary day: ${dn} of 3 moves done for ${mon}`,dn>=3?{t:'Done',k:'ok'}:{t:`${3-dn} move${3-dn===1?'':'s'} left`,k:'na'},acc,{icon:'flow'}))}
   else if(b.income&&free<0) rows.push(fold('acc','Your three accounts','Shows once less goes out than comes in',{t:'Not yet',k:'na'},`<p class="hint fl-noacc">The salary-day plan splits what comes in between a Spend-it and an Invest-it account. Today ${fmt(-free)} a month more goes out than comes in, so there is nothing to split yet: see Where the monthly income goes, below.</p>`,{icon:'flow'}));
-  if(b.income){const gs=faLimits(b), off=gs.filter(([,f,lim,up])=>up?f<lim:f>lim);
+  if(noSp) rows.push(fold('lim','The book’s three limits','Shows once your monthly spending is typed',{t:'Add spending',k:'na'},`<p class="hint fl-noacc">Living costs are one of the three limits. Add your monthly spending in <a href="#" data-tab="flow" data-sub="out">Money out</a> and the three gauges show here.</p>`,{icon:'gauge'}));
+  else if(b.income){const gs=faLimits(b), off=gs.filter(([,f,lim,up])=>up?f<lim:f>lim);
     rows.push(fold('lim','The book’s three limits',gs.map(([,f],i)=>`${['Living costs','EMIs','saving'][i]} ${pct(f)}`).join(' · '),off.length?{t:off.length===1?(off[0][3]?'Saving below 20%':`${off[0][0]} over ${pct(off[0][2])}`):`${off.length} limits missed`,k:'mid'}:{t:'All within',k:'ok'},flowAccounts({gs:'only'})||`<p class="hint fl-noacc">The three gauges show once less goes out each month than comes in. Today ${fmt(Math.max(0,-free))} a month more goes out than comes in: see Where the monthly income goes, below.</p>`,{icon:'gauge'}))}
-  rows.push(fold('where','Where the monthly income goes',b.income?`${pct(b.exp/b.income)} living costs · ${pct(b.pay/b.income)} EMIs · ${pct(b.invTake/b.income)} invested · ${b.left<0?(free<0?`${fmt(-free)} a month more going out`:`${fmt(-b.left)} a month more invested than is left`):`${pct(idle/b.income)} not yet invested`}`:`${fmt(out)} a month going out`,null,sumC,{icon:'pie'}));
+  rows.push(fold('where','Where the monthly income goes',noSp?`${pct(b.pay/b.income)} EMIs · ${pct(b.invTake/b.income)} invested · spending not typed yet`:b.income?`${pct(b.exp/b.income)} living costs · ${pct(b.pay/b.income)} EMIs · ${pct(b.invTake/b.income)} invested · ${b.left<0?(free<0?`${fmt(-free)} a month more going out`:`${fmt(-b.left)} a month more invested than is left`):`${pct(idle/b.income)} not yet invested`}`:`${fmt(out)} a month going out`,null,sumC,{icon:'pie'}));
   const ef=emergency(), efSt=!ef.need?null:ef.have>=ef.need?{t:'Covered',k:'ok'}:{t:`Short by ${fmt(ef.need-ef.have)}`,k:ef.have/ef.need>=.6?'mid':'bad'};
   rows.push(`<button type="button" class="io-go" data-tab="sugg" data-sub="check"><span class="fic">${ic('umbrella')}</span><span class="ft"><b>Emergency fund</b><span>${ef.need?`${fmt(ef.have)} of ${fmt(ef.need)} · step 2 of your money box`:'Add your monthly costs in Money out to work it out · step 2 of your money box'}</span></span>${efSt?`<span class="fst fst-${efSt.k}">${ic(FOLD_ST[efSt.k])}${efSt.t}</span>`:''}<span class="io-lk">Open in Check-up ›</span></button>`);
   return top+foldList(rows);
@@ -13795,9 +13802,10 @@ function ypView(){
   const row=(c,go)=>`<div class="yp-r"><div><b>${c.t}</b><span class="l">${c.line||''}${c.gap?' · '+c.gap.replace(/^./,x=>x.toLowerCase()):''}</span>${c.act&&c.st!=='ok'?`<p>${c.act}</p>`:''}</div>${chip(c)}${go||''}</div>`;
   const ck='<a href="#" data-tab="sugg" data-sub="check">Open Check-up</a>';
   const head=`<div class="yp-ph">Your plan</div><div class="yp-h"><p>Made ${day(Date.now())}${nx?` · look at it again around ${day(nx.t)}`:''}</p><button class="btn noprint" data-yp="print">${ic('file')}Print or save as PDF</button></div>`;
-  const kp=S.inc?`<div class="yp-k"><div><span>Free each month</span><b>${fmt(P.free)}</b><small>after spending, EMIs, premiums and what you already invest</small></div>
+  const AF=agFree(); /* p4-agree: past what comes in, the same figure as Check-up's side card */
+  const kp=S.inc?`<div class="yp-k">${AF.idle<0?`<div class="short"><span>${ic('alert')}${AF.retired?'From savings each month':'Past what comes in'}</span><b>${fmt(-AF.idle)}</b><small>${AF.retired?'spending, premiums and investing past the pension and other income':'spending, EMIs, premiums and investing past the take-home pay, so nothing is free'}</small></div>`:`<div><span>Free each month</span><b>${fmt(P.free)}</b><small>after spending, EMIs, premiums and what you already invest</small></div>`}
     <div><span>Given a job below</span><b>${fmt(P.given)}</b><small>${L.length?fmCnt(L.length,'line','lines')+', in order':'nothing needs it yet'}</small></div>
-    ${short>0?`<div class="short"><span>${ic('alert')}Short each month</span><b>${fmt(short)}</b><small>the lines at the bottom wait</small></div>`:`<div><span>Still free</span><b>${fmt(P.rem)}</b><small>${safe.some(c=>c.k==='med'&&c.st!=='ok'&&c.st!=='na')?'keep some for the health cover you still need':'yours to add to any goal'}</small></div>`}</div>`
+    ${AF.idle<0?(P.need>0?`<div><span>Waiting each month</span><b>${fmt(P.need)}</b><small>the lines below start once ${AF.retired?'the savings plan is set':'spending fits'}</small></div>`:`<div><span>Still free</span><b>${fmt(0)}</b><small>nothing is free while ${AF.retired?'savings pay part of each month':'more goes out than comes in'}</small></div>`):short>0?`<div class="short"><span>${ic('alert')}Short each month</span><b>${fmt(short)}</b><small>the lines at the bottom wait</small></div>`:`<div><span>Still free</span><b>${fmt(P.rem)}</b><small>${safe.some(c=>c.k==='med'&&c.st!=='ok'&&c.st!=='na')?'keep some for the health cover you still need':'yours to add to any goal'}</small></div>`}</div>`
     :noSp?`<div class="yp-note">${ic('bulb')}<span>Add your monthly spending. Roots then knows what is free each month and can share it out among the lines below.</span></div><p class="row yp-cta noprint"><button class="btn primary" data-tab="flow" data-sub="out">${ic('plus')}Add monthly spending</button></p>`
     :`<div class="yp-note">${ic('bulb')}<span>Add each earner’s take-home pay and your monthly spending. Roots then knows what is free each month and can share it out. <a href="#" data-tab="flow">Open Income &amp; spending</a></span></div>`;
   const s1=`<div class="card"><h2>1 · Protect first</h2><p class="sub">${open.length?'Close these before adding to any goal. One bad month should not undo years of saving.':'Your safety net is in place.'}</p>${safe.map(c=>row(c,c.st==='ok'?'':ck)).join('')}</div>`;
@@ -13806,7 +13814,7 @@ function ypView(){
     ${L.map(x=>`<tr><td><b>${x.t}</b><span>${x.d}</span></td><td class="r"><b>${fmt(x.need)}</b>${x.rough?'<small>rough</small>':''}</td><td class="r"><b>${fmt(x.give)}</b><small>${stw(x)}</small></td><td class="k">${x.keep}</td></tr>`).join('')}
     <tr class="sum"><td>In all</td><td class="r">${fmt(P.need)}</td><td class="r">${fmt(P.given)}</td><td class="k">of ${fmt(P.free)} free</td></tr></table></div>`
     :`<div class="yp-note">${ic('okc')}<span>${P.GP.length?'Nothing more is needed each month: the money already set aside covers your goals.':'No goals yet, so there is nothing to share out. Add what your family is saving for.'}</span></div>`;
-  const notes=(short>0&&S.inc?`<div class="yp-note warn">${ic('alert')}<span>Your free money runs out before the last line. You can move a goal to a later year or lower its cost in <a href="#" data-tab="needs" data-sub="goals">Goals</a>, or find more to invest in <a href="#" data-tab="flow">Income &amp; spending</a>.</span></div>`:'')
+  const notes=(AF.idle<0&&S.inc?`<div class="yp-note warn">${ic('alert')}<span>${AF.retired?`${fmt(-AF.idle)} a month comes from your savings, so nothing is free for these lines yet. <a href="#" data-tab="needs" data-sub="retire">Retirement</a> shows how long the savings last.`:`Spending, EMIs, premiums and investing come to ${fmt(-AF.idle)} a month more than the take-home pay, so nothing is free for these lines yet. Trim optional spending first in <a href="#" data-tab="flow">Income &amp; spending</a>.`}</span></div>`:short>0&&S.inc?`<div class="yp-note warn">${ic('alert')}<span>Your free money runs out before the last line. You can move a goal to a later year or lower its cost in <a href="#" data-tab="needs" data-sub="goals">Goals</a>, or find more to invest in <a href="#" data-tab="flow">Income &amp; spending</a>.</span></div>`:'')
     +(open.length&&L.some(x=>x.k==='goal')?`<div class="yp-note">${ic('bulb')}<span>Start the goal amounts once the safety net above is in place. Until then, Check-up shows them as “Comes later”.</span></div>`:'');
   const s2=S.inc?`<div class="card"><h2>2 · Where the free money goes each month</h2><p class="sub">In this order. If money is short, the lines at the bottom wait.</p>${tbl}${notes}${P.GP.length?'':`<p style="margin:12px 0 0"><button class="btn noprint" data-add="goals">${ic('plus')}Add a goal</button></p>`}</div>`:'';
   const ret=C('ret'), will=C('will'), mp=(()=>{try{const m=mixPlan(), r=m&&m.pots&&m.pots.find(x=>x.k==='ret'); return r&&r.money>0?r:null}catch(e){return null}})();
@@ -14692,7 +14700,7 @@ function potGoalsHTML(){
       <td class="r" data-l="Cost then"><b>${fmt(p.cost)}</b></td><td data-l="In the pot">${pot}<div class="pt-bar" aria-hidden="true"><i style="width:${w.toFixed(0)}%"></i></div></td><td class="r" data-l="A month">${mo}</td></tr>`
       +(bad?`<tr class="pt-flagr"><td colspan="5"><div class="gl-flag"><span class="gl-fi" aria-hidden="true">!</span><div><b>Paid from shares: too risky for a goal ${yrsTxt(Math.max(0,yrs))} away.</b> Shares can fall 20–30% in a bad year, just when you need the money. <button class="lnk" data-pt="edit" data-g="${g.id}">Change its pot</button> · <button class="lnk" data-gkeep="${g.id}">Keep it in shares</button></div></div></td></tr>`:'')};
   const groups=['near','mid','far'].map(k=>{const ps=P.filter(p=>p.bk===k); if(!ps.length) return ''; const B=gBucket(k);
-    return `<div class="gl-bh"><span class="gl-dot ${B.dot}"></span><h3>${B.t}</h3><span class="hint">${B.w}</span><span class="gl-keep">Keep in: <b>${B.keep}</b></span></div>
+    return `<div class="gl-bh"><span class="gl-dot ${B.dot}"></span><h3>${agGoalT(k)}</h3><span class="hint">${B.t}</span><span class="gl-keep">Keep in: <b>${B.keep}</b></span></div>
       <div class="yp-tw"><table class="yp-t stackm pt-gt"><tr><th>Goal</th><th>How much it matters</th><th class="r">Cost then</th><th>In the pot</th><th class="r">A month</th></tr>${ps.map(row).join('')}</table></div>`}).join('');
   const sum=potSum(P,p=>p.mo), n=needs();
   return `<div class="card pt-goals"><h2>Your family's goals</h2><p class="sub">${PM?'Each goal has its own pot. “A month” is what is still needed after the money already in the pot.':'Grouped by when you need the money. “A month” is what is still needed after the money already set aside for it.'}</p>
@@ -17902,7 +17910,7 @@ function flExpIc(e){const n=String(e&&e.name||'').toLowerCase();
 /* p3-ui-shell js start */
 /* Home: the next-step card and the money box name the goal cells by what they are ("Goals 3 to 7 years away"), not by
    the book's bucket name alone ("In some time"); the Check-up ladder keeps its own headings */
-const P3S_GOALT={near:'Goals under 3 years away',mid:'Goals 3 to 7 years away',far:'Goals 7 or more years away'};
+const P3S_GOALT={near:agGoalT('near'),mid:agGoalT('mid'),far:agGoalT('far')}; /* p4-agree: one owner, agGoalT() */
 function p3sGoalS(S){
   if(!S||!S.C) return S;
   const C=S.C.map(c=>P3S_GOALT[c.k]?{...c,t:P3S_GOALT[c.k]}:c), nx=S.next?C.find(c=>c.k===S.next.k)||S.next:S.next;
@@ -18358,7 +18366,7 @@ if(typeof JOBS!=='undefined'){JOBS.govt='Government job'; if(typeof JOB_SHORT!==
   if(editing&&editing.list==='holdings'){const x=itemOf('holdings',editing.id); r=r.replace(/Cash flow, Money in/g,'Income &amp; spending › Money in');
     if(x&&UF_NONOM(x)) r=r.replace(' A nominee is the person the bank or company will hand the money to.','')}}catch(e){console.error(e)} return r}}
 /* the money box: the goal checks say what they are ("Goals in 3 to 7 years", not "In some time"), everywhere the box is shown */
-{const BK={near:['Almost there','Goals in under 3 years'],mid:['In some time','Goals in 3 to 7 years'],far:['Far away','Goals 7 or more years away']};
+{const BK={near:['Almost there',agGoalT('near')],mid:['In some time',agGoalT('mid')],far:['Far away',agGoalT('far')]}; /* p4-agree: mbCells already names them; kept for an older title */
  const o=mbCells; mbCells=function(){const C=o.apply(this,arguments); try{for(const c of C||[]){const b=BK[c.k]; if(!b||c.t!==b[0]) continue; c.t=b[1];
    if(typeof c.line==='string') c.line=c.line.replace(/^(Under 3 years|3 to 7 years|7 years or more) · (.)/,(m,a,z)=>z.toUpperCase())}}catch(e){console.error(e)} return C}}
 {const o=obFinish; obFinish=function(){const f=o.apply(this,arguments); try{for(const i of f.items||[]) if(typeof i.s==='string') i.s=i.s.replace('None yet. Almost there (under 3 years), In some time (3 to 7 years), Far away (7 years or more).','None yet: goals in under 3 years, in 3 to 7 years, and 7 or more years away.')}catch(e){console.error(e)} return f}}
@@ -21520,8 +21528,8 @@ function plView(){
   bx.open=bx.open.concat(hot.map(x=>({st:'low',word:x.type==='card'?'Pay first':'Costly',t:esc(x.name||LOAN_TYPES[x.type]||'Loan'),line:`${fmt(x.balance)}${x.rate?' at '+plPct(x.rate):''}`,gap:'Pay it off before either choice: it costs more than any investment is likely to earn'})));
   const boxRows=bx.open.map(c=>`<div class="pl-bx"><span class="ck-tag ck-${c.st==='none'?'bad':'mid'}">${ic(c.st==='none'?'alertc':'alert')}${esc(c.word||'')}</span><span><b>${c.t}</b> ${c.line?`· ${c.line}`:''}${c.gap?`. ${c.gap}`:''}</span></div>`).join('');
   const box=`<div class="card pl-box"><h2>First, the money box</h2>${bx.open.length?`<p class="sub">Spare money goes to these before either choice below.</p>${boxRows}
-    <p class="hint pl-free">${bx.inc?`After Your plan, <b>${fmt(bx.rem)} a month</b> is still free today.`:'Add your pay and spending to see what is free each month.'}${bx.ef?` Once the emergency money is full, ${fmt(bx.ef)} a month frees up, and then this choice is real.`:''} <a href="#" data-tab="needs" data-sub="plan">Open Your plan ›</a></p>`
-    :`<p class="pl-ok">${ic('okc')}<span>Your emergency money, medical cover and life cover are in place, so this choice is real.${bx.inc?` After Your plan, ${fmt(bx.rem)} a month is still free.`:''}</span></p>`}</div>`;
+    <p class="hint pl-free">${bx.inc?(agNoFree()||`After Your plan, <b>${fmt(bx.rem)} a month</b> is still free today.`):'Add your pay and spending to see what is free each month.'}${bx.ef?` Once the emergency money is full, ${fmt(bx.ef)} a month frees up, and then this choice is real.`:''} <a href="#" data-tab="needs" data-sub="plan">Open Your plan ›</a></p>`
+    :`<p class="pl-ok">${ic('okc')}<span>Your emergency money, medical cover and life cover are in place, so this choice is real.${bx.inc?' '+(agNoFree()||`After Your plan, ${fmt(bx.rem)} a month is still free.`):''}</span></p>`}</div>`;
   /* 2. the inputs */
   const pick=L.length>1?`<label class="pl-in">Which loan<select data-act="plLoan" aria-label="Which loan">${L.map(x=>`<option value="${esc(x.id)}"${x.id===l.id?' selected':''}>${esc(x.name||LOAN_TYPES[x.type]||'Loan')} · ${fmt(x.balance)} at ${plPct(x.rate)}</option>`).join('')}</select></label>`:'';
   const inputs=`<div class="pl-ins">
@@ -21753,7 +21761,7 @@ function mixMonthLine(B){
   const M=B.month, n=B.out.length, out=B.out.map(x=>x.k==='ef'?'emergency money':x.k==='ret'?'retirement money':esc(x.name)+' '+x.g.year);
   const band=n?`${n===1?'One pot is':n+' pots are'} outside ${n===1?'its':'their'} band (${listAnd(out)}): ${M.total?'new money goes to the short side first; moving money comes last.':'with no new money this month, each row says what to do, and moving money comes last.'}`:'Every pot is inside its band, so nothing needs to move.';
   if(!M.has) return 'Add your take-home pay and monthly spending in Income & spending, and Roots shares out this month’s money pot by pot. '+band;
-  if(!M.total) return (M.lines.length?'Your free money is used up before the pots get any this month: see Your plan. ':'Nothing needs new money this month: the safety net and the goals are covered. ')+band;
+  if(!M.total) return (M.lines.length?(agNoFree()?String(agNoFree()).replace(/<[^>]*>/g,'').replace(/ Add spending ›$/,'')+' ':'Your free money is used up before the pots get any this month: see Your plan. '): /* p4-agree */ 'Nothing needs new money this month: the safety net and the goals are covered. ')+band;
   const nm=L=>L.key==='ef'?'emergency':L.key==='ret'?'retirement':L.name, sf=M.lines.filter(L=>L.safe>0), eq=M.lines.filter(L=>L.eq>0);
   const part=(a,f)=>a.length>1?` (${a.map(L=>`${fmt(L[f])} ${esc(nm(L))}`).join(', ')})`:a.length?` (${esc(nm(a[0]))})`:'';
   const s=[M.safe>0?`put ${fmt(M.safe)} into safe money${part(sf,'safe')}`:'',M.eq>0?`${M.safe>0?'':'put '}${fmt(M.eq)} into shares, an index fund, Direct plan${part(eq,'eq')}`:''].filter(Boolean).join(' and ');
@@ -23930,8 +23938,12 @@ function chLogCard(){
    · agMonths(), agGoalT(), agFirst(): one way to say "for 10 months / about 3 years", the goal cells and a long first name.
    Shared functions changed in place (minimal edits, marked p4-agree): taxAsOf, fundCard, loanInfo, retireInfo, ydHTML, mbCells,
    mbSum, mbLadder, cuLadder, ypLines, gainCard, vDash, ownTiles, ownTileHTML, ownTileFold, ownHoldings, rtCard, planAskLines,
-   and the "for N months" lines of the emergency money (H4 how panel, Our mix, the fall plan, Goals). Function declarations only. */
+   and the "for N months" lines of the emergency money (H4 how panel, Our mix, the fall plan, Goals). Function declarations only.
+   Review round: reportHTML (money box count), ypView (past what comes in), ioSummary and plView (no left-over without spending),
+   mixMonthLine, goalsView and potGoalsHTML (one goal-group name), homeFire, renderFire and renderNeedsOut (first names),
+   P3S_GOALT and the older goal-name wrapper read agGoalT(). agNoFree(), agNames() and the last mbCells wrapper are new here. */
 function agFirst(nm){nm=String(nm||''); return nm.length>14?nm.split(/\s+/)[0]:nm} /* the same rule as drFirst and the Whose column */
+function agNames(t){t=String(t); for(const m of (state&&state.members)||[]){const nm=String(m.name||''); if(nm.length>14&&nm.includes(' ')) t=t.split(esc(nm)).join(esc(agFirst(nm)))} return t} /* every long family name in a line, as its first name */
 function agGoalT(k){return ({near:'Goals under 3 years away',mid:'Goals 3 to 7 years away',far:'Goals 7 or more years away'})[k]||''}
 function agMonths(mo){mo=Math.max(1,Math.round(+mo||0)); return mo>24?`about ${Math.round(mo/12)} years`:`${mo} month${mo===1?'':'s'}`}
 function agPct(A){return A&&A.put>0?(Math.abs(A.gain)/A.put*100).toFixed(1)+'%':'0%'}
@@ -23955,7 +23967,7 @@ function agLoCard(S,cu){
   if(!S||!S.inc) return h+`<p class="hint">${F.retired?'Add your pension and other income, and your spending, in Income & spending to see this.':'Add each earner’s take-home pay and your spending in Income & spending to see this.'}</p></div>`;
   if(!F.spent) return h+'<p class="hint">Add your monthly spending in Income & spending. Roots then knows what is left over each month and can share it out.</p><p class="hint"><a href="#" data-tab="flow" data-sub="out">Add spending ›</a></p></div>';
   let Y=null; try{Y=ypLines()}catch(e){}
-  if(F.idle<0) return h+row('Spending, premiums and investing past what comes in',fmt(-F.idle))+`<p class="hint">${F.retired?'That part comes from your savings each month.':'Nothing is left over to share out until this fits.'}</p><p class="hint"><a href="#" data-tab="needs" data-sub="plan">The same lines as Your plan ›</a>${cu?' <a href="#" data-tab="flow" data-sub="sum">Income & spending ›</a>':''}</p></div>`;
+  if(F.idle<0) return h+row(`Spending, ${state.loans.some(l=>l.balance>0&&l.emi>0)?'EMIs, ':''}premiums and investing past what comes in`,fmt(-F.idle))+`<p class="hint">${F.retired?'That part comes from your savings each month.':'Nothing is left over to share out until this fits.'}</p><p class="hint"><a href="#" data-tab="needs" data-sub="plan">The same lines as Your plan ›</a>${cu?' <a href="#" data-tab="flow" data-sub="sum">Income & spending ›</a>':''}</p></div>`;
   let r=row('Left after spending, EMIs and investing',fmt(S.free));
   if(Y){const g=k=>Y.L.filter(x=>x.k===k&&x.give>0), sum=a=>a.reduce((s,x)=>s+x.give,0), ef=g('ef'), lf=g('life'), gl=g('goal'), rt=g('ret');
     if(ef.length) r+=row('Step 2: emergency fund','−'+fmt(sum(ef)));
@@ -23968,6 +23980,13 @@ function agLoCard(S,cu){
       if(X&&X.health&&X.health.mo>0&&X.P.rem>0) r+=`<p class="hint">${fmt(X.health.mo)} of it is set aside for the health cover still to take, so ${X.free>=0?`${fmt(X.free)} is free`:`it is ${fmt(-X.free)} short`}.</p>`}}
   return h+r+`<p class="hint"><a href="#" data-tab="needs" data-sub="plan">The same lines as Your plan ›</a>${cu?' <a href="#" data-tab="flow" data-sub="sum">Income & spending ›</a>':''}</p></div>`;
 }
+/* one sentence for "what is free each month" when there is no left-over figure (no spending typed, or more going out than comes in); null when there is one */
+function agNoFree(){
+  const F=agFree(); if(!F.inc) return null;
+  if(!F.spent) return 'Add your monthly spending to see what is free each month. <a href="#" data-tab="flow" data-sub="out">Add spending ›</a>';
+  if(F.idle<0) return F.retired?`${fmt(-F.idle)} a month comes from your savings, so nothing is free yet.`:`${fmt(-F.idle)} a month more goes out than comes in, so nothing is free yet.`;
+  return null;
+}
 /* Ask Roots: the investments total, the gain and the yearly return, as Home and Investments show them */
 function agAskLines(){
   const A=agInv(''); if(!A.W&&!A.J) return '';
@@ -23977,6 +23996,8 @@ function agAskLines(){
   return '\n## Investments (computed by the app; the same figures as Home and Investments)\n'+L.join('\n')+'\n';
 }
 {const o=askContext; askContext=function(){let s=o.apply(this,arguments); try{s+=agAskLines()}catch(e){console.error(e)} return s}}
+/* the money box: every long family name in a cell's line, step and gap as its first name (after the other wrappers) */
+{const o=mbCells; mbCells=function(){const C=o.apply(this,arguments); try{for(const c of C||[]) for(const k of ['line','act','gap']) if(typeof c[k]==='string') c[k]=agNames(c[k])}catch(e){console.error(e)} return C}}
 /* p4-agree js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
@@ -25081,7 +25102,7 @@ function renderFire(){
   const el=$('#fireOut'); if(!el) return;
   const f=fire(), L=state.levers;
   if(!f){el.innerHTML='<p class="hint">Add your monthly expenses in Cash flow. Then you will see this.</p>';return}
-  const who=m=>adults().map(x=>esc(x.name)+' '+ageIn(x,m)).join(', '), R=f.R, stopYr=YEAR+f.yrs, stopped=f.known&&R===0;
+  const who=m=>adults().map(x=>esc(agFirst(x.name))+' '+ageIn(x,m)).join(', '), R=f.R, stopYr=YEAR+f.yrs, stopped=f.known&&R===0;
   const rows=f.rows.slice().sort((a,b)=>(a.target||0)-(b.target||0)), top=Math.max(...rows.map(r=>r.target||0),f.have,1);
   /* green: reached before the salary stops. amber: only by working up to 10 years longer. red: out of reach on this path. */
   const near=r=>r.late!==null&&r.late-R<=120, tlOf=r=>!r.target?'na':r.month!==null?'green':near(r)?'amber':'red';
@@ -25112,22 +25133,22 @@ function renderNeedsOut(){
   const el=$('#needsOut'); if(!el) return;
   const n=needs(), L=state.levers;
   if(!n){el.innerHTML=(state.members.length?'<p class="hint">Add your monthly expenses in Income &amp; spending. Then you will see this.</p>':'<p class="hint">Add your family members under Family › People, and your monthly expenses in Income &amp; spending. Then you will see this.</p>')+(state.members.length?`<p class="row" style="margin:10px 0 0"><button class="btn primary" data-tab="flow" data-sub="out">${ic('plus')}Add monthly spending</button></p>`:`<p class="row" style="margin:10px 0 0"><button class="btn primary" data-tab="guide" data-sub="people">${ic('plus')}Add your family</button></p>`);return}
-  const W=workPlan(), R=W.R, yr=YEAR+n.yrs, b=budget(), ad=adults(), young=ad.slice().sort((x,y)=>y.birth-x.birth)[0], at=m=>ad.map(x=>esc(x.name)+' '+ageIn(x,m)).join(', ');
+  const W=workPlan(), R=W.R, yr=YEAR+n.yrs, b=budget(), ad=adults(), young=ad.slice().sort((x,y)=>y.birth-x.birth)[0], at=m=>ad.map(x=>esc(agFirst(x.name))+' '+ageIn(x,m)).join(', '); /* p4-agree: first names */
   const ok=n.gap<=0, p=n.corpus?Math.min(1,n.proj/n.corpus):1, thatYr=n.yrs?`in ${yr}, in that year's rupees`:'today';
   const mc=monteCarlo({months:(n.yrs+n.span)*12,skipRE:true}), odds=mc.lasted, lo=Math.min(mc.p10[R],n.proj), hi=Math.max(mc.p90[R],n.proj);
   const k10=odds>=1?10:odds<=0?0:Math.min(9,Math.max(1,Math.round(odds*10))), in10=odds>=1?'10 times in 10':odds<=0?'0 times in 10':odds>.95?'more than 9 times in 10':odds<.05?'less than 1 time in 10':`about ${k10} time${k10===1?'':'s'} in 10`;
   /* who stops when: said plainly when the earners stop in different years, or have already stopped */
-  const gone=W.earn.filter(m=>!working(m)), stops=[...new Set(W.earn.map(W.stopOf))].length>1?W.earn.filter(working).map(m=>`${/^you$/i.test(m.name)?'You stop':esc(m.name)+' stops'} working in ${YEAR+W.stopOf(m)/12}`).join(', ')+'. ':'';
-  const goneTxt=gone.length?`${gone.map(m=>esc(m.name)).join(' and ')} ${gone.length>1?'have':'has'} reached retirement age (${gone.map(m=>m.retire).join(', ')}), so no salary and no new monthly investing is counted for ${gone.length>1?'them':esc(gone[0].name)} from now. If that is not right, change the retirement age in Family › People. `:'';
-  const outYr=n.out?YEAR+Math.floor((n.out-1)/12):0, outTxt=n.out?`On this path your investments run out in <b>${outYr}</b>${young?`, when ${esc(young.name)} is ${outYr-young.birth}`:''}.`:`On this path the money lasts till ${young?esc(young.name)+' is ':'age '}${L.life}.`;
+  const gone=W.earn.filter(m=>!working(m)), stops=[...new Set(W.earn.map(W.stopOf))].length>1?W.earn.filter(working).map(m=>`${/^you$/i.test(m.name)?'You stop':esc(agFirst(m.name))+' stops'} working in ${YEAR+W.stopOf(m)/12}`).join(', ')+'. ':'';
+  const goneTxt=gone.length?`${gone.map(m=>esc(agFirst(m.name))).join(' and ')} ${gone.length>1?'have':'has'} reached retirement age (${gone.map(m=>m.retire).join(', ')}), so no salary and no new monthly investing is counted for ${gone.length>1?'them':esc(agFirst(gone[0].name))} from now. If that is not right, change the retirement age in Family › People. `:'';
+  const outYr=n.out?YEAR+Math.floor((n.out-1)/12):0, outTxt=n.out?`On this path your investments run out in <b>${outYr}</b>${young?`, when ${esc(agFirst(young.name))} is ${outYr-young.birth}`:''}.`:`On this path the money lasts till ${young?esc(agFirst(young.name))+' is ':'age '}${L.life}.`;
   const f=fire(), trad=f&&f.rows[0], early=trad&&trad.target&&trad.month!==null&&yearIn(trad.month)<yr, RI=retireInfo();
   const lead=!n.yrs?`You have stopped working. ${ok?`Your investments can pay for your family till age ${L.life}.`:`Your investments may not last till age ${L.life}.`}`
-    :(RI.multi?`Your family's last salary stops in <b>${yr}</b>, when ${RI.whoLow} ${RI.verb} working (${RI.othersTxt}). `:`${RI.who.length===1&&!/^you$/i.test(RI.who[0])?esc(RI.who[0])+' plans':'You plan'} to stop working in <b>${yr}</b>. `)+(early?(trad.month===0?'Your investments can already pay for the life you live today, so work is optional now.':`On your current path work could become optional from <b>${yearIn(trad.month)}</b> (${at(trad.month)}).`)
+    :(RI.multi?`Your family's last salary stops in <b>${yr}</b>, when ${RI.whoLow} ${RI.verb} working (${RI.othersTxt}). `:`${RI.who.length===1&&!/^you$/i.test(RI.who[0])?esc(agFirst(RI.who[0]))+' plans':'You plan'} to stop working in <b>${yr}</b>. `)+(early?(trad.month===0?'Your investments can already pay for the life you live today, so work is optional now.':`On your current path work could become optional from <b>${yearIn(trad.month)}</b> (${at(trad.month)}).`)
       :ok?`On your current path your investments can pay for your family from then till age ${L.life}.`
       :trad&&trad.late!==null&&trad.late-R<=120?`On your current path the money will be short then. If you kept working and investing, work could become optional from <b>${yearIn(trad.late)}</b>.`
       :'On your current path the money will be short then. See below what would close the gap.');
   el.innerHTML=`<p class="pn-lead">${lead}</p>${goneTxt||(stops&&!RI.multi)?`<p class="hint pn-note">${goneTxt}${RI.multi?'':stops}</p>`:''}<div class="tiles" style="margin-bottom:12px">
-    <div class="tile"><div class="l">${n.yrs?(RI.multi?'Last salary stops in':`${RI.who.length===1&&!/^you$/i.test(RI.who[0])?esc(RI.who[0])+' stops':'You stop'} working in`):'You stop working'}</div><div class="v">${n.yrs?yr:'Now'}</div><div class="n">${n.yrs?`${RI.multi?`${RI.lastTxt} · `:''}${yrsTxt(n.yrs)} from now · ages then: ${at(R)}`:'You have stopped working, so today\'s figures are used'}</div></div>
+    <div class="tile"><div class="l">${n.yrs?(RI.multi?'Last salary stops in':`${RI.who.length===1&&!/^you$/i.test(RI.who[0])?esc(agFirst(RI.who[0]))+' stops':'You stop'} working in`):'You stop working'}</div><div class="v">${n.yrs?yr:'Now'}</div><div class="n">${n.yrs?`${RI.multi?`${RI.lastTxt} · `:''}${yrsTxt(n.yrs)} from now · ages then: ${at(R)}`:'You have stopped working, so today\'s figures are used'}</div></div>
     <div class="tile"><div class="l">${n.yrs?'Monthly expenses then':'Monthly expenses now'}</div><div class="v">${fmt(n.annual/12)}</div><div class="n">What your investments must pay each month ${thatYr}. ${n.yrs?`That is ${n.pct}% of today's ${fmt(b.exp)}`:`That is what you spend today, ${fmt(b.exp)}`}${n.rent?`, less ${fmt(n.rent)} rent`:''}${n.yrs?`, after prices rise ${L.inflation}% a year (${fmt(n.base/12)} in today's prices)`:''}.</div></div>
     <div class="tile"><div class="l">${n.yrs?'Money needed then':'Money needed now'}</div><div class="v">${fmt(n.corpus)}</div><div class="n">${n.yrs?`In ${yr}, in that year's rupees. Same as ${fmt(n.today)} in today's prices. `:''}Enough to last ${yrsTxt(n.span)}, till age ${L.life}.${n.goalsAfter?` Includes ${fmt(n.goalsAfter)} for your goals after ${n.yrs?'that':'today'}.`:''}${n.loansAtR>0?` Includes ${fmt(n.loansAtR)} still owed on loans${n.yrs?' then':''}.`:''}</div></div>
     <div class="tile"><div class="l">${n.yrs?'Investments by then':'Investments today'}</div><div class="v">${fmt(n.proj)}</div><div class="n">${n.yrs?`What yours may grow to in ${yr}, in that year's rupees. `:''}${retNotTxt()}${n.goalsBefore?(n.short>0?` Your goals before then cost ${fmt(n.goalsBefore)}, which is more than you will have.`:` After paying ${fmt(n.goalsBefore)} for goals before then.`):''}</div></div></div>

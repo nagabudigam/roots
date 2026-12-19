@@ -1557,7 +1557,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const out=[], bad=[];
       for(const f of ['sample','single','big','retired']){ ({sample:()=>{${FX.sample}},single:()=>{${FX.single}},big:()=>{${FX.big}},retired:()=>{${FX.retired}}})[f]();
         const Y=ypLines(), ck=T('sugg','check'), lo=document.querySelector('.mb-lo-card'), lt=lo?lo.innerText.replace(/[\\u00a0\\u202f]/g,' '):'', yp=T('needs','plan'), short=Math.round(Y.need-Y.free);
-        const idle=agFree().idle, want=idle<0?lt.includes(fmt(-idle))&&!lt.includes('Still free'):short>0?lt.includes('Short each month')&&lt.includes(fmt(short)):lt.includes('Still free\\n'+fmt(Y.rem))&&yp.includes(fmt(Y.rem));
+        const idle=agFree().idle, want=idle<0?lt.includes(fmt(-idle))&&!lt.includes('Still free')&&yp.includes((agFree().retired?'From savings each month':'Past what comes in')+'\\n'+fmt(-idle))&&!yp.includes('Free each month'):short>0?lt.includes('Short each month')&&lt.includes(fmt(short)):lt.includes('Still free\\n'+fmt(Y.rem))&&yp.includes(fmt(Y.rem));
         const X=spSafe(); if(X&&X.health.mo>0&&X.P.rem>0&&short<=0&&!lt.includes(X.free>=0?fmt(X.free)+' is free':'it is '+fmt(-X.free)+' short')) bad.push(f+' health');
         if(!want) bad.push(f); out.push(f+' '+(idle<0?'past income '+fmt(-idle):short>0?'short '+fmt(short):'free '+fmt(Y.rem)))}
       ${FX.sample} const X=spSafe(), sm=T('flow','sum');
@@ -1577,6 +1577,34 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
         for(const [t,s] of R){const x=T(t,s); if(/NaN|undefined|\\[object|Infinity/.test(x)) bad.push(f+' '+t+'/'+s)}
         const S=mbSum(), h=T('dash',''); if(S.next&&!h.includes('Your next step · '+S.next.n+' of 11')) bad.push(f+' next step')}
       return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'clean'})`);
+    await check('p4-agree (review): Ask Roots’ Each month line follows agFree(): carer (no spending) gives no left-over figure; retired says the ₹14,833 comes from savings; single says ₹83,000 more than comes in; sample quotes the money box’s free', `${TXT}
+      const out=[], bad=[];
+      for(const f of ['carer','retired','single','sample']){ ({carer:()=>{${FX.carer}},retired:()=>{${FX.retired}},single:()=>{${FX.single}},sample:()=>{${FX.sample}}})[f]();
+        const F=agFree(), a=askContext().replace(/[\u00a0\u202f]/g,' '), ln=(a.match(/- Each month:[^\\n]*/)||[''])[0];
+        const ok=!F.spent?/NO left-over figure/.test(ln)&&!/NOT YET INVESTED|Spend-it/.test(ln):F.idle<0?ln.includes(fmt(-F.idle)+' a month MORE than comes in')&&(!F.retired||ln.includes('comes from savings'))&&!/NOT YET INVESTED/.test(ln):ln.includes('NOT YET INVESTED '+fmt(F.free))&&F.free===mbSum().free;
+        if(!ok) bad.push(f+': '+ln); out.push(f+' '+(F.spent?F.idle<0?'past '+fmt(-F.idle):'free '+fmt(F.free):'no spending'))}
+      return JSON.stringify({ok:!bad.length,why:(bad.join(' | ')||'')+' '+out.join(', ')})`);
+    await check('p4-agree (review): the cash-flow cell, Pay early or invest and Income & spending never show a left-over the money box does not (single: ₹83,000 more than comes in; carer: add spending, no “All within”, no “not yet invested”)', `${TXT}
+      const bad=[]; ${FX.single}
+      const cf=mbCells().find(c=>c.k==='cf'); if(!/^₹83,000 a month more than comes in/.test(cf.line.replace(/[\u00a0\u202f]/g,' '))) bad.push('single cf: '+cf.line);
+      const pp1=T('data','prepay'); if(/₹0 a month is still free/.test(pp1)||!/₹83,000 a month more goes out than comes in/.test(pp1)) bad.push('single prepay');
+      ${FX.carer}
+      const pp=T('data','prepay'), sm=T('flow','sum');
+      if(!/Add your monthly spending to see what is free each month/.test(pp)||/still free today/.test(pp)) bad.push('carer prepay');
+      if(/not yet invested|All within/.test(sm)||!/Add your monthly spending/.test(sm)) bad.push('carer summary');
+      ${FX.retired}; const lc=T('sugg','check'); if(/EMIs, premiums and investing past/.test(lc)) bad.push('retired side card names EMIs with no loan');
+      return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'single, carer and retired agree'})`);
+    await check('p4-agree (review): the Family Report counts the money box as Home and Check-up do (sample 4 of 11 filled; its Check-up table lists the 11 steps)', `${TXT}
+      const out=[], bad=[];
+      for(const f of ['sample','carer','retired']){ ({sample:()=>{${FX.sample}},carer:()=>{${FX.carer}},retired:()=>{${FX.retired}}})[f]();
+        const S=mbSum(), d=document.createElement('div'); d.innerHTML=reportHTML(); const t=(d.innerText||d.textContent).replace(/[\u00a0\u202f]/g,' '), ck=T('sugg','check');
+        if(!t.includes('Money box: '+S.filled+' of 11')||/essentials in place/.test(t)||!ck.includes(S.filled+' of 11 filled')||!t.includes('11 · Will')) bad.push(f); out.push(f+' '+S.filled+' of 11')}
+      return JSON.stringify({ok:!bad.length,why:(bad.length?'differs: '+bad.join(', ')+' · ':'')+out.join(', ')})`);
+    await check('p4-agree (review): one name per goal group: agGoalT() is P3S_GOALT and the Goals page headings; long names are first names in Retirement’s ages and the Life and Will cells (big family)', `${TXT} ${FX.sample}
+      const g=T('needs','goals'), same=['near','mid','far'].every(k=>agGoalT(k)===P3S_GOALT[k]);
+      ${FX.big}; const r=T('needs','retire'), C=mbCells(), lw=['life','will','med'].map(k=>{const c=C.find(x=>x.k===k); return c.line+' '+c.act+' '+c.gap}).join(' ');
+      const ok=same&&/Goals 3 to 7 years away/.test(g)&&/ages then: Sri \\d+, Lakshmi \\d+/.test(r)&&!/Sri Venkata \\d|Sri Venkata Satya/.test(r)&&!/Satya|Prasanna|Vikramaditya/.test(lw);
+      return JSON.stringify({ok,why:(r.match(/ages then: [^\\n·]*/)||[''])[0]+' · '+lw.slice(0,120)})`);
   }
   /* ---- p4-agree end ---- */
 
