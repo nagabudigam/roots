@@ -6623,6 +6623,10 @@ body[data-sec=plan] #needsOut .sc-rl a{text-decoration:none;font-weight:600;colo
   :root:not([data-theme="light"]) :is(body[data-sec=check],body[data-sec=plan]) .subnav button.on{color:#fff}}
 :root[data-theme="dark"] :is(body[data-sec=check],body[data-sec=plan]) .subnav .ind{background:#636366!important;border-color:rgba(255,255,255,.22)!important;box-shadow:0 1px 3px rgba(0,0,0,.5)!important}
 :root[data-theme="dark"] :is(body[data-sec=check],body[data-sec=plan]) .subnav button.on{color:#fff}
+/* the chosen tab's own dark fill (#2c2c2e, the track's colour) was painted over the indicator: with the indicator in place
+   the button is see-through, so the lighter indicator shows */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(body[data-sec=check],body[data-sec=plan]) .subnav:has(>.ind) button.on{background:transparent!important;box-shadow:none!important}}
+:root[data-theme="dark"] :is(body[data-sec=check],body[data-sec=plan]) .subnav:has(>.ind) button.on{background:transparent!important;box-shadow:none!important}
 /* Money box steps: a figure too long for the title's line goes whole onto the line under the title, so a wrapped figure
    never hangs at an odd indent with "· EMIs …" starting its second line */
 @media (min-width:561px){
@@ -6632,17 +6636,18 @@ body[data-sec=plan] #needsOut .sc-rl a{text-decoration:none;font-weight:600;colo
 body[data-sec=check] #main details.fold>summary>.ft>span .os-mk{white-space:nowrap}
 /* Books scorecard: "of 5 checks you follow" in normal letter-spacing, not the big figure's tight one */
 body[data-sec=check] .fbks-num small{letter-spacing:0}
-/* Life changes: the grey summary boxes in a row of cards are one height, so there is no empty gap above the steps */
-body[data-sec=check] .mm-g>.mm-c>.mm-you{align-self:stretch}
-/* Toast while a form sheet is open, wide window: bottom left, on the dimmed page beside the sheet, never over the sheet's
-   title, close button or footer buttons */
-@media (min-width:900px){
-  #toasts.sh-top{top:auto!important;bottom:20px!important;left:16px!important;right:auto!important;transform:none!important;width:min(340px,calc(216px + (100vw - 216px - 560px)/2 - 32px))!important}
-  html.mac-app.sb-off #toasts.sh-top{width:min(340px,calc((100vw - 560px)/2 - 32px))!important}
-}
-@media (min-width:900px) and (max-width:1139px){
-  html.mac-app.sb-off #toasts.sh-top{top:calc(6px + env(safe-area-inset-top))!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important;width:min(560px,calc(100vw - 32px))!important}
-}
+/* Life changes: the grey summary box and the steps are one block (JS wraps them in .mm-mid), so the box hugs its text and
+   the steps follow it straight away; titles start level and the button and book chips line up at the foot of each row */
+body[data-sec=check] .mm-g>.mm-c:has(>.mm-mid){grid-row:span 3;grid-template-columns:minmax(0,1fr)}
+body[data-sec=check] .mm-c>.mm-mid{display:flex;flex-direction:column;gap:8px;min-width:0}
+/* a long book chip ("Ch 5: Endowment, money-back …") wraps onto a second line inside the card instead of being cut off */
+body[data-sec=check] .mm-c .mm-bk{height:auto;min-height:24px;padding-block:3px;white-space:normal;text-align:left;line-height:1.3}
+/* Toast while a form sheet is open: JS (cpToastPlace) measures the sheet. Room beside it (a wide window): bottom left on the
+   dimmed page, as wide as that room allows. No room: at the top, centred on the sheet and as wide as it, and the sheet
+   gives up just enough height that the toast never covers its title, close button or top edge. */
+#toasts.sh-top.cp-side.cp-side{top:auto!important;bottom:20px!important;left:16px!important;right:auto!important;transform:none!important;width:var(--cp-w)!important}
+#toasts.sh-top.cp-top.cp-top{top:calc(6px + env(safe-area-inset-top))!important;bottom:auto!important;left:var(--cp-x)!important;right:auto!important;transform:translateX(-50%)!important;width:var(--cp-w)!important}
+body.cp-push .sheetbg .sheet{max-height:var(--cp-mh)!important}
 /* narrow window: the toast keeps to the top while a sheet is open (the bottom offset for the Ask button made it stretch
    from top to bottom over the whole form) */
 @media (max-width:899px){#toasts.sh-top{bottom:auto!important}}
@@ -6663,15 +6668,17 @@ body[data-sec=check] .mm-g>.mm-c>.mm-you{align-self:stretch}
   body[data-sec=plan] .pt-gt th:nth-child(1){width:24%} body[data-sec=plan] .pt-gt th:nth-child(2){width:22%;white-space:nowrap}
   body[data-sec=plan] .pt-gt th:nth-child(3){width:13%} body[data-sec=plan] .pt-gt th:nth-child(4){width:18%} body[data-sec=plan] .pt-gt th:nth-child(5){width:23%}
 }
-/* Retirement › In years of spending: when two of the book's marks sit too close for their labels, every other one has its
-   label lower down (JS sets .pl-lo), so "18× 26× 35×" never run together */
-body[data-sec=plan] .yd-tk.pl-lo::before{height:46px}
+/* Retirement › In years of spending: when the book's marks sit too close for their labels (with the amount under each), a
+   mark's label goes one row lower (JS sets .pl-lo and the stem length), so "18× 26× 35×" never run together */
+body[data-sec=plan] .yd-tk.pl-lo::before{height:var(--lo-h,46px)}
+@media (max-width:720px){body[data-sec=plan] .yd-tk small{display:block}}
 /* Your plan › "These lines need … more than is free": the ways out sit on one line when there is room; on a narrow
    window each is on its own line (a list), so a line never starts with a "·" separator (JS wraps it in .pl-sep) */
 body[data-sec=plan] .yp-note :is(button.lnk,a){min-height:0;height:auto;line-height:inherit;text-align:left;vertical-align:baseline}
 @media (max-width:760px){
-  body[data-sec=plan] .yp-note :is(.pl-sep,.pl-end){display:none}
+  body[data-sec=plan] .yp-note :is(.pl-sep,.pl-end,br.pl-br){display:none}
   body[data-sec=plan] .yp-note :is(:is(button.lnk,a):has(+.pl-sep),.pl-sep+:is(button.lnk,a)){display:block;width:fit-content;max-width:100%;padding:3px 0;white-space:normal}
+  body[data-sec=plan] .yp-note .pl-sep+:is(button.lnk,a):not(:has(+.pl-sep)){margin-bottom:6px}
 }
 /* p3-ui-fix-checkplan css end */
 </style>
@@ -23990,19 +23997,49 @@ function chLogCard(){
 {const f0=fmField; fmField=function(list,x,f){const r=f0.apply(this,arguments); try{if(list==='goals'&&Array.isArray(r)) return r.map(g=>Array.isArray(g)&&g[0]==='latest'&&g[4]===1?Object.assign(g.slice(),{4:0}):g)}catch(e){console.error(e)} return r}}
 function cpUiPass(){
   const M=document.getElementById('main'); if(!M||!state||document.body.dataset.sec!=='plan') return;
+  /* ruler: each mark's label (figure and amount) takes the first row where it touches nothing; row 0 also holds the
+     "0×" and end labels. Lower rows get a longer stem and the ruler grows to fit them. */
   for(const rl of M.querySelectorAll('.yd-rl')){
-    const tk=[...rl.querySelectorAll(':scope>.yd-tk')].sort((a,b)=>parseFloat(a.style.left)-parseFloat(b.style.left)); let prev=null;
-    for(const t of tk){t.classList.remove('pl-lo'); const b=t.querySelector('b'); if(!b) continue; const r=b.getBoundingClientRect();
-      if(prev&&r.left<prev.right+6){t.classList.add('pl-lo'); prev=null} else prev=r}
+    const tk=[...rl.querySelectorAll(':scope>.yd-tk')].sort((a,b)=>parseFloat(a.style.left)-parseFloat(b.style.left));
+    rl.style.height=''; for(const t of tk){t.classList.remove('pl-lo'); t.style.removeProperty('--lo-h')}
+    if(!tk.length||!rl.getClientRects().length) continue;
+    const rows=[[...rl.querySelectorAll(':scope>.yd-end')].map(e=>e.getBoundingClientRect()).map(r=>[r.left,r.right])], hit=(row,a,b)=>row.some(([l,r])=>a<r+6&&b>l-6);
+    const st=t=>parseFloat(getComputedStyle(t,'::before').height)||26; let lab=0, top=0, s0=26;
+    for(const t of tk){const r=t.getBoundingClientRect(); s0=st(t); lab=Math.max(lab,r.height-s0); let k=rows.findIndex(row=>!hit(row,r.left,r.right));
+      if(k<0){if(rows.length<3){rows.push([]); k=rows.length-1} else k=rows.length-1}
+      rows[k].push([r.left,r.right]); t._row=k; top=Math.max(top,k)}
+    const step=Math.ceil(lab)+2;
+    for(const t of tk) if(t._row){t.classList.add('pl-lo'); t.style.setProperty('--lo-h',(s0+t._row*step)+'px')}
+    if(top){const need=parseFloat(getComputedStyle(tk[0]).top)+s0+top*step+lab+6; if(need>rl.offsetHeight) rl.style.height=Math.ceil(need)+'px'}
   }
   for(const n of M.querySelectorAll('.yp-note')){const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT); const L=[]; while(w.nextNode()) L.push(w.currentNode);
     for(const t of L){const p=t.previousSibling, nx=t.nextSibling; if(!p||p.nodeType!==1||!p.matches('button.lnk,a')||!/^[ \u00a0]·[ \u00a0]$/.test(t.nodeValue)||!nx||nx.nodeType!==1||!nx.matches('button.lnk,a')) continue;
       const sp=document.createElement('span'); sp.className='pl-sep'; sp.textContent='\u00a0· '; t.replaceWith(sp)}
     for(const a of n.querySelectorAll('.pl-sep+:is(button.lnk,a)')){const t=a.nextSibling; if(!t||t.nodeType!==3||t.nodeValue[0]!=='.') continue;
-      const e=document.createElement('span'); e.className='pl-end'; e.textContent='.'; t.nodeValue=t.nodeValue.slice(1); a.after(e)}}
+      const e=document.createElement('span'); e.className='pl-end'; e.textContent='.'; t.nodeValue=t.nodeValue.slice(1); a.after(e)}
+    /* a line break right after the last listed link (or its full stop) would leave a blank line once the links are a list */
+    for(const a of n.querySelectorAll('.pl-sep+:is(button.lnk,a)')){let x=a.nextSibling; if(x&&x.nodeType===1&&x.classList.contains('pl-end')) x=x.nextSibling;
+      while(x&&x.nodeType===3&&!x.nodeValue.trim()) x=x.nextSibling; if(x&&x.nodeName==='BR') x.classList.add('pl-br')}}
 }
-{const r0=render; render=function(){const v=r0.apply(this,arguments); try{cpUiPass()}catch(e){console.error(e)} return v}}
-{let cpW=0; addEventListener('resize',()=>{const w=innerWidth; if(w===cpW) return; cpW=w; try{cpUiPass()}catch(e){}})}
+/* Life changes: the summary box and the steps in one block, so the box hugs its text (see .mm-mid in the CSS) */
+{const m0=mmCard; mmCard=function(){const h=m0.apply(this,arguments); return typeof h==='string'?h.replace(/(<div class="mm-you">[\s\S]*?<\/ol>)(\s*<div class="mm-ft">)/,'<div class="mm-mid">$1</div>$2'):h}}
+/* Toast while a form sheet is open: placed from the sheet's real position (CSS: #toasts.cp-side / .cp-top, body.cp-push) */
+function cpToastPlace(){
+  const box=document.getElementById('toasts'), B=document.body; if(!box||!B) return;
+  const clear=()=>{box.classList.remove('cp-side','cp-top'); B.classList.remove('cp-push')};
+  const bg=document.querySelector('.sheetbg'), sh=bg&&bg.querySelector('.sheet');
+  if(!box.classList.contains('sh-top')||!sh||!box.querySelector('.toast')){clear(); return}
+  B.classList.remove('cp-push'); const r=sh.getBoundingClientRect(), W=innerWidth, room=r.left-32;
+  if(W>=900&&room>=380){box.classList.remove('cp-top'); box.classList.add('cp-side'); box.style.setProperty('--cp-w',Math.min(440,room)+'px'); return}
+  box.classList.remove('cp-side'); box.classList.add('cp-top');
+  box.style.setProperty('--cp-x',(r.left+r.width/2)+'px'); box.style.setProperty('--cp-w',Math.min(r.width-(W<900?32:0),560,W-32)+'px');
+  const need=Math.ceil(box.getBoundingClientRect().bottom)+8; if(r.top>=need) return;
+  const mid=getComputedStyle(bg).alignItems==='center';
+  B.style.setProperty('--cp-mh',Math.max(240,mid?innerHeight-2*need:innerHeight-need)+'px'); B.classList.add('cp-push')
+}
+{const t0=toast; toast=function(){const v=t0.apply(this,arguments); try{const box=document.getElementById('toasts'); if(box&&!box._cpObs){box._cpObs=new MutationObserver(()=>{try{cpToastPlace()}catch(e){}}); box._cpObs.observe(box,{childList:true})} cpToastPlace()}catch(e){console.error(e)} return v}}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{cpUiPass()}catch(e){console.error(e)} try{cpToastPlace()}catch(e){console.error(e)} return v}}
+{let cpW=0; addEventListener('resize',()=>{try{cpToastPlace()}catch(e){} const w=innerWidth; if(w===cpW) return; cpW=w; try{cpUiPass()}catch(e){}})}
 /* p3-ui-fix-checkplan js end */
 
 function pageHead(){
