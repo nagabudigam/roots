@@ -1503,6 +1503,43 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
   }
   /* ---- p3-files end ---- */
 
+  /* p4-learn */
+  /* ---- p4-learn (Wave 4): Roots' own Learn notes (www/knowledge/roots-notes.js), the "Learn ·" links on each new page,
+     and the Family Report's Your plan, Tax, Our money rules and Taking money out. Made-up families: desktop/fixtures/mix-madeup.js ---- */
+  { const FX = require('./fixtures/mix-madeup.js');
+    const BAD = `const junk=t=>/NaN|undefined|Infinity|\\[object|\\{\\{/.test(t), words=t=>/\\b(buy|buying|sell|selling|sold|best|recommended)\\b/i.test(t);`;
+    await check('p4-learn: 18 Roots’ notes load, each opens a real page, its tax figures come from Settings › India rules, and no note names a buy, a sell or a best', `${S} ${BAD}
+      const T=rnTopics(), subs=Object.values(SH_SUBS).flat(), bad=T.filter(t=>!Array.isArray(t.at)||!rnAtName(t)||(SH_SUBS[shItemOf(t.at[0],t.at[1])]&&!subs.some(x=>x[0]===t.at[0]&&x[1]===t.at[1])));
+      const txt=T.map(t=>{const y=rnFillT(t); return [y.title,y.summary,...(y.rules||[]),y.ok||'',y.india||''].join(' ')}).join(' ');
+      const reg=rnFillT(T.find(t=>t.id==='rn-gains')), lim=fmt(rule('ltcg.limit'));
+      const ok=T.length===18&&new Set(T.map(t=>t.id)).size===18&&!bad.length&&!junk(txt)&&!words(txt)&&(reg.summary+(reg.rules||[]).join(' ')+(reg.india||'')).includes(lim)&&/to check with a CA/.test(txt)&&rnBook().own===true;
+      return JSON.stringify({ok,why:T.length+' notes; bad routes '+bad.map(t=>t.id).join(',')+'; gains note shows '+lim})`);
+    await check('p4-learn: the money box and the library keep to the books: 4 read in full, 77 in the library, no Roots’ note in either; Ask Roots still finds the notes', `${S}
+      const full=lnFull(), lib=lnLib(), tp=lnTopics(), k=kbFind('old or new tax regime'), tx=kbText(kbTopics().find(t=>t.id==='rn-gains'));
+      const ok=full.length===4&&lib.length===77&&!full.some(b=>b.own)&&!lib.some(b=>b.own)&&!tp.some(t=>t.book.own)&&k.some(t=>t.id==='rn-regime')&&!/\\{\\{/.test(tx)&&tx.includes(fmt(rule('ltcg.limit')));
+      return JSON.stringify({ok,why:full.length+' in full, '+lib.length+' in the library; Ask finds '+(k[0]&&k[0].id)})`);
+    await check('p4-learn: Learn › Roots’ notes lists all 18 in groups with “How Roots works it out” and “See it in Roots”; a page’s Learn link opens its note', `${S} ${BAD}
+      tab='learn'; lnS.mode='own'; lnQ.q=''; render(); const m=document.getElementById('main'), t=m.textContent, n=m.querySelectorAll('#lnList details.ln-tp').length, see=m.querySelectorAll('[data-rnat]').length, seg=m.querySelector('.seg').innerText.replace(/\\s+/g,' ');
+      lnS.mode='box'; tab='needs'; sub.needs='draw'; render(); const c=document.querySelector('#main [data-p4ln="rn-buckets"]'); c&&c.click(); await new Promise(r=>setTimeout(r,60));
+      const open=tab==='learn'&&lnS.mode==='own'&&[...document.querySelectorAll('#lnList details.ln-tp')].some(d=>d.open&&d.dataset.id==='rn-buckets');
+      const ok=n===18&&see===18&&/How Roots works it out/.test(t)&&/Roots’ notes · 18/.test(seg)&&/Library · 77 books/.test(seg)&&!!c&&open&&!junk(t)&&!words(t);
+      lnS.mode='box'; return JSON.stringify({ok,why:n+' notes, '+see+' “See it” buttons; chip '+!!c+', opens '+open})`);
+    await check('p4-learn: every new page carries its “Learn ·” link on the sample, the made-up big family and a made-up single earner; an empty family gets them all but the cannot-work card, which needs an earner', `${BAD}
+      const out=[]; for(const f of [()=>{state=sample()},()=>{${FX.big}},()=>{${FX.single}},()=>{${FX.empty}}]){f(); const miss=[]; let t='';
+        for(const [tb,sb,id] of rnHelpMap()){tab=tb; sub[tb]=sb; POL.tab=id==='rn-cannotwork'?'other':'health'; render(); const c=document.querySelector('#main [data-p4ln="'+id+'"]'); if(!c) miss.push(id); else t+=c.innerText+' '}
+        out.push({miss,j:junk(t)})}
+      POL.tab='health'; tab='dash'; render(); const ok=out.slice(0,3).every(o=>!o.miss.length&&!o.j)&&out[3].miss.join()==='rn-cannotwork'&&!out[3].j;
+      return JSON.stringify({ok,why:out.map((o,i)=>['sample','big','single','empty'][i]+' '+(18-o.miss.length)+'/18'+(o.miss.length?' (no '+o.miss.join(',')+')':'')).join(', ')})`);
+    await check('p4-learn: the Family Report has 7 · Your plan, 8 · Tax, 9 · Our money rules, 10 · Taking money out and 11 · Family file, says the PDF is not locked, and is clean for five families', `${BAD}
+      const out=[]; for(const f of [()=>{state=sample()},()=>{${FX.single}},()=>{${FX.retired}},()=>{${FX.big}},()=>{${FX.empty}}]){f(); const h=reportHTML();
+        const a=h.indexOf('7 · Your plan'), b=h.indexOf('11 · Family file'), mid=h.slice(a,b).replace(/<[^>]+>/g,' ');
+        const eb=['7 · Your plan','8 · Tax','9 · Our money rules','10 · Taking money out'].every(x=>h.includes('<p class="eyebrow">'+x+'</p>'));
+        out.push({ok:eb&&a>0&&b>a&&!/7 · Family file/.test(h)&&/this PDF is not locked/.test(h)&&!/could not work this part out/.test(h)&&!junk(mid)&&!words(mid)&&/to check with a CA/.test(mid),n:mid.length})}
+      const s=(()=>{state=sample(); return reportHTML()})(), tax=s.includes(fmt(rule('ltcg.limit')))&&/Old or new regime, for each earner/.test(s)&&/Three buckets/.test(s)&&/Which account first/.test(s);
+      return JSON.stringify({ok:out.every(o=>o.ok)&&tax,why:out.map((o,i)=>['sample','single','retired','big','empty'][i]+(o.ok?' ok ':' BAD ')+o.n).join(', ')})`);
+  }
+  /* ---- p4-learn end ---- */
+
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
   app.exit(fails || errors.length ? 1 : 0);
