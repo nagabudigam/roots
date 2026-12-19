@@ -116,8 +116,8 @@ app.whenReady().then(async () => {
     ['professional', 'needs/plan', '#hoHelp', /Get help from a professional/], ['notthere', 'guide/pack', '', /printable pack/], ['readonly', '', '.ho-ro', /read-only copy/]];
   const p4Go = async (key, word) => JSON.parse(await js(`askAct('askClear'); stg.open=false; tab='dash'; render();
     const t=${JSON.stringify(word || key)}, sp=askSplit('Here it is.\\nGO: '+t+' | Open it\\nNEXT: a | b'), a=sp.acts[0]||{}; if(a.kind==='go') askGoTo(a.key); await new Promise(r=>setTimeout(r,250));
-    const k=p4AskKey(), pg=askPage(), i=pg.indexOf('Key figures on this screen'), add=i<0?'':pg.slice(i), chips=[...document.querySelectorAll('#askPanel .ask-chips button')].map(b=>b.textContent);
-    return JSON.stringify({kind:a.kind||'', go:a.key||'', label:a.label||'', at:tab+'/'+(sub[tab]||''), k, stg:stg.open?stg.tab:'', add, chips, sugg:P4_SUGG[k]||null, more:/More GO keys[^\\n]*\\b${key}\\b = /.test(pg)||/key is one of: [^\\n]*\\b${key}\\b/.test(ASK_SYS)})`));
+    const k=p4AskKey(), pg=askPage(), i=pg.indexOf('\\nKey figures '), add=i<0?'':pg.slice(i+1), chips=[...document.querySelectorAll('#askPanel .ask-chips button')].map(b=>b.textContent);
+    return JSON.stringify({kind:a.kind||'', go:a.key||'', label:a.label||'', at:tab+'/'+(sub[tab]||''), k, stg:stg.open?stg.tab:'', add, chips, sugg:askSugg(), more:/More GO keys[^\\n]*\\b${key}\\b = /.test(pg)||/key is one of: [^\\n]*\\b${key}\\b/.test(ASK_SYS)})`));
   /* made-up figures for the two checks that need something typed: a bigger home's price and rent, and one credit score */
   await js(`window.confirm=()=>true; state=sample(); state.sample=false; state.lfHome={price:12000000,year:YEAR+3,rent:45000};
     state.credit=[{id:uid(),who:state.members[0].id,score:772,d:isoOf(Date.now()-20*864e5),src:'free',loans:1,at:isoOf(Date.now())}]; tab='dash'; render(); ask.open=true; askRender(); return 1`);
@@ -143,6 +143,17 @@ app.whenReady().then(async () => {
     const empty = Object.entries(r.out).filter(([k, n]) => !n && !(fam === 'empty family' && k === 'safespend')).map(([k]) => k);
     p4(!r.bad.length && !empty.length, `page context on a made-up ${fam}: every new page reads, with no NaN and no name the family did not type`, r.bad.concat(empty.map(k => k + ' has no lines')).join(' | ').slice(0, 600));
   }
+  /* two members whose first words clash get their full names (as the pages show them); an honorific is never the name */
+  { const r = JSON.parse(await js(`state=sample(); state.sample=false; state.members[0].name='Lakshmi Venkataraman'; state.members[1].name='Lakshmi Narayanan Iyer'; state.members[1].income=12*LAKH;
+      state.members[2].name='Sri Ravi Teja Kondapalli'; stg.open=false; tab='dash'; render(); const t=[...p4AskLines('cannotwork'),...p4AskLines('tax')].join('\\n');
+      return JSON.stringify({t, a:/- Lakshmi Venkataraman: /.test(t), b:/- Lakshmi Narayanan Iyer: /.test(t), bare:/- Lakshmi: /.test(t), sri:p4Nm(state.members[2])})`));
+    p4(r.a && r.b && !r.bare && r.sri === 'Ravi', 'two members named Lakshmi keep their full names in the page context; "Sri Ravi …" is Ravi', r.a && r.b && !r.bare && r.sri === 'Ravi' ? '' : JSON.stringify(r).slice(0, 500)); }
+  /* the starter chips fit the family: an empty family gets the page's older chips; no loans, no home-loan chip; Settings has its own */
+  { const r = JSON.parse(await js(`${FX.empty}; state.sample=false; stg.open=false; const o={}; for(const k of ['tax','mix','safespend','draw']){askGoTo(k); await new Promise(r=>setTimeout(r,60)); o[k]=askSugg().join('|')}
+      ${FX.retired}; state.sample=false; stg.open=false; askGoTo('credit'); await new Promise(r=>setTimeout(r,60)); o.credit=askSugg().join('|'); askGoTo('readonly'); await new Promise(r=>setTimeout(r,60)); o.readonly=askSugg().join('|'); o.pg=askPage().split('\\n')[0];
+      stg.open=false; return JSON.stringify({o, e:Object.fromEntries(Object.entries(P4_EMPTY).map(([k,v])=>[k,v.join('|')])), ro:P4_SUGG.readonly.join('|')})`));
+    const ok = r.o.tax === r.e.tax && r.o.safespend === r.e.safespend && r.o.mix === r.e.mix && r.o.draw === r.e.draw && !/home loan/i.test(r.o.credit) && r.o.readonly === r.ro && /Settings open on its "Backup/.test(r.o.pg);
+    p4(ok, 'starter chips fit the family: starting chips on an empty page, none about a home loan with no loans, the read-only copy has its own; the screen line names the Settings tab', ok ? '' : JSON.stringify(r).slice(0, 700)); }
   await js(`state=sample(); state.sample=false; stg.open=false; tab='dash'; render(); return 1`);
   console.log(`p4-ask: ${p4Fail ? 'FAIL' : 'PASS'} (${p4Fail} miss${p4Fail === 1 ? '' : 'es'})`);
   console.log('read aloud', await js(`const t=Date.now(); const r=await rootsHost.voice.speak('You have ₹8 L in your emergency fund. Your SIP and EMI are fine.'); return JSON.stringify({ok:!!r.audio, engine:r.engine, voice:r.voice, kb:Math.round((r.audio||'').length*0.75/1024), ms:Date.now()-t, err:r.error})`));

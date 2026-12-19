@@ -23991,7 +23991,12 @@ function p4AskKey(){
 /* plain text from a line that may hold HTML (names inside are the family's own, already escaped once) */
 const p4Txt=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/&nbsp;|\u00a0/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 const p4Cut=(s,n)=>{s=p4Txt(s); return s.length>n?s.slice(0,n-1).replace(/[\s,;:·]+\S*$/,'')+'…':s};
-const p4Nm=m=>{if(!m) return 'Shared'; const n=String(m.name||'').trim(); return !n?'Someone':/^you$/i.test(n)?'You':n.length>14?n.split(/\s+/)[0]:n};
+/* a member's name as the pages show it (flFirst): the first word, past a leading honorific (Sri, Smt, Dr…); the full name when two
+   members share that first word, so the model never gets two people under one name */
+const P4_HON=/^(sri|shri|shree|sree|smt|srimati|shrimati|kumari|mr|mrs|ms|miss|dr|prof|late)\.?$/i;
+const p4First=n=>{const w=String(n||'').trim().split(/\s+/).filter(Boolean), i=w.findIndex(x=>!P4_HON.test(x)); return (i<0?w[0]:w[i])||''};
+const p4Nm=m=>{if(!m) return 'Shared'; const n=String(m.name||'').trim(); if(!n) return 'Someone'; if(/^you$/i.test(n)) return 'You';
+  const f=p4First(n); try{if(state.members.filter(x=>p4First(x.name).toLowerCase()===f.toLowerCase()).length>1) return n}catch(e){} return f};
 const p4Who=id=>id&&member(id)?p4Nm(member(id)):'Shared';
 const p4Pc=(x,d=1)=>isFinite(x)?(Math.round(x*100*Math.pow(10,d))/Math.pow(10,d))+'%':'—';
 const p4Yr=t=>t?new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
@@ -23999,7 +24004,7 @@ const P4_FY='as of FY 2026-27 · to check with a CA';
 const P4_PAGE={
   tax(){const F=txFamily(), L=[], fy=(typeof txAsOf==='function'?txAsOf():'As of FY 2026-27 · to check with a CA');
     if(!F||!F.X.length){const pen=(state.incomes||[]).some(i=>i&&i.type==='pension'&&+i.amount>0), ad=state.members.filter(m=>!isDep(m)), ret=ad.length&&ad.every(m=>!(+m.income>0)&&age(m)>=(m.retire||60));
-      L.push(F&&F.other.length?`- Roots works out tax for salaried earners only, for now: ${listAnd(F.other.map(p4Nm))} ${F.other.length===1?'has':'have'} pay that is not a salary. ${fy}.`:pen||ret?`- Roots works out tax on a salary only, for now. Tax on a pension, interest and rent is not worked out yet: check it with a CA. ${fy}.`:`- No salary to work tax on yet: the page asks for each earner's salary before tax (or take-home pay). ${fy}.`); return L}
+      L.push(F&&F.other.length?`- Roots works out tax for salaried earners only, for now: ${listAnd(F.other.map(p4Nm))} ${F.other.length===1?'has':'have'} pay that is not a salary. ${fy}.`:pen||ret?`- Roots works out tax on a salary only, for now. Tax on a pension, interest and rent is not worked out yet. ${fy}.`:`- No salary to work tax on yet: the page asks for each earner's salary before tax (or take-home pay). ${fy}.`); return L}
     for(const x of F.X){const nm=p4Nm(x.I&&x.I.m);
       L.push(`- ${nm}: salary before tax ${fmt(x.gross)} a year${x.est>0?' (worked back from take-home pay)':''}; tax under the old regime ${fmt(x.old.total)}, under the new regime ${fmt(x.new.total)}; ${x.lower==='same'?'the same under both':`the ${x.lower} regime is lower by ${fmt(x.diff)} a year`}${x.need?`; the old regime would be lower only with about ${fmt(x.need)} more deductions`:''}${x.fall?`; the old regime stays lower unless deductions fall by about ${fmt(x.fall)}`:''}${x.off!=null&&!x.match?`; Roots' take-home works out ${fmt(Math.abs(x.off))} a year ${x.off>0?'more':'less'} than what was typed`:''}.`)}
     L.push(`- The family pays ${fmt(F.best)} a year with the lower regime for each earner (new regime for all: ${fmt(F.newT)}; old for all: ${fmt(F.oldT)}).`);
@@ -24008,21 +24013,31 @@ const P4_PAGE={
     L.push(`- Tax rules ${fy.replace(/^As of/,'as of')}. Roots does the sums; it files nothing.`); return L},
   gains(){const G=txGains(), S=txStep(), L=[]; if(!G) return L; const fy=`FY ${G.fy}-${String((G.fy+1)%100).padStart(2,'0')}`;
     L.push(`- ${fy}: long-term gains on equity funds and shares are tax-free up to ${fmt(G.lim)} a year for each person; above it ${G.ltRate}%; short-term gains ${G.stRate}%. Tax rules ${P4_FY}.`);
-    if(!G.people.length) L.push('- No equity funds or shares yet, so there are no gains to show.');
-    for(const p of G.people.slice(0,6)) L.push(`- ${p4Who(p.id)}: long-term gains taken out this year ${fmt(Math.max(0,p.ltG-p.ltL))}, tax-free room used ${fmt(p.used)}, left ${fmt(p.left)}; gains still in the units held: long-term ${fmt(p.ltHeld)}, short-term ${fmt(p.stHeld)}${p.tax>0?`; tax on what was taken out about ${fmt(p.tax)}`:''}${p.carLeft>0?`; a loss of ${fmt(p.carLeft)} carried from past returns is set off first`:''}.`);
-    if(S&&S.live.length) L.push(`- This year's step (take out and put back, so the gain is booked inside the tax-free room; it uses no new money): ${S.live.map(r=>`${p4Who(r.id)} ${fmt(r.book)}`).join(', ')}, by 31 March ${G.fy+1}; tax saved later about ${fmt(S.save)}. The safety net comes first.`);
+    if(!G.people.length){L.push('- No equity funds or shares yet, so there are no gains to show.'); return L}
+    /* holdings worth more than was put in, with no dates Roots knows (no statement, no lots, no since): txGains counts no gain for
+       them, so say that the gain is there but cannot be split yet, rather than let the model read ₹0 as "no gains" */
+    const unk={}; for(const h of G.H){if(!(+h.value>+h.invested&&+h.invested>0)) continue; let X=null; try{X=txLots(h)}catch(e){} if(X&&X.lots.length) continue;
+      const id=(X&&X.who)||'', v=unk[id]=unk[id]||{v:0,i:0}; v.v+=+h.value; v.i+=+h.invested}
+    const unkTxt=u=>`Roots does not know when the units now worth ${fmt(u.v)} were put in (${fmt(u.i)} put in, about ${fmt(u.v-u.i)} of gain on paper), so it cannot split that gain into long-term and short-term yet: drop a statement in Investments › Statements or add the lots`;
+    for(const p of G.people.slice(0,6)){const u=unk[p.id], kn=p.ltHeld>0||p.stHeld>0||p.held.length>0;
+      L.push(`- ${p4Who(p.id)}: long-term gains taken out this year ${fmt(Math.max(0,p.ltG-p.ltL))}, tax-free room used ${fmt(p.used)}, left ${fmt(p.left)}${kn||!u?`; gains still in the units held${u?' (where Roots knows the dates)':''}: long-term ${fmt(p.ltHeld)}, short-term ${fmt(p.stHeld)}`:''}${u?`; ${unkTxt(u)}`:''}${p.tax>0?`; tax on what was taken out about ${fmt(p.tax)}`:''}${p.carLeft>0?`; a loss of ${fmt(p.carLeft)} carried from past returns is set off first`:''}.`)}
+    const anyUnk=Object.keys(unk).length>0;
+    if(S&&S.live.length) L.push(`- This year's step (take out and put back, so the gain is booked inside the tax-free room; it uses no new money): ${S.live.map(r=>`${p4Who(r.id)} ${fmt(r.book)}`).join(', ')}, by 31 March ${G.fy+1}; tax saved later about ${fmt(S.save)}. The safety net comes first.${anyUnk?' Units with no dates are left out of it.':''}`);
+    else if(anyUnk) L.push('- No step worked out yet: Roots cannot tell which gains are long-term until it knows when the units were put in. Do not tell the family they have no gains.');
     else L.push('- No step this year: no one has long-term gains to book inside the room, or the room is used.');
     let X=null; try{X=txLosses()}catch(e){} if(X&&X.held>0) L.push(`- Losses still in the units held: ${fmt(X.held)}.`);
     return L},
   stress(){const X=scStress(), L=[]; if(!X){L.push('- Roots needs the family\'s ages, pay and spending before it can run the tests.'); return L}
-    const M=X.MC; L.push(`- 300-run market test: the money lasts in ${M.lasted} of ${RUNS} runs; ${M.yr<=YEAR?`now (${M.yr})`:`when the last salary stops (${M.yr})`} a bad run gives ${fmt(M.lo)}, a middle one ${fmt(M.mid)}, a good one ${fmt(M.hi)}, against ${fmt(M.need)} needed (${M.yr} rupees).`);
+    const M=X.MC, nd=`needed for living costs (Roots' retirement figure, before medical costs and each account's rules)`;
+    L.push(M.yr<=YEAR?`- 300-run market test, from now (work has stopped): the money lasts in ${M.lasted} of ${RUNS} runs; savings now ${fmt(M.likely)} against ${fmt(M.need)} ${nd}, in today's rupees.`
+      :`- 300-run market test: the money lasts in ${M.lasted} of ${RUNS} runs; when the last salary stops (${M.yr}) a bad run gives ${fmt(M.lo)}, a middle one ${fmt(M.mid)}, a good one ${fmt(M.hi)}, against ${fmt(M.need)} ${nd}, in ${M.yr} rupees.`);
     for(const t of X.tests){const st=p4Cut(t.step,170); L.push(`- ${p4Txt(t.t)}: ${(SC_V[t.v]||SC_V.na)[0]}.${st?' Step: '+st:''}`)}
     try{const F=scPastFile(); if(F){const r=scPast({},{lite:true}); if(r) L.push(`- Past markets (from the family's past-years file): the plan holds in ${r.held} of ${r.starts.length} start years (${(SC_V[r.verdict]||SC_V.na)[0]}).`)}}catch(e){}
     return L},
   plans(){const L=[], all=(Array.isArray(state.scenarios)?state.scenarios:[]).filter(s=>s&&typeof s==='object');
     const shown=[{name:'Today',patch:{},today:true},...all.filter(s=>!s.today&&s.show).slice(0,2)];
     for(const s of shown){let f=null; try{f=scFigures(s.patch||{})}catch(e){} if(!f) continue;
-      L.push(`- ${s.today?'Today (as the figures stand)':`Saved plan "${p4Cut(s.name,40)}" (${p4Cut((s.what||[]).join('; '),90)})`}: ${p4Txt(f.verdict.t)}; goals need ${fmt(f.goalsMo)} a month, ${fmt(Math.max(0,f.free))} is free; last salary stops ${f.lastYr<=YEAR?'already':f.lastYr}; retirement money likely ${fmt(f.likelyT)} against ${fmt(f.aimT)} needed (today's prices); ${f.outYr?`runs out in ${f.outYr}`:`lasts till ${f.young?p4Nm(f.young)+' is':'age'} ${f.life}`}; market test ${f.lasted} of ${RUNS}.`)}
+      L.push(`- ${s.today?'Today (as the figures stand)':`Saved plan "${p4Cut(s.name,40)}" (${p4Cut((s.what||[]).join('; '),90)})`}: ${p4Txt(f.verdict.t)}; goals need ${fmt(f.goalsMo)} a month, ${fmt(Math.max(0,f.free))} is free; last salary stops ${f.lastYr<=YEAR?'already':f.lastYr}; retirement money likely ${fmt(f.likelyT)} against ${fmt(f.aimT)} needed for living costs (Roots' retirement figure, in today's prices); ${f.outYr?`runs out in ${f.outYr}`:`lasts till ${f.young?p4Nm(f.young)+' is':'age'} ${f.life}`}; market test ${f.lasted} of ${RUNS}.`)}
     if(!L.length) L.push('- Roots needs the family\'s ages, pay and spending before it can compare plans.');
     const rest=all.filter(s=>!s.today&&!s.show).map(s=>p4Cut(s.name,30)); if(rest.length) L.push(`- Other saved plans, not shown: ${listAnd(rest.slice(0,5))}.`);
     L.push('- A saved plan never changes the family\'s own figures.'); return L},
@@ -24040,12 +24055,16 @@ const P4_PAGE={
     for(const p of C.people.filter(p=>p.last)) L.push(`- ${p4Nm(p.m)}: ${p.score} of 900 (${p.band.t})${p.fall?`, down ${p.fall} since the last report`:''}${p.old?', an old report':''}${p.match===false?`; the report shows ${p.loansReport} loan${p.loansReport===1?'':'s'}, Roots has ${p.loansRoots}`:''}.`);
     return L},
   draw(){const L=[]; const R=drRet(); if(!R){L.push('- Roots needs ages, pay and investments before it can work out taking money out.'); return L}
-    const S=drShare(), B=drBuckets(), T=drTax(), D=drBand(), yr=B?B.retY:YEAR;
-    L.push(`- With each account's rules and medical costs: likely ${fmt(R.likely)} against ${fmt(R.aim)} needed when the last salary stops (${yr} rupees): ${R.ok?'enough':'short by '+fmt(R.aim-R.likely)}.`);
-    if(S) L.push(`- First year's take-out: ${p4Pc(S.plan)} of the money; the most that lasts till ${state.levers.life} is ${p4Pc(S.trim)} a year; below ${p4Pc(S.raise)} spending can rise.`);
-    if(B) L.push(`- Three buckets in today's prices: 1 (cash and FDs, ${DR.b1Years} years of spending) ${fmt(B.b1)}; 2 (safe income: SCSS, PF, debt) ${fmt(B.b2)}; 3 (shares, about ${Math.round(B.eq*100)}%) ${fmt(B.b3)}${B.outside>0?`; outside the buckets (gold) ${fmt(B.outside)}`:''}. Income floor ${fmt(B.floor)} a month (SCSS interest and the NPS pension).`);
-    if(D) L.push(`- Spending band, a month in today's prices: the plan ${fmt(D.spendMo)}; raise below ${fmt(D.raiseMo)}; trim above ${fmt(D.trimMo)}; must-pay ${fmt(D.must)}. Roots' word: ${D.word}.`);
-    if(T) L.push(`- Rough yearly tax once work stops: about ${fmt(T.normal)} in today's prices, ${P4_FY}.`);
+    const S=drShare(), B=drBuckets(), T=drTax(), D=drBand();
+    if(!B||!(B.M0>0)){L.push('- Nothing to take out yet: the page asks for the family\'s investments first.'); return L}
+    const live=B.yrs===0, yr=B.retY, fl=[B.scss.length&&'SCSS interest',B.pen>0&&'the NPS pension'].filter(Boolean);
+    let penIn=0; try{penIn=(state.incomes||[]).filter(i=>i&&i.type==='pension').reduce((s,i)=>s+incMonthly(i),0)}catch(e){}
+    L.push(`- ${live?'Work has stopped, so this is the plan from now. ':''}All amounts on this page are in today's prices. Money ${live?'now':`when the last salary stops (${yr})`}, likely: ${fmt(B.M0)} with each account's rules (home and jewellery not counted)${S&&S.med>0?`; ${fmt(S.money/B.d)} of it left after medical costs`:''}.`);
+    if(S) L.push(`- First year's take-out: ${p4Pc(S.plan)} of the money left after medical costs; the most that lasts till ${state.levers.life} is ${p4Pc(S.trim)} a year; below ${p4Pc(S.raise)} spending can rise.`);
+    L.push(`- Three buckets: 1 (cash and FDs, ${DR.b1Years} years of spending) ${fmt(B.b1)}; 2 (safe income: SCSS, PF, debt) ${fmt(B.b2)}; 3 (shares, about ${Math.round(B.eq*100)}%) ${fmt(B.b3)}${B.outside>0?`; outside the buckets (gold) ${fmt(B.outside)}`:''}. Income floor: ${B.floor>=1?`${fmt(B.floor)} a month (${listAnd(fl)})`:'none yet (no NPS pension, and no SCSS)'}${penIn>0?`; a pension of ${fmt(penIn)} a month typed in Money in is not counted in this floor`:''}.`);
+    if(D) L.push(`- Spending band, a month: the plan ${fmt(D.spendMo)}; raise below ${fmt(D.raiseMo)}; trim above ${fmt(D.trimMo)}; must-pay ${fmt(D.must)}. Roots' word: ${D.word}.`);
+    if(T) L.push(`- Rough yearly tax ${live?'on the money now that work has stopped':'once work stops'}: about ${fmt(T.normal)} in today's prices, ${P4_FY}.`);
+    L.push(`- From the Retirement page, not shown on this screen: the aim with medical costs, less what the NPS pension pays, is ${fmt(R.aim)} against ${fmt(R.likely)} likely, in ${live?"today's":yr} rupees (${R.ok?'enough':'short by '+fmt(R.aim-R.likely)}). Roots' plain retirement figure for living costs only (on Retirement, Stress tests and Plans side by side) is ${fmt(R.n.corpus)} in the same rupees.`);
     return L},
   mix(){const B=mixBands(), L=[]; if(!B){L.push('- No investments yet, so there is no mix to show.'); return L}
     L.push(`- Each pot's share in shares against its right share, with a band of ${B.band} points either side:`);
@@ -24056,7 +24075,7 @@ const P4_PAGE={
     if(W) L.push(`- Willing (the family's answers): ${W.any?(W.cap!=null?`the most careful answer holds shares at most ${W.cap}%`:'as the dates allow'):'not answered yet (Family › People)'}.`);
     return L},
   moneyrules(){const R=mrRules(), L=[]; if(!R) return L; const F=R.fall;
-    L.push(`- Our money rules: ${R.stale?'changed after it was signed: print and sign again':R.signed.length?'signed on '+p4Yr(dayMs(R.signed.at(-1).at)):'not signed yet'}; the family looks at the money ${R.looks.length?listAnd(R.looks):'twice a year'}${R.next?`, next on ${p4Yr(R.next.t)}`:''}.`);
+    L.push(`- Our money rules: ${R.stale?'changed after it was signed: print and sign again':R.signed.length?'signed on '+p4Yr(dayMs(R.signed.at(-1).at)):'not signed yet'}; the family looks at the money ${R.looks.length?listAnd(R.looks.map(x=>(/^\d/.test(x)?'on ':'at ')+x)):'twice a year'}${R.next?`, next on ${p4Yr(R.next.t)}`:''}.`);
     if(R.B) L.push(`- Shares in each pot: ${R.B.pots.slice(0,6).map(x=>`${x.k==='ef'?'emergency':x.k==='ret'?'retirement':p4Cut(x.name,30)} ${Math.round(x.right*100)}% (band ${Math.round(x.lo*100)}–${Math.round(x.hi*100)}%)`).join('; ')}. Inside the band, leave it; outside, new money goes to the short side first.`);
     if(F.eq>0) L.push(`- If shares fall ${F.pc}%: ${fmt(F.eq)} in shares shows ${fmt(F.after)}, ${fmt(F.loss)} less on paper; net worth ${fmt(F.net)} to ${fmt(F.netAfter)}. ${F.sip?`Every SIP keeps going (${fmt(F.sip)} a month).`:'Keep investing every month.'}`);
     L.push(`- Before taking money out of any investment: wait ${R.wait} days, agree, a real change (a goal, its year, or a holding that no longer fits), and the exit worksheet (exit load, tax, cost difference, months to break even). Tax rules ${P4_FY}.`);
@@ -24072,7 +24091,7 @@ const P4_PAGE={
     L.push(`- ${Y.first.y} to ${Y.end.y}, in each year's own rupees. ${Y.working?`Years with a salary: ${Y.working}; paid from savings from ${Y.Ry}.`:'No salary years left: living costs come from savings each year.'}`);
     if(Y.working) L.push(`- Years spending more than comes in while working: ${Y.lastShort.length?listAnd(Y.lastShort.slice(0,6).map(String)):'none'}.`);
     if(Y.big.length) L.push(`- Biggest goal years: ${Y.big.map(r=>`${r.y} (${fmt(r.gsum)}: ${listAnd(r.goals.map(g=>p4Cut(g.n,30)))})`).join('; ')}.`);
-    L.push(`- Savings when the last salary stops: ${fmt(Y.atR)}. ${Y.out?`The investments run out in ${Y.out.y}.`:`In ${Y.end.y}: ${fmt(Y.end.sav)} (${fmt(Y.end.real)} in today's prices).`}${Y.gapYears.length?` Years savings cannot cover: ${listAnd(Y.gapYears.slice(0,5).map(String))}.`:''}`);
+    L.push(`- ${Y.working?'Savings when the last salary stops':'Savings now (work has stopped)'}: ${fmt(Y.atR)}. ${Y.out?`The investments run out in ${Y.out.y}.`:`In ${Y.end.y}: ${fmt(Y.end.sav)} (${fmt(Y.end.real)} in today's prices).`}${Y.gapYears.length?` Years savings cannot cover: ${listAnd(Y.gapYears.slice(0,5).map(String))}.`:''}`);
     return L},
   cannotwork(){const C=cannotWork(), L=[]; if(!C){L.push('- No earner in the family, so this check does not apply.'); return L}
     L.push(`- If an earner cannot work (an accident or an illness stops the salary): ${lfCwStatus(C).t}. Life cover pays nothing here: the earner is alive.`);
@@ -24090,7 +24109,7 @@ const P4_PAGE={
     let M=null; try{M=spLimitsNow()}catch(e){}
     if(M&&M.rows&&M.rows.length) L.push(`- Limits this month: ${M.rows.map(r=>`${p4Cut(r.l.name,30)} ${fmt(r.l.amt)}${r.spent!=null?`, ${fmt(r.spent)} spent (${r.st==='over'?'over':r.st==='pace'?'on pace to go over':r.st==='near'?'near the limit':'under'})`:''}`).join('; ')}${M.has&&M.past>0?`; about ${fmt(M.past)} past what is safe`:''}. If spending runs past the plan, the latest would-like goal is held back this month first.`);
     return L},
-  statements(){const F=flSum(), L=[]; if(!F) return L;
+  statements(){const F=flSum(), L=[]; if(!F) return L; if(!F.n&&!F.rows){L.push('- No figures and no statement files yet, so there is nothing to trace to a file.'); return L}
     L.push(`- Where the figures come from: ${F.files.n} of ${F.n} figures from files (${F.pct}% of the money, ${fmt(F.files.amt)}); ${F.typed.n} typed (${fmt(F.typed.amt)}); ${F.look.n} old (${fmt(F.look.amt)}). ${F.rows} file${F.rows===1?'':'s'} in the ledger, ${F.used} still in use.`);
     const N=flNext(); if(N.length) L.push(`- Next to drop: ${N.slice(0,4).map(o=>`${o.when}: ${p4Txt(o.what)}`).join('; ')}.`);
     const R=flRows().filter(r=>!r.undone).slice(0,3); for(const r of R){const I=flRowInfo(r); L.push(`- Ledger: ${p4Txt(I.title)}, added ${p4Yr(r.at)}: ${I.ch.length} figure${I.ch.length===1?'':'s'} changed${I.delta?` (${I.delta>0?'+':'−'}${fmt(Math.abs(I.delta))})`:''}${I.inUse?'':', no longer in use'}; a fresh one ${p4Txt(I.next.word)}.`)}
@@ -24101,7 +24120,7 @@ const P4_PAGE={
     return L},
   notthere(){const K=hoPack(), L=[]; if(!K) return L;
     L.push(`- If one of us is not there (a printable pack): ${K.at?`last refreshed ${p4Yr(K.at)}, next by ${p4Yr(K.next)}`:'not refreshed yet'}; ${K.gaps?`${K.gaps} gap${K.gaps===1?'':'s'} to fill`:'no gaps'}.`);
-    for(const F of K.months.slice(0,4)) L.push(`- If ${p4Nm(F.m)==='You'?'you are':p4Nm(F.m)+' is'} not there: ${fmt(F.can)} can be used at once; ${fmt(F.claimSure)} to claim after 30 days; each month ${fmt(F.pay)} still comes in against ${fmt(F.must)} must-pay costs and EMIs: ${F.diff<0?`${fmt(-F.diff)} short`:`${fmt(F.diff)} over`}.`);
+    for(const F of K.months.slice(0,4)) if(F.can||F.claimSure||F.pay||F.must) L.push(`- If ${p4Nm(F.m)==='You'?'you are':p4Nm(F.m)+' is'} not there: ${fmt(F.can)} can be used at once; ${fmt(F.claimSure)} to claim after 30 days; each month ${fmt(F.pay)} still comes in against ${fmt(F.must)} must-pay costs and EMIs: ${F.diff<0?`${fmt(-F.diff)} short`:`${fmt(F.diff)} over`}.`);
     return L},
   readonly(){const C=(Array.isArray(state.hoCopies)?state.hoCopies:[]).filter(x=>x&&x.at), L=[];
     L.push(`- Make a read-only copy: one web page, locked with its own password, that opens offline in any browser and changes nothing. ${C.length?`Copies made: ${C.length}, the last on ${p4Yr(C.at(-1).at)}.`:'No copy made yet.'} Roots keeps only the date, never the copy or the password.`);
@@ -24111,18 +24130,26 @@ function p4AskLines(key){
   const k=key||p4AskKey(), f=P4_PAGE[k]; if(!f||!state) return [];
   try{return (f()||[]).filter(Boolean).map(x=>(/^\s+-/.test(x)?'  ':'')+p4Txt(x))}catch(e){console.error(e); return []}
 }
+/* keys that are one card (or tab) inside a bigger page: the lines are about that part of the screen */
+const P4_CARD=new Set(['credit','cannotwork','rentorown','safespend','professional','readonly']);
 {const p0=askPage; askPage=function(){let s=p0.apply(this,arguments);
-  try{const k=p4AskKey(), L=p4AskLines(k); if(L.length) s+=`\nKey figures on this screen (${ASK_GO_NAME[k]||askWhere()}), worked out by Roots. Use these figures; do not work out your own:\n`+L.join('\n')}catch(e){console.error(e)}
+  /* Settings is a sheet over the page: name its tab and read the sheet, not the page under it */
+  try{if(typeof stg!=='undefined'&&stg.open){const el=document.getElementById('setp'), tn=((typeof ST_TABS!=='undefined'?ST_TABS:[]).find(x=>x[0]===stg.tab)||[0,0,'Settings'])[2];
+    let t=''; if(el){const c=el.cloneNode(true); c.querySelectorAll('svg,script,style,select').forEach(x=>x.remove()); t=askClean(c.innerText||c.textContent)}
+    s=`The family has Settings open on its "${tn}" tab, a sheet over the "${askWhere()}" screen.\nWhat that sheet shows (text only, may be cut short): ${t.slice(0,2500)}`}}catch(e){console.error(e)}
+  try{const k=p4AskKey(), L=p4AskLines(k), nm=String(ASK_GO_NAME[k]||askWhere()), pt=nm.split(' · ');
+    if(L.length) s+=`\nKey figures ${P4_CARD.has(k)&&pt.length>1?`from the "${pt.slice(1).join(' · ')}" part of this ${k==='readonly'?'sheet':'screen'} (${pt[0]})`:`for this screen (${nm})`}, worked out by Roots. Use these figures; do not work out your own. A line that names another page is from that page:\n`+L.join('\n')}catch(e){console.error(e)}
   try{s+=p4GoList()}catch(e){}
   return s}}
 /* starter questions for the page showing */
 const P4_SUGG={
-  tax:['Which regime is lower for us?','What would make the old regime lower?','What is section 123?'],
+  tax:['Which regime is lower for us?','What would make the old regime lower?','What counts under section 123 (earlier 80C)?'],
   gains:['What does booking gains mean?','How much tax-free room is left?','Do we pay tax on these gains?'],
   stress:['Which test is weakest for us?','What does the 300-run test mean?','What protects us in a bad decade?'],
   plans:['How do these plans differ?','Why does a goal wait?','What if we stop work at 55?'],
   prepay:['Pay early or invest: what decides it?','What is break-even growth?','Does the old regime change this?'],
   credit:['What does our credit score mean?','Should we pay off the home loan early?','When are we free of loans?'],
+  creditNone:['What does a credit score mean?','How do we see our credit score for free?','What lowers a credit score?'],
   draw:['How much can we take out each year?','What are the three buckets?','What tax after work stops?'],
   mix:['Which pots are outside their band?','Where does this month’s money go?','Is our mix too risky?'],
   moneyrules:['What do our money rules say?','What do we do in a big fall?','What is the exit worksheet?'],
@@ -24131,10 +24158,40 @@ const P4_SUGG={
   cannotwork:['What if an earner cannot work?','How much disability cover do we need?','How long does our emergency money last?'],
   rentorown:['Rent or own: which leaves us more?','What cash does the down payment need?','Can we manage the EMI?'],
   safespend:['How much is safe to spend this month?','What gives way if we spend more?','Where does our money go each month?'],
+  professional:['Can we afford our goals?','Are we saving enough for retirement?','When should we get a professional’s help?'],
+  readonly:['What is a read-only copy?','Who should get a read-only copy?','Can the copy change our figures?'],
   statements:['Which statements are due?','Where do our figures come from?','What did the last file change?'],
   notthere:['What money can the family use at once?','What happens in the first 30 days?','Which gaps should we fill first?']};
+/* does the page show figures (not its empty state)? If not, the page's older chips fit better */
+const P4_HAS={
+  tax:()=>{const F=txFamily(); return F&&F.X.length},
+  gains:()=>{const G=txGains(); return G&&G.people.length},
+  stress:()=>!!needs(), plans:()=>!!needs(), yearbyyear:()=>!!needs(),
+  draw:()=>{const B=drBuckets(); return B&&B.M0>0},
+  mix:()=>!!mixBands(), moneyrules:()=>!!mixBands(),
+  funds:()=>{const S=fhScore(); return S&&S.funds&&S.funds.length},
+  cannotwork:()=>!!cannotWork(),
+  safespend:()=>{const S=spSafe(); return S&&S.take>0},
+  professional:()=>!!needs(),
+  statements:()=>state.holdings.length>0,
+  notthere:()=>state.holdings.length>0||state.policies.length>0};
+/* chips for a page still in its empty state: questions that help a family start, never about figures it has not typed */
+const P4_START=['What should we add first?','How much do we need to retire?','How do goals and retirement fit together?'];
+const P4_EMPTY={
+  tax:['How is a salary taxed?','Old or new regime: what is the difference?','What counts under section 123 (earlier 80C)?'],
+  gains:['What is a long-term gain?','How are gains on funds taxed?','What does booking gains mean?'],
+  stress:P4_START, plans:P4_START, yearbyyear:P4_START, draw:P4_START, professional:P4_START,
+  mix:['What is an investment mix?','How much should be in shares?','What is an emergency fund?'], moneyrules:['What are money rules for?','How much should be in shares?','What is an emergency fund?'],
+  funds:['What is a Direct plan?','What does a fund cost us?','What is an index fund?'],
+  safespend:['How do we start a monthly plan?','What counts as must-pay?','How much should we save each month?'],
+  statements:['Which statements can we drop in?','What is a consolidated statement?','Do the files leave this Mac?']};
 function askSugg(){
-  try{const k=p4AskKey(); if(P4_SUGG[k]) return P4_SUGG[k]}catch(e){}
+  try{let k=p4AskKey();
+    if(k==='credit'&&!state.loans.some(l=>l&&+l.balance>0)) k='creditNone';
+    if(k==='credit'&&!state.loans.some(l=>l&&+l.balance>0&&/home/i.test((l.type||'')+' '+(l.name||'')))) return P4_SUGG.credit.filter(q=>!/home loan/.test(q)).concat('Should we pay off a loan early?');
+    const has=P4_HAS[k]; let ok=true; if(has){try{ok=!!has()}catch(e){ok=false}}
+    if(P4_SUGG[k]&&ok) return P4_SUGG[k]; if(!ok&&P4_EMPTY[k]) return P4_EMPTY[k]}catch(e){}
+  if(typeof stg!=='undefined'&&stg.open) return ASK_SUGG.safe;
   return ASK_SUGG[tab==='data'&&sub.data==='cover'?'cover':tab]||ASK_SUGG.dash;
 }
 /* p4-ask js end */
