@@ -6932,6 +6932,8 @@ body[data-sec=flow] .list.pn-wrap>.gh{padding-right:40px}
 /* p3-ui-fix-flowfamily css end */
 /* p4-e2e-forms css */
 .ob-why.p4f-left{margin-top:-4px}
+.ob-su #suMsg{scroll-margin-bottom:110px}
+.p4f-prog .p4f-pg{display:flex;gap:3px;min-width:0}.p4f-prog .p4f-pg i{min-width:0}
 /* p4-e2e-forms css end */
 </style>
 </head>
@@ -7703,7 +7705,7 @@ function simulate(o={}){
   const ls=state.loans.map(l=>{const b=+l.balance||0, r=(+l.rate||0)/1200, e=+l.emi||0; return {x:l,w:wt(l),b,r,e,sec:l.type==='secured',flat:b>0&&e<=b*r}});
   const earn=W.earn.map(m=>({id:m.id,pay:m.income/12,s:(m.hike??L.hike)/100,stop:W.stopOf(m)})), gapYears=!o.keep&&isFinite(R)&&earn.some(e=>e.stop<R);
   const nom=[],real=[],fin=[],contrib=[],owe=[],pin=[0],earned=[0],taken=[0],debt=[],pool=[], kinds=o.kinds?Object.fromEntries(Object.keys(BUCKETS).map(k=>[k,[]])):null; let cum=0,short=0,out=null,tookG=0,tookL=0; const ev=[]; /* v12: what makes the line dip: goals paid for, the last salary stopping */
-  const take=x=>{let p=0; for(const h of hs) if(!h.re&&!h.pot) p+=h.v; const f=p>x?1-x/p:0; for(const h of hs) if(!h.re&&!h.pot) h.v*=f; return Math.min(p,x)};
+  const take=(x,nopf)=>{let p=0; for(const h of hs) if(!h.re&&!h.pot&&!(nopf&&h.pf)) p+=h.v; const f=p>x?1-x/p:0; for(const h of hs) if(!h.re&&!h.pot&&!(nopf&&h.pf)) h.v*=f; return Math.min(p,x)}; /* p4-e2e-forms: nopf leaves PF and NPS alone */
   const spend=(x,m)=>{if(x<=0) return; const got=take(x); tookL+=got; if(got<x-1&&out===null) out=m};
   const snap=m=>{let f=0,re=0,d=0,ds=0,rp=0; for(const h of hs){if(h.re)re+=h.v*h.w; else{f+=h.v*h.w; if(!h.pot) rp+=h.v*h.w}} for(const l of ls){d+=l.b*l.w; if(l.sec)ds+=l.b*l.w}
     const fi=Math.max(0,f-ds), n=o.skipRE?(PM?Math.max(0,rp-ds):fi):Math.max(0,f+re-d); nom.push(n); pool.push(Math.max(0,rp-ds));real.push(n/Math.pow(1+infl,m/12));fin.push(fi);contrib.push(cum);owe.push(Math.max(0,d-ds));debt.push(d);
@@ -7729,7 +7731,7 @@ function simulate(o={}){
     for(const l of ls) if(l.b>0&&!l.flat) l.b=Math.max(0,l.b*(1+l.r)-l.e);
     for(const g of gs) if(g.m===m&&g.pot){let need=g.c, got=0; for(const h of hs) if(h.pot===g.pot){const a=Math.min(h.v,need); h.v-=a; need-=a; got+=a; h.pot=null} tookG+=got; if(got>1) ev.push({m,t:'goal',n:g.n,v:got})}
     for(const e of EV) if(e.m===m&&e.v<0){const got=take(-e.v); tookG+=got; if(got< -e.v-1) short+=-e.v-got}
-    for(const g of gs) if(g.m===m&&!g.pot){const got=take(g.c); tookG+=got; if(got>1) ev.push({m,t:'goal',n:g.n,v:got}); if(got<g.c-1) short+=g.c-got}
+    for(const g of gs) if(g.m===m&&!g.pot){const got=take(g.c,m<=R); /* p4-e2e-forms: a goal before work stops is never paid from PF or NPS, which stay for retirement (as drAccts says) */ tookG+=got; if(got>1) ev.push({m,t:'goal',n:g.n,v:got}); if(got<g.c-1) short+=g.c-got}
     pin.push(pi); earned.push(ge); taken.push(Math.max(0,f0+ge+pi-fsum()));
     if(AJ&&m===R) ajLump();
     snap(m);
@@ -9614,7 +9616,7 @@ function obBody(k){
       ${m.rel==='self'?'':`<button class="x ob-del" data-ob="delm" data-id="${m.id}" aria-label="Remove ${esc(obNm(m))}" title="Remove">${ic('x')}</button>`}</div>`;
     return {e:'Step 1 · See your money box',h:'Who is in your family?',w:'Add the people whose money you track and the people who depend on you. Ages are used for the retirement and insurance checks.',
       b:`<div class="ob-people">${state.members.map(card).join('')}</div>
-      <div class="ob-lbl">Quick add</div><div class="ob-chips">${OB_ADD.filter(([,,ps])=>!ps.every(([n,r])=>n&&state.members.some(m=>m.rel===r&&String(m.name||'').trim()===n))).map(([id,l])=>`<button type="button" class="ob-chip" data-ob="addm" data-k="${id}"${id==='spouse'&&sp?' disabled':''}>＋ ${l}</button>`).join('')}</div>
+      <div class="ob-lbl">Quick add</div><div class="ob-chips">${OB_ADD.filter(([id,,ps])=>!ps.every((p,i)=>p[0]&&p4fQa(id,i))).map(([id,l])=>`<button type="button" class="ob-chip" data-ob="addm" data-k="${id}"${id==='spouse'&&sp?' disabled':''}>＋ ${l}</button>`).join('')}</div>
       <div class="ob-lbl">Where does your family live?</div><div class="ob-city">${obSeg('data-ob="city"',state.city||'',[['metro','Big city (metro)'],['city','Smaller city'],['town','Town or village']])}</div>
       <p class="ob-est">Hospital bills are higher in big cities, so this sets how much medical cover Roots suggests.</p>
       ${sp?`<div class="ob-note">${ic('users')}<span>Should ${esc(obNm(sp))} be able to open Roots too? You can give ${esc(obNm(sp))} their <b>own passcode</b> in the last step.</span></div>`:''}`};
@@ -9776,7 +9778,7 @@ function vOb(){
   const b=obBody(cur); if(NUM.includes(cur)&&b.e) b.e=b.e.replace(/^Step \d+/,'Step '+(NUM.indexOf(cur)+1));
   const skipped=fin?NUM.filter(k=>o.skip.includes(k)&&!o.done.includes(k)).length:0;
   const foot=b.foot===false?'':`<div class="ob-foot">${ix>0?'<button class="btn" data-ob="back">Back</button>':''}<span class="ob-sp"></span><span class="ob-hint">Everything can be changed later</span><button class="btn ob-skip" data-ob="skip">Skip for now</button>${b.cont===false?'':`<button class="btn primary" data-ob="next">${b.cont||'Continue'}</button>`}</div>`;
-  const mini=`<div class="ob-mini"><div class="ob-mt"><span>Your money box</span><b>${S.filled} of 11</b></div><div class="ob-mcs" aria-hidden="true">${S.C.map(c=>`<i class="${c.st}"></i>`).join('')}</div><div class="ob-ms">${obPaperLine()}</div></div>`;
+  const mini=`<div class="ob-mini"><div class="ob-mt"><span>Your money box</span><b>${S.filled} of 11</b></div><div class="ob-mcs" aria-hidden="true">${S.C.map(c=>`<i class="${c.st}" data-k="${c.k}"></i>`).join('')}</div><div class="ob-ms">${obPaperLine()}</div></div>`;
   return `<div class="ob-drag"></div><div class="ob-wz"><aside class="ob-rail" aria-label="Setup steps"><div class="ob-brand"><span class="ob-logo">${ic('home')}</span>Roots</div>
     <div class="ob-prog"><div class="ob-pt"><span>${fin?(skipped?`Setup finished · ${skipped} skipped`:'All steps done'):cur==='box'?'Your money box':`Step ${NUM.indexOf(cur)+1} of ${NUM.length}`}</span><span>${fin?'':left?`about ${left} min ${pre?'to your box':'left'}`:'last step'}</span></div><div class="ob-pb" role="progressbar" aria-valuemin="0" aria-valuemax="${NUM.length}" aria-valuenow="${dn}" aria-label="${dn} of ${NUM.length} steps done"><i style="width:${fin?100:dn/NUM.length*100}%"></i></div>${assets>0?`<div class="ob-sofar">So far: <b data-obsum="assets">${fmt(assets)}</b> you own</div>`:''}</div>
     ${mini}<ol class="ob-steps">${rail}</ol>
@@ -9802,7 +9804,8 @@ async function obAct(a,t){
   if(a==='home') return obClose(true);
   if(a==='ck'){if(setupV&&setupV.ob) setupV=null; o.open=false; o.fin=o.fin||Date.now(); tab='sugg'; sub.sugg='check'; save(); render(); window.scrollTo(0,0); return}
   if(a==='addm'){const q=OB_ADD.find(x=>x[0]===d.k); if(!q) return; let first='';
-    for(const [n,rel] of q[2]){const m={...fmNew('members'),name:n,rel}; state.members.push(m); first=first||m.id}
+    q[2].forEach(([n,rel],i)=>{if(n&&p4fQa(q[0],i)) return; const m={...fmNew('members'),name:n,rel}; if(n) m.qa=q[0]+':'+i; state.members.push(m); first=first||m.id}); /* p4-e2e-forms: only the people not added yet */
+    if(!first) return;
     save(); obFoc=`[data-obf="members:${first}:name"]`; render(); return}
   if(a==='delm'){const m=member(d.id); if(!m) return; const has=[...state.holdings,...state.loans,...state.policies,...state.incomes].some(x=>x.owner===m.id);
     if(has) return toast(`${esc(obNm(m))} owns things in Roots. Change who owns them first, then remove ${esc(obNm(m))}.`);
@@ -9845,11 +9848,12 @@ async function obAct(a,t){
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-ob]'); if(!t||locked||!state||t.disabled) return; e.preventDefault(); obAct(t.dataset.ob,t)});
 document.addEventListener('change',e=>{
   const el=e.target; if(!state||locked||!el.dataset) return;
-  if('obhh' in el.dataset){const o=state.onboard; if(!o) return; const v=parseAmt(el.value); if(v===null) return toast(`Could not read “${esc(el.value)}”. Type it like 85,000, 85k or 1.2L.`);
+  if('obhh' in el.dataset){const o=state.onboard; if(!o) return; const v=parseAmt(el.value); if(v===null||v<0){const typed=el.value, hx=state.expenses.find(y=>y.id===o.hh); el.value=hx&&hx.amount?grp(hx.amount):''; return toast(/^\s*[-−–]/.test(typed)?'An amount cannot be below zero. Type it without the minus sign.':`Could not read “${esc(typed)}”. Type it like 85,000, 85k or 1.2L.`)} /* p4-e2e-forms */
     let x=state.expenses.find(y=>y.id===o.hh); if(!x&&v){x={...fmNew('expenses'),name:'Household spending',kind:'essential'}; state.expenses.push(x); o.hh=x.id}
     if(x) x.amount=v; el.value=v?grp(v):''; save(); return}
   if('obef' in el.dataset){const o=state.onboard; if(!o) return; const v=parseAmt(el.value);
-    if(v===null||v<0) return toast(`Could not read “${esc(el.value)}”. Type it like 3,00,000, 3L or 50k.`); if(v>AMT_MAX) return toast('That looks too big. The most you can type here is ₹10,000 Cr.');
+    if(v===null||v<0||v>AMT_MAX){const typed=el.value, hx=state.holdings.find(y=>y.id===o.efId); el.value=hx&&hx.value?grp(hx.value):''; /* p4-e2e-forms: a refused amount puts back what is saved */
+      return toast(v>AMT_MAX?'That looks too big. The most you can type here is ₹10,000 Cr.':/^\s*[-−–]/.test(typed)?'An amount cannot be below zero. Type it without the minus sign.':`Could not read “${esc(typed)}”. Type it like 3,00,000, 3L or 50k.`)}
     let h=state.holdings.find(y=>y.id===o.efId);
     if(!v){if(h) state.holdings=state.holdings.filter(y=>y!==h); delete o.efId}
     else{if(!h){const s=obSelf(); h={...fmNew('holdings',s?s.id:''),cls:'cash',name:'Emergency fund',ef:true}; state.holdings.push(h); o.efId=h.id} h.value=v; h.asOf=Date.now(); h.src={how:'typed',at:isoOf(Date.now())}}
@@ -9858,7 +9862,8 @@ document.addEventListener('change',e=>{
   const f=el.dataset.obf; if(!f) return;
   const [list,id,field]=f.split(':'), x=(state[list]||[]).find(y=>y.id===id); if(!x) return;
   let v=el.value;
-  if('amt' in el.dataset){v=parseAmt(v); if(v===null&&/^\s*[-−–]/.test(el.value)) return toast('An amount cannot be below zero. Type it without the minus sign.'); if(v===null||v<0) return toast(`Could not read “${esc(el.value)}”. Type it like 25,00,000, 12L or 1.2cr.`); if(v>AMT_MAX) return toast('That looks too big. The most you can type here is ₹10,000 Cr.'); el.value=v?grp(v):''}
+  if('amt' in el.dataset){const typed=el.value, back=()=>{const w=field==='incomeM'?Math.round((x.income||0)/12):+x[field]||0; el.value=w?grp(w):''}; /* p4-e2e-forms: a refused amount puts back what is saved */
+    v=parseAmt(v); if(v===null&&/^\s*[-−–]/.test(typed)){back(); return toast('An amount cannot be below zero. Type it without the minus sign.')} if(v===null||v<0){back(); return toast(`Could not read “${esc(typed)}”. Type it like 25,00,000, 12L or 1.2cr.`)} if(v>AMT_MAX){back(); return toast('That looks too big. The most you can type here is ₹10,000 Cr.')} el.value=v?grp(v):''}
   if(field==='incomeM') x.income=Math.round(v*12);
   else if(field==='birth'){const s=String(v).trim(); if(!s) x.birth=null; else{const r=numCheck('members',x,'birth',s); if(r.msg||r.v==null){el.value=x.birth??''; return toast(r.msg||`Type a year from 1900 to ${YEAR}.`)} x.birth=r.v; el.value=r.v}} /* p4-e2e-forms: the form's rule and words; the field shows what is saved */
   else if(field==='year'){const r=numCheck(list,x,'year',v); if(r.msg||r.v==null){el.value=x.year||''; return toast(r.msg||`Type a year from ${YEAR} to ${YEAR+60}.`)} x.year=r.v; el.value=r.v}
@@ -11494,7 +11499,7 @@ function fundBlock(x){
   const notes=[];
   if(p==='regular') notes.push(`<p class="fd-note warn">The direct plan of this fund costs about ${trim(mfGap(x))} percentage point less: about <b>${fmt(mfExtra(x))} a year</b> on ${fmt(x.value)}. Fine if the bank or agent gives you real advice. To change: start new SIPs in the direct plan; moving old units means selling them, which can mean tax.</p>`);
   if(o==='idcw') notes.push('<p class="fd-note warn">IDCW (once called “dividend”) pays part of your own money back to you, and it is taxed at your income-tax slab. Growth keeps it invested. For new SIPs, choose Growth.</p>');
-  const rom=x.cls==='eqmf'?'':`<div class="fd-r fd-w"><span class="fd-l">Risk-o-Meter${x.riskMeter?'':' <span class="fd-src">not set</span>'}</span><div class="fd-rom" role="radiogroup" aria-label="Risk-o-Meter">${Object.keys(ROM).map(r=>`<button type="button" role="radio" aria-checked="${x.riskMeter===r}" class="${x.riskMeter===r?'on':''}" style="--c:${ROM_C[r]}" data-fdset="riskMeter" data-v="${r}">${ROM[r]}</button>`).join('')}</div><span class="mn-h">The statement does not say this. Every fund shows the dial on its factsheet and app page. Click the one it shows; click it again to clear.</span></div>`;
+  const rom=x.cls==='eqmf'?'<div class="fd-r fd-w"><span class="fd-l">Risk-o-Meter</span><span class="mn-h">Not asked for an equity fund: nearly all of them show Very high. It matters for fixed-income funds, where it decides whether the fund counts as emergency money.</span></div>':`<div class="fd-r fd-w"><span class="fd-l">Risk-o-Meter${x.riskMeter?'':' <span class="fd-src">not set</span>'}</span><div class="fd-rom" role="radiogroup" aria-label="Risk-o-Meter">${Object.keys(ROM).map(r=>`<button type="button" role="radio" aria-checked="${x.riskMeter===r}" class="${x.riskMeter===r?'on':''}" style="--c:${ROM_C[r]}" data-fdset="riskMeter" data-v="${r}">${ROM[r]}</button>`).join('')}</div><span class="mn-h">The statement does not say this. Every fund shows the dial on its factsheet and app page. Click the one it shows; click it again to clear.</span></div>`;
   if(mfCredit(x)) notes.push(`<p class="fd-note warn"><b>Not counted as emergency money.</b> ${/credit risk/i.test(k.sub+' '+x.name)?'Credit risk funds lend to weaker companies and have stopped withdrawals before.':'Its Risk-o-Meter is high for money you may need in a hurry.'} Your emergency fund is counted without this ${fmt(x.value)}.</p>`);
   return `<h3 class="sh">${i.at?`From your statement · worth on ${dateTxt(x.asOf)}`:'About this fund'}</h3><div class="fd-box">${kind}
     ${row('Plan',seg('fundPlan',x.fundPlan||(p||'unsure'),[['direct','Direct'],['regular','Regular'],['unsure','Not sure']])+src(ps))}
@@ -16614,7 +16619,7 @@ function hdOwnCtl(list,x,label){
     const tot=Object.entries(sp).reduce((s,[k,v])=>s+(member(k)?+v||0:0),0), amt=list==='loans'?x.balance:x.value;
     if(typed) h+=`<div class="hd-split">${ms.filter(m=>!isDep(m)||sp[m.id]>0).map(m=>`<label>${esc(m.name)} (%)<input type="number" inputmode="decimal" min="0" max="100" data-opt data-bind="${list}:${x.id}:split.${m.id}" value="${sp[m.id]!=null?sp[m.id]:''}" placeholder="e.g. 50"></label>`).join('')}</div>`;
     const O=ownersOf(x), P=O.filter(o=>o.id), rest=O.find(o=>!o.id);
-    h+=`<p class="hd-own-n">${P.length?P.map(o=>`${esc(ownerName(o.id))} <b>${fmt((amt||0)*o.share)}</b>`).join(' · ')+(amt>0?` of ${fmt(amt)}`:''):'Not split yet: it counts under Shared until you split it.'}${tot>100?' <span class="tl-red">These add up to more than 100%. Lower one of them.</span>':rest&&P.length&&rest.share>.001?` · the other ${Math.round(rest.share*100)}% stays under Shared.`:''}</p>`;
+    h+=`<p class="hd-own-n">${P.length?P.map(o=>`${esc(ownerName(o.id))} <b>${fmt((amt||0)*o.share)}</b>`).join(' · ')+(amt>0?` of ${fmt(amt)}`:''):(ms.length>1?'Not split yet: until you split it, it counts as shared by the family, not under any one person.':'Not split yet: it counts under Shared until you split it.') /* p4-e2e-forms: the chip says Two or more people */}${tot>100?' <span class="tl-red">These add up to more than 100%. Lower one of them.</span>':rest&&P.length&&rest.share>.001?` · the other ${Math.round(rest.share*100)}% ${ms.length>1?'counts as shared by the family':'stays under Shared'}.`:''}</p>`;
     if(list==='holdings'&&P.length>1) h+=`<label class="hd-first">First name on the account<select data-bind="${list}:${x.id}:first"><option value="">Not chosen</option>${P.map(o=>`<option value="${o.id}"${x.first===o.id?' selected':''}>${esc(ownerName(o.id))}</option>`).join('')}</select></label>`;
     h+=`<p class="mn-h hd-own-h">${list==='loans'?'The split says how much of the loan each person owes, for net worth by person.':'How the account is run (“Joint: either one can use it”) stays a separate question under Details for your family. The split says whose money it is, for net worth by person. For tax, the bank’s slip is in the first-named holder’s name, and whose income it is depends on whose money went in. As of FY 2026-27 · to check with a CA.'}</p>`;
   }
@@ -25358,9 +25363,16 @@ function p3nvFix(){
    either metal has no monthly field), numCheck (You are), fmDone and fmClose (Undo), the data-bind change handler (a minus amount),
    obNm, obContinue, obAddP, obBody own (gold kind), the setup change handler (year of birth, minus amount, gold kind), suAct and
    sgAct (empty passphrase), recWords (24 different words), hdOwnCtl (no Shared chip for one person; tax line dated), ufDom (one
-   "Add:" label), the postHint wrapper (no second scheme question for PPF), the family step's Quick add, the subnav ResizeObserver. */
+   "Add:" label), the postHint wrapper (no second scheme question for PPF), the family step's Quick add, the subnav ResizeObserver.
+   Second round: simulate (a goal before work stops is never paid from PF or NPS), vOb's mini box (data-k on each cell), the setup
+   change handler (a refused amount puts back what is saved), the addm handler (only people not added yet, m.qa), hdOwnCtl (the
+   unsplit hint says "shared by the family"), fundBlock's Risk-o-Meter row (a note for equity funds). */
 function p4fIs(x){const n=String(x&&x.name||'').trim(); return x&&x.rel==='self'&&(!n||/^you$/i.test(n))?'You are':`${esc(n||'This person')} is`}
 function p4fNth(m){if(!m||m.rel==='self'||!state||!state.members) return ''; const same=state.members.filter(y=>y.rel===m.rel&&!String(y.name||'').trim()); return same.length>1&&same.includes(m)?' '+(same.indexOf(m)+1):''}
+/* Quick add in the family step: a person it added keeps a mark (m.qa), so renaming Mother keeps "+ Mother" away; an older record
+   counts a person with the default name and relation */
+function p4fQa(id,i){const q=OB_ADD.find(x=>x[0]===id), p=q&&q[2][i]; if(!p) return false; const tag=id+':'+i;
+  return state.members.some(m=>m.qa===tag||(!m.qa&&m.rel===p[1]&&String(m.name||'').trim()===p[0]))}
 function p4fGoldSel(h){const t=GOLD_T[h.gtype]?h.gtype:'physical';
   return `<span class="ob-use"><select data-obf="holdings:${h.id}:gtype" aria-label="What kind of gold" title="${esc(GOLD_T[t])}">${Object.keys(GOLD_SHORT).map(k=>`<option value="${k}" title="${esc(GOLD_T[k])}"${t===k?' selected':''}>${GOLD_SHORT[k]}</option>`).join('')}</select><small>What kind</small></span>`}
 /* an edit: what the list was when the form opened, so Saved can be undone */
@@ -25397,18 +25409,30 @@ const P4F_COV={term:'The person whose life is insured.',endow:'The person whose 
   if(typeof UF_MONTH!=='undefined') UF_MONTH.post='What you put in each month, for a post office RD.'}
 /* guided setup: a note from one step does not stay over the next */
 {const o=obGo; obGo=function(){for(const t of document.querySelectorAll('#toasts .toast[data-kind="msg"]')) t.remove(); return o.apply(this,arguments)}}
-/* guided setup: the box in the rail counts checks, and fills as steps are answered (a check not reached yet is grey, not red);
-   the finish screen names the steps not done yet */
+/* guided setup: the box in the rail counts checks, and fills as steps are answered: a Missing check is grey only while a step it
+   needs (P4F_CK; the current step counts) is not reached yet. The bar above each step has one mark per numbered step, grouped as
+   the rail is, so it says the same "Step 6 of 11". The finish screen names the steps not done yet. */
+const P4F_CK={cf:['pay'],ef:['safety','own'],med:['safety'],life:['safety'],near:['own','jgoal'],mid:['own','jgoal'],far:['own','jgoal'],ret:['pay','own','jret'],gold:['own'],home:['own'],will:['box']};
 function p4fLeft(){const o=state&&state.onboard; if(!o) return [];
   return OB_K.filter(k=>k!=='box'&&!o.done.includes(k)&&!(k==='lock'&&sec.key)&&!(k==='backup'&&(store.dir||state.lastExport)))}
+function p4fBar(ob){const cur=ob.step, ix=OB_K.indexOf(cur), G=[]; for(const x of OB_STEPS){if(x.g) G.push({t:x.g,ks:[],all:[]}); else if(G.length){G[G.length-1].all.push(x.k); if(x.k!=='box') G[G.length-1].ks.push(x.k)}}
+  const on=k=>OB_K.indexOf(k)<ix||ob.done.includes(k)||ob.skip.includes(k), g=G.find(z=>z.all.includes(cur)), N=OB_K.filter(k=>k!=='box'), n=N.indexOf(cur)+1;
+  return {g,n,N,html:`<div class="j2-prog p4f-prog" aria-hidden="true">${G.filter(z=>z.ks.length).map(z=>`<span class="p4f-pg" style="flex:${z.ks.length}">${z.ks.map(k=>`<i class="${k===cur?'half':on(k)?'on':''}"></i>`).join('')}</span>`).join('')}</div>
+    <div class="j2-progl"><span>${G.map(z=>`<span class="uf-pn">${z===g?`<b>${esc(z.t)}</b>`:esc(z.t)}</span>`).join(' · ')}</span></div>`}}
 {const o=vOb; vOb=function(){let s=o.apply(this,arguments); try{const ob=state.onboard, fin=ob&&ob.step==='done';
   s=s.replace(/(<div class="ob-mt"><span>Your money box<\/span><b>)(\d+) of (\d+)(<\/b>)/,'$1$2 of $3 checks$4');
-  if(!fin) s=s.replace(/(<div class="ob-mcs" aria-hidden="true">)([\s\S]*?)(<\/div>)/,(m,a,b,c)=>a+b.replace(/<i class="none"><\/i>/g,'<i></i>')+c);
-  else{const L=p4fLeft(), n=L.length;
-    s=s.replace(/<div class="ob-pt"><span>(?:Setup finished · \d+ skipped|All steps done)<\/span>/,`<div class="ob-pt"><span>${n?`Setup finished · ${fmCnt(n,'step','steps')} not done`:'All steps done'}</span>`);
-    if(n){s=s.replace('<div class="ob-eye">You’re set up</div>',`<div class="ob-eye">${fmCnt(n,'step','steps')} not done yet</div>`);
-      s=s.replace(/(<p class="ob-why">[\s\S]*?<\/p>)/,`$1<p class="ob-why p4f-left">Not done yet: ${L.map(k=>`<a href="#" data-ob="go" data-k="${k}">${esc(obStep(k).t||k)}</a>`).join(', ')}. Open any of them now, or later from Check-up.</p>`)}}
+  if(!fin){const cur=ob.step, ix=OB_K.indexOf(cur), seen=k=>{const i=OB_K.indexOf(k); return i<0||i<=ix||ob.done.includes(k)||ob.skip.includes(k)};
+    s=s.replace(/(<div class="ob-mcs" aria-hidden="true">)([\s\S]*?)(<\/div>)/,(m,a,b,c)=>a+b.replace(/<i class="none" data-k="(\w+)"><\/i>/g,(z,k)=>(P4F_CK[k]||['box']).every(seen)?z:`<i data-k="${k}"></i>`)+c);
+    const B=p4fBar(ob);
+    if(/<div class="j2-prog" aria-hidden="true">/.test(s)) s=s.replace(/<div class="j2-prog" aria-hidden="true">[\s\S]*?<\/div>\s*<div class="j2-progl">[\s\S]*?<\/span><\/div>/,()=>B.html);
+    if(B.g) s=s.replace(/<div class="ob-pt"><span>[^<]*<\/span><span>[^<]*<\/span><\/div>/,()=>`<div class="ob-pt"><span>${B.n?`Step ${B.n} of ${B.N.length} · ${esc(B.g.t)}`:`${esc(B.g.t)} · Your money box`}</span><span></span></div>`)}
+  else{const L=p4fLeft(), n=L.length, N=OB_K.filter(k=>k!=='box').length;
+    s=s.replace(/<div class="ob-pt"><span>(?:Setup finished · \d+ skipped|All steps done)<\/span>/,`<div class="ob-pt"><span>${n?`Setup finished · ${N-n} of ${N} steps done`:'All steps done'}</span>`);
+    if(n) s=s.replace(/(<p class="ob-why">[\s\S]*?<\/p>)/,`$1<p class="ob-why p4f-left">Steps not done yet: ${L.map(k=>`<a href="#" class="uf-pn" data-ob="go" data-k="${k}">${esc(obStep(k).t||k)}</a>`).join(' · ')}. Open any of them now, or later from Check-up.</p>`)}
   }catch(e){console.error(e)} return s}}
+/* the sign-in setup's message (empty, too short, not matching) is scrolled into view above the sticky setup footer */
+{const o=suAct; suAct=async function(a){const before=setupV&&setupV.err; const r=await o.apply(this,arguments);
+  try{if(setupV&&setupV.err&&(setupV.err!==before||a==='suNext')) requestAnimationFrame(()=>{const m=document.getElementById('suMsg'); if(m&&m.textContent.trim()) m.scrollIntoView({block:'nearest'})})}catch(e){} return r}}
 /* p4-e2e-forms js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
