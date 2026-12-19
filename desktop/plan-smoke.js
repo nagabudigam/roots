@@ -1977,6 +1977,60 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:!bad.length,why:(bad.join(' | ')||'read right')+' · '+out.join(', ')+' · retired parts '+hs})`);
   }
   /* ---- p4-e2e2-check end ---- */
+  /* ---- p4-e2e2-tour ---- */
+  { const FX = require('./fixtures/agree-madeup.js');
+    const TXT = `const T=(t,s)=>{kpOpen=false;editing=null;scope='';tab=t;if(s)sub[t]=s;render();return document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ')};`;
+    await check('p4-e2e2-tour: Our mix tax lines carry "As of FY 2026-27 · to check with a CA"; India rules says the cess is used as 4% until added, not "not used"', `${TXT}
+      const bad=[]; ${FX.single}; const m=T('data','mix'), n=(m.match(/Tax, as a fact/g)||[]).length, k=(m.match(/Tax, as a fact[^\\n]*?to check with a CA/g)||[]).length;
+      if(!n||n!==k) bad.push('mix '+k+' of '+n);
+      state=sample(); const R=rlRowHtml(rlRow('tax.cess'),null,null), V=rlView();
+      if(/>not used</.test(R)||!/used as 4% of the tax until you add it/.test(R)) bad.push('cess row');
+      if(!/adds a 4% cess to tax figures until you add the cess here/.test(V)||!/The one exception is the cess/.test(V)) bad.push('rules notes');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'mix '+n+' tax lines tagged; cess row and notes say 4%'})`);
+    await check('p4-e2e2-tour: the money box has one "filled" count (Money box, To do, Our steps, Home): "N of 11 filled", the weighted % as "of the way"', `${TXT}
+      const bad=[], out=[]; for(const f of ['sample','carer','retired']){ ({sample:()=>{${FX.sample}},carer:()=>{${FX.carer}},retired:()=>{${FX.retired}}})[f]();
+        const S=mbSum(), c=S.filled+' of 11 filled', box=T('sugg','check'), td=T('sugg','todo'), os=osPage(), hm=T('dash');
+        if(!box.includes(c)||!td.includes(c)||!os.includes(c)) bad.push(f+' count'); if(/% filled/.test(td+os+box+hm)) bad.push(f+' % filled'); out.push(f+' '+c)}
+      return JSON.stringify({ok:!bad.length,why:(bad.length?bad.join(', ')+' · ':'')+out.join(', ')})`);
+    await check('p4-e2e2-tour: Buying lots: "What you hold today" is number held × price today (200 × ₹635 = ₹1,27,000), Use as worth takes the same; the head counts sold lots', `
+      state=sample(); const g={name:'Share A',k:'a',held:100,qtyNow:200,px:635,lots:[{left:100,cost:5e4,t:{d:'2024-01-02'}}],sold:[]}, D={single:false,held:[g],G:[g],known:true,worth:63500,tx:[{kind:'buy'},{kind:'buy'},{kind:'sell'}]};
+      const h=sample().holdings[0], t=inLotNow(h,D).replace(/[\\u00a0\\u202f]/g,' ').replace(/<p class="in-mut in-small e2t2-gap">[\\s\\S]*?<\\/p>/,''), W=e2tLotW(D) /* p4-e2e2-tour2: the gap note (which names the lots' ₹63,500 on purpose) is checked in its own section */, L=e2tLotsTxt(D);
+      const ok=/₹1,27,000/.test(t)&&!/₹63,500/.test(t)&&W===127000&&L==='2 buying lots · 1 sold, under Shares sold';
+      return JSON.stringify({ok,why:'worth '+W+' · '+L})`);
+    await check('p4-e2e2-tour: carer: Joseph ₹1.5 Cr of ₹1.55 Cr is inside the aim’s rounding, so Our steps does not ask for ₹5 L more; Farhana is still asked', `${TXT}
+      ${FX.carer}; const B=osBase().filter(x=>String(x.k).startsWith('life:')), L=osSteps().all.filter(x=>String(x.k).startsWith('life:')), J=B.find(x=>/Joseph/.test(x.t)), F=L.find(x=>/Farhana/.test(x.t)), td=T('sugg','todo');
+      const ok=!!J&&J.ok&&!L.some(x=>/Joseph/.test(x.t)&&!x.ok)&&!!F&&!F.ok&&!/₹5 L more life cover for Joseph/.test(td)&&/more life cover for Farhana/.test(td);
+      return JSON.stringify({ok,why:(J?'Joseph: '+J.t+', in place '+J.ok:'no Joseph')+' · '+(F?'Farhana: '+F.t:'no Farhana')})`);
+    await check('p4-e2e2-tour: the person form asks take-home pay a month (kept a year: ₹80,000 a month = ₹9,60,000), nothing new saved; Home chips list every grown-up (retired: Lakshmi too)', `${TXT}
+      state=sample(); const m=state.members[0], yr=m.income, F=formFields('members',m), f=F.find(x=>x[0]==='incomeMo');
+      const read=m.incomeMo===Math.round(yr/12); m.incomeMo=80000; const set=m.income===960000, clean=!Object.keys(m).includes('incomeMo')&&!JSON.stringify(m).includes('incomeMo');
+      const nf=!F.some(x=>x[0]==='income')&&!!f&&/a month/.test(f[1]);
+      ${FX.retired}; tab='dash'; const sb=scopeBar(), hm=/Lakshmi/.test(sb)&&/Ramesh/.test(sb);
+      return JSON.stringify({ok:read&&set&&clean&&nf&&hm,why:'read '+read+' set '+set+' clean '+clean+' field '+nf+' chips '+hm})`);
+  }
+  /* ---- p4-e2e2-tour end ---- */
+  /* ---- p4-e2e2-tour2 ---- */
+  { const FX = require('./fixtures/agree-madeup.js');
+    const TXT = `const T=(t,s)=>{kpOpen=false;editing=null;scope='';tab=t;if(s)sub[t]=s;render();return document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ')};`;
+    await check('p4-e2e2-tour2: Buying lots: lots ₹63,500 and held ₹1,27,000 differ, and each place says why (Share A: lots 100, held 200); no note once they agree', `
+      state=sample(); const lot={left:100,cost:5e4,worth:63500,lt:true,t:{d:'2024-01-02',amt:5e4}}, g={name:'Share A',k:'a',held:100,qtyNow:200,px:635,worth:63500,lots:[lot],sold:[]};
+      const D={single:false,held:[g],G:[g],known:true,worth:63500,cost:5e4,lt:13500,st:0,tx:[{kind:'buy',d:'2024-01-02'}]}, h=sample().holdings[0], cl=x=>x.replace(/[\\u00a0\\u202f]/g,' ');
+      const n=cl(inLotNow(h,D)), w=cl(inLotWorks(h,D,null,0.065)), G=e2t2Gap(h,D);
+      const g2={...g,qtyNow:100,worth:63500}, D2={...D,held:[g2],G:[g2]}, n2=inLotNow(h,D2), w2=inLotWorks(h,D2,null,0.065);
+      const ok=!!G&&G.lotW===63500&&G.nowW===127000&&/Your lots show ₹63,500[^<]*Share A/.test(n)&&/against <b>₹63,500<\\/b> \\(the shares your lots show; What you hold today says ₹1,27,000/.test(w)&&!/e2t2-gap/.test(n2)&&!/What you hold today says/.test(w2);
+      return JSON.stringify({ok,why:G?'lots '+G.lotW+' · held '+G.nowW+' · '+G.why:'no gap found'})`);
+    await check('p4-e2e2-tour2: Our mix (single): the "move into shares" tax sentence carries the dated tag too', `${TXT}
+      ${FX.single}; const m=T('data','mix'), n=(m.match(/taxed at your slab\\./g)||[]).length, k=(m.match(/Gains on FDs and debt funds are taxed at your slab\\. As of FY 2026-27 · to check with a CA/g)||[]).length, u=/Gains on FDs and debt funds are taxed at your slab\\.(?! As of FY)/.test(m);
+      return JSON.stringify({ok:k>0&&!u,why:k+' move-in tax lines tagged, '+n+' slab lines on the page'})`);
+    await check('p4-e2e2-tour2: Home chart: carer (no spending typed) says living costs are not in it; sample still says goals and living costs come out', `${TXT}
+      ${FX.carer}; const c=T('dash'); state=sample(); const s=T('dash');
+      const ok=/Goals are taken out along the way\\. Living costs are not in it: add your monthly spending in Income & spending\\./.test(c)&&!/Goals and living costs are taken out/.test(c)&&/Goals and living costs are taken out along the way\\./.test(s);
+      return JSON.stringify({ok,why:'carer '+(/Living costs are not in it/.test(c))+' · sample '+(/Goals and living costs/.test(s))})`);
+    await check('p4-e2e2-tour2: Family › People says take-home a month, as the form asks (sample: ₹2 L and ₹1.25 L a month), not "earns … a year"', `${TXT}
+      state=sample(); const t=T('data','people');
+      return JSON.stringify({ok:/takes home ₹2 L a month/.test(t)&&/takes home ₹1\\.25 L a month/.test(t)&&!/earns ₹/.test(t),why:(t.match(/takes home [^·\\n]*a month/g)||[]).join(' | ')})`);
+  }
+  /* ---- p4-e2e2-tour2 end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
