@@ -1816,6 +1816,43 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'all read right'})`);
   }
   /* ---- p4-e2e-check end ---- */
+  /* ---- p4-e2e2-home: a change card for a kind the family did not name, "Something changed?" per family, equal shares, ⌘K income, avatars, copy, fixture history ---- */
+  { const FX = require('./fixtures/agree-madeup.js'), FAM = Object.keys(FX), L = `const L=f=>({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();`;
+    await check('p4-e2e2-home: Ask Roots: "my PF is 12.84 L" proposed for an equity fund asks first (retired); PF to Employer PF and savings to the savings account do not (sample)', `${L}
+      L('retired'); const q='My PF passbook shows 12 lakh 84 thousand', A=chPropose('Ok.\\nDO: change value | Index fund SIPs | 1284000',q), a=A.items[0]||{};
+      const card=chCard({chg:A},0), off=/data-chact="ok"[^>]*disabled/.test(card)&&/Is this the holding you meant\\?/.test(card)&&/You said PF/.test(card);
+      state=sample(); const B=chPropose('Ok.\\nDO: change value | Employer PF | 1284000\\nDO: change value | Savings account | 320000','My PF passbook shows 12 lakh 84 thousand and savings has 3.2 lakh');
+      const C=chPropose('x\\nDO: change value | Index fund SIPs | 1900000','the index fund is 19 lakh now');
+      const ok=!!a.odd&&a.big&&off&&B.items.length===2&&B.items.every(x=>!x.odd&&!x.big)&&C.items.length===1&&!C.items[0].odd;
+      return JSON.stringify({ok,why:(a.odd||'no question')+' · sample '+B.items.map(x=>x.odd?'odd':'ok').join('/')+' · named '+(C.items[0]&&C.items[0].odd?'odd':'ok')})`);
+    await check('p4-e2e2-home: "Something changed?" offers no raise, retirement or term-cover moment where no one works, and no grown child without a child', `${L}
+      const ks=f=>{L(f); tab='dash'; render(); mmPickOpen(); const d=document.getElementById('mmPick'), k=[...d.querySelectorAll('.mm-pr')].map(b=>b.dataset.k), g=[...d.querySelectorAll('.mm-pg')].map(x=>x.textContent); mmPickClose(); return {k,g}};
+      const R=ks('retired'), S=ks('sample'), E=ks('empty');
+      const ok=!R.k.some(k=>['raise','retire','child','grown'].includes(k))&&R.k.includes('bonus')&&R.g.length===R.g.filter(Boolean).length&&['raise','retire','child','grown'].every(k=>S.k.includes(k))&&E.k.includes('raise')&&!E.k.includes('grown');
+      return JSON.stringify({ok,why:'retired '+R.k.join(',')+' · sample '+S.k.length+' · empty '+E.k.join(',')})`);
+    await check('p4-e2e2-home: equal amounts get equal shares that still add up to 100 (Home by kind on the retired family, pc100, e2Pcts)', `${L}
+      const a=pc100([60,60,44]), b=e2Pcts([60,60,44]), c=pc100([1,1,1]), d=pc100([50,25,25]), e=pc100([20,7,7,7,59]);
+      L('retired'); scope=''; tab='dash'; render(); const rows=[...document.querySelectorAll('#main tr[data-go]')].map(r=>[r.children[1].textContent,r.querySelector('.ib-p').textContent]);
+      const by={}; for(const [v,p] of rows) (by[v]=by[v]||new Set()).add(p); const same=Object.values(by).every(s=>s.size===1), sum=rows.reduce((s,r)=>s+(parseInt(r[1])||0),0);
+      const ok=a[0]===a[1]&&a.reduce((x,y)=>x+y,0)===100&&b.join()===a.join()&&c.reduce((x,y)=>x+y,0)===100&&d.join()==='50,25,25'&&e[1]===e[2]&&e[2]===e[3]&&e.reduce((x,y)=>x+y,0)===100&&rows.length>2&&same&&sum===100;
+      return JSON.stringify({ok,why:a.join('/')+' · '+e.join('/')+' · '+rows.map(r=>r.join(' ')).join(', ')})`);
+    await check('p4-e2e2-home: Home folds and hero: Shared scope titled "Owned together", a person by first name; the full stop stays with the underlined amount; avatars from the first name (big family)', `${L}
+      L('retired'); tab='dash'; scope='joint'; render(); const j=[...document.querySelectorAll('#main details.fold>summary')].map(s=>s.textContent).join('|');
+      L('single'); scope=shellScopes()[0][0]; render(); const p=[...document.querySelectorAll('#main details.fold>summary')].map(s=>s.textContent).join('|'), nb=!!document.querySelector('#main .e2h-nb');
+      L('big'); scope=''; render(); const ib=[...document.querySelectorAll('#main .rows .li .ib')].map(x=>x.textContent.trim()).filter(Boolean); scope='';
+      const ok=/Owned together, by kind/.test(j)&&/What Venkata owns, by kind/.test(p)&&nb&&ib[0]==='V'&&!ib.includes('S');
+      return JSON.stringify({ok,why:'avatars '+ib.join(',')+' · nb '+nb})`);
+    await check('p4-e2e2-home: ⌘K "pension" finds the pension and Money in (retired); "salary" finds Money in (sample)', `${L}
+      L('retired'); const P=palAll('pension'), S0=(L('sample'),palAll('salary'));
+      const ok=P.some(r=>r.g==='Items'&&/Pension/.test(r.l))&&P.some(r=>r.g==='Pages'&&/Money in/.test(r.l))&&S0.some(r=>r.g==='Pages'&&/Money in/.test(r.l));
+      return JSON.stringify({ok,why:P.map(r=>r.g+':'+r.l).join(', ')})`);
+    await check('p4-e2e2-home: the big and retired fixtures’ history is on the scale of their net worth (last month within 10% of today)', `${L}
+      const r=f=>{L(f); const h=state.history.at(-1).net, n=totals().net; return h/n}; const a=r('big'), b=r('retired');
+      return JSON.stringify({ok:a>.9&&a<1.1&&b>.9&&b<1.1,why:a.toFixed(3)+' · '+b.toFixed(3)})`);
+    { const src = fs.readFileSync(path.join(__dirname, '..', 'www/index.html'), 'utf8'), hit = ['ollama.com', 'Google Sheets', 'Excel, Numbers'].filter(w => src.includes(w));
+      n++; const ok = !hit.length; if (!ok) fails++; console.log(`${ok ? 'PASS' : 'FAIL'} p4-e2e2-home: no web address or list of spreadsheet brands in the copy${hit.length ? ' · ' + hit.join(', ') : ''}`); }
+  }
+  /* ---- p4-e2e2-home end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
@@ -2089,7 +2126,10 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const t=T('dash'), pills=[...document.querySelectorAll('#main .scope-bar button, #main .scope button, #main [data-scope]')].map(x=>x.innerText).join(' | ');
       const ok=a==='Venkata'&&b==='Lakshmi'&&c==='Asha'&&d==='Sridhar'&&/Venkata/.test(t)&&!/Sri Venkata Satya/.test(t);
       return JSON.stringify({ok,why:[a,b,c,d,pills.slice(0,120)].join(' · ')})`);
-    await check('p4-e2e-home: the hero names the crore just passed and the next one (big family: +₹37.5 Cr since Nov 2026, past ₹25 Cr; reach ₹50 Cr in 2 yr 10 mo)', `${TXT} ${FX.big}
+    /* p4-e2e2-home: the big fixture's history is now scaled to its own net worth (no more ₹86.4 L → ₹38.4 Cr in one month), so the
+       month before is set here to ₹24 Cr to keep testing the crossing: "+₹37.5 Cr since Nov 2026" → "+₹14.4 Cr since Nov 2026" */
+    await check('p4-e2e-home: the hero names the crore just passed and the next one (big family, last month ₹24 Cr: +₹14.4 Cr since Nov 2026, past ₹25 Cr; reach ₹50 Cr in 2 yr 10 mo)', `${TXT} ${FX.big}
+      if(state.history.length) state.history.at(-1).net=24*CR;
       const h=state.history, prev=h.length?h.at(-1).net:0, now=totals().net, x=e2hCrossed(prev,now), t=T('dash');
       const ok=x===25*CR&&/past ₹25 Cr/.test(t)&&/reach ₹50 Cr in 2 yr 10 mo/.test(t)&&!/You crossed ₹38 Cr/.test(t);
       return JSON.stringify({ok,why:'crossed '+fmt(x)+' · '+((t.match(/since [^.]*\\./)||[''])[0])})`);

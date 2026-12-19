@@ -7094,6 +7094,17 @@ body:has(.fresh-ov,.rv-ov,.sheetbg,.mm-pick,#setp,.pal-bg:not([hidden])) header 
 .ob-su #suMsg{scroll-margin-bottom:110px}
 .p4f-prog .p4f-pg{display:flex;gap:3px;min-width:0}.p4f-prog .p4f-pg i{min-width:0}
 /* p4-e2e-forms css end */
+/* p4-e2e2-home css */
+/* Home: when the side column is taller, the net worth card ends with its own content (p3sBalance wrapper adds .e2h-tall) */
+body[data-sec=home] .hm-top.hm-top-h.e2h-tall>.hm-hero{align-self:start}
+/* Home tiles: the figure, bar and note stay together at the top; a tall row's extra room goes under the note, not between */
+@supports (grid-template-rows:subgrid){body[data-sec=home] .hm-side .hm-k4>.kpi>.n{align-self:start;margin-top:2px}
+  body[data-sec=home] .hm-side .hm-k4>.kpi{padding-bottom:calc(26px + var(--p3x,0px))!important}}
+/* Home hero: an underlined amount and its full stop never split across lines */
+.e2h-nb{white-space:nowrap}
+/* Ask Roots change card: "Left each month" stays on one line; its figures move under it when the panel is narrow */
+.ch-e.e2h-lf{flex-wrap:wrap;row-gap:2px}.ch-e.e2h-lf>span:first-child{flex:1 0 auto;white-space:nowrap}.ch-e.e2h-lf>.r{margin-left:auto}
+/* p4-e2e2-home css end */
 </style>
 </head>
 <body>
@@ -8278,7 +8289,7 @@ function askMsgs(){
 function askStart(){
   const st=ask.st;
   if(!st) return `<div class="ask-empty"><span class="ask-dots"><i></i><i></i><i></i></span><p class="hint">Looking for a model on this Mac…</p></div>`;
-  if(!st.running) return `<div class="ask-empty"><b>${st.installed?`${esc(st.installed)} is not running`:'No model app on this Mac'}</b><p>${st.installed?`Open ${esc(st.installed)}, then check again. Roots talks only to it, on this Mac.`:'Install Ollama (ollama.com) or LM Studio, download a model, and open it. Roots then talks only to it, on this Mac.'}</p><p class="row">${st.installed?`<button class="btn primary" data-act="aiOpen">Open ${esc(st.installed)}</button>`:''}<button class="btn" data-act="aiCheck">Check again</button></p></div>`;
+  if(!st.running) return `<div class="ask-empty"><b>${st.installed?`${esc(st.installed)} is not running`:'No model app on this Mac'}</b><p>${st.installed?`Open ${esc(st.installed)}, then check again. Roots talks only to it, on this Mac.`:'Install a model app that runs on this Mac (Ollama or LM Studio), download a model, and open it. Roots then talks only to it, on this Mac.'}</p><p class="row">${st.installed?`<button class="btn primary" data-act="aiOpen">Open ${esc(st.installed)}</button>`:''}<button class="btn" data-act="aiCheck">Check again</button></p></div>`;
   if(!st.models.length) return `<div class="ask-empty"><b>${esc(st.name)} has no models yet</b><p>Download one, for example in Terminal: <code>ollama pull gemma3</code>. Then check again.</p><p><button class="btn" data-act="aiCheck">Check again</button></p></div>`;
   return `<div class="ask-empty"><span class="ask-ic">${ic('sparkles')}</span><b>Ask about ${ask.focus?esc(ask.focus.label):'this page'}</b><p class="hint">Type, or click the mic and speak. Click ${ic('sparkles')} on any card to ask about just that card.</p></div>`;
 }
@@ -11747,7 +11758,7 @@ function freshSheet(){
     else if(p.st==='none'){const a=Math.max(0,...p.hs.map(h=>h.asOf||0)), ks=[...new Set(p.hs.map(h=>FRESH_SHORT[h.cls]||CLASSES[h.cls].label.toLowerCase()))].slice(0,3); line=p.hs.length?`${ks.join(' and ').replace(/^./,c=>c.toUpperCase())}, typed in${a?' · checked '+dateTxt(a):''} · nothing to import`:'Nothing in this name'; chip=['Fine','green']}
     else{line=`Last: ${dateTxt(p.asOf)}${l0&&l0.held?' from '+esc(l0.held):''}${l0&&l0.kinds?', '+esc(l0.kinds):''} · ${freshAge(p.days)}${p.typed.length?` · ${p.typed.length} typed in`:''}`; chip=p.st==='due'?['Due','amber']:['Fine','green']}
     const hist=p.log.length?`<details class="fresh-hist"><summary>Import history (${p.log.length})</summary><ul>${p.log.slice(0,8).map(x=>`<li>${dateTxt(x.at)}${x.asOf&&Math.abs(x.asOf-x.at)>864e5?` · statement of ${dateTxt(x.asOf)}`:''}${x.held?' · '+esc(x.held):''} · ${[x.upd&&x.upd+' updated',x.add&&x.add+' added',x.gone&&x.gone+' may be sold',x.del&&x.del+' removed'].filter(Boolean).join(', ')||'nothing changed'}</li>`).join('')}${p.log.length>8?`<li>and ${p.log.length-8} earlier</li>`:''}</ul></details>`:'';
-    return `<div class="fresh-p"><span class="fresh-av" aria-hidden="true">${esc((m.name||'?').trim().charAt(0).toUpperCase())}</span><div class="fresh-pb"><b>${esc(m.name)}</b><span>${line}</span>${hist}</div><span class="fresh-chip fc-${chip[1]}">${chip[0]}</span></div>`};
+    return `<div class="fresh-p"><span class="fresh-av" aria-hidden="true">${esc((e2fW0(m.name)||m.name||'?').trim().charAt(0).toUpperCase())/* p4-e2e2-home */}</span><div class="fresh-pb"><b>${esc(m.name)}</b><span>${line}</span>${hist}</div><span class="fresh-chip fc-${chip[1]}">${chip[0]}</span></div>`};
   const mac=!!(window.rootsHost&&rootsHost.setReminders);
   return `<div class="fresh-sh" role="dialog" aria-modal="true" aria-labelledby="freshT"><div class="fresh-hd"><h2 id="freshT">Update your figures</h2><button class="x" data-fresh="close" aria-label="Close" title="Close (Esc)">${ic('x')}</button></div>
     <p class="sub">Download the holdings file (the list of what you own today) from each app, then add them all here. Each file says whose it is: Roots picks the name and you check it, one file at a time.</p>
@@ -11952,7 +11963,7 @@ function ffWills(){
   if(!ffOpened){ffOpened=true; openAcc.add('p:guide:Wills and nominees')}
   if(!TITLE_IC.some(x=>x[0]==='Wills and nominees')) TITLE_IC.unshift(['Wills and nominees','file']);
   const A=ffAdults(), K=ffMinors(), g=state.guide, gd=g.guard||{}, done=A.filter(m=>ffWill(m).st==='yes').length, anyWill=done>0, rows=ffNomRows(), chk=rows.filter(r=>r.lvl!=='ok').length;
-  const av=m=>`<span class="ffw-av">${esc((m.name||'?').trim().charAt(0).toUpperCase())}</span>`;
+  const av=m=>`<span class="ffw-av">${esc((e2fW0(m.name)||m.name||'?').trim().charAt(0).toUpperCase())/* p4-e2e2-home */}</span>`;
   const wr=m=>{const w=ffWill(m), old=w.yr&&+w.yr<=YEAR-5, inp=(k,ph,t='text')=>`<input type="${t}" data-ffw="${m.id}:${k}" value="${esc(w[k])}" placeholder="${ph}" aria-label="${k} for ${esc(m.name)}">`;
     return `<div class="ffw-r"><span class="ffw-who">${av(m)}<b title="${esc(m.name)}">${esc(m.name)}</b></span><select data-ffw="${m.id}:st" aria-label="Will for ${esc(m.name)}" class="${w.st==='yes'?'':'ffw-no'}">${Object.entries(FFW_ST).map(([k,l])=>`<option value="${k}"${w.st===k?' selected':''}>${l}</option>`).join('')}</select>
       ${w.st==='yes'?`${inp('exec','Executor, e.g. her brother')}${inp('kept','Where it is kept')}<span class="ffw-yr">${inp('yr','Year','number')}${old?`<small class="tl-amber">${YEAR-w.yr} years ago · worth a look</small>`:''}</span>`:`<span class="ffw-span"><span class="hint">${w.st==='no'?'Without a will, the law decides who gets the money, and a court picks a guardian for a child.':'Choose “Yes, written” to note the executor and where it is kept.'}</span> <button class="lnk" data-lnwhy="will-and-nomination">How to make one ›</button></span>`}</div>`};
@@ -12701,7 +12712,7 @@ function ioIn(b){
   const sal=state.members.reduce((s,m)=>s+(working(m)?m.income/12:0),0), RT=agFree().retired;
   const card=m=>{const cuts=state.holdings.filter(h=>h.owner===m.id&&h.monthly>0&&PAYROLL.has(h.cls)&&payStop(h,W)>0), cut=cuts.reduce((s,h)=>s+h.monthly,0), w=working(m), mo=m.income/12, nm=esc(m.name||'Person'), you=/^you$/i.test((m.name||'').trim());
     const role=w?'Salary':m.income>0?`Stopped working at ${m.retire||60}`:'No salary';
-    return `<div class="card io-pc"><div class="io-who"><span class="io-av" aria-hidden="true">${esc(((m.name||'?').trim()[0]||'?').toUpperCase())}</span><div><b>${nm}</b><span>${m.birth?age(m)+' · ':''}${role}</span></div><span class="io-sp"></span>${w?`<span class="io-amt"><b>${fmt(mo)}</b> a month</span>`:''}</div>
+    return `<div class="card io-pc"><div class="io-who"><span class="io-av" aria-hidden="true">${esc(((e2fW0(m.name)||m.name||'?').trim()[0]||'?').toUpperCase())/* p4-e2e2-home */}</span><div><b>${nm}</b><span>${m.birth?age(m)+' · ':''}${role}</span></div><span class="io-sp"></span>${w?`<span class="io-amt"><b>${fmt(mo)}</b> a month</span>`:''}</div>
       <div class="fgrid"><label>Take-home a month (₹)<input data-iosal="${m.id}" inputmode="decimal" autocomplete="off" value="${m.income?grp(mo):''}" placeholder="No salary · e.g. 85,000" aria-label="Take-home pay a month for ${nm}"></label>${m.income>0?`<label>Kind of work<select data-iojob="${m.id}"><option value="">Not chosen</option>${Object.entries(JOBS).map(([k,l])=>`<option value="${k}"${m.job===k?' selected':''}>${l}</option>`).join('')}</select></label>`:''}</div>
       ${cut&&w?`<p class="io-cuts">${cuts.map(h=>`<span class="gl-chip">${h.cls==='epf'?'PF':'NPS'} ${fmt(h.monthly)}</span>`).join('')}<span class="hint">cut before it reaches the bank · pay before cuts <b>${fmt(mo+cut)}</b></span></p>`:''}
       ${!m.income?`<p class="hint io-h0">If ${you?'you start':nm+' starts'} earning, type the take-home pay here. The three accounts and the plan update on their own.</p>`:!w?`<p class="hint io-h0">Retirement age ${m.retire||60} is reached, so this salary is not counted.</p>`:''}
@@ -24459,7 +24470,7 @@ function chCard(m,i){
     const h=state.holdings.find(y=>y.id===x.h); if(!h) return '';
     const kind=FRESH_SHORT[h.cls]||CLASSES[h.cls].label.toLowerCase();
     return `<div class="ch-r"><div><b>${esc(frxName(h))}</b><span>${esc(ownerName(h.owner))} · ${esc(kind)}${x.at?` · as of ${frxWhen(isoOf(x.at))}`:''}</span></div><div class="ch-v">${x.t==='value'?`<s>${rs(h.value)}</s> → ${inp(x,k)}`:`<s>${esc(frxText(h))}</s> → <b>dated ${frxWhen(isoOf(x.at))}</b>`}</div>
-      ${x.big&&!x.sure?`<div class="ch-big">${ic('alert')}<span>Is this right? ${rs(x.now)} is ${x.now>h.value?'more than double':'less than half'} of ${rs(h.value)}.</span><button class="btn sm" data-chact="sure" data-i="${i}" data-k="${k}">Yes, it is right</button></div>`:''}</div>`}).join('');
+      ${x.big&&!x.sure?`<div class="ch-big">${ic('alert')}<span>${/* p4-e2e2-home: the kind named does not match */x.odd?esc(x.odd):`Is this right? ${rs(x.now)} is ${x.now>h.value?'more than double':'less than half'} of ${rs(h.value)}.`}</span><button class="btn sm" data-chact="sure" data-i="${i}" data-k="${k}">Yes, it is right</button></div>`:''}</div>`}).join('');
   const own=vals.filter(x=>x.h), words=C.items.filter(x=>x.words&&!x.edited);
   const checks=`${words.length?`<p class="ch-ok">${ic('check')}${words.length===1&&C.items.length===1?'The '+(C.items[0].t==='goal'?'amount and year are':C.items[0].t==='rem'?'date is':C.items[0].t==='date'?'date is':'amount is'):words.length===2&&C.items.length===2?'Both '+(C.items.every(x=>x.t==='value')?'amounts are':'are'):'Every amount and date is'} in your own words</p>`:''}${C.items.some(x=>x.edited)?`<p class="ch-ok">${ic('check')}You typed ${C.items.filter(x=>x.edited).length===1?'the changed figure':'the changed figures'} yourself</p>`:''}${own.length?`<p class="ch-ok">${ic('check')}${own.length===1?'It is':own.length===2?'Both are':'All are'} your own holding${own.length===1?'':'s'}</p>`:''}`;
   const eff=(()=>{if(!E||!vals.some(x=>x.t==='value'&&x.h)) return ''; const A=E.A, B=E.B, L=[];
@@ -24473,7 +24484,7 @@ function chCard(m,i){
       ${G?`<h4 class="ch-h4">What this does to your plan</h4><div class="ch-e"><span>Cost in ${x.year}<small>prices rise ${state.levers.inflation}% a year</small></span><span class="r"><b>${fmt(G.cost)}</b></span></div>
       <div class="ch-e"><span>Set aside so far<small>${potMode()?'its own pot, as on Goals':'nothing marked for it yet'}</small></span><span class="r"><b>${fmt(G.set)}</b></span></div>
       <div class="ch-e"><span>Set aside each month<small>${G.mo} months · kept ${G.bk==='far'?'in':'safe:'} ${esc(gBucket(G.bk==='past'?'near':G.bk).keep)}</small></span><span class="r"><b>${fmt(G.sip)}</b></span></div>
-      ${A&&A.free!=null&&B&&B.free!=null?`<div class="ch-e"><span>Your plan, still free</span><span class="r">${A.free>=0?fmt(A.free):fmt(-A.free)+' short'} → <b>${B.free>=0?fmt(B.free):fmt(-B.free)+' short'}</b></span></div>`:''}
+      ${A&&A.free!=null&&B&&B.free!=null?`<div class="ch-e e2h-lf"><span>Left each month<small>after Your plan’s steps</small></span><span class="r">${A.free>=0?fmt(A.free)+' spare':fmt(-A.free)+' short'} → <b>${B.free>=0?fmt(B.free)+' spare':fmt(-B.free)+' short'}</b></span></div>`:''}
       ${A&&A.prot&&A.prot.length?`<p class="ch-warn">${ic('alert')}<span>${A.prot.length===1?'One protection step comes':A.prot.length===2?'Two protection steps come':'Three protection steps come'} first: ${listAnd(A.prot.map(k=>({ef:'emergency money',med:'health cover',life:'life cover'}[k])))}. As a “would like” goal, this one waits behind ${A.prot.length===1?'it':'them'} on Your plan.</span></p>`:''}`:''}`}).join('');
   const rl=rems.map(x=>{const k=C.items.indexOf(x), d0=new Date(), lo=isoOf(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()).getTime()), hi=isoOf(Date.now()+400*864e5);
     return `<div class="ch-r"><div><b>Remind you: ${esc(x.what)}</b><span>A notification on this Mac, at 9 in the morning. It never shows an amount.</span></div><div class="ch-v">${C.edit?`<input class="ch-in ch-dt" type="date" data-chdate="${i}:${k}" value="${isoOf(x.on)}" min="${lo}" max="${hi}" aria-label="Reminder date">`:`<b>${hdDay(x.on)}</b>`}</div></div>`}).join('');
@@ -26109,6 +26120,82 @@ function p4fBar(ob){const cur=ob.step, ix=OB_K.indexOf(cur), G=[]; for(const x o
 {const o=suAct; suAct=async function(a){const before=setupV&&setupV.err; const r=await o.apply(this,arguments);
   try{if(setupV&&setupV.err&&(setupV.err!==before||a==='suNext')) requestAnimationFrame(()=>{const m=document.getElementById('suMsg'); if(m&&m.textContent.trim()) m.scrollIntoView({block:'nearest'})})}catch(e){} return r}}
 /* p4-e2e-forms js end */
+/* p4-e2e2-home js start */
+/* Round-3 end-to-end fixes for Home, the shell, ⌘K, Ask Roots and Settings.
+   e2hKinds(q)      the kinds of holding the family's own words name ("PF", "FD", "shares"...), as CLASSES keys
+   chPropose        (wrapped) a value or date change whose holding is not of a kind the family named, and whose own name is
+                    not in their words, asks "Is this the holding you meant?" before Approve (the halve/double check only
+                    caught big jumps: "my PF is 12.84 L" went to an equity fund of 18 L)
+   mmPickOpen       (wrapped) "Something changed?" lists only what can happen to this family: no salary raise, retirement
+                    coming close or new term cover for a family where no one works; no "a child became independent"
+                    without a child under 25
+   e2hPct(vals)     whole-number shares that add up to 100, where equal amounts get equal shares (pc100 and e2Pcts use it)
+   p3sBalance       (wrapped) the net worth card is not stretched into an empty white block when the side column is taller
+   nwCard           (wrapped) a full stop never starts a line after an underlined amount
+   palAll           (wrapped) ⌘K finds the family's income (a pension, rent, interest) and "pension", "salary", "rent" find Money in */
+const E2H_KIND=[[/\b(e?pf|vpf|provident fund)\b/,['epf']],[/\bppf\b/,['ppf','post']],[/\bnps\b/,['nps']],
+  [/\b(fds?|fixed deposits?|rds?|recurring deposits?|bank deposits?)\b/,['fd']],[/\b(savings|savings account|bank balance|cash)\b/,['cash']],
+  [/\b(gold|sgbs?)\b/,['gold']],[/\bsilver\b/,['silver']],[/\b(flat|house|home|land|plot|property)\b(?!\s+loan)/,['realestate']],
+  [/\b(shares?|stocks?|demat)\b/,['stocks','eqmf','foreign','rsu']],[/\b(mutual funds?|sips?|mfs?|index funds?|elss|equity funds?)\b/,['eqmf','hybmf','debtmf']],
+  [/\b(sukanya|ssy)\b/,['ssy','post']],[/\b(scss|nsc|kvp|post office)\b/,['post']],[/\b(esops?|rsus?)\b/,['rsu']],[/\b(crypto|bitcoin)\b/,['crypto']],
+  [/\bchits?\b/,['chit']],[/\b(endowment|ulips?|money.back)\b/,['ins']],[/\bbonds?\b/,['bonds']],[/\b(reits?|invits?)\b/,['reit']]];
+function e2hKinds(q){const s=String(q||'').toLowerCase(), K=new Set(), said=[];
+  for(const [re,ks] of E2H_KIND){const m=s.match(re); if(m){ks.forEach(k=>K.add(k)); said.push(m[0])}} return {K,said}}
+const E2H_GEN=new Set(['fund','funds','account','accounts','sip','sips','plan','growth','direct','regular','the','and','with','from','scheme','india','money','your','my']);
+{const o=chPropose; chPropose=function(text,q){const r=o.apply(this,arguments);
+  try{const {K,said}=e2hKinds(q); if(!K.size||!r||!r.items) return r; const qw=new Set(chNorm(q).split(' '));
+    for(const it of r.items){if((it.t!=='value'&&it.t!=='date')||!it.h) continue; const h=state.holdings.find(x=>x.id===it.h); if(!h||K.has(h.cls)) continue;
+      const own=[...new Set([...chNorm(h.name).split(' '),...chNorm(frxName(h)).split(' ')])].filter(w=>w.length>=3&&!E2H_GEN.has(w)&&!/^\d+$/.test(w));
+      if(own.some(w=>qw.has(w))) continue;
+      const nm=said[0].toUpperCase()===said[0]||/^(e?pf|ppf|nps|fds?|sgbs?|ssy|scss|nsc|kvp|elss|esops?|rsus?|sips?|mfs?|rds?|vpf)$/.test(said[0])?said[0].toUpperCase().replace(/S$/,'s'):said[0];
+      const kind=FRESH_SHORT[h.cls]||CLASSES[h.cls].label.toLowerCase(), has=state.holdings.some(x=>K.has(x.cls));
+      it.big=true; it.odd=`You said ${nm}, but ${frxName(h)} is ${kind}${has?'':`, and Roots finds no ${nm} among your holdings`}. Is this the holding you meant?`}
+  }catch(e){console.error(e)} return r}}
+/* "Something changed?": only what can happen to this family */
+{const o=mmPickOpen; mmPickOpen=function(){const v=o.apply(this,arguments);
+  try{const d=document.getElementById('mmPick'); if(!d||!state) return v; const noEarn=typeof owNoEarner==='function'&&owNoEarner();
+    const kids=(state.members||[]).filter(m=>m.rel==='child'&&(!m.birth||age(m)<25));
+    const off=new Set([...(noEarn?['raise','retire','child']:[]),...(kids.length?[]:['grown'])]);
+    for(const b of d.querySelectorAll('.mm-pr[data-k]')) if(off.has(b.dataset.k)) b.remove();
+    for(const g of d.querySelectorAll('.mm-pg')){let n=g.nextElementSibling, any=false; while(n&&!n.classList.contains('mm-pg')){if(n.classList.contains('mm-pr')) any=true; n=n.nextElementSibling} if(!any) g.remove()}
+    const f=d.querySelector('.mm-pr'); if(f&&!d.contains(document.activeElement)) f.focus();
+  }catch(e){console.error(e)} return v}}
+/* equal amounts, equal shares; the total stays 100. The points left after rounding down go to whole groups of equal
+   amounts, the groups with the largest remainders first (a small exact-fit search); only when no set of whole groups fits
+   (three equal thirds) is a tie split, as plain largest-remainder rounding does */
+function e2hPct(vals){const v=(vals||[]).map(x=>Math.max(0,+x||0)), T=v.reduce((a,b)=>a+b,0); if(!T) return v.map(()=>0);
+  const raw=v.map(x=>x/T*100), out=raw.map(Math.floor); let left=100-out.reduce((a,b)=>a+b,0); if(left<=0) return out;
+  const G=[]; for(let i=0;i<v.length;i++){if(raw[i]-out[i]<=1e-9) continue; const g=G.find(x=>v[x.ix[0]]===v[i]); if(g) g.ix.push(i); else G.push({ix:[i],r:raw[i]-out[i]})}
+  const best=new Array(left+1).fill(null); best[0]={val:0,pick:[]};
+  for(let gi=0;gi<G.length;gi++){const n=G[gi].ix.length, w=n*G[gi].r; for(let c=left;c>=n;c--){const b0=best[c-n]; if(b0&&(!best[c]||b0.val+w>best[c].val+1e-12)) best[c]={val:b0.val+w,pick:b0.pick.concat(gi)}}}
+  if(best[left]){for(const gi of best[left].pick) for(const i of G[gi].ix) out[i]++; return out}
+  for(const i of raw.map((x,i)=>i).sort((a,b)=>(raw[b]-out[b])-(raw[a]-out[a])||a-b)){if(left<=0) break; out[i]++; left--}
+  return out}
+{const o=e2Pcts; e2Pcts=function(vals){try{return e2hPct(vals)}catch(e){return o.apply(this,arguments)}}}
+/* Home: the net worth card keeps its own height when the side column is taller (no white block under its last row) */
+{const o=p3sBalance; p3sBalance=function(){const v=o.apply(this,arguments);
+  try{const top=document.querySelector('#main>.hm-top-h'), side=top&&top.querySelector(':scope>.hm-side'), hero=top&&top.querySelector(':scope>.hm-hero'); if(!side||!hero) return v;
+    const two=getComputedStyle(top).gridTemplateColumns.trim().split(/\s+/).length>1, H=e=>e.getBoundingClientRect().height;
+    hero.style.alignSelf='start'; const tall=two&&H(side)>H(hero)+24; hero.style.alignSelf='';
+    if(tall!==top.classList.contains('e2h-tall')) top.classList.toggle('e2h-tall',tall);
+  }catch(e){console.error(e)} return v}}
+/* Home hero: "owes ₹20 L." keeps its full stop on the same line */
+{const o=nwCard; nwCard=function(){const v=o.apply(this,arguments);
+  try{return String(v).replace(/(<button class="nw-a"[^>]*>[^<]*<\/button>)([.,;:])/g,'<span class="e2h-nb">$1$2</span>')}catch(e){console.error(e); return v}}}
+/* ⌘K: the family's own income, and the words people use for it */
+const E2H_PALW={'flow/in':'salary pay take-home pension annuity rent interest dividend income bonus','flow/out':'expenses spending bills rent paid','flow/tax':'income tax regime 80c'};
+{const o=palAll; palAll=function(q){const out=o.apply(this,arguments);
+  try{const words=String(q||'').toLowerCase().split(/\s+/).filter(Boolean); if(!state||!words.length) return out;
+    const have=new Set(out.map(r=>r.l)), add=[];
+    for(const [t,s,l,i] of shPages()){const w=E2H_PALW[t+'/'+s]; if(!w||have.has(l)) continue; const txt=(l+' '+w).toLowerCase(); if(words.every(x=>txt.includes(x))) add.push({g:'Pages',ic:i,l,k:'',run:()=>palTap({tab:t,sub:s})})}
+    for(const x of state.incomes||[]){if(!x) continue; const l=x.name||INCOME_TYPES[x.type]||'Income', k=`${INCOME_TYPES[x.type]||'Income'} · ${member(x.owner)?ownerName(x.owner):'Shared'}`;
+      if(!words.every(w=>(l+' '+k+' income money in').toLowerCase().includes(w))||have.has(l)) continue;
+      add.push({g:'Items',ic:'arrowin',l,k,a:fmt(incMonthly(x)||0)+' a month',run:()=>{tab='flow'; sub.flow='in'; editing=null; render(); window.scrollTo(0,0); palTap({edit:'incomes:'+x.id})}})}
+    if(!add.length) return out; const pg=add.filter(r=>r.g==='Pages'), itm=add.filter(r=>r.g==='Items');
+    let i=out.findIndex(r=>r.g!=='Pages'); if(i<0) i=out.findIndex(r=>r.ask); if(i<0) i=out.length; out.splice(i,0,...pg.slice(0,3));
+    let j=out.findIndex(r=>r.g==='Items'); if(j<0){j=out.findIndex(r=>r.g!=='Pages'&&!r.ask&&r.g!=='Items'); if(j<0) j=out.findIndex(r=>r.ask); if(j<0) j=out.length} out.splice(j,0,...itm.slice(0,4));
+  }catch(e){console.error(e)} return out}}
+/* p4-e2e2-home js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
@@ -26171,7 +26258,7 @@ const ckReady=()=>state.members.length>0&&state.holdings.length>0;
 let ckNote=null;
 const ckP=n=>n?n+'%':'under 1%', ckYou=n=>String(n||'').trim().toLowerCase()==='you', ckPoss=n=>ckYou(n)?'your':esc(n)+"'s";
 /* Whole-number shares that add up to exactly 100 (largest remainder), so a list never reads 99% or 101%. */
-const pc100=vals=>{const v=vals.map(x=>Math.max(0,x||0)), tot=v.reduce((s,x)=>s+x,0); if(!tot) return v.map(()=>0);
+const pc100=vals=>{if(typeof e2hPct==='function') return e2hPct(vals); /* p4-e2e2-home: equal amounts, equal shares */ const v=vals.map(x=>Math.max(0,x||0)), tot=v.reduce((s,x)=>s+x,0); if(!tot) return v.map(()=>0);
   const raw=v.map(x=>x/tot*100), out=raw.map(Math.floor); let left=100-out.reduce((s,x)=>s+x,0);
   for(const i of raw.map((x,i)=>i).sort((a,b)=>(raw[b]-out[b])-(raw[a]-out[a]))){if(left<=0) break; out[i]++; left--}
   return out};
@@ -26598,7 +26685,7 @@ function vDash(){
   const BL={equity:'Shares and equity funds',debt:'Fixed income: PF, FD, bonds',realestate:'Property'};
   const alloc=HS.length?`<div class="card"><h2>Where the money is</h2><p class="sub">${me?'Everything you own':'Everything owned'}, ${fmt(t.assets)} in all, split by kind. Loans are not taken off here.</p>${stackBar(b)}<div class="alloc">${Object.keys(BUCKETS).filter(k=>b[k]>0).map(k=>`<button class="chip" data-tab="data" data-sub="${k==='realestate'?'prop':'assets'}"><span class="dot" style="background:${cssv(BUCKETS[k].c)}"></span>${BL[k]||BUCKETS[k].label} <b>${ckP(bp[bk.indexOf(k)])}</b> <span class="hm-amt">${fmt(b[k])}</span></button>`).join('')}</div><p class="hint" style="margin:10px 0 0">Click a kind to see it in ${HS.every(h=>h.cls==='realestate')?'Property':HS.some(h=>h.cls==='realestate')?'Investments or Property':'Investments'}.${ckMixNote(HS)}</p></div>`:'';
   const gain=gi?acc('gain','Profit or loss so far',`<span class="ck-r2">${gz?'No change':`${gv>=gi?'▲ Up':'▼ Down'} ${(Math.abs(gv-gi)/gi*100).toFixed(1)}%`}${AI.n<AI.of?`<small>for ${AI.n} of ${AI.of} investments</small>`:''}</span>`,gainCard(HS))+monAcc:monAcc;
-  const types=HS.length?acc('cls','What you own, by kind',Object.keys(cls).length+(Object.keys(cls).length===1?' kind':' kinds'),`<p class="sub">${me?'Everything you own':'Everything owned'}, grouped by kind. “Share” is how much of the total each kind makes up.</p><div class="scroll"><table class="data"><tr><th>Kind</th><th class="num">Worth today</th><th class="num">Share</th><th class="num hidem">Added a month</th></tr>${ck.map((k,i)=>`<tr data-go="${k}" role="button" tabindex="0"><td><span class="dot" style="background:${cssv(BUCKETS[Object.keys(CLASSES[k].mix)[0]].c)}"></span>${CLASSES[k].label}</td><td class="num">${fmt(cls[k])}</td><td class="num"><span class="ibar"><i style="width:${cls[k]/tot*100}%"></i></span><span class="ib-p">${ckP(cp[i])}</span></td><td class="num hidem">${fmt(HS.filter(h=>h.cls===k).reduce((s,h)=>s+h.monthly,0))}</td></tr>`).join('')}</table></div><p class="hint" style="margin:8px 0 0">The dot shows the group each kind mostly counts in on the net worth chart: shares, PF and FDs, property, gold and silver, cash or other. A kind that is part shares and part safe money (NPS, hybrid funds) is split between two groups there. Click a kind to open it in ${HS.every(h=>h.cls==='realestate')?'Property':HS.some(h=>h.cls==='realestate')?'Investments or Property':'Investments'}.</p>`):'';
+  const types=HS.length?acc('cls',scope==='joint'?'Owned together, by kind':me?'What you own, by kind':`What ${esc(agFirst(scopeName()))} owns, by kind`,/* p4-e2e2-home */Object.keys(cls).length+(Object.keys(cls).length===1?' kind':' kinds'),`<p class="sub">${me?'Everything you own':'Everything owned'}, grouped by kind. “Share” is how much of the total each kind makes up.</p><div class="scroll"><table class="data"><tr><th>Kind</th><th class="num">Worth today</th><th class="num">Share</th><th class="num hidem">Added a month</th></tr>${ck.map((k,i)=>`<tr data-go="${k}" role="button" tabindex="0"><td><span class="dot" style="background:${cssv(BUCKETS[Object.keys(CLASSES[k].mix)[0]].c)}"></span>${CLASSES[k].label}</td><td class="num">${fmt(cls[k])}</td><td class="num"><span class="ibar"><i style="width:${cls[k]/tot*100}%"></i></span><span class="ib-p">${ckP(cp[i])}</span></td><td class="num hidem">${fmt(HS.filter(h=>h.cls===k).reduce((s,h)=>s+h.monthly,0))}</td></tr>`).join('')}</table></div><p class="hint" style="margin:8px 0 0">The dot shows the group each kind mostly counts in on the net worth chart: shares, PF and FDs, property, gold and silver, cash or other. A kind that is part shares and part safe money (NPS, hybrid funds) is split between two groups there. Click a kind to open it in ${HS.every(h=>h.cls==='realestate')?'Property':HS.some(h=>h.cls==='realestate')?'Investments or Property':'Investments'}.</p>`):'';
   if(scope){
     const mine=allItems().filter(i=>inScope(i.x,scope)), ok=mine.filter(i=>complete(i.list,i.x)).length, m=member(scope);
     return bar+(!depV&&HS.length?nwCard({t,p,d,crossed,me,HS,fam}):hero)+`<div class="kpis">${(po=>kpi('data',po?'prop':'assets',me?'Things you own':'Things owned',HS.length,LS.length?`and ${LS.length} loan${LS.length===1?'':'s'}, in Loans`:'click to see them in '+(po?'Property':'Investments')))(HS.length>0&&HS.every(h=>h.cls==='realestate'))}${m&&m.income?kpi('data','people','Take-home pay',fmt(m.income/12),`a month · grows ${m.hike??state.levers.hike}% a year`):depV?(dx=>dx?kpi('needs','budget','Costs every month',fmt(dx),'entered for '+esc(m.name)+' in Income & spending'):'')(state.expenses.filter(e=>e.owner===m.id).reduce((s,e)=>s+e.amount,0)):scope==='joint'&&HS.every(h=>h.cls==='realestate')?kpi('data','prop','Shared property',fmt(t.assets),'owned together; the plan never sells a home'):(sm=>kpi('proj','','In '+Math.round(sm.N/12)+' years',fmt(sm.nom.at(-1)),t.monthly>0?'net worth, if you keep investing like now':'net worth, at the plan’s returns'))(simulate({scope}))}${kpi('guide','','Family file',mine.length?`${ok} of ${mine.length}`:'—',mine.length?'items have the details your family needs':'nothing added here yet',mine.length?ok/mine.length:null)}${gi&&!gz?kpi('data','assets',gv>=gi?'Profit so far':'Loss so far',`${gv>=gi?'+':'−'}${(Math.abs(gv-gi)/gi*100).toFixed(1)}%`,`${fmt(Math.abs(gv-gi))} ${gv>=gi?'more':'less'} than the amount put in`):depV?'':scope==='joint'?kpi('data','loans','Owed together',LS.length?fmt(t.debt):'Nothing',LS.length?`${LS.length} loan${LS.length===1?'':'s'} in both names`:'no loan is in both names'):kpi('proj','','Future growth','Open Growth','for '+esc(agFirst(scopeName())))}</div>`+alloc+foldList([gain,types]);
@@ -26628,7 +26715,7 @@ function vDash(){
   return bar+`<div class="hm-top">${sp.top}${hmNext(S)}</div>`+cuDyk(S)+(typeof mmBanner==='function'?mmBanner():'')/* v7: moments */+freshStrip()+hmBox(S)
     +`<div class="kpis hm-k4">${t.monthly>0?kpi('data','assets','You invest every month',fmt(t.monthly),'SIPs, PF, NPS and others'):!t.assets?kpi('proj','','Next crore','—','add what you own to see this'):kpi('proj','',ms?`Reach ₹${ms.c} Cr in`:'Next crore',ms?(ms.miss?state.levers.horizon+'+ years':dur(ms.month)):'—',ms?e2hPaceSub():'see how your money may grow')}${kpi('needs','retire','Retirement',n&&n.corpus?(onTrack?'<span class="hm-ok">On track</span>':Math.round(n.proj/n.corpus*100)+'%'):'—',n?(onTrack?`likely ${fmt(n.proj)}, aim ${fmt(n.corpus)}`:'of the money you will need'):'add monthly spending to see this',n&&n.corpus&&!onTrack?n.proj/n.corpus:null)}${hmFireTile(kpi)}${kpi('guide','','Family file',items.length?`${docd} of ${items.length}`:'—',items.length?'items have the details your family needs':'add what you own, a loan or a policy to see this',items.length?docd/items.length:null,ffBar)}</div>`
     +sp.chart+next+foldList([gain /* v7: checkup-home: one tidy list of folded rows */
-    ,(owners.length>1?acc('own','Who owns what',`${np} ${np===1?'person':'people'}${owners.some(o=>!o.id)?' and shared':''}`,`<p class="sub">Each person's net worth: what they own minus what they owe. The bar shows how it compares with the others.</p><div class="rows">${owners.map((o,i)=>`<button class="li" data-scope="${o.id||'joint'}" data-tab="dash"><span class="ib">${o.id?esc(ownerName(o.id).trim().charAt(0).toUpperCase()):ic('users')}</span><span class="a"><b>${esc(agFirst(ownerName(o.id)))}</b><span><span class="bar" style="display:block;margin-top:5px;width:${Math.max(3,Math.abs(o.t.net)/maxO*100)}%;background:${o.t.net<0?'var(--crit)':'var(--meas)'}"></span></span></span><span class="b"><b>${fmt(o.t.net)}</b><span>${o.t.net<0?'owes more than owns':fam.net>0?ckP(op[i])+' of the family total':''}</span></span>${ic('chev','go')}</button>`).join('')}</div><p class="hint" style="margin:8px 0 0">Click a name to see only that person's money.</p>`):'')
+    ,(owners.length>1?acc('own','Who owns what',`${np} ${np===1?'person':'people'}${owners.some(o=>!o.id)?' and shared':''}`,`<p class="sub">Each person's net worth: what they own minus what they owe. The bar shows how it compares with the others.</p><div class="rows">${owners.map((o,i)=>`<button class="li" data-scope="${o.id||'joint'}" data-tab="dash"><span class="ib">${o.id?esc(e2fW0(ownerName(o.id)).trim().charAt(0).toUpperCase()):ic('users')/* p4-e2e2-home: initial of the first name */}</span><span class="a"><b>${esc(agFirst(ownerName(o.id)))}</b><span><span class="bar" style="display:block;margin-top:5px;width:${Math.max(3,Math.abs(o.t.net)/maxO*100)}%;background:${o.t.net<0?'var(--crit)':'var(--meas)'}"></span></span></span><span class="b"><b>${fmt(o.t.net)}</b><span>${o.t.net<0?'owes more than owns':fam.net>0?ckP(op[i])+' of the family total':''}</span></span>${ic('chev','go')}</button>`).join('')}</div><p class="hint" style="margin:8px 0 0">Click a name to see only that person's money.</p>`):'')
     ,types
     ,(state.loans.length?acc('owe','What you owe',fmt(t.debt),dashLiab(),owSt):'')
     ,(state.policies.length||!e2hNew())?acc('ins','Insurance',state.policies.length?`<span class="ck-r2">Life cover ${fmt(pr.term)}${lifeWho.length?`<small>for ${esc(lifeWho.map(agFirst).join(', '))}</small>`:''}</span>`:inSt?'':'None added',dashIns(),inSt):''
@@ -26706,7 +26793,7 @@ function safeCards(){
   const bkRow=(k,c)=>{if(!c) return ''; const t=((c.match(/<h2>([^<]*)<\/h2>/)||[])[1]||'').trim(), r=(c.match(/^<div class="card"(?: data-r="([^"]*)")?>/)||[])[1]||'', id='p:safe:'+t;
     return `<details class="acc bk-row" data-acc="${id}" data-k="${k}" ${openAcc.has(id)?'open':''}><summary><span class="bk-ic" aria-hidden="true">${ic(titleIcon(t)||'box')}</span><span class="bk-t">${t}</span>${r?`<span class="r">${r}</span>`:''}</summary><div class="in">${c}</div></details>`};
   const bkGroup=(cls,cap,rows)=>{const x=rows.join(''); return x?`<section class="bk-group ${cls}">${cap?`<h3 class="bk-cap">${cap}</h3>`:''}<div class="bk-list">${x}</div></section>`:''};
-  const xlsCard=`<div class="card" data-r="Excel"><h2>Your data in Excel</h2><p class="sub">Everything in Roots as one Excel workbook: a summary, then a sheet each for investments, loans, insurance, people, income, expenses, goals, contacts, bills and the net worth history. Amounts are in rupees with lakh and crore commas, so you can sort, filter and add up. It opens in Excel, Numbers and Google Sheets.</p><p><button class="btn" data-act="exportXls">${ic('download')}Export to Excel</button></p><p class="hint" style="margin:0">This file is for reading and working with your numbers. It is not a backup: to bring your data back into Roots, use the backup file.</p></div>`;
+  const xlsCard=`<div class="card" data-r="Excel"><h2>Your data in Excel</h2><p class="sub">Everything in Roots as one Excel workbook: a summary, then a sheet each for investments, loans, insurance, people, income, expenses, goals, contacts, bills and the net worth history. Amounts are in rupees with lakh and crore commas, so you can sort, filter and add up. It opens in any spreadsheet app.</p><p><button class="btn" data-act="exportXls">${ic('download')}Export to Excel</button></p><p class="hint" style="margin:0">This file is for reading and working with your numbers. It is not a backup: to bring your data back into Roots, use the backup file.</p></div>`;
   return {top,folderCard,fileCard,shareCard,pwCard,histCardB,eraseCard,xlsCard,appCard,bkRow,bkGroup,small,dev};
 }
 function vSafe(){
@@ -26765,7 +26852,7 @@ const IMP_CLS=new Set(['stocks','eqmf','hybmf','debtmf','gold','fd','silver','bo
 const IMP_ERR={
   empty:'This file is empty. Download the holdings report again from your broker or fund app, then try again.',
   pdf:'This is a PDF file. The app cannot read PDF statements yet, including the CAS from CAMS or KFintech. Ask CAMS or KFintech for the Excel version, or in your broker or fund app look for a Download or Export button that gives an Excel or CSV file.',
-  xls:'This is an old Excel file (.xls), or it is locked with a password. Open it in Excel or Google Sheets, save it as .xlsx or CSV without a password, and upload that file.',
+  xls:'This is an old Excel file (.xls), or it is locked with a password. Open it in a spreadsheet app, save it as .xlsx or CSV without a password, and upload that file.',
   bank:'This looks like a bank statement. The app cannot read bank statements yet. Add the account balance yourself with Type it in.',
   none:'We could not find a list of investments in this file.'
 };

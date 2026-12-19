@@ -3,8 +3,8 @@
    empty:   a family of one with nothing added yet.
    single:  one earner with long names, a Regular plan and three companies' shares (from mix-madeup.js).
    carer:   two earners with their own pay and a father to care for: no child, a home loan and a car loan, no spending typed.
-   retired: a retired couple living on a pension and FD interest, no one working, no loans.
-   big:     big figures (crores) and long names, five people (from mix-madeup.js).
+   retired: a retired couple living on a pension and FD interest, no one working, no loans (history scaled to their net worth).
+   big:     big figures (crores) and long names, five people (from mix-madeup.js; history scaled to their net worth).
    Used by plan-smoke.js and the screenshot steps (each string runs in the page). */
 const MIX = require('./mix-madeup.js');
 const sample = `state=sample();`;
@@ -23,4 +23,7 @@ const retired = `(()=>{const s=sample(); s.sample=false; const [a,b]=s.members;
   s.holdings=s.holdings.filter(h=>!['epf','nps'].includes(h.cls)); Object.assign(s.holdings.find(h=>h.cls==='fd'),{value:60*LAKH,invested:55*LAKH}); for(const h of s.holdings){h.owner=h.owner===''?'':a.id; h.monthly=0}
   delete s.holdings.find(h=>h.cls==='realestate').split;
   state=hydrate(JSON.parse(JSON.stringify(s)));})()`;
-module.exports = { sample, empty: MIX.empty, single: MIX.single, carer, retired, big: MIX.big };
+/* p4-e2e2-home: the net worth history keeps the sample's shape, scaled to this family's own net worth today (the sample's
+   history is about ₹90 L, so the big and retired families jumped ₹37.5 Cr and ₹77.6 L in one month) */
+const hist = `;(()=>{const k=totals().net/(90*LAKH); if(k>0) for(const x of state.history) x.net=Math.round(x.net*k);})()`;
+module.exports = { sample, empty: MIX.empty, single: MIX.single, carer, retired: retired + hist, big: MIX.big + hist };
