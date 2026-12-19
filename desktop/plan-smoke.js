@@ -2559,6 +2559,45 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:'free '+fmt(F.total)+' · '+e.map(x=>fmt(x.base)+' → '+fmt(x.need)).join(', ')+' · cell '+C.st+' '+C.line})`);
   }
   /* ---- p4-rule-cover end ---- */
+  /* ---- p4-e2e3-owe: Loans and Insurance, end-to-end round 4 (final screenshot tour) ---- */
+  { const FX = require('./fixtures/agree-madeup.js');
+    const BAD = `const junk=t=>/NaN|undefined|Infinity|\\[object|p4-e2e3|\\/\\*/.test(t), words=t=>/\\b(buy|buying|sell|best|recommended)\\b/i.test(t), tx=h=>{const d=document.createElement('div'); d.innerHTML=h; return d.textContent.replace(/[\\u00a0\\u202f]/g,' ')};`;
+    const LD = `const LD=f=>({sample:()=>{${FX.sample}},big:()=>{${FX.big}},carer:()=>{${FX.carer}},retired:()=>{${FX.retired}},single:()=>{${FX.single}}})[f]();`;
+    await check('p4-e2e3-owe: first names on Insurance and the credit scores once a family name is long (single, big); the Life card’s next step names the year work stops, not an age; the timeline’s last year stays inside the card', `${BAD} ${LD}
+      const out=[]; let ok=true;
+      for(const f of ['single','big']){LD(f); const long=state.members.filter(m=>agFirst(m.name)!==m.name).map(m=>m.name);
+        tab='data'; sub.data='cover'; POL.tab='life'; render();
+        const life=[...document.querySelectorAll('#main .fold, #main .pol-hero')].map(e=>e.textContent).join(' ');
+        const P=protection(), cr=tx(crFold()), bk=String((bkAll().find(x=>x.id==='lifecover')||{}).fig||'')+' '+String((bkAll().find(x=>x.id==='medpar')||{}).fig||'');
+        const full=long.filter(n=>life.includes(n)||cr.includes(n)||bk.includes(n));
+        const tl=P.life.filter(x=>x.earning).map(x=>insTimeline(insLife(x),false)), r=tl.every(h=>!/<span style="left:(9[4-9]|100)(\\.\\d)?%">/.test(h));
+        if(full.length||!r||/another plan till \\d+\\./.test(life)) ok=false; out.push(f+': long names left '+full.length+', last label '+r)}
+      LD('single'); const x=protection().life.find(z=>z.earning), c=tx(insLifeCard(x)), stop=YEAR+Math.max(0,(x.m.retire||60)-age(x.m));
+      const nx=!/another plan till \\d+\\./.test(c)&&(!/another plan till/.test(c)||c.includes('stops working in '+stop));
+      POL.tab=''; tab='dash'; render();
+      return JSON.stringify({ok:ok&&nx&&!junk(out.join(' ')+c)&&!words(c),why:out.join(' · ')+'; next step '+nx})`);
+    await check('p4-e2e3-owe: savings that meet the life-cover aim (big): keep or close says "Covered", not "term plan first"; the books’ home-loan card names no "₹0 aim"; Life’s rule fold says "savings meet the aim"', `${BAD} ${LD}
+      LD('big'); const E=protection().life.filter(z=>z.earning), met=E.length&&E.every(z=>!(z.need>0))&&E.some(z=>z.free>0);
+      state.policies.push({id:'oe3E',owner:state.members[0].id,type:'endow',name:'Old savings policy',cover:10*LAKH,premium:48000,lfFrom:2018,lfTerm:20,lfSurr:260000,lfMat:900000,lfPu:360000});
+      const k=tx(lfPolPanel(state.policies.find(p=>p.id==='oe3E'))), C=polCheck(state.policies.find(p=>p.id==='oe3E'));
+      const kc=/Covered/.test(k)&&!/Do first|term plan first/.test(k)&&/leaves no gap in life cover/.test(k)&&!/cover\\.Investments/.test(k)&&C.lifeNeedNew===0;
+      const hl=bkAll().find(b=>b.id==='homeloanterm')||{}, h=!/₹0 aim/.test(String(hl.fig||''))&&/meet the aim/.test(String(hl.fig||''));
+      tab='data'; sub.data='cover'; POL.tab='life'; render(); const lt=document.getElementById('main').textContent, rl=!/aim ₹0\\b/.test(lt);
+      POL.tab=''; tab='dash'; render();
+      const ok=met&&kc&&h&&rl&&!junk(k)&&!words(k);
+      return JSON.stringify({ok,why:'savings meet the aim '+met+', keep or close '+kc+' (“'+k.slice(k.indexOf('This policy'),k.indexOf('This policy')+120)+'”), home-loan card '+h+', rule fold '+rl})`);
+    await check('p4-e2e3-owe: sample: "Premium and your pay" says "no life cover of their own" (no "0.0%"), the Insurance banner says "your life cover"; Pay early or invest’s tax line is "as of FY 2026-27 · to check with a CA"; single (more goes out than comes in) gets the what-if line, sample does not; the need label moves under the line only when the cover line would cross it', `${BAD} ${LD}
+      LD('sample'); const P=protection(), pay=tx(insPayCard(P.life.filter(x=>x.earning))), ban=tx(coverCard());
+      const pOk=!/0\\.0%|· ₹0 of/.test(pay)&&/Spouse no life cover of their own yet/.test(pay), bOk=/your life cover short by/.test(ban)&&!/for You\\b/.test(ban);
+      tab='data'; sub.data='prepay'; render(); const s=document.getElementById('main').textContent;
+      const tOk=/Tax: as of FY 2026-27 · to check with a CA\\./.test(s)&&!/As of FY 2026-27\\.\\s*$/m.test(s)&&!/what-if/.test(s);
+      LD('single'); tab='data'; sub.data='prepay'; render(); const g=document.getElementById('main').textContent, F=agFree(), wOk=F.idle<0&&g.includes(fmt(-F.idle)+' a month more goes out than comes in now')&&/what-if/.test(g);
+      const nOk=owe3NeedY(500,450)===530&&owe3NeedY(500,300)===390&&owe3NeedY(500,600)===390&&owe3NeedY(60,20)===90;
+      tab='dash'; render();
+      const ok=pOk&&bOk&&tOk&&wOk&&nOk&&!junk(pay+ban+s+g)&&!words(pay+ban);
+      return JSON.stringify({ok,why:'pay '+pOk+' (“'+pay.slice(0,90)+'”), banner '+bOk+', tax line '+tOk+', what-if '+wOk+', need label '+nOk})`);
+  }
+  /* ---- p4-e2e3-owe end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {

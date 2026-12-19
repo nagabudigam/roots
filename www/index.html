@@ -7222,6 +7222,11 @@ body[data-sec=home] .hm-top.hm-top-h.e2h-tall>.hm-hero{align-self:start}
 /* p4-rule-cover css */
 .h4-math b{white-space:nowrap}
 /* p4-rule-cover css end */
+/* p4-e2e3-owe css */
+.ins-tlx span.owe3-r{transform:translateX(-100%)}
+.pl-wif{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0}
+.pl-wif .ic{flex:none;margin-top:2px;width:16px;height:16px}
+/* p4-e2e3-owe css end */
 </style>
 </head>
 <body>
@@ -11650,7 +11655,7 @@ function insChart(T){
   const g0=owClose(N[0].v,C[0].v)?0:N[0].v-C[0].v; /* p4-e2e-owe: a shortfall inside the aim's rounding is not labelled */
   return `<div class="ins-ch" role="img" aria-label="What your family would need each year, against your life cover"><div class="ins-plot"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="need" d="${area}"/><path class="needl" d="${line}"/>${gp}${sug}<path class="cov" d="${cov}"/>${stop}</svg>
     ${yl}${xs.map(y=>`<span class="xl${X(y)>=960?' xl-end':''}" style="left:${(X(y)/10).toFixed(1)}%">${y}</span>`).join('')}
-    ${lab(X(Y0)+12,Math.max(0,Yv(N[0].v)-110),`Need today ${fmt(N[0].v)}${g0>LAKH&&Yv(C[0].v)-Yv(N[0].v)<170?` · short by ${fmt(g0)}`:''}`,Yv(N[0].v)<110?'an-top':'')}${g0>LAKH&&Yv(C[0].v)-Yv(N[0].v)>=170?lab(X(Y0)+12,(Yv(N[0].v)+Yv(C[0].v))/2-30,`short by ${fmt(g0)}`,'warn'):''}${C[0].v?lab(X(Y1)*.55,Yv(C[0].v)>=110?Yv(C[0].v)-110:Yv(C[0].v)+40,`Your cover ${fmt(C[0].v)}`,'cov'):''}${stop?`<span class="an dim an-end" style="left:${Math.max(22,X(T.stopY)/10-1).toFixed(1)}%;top:4%">stop work ${T.stopY}</span>`:''}</div></div>
+    ${lab(X(Y0)+12,owe3NeedY(Yv(N[0].v),Yv(C[0].v))/* p4-e2e3-owe */,`Need today ${fmt(N[0].v)}${g0>LAKH&&Yv(C[0].v)-Yv(N[0].v)<170?` · short by ${fmt(g0)}`:''}`,Yv(N[0].v)<110?'an-top':'')}${g0>LAKH&&Yv(C[0].v)-Yv(N[0].v)>=170?lab(X(Y0)+12,(Yv(N[0].v)+Yv(C[0].v))/2-30,`short by ${fmt(g0)}`,'warn'):''}${C[0].v?lab(X(Y1)*.55,Yv(C[0].v)>=110?Yv(C[0].v)-110:Yv(C[0].v)+40,`Your cover ${fmt(C[0].v)}`,'cov'):''}${stop?`<span class="an dim an-end" style="left:${Math.max(22,X(T.stopY)/10-1).toFixed(1)}%;top:4%">stop work ${T.stopY}</span>`:''}</div></div>
     <p class="ins-leg"><span><i class="need"></i>What the family would need</span><span><i class="cov"></i>${insYou(T.m)?'Your':esc(agFirst(T.m.name))+'’s'} life cover</span>${T.gapMax?`<span><i class="sug"></i>Suggested ${T.pols.length?'second ':''}plan</span>`:''}</p>`;
 }
 function insLifeCard(x){
@@ -22335,7 +22340,7 @@ function plView(){
     <li>Paying early and investing are judged “close to a tie” when they end within ${fmt(k1(p.tieBand))} of each other (₹10,000 or 2% of the larger figure)${p.costly?'; a costly loan is never called a tie when paying it early comes out ahead':''}.</li></ul></details>`;
   const calc=`<div class="card pl-calc"><h2>Pay off ${p.home?'the home loan':'this loan'} early, or invest?</h2>${inputs}${answer}${costly}<div class="pl-two">${pre}${inv}</div>
     <p class="pl-be">${beL}</p>
-    <p class="pl-tax">${ic('file')}<span><b>Tax: to check with a CA.</b> ${tax} As of FY 2026-27.</span></p>
+    <p class="pl-tax">${ic('file')}<span><b>Tax: as of FY 2026-27 · to check with a CA.</b> ${tax}${''/* p4-e2e3-owe */}</span></p>
     <p class="hint pl-fine">Both choices keep the money in the family. Roots does not choose: some families value being free of debt sooner; others prefer the likely extra. Roots is not a SEBI-registered investment adviser; talk to one before a big decision.</p>
     ${how}<div class="own-foot">${ownNote('money-killers')}${ownNote('equity')}</div></div>`;
   return `<div class="pl">${box}${calc}</div>`;
@@ -27230,6 +27235,51 @@ function rcHowTxt(x){
   return t.includes(k)?t.replace(k,k+' Roots then takes off the investments not set aside for goals, retirement (PF, NPS) or emergencies, leaving out the home and jewellery, because the family could use them.'):t;
 }}
 /* p4-rule-cover js end */
+/* p4-e2e3-owe js start */
+/* End-to-end round 4, Loans, Pay early or invest, credit scores and Insurance (from the final screenshot tour):
+   owe3Txt(html): every long family name in the text of a piece of HTML as its first name (agNames on text only, so data-n, aria and
+     input values keep the full name); used on Insurance's Life folds, the cover heroes, the policy cards' people chips, the cover banner
+     and the credit scores, so one page never mixes "Venkata" in the pills with "Venkata Lakshmi Narasimhan" in the cards.
+   owe3NeedY(n,c): the y of Life chart's "Need today" label, put under the need line when the cover line would run through it.
+   The rest wraps owners: the Life card's next step names the year work stops (not "till 60", an age next to years), the timeline's
+   last year label stays inside the card, "Premium and your pay" says "no life cover of their own" (not "0.0% · ₹0"), the Insurance
+   banner says "your life cover" (not "life cover for You"), the books' Life cover card uses first names, and Pay early or invest
+   says the answer is a what-if while more goes out each month than comes in. */
+function owe3Txt(h){if(typeof h!=='string'||!h) return h; try{return h.replace(/>([^<]+)</g,(m,t)=>'>'+agNames(t)+'<')}catch(e){console.error(e); return h}}
+function owe3NeedY(n,c){return c<n&&c>n-125?Math.min(880,n+30):Math.max(0,n-110)}
+{const o=insLifeCard; insLifeCard=function(x){let h=o.apply(this,arguments);
+  try{if(x&&x.m&&/costs less than another plan till \d+\./.test(h)){const you=ckYou(x.m.name), nm=esc(agFirst(x.m.name)), stopY=YEAR+Math.max(0,(x.m.retire||60)-age(x.m));
+    h=h.replace(/costs less than another plan till \d+\./,`costs less than another plan till ${you?'you stop':nm+' stops'} working in ${stopY}.`)}}catch(e){console.error(e)} return h}}
+{const o=insTimeline; insTimeline=function(T,noX){const h=o.apply(this,arguments);
+  try{return h.replace(/<div class="ins-tlx">([\s\S]*?)<\/div>/,(m,s)=>'<div class="ins-tlx">'+s.replace(/<span style="left:(\d+(?:\.\d+)?)%">/g,(q,v)=>+v>=94?`<span class="owe3-r" style="left:${v}%">`:q)+'</div>')}catch(e){console.error(e); return h}}}
+{const o=insPayCard; insPayCard=function(){const h=o.apply(this,arguments);
+  try{return owe3Txt(h.replace(/<li><b>([^<]*)<\/b> 0(?:\.0)?% · ₹0 of ([^<]*?) a year<\/li>/g,(m,n,inc)=>`<li><b>${n}</b> no life cover of ${/^you$/i.test(n.trim())?'your':'their'} own yet · take-home ${inc} a year</li>`))}catch(e){console.error(e); return h}}}
+{const o=insLifeFolds; insLifeFolds=function(){const h=o.apply(this,arguments); return owe3Txt(typeof h==='string'?h.replace(/: aim ₹0<\/b>/g,': savings meet the aim</b>'):h)}}
+{const o=polHero; polHero=function(){return owe3Txt(o.apply(this,arguments))}}
+{const o=polCard; polCard=function(){const h=o.apply(this,arguments);
+  try{return typeof h==='string'?h.replace(/<span class="pol-ppl">[\s\S]*?<\/span><\/span><\/div>/,s=>owe3Txt(s)):h}catch(e){console.error(e); return h}}}
+{const o=coverCard; coverCard=function(){const h=o.apply(this,arguments); return typeof h==='string'?owe3Txt(h.replace(/life cover for You /g,'your life cover ')):h}}
+{const o=crFold; crFold=function(){return owe3Txt(o.apply(this,arguments))}}
+{const o=bkRules; bkRules=function(){const L=o.apply(this,arguments); if(!L||L.owe3) return L; L.owe3=true;
+  for(const R of L){if(!R||typeof R.fn!=='function'||!(R.screens||[]).some(k=>k==='loans'||k==='insurance')) continue; const f0=R.fn;
+    R.fn=C=>{const r=f0(C); try{if(r){if(R.id==='homeloanterm'&&C&&C.P){const E=C.P.life.filter(x=>x.earning); if(E.length&&E.every(x=>!(x.need>0))&&E.some(x=>x.free>0)){
+        const HL=state.loans.filter(l=>l.type==='home'&&l.balance>0).reduce((s,l)=>s+l.balance,0), have=E.reduce((s,x)=>s+x.have,0);
+        r.fig=`${fmt(HL)} home loan · term cover ${fmt(have)}; investments not set aside meet the aim, which counts the loan`;
+        r.step='The investments not set aside for goals or retirement already cover the loan. Keep the term cover till the loan is repaid, in case that money goes to a goal or a new loan.'}}
+      for(const k of ['fig','step','t']) if(typeof r[k]==='string') r[k]=agNames(r[k])}}catch(e){console.error(e)} return r}}
+  return L}}
+{const o=insHealthMore; insHealthMore=function(){return owe3Txt(o.apply(this,arguments))}}
+/* keep, pause or close: when investments not set aside already meet the owner's life-cover aim (lifeNeed's p4-rule-cover), stopping
+   the policy leaves no gap, so there is no "term plan first" (the policy panel and Insurance › Life agree) */
+{const o=polCheck; polCheck=function(x){const C=o.apply(this,arguments);
+  try{if(C&&C.ready&&C.earning&&C.cover>0&&C.owner){const lr=protection().life.find(z=>z.m.id===C.owner.id); if(lr&&!(lr.need>0)&&lr.free>0){C.lifeNeedNew=0; C.lifeGap=0; C.owe3Sav=true}}}catch(e){console.error(e)} return C}}
+{const o=lfPolPanel; lfPolPanel=function(x){const h=o.apply(this,arguments);
+  try{const C=polCheck(x); if(C&&C.owe3Sav&&typeof h==='string') return h.replace(/[^.>]* other cover already meets the aim without it, so stopping it leaves the family covered\./,' Investments not set aside for goals or retirement already meet the aim (Insurance › Life), so stopping it leaves no gap in life cover.')}catch(e){console.error(e)} return h}}
+{const o=plView; plView=function(){const h=o.apply(this,arguments);
+  try{const F=agFree(); if(F&&F.inc&&F.spent&&F.idle<0&&typeof h==='string'&&h.includes('<p class="pl-ans">')){
+    const w=F.retired?`${fmt(-F.idle)} a month comes from your savings now`:`${fmt(-F.idle)} a month more goes out than comes in now`;
+    return h.replace(/(<p class="pl-ans">[\s\S]*?<\/p>)/,`$1<p class="hint pl-wif">${ic('bulb')}<span>${w}, so no extra amount is free yet: read this as a what-if for when money frees up.</span></p>`)}}catch(e){console.error(e)} return h}}
+/* p4-e2e3-owe js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
