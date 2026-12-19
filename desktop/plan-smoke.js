@@ -1104,7 +1104,7 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
       tab='needs'; sub.needs='plans'; render(); const L=scList(); for(const s of L.filter(s=>!s.today)) L.splice(L.indexOf(s),1); render(); const once=scList().length===1;
       const a=state.members[0]; a.name="D'Souza & Iyer <x>"; scNewS={step:'stop',patch:{},what:[],auto:[],err:''}; render(); document.querySelectorAll('.sc-new [data-scf=age]').forEach(e=>e.value='55'); scAddStep(); render();
       const plain=scNewS.what[0].includes("D'Souza & Iyer <x>")&&!/&amp;|&#39;|&lt;/.test(document.querySelector('#main').innerText); scNewS=null;
-      state=sample(); const X=scStress(), d=X.tests.find(t=>t.k==='dies'), cov=[...d.lines.join(' ').matchAll(/of cover: (\\d+)/g)].map(m=>+m[1]);
+      state=sample(); const X=scStress(), d=X.tests.find(t=>t.k==='dies'), cov=[...d.lines.join(' ').matchAll(/of cover: (?:<b>)?(\\d+)/g)].map(m=>+m[1]); /* p4-e2e3-plan: the full-cover count is now bold, "<b>N of 300</b>" */
       const capped=cov.length===2&&cov.every(v=>v<=X.MC.lasted);
       const s=sample(); s.members[1].income=0; s.members[1].job='home'; s.holdings.forEach(h=>{if(h.owner===s.members[1].id&&h.monthly) h.monthly=0}); s.expenses.forEach(e=>{if(e.kind==='lifestyle') e.amount=15000}); state=s;
       const Y=scStress(), st=Y.tests.find(t=>t.k==='salary').step, m=st.match(/Put ₹([\\d,]+) a month/), afford=!m||+m[1].replace(/,/g,'')<=Math.max(0,leftOver().idle)+1;
@@ -2731,6 +2731,48 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       tab='dash'; render(); return JSON.stringify({ok,why:'FD '+(fd?fmt(fd.amt)+' TDS '+fmt(fd.tdsAmt):'none')+' · tax '+fmt(I.tax)+' TDS '+fmt(I.tds)})`);
   }
   /* ---- p4-e2e3-flow end ---- */
+  /* ---- p4-e2e3-plan: round-4 end-to-end fixes for Goals & retirement, on the made-up families ---- */
+  { const FX = require('./fixtures/agree-madeup.js'), FAM = Object.keys(FX);
+    const TXT = `const FMT0=window.fmt; const T=(t,s)=>{kpOpen=false;editing=null;scope='';ypMode='goes';tab=t;if(s)sub[t]=s;render();return document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ')}, fmt=x=>FMT0(x).replace(/[\\u00a0\\u202f]/g,' '), X=h=>{const d=document.createElement('div'); d.innerHTML=h; return d.textContent.replace(/[\\u00a0\\u202f]/g,' ')}; const L=f=>({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();`;
+    await check('p4-e2e3-plan: Work optional says why its goals figure (sample ₹77.1 L) is more than the ₹57 L the goals cost today; single: the Coast amount is fire()’s at month 0 and, not reached before work stops, says it is the same as Today’s life covered', `${TXT}
+      const bad=[]; L('sample'); let f=fire(); if(Math.round(f.goalToday)!==57*LAKH) bad.push('today '+f.goalToday); let t=T('needs','fire');
+      if(!t.includes('That is more than the '+fmt(57*LAKH)+' the goals cost today (Goals)')) bad.push('goal note');
+      L('single'); f=fire(); const K=e3pCoast(f); if(!K||Math.abs(K.at(0)-K.C.target)>1) bad.push('coast at(0)'); if(K&&!K.C.e3pAfterR) bad.push('single coast before R?');
+      t=T('needs','fire'); if(!t.includes('Not before work stops; from then it is the same amount as “Today’s life covered”')) bad.push('coast row');
+      L('retired'); T('needs','fire'); t=document.getElementById('fuWoMore').textContent.replace(/[\\u00a0\\u202f]/g,' '); if(/assumes you keep investing as set in Growth/.test(t)||!/Work has stopped, so “On your path” starts from your investments as they are today/.test(t)) bad.push('retired path');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
+    await check('p4-e2e3-plan: Stress tests: single family’s dies test says the full cover still breaks most runs and the step says cover alone is not enough; retired: a year after the money runs out shows ₹0', `${TXT}
+      const bad=[]; L('single'); let S=scStress(), by=k=>S.tests.find(x=>x.k===k), d=by('dies');
+      if(!/With the full ₹[^:]* of cover: <b>\\d+ of 300<\\/b>\\. More cover alone does not make this hold\\./.test(d.lines.join(' '))) bad.push('line '+d.lines.join(' ').slice(-120));
+      if(!/so cover alone is not enough/.test(d.step)) bad.push('step');
+      L('retired'); S=scStress(); const m=by('decade').yy.match(/Runs out \\(This test\\)<\\/td><td class="r">[^<]*<\\/td><td class="r">([^<]*)</); if(!m||X(m[1])!==fmt(0)) bad.push('run-out cell '+(m&&m[1]));
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
+    await check('p4-e2e3-plan: Things that apply to us: empty family is not told no one works; carer shows no "₹0 → ₹0"; retired: no Partly note without a Partly row, the band says the floor pays all for now; empty: Rent or own says why the down payment is 100%', `${TXT}
+      const bad=[]; L('empty'); let a=X(lfApplyView()); if(/No one in the family works for pay now/.test(a)||!/No take-home pay is typed in People yet/.test(a)) bad.push('empty break');
+      if(!/No pay is typed for anyone in the family yet/.test(X(lfHomeCard()))) bad.push('empty home note');
+      L('carer'); a=X(lfApplyView()); if(/₹0 → ₹0/.test(a)||!/emergency money 11 months of spending/.test(a)) bad.push('carer one income');
+      L('big'); a=X(lfApplyView()); if(/₹0 → ₹0/.test(a)) bad.push('big one income');
+      L('retired'); if(/“Partly”/.test(X(drRetFolds()))) bad.push('partly'); const N=drBand(); if(N.word==='trim'&&!/For now the income floor \\(₹41,000 a month\\) pays all of the/.test(X(drBandHTML(N)))) bad.push('band floor');
+      L('sample'); if(!/“Partly”/.test(X(drRetFolds()))) bad.push('sample partly');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
+    /* round 4b (second fixes) */
+    await check('p4-e2e3-plan 4b: Work optional: the Coast note wraps in its column (sample, 420 px rows stay short); "How this is worked out" says the amount rises only when it is shown (sample yes, single no), and "later than a bigger level" only when its year is later; single: the hero says “past the year you plan to stop”, not “you just would not have to”', `${TXT}
+      const bad=[]; L('sample'); let t=T('needs','fire'); const sm=document.querySelector('#fireOut small.e3p-cst'); if(!sm||getComputedStyle(sm).contain.indexOf('inline-size')<0) bad.push('coast contain');
+      let m=document.getElementById('fuWoMore').textContent; if(!/Its amount rises each year you wait/.test(m)) bad.push('sample rises'); if(/later than a bigger level/.test(m)) bad.push('sample later (Coast and Basic needs share 2044)');
+      L('single'); t=T('needs','fire'); m=document.getElementById('fuWoMore').textContent; if(/Its amount rises each year you wait/.test(m)) bad.push('single rises');
+      if(/you just would not have to/.test(t)||!/only if you keep working past the year you plan to stop/.test(t)) bad.push('single hero');
+      L('big'); T('needs','fire'); const f=fire(), C=f.rows.find(r=>r.name==='Coast FIRE'); m=document.getElementById('fuWoMore').textContent; if((C.month===0||C.e3pAfterR)&&/Its amount rises/.test(m)) bad.push('big rises');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
+    await check('p4-e2e3-plan 4b: big One income has one parenthesis; retired: the must-pay card says the floor pays all of it, Retirement has no goals line, no "spare rupee", "Can take out"; Property says no loan once; empty: Your plan’s emergency line opens Income & spending', `${TXT}
+      const bad=[]; L('big'); let a=X(lfApplyView()); if(/\\) \\(Insurance adds up/.test(a)) bad.push('big two parens');
+      L('retired'); const N=drBand(); let b=X(drBandHTML(N)); if(N.floor>=N.must&&(new RegExp(fmt(N.must).replace(/[₹,.]/g,'.')+' of it from the income floor').test(b)||!/pays all of it/.test(b))) bad.push('must card');
+      const r=drRetFolds(); if(/Goals are paid from their pots/.test(r)||/next spare rupee/.test(r)||/Before 60\\?/.test(r)||/Pays for the goals first/.test(r)) bad.push('retire copy');
+      const h=X(lfHomeCard()); if((h.match(/100%/g)||[]).length>1||/set the down payment to 100%/.test(h)) bad.push('home twice');
+      L('empty'); const y=ypView(); if(/Income (&amp;|&) spending[^<]*<\\/p><\\/div><span[^>]*>[^<]*<\\/span><a href="#" data-tab="sugg" data-sub="check">Open Check-up/.test(y)) bad.push('empty plan link'); if(!/data-tab="flow" data-sub="out">Open Income &amp; spending/.test(y)) bad.push('no flow link');
+      L('sample'); if(!/Goals are paid from their pots/.test(drRetFolds())) bad.push('sample goals line');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
+  }
+  /* ---- p4-e2e3-plan end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
