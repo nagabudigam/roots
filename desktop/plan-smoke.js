@@ -2691,6 +2691,46 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:'single dotted '+dOk+' (axis '+xl.join(',')+'), second plan '+two+', sample short-by inline '+sIn+', big no term-plan buttons '+nb+', long names left '+full.length+', keep or close “'+kc.slice(0,90)+'”, chips “'+pk.slice(0,90)+'”, junk '+junk(c+pp+kc+pk+ha)})`);
   }
   /* ---- p4-e2e3-owe end ---- */
+  /* ---- p4-e2e3-flow: end-to-end round 4 on Income & spending (made-up families: desktop/fixtures/agree-madeup.js) ---- */
+  { const FX = require('./fixtures/agree-madeup.js');
+    await check('p4-e2e3-flow: retired (Ramesh 67): From what you own gives the FD TDS limit for 60+ (₹1 L, Form 15H) and the 80TTB ₹50,000 savings-interest deduction, dated; the sample (under 60) keeps ₹50,000 and ₹10,000', `${FX.retired};
+      tab='flow'; sub.flow='own'; render(); const t=document.querySelector('#main').innerText; state=sample(); render(); const s=document.querySelector('#main').innerText;
+      /* second fixes: the FD's TDS line reads 'Once a year’s interest from one bank passes ₹1 L, … the bank cuts 10% of all of it' (was 'The bank cuts 10% above ₹1 L a year') */
+      const ok=t.includes('passes ₹1 L, the limit for those 60 and over, the bank cuts 10% of all of it')&&/Form 15H/.test(t)&&!/passes ₹50,000|above ₹50,000 a year/.test(t)&&t.includes('the interest deduction is '+fmt(50000)+' (section 153, earlier 80TTB)')&&!/80TTA/.test(t)&&/As of FY \\d{4}-\\d\\d · to check with a CA/.test(t)&&RULES.find(x=>x.key==='ded.savingsInt').value.senior===50000
+        &&/passes ₹50,000|below the bank’s limit of ₹50,000/.test(s)&&!/₹1 L a year for those 60/.test(s);
+      tab='dash'; render(); return JSON.stringify({ok,why:(t.match(/The bank cuts[^\\n]{0,60}/)||['no FD TDS line'])[0]})`);
+    await check('p4-e2e3-flow: single: a negative safe-to-spend is named as the shortfall; the 10% book note gives the same steps as the banner (no “Bring spending or EMIs down first”)', `${FX.single};
+      tab='flow'; sub.flow='sum'; render(); document.querySelectorAll('#main details').forEach(d=>d.open=true); const t=document.querySelector('#main').innerText, S=spSafe(), b=budget();
+      bkRuleList=null; const n=bkRules().find(r=>r.id==='invest10').fn(bkCtx());
+      const ok=S.safe<0&&!/Safe for optional spending/.test(t)&&t.includes('Short before any optional spending')&&!/−\\s*₹2,76,090/.test(t)&&n.step.includes('Fix the month first: '+e22fFix(b))&&!/Bring spending or EMIs down first/.test(t);
+      tab='dash'; render(); return JSON.stringify({ok,why:'safe '+fmt(S.safe)+' · note “'+n.step.slice(0,90)+'”'})`);
+    await check('p4-e2e3-flow: retired: Where the monthly income goes names only living costs and premiums; the top-up note says the savings move is planned; big: the parents’ policy uses first names', `${FX.retired};
+      tab='flow'; sub.flow='sum'; render(); document.querySelectorAll('#main details').forEach(d=>d.open=true); const t=document.querySelector('#main').innerText;
+      ${FX.big}; const H=spHealthAside(), p=H.parts.find(x=>x.k==='par');
+      const ok=/Your living costs and premiums add up to/.test(t)&&!/expenses, EMIs, premiums and investing/.test(t)&&/as one planned move on the same day/.test(t)&&(!p||!/Chakravarthula|Senior’s/.test(p.t));
+      tab='dash'; render(); return JSON.stringify({ok,why:'parents “'+(p?p.t:'none')+'”'})`);
+    await check('p4-e2e3-flow: empty: Year by year asks for money in and spending; From what you own links to Money in and Investments', `${FX.empty};
+      tab='flow'; sub.flow='years'; render(); const y=document.querySelector('#main .lf-empty'), yt=y?y.innerText:''; sub.flow='own'; render(); const o=document.querySelector('#main').innerHTML;
+      const ok=/Two things are still missing/.test(yt)&&!!y.querySelector('[data-sub="in"]')&&!!y.querySelector('[data-sub="out"]')&&/data-sub="in">Money in<\\/a>/.test(o)&&/data-sub="assets">Investments<\\/a>/.test(o);
+      tab='dash'; render(); return JSON.stringify({ok,why:yt.slice(0,80)})`);
+  }
+  { const FX = require('./fixtures/agree-madeup.js');
+    await check('p4-e2e3-flow (second fixes): single: Spending and saving limits gives the banner’s steps while the month is short (no “Bring living costs down” past all the optional spending); no capital after “Fix the month first:”; the banner says “the plan’s lines”', `${FX.single};
+      tab='flow'; sub.flow='sum'; render(); document.querySelectorAll('#main details').forEach(d=>d.open=true); const t=document.querySelector('#main').innerText, b=budget();
+      bkRuleList=null; const n=bkRules().find(r=>r.id==='limits').fn(bkCtx());
+      const ok=b.left<0&&n.step.includes('Fix the month first: '+e22fFix(b))&&/^[a-z]/.test(e22fFix(b))&&!/Bring living costs down/.test(t)&&!/first: [A-Z]/.test(t)&&/none of the plan’s lines/.test(t)&&!/none of Your plan’s lines|Nothing is left for it: Your plan/.test(t);
+      tab='dash'; render(); return JSON.stringify({ok,why:'limits “'+n.step.slice(0,100)+'”'})`);
+    await check('p4-e2e3-flow (second fixes): retired: past the safe amount the rest comes out of savings (no plan line waits, as there is none); Where the monthly income goes says “out of your savings”', `${FX.retired};
+      tab='flow'; sub.flow='sum'; render(); document.querySelectorAll('#main details').forEach(d=>d.open=true); const t=document.querySelector('#main').innerText, S=spSafe();
+      const ok=!(S.plan>0)&&S.free<0&&/the rest comes out of your savings/.test(t)&&!/a line of Your plan waits/.test(t)&&/this comes out of your savings/.test(t)&&!/comes out of your investments/.test(t);
+      tab='dash'; render(); return JSON.stringify({ok,why:'safe '+fmt(S.safe)+' · plan '+fmt(S.plan)})`);
+    await check('p4-e2e3-flow (second fixes): big: the FD’s TDS (10% of ₹9.75 L) is in the TDS column and taken off what is not cut at source; premiums of ₹3,000 show “under 1%”, and the share header has a short form for narrow widths', `${FX.big};
+      hdFY=null; tab='flow'; sub.flow='own'; render(); const t=document.querySelector('#main').innerText, I=hdIncome(hdFYNow()), fd=I.lines.find(l=>l.k==='fd');
+      sub.flow='sum'; render(); document.querySelectorAll('#main details').forEach(d=>d.open=true); const h=document.querySelector('#main').innerHTML, u=document.querySelector('#main').innerText;
+      const ok=fd&&fd.tdsAmt===Math.round(fd.amt*.1)&&I.tds>=fd.tdsAmt&&t.includes('the bank cuts 10% of all of it: about '+fmt(fd.tdsAmt))&&t.includes('About '+fmt(I.tax-I.tds)+' of the '+fmt(I.tax)+' is not cut at source')&&/Premiums|premiums/.test(u)&&/Insurance premiums\\s*₹3,000\\s*under 1%/.test(u)&&!/>0%</.test(h)&&/class="e2e3f-lw"/.test(h);
+      tab='dash'; render(); return JSON.stringify({ok,why:'FD '+(fd?fmt(fd.amt)+' TDS '+fmt(fd.tdsAmt):'none')+' · tax '+fmt(I.tax)+' TDS '+fmt(I.tds)})`);
+  }
+  /* ---- p4-e2e3-flow end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
