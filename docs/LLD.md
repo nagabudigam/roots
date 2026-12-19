@@ -921,6 +921,7 @@ State added in `defaults()`: `assume`, `prices`, `rules`, `reviews [{at,snap}]`,
 | `p3-fix1` | Retirement, mix | `mx7FallCap`, `retJewel`, `retCounts`, `retNot` | `h.backBy` |
 | `p3-imports` | Statements: EPF, NPS, bank, tradebook | `inParse`, `inApply`, `inSave`, `inUndo`, `inFifo`, `inTradeCalc` | `txns` (src `tradebook`, tagged `imp`), `state.bankSeen`; bank lines kept only if the family ticks "keep each line" |
 | `p3-ui-shell`, `p3-ui-flow`, `p3-ui-checkup`, `p3-ui-invest`, `p3-ui-owe`, `p3-ui-plan`, `p3-ui-family`, `p3-ui-forms` | Layout of each page | display only | none |
+| `p3-ui-fix-shellforms`, `p3-ui-fix-checkplan`, `p3-ui-fix-investowe`, `p3-ui-fix-flowfamily` | Layout fixes found after the eight UI branches were merged (page heads, focus rings, dark sub-tab pill, narrow bars, wrapping) | display only | none |
 | `p3-draw` | Taking money out (`needs.draw`) | `drAccts`, `drMed`, `drRet`, `drShare`, `drBuckets`, `drTax`, `drBand` | `holding.pfEmp`, `state.draw {q:{top,par}}` |
 | `p3-life` | Year by year (`flow.years`), cannot work, keep or close a policy, rent or own (`data.prop`), things that apply to us (`guide.apply`) | `lifeYears(o)`, `cannotWork()`, `polCheck(x)`, `homeCheck(x)`, `careFund(o)`, `appliesTo()` | `state.lifeEvents`, `state.lfHome`, `lfFrom`/`lfTerm`/`lfSurr`/`lfMat`/`lfPu` on a policy or holding, `state.applies` |
 | `p3-steps` | Our steps (`sugg.todo`), how sure | `osSteps`, `osFound`, `osRoom`, `osSure` | `state.steps {items:{k:{st,seen,who,due,note,at,hist,gone}}, own:[{k,t,at}]}` |
