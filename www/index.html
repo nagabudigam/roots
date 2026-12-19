@@ -6614,6 +6614,39 @@ body[data-sec=plan] #needsOut .sc-rl a{text-decoration:none;font-weight:600;colo
 .ch-log{display:flex;flex-direction:column}.ch-lr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0;border-top:1px solid var(--border);font-size:13px}
 .ch-lt{color:var(--text3);font-size:12px;min-width:104px;font-variant-numeric:tabular-nums}.ch-lb{flex:1;min-width:200px}.ch-lu{opacity:.7}.ch-lr .btn{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:2px 10px;font-size:12.5px}.ch-lr .btn .ic{width:13px;height:13px;margin:0}
 /* p3-files css end */
+/* p3-ui-fix-investowe css: layout fixes found after the UI branches were merged (Investments, Property, Loans, Insurance only) */
+/* Sub-tabs in dark: one pill, the sliding one. The selected button drew its own darker pill over it, leaving a light edge (and a second pill while it slid) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(body[data-sec=inv],body[data-sec=prop],body[data-sec=loans],body[data-sec=cover]) #main .subnav.slide>button.on{background:transparent!important;box-shadow:none!important}}
+:root[data-theme="dark"] :is(body[data-sec=inv],body[data-sec=prop],body[data-sec=loans],body[data-sec=cover]) #main .subnav.slide>button.on{background:transparent!important;box-shadow:none!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body[data-sec=cover] #main .ins-tabs .ind{background:color-mix(in srgb,var(--text) 18%,var(--surface2))!important;border-color:transparent!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 22%,transparent)}}
+:root[data-theme="dark"] body[data-sec=cover] #main .ins-tabs .ind{background:color-mix(in srgb,var(--text) 18%,var(--surface2))!important;border-color:transparent!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 22%,transparent)}
+/* From the library chips: they wrap inside the card on a narrow window instead of running off its right edge */
+:is(body[data-sec=inv],body[data-sec=prop],body[data-sec=loans],body[data-sec=cover]) #main .fbk-lib .fbk-chip{display:inline-block;flex:0 1 auto;min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;text-align:left}
+:is(body[data-sec=inv],body[data-sec=prop],body[data-sec=loans],body[data-sec=cover]) #main .fbk-lib .fbk-chip>.ic{vertical-align:-1px;margin-right:5px}
+@media (max-width:560px){:is(body[data-sec=inv],body[data-sec=prop],body[data-sec=loans],body[data-sec=cover]) #main .fbk-lib .fbk-chip{border-radius:12px!important;padding-top:3px;padding-bottom:3px}}
+/* From the library (no notes from the books yet): a count, no status; the summary already says "From the library" */
+.fbk-one.ui-fbk0 .fbk-lib>span:first-child{display:none}
+/* Person chips on Property, Loans and Insurance: whole names at every desktop width */
+:is(body[data-sec=prop],body[data-sec=loans],body[data-sec=cover]) :is(.pg-h,.pn-scope) .scope .sh-nm{max-width:none!important}
+/* Loans: the chevron lines up with "still to repay" on every row, tall rows too */
+@media (min-width:561px){body[data-sec=loans] .list>.li>.go{align-self:flex-start;margin-top:24px}}
+/* Insurance › Other: the rule above the note runs the card's width; the note keeps a readable length */
+body[data-sec=cover] .ins-oth>.hint{max-width:none;padding-right:max(0px,calc(100% - 75ch));box-sizing:border-box}
+/* PDF review: in one column, a field without a source tag has no blank line between its label and its box */
+body[data-sec=cover] .pol-rv .pol-grid{container:polg/inline-size}
+@container polg (max-width:475px){.pol-src.none{display:none}}
+/* Statements review: "· earlier job" stays with its member ID; the found-figures say why Add all waits */
+@media (min-width:561px){body[data-sec=inv] .in-t td.nm>b.ui-nw{white-space:nowrap}}
+body[data-sec=inv] .in-kpi.ui-kneed{border-color:color-mix(in srgb,var(--tl-amber) 45%,var(--border));background:color-mix(in srgb,var(--tl-amber) 6%,var(--surface))}
+body[data-sec=inv] .in-kpi.ui-kneed .l{display:inline-flex;align-items:center;gap:4px;color:var(--tl-amber)}
+body[data-sec=inv] .in-kpi.ui-kneed .l .ic{margin:0}
+body[data-sec=inv] .in-h .ui-addwhy{font-size:12.5px;color:var(--text2);text-align:right;max-width:220px;line-height:1.35}
+@media (max-width:640px){body[data-sec=inv] .in-h .ui-addwhy{text-align:left;max-width:none}}
+/* Statements added: "statement 30 Nov" stays on one line */
+body[data-sec=inv] .in-done .in-bk>b .frx-ln{white-space:nowrap}
+/* Mutual fund statement review: the In Roots column has room for its chip and the holding it goes to */
+@media (min-width:900px){body[data-sec=inv] .cas-t :is(th,td):last-child{min-width:150px}}
+/* p3-ui-fix-investowe css end */
 </style>
 </head>
 <body>
@@ -18130,7 +18163,7 @@ const uiEmptyB=b=>`<p class="ui-empty-b">${b}</p>`;
 {const o=shFunds; shFunds=function(){let r=o.apply(this,arguments); try{if(r.includes('<h2>No mutual funds yet</h2>')) r=r.replace('<div class="card" style="text-align:center','<div class="card ui-empty" style="text-align:center').replace(', Regular plans that cost more',', regular plans that cost more').replace(/<\/p><\/div>$/,`</p>${uiEmptyB(`<button class="btn" data-tab="data" data-sub="assets">${ic('plus')}Add funds in Holdings</button><button class="btn" data-tab="data" data-sub="stmts">${ic('upload')}Import a statement</button>`)}</div>`)}catch(e){console.error(e)} return r}}
 {const o=ownHoldings; ownHoldings=function(){let r=o.apply(this,arguments); try{const k=r.search(/<div class="card" style="text-align:center;padding:28px 16px"><h2>(No investments yet|Nothing here in this name)<\/h2>/); if(k>=0){const e=r.indexOf('</p></div>',k); r=r.slice(0,k)+'<div class="card ui-empty" style="text-align:center;padding:28px 16px">'+r.slice(k+'<div class="card" style="text-align:center;padding:28px 16px">'.length,e)+'</p>'+uiEmptyB(`<button class="btn" data-act="impPick">${ic('upload')}Import statement</button>`)+'</div>'+r.slice(e+10)}}catch(e){console.error(e)} return r}}
 /* Our mix with no family yet: the card is called Our mix, not Check-up */
-{const o=shMix; shMix=function(){let r=o.apply(this,arguments); try{if(!ckReady()){const t='Our mix then works out how much of your money suits shares, pot by pot.'; r=r.replace('<h2>Check-up</h2>','<h2>Our mix</h2>').replace('This screen can then check them.',t).replace('This screen can then check your money.',t)}
+{const o=shMix; shMix=function(){let r=o.apply(this,arguments); try{if(!ckReady()){const t='Our mix then works out how much of your money suits shares, pot by pot.'; r=r.replace('<h2>Check-up</h2>','<h2>Our mix</h2>').replace('This screen can then check them.',t).replace('This screen can then check your money.',t).replace('Our mix can then set what you own against the rule of thumb for your ages.',t)}
   /* one name for each thing on this page: emergency money, must-pay spending, the Money box */
   r=r.replace(/^((?:(?!<div class="card)[\s\S])*)<div class="card"><h2>Our mix<\/h2><p class="sub">([\s\S]*?)<\/p><p style="margin:10px 0 0">([\s\S]*?)<\/p><\/div>/,(m0,pre,t,b)=>`${pre}<div class="card ui-empty" style="text-align:center;padding:28px 16px"><h2>${/family members first/.test(t)?'No family members yet':'No investments yet'}</h2><p class="sub" style="margin:0">${t}</p>${uiEmptyB(b.replace(/btn primary/g,'btn'))}</div>`);
   r=r.replace(/emergency fund\b/g,'emergency money').replace(/must-pay expenses/g,'must-pay spending').replace('>See Essentials</a>','>See Check-up › Money box</a>').replace('Open the money box','Open the Money box')}catch(e){} return r}}
@@ -23920,6 +23953,26 @@ function chLogCard(){
 {const o=stBody; stBody=function(k){const r=o.apply(this,arguments); try{if(k==='ask'&&state&&typeof ASK_ON!=='undefined'&&ASK_ON) return r+chLogCard()}catch(e){console.error(e)} return r}}
 /* p3-files js end */
 
+/* p3-ui-fix-investowe js start: layout fixes found after the UI branches were merged (Investments, Property, Loans, Insurance) */
+/* From the books with no book notes for this page: not "0 note · No watch-outs", but the library notes with a count and no status */
+{const o=bookStrip; bookStrip=function(screen){const h=o.apply(this,arguments); try{
+  if(!h||!['holdings','funds','property','loans','insurance'].includes(screen)||bkAll().some(x=>x.screens.includes(screen))) return h;
+  const lib=bkLibLine(screen); if(!lib) return '';
+  const n=(lib.match(/class="fbk-chip/g)||[]).length;
+  return `<details class="fbk-one noprint ui-fbk0" data-fbk="${esc(screen)}"${fbkOpen.has(screen)?' open':''}><summary class="fbk-sum"><span class="fbk-si">${ic('book')}</span><b>From the library</b><span class="fbk-sn">${n} note${n===1?'':'s'} to read</span><span class="fbk-ch">${ic('chev')}</span></summary><section class="fbk-strip" aria-label="From the library">${lib}</section></details>`;
+}catch(e){console.error(e)} return h}}
+/* Insurance › Other: no ₹0 accident card when there is no other policy and no earner to set an aim from (the empty card below says it all) */
+{const o=insOtherHead; insOtherHead=function(list){const r=o.apply(this,arguments); try{
+  if((!list||!list.length)&&r.includes('ins-oth')){const x=healthChecks().find(c=>c.key==='acc'); if(!(x&&x.aim)) return ''}
+}catch(e){console.error(e)} return r}}
+/* Statements review: an empty found-figure is not highlighted; "Needs your word" is, with its icon; Add all says why it waits */
+{const o=inCard; inCard=function(){let r=o.apply(this,arguments); try{
+  r=r.replace('<div class="in-kpi in-new"><span class="l">Values brought up to date</span><b>—</b>','<div class="in-kpi"><span class="l">Values brought up to date</span><b>—</b>');
+  r=r.replace(/<div class="in-kpi"><span class="l">Needs your word<\/span><b>([1-9]\d*)<\/b>/,(m,n)=>`<div class="in-kpi ui-kneed"><span class="l">${ic('alert')}Needs your word</span><b>${n}</b>`);
+  r=r.replace(/<button class="btn primary" data-act="inAdd" disabled>/,()=>{let why='Tick a statement to add it first'; try{if(inNeeds().some(n=>n.sel&&!n.done)) why='Say whose file it is first'}catch(e){} return `<span class="ui-addwhy">${why}</span><button class="btn primary" data-act="inAdd" disabled title="${why}">`});
+  r=r.replace(/<td class="nm"><b>(Ending [^<]*? · (?:current|earlier) job)<\/b>/g,'<td class="nm"><b class="ui-nw">$1</b>');
+}catch(e){console.error(e)} return r}}
+/* p3-ui-fix-investowe js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
