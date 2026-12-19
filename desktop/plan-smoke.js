@@ -2564,7 +2564,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
   { const FX = require('./fixtures/agree-madeup.js'), FAM = Object.keys(FX), LD = `const L=f=>({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();`;
     const TXT = `const T=(t,s)=>{kpOpen=false;editing=null;osOpen=null;mbOpen=null;scope='';tab=t;if(s)sub[t]=s;render();document.querySelectorAll('#main details').forEach(d=>d.open=true);return document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ')}, fmt0=x=>fmt(x).replace(/[\\u00a0\\u202f]/g,' ');`;
     await check('p4-e2e3-invest: one fund count: a retired family is told 2–3 on Fund health and From the books, as Our mix’s level 2 says; the sample keeps 4–5 on both', `${TXT} ${LD}
-      const bad=[]; L('retired'); const f=T('data','funds'), m=T('data','mix'); if(!/level 2 of 5 needs 2–3/.test(m)) bad.push('mix'); if(/4–5/.test(f)||!/no more than 2–3 at this size/.test(f)||!/no more than 2–3 funds with/.test(f)) bad.push('funds');
+      const bad=[]; L('retired'); const f=T('data','funds'), m=T('data','mix'); if(!/level 2 of 5 needs 2–3/.test(m)) bad.push('mix'); if(/4–5/.test(f)||/at this size/.test(f)||!/the books’ level 2 of 5 uses no more than 2–3 at any size/.test(f)||!/no more than 2–3 funds at any size/.test(f)||/6 to 10 only/.test(f)||!/uses 2–3 funds at any size/.test(f)) bad.push('funds'); /* second fixes: the retired count is from work having stopped, not the size */
       L('sample'); const f2=T('data','funds'), m2=T('data','mix'); if(!/level 3 of 5 needs 4–5/.test(m2)||!/no more than 4–5/.test(f2)) bad.push('sample');
       return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'retired 2–3, sample 4–5'})`);
     await check('p4-e2e3-invest: Our mix’s emergency row: no aim with no spending typed (carer: not a green Inside), waits for free money (single: not ₹0), and the step agrees with This month (sample: ₹35,000 a month)', `${TXT} ${LD}
@@ -2582,6 +2582,15 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const ix=state.holdings.find(h=>h.name==='Index fund SIPs'); state.policy=state.policy||{}; state.policy.exit={h:ix.id,now:0.2,next:0.2}; const ex=mrExitFold(); if(/0 point ×/.test(ex)||!/the same yearly cost before and after/.test(ex)) bad.push('exit');
       L('empty'); state.lfHome={}; const c=lfHomeCard(true); if(!/data-lfh="yrs"[^>]*placeholder="no loan"/.test(c)) bad.push('loan years');
       L('sample'); state.lfHome={}; const c2=lfHomeCard(true); if(/placeholder="no loan"/.test(c2)) bad.push('sample has a loan');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
+    await check('p4-e2e3-invest second fixes: first names in the freshness line (single), carer’s step card with no spending typed, "no loan" Loan rate, retired rule 2 with no new money, the sample’s Family stage bullet agrees with the step', `${TXT} ${LD}
+      const bad=[]; L('single'); const lg=state.members.find(m=>/\s/.test(m.name||'')); frxOpen=null; const s1=frxStrip('inv'); if(lg&&s1.includes(esc(lg.name))) bad.push('fresh '+s1.slice(0,80));
+      L('carer'); const c=T('data','mix'); if(/new money keeps each pot|Every pot is about where it should be/.test(c)||!/Nothing to move yet: add your monthly spending first/.test(c)) bad.push('carer');
+      L('empty'); state.lfHome={}; const h=lfHomeCard(true); if(!/data-lfh="rate"[^>]*placeholder="no loan"/.test(h)) bad.push('rate');
+      L('sample'); state.lfHome={}; if(/data-lfh="rate"[^>]*placeholder="no loan"/.test(lfHomeCard(true))) bad.push('sample rate');
+      const sm=T('data','mix'); if(/before you take more risk/.test(sm)||(/Build it up to/.test(sm)&&!sm.includes(fmt0(35000)+' a month of new savings goes there first'))) bad.push('stage');
+      if(!/Outside, new money goes to the short side first/.test(T('needs','plan')+mrView())) bad.push('sample rule 2');
+      L('retired'); const r=mrView(); if(/new money goes to the short side first/.test(r)||!/with no new money coming in, each row of Our mix says what to do/.test(r)) bad.push('retired rule 2');
       return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
   }
   /* ---- p4-e2e3-invest end ---- */

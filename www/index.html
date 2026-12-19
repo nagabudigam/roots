@@ -27274,6 +27274,35 @@ function e3iWhyTail(P){try{const r=P&&P.ret; if(!r) return null;
 {const o=txLossCard; txLossCard=function(){const r=o.apply(this,arguments); try{return typeof r==='string'?r.replace(/Whether a loss is set off before or after the ([^<]*?) room (<span class="hd-chk tx-chk"[^>]*>[^<]*<\/span>)\./,'That a carried loss is set off before the $1 room is Roots’ reading of the rule $2.'):r}catch(e){return r}}}
 {const o=lfHomeCard; lfHomeCard=function(){let h=o.apply(this,arguments); try{if(!h||!state) return h; const x=state.lfHome||{}, yT=+x.yrs>0, dT=x.dp!=null&&x.dp!=='';
   if(!yT&&!dT){const R=rlLoan(+x.year||YEAR+1); if(R&&R.none) h=h.replace(/(data-lfh="yrs" inputmode="decimal" value="" placeholder=")\d+(")/,'$1no loan$2')}}catch(e){console.error(e)} return h}}
+/* Second fixes (20 Dec 2026):
+   · the freshness line on Holdings names first names (frxWho);
+   · Our mix with no spending typed: the step card does not say every pot is on course while the emergency pot has no aim;
+   · a retired family's fund count says it comes from work having stopped (level 2), not from the size (Fund health, From the books);
+   · Rent or own with no loan: the Loan rate box shows "no loan" too;
+   · Our money rules' rule 2 with no new money coming in mirrors Our mix's own words (e3iRule2);
+   · Family stage's emergency bullet says what This month puts in, as the step does. */
+function e3iRule2(t){try{if(typeof t!=='string'||!(typeof e2iNoNew==='function'&&e2iNoNew())) return t;
+  return t.split('Outside, new money goes to the short side first.').join('Outside, with no new money coming in, each row of Our mix says what to do, and moving money comes last.')
+    .split('outside, new money goes to the short side first.').join('outside, with no new money coming in, each row of Our mix says what to do, and moving money comes last.')}catch(e){return t}}
+function e3iNoAim(){const x=e3iEf(); return !!x&&!(x.p.need>0)}
+const E3I_LV2=' With work stopped, Roots keeps to level 2 of the books’ 5 model portfolios, which uses 2–3 funds at any size.';
+{const o=frxWho; frxWho=function(){const r=o.apply(this,arguments); try{return typeof r==='string'?agNames(r):r}catch(e){return r}}}
+{const o=mx7Page; mx7Page=function(){let r=o.apply(this,arguments); try{if(typeof r!=='string'||!e3iNoAim()) return r;
+  r=r.replace(/(<div class="card mx7[^"]*"><h2>)Nothing to (?:change now|move: new money keeps each pot on course|move: each pot is on course)(<\/h2>)/,'$1Nothing to move yet: add your monthly spending first$2')
+    .replace('Every pot is about where it should be. ','The emergency pot has no aim until your monthly spending is typed in Income &amp; spending, and Roots cannot yet say what new money is free each month. The other pots are about where they should be. ')}catch(e){console.error(e)} return r}}
+{const o=fundCard; fundCard=function(){let r=o.apply(this,arguments); try{if(typeof r!=='string'||!rmcOn()) return r;
+  r=r.replace(/The books suggest no more than (\d–\d) funds with ([^(<]*?) in funds(?: \(6 to 10 only for a large portfolio of about ₹1 Cr\))?/,'With work stopped, Roots keeps to level 2 of the books’ 5 model portfolios, which uses no more than $1 funds at any size ($2 in funds here)')
+    .replace(/the books’ (\d–\d) for [^<,]*? in funds/g,'the books’ $1 once work has stopped')}catch(e){console.error(e)} return r}}
+{const o=bkRules; bkRules=function(){const L=o.apply(this,arguments); try{const x=(L||[]).find(z=>z&&z.id==='fundcount'); if(x&&!x.e3i){const f=x.fn; x.e3i=1;
+  x.fn=function(){const v=f.apply(this,arguments); try{if(v&&rmcOn()){if(typeof v.fig==='string') v.fig=v.fig.replace(/the books suggest no more than (\S+) at this size/,'with work stopped, the books’ level 2 of 5 uses no more than $1 at any size'); if(typeof v.yard==='string'&&!v.yard.includes('level 2')) v.yard+=E3I_LV2}}catch(e){console.error(e)} return v}}}catch(e){console.error(e)} return L}}
+{const o=lfHomeCard; lfHomeCard=function(){let h=o.apply(this,arguments); try{if(!h||!state) return h; const x=state.lfHome||{};
+  if(/data-lfh="yrs" inputmode="decimal" value="" placeholder="no loan"/.test(h)&&!(x.rate!=null&&x.rate!=='')) h=h.replace(/(data-lfh="rate" inputmode="decimal" value="" placeholder=")[\d.]+(")/,'$1no loan$2')}catch(e){console.error(e)} return h}}
+{const o=mrView; mrView=function(){return e3iRule2(o.apply(this,arguments))}}
+{const o=rpt4Rules; rpt4Rules=function(){return e3iRule2(o.apply(this,arguments))}}
+{const o=p4AskLines; p4AskLines=function(){const L=o.apply(this,arguments); try{return Array.isArray(L)?L.map(e3iRule2):e3iRule2(L)}catch(e){return L}}}
+{const o=vSugg; vSugg=function(){let r=o.apply(this,arguments); try{if(typeof r!=='string') return r; const x=e3iEf(), B=mixBands(), L=x&&x.next;
+  if(L&&L.give>0&&x.p.need>x.p.have){const rest=B&&B.month?B.month.total-L.give:0;
+    r=r.replace(/Build it up to (\d+ months?) \(([^)]+)\) before you take more risk\./,(m,a,b)=>`Build it up to ${a} (${b}): ${fmt(L.give)} a month of new savings goes there first${rest>=1e3?`, and the other ${fmt(rest)} to the goals`:''}, as the step above says.`)}}catch(e){console.error(e)} return r}}
 /* p4-e2e3-invest js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
