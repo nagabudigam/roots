@@ -1832,6 +1832,20 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:out.every(o=>o.ok)&&tax,why:out.map((o,i)=>['sample','single','retired','big','empty'][i]+(o.ok?' ok ':' BAD ')+o.n).join(', ')})`);
   }
   /* ---- p4-learn end ---- */
+  /* ---- p4-e2e-forms: the forms' owners on the sample, an empty and a retired family ---- */
+  await check('p4-e2e-forms: forms (You are, no pay asked of a retired person, a card loan starts at its own rate, 24 different recovery words, Child 1 and Child 2, Undo after an edit)', `
+    state=sample(); tab='data'; sub.data='assets'; render(); const me=state.members.find(m=>m.rel==='self'), r=numCheck('members',me,'retire','20'), you=/^You are \\d+ now/.test(r.msg||'');
+    const ret=hydrate(JSON.parse(JSON.stringify(sample()))); ret.members=ret.members.slice(0,2); for(const m of ret.members){m.income=0; m.birth=YEAR-67; m.retire=60} state=ret;
+    const noPay=!formFields('members',state.members[0]).some(f=>f[0]==='income');
+    state=sample(); draft={list:'loans',x:fmNew('loans',state.members[0].id),t:new Set()}; draft.x.type='card'; editing={list:'loans',id:draft.x.id}; formFields('loans',draft.x); const card=draft.x.rate===36; draft=null; editing=null;
+    let words=true; for(let i=0;i<100;i++){const w=recWords(); if(w.length!==24||new Set(w).size!==24) words=false}
+    state=defaults(); state.sample=false; state.members=[{...fmNew('members'),name:'',rel:'self',birth:YEAR-35},{...fmNew('members'),name:'',rel:'child',birth:YEAR-8},{...fmNew('members'),name:'',rel:'child',birth:YEAR-4}];
+    const kids=state.members.filter(m=>m.rel==='child').map(obNm).join(','), nth=kids==='Child 1,Child 2';
+    state=sample(); tab='data'; sub.data='assets'; render(); const h=state.holdings.find(x=>x.cls==='eqmf'), v0=h.value; editing={list:'holdings',id:h.id}; render(); h.value=v0+1e5; sheetDirty=true; fmDone();
+    const t=document.querySelector('#toasts .toast[data-kind="undo"]'); if(t) t.querySelector('.lnk').click(); const undone=!!t&&state.holdings.find(x=>x.id===h.id).value===v0;
+    const ok=you&&noPay&&card&&words&&nth&&undone;
+    return JSON.stringify({ok,why:ok?'':JSON.stringify({you:r.msg,noPay,card,words,kids,undone})});`);
+  /* ---- p4-e2e-forms end ---- */
   /* ---- p4-docs: every block marker is documented; the comparison page stays local and names no bank ---- */
   { const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
     const src = rd('www/index.html'), lld = rd('docs/LLD.md'), agents = rd('AGENTS.md');

@@ -59,10 +59,12 @@ Block markers inside `www/index.html` (search for them):
 | `p3-review`, `p3-journey`, `p3-pots`, `p3-fresh`, `p3-trust`, `p3-returns` | Review then→now; first screen and setup; goal pots and Your plan; source and date, price file; "how" panels, assumptions, markets-fell card; returns and yardsticks |
 | `p3-cas`, `p3-holdings`, `p3-lead`, `p3-lead-ui`, `p3-imports`, `p3-rules`, `p3-fix1` | Statement PDFs; owners, HUF, RSU, money abroad, alerts; statement readers tell the alerts; EPF/NPS/bank/tradebook files; India rules table; retirement-money fixes |
 | `p3-ui-shell`, `p3-ui-flow`, `p3-ui-checkup`, `p3-ui-invest`, `p3-ui-owe`, `p3-ui-plan`, `p3-ui-family`, `p3-ui-forms` | Layout only, one per page group |
+| `p3-ui-fix-shellforms`, `p3-ui-fix-checkplan`, `p3-ui-fix-investowe`, `p3-ui-fix-flowfamily` | Screen fixes after the UI merge, layout only, one per page group |
 | `p3-draw`, `p3-life`, `p3-steps`, `p3-handoffs` | Taking money out; year by year, cannot work, keep or close, rent or own, what applies; Our steps; briefs, pack, locked copy, phone page (Wave 4) |
 | `p3-tax`, `p3-scen`, `p3-loan`, `p3-mix`, `p3-funds`, `p3-spend`, `p3-files` | Tax and gains; plans and stress tests; pay early or invest, credit scores; bands, fit, money rules; fund score and costs; regular payments and limits; file ledger and Ask change cards |
 | `p4-engine`, `p4-agree` | Wave 4: `needs()` is the one retirement answer (each account's rules, medical costs); one owner for the investments total and gain (`agInv`) and the money left over (`agFree`) |
 | `p4-home`, `p4-ask`, `p4-learn` | Wave 4: Home's "Worth a look" and the "Look closer" card; Ask Roots knows every new page; Roots' own Learn notes and four new Family Report parts |
+| `p4-e2e-forms` | Wave 4 end-to-end fixes: Undo after an edit, per-kind loan and policy forms, a retired person's form, guided setup (names, gold kind, steps not done) |
 | `p4-docs` | The last check in `desktop/plan-smoke.js` (no block in `index.html`). A new `p4-<name>` adds a row here and in `docs/LLD.md` §19.4 in the same commit, or plan-smoke fails |
 
 ## Editing the single file
