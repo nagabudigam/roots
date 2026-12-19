@@ -253,7 +253,7 @@ a{color:var(--accent)}
 .subnav{background:var(--surface2);background:color-mix(in srgb,var(--text) 6%,transparent);border-radius:12px;padding:4px;gap:2px;display:flex;margin-bottom:12px}
 .subnav button{flex:1 1 0;border:0;background:transparent;color:var(--text2);border-radius:12px;min-height:36px;padding:6px 8px;font-size:13px;font-weight:600}
 .subnav button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .subnav button.on{background:var(--surface2)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .subnav:not(.slide) button.on{background:var(--surface2)}}
 
 /* whose money: avatar chips */
 .scope{gap:8px;margin-bottom:12px}
@@ -5482,8 +5482,8 @@ body:has(.j2-prog) .ob-rail .ob-pt,body:has(.j2-prog) .ob-rail .ob-pb{display:no
 /* an empty date box: the dd/mm/yyyy hint is pale */
 input[type=date].uf-nodate::-webkit-datetime-edit{color:var(--text3);font-weight:400}
 /* p3-lead-ui css: shared fixes the UI audit areas asked for (19 Dec 2026) */
-/* Dark chosen in Settings (not only from the Mac's setting): the selected sub-tab is visible */
-:root[data-theme="dark"] .subnav button.on{background:var(--surface2)}
+/* Dark chosen in Settings (not only from the Mac's setting): the selected sub-tab is visible (a sliding pill does that itself) */
+:root[data-theme="dark"] .subnav:not(.slide) button.on{background:var(--surface2)}
 :root[data-theme="dark"] .subnav .ind{background:#48484a!important;border-color:rgba(255,255,255,.12)!important}
 /* Folded rows: the line under the title wraps instead of being cut off with "…" */
 .fold .ft>span{white-space:normal;overflow:visible;text-overflow:clip;text-wrap:pretty}
@@ -6882,6 +6882,54 @@ body[data-sec=inv] .cas-kpis>.kpi.ui-kneed .l .ic{margin:0;width:14px;height:14p
   #nav.ui-nb>button:not(.ask-nav) .nav-cnt{left:calc(50% + 11px);top:0;box-shadow:0 0 0 2px var(--surface)}
 }
 /* p3-ui-fix-investowe css end */
+/* p3-ui-fix-flowfamily css */
+/* Income & spending › your three accounts: the Income box is as tall as its figures (it stretched to both right-hand boxes and left a big empty band); centred between the two arrows */
+@media (min-width:721px){body[data-sec=flow] .fa-flow>.fa-inc{align-self:center} body[data-sec=flow] .fa-flow>.fa-inc>.fa-split{margin-top:6px}}
+/* Money out and Money in lists: the total in a list's heading lines up with the amounts under it (rows keep a chevron gutter, read-only rows pad to match) */
+body[data-sec=flow] .list.pn-wrap>.gh{padding-right:40px}
+/* Summary › Emergency fund row, narrow: the "Open in Check-up" words are hidden there, so the row shows a chevron to say it opens */
+@media (max-width:560px){body[data-sec=flow] .io-go .io-lk{display:inline-flex;font-size:0;color:var(--text3)} body[data-sec=flow] .io-go .io-lk::after{content:'›';font-size:20px;line-height:1}}
+/* Family pages and Learn, narrow: the page end clears the floating Ask button (as Income & spending does) */
+@media (max-width:899px){:is(body[data-sec=fam],body[data-view=learn]) main.wrap{padding-bottom:calc(140px + env(safe-area-inset-bottom))}}
+/* Settings › India rules, narrow: the "rules changed" note keeps Close at the top right and Undo under the text (Close wrapped onto its own row) */
+@media (max-width:600px){
+  #setp .rl-done{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;column-gap:10px;row-gap:8px}
+  #setp .rl-done>.ic{grid-column:1;grid-row:1;margin-top:1px}
+  #setp .rl-done>span{grid-column:2;grid-row:1;min-width:0;overflow-wrap:anywhere}
+  #setp .rl-done>[data-act="rlUndo"]{grid-column:2;grid-row:2;justify-self:start}
+  #setp .rl-done>.x{grid-column:3;grid-row:1;margin:-4px -6px 0 0}
+}
+/* From the books › From the library, narrow: a long note title wraps inside its chip (the chip ran past the card's edge) */
+:is(body[data-sec=flow],body[data-sec=fam]) .fbk-lib .fbk-chip{flex:0 1 auto;max-width:100%;min-width:0;overflow-wrap:anywhere}
+@media (max-width:600px){:is(body[data-sec=flow],body[data-sec=fam]) .fbk-lib .fbk-chip{display:block;border-radius:12px!important;padding:3px 10px} :is(body[data-sec=flow],body[data-sec=fam]) .fbk-lib .fbk-chip .ic{display:inline-block;vertical-align:-1px;margin-right:5px}}
+/* Sub-tabs, narrow: the tabs wrap onto a second row instead of scrolling out of sight, so every tab shows (the sliding
+   pill follows the chosen tab onto its row; JS sets its top) */
+@media (max-width:899px){
+  #main .subnav:not(.chips){flex-wrap:wrap;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
+  #main .subnav:not(.chips)>button{flex:1 1 auto;white-space:nowrap}
+  .subnav .ind{transition:transform .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1),top .32s cubic-bezier(.2,.8,.2,1)}
+}
+/* Bottom bar, narrow: it shows whole items only and stops on whole items; a small arrow at each end that has more says
+   it scrolls and moves it along (the bar's own background no longer fades) */
+.p3-nva{display:none}
+@media (max-width:899px){
+  #nav.p3-nvg{padding-left:22px!important;padding-right:22px!important;scroll-padding-inline:22px;-webkit-mask-image:none!important;mask-image:none!important}
+  .p3-nva{position:fixed;z-index:21;display:none;align-items:center;justify-content:center;width:22px;padding:0;border:0;border-radius:0;background:var(--surface);color:var(--text2);cursor:pointer}
+  .p3-nva.on{display:flex}
+  .p3-nva svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  /* Ask sits at the right end of the bottom bar, as it sits in the side bar on a wide window, so it never covers the page */
+  body:has(#askFab):not(.ask-open):not(.is-locked):not(.ob-full):not(:has(.sheetbg,#setp,.mm-pick,.ob-pane)) #nav{right:64px}
+  .ask-fab{right:0;bottom:0;width:64px;height:var(--p3navh,61px);min-height:0;box-sizing:border-box;flex-direction:column;justify-content:center;gap:3px;padding:0 0 env(safe-area-inset-bottom);border-radius:0;border-top:1px solid var(--border);border-left:1px solid var(--border);background:var(--surface);color:var(--accent);box-shadow:none;font-size:12px}
+  .ask-fab .ic{width:22px;height:22px}
+}
+/* Summary › Your plan's lines: each part keeps its figure with it when the line wraps */
+.sp-nb{white-space:nowrap}
+/* From the books › From the library, wide: the chips sit in their own column, so a second row starts under the first chip */
+.fbk-lcs{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.fbk-lcs>.fbk-chip{display:block;border-radius:12px!important;padding:3px 10px} .fbk-lcs>.fbk-chip .ic{display:inline-block;vertical-align:-1px;margin-right:5px}
+@media (min-width:601px){.fbk-more.fbk-lib{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:start} .fbk-lib>span:first-child{padding-top:3px;white-space:nowrap}}
+@media (max-width:600px){.fbk-lcs{display:contents}}
+/* p3-ui-fix-flowfamily css end */
 </style>
 </head>
 <body>
@@ -13873,7 +13921,7 @@ function bkLib(screen){const gs=BK_LIBGO[screen]; if(!gs) return []; const used=
   const out=[], seenB=new Set(); for(const k of Object.keys(by).sort()){const L=by[k]; for(let i=0;i<L.length&&out.length<3;i++){const t=L[(i+day)%L.length]; if(seenB.has(t.book.id)) continue; seenB.add(t.book.id); out.push(t)}}
   return out}
 function bkLibLine(screen){const ts=bkLib(screen); if(!ts.length) return '';
-  return `<div class="fbk-more fbk-lib"><span>From the library:</span>${ts.map(t=>`<span class="fbk-chip noprint" role="link" tabindex="0" data-lnwhy="${esc(t.id)}" title="${esc(t.book.title)} by ${esc(t.book.author)}: open the note in Learn">${ic('book')}${esc(t.title)} <i style="font-style:normal;opacity:.7">· ${esc(t.book.title)}</i> ›</span>`).join('')}</div>`}
+  return `<div class="fbk-more fbk-lib"><span>From the library:</span><span class="fbk-lcs">${ts.map(t=>`<span class="fbk-chip noprint" role="link" tabindex="0" data-lnwhy="${esc(t.id)}" title="${esc(t.book.title)} by ${esc(t.book.author)}: open the note in Learn">${ic('book')}${esc(t.title)} <i style="font-style:normal;opacity:.7">· ${esc(t.book.title)}</i> ›</span>`).join('')}</span></div>`}
 function bookStrip(screen){const all=bkSort(bkAll().filter(x=>x.screens.includes(screen))); if(!all.length){const lib=bkLibLine(screen); return lib?`<section class="fbk-strip noprint" aria-label="From the library">${lib}</section>`:''}
   const top=all.slice(0,3), more=all.slice(3), w=top.some(x=>x.st.k==='bad'||x.st.k==='mid');
   const head=`<div class="fbk-h">${ic('book')}<b>From the books</b><span>${top.length} for ${esc(BK_NAMES[screen]||'this page')}${w?' · watch-outs first':''}</span></div>`;
@@ -23447,7 +23495,7 @@ function spSafeCard(){
   const S=spSafe(); if(!S) return '';
   const r=(l,s,v,cls)=>`<div class="sp-wr${cls?' '+cls:''}"><span><b>${l}</b>${s?`<small>${s}</small>`:''}</span><b class="sp-v">${v}</b></div>`;
   const H=S.health, ln=S.lines, gl=ln.goals?`${S.lines.nGoals===1?'one goal':S.lines.nGoals+' goals'} ${fmt(ln.goals)}`:'';
-  const pl=[ln.ef?`emergency money ${fmt(ln.ef)}`:'',ln.life?`life cover about ${fmt(ln.life)}`:'',gl,ln.ret?`retirement ${fmt(ln.ret)}`:''].filter(Boolean).join(' · ');
+  const pl=[ln.ef?`emergency money ${fmt(ln.ef)}`:'',ln.life?`life cover about ${fmt(ln.life)}`:'',gl,ln.ret?`retirement ${fmt(ln.ret)}`:''].filter(Boolean).map(x=>`<span class="sp-nb">${x}</span>`).join(' · ');
   const pay=state.members.filter(m=>working(m)&&m.income>0).reduce((s,m)=>s+m.income/12,0), oth=S.take-pay, R=v=>rs(Math.round(v));
   const inLab=pay<=0?'Money coming in':oth>=1?'Take-home pay and other income':'Take-home pay', inSub=pay<=0?'pension, rent, interest and other money that comes in each month':oth>=1?`take-home ${R(pay)}, other income ${R(oth)}`:'';
   const wf=r(inLab,inSub,R(S.take))+r('Must-pay spending',`${fmCnt(S.nMust,'line','lines')}. No limit: these are the bills`,'− '+R(S.must))
@@ -25243,6 +25291,59 @@ function uiNavBar(){
 {const r0=render; render=function(){const v=r0.apply(this,arguments); try{uiNavBar()}catch(e){console.error(e)} return v}}
 addEventListener('resize',()=>{try{uiNavBar()}catch(e){}});
 /* p3-ui-fix-investowe js end */
+/* p3-ui-fix-flowfamily js start */
+/* From the books, on Income & spending and Family: with no notes for the page the fold said "0 note … No watch-outs"; it now says how many library notes it holds, with no status */
+{const b1=bookStrip; bookStrip=function(screen){let h=b1.apply(this,arguments); try{
+  if(h&&(screen==='flow'||screen==='family')&&!bkAll().some(x=>x.screens.includes(screen))){const n=bkLib(screen).length;
+    h=h.replace(/<span class="fbk-sn">0 notes? for [^<]*<\/span><span class="fst[^"]*">[\s\S]*?<\/span>/,`<span class="fbk-sn">${n} note${n===1?'':'s'} to read in Learn</span>`)}
+  }catch(e){console.error(e)} return h}}
+/* From what you own: the empty state says what the page is about; with one person, their tile repeated the family total, so the two become one tile */
+{const o=hdIncView; hdIncView=function(){let r=o.apply(this,arguments); try{
+  r=r.replace(/<h2>Nothing paid out yet<\/h2>/,'<h2>No interest, dividends or rent yet</h2>');
+  const t=document.createElement('template'); t.innerHTML=r; const top=t.content.querySelector('.hd-top'), T=top?[...top.children].filter(e=>e.classList.contains('hd-tile')):[];
+  if(T.length===2&&T[0].classList.contains('hd-big')){const a=T[0].querySelector('b'), b=T[1].querySelector('b'), sa=T[0].querySelector('small'), sb=T[1].querySelector('small');
+    if(a&&b&&sa&&sb&&a.textContent.trim()===b.textContent.trim()&&!T[1].querySelector(':scope>span')){sa.insertAdjacentHTML('afterend','<small class="hd-who">'+sb.innerHTML+'</small>'); T[1].remove(); r=t.innerHTML}}
+  }catch(e){console.error(e)} return r}}
+/* Money out › optional spending split into limits: many optional lines were listed one by one in a run-on sentence; past three, the count is given instead */
+{const o=spLimitEdit; spLimitEdit=function(){let r=o.apply(this,arguments); try{const n=state.expenses.filter(e=>e.kind==='lifestyle'&&e.amount>0).length;
+  if(r&&n>3) r=r.replace(/(<p class="sub">)[\s\S]*? · optional · /,`$1${n} optional lines · `)}catch(e){console.error(e)} return r}}
+/* Sub-tabs that wrap onto two rows (narrow window): the sliding pill moves to the chosen tab's row */
+{const o=slideTabs; slideTabs=function(){const r=o.apply(this,arguments); try{
+  for(const sn of document.querySelectorAll('.subnav.slide')){const on=sn.querySelector(':scope>button.on'), ind=sn.querySelector(':scope>.ind'); if(!on||!ind) continue;
+    const bs=[...sn.querySelectorAll(':scope>button')], multi=bs.some(b=>b.offsetTop!==on.offsetTop);
+    if(multi){ind.style.top=on.offsetTop+'px'; ind.style.height=on.offsetHeight+'px'; ind.style.bottom='auto'} else {ind.style.top=''; ind.style.height=''; ind.style.bottom=''}}
+  }catch(e){console.error(e)} return r}}
+addEventListener('resize',()=>{try{slideTabs()}catch(e){}});
+/* Bottom bar, narrow: whole items only, with an arrow at each end that has more; Ask sits at the bar's right end */
+const P3NV_G=22;
+function p3nvArrows(){
+  const n=document.getElementById('nav'); if(!n) return;
+  let A=[...document.querySelectorAll('.p3-nva')];
+  if(!A.length){A=[['l','Show earlier pages','m15 18-6-6 6-6'],['r','Show more pages','m9 18 6-6-6-6']].map(([k,t,d])=>{const b=document.createElement('button'); b.className='p3-nva p3-nva-'+k; b.type='button'; b.tabIndex=-1; b.setAttribute('aria-label',t); b.title=t;
+      b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+      b.addEventListener('click',()=>{const w=parseFloat(getComputedStyle(n).getPropertyValue('--p3nw'))||72, k=Math.max(1,Math.round((n.clientWidth-2*P3NV_G)/w)); n.scrollBy({left:(b.classList.contains('p3-nva-l')?-1:1)*k*w,behavior:reduceMotion()?'auto':'smooth'})});
+      document.body.appendChild(b); return b});
+    n.addEventListener('scroll',()=>{try{p3nvArrows()}catch(e){}},{passive:true})}
+  const on=n.classList.contains('p3-nvg'), r=n.getBoundingClientRect(), vis=on&&r.height>0&&r.width>0;
+  document.documentElement.style.setProperty('--p3navh',Math.round(r.height||61)+'px');
+  const [L,R]=A, set=(b,show,x)=>{b.classList.toggle('on',!!show); if(show){b.style.left=x+'px'; b.style.top=(r.top+1)+'px'; b.style.height=Math.max(0,Math.min(r.height-1,56))+'px'}};
+  set(L,vis&&n.scrollLeft>2,r.left); set(R,vis&&n.scrollLeft+n.clientWidth<n.scrollWidth-2,r.right-P3NV_G);
+}
+function p3nvFix(){
+  const n=document.getElementById('nav'); if(!n) return;
+  if(!(matchMedia('(max-width:899px)').matches&&n.classList.contains('p3-snap'))){n.classList.remove('p3-nvg'); p3nvArrows(); return}
+  n.classList.add('p3-nvg');
+  const bs=[...n.children].filter(b=>b.tagName==='BUTTON'&&getComputedStyle(b).display!=='none'), w=n.clientWidth-2*P3NV_G, k=Math.max(1,Math.min(bs.length,Math.floor(w/72))), iw=w/k;
+  n.style.setProperty('--p3nw',iw.toFixed(3)+'px');
+  const cur=n.querySelector(':scope>button.on'), i=bs.indexOf(cur), j0=Math.round(n.scrollLeft/iw);
+  let j=Math.max(0,Math.min(bs.length-k,j0)); if(i>=0&&(i<j||i>=j+k)) j=Math.max(0,Math.min(bs.length-k,i-Math.floor((k-1)/2)));
+  if(Math.abs(n.scrollLeft-j*iw)>1) n.scrollLeft=j*iw;
+  p3nvArrows();
+}
+{const o=p3sNavEdge; p3sNavEdge=function(){const r=o.apply(this,arguments); try{p3nvFix()}catch(e){console.error(e)} return r}}
+{let ro=null; const hook=()=>{const n=document.getElementById('nav'); if(n&&!ro&&typeof ResizeObserver!=='undefined'){ro=new ResizeObserver(()=>{try{p3nvFix()}catch(e){}}); ro.observe(n)}}; try{hook()}catch(e){}
+  const r0=render; render=function(){const v=r0.apply(this,arguments); try{hook()}catch(e){} return v}}
+/* p3-ui-fix-flowfamily js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
