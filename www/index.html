@@ -5121,14 +5121,7 @@ body[data-sec=flow] .callout.hd-cut{max-width:none;width:auto}
   body.hd-print .hd-it{width:100%;min-width:0!important;table-layout:auto}
   body.hd-print .hd-it td,body.hd-print .hd-it th{min-width:0!important}
 }
-/* page head, 1200-1399 px: the four tabs and "Add money coming in" / "Add an expense" do not fit on the title row, so the tabs go under the title (as below 1200 px), on every tab of this page so they do not jump */
-@media (min-width:1200px) and (max-width:1399px){
-  body[data-sec=flow] .pg-h.pg-one{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"t m" "q q" "s s" "c a" "x x"!important}
-  body[data-sec=flow] .pg-h.pg-one.pg-nox{grid-template-areas:"t m" "q q" "s s" "c a"!important}
-  body[data-sec=flow] .pg-h.pg-one:not(:has(>.pg-q)){grid-template-areas:"t m" "s s" "c a" "x x"!important}
-  body[data-sec=flow] .pg-h.pg-one.pg-nox:not(:has(>.pg-q)){grid-template-areas:"t m" "s s" "c a"!important}
-  body[data-sec=flow] .pg-one>.subnav{justify-self:start}
-}
+/* page head: the tabs' row is the shared rule in p3-ui-fix-shellforms css (sub-tabs always under the title, on every page) */
 /* round 2 */
 /* seen in your bank statement: a long name wraps; the chip keeps its place at the right */
 body[data-sec=flow] .in-seen .in-bk{align-items:flex-start}
@@ -5190,14 +5183,7 @@ body[data-sec=flow] .hd-fyr{margin-left:auto;justify-content:flex-end}
 }
 /* p3-ui-flow css end */
 /* p3-ui-plan css — Goals & retirement (Your plan, Goals, Retirement, Work optional, Growth, What Roots assumes). Scoped with body[data-sec=plan]. */
-/* page head: the five tabs get their own row when title, tabs and the page's buttons do not fit on one line (JS sets .pl-tabs2) */
-@media (min-width:1200px){
-  body[data-sec=plan] .pg-h.pg-one.pl-tabs2{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"t m" "q q" "s s" "c a" "x x"!important}
-  body[data-sec=plan] .pg-h.pg-one.pl-tabs2.pg-nox{grid-template-areas:"t m" "q q" "s s" "c a"!important}
-  body[data-sec=plan] .pg-h.pg-one.pl-tabs2:not(:has(>.pg-q)){grid-template-areas:"t m" "s s" "c a" "x x"!important}
-  body[data-sec=plan] .pg-h.pg-one.pl-tabs2.pg-nox:not(:has(>.pg-q)){grid-template-areas:"t m" "s s" "c a"!important}
-  body[data-sec=plan] .pg-one.pl-tabs2>.subnav{justify-self:start}
-}
+/* page head: the five tabs' own row is the shared rule in p3-ui-fix-shellforms css (sub-tabs always under the title, on every page) */
 /* tiles: labels, figures and notes line up across a row even when one label wraps (Retirement, Goals, Growth) */
 body[data-sec=plan] .tiles>.tile:has(>.l:first-child+.v+.n){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}
 body[data-sec=plan] .tiles>.tile:has(>.l:first-child+.v+.n)>.l{align-self:start}
@@ -6614,6 +6600,71 @@ body[data-sec=plan] #needsOut .sc-rl a{text-decoration:none;font-weight:600;colo
 .ch-log{display:flex;flex-direction:column}.ch-lr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0;border-top:1px solid var(--border);font-size:13px}
 .ch-lt{color:var(--text3);font-size:12px;min-width:104px;font-variant-numeric:tabular-nums}.ch-lb{flex:1;min-width:200px}.ch-lu{opacity:.7}.ch-lr .btn{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:2px 10px;font-size:12.5px}.ch-lr .btn .ic{width:13px;height:13px;margin:0}
 /* p3-files css end */
+/* p3-ui-fix-shellforms css */
+/* Page header, one rule on every page: the title (with its question under it) and the page's main buttons share the
+   top row; the sub-tabs always take their own row under them, so they never run into the buttons, they sit in the same
+   place on every page and every tab, and they do not jump when a side panel opens or the window narrows (replaces the
+   per-page rules of p3-ui-plan .pl-tabs2 and p3-ui-flow 1200-1399 px). Below 600 px the narrow stack stays. */
+@media (min-width:600px){
+  .pg-h.pg-one{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"t m" "q q" "s s" "c a" "x x"!important}
+  .pg-h.pg-one.pg-nox{grid-template-areas:"t m" "q q" "s s" "c a"!important}
+  .pg-h.pg-one:not(:has(>.pg-q)){grid-template-areas:"t m" "s s" "c a" "x x"!important}
+  .pg-h.pg-one.pg-nox:not(:has(>.pg-q)){grid-template-areas:"t m" "s s" "c a"!important}
+  .pg-h.pg-one:has(>.pg-r2):not(:has(>.scope,>.toolbar,>.pg-exp)){grid-template-areas:"t m" "q q" "s s" "x x"!important}
+  .pg-h.pg-one.pg-nox:has(>.pg-r2):not(:has(>.scope,>.toolbar,>.pg-exp)){grid-template-areas:"t m" "q q" "s s"!important}
+  .pg-one>.subnav:not(.chips){justify-self:start;max-width:100%}
+}
+/* Fields that sit borderless inside a pill or frame (the Ask box, the ⌘K search) show no ring of their own: the pill
+   around the Ask box carries the focus halo instead, so there is never a box inside a box */
+.ask-bar textarea:is(:focus,:focus-visible):not([readonly]):not([hidden]):not([aria-hidden=true]),
+.pal-in input:is(:focus,:focus-visible):not([readonly]):not([hidden]):not([aria-hidden=true]){box-shadow:none!important;border-color:transparent!important;outline:none!important}
+.ask-bar:focus-within{border-color:var(--ink);box-shadow:0 0 0 3.5px color-mix(in srgb,var(--ink) 28%,transparent)}
+/* Investments: "Statements read and waiting for your word" runs the full width like the cards around it; its link never breaks */
+#main .callout.in-goto{max-width:none}
+#main .callout.in-goto a{white-space:nowrap}
+/* Guided setup on a narrow window: no room is kept for the bottom bar and the Ask button (setup has neither), so the
+   step's footer sits at the bottom */
+@media (max-width:899px){body.ob-full #main{padding-bottom:0!important}}
+/* Toasts on a narrow window while a form is open: the toast stays at the top as one short line, it does not stretch
+   down over the form */
+@media (max-width:899px){#toasts.sh-top{bottom:auto!important}}
+/* Toasts while the "how" panel is open: centred on the page beside the panel, never under it */
+@media (min-width:900px){
+  body.h4-open:not(.ask-open) :is(#toasts,#toasts.sh-top){left:calc(216px + (100vw - 596px)/2)}
+  body.h4-open:not(.ask-open) #toasts{width:min(360px,calc(100vw - 628px))}
+  html.mac-app.sb-off body.h4-open:not(.ask-open) :is(#toasts,#toasts.sh-top){left:calc((100vw - 380px)/2)}
+}
+/* Search boxes: a long hint ends with "…" on a narrow box instead of a cut letter */
+input:is([type=search],[type=text]){text-overflow:ellipsis}
+/* Folded rows: a subtitle that wraps splits into even lines, never one or two words alone on its last line */
+details.fold>summary .ft>span,.fbk-sum .fbk-sn{text-wrap:balance}
+/* Stacked tables on a narrow window: an empty cell (the Owner of the Total row) is left out, not shown as "Owner:" */
+@media (max-width:600px){table.stackm td[data-l]:empty{display:none!important}}
+/* Month and date boxes with nothing chosen yet: the dashes read as a quiet hint, like the placeholder beside them */
+input:is([type=month],[type=date]).p3f-empty::-webkit-datetime-edit{color:var(--text3)}
+/* The corner Ask button on a card that clips its corners (a tinted card with overflow hidden) sits just inside the
+   corner instead of being cut in half */
+#main .card>.ask-sp.p3f-in{top:8px!important;right:8px!important}
+/* "Something changed?" picker: while the pointer has not moved since it opened, the row under it is not lit, so only
+   the first row (the keyboard's place) shows as chosen */
+#mmPick.p3f-still .mm-pr:hover:not(:focus-visible){background:none}
+/* Narrow window: the bottom bar's right edge fades its items only; a solid strip under it keeps the page from showing through */
+@media (max-width:899px){body:has(#nav.p3-snap)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:var(--p3navh,0px);background:var(--surface);z-index:19;pointer-events:none}}
+/* Guided setup, Your family: each person's card is wide enough for "Husband or wife" beside the year of birth
+   (two cards a row on a wide window, one on a narrower one), never cut to "Hu" */
+.ob-pane>.ob-inner .ob-people{grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr))}
+.ob-pc .ob-pr{grid-template-columns:minmax(0,1fr) 104px}
+.ob-pc .ob-pr select{min-width:0;text-overflow:ellipsis}
+/* Forms, shares from an employer: on a narrow form each question's label sits above its choices, and the choices wrap
+   inside the panel instead of running off its edge */
+@media (max-width:640px){
+  .sheet .hd-box>.hd-row{flex-direction:column;align-items:flex-start;gap:6px}
+  .sheet .hd-box>.hd-row>.hd-own-l{min-width:0;flex-basis:auto}
+  .sheet .hd-box .hd-seg{flex-wrap:wrap;max-width:100%;min-width:0}
+}
+/* Guided setup, What you own: "Something else" has a plus drawn in the text colour, readable in dark mode too */
+:is(.ob-ke,.ob-ki,.ob-qi)>svg.p3f-plus{width:1em;height:1em;color:var(--text2);vertical-align:-.12em}
+/* p3-ui-fix-shellforms css end */
 </style>
 </head>
 <body>
@@ -14497,7 +14548,7 @@ function j2Body(k){
   if(b&&p&&p.t!=='Your plan'&&typeof b.e==='string'&&/^Step \d+/.test(b.e)) b.e=`Part ${p.n} of ${p.of} · ${p.t}`;
   if(b&&k==='own'&&b.cont==='See your money box') b.cont='Continue'; /* goals come next now; the money box follows the plan questions */
   if(b&&(k==='box'||k==='done')&&typeof b.b==='string'){
-    b.b=b.b.replace('Goals, nominees and a Will wait in Finish setting up.','Nominees and a Will wait in Check-up › To do.');
+    b.b=b.b.replace('Goals, nominees and a Will wait in Finish setting up.','Nominees and a Will wait in <span style="white-space:nowrap">Check-up › To do</span>.'); /* p3-ui-fix-shellforms: never breaks after "Check-" */
     const yp=`<div class="ob-note j2-yp">${ic('file')}<span><b>Your family’s plan</b> is one page: what to protect first and where each month’s free money goes, to save or print. <a href="#" data-ob="j2plan">Open Your&nbsp;plan</a></span></div>`;
     const at=b.b.search(/<div class="ob-bxgo">|<p class="ob-end">/); if(at>=0) b.b=b.b.slice(0,at)+yp+b.b.slice(at)}
   return b}}
@@ -17950,7 +18001,7 @@ function p3sNavEdge(){
     else{n.classList.remove('p3-snap'); n.style.removeProperty('--p3nw')}}}
   for(const n of document.querySelectorAll('#nav,#main .subnav,#main .pg-h .scope')){
     if(n.scrollWidth>n.clientWidth+2&&getComputedStyle(n).overflowX!=='visible'){const on=n.querySelector('button.on,[aria-current="page"],[aria-selected="true"]');
-      if(on&&!n.dataset.p3c){const a=on.offsetLeft, b=a+on.offsetWidth; if(a<n.scrollLeft||b>n.scrollLeft+n.clientWidth) n.scrollLeft=Math.max(0,a-(n.clientWidth-on.offsetWidth)/2)}}
+      if(on&&!n.dataset.p3c){const a=on.offsetLeft, b=a+on.offsetWidth, f=n.id==='nav'?0:36; /* p3-ui-fix-shellforms: the soft edge (36 px) never covers the tab you are on */ if(a<n.scrollLeft+(n.scrollLeft>4?f:0)||b>n.scrollLeft+n.clientWidth-f) n.scrollLeft=Math.max(0,Math.min(n.scrollWidth-n.clientWidth,a-(n.clientWidth-on.offsetWidth)/2))}}
     p3sEdge(n)}
 }
 {const r0=render; render=function(){const v=r0.apply(this,arguments); try{p3sNavEdge()}catch(e){console.error(e)} return v}}
@@ -18264,7 +18315,7 @@ var UF_REF={cash:'e.g. Account ending 4521',fd:'e.g. FD receipt ending 4521',epf
     r=r.map(f=>{if(!Array.isArray(f)) return f; const g=f.slice();
       if(g[0]==='pri'&&g[3]&&typeof g[3]==='object'){const p=gPri(x), M={must:'Must have: paid first',want:'Would like: can wait'}; g[3]=p==='must'?{must:M.must,want:M.want}:{want:M.want,must:M.must};
         g[5]='Must have: paid first, after your safety net. Would like: waits, or moves to a later year, when the money does not stretch to every goal.'}
-      if(g[0]==='latest') g[3]='e.g. '+((+x.year||YEAR)+2);
+      if(g[0]==='latest'){g[3]='e.g. '+((+x.year||YEAR)+2); g[4]=0} /* p3-ui-fix-shellforms: half width, so it pairs with the year */
       if(g[0]==='owner') g[4]=0;
       return g});
     /* "Year you need the money" and "Latest year it could wait until" side by side; the price rise next to "Who is it for?" */
@@ -18290,8 +18341,9 @@ function ufDom(){
     for(const b of ad.querySelectorAll('[data-addfor]')){const l=b.dataset.addfor.split(':')[0], t={holdings:'Investment',loans:'Loan',policies:'Policy'}[l]; if(!t) continue;
       b.setAttribute('aria-label',(b.textContent||'').trim()); const ic=b.querySelector('svg'); b.textContent=''; if(ic) b.append(ic); b.append(t)}
     const lab=document.createElement('span'); lab.className='uf-for'; lab.textContent='Add for '+who+':'; ad.prepend(lab);
-    const p=ad.nextElementSibling, s=p&&p.tagName==='P'?p.querySelector('.btn[data-scope]'):null;
-    if(s&&p.children.length===1){const sp=document.createElement('span'); sp.className='uf-sp'; ad.append(sp,s); p.remove();
+    const p=ad.nextElementSibling; let s=p&&p.tagName==='P'?p.querySelector('.btn[data-scope]'):null;
+    if(s&&p.children.length===1) p.remove(); else s=ad.querySelector(':scope>.btn[data-scope]'); /* p3-ui-fix-shellforms: the button now comes first inside the row */
+    if(s){const sp=document.createElement('span'); sp.className='uf-sp'; ad.append(sp,s);
       if(!self&&first!==nm){s.setAttribute('aria-label',(s.textContent||'').trim()); const ic=s.querySelector('svg'); s.textContent=''; if(ic) s.append(ic); s.append(`See ${first}’s money`)}}}
 }
 {const r0=render; render=function(){const v=r0.apply(this,arguments); try{ufDom()}catch(e){console.error(e)} return v}}
@@ -18360,7 +18412,7 @@ if(typeof JOBS!=='undefined'){JOBS.govt='Government job'; if(typeof JOB_SHORT!==
     if(x&&UF_NONOM(x)) r=r.replace(' A nominee is the person the bank or company will hand the money to.','')}}catch(e){console.error(e)} return r}}
 /* the money box: the goal checks say what they are ("Goals in 3 to 7 years", not "In some time"), everywhere the box is shown */
 {const BK={near:['Almost there','Goals in under 3 years'],mid:['In some time','Goals in 3 to 7 years'],far:['Far away','Goals 7 or more years away']};
- const o=mbCells; mbCells=function(){const C=o.apply(this,arguments); try{for(const c of C||[]){const b=BK[c.k]; if(!b||c.t!==b[0]) continue; c.t=b[1];
+ const o=mbCells; mbCells=function(){const C=o.apply(this,arguments); try{for(const c of C||[]){const b=BK[c.k]; if(!b||(c.t!==b[0]&&!/^Goals /.test(c.t||''))) continue; c.t=b[1]; /* p3-ui-fix-shellforms: also the core's own "Goals within 3 years" titles */
    if(typeof c.line==='string') c.line=c.line.replace(/^(Under 3 years|3 to 7 years|7 years or more) · (.)/,(m,a,z)=>z.toUpperCase())}}catch(e){console.error(e)} return C}}
 {const o=obFinish; obFinish=function(){const f=o.apply(this,arguments); try{for(const i of f.items||[]) if(typeof i.s==='string') i.s=i.s.replace('None yet. Almost there (under 3 years), In some time (3 to 7 years), Far away (7 years or more).','None yet: goals in under 3 years, in 3 to 7 years, and 7 or more years away.')}catch(e){console.error(e)} return f}}
 /* guided setup, step bodies */
@@ -23920,6 +23972,38 @@ function chLogCard(){
 {const o=stBody; stBody=function(k){const r=o.apply(this,arguments); try{if(k==='ask'&&state&&typeof ASK_ON!=='undefined'&&ASK_ON) return r+chLogCard()}catch(e){console.error(e)} return r}}
 /* p3-files js end */
 
+/* p3-ui-fix-shellforms js start */
+/* Shell and forms layout fixes after the eight UI branches were merged (CSS in the p3-ui-fix-shellforms css block) */
+function p3fAfter(){
+  const M=document.getElementById('main'); if(!M) return;
+  /* a " · " in a step row or a folded row's subtitle sticks to the word before it, so no line starts with "·" */
+  for(const e of M.querySelectorAll('.mb-rt>span,details.fold>summary .ft>span')){
+    const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())) if(n.nodeValue.includes(' · ')) n.nodeValue=n.nodeValue.split(' · ').join('\u00a0· ')}
+  /* month and date boxes with nothing chosen show their dashes as a quiet hint */
+  for(const i of M.querySelectorAll('input[type=month],input[type=date]')) i.classList.toggle('p3f-empty',!i.value);
+  /* the corner Ask button sits inside a card that clips its corners */
+  for(const b of M.querySelectorAll('.card>.ask-sp')){const o=getComputedStyle(b.parentElement); b.classList.toggle('p3f-in',o.overflowX!=='visible'||o.overflowY!=='visible')}
+  p3fNavH(); requestAnimationFrame(p3fInd);
+}
+/* the sliding pill under the chosen sub-tab follows its tab when the row moves after the page is drawn (a late layout
+   change left it under another tab: two tabs looked chosen, or the chosen one looked bare in dark mode) */
+function p3fInd(){for(const ind of document.querySelectorAll('.subnav:not(.chips)>.ind')){const on=ind.parentElement.querySelector('button.on'); if(!on) continue;
+  const t=`translateX(${on.offsetLeft}px)`, w=on.offsetWidth+'px'; if(ind.style.transform!==t) ind.style.transform=t; if(ind.style.width!==w) ind.style.width=w}}
+function p3fNavH(){const n=document.getElementById('nav'); document.documentElement.style.setProperty('--p3navh',(n&&matchMedia('(max-width:899px)').matches?n.offsetHeight:0)+'px')}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{p3fAfter()}catch(e){console.error(e)} return v}}
+addEventListener('resize',()=>{try{p3fNavH(); p3fInd()}catch(e){}});
+for(const ev of ['input','change']) document.addEventListener(ev,e=>{const t=e.target; if(t&&t.matches&&t.matches('input[type=month],input[type=date]')) t.classList.toggle('p3f-empty',!t.value)},true);
+/* ⌘K search and "Something changed?": a list that opens under a resting pointer keeps its first row chosen; the row
+   under the pointer is only picked once the pointer really moves */
+{let at=null;
+  const p0=palOpen; palOpen=function(){const v=p0.apply(this,arguments); at=undefined; return v};
+  const m0=mmPickOpen; mmPickOpen=function(){const v=m0.apply(this,arguments); at=undefined; const d=document.getElementById('mmPick'); if(d) d.classList.add('p3f-still'); return v};
+  addEventListener('mousemove',e=>{if(at===null) return; const k=e.screenX+','+e.screenY; if(at===undefined) at=k;
+    if(at===k){if(e.target&&e.target.closest&&e.target.closest('#palBg')) e.stopPropagation(); return}
+    at=null; const d=document.getElementById('mmPick'); if(d) d.classList.remove('p3f-still')},true)}
+/* guided setup: "Something else" gets a drawn plus; the plus emoji is near black, lost on a dark card */
+if(typeof OB_KINDS!=='undefined'){const s=OB_KINDS.find(z=>z[0]==='other'); if(s&&s[1]==='➕') s[1]='<svg class="ic p3f-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'}
+/* p3-ui-fix-shellforms js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
