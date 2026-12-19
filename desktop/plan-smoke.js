@@ -1800,12 +1800,12 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const open=tab==='learn'&&lnS.mode==='own'&&[...document.querySelectorAll('#lnList details.ln-tp')].some(d=>d.open&&d.dataset.id==='rn-buckets');
       const ok=n===18&&see===18&&/How Roots works it out/.test(t)&&/Roots’ notes · 18/.test(seg)&&/Library · 77 books/.test(seg)&&!!c&&open&&!junk(t)&&!words(t);
       lnS.mode='box'; return JSON.stringify({ok,why:n+' notes, '+see+' “See it” buttons; chip '+!!c+', opens '+open})`);
-    await check('p4-learn: every new page carries its “Learn ·” link on the sample, the made-up big family and a made-up single earner; a family with no earner (retired, empty) gets the cannot-work link on Insurance’s first card; the credit-score link shows on the closed fold’s title line', `${BAD}
+    await check('p4-learn: every new page carries its “Learn ·” link on the sample, the made-up big family and a made-up single earner; a family with no earner yet (empty) gets the cannot-work link on Insurance’s first card and a retired family does not; the credit-score link shows on the closed fold’s title line', `${BAD}
       const out=[]; for(const f of [()=>{state=sample()},()=>{${FX.big}},()=>{${FX.single}},()=>{${FX.retired}},()=>{${FX.empty}}]){f(); const miss=[]; let t='';
         for(const [tb,sb,id] of rnHelpMap()){tab=tb; sub[tb]=sb; POL.tab=id==='rn-cannotwork'?'other':'health'; render(); const c=document.querySelector('#main [data-p4ln="'+id+'"]'); if(!c) miss.push(id); else t+=c.innerText+' '}
         out.push({miss,j:junk(t)})}
       state=sample(); tab='data'; sub.data='loans'; render(); const cr=document.querySelector('#main [data-p4ln="rn-credit"]'), crOk=!!cr&&!!cr.closest('summary')&&cr.getBoundingClientRect().height>0;
-      POL.tab='health'; tab='dash'; render(); const ok=out.every(o=>!o.miss.length&&!o.j)&&crOk;
+      POL.tab='health'; tab='dash'; render(); const ok=out.every((o,i)=>(i===3?o.miss.join()==='rn-cannotwork':!o.miss.length)&&!o.j)&&crOk;
       return JSON.stringify({ok,why:out.map((o,i)=>['sample','big','single','retired','empty'][i]+' '+(18-o.miss.length)+'/18'+(o.miss.length?' (no '+o.miss.join(',')+')':'')).join(', ')+'; credit link on the fold title '+crOk})`);
     await check('p4-learn: the report’s tax step says what the Gains page says (Regular to Direct, “at most about”, a reason for no step), its account order is the Draw page’s list, its rules lead follows signing, and no earner means no life cover asked', `${BAD}
       ${FX.single}; const S=txStep(), reg=S.people.find(r=>r.items.some(i=>i.regular)), h1=reportHTML().replace(/<[^>]+>/g,' ');
