@@ -20820,7 +20820,7 @@ function hoFull(o){
   const pay=state.members.some(m=>m.income>0); /* p4-e2e-family: no take-home pay words for a family where no one earns */
   if(on('about')) out+=sec('About us',tbl(['Person','Relation','#Age','Work'].concat(pay?['#Take-home a year']:[]),state.members.map(m=>[esc(m.name),esc(RELS[m.rel]||''),age(m),m.job&&JOB_SHORT[m.job]?JOB_SHORT[m.job]:m.job==='retired'||(!isDep(m)&&m.birth&&age(m)>=(m.retire||60))?'Retired':'—'].concat(pay?[m.income>0?fmt(m.income):'—']:[]))));
   if(on('flow')) out+=sec('Income and spending',p4e2fFlow(tbl,pay)); /* p4-e2e2-family: spending not typed is not ₹0; PF and NPS named */
-  if(on('inv')) out+=sec('Investments',tbl(['Holding','Whose','#Put in','#Value','#Each month'].concat(on('file')?['Nominees']:[]),HI.map(h=>[`${esc(itemLabel('holdings',h))}<span class="s">${esc(CLASSES[h.cls]?CLASSES[h.cls].label:'')}${on('nums')&&hasTxt(h,'inst')?' · '+esc(h.inst):''}</span>${num(h)}`,whose(h.id),h.invested>0?fmt(h.invested):'—',fmt(h.value),h.monthly?fmt(h.monthly):'—'].concat(on('file')?[hoNomTxt(h)||'<span class="muted">not written</span>']:[])),`<tr class="tot"><td colspan="3">${fmCnt(HI.length,'holding','holdings')}</td><td class="n">${fmt(HI.reduce((s,h)=>s+h.value,0))}</td><td class="n">${fmt(HI.reduce((s,h)=>s+(+h.monthly||0),0))}</td>${on('file')?'<td></td>':''}</tr>`)+p4e2fInvNote(H,HI));
+  if(on('inv')) out+=sec('Investments',(HI.length?tbl(['Holding','Whose','#Put in','#Value','#Each month'].concat(on('file')?['Nominees']:[]),HI.map(h=>[`${esc(itemLabel('holdings',h))}<span class="s">${esc(CLASSES[h.cls]?CLASSES[h.cls].label:'')}${on('nums')&&hasTxt(h,'inst')?' · '+esc(h.inst):''}</span>${num(h)}`,whose(h.id),h.invested>0?fmt(h.invested):'—',fmt(h.value),h.monthly?fmt(h.monthly):'—'].concat(on('file')?[hoNomTxt(h)||'<span class="muted">not written</span>']:[])),`<tr class="tot"><td colspan="3">${fmCnt(HI.length,'holding','holdings')}</td><td class="n">${fmt(HI.reduce((s,h)=>s+h.value,0))}</td><td class="n">${fmt(HI.reduce((s,h)=>s+(+h.monthly||0),0))}</td>${on('file')?'<td></td>':''}</tr>`):'<p>No investments.</p>')+p4e2fInvNote(H,HI)); /* p4-e2e2-family: no investments is one plain sentence */
   if(on('loans')) out+=sec('Loans',L.length?tbl(['Loan','Whose','#Interest','#EMI','#Still to repay'],L.map(l=>[`${esc(itemLabel('loans',l))}${on('nums')&&hasTxt(l,'inst')?`<span class="s">${esc(l.inst)}</span>`:''}${num(l)}`,whose(l.id),l.rate?l.rate+'%':'—',l.emi?fmt(l.emi):'—',fmt(l.balance)])):'<p>No loans.</p>');
   if(on('ins')) out+=sec('Insurance',state.policies.length?tbl(['Policy','For','#Cover','#Premium a year'],state.policies.map(p=>[`${esc(itemLabel('policies',p))}<span class="s">${esc(POLICY_TYPES[p.type]||'')}${on('nums')&&hasTxt(p,'inst')?' · '+esc(p.inst):''}</span>${num(p)}`,p.owner&&member(p.owner)?hoWho(p.owner):'Whole family',fmt(p.cover),p.premium?fmt(p.premium):'—']),`<tr class="tot"><td colspan="3">Premiums each year</td><td class="n">${fmt(state.policies.reduce((s,p)=>s+(+p.premium||0),0))}</td></tr>`):'<p>No insurance written.</p>');
   if(on('plan')){let P=null,n=null,PP=[]; try{P=ypLines()}catch(e){} try{n=needs()}catch(e){} try{PP=potPlan()}catch(e){}
@@ -26145,7 +26145,8 @@ function p4e2fNoneMissing(ok,C){const n=(C||[]).length, na=(C||[]).filter(c=>c.s
   return `<p>Nothing missing: ${ok} of ${n} checks in place${na?`; the other ${na} do not apply yet`:''}.</p>`}
 function p4e2fFall(one){let f=0,eq=0; try{f=wlFallAt(); const P=mixPlan(); eq=P&&P.eqAmt||0}catch(e){}
   if(!(f>0&&eq>0)) return `<p>${one?'Nothing is':'We have nothing'} in shares yet, so a fall changes nothing for now.</p>`;
-  return `<p>${one?'The':'Our'} ${fmt(eq)} in shares, long-term money and goal money together, would show about <b>${fmt(f)} less</b> for a while. Nothing is lost unless it is taken out.</p>`}
+  let lt=-1; try{const M=mixNow(); lt=M?M.eq:-1}catch(e){}
+  return `<p>${one?'The':'Our'} ${fmt(eq)} in shares${fmt(lt)===fmt(eq)?'':', long-term money and goal money together,'} would show about <b>${fmt(f)} less</b> for a while. Nothing is lost unless it is taken out.</p>`}
 function p4e2fKeep(){let sip=0; try{sip=mrRules().fall.sip}catch(e){} if(sip>0) return 'Keep every SIP going.';
   try{if(agFree().retired) return 'Leave the funds invested and take the year’s money from the safe part.'}catch(e){}
   try{if(e2NoNewMoney()) return 'Leave the money where it is and cash nothing in a hurry.'}catch(e){} return 'Keep investing every month.'}
@@ -26165,13 +26166,13 @@ function p4e2fFlow(tbl,pay){
 /* Check-up's cash-flow step names only what the family pays: a retired couple with no EMIs and no investing is not told about them */
 {const m0=mbCells; mbCells=function(){const C=m0.apply(this,arguments); try{const c=C.find(x=>x.k==='cf'); if(c&&c.act) c.act=String(c.act).replace(/^Spending, (EMIs, )?premiums and what you invest come to/,()=>p4e2fOutV(budget(),'what you invest'))}catch(e){} return C}}
 /* first steps: call only the insurer, the office and the pension office the family has */
-{const p0=hoPack; hoPack=function(){const K=p0.apply(this,arguments); try{const i=K.steps.findIndex(s=>/^Call /.test(s)), t=p4e2fCallStep(); if(i>=0&&t) K.steps[i]=t}catch(e){} return K}}
+{const p0=hoPack; hoPack=function(){const K=p0.apply(this,arguments); try{const i=K.steps.findIndex(s=>/^Call /.test(s)), t=p4e2fCallStep(); if(i>=0) {if(t) K.steps[i]=t; else K.steps.splice(i,1)}}catch(e){} return K}}
 /* money for the first months: with no spending typed, must-pay costs are not known, so no "over" or "short" */
 {const m0=hoMonthsHTML; hoMonthsHTML=function(F){try{const b=budget(); if(F&&!agFree().spent&&(F.pay>0||F.must>0))
   return m0.call(this,{...F,must:0}).replace('</tbody>',`${b.pay>0?`<tr><td>Loan EMIs each month</td><td class="n">${fmt(b.pay)}</td></tr>`:''}<tr><td>Must-pay spending each month</td><td class="n"><span class="ho-gap">not typed yet</span></td></tr></tbody>`);
   if(!(b.pay>0)) return m0.apply(this,arguments).replace('Must-pay costs and EMIs each month','Must-pay costs each month')}catch(e){} return m0.apply(this,arguments)}}
 /* the pack: plain sentences for "see part 2 / part 3", and one grown-up is "you" */
-{const p0=hoPackPages; hoPackPages=function(){const X=p0.apply(this,arguments); try{let h=X.html.replace(' The full list is under 5, Every item, with its nominees.',' Section 5, in part 2, lists every item with its nominees.').replace(' How: see 7, How to claim each kind of money.',' How: see section 7, in part 3.').replace(/(<p class="s">and \d+ more: )([^<]*?) and ([^<]*?) and others\./,'$1$2, $3 and others.');
+{const p0=hoPackPages; hoPackPages=function(){const X=p0.apply(this,arguments); try{let h=X.html.replace(' The full list is under 5, Every item, with its nominees.',' Section 5, in part 2, lists every item with its nominees.').replace(' How: see 7, How to claim each kind of money.',' How: see section 7, in part 3.').replace(/(<p class="s">and \d+ more): ([^<]*?) and others\./,'$1, among them $2.');
   if(p4e2fOne()) h=h.replace(/If one of us is not there/g,'If you are not there'); X.html=h}catch(e){} return X}}
 /* the copy dialog: a one-person family has no husband or wife; long names by first name; investments without property */
 {const f0=hoForName; hoForName=function(who){try{if(who==='spouse'&&!state.members.some(m=>m.rel==='spouse')) return 'a family member'}catch(e){} return f0.apply(this,arguments)}}
@@ -26184,11 +26185,11 @@ function p4e2fFlow(tbl,pay){
 /* People › Ups and downs: say which shares figure is which (long-term money alone, then every pot); first names head the Willing table */
 {const w0=wlCard; wlCard=function(){let h=w0.apply(this,arguments); try{if(!h) return h; const M=mixNow();
   if(M&&M.base>0) h=h.replace(/\(now ([^,()<]+), ([^()<]+)\)\. If shares fell/,(m,a,b)=>`(now ${a}: ${b} of ${fmt(M.base)}). If shares fell`);
-  h=h.replace(/(today, )(the family’s|your) ([^<]+?) in shares would show/,(m,a,w,v)=>`${a}${w==='your'?'all your':'all the family’s'} shares, ${v} with goal money counted, would show`);
+  h=h.replace(/(today, )(the family’s|your) ([^<]+?) in shares would show/,(m,a,w,v)=>`${a}${w==='your'?'all your':'all the family’s'} shares, ${M&&fmt(M.eq)===v?`the same ${v}`:`${v} with goal money counted`}, would show`);
   for(const m of state.members){const nm=String(m.name||''), f=agFirst(nm); if(f!==nm) h=h.split(`<th>${esc(nm)}</th>`).join(`<th title="${esc(nm)}">${esc(f)}</th>`)}
   h=h.replace(/(Willing · from your answers<\/span><b>[^<]*<\/b><span class="s">)([^<]*)/,(m,a,b)=>a+agNames(b))}catch(e){console.error(e)} return h}}
 /* Wills & nominees: no policy PDF in Roots is not the same as no paper at all */
-{const f0=ffWills; ffWills=function(){const h=f0.apply(this,arguments); try{return h.split('Not known: no policy paper kept yet').join('Not read: the policy PDF is not in Roots yet')}catch(e){return h}}}
+{const f0=ffWills; ffWills=function(){const h=f0.apply(this,arguments); try{return h.split('Not known: no policy paper kept yet').join('Not read: the policy PDF is not in Roots yet').replace(/(<div class="ffw-n ffw-[a-z]+"><span><b>[^<]*<\/b><small>)([^<]*)/g,(m,a,b)=>a+agNames(b))}catch(e){return h}}} /* round 3b: "₹1 Cr on Venkata", first names as the What to do cell */
 /* Learn: the library counts every book it shows (read in full and as short notes) */
 function p4e2fLibN(){try{return lnBooks().filter(b=>!b.own).length}catch(e){return 0}}
 {const s0=rnSeg; rnSeg=function(){return s0.apply(this,arguments).replace(/(Library<span class="rn-n"> · )\d+( books)/,(m,a,b)=>a+p4e2fLibN()+b)}}
@@ -26196,6 +26197,19 @@ function p4e2fLibN(){try{return lnBooks().filter(b=>!b.own).length}catch(e){retu
 /* Family's tab label, page question and banners say "If you are not there" for a family with one grown-up (a link to a Learn note keeps its title) */
 {const r0=render; render=function(){const v=r0.apply(this,arguments); try{if(state&&!locked&&tab==='guide'&&p4e2fOne()){const m=document.getElementById('main'); if(m){const w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT); let n;
   while((n=w.nextNode())){if(!/one of us is not there/.test(n.nodeValue)) continue; const p=n.parentElement; if(p&&p.closest('[data-lnwhy],[data-lnopen],.ln-tp')) continue; n.nodeValue=n.nodeValue.replace(/If one of us is not there/g,'If you are not there').replace(/if one of us is not there/g,'if you are not there')}}}}catch(e){console.error(e)} return v}}
+/* round 3b: the Wills & nominees summary sentence and the policy "What to do" cell use first names, as the wills list does */
+{const f0=fuWills; fuWills=function(){const h=f0.apply(this,arguments); try{return h.replace(/(<div class="card fu-top" id="ffWills">[\s\S]*?<p class="sub">)([^<]*)/,(m,a,b)=>a+agNames(b))}catch(e){return h}}}
+{const n0=ffNomRows; ffNomRows=function(){const R=n0.apply(this,arguments); try{for(const r of R) if(r&&typeof r.todo==='string') r.todo=r.todo.replace(/ [^.]*will still decides everything else[^.]*\./,x=>agNames(x))}catch(e){} return R}}
+/* the phone page has one title for every family */
+{const h0=hoPhone; hoPhone=function(){const X=h0.apply(this,arguments); try{if(X&&X.body) X.body=X.body.replace('<header class="top"><b>Our money</b>','<header class="top"><b>Money at a glance</b>')}catch(e){} return X}}
+/* Learn › Your money box: a search looks only in the books the filter shows (all of them, or the one chosen); the library's matches are a link */
+var p4e2fLnBox=false;
+{const k0=kbTopics; kbTopics=function(){const T=k0.apply(this,arguments); if(!p4e2fLnBox) return T; const F=new Set(lnFull().map(b=>b.id)); return T.filter(t=>lnS.bk?t.book.id===lnS.bk:F.has(t.book.id)||t.book.own)}} /* Roots' own notes stay in a search over all the books: they explain Roots' figures */
+function p4e2fLnN(box){const o=p4e2fLnBox; p4e2fLnBox=box; try{return p4fSearch(lnQ.q).length}catch(e){return 0}finally{p4e2fLnBox=o}}
+{const l0=lnList; lnList=function(){if(!lnQ.q||lnS.mode!=='box') return l0.apply(this,arguments);
+  let h; p4e2fLnBox=true; try{h=l0.apply(this,arguments)}finally{p4e2fLnBox=false}
+  try{const x=p4e2fLnN(false)-p4e2fLnN(true); if(x>0) h+=`<p class="hint" style="margin:10px 0 0">${x} more note${x===1?'':'s'} ${lnS.bk?'in the other books':'in the library’s other books'}. <button type="button" class="lnk" data-lnmode="lib">Search every book ›</button></p>`}catch(e){} return h}}
+{const v0=vLearn; vLearn=function(){const h=v0.apply(this,arguments); try{if(lnS.mode==='box') return h.replace(/placeholder="Search all \d+ books/,()=>`placeholder="Search ${lnS.bk?'this book':`these ${lnFull().length} books`}`)}catch(e){} return h}}
 /* p4-e2e2-family js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));

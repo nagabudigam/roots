@@ -1824,7 +1824,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const bad=[], out=[]; for(const f of Object.keys(ALL)){ ALL[f](); const f0=wlFallAt(), P=mixPlan(), eq=P&&P.eqAmt||0, R=mrRules();
         const ph=tx(hoPhone({ticks:TK})); let pe=''; try{pe=tx(wlCard())}catch(e){bad.push(f+' wlCard threw')}
         if(R&&Math.round(R.fall.loss)!==Math.round(f0)) bad.push(f+': rules '+R.fall.loss+' vs '+f0);
-        if(f0>0){if(!ph.includes(fmtS(eq)+' in shares')||!ph.includes(fmtS(f0)+' less')) bad.push(f+': phone'); if(pe&&(!pe.includes(fmtS(eq)+' with goal money counted')||!pe.includes(fmtS(f0)+' less'))) bad.push(f+': People')}
+        if(f0>0){if(!ph.includes(fmtS(eq)+' in shares')||!ph.includes(fmtS(f0)+' less')) bad.push(f+': phone'); const lt=(mixNow()||{}).eq, same=fmtS(lt)===fmtS(eq); /* round 3b: "the same ₹X" when goal money adds nothing to the shares */ if(pe&&(!pe.includes(same?'the same '+fmtS(eq):fmtS(eq)+' with goal money counted')||!pe.includes(fmtS(f0)+' less'))) bad.push(f+': People')}
         else if(!/in shares yet/.test(ph)) bad.push(f+': phone empty');
         if(/long-term money would show/.test(ph)) bad.push(f+': old phone words'); out.push(f+' '+fmtS(f0)+' on '+fmtS(eq))}
       return JSON.stringify({ok:!bad.length,why:(bad.length?bad.join(' | ')+' · ':'')+out.join(', ')})`);
@@ -1858,6 +1858,29 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       lnS.mode='box'; tab='dash'; render();
       const ok=n>0&&n===cards&&!/\\bBest for\\b/.test(bl)&&!/\\b(buy|best|sell|selling|advisers)\\b/i.test(flag);
       return JSON.stringify({ok,why:'tab '+n+' books, '+cards+' cards'})`);
+    /* round 3b (second re-test) */
+    await check('p4-e2e2-family 3b: Wills & nominees (big): the summary sentence and the policy "What to do" cells use first names, as the wills list', `${TX}
+      ALL.big(); const fu=tx(fuWills()), top=(fu.match(/Not yet\\. Still to do:[^]*?\\.(?= |$)/)||[''])[0], R=ffNomRows(), K=ffMinors(), full=K.filter(k=>agFirst(k.name)!==k.name);
+      const ok=full.length>0&&full.every(k=>!top.includes(k.name)&&top.includes(agFirst(k.name)))&&R.every(r=>full.every(k=>!String(r.todo).includes('looks after '+k.name)));
+      return JSON.stringify({ok,why:top.slice(0,160)})`);
+    await check('p4-e2e2-family 3b: the pack names some items after a count as "and N more, among them …", never "and others"; the phone title is "Money at a glance" for every family', `${TX}
+      const bad=[]; for(const f of Object.keys(ALL)){ALL[f](); const pk=tx(hoPackPages(true)), ph=hoPhone({ticks:TK}).body;
+        if(/more: [^.]* and others/.test(pk)||/ and others\\./.test(pk)) bad.push(f+': and others'); if(!/<b>Money at a glance<\\\/b>/.test(ph)) bad.push(f+': title')}
+      ALL.big(); const m=(tx(hoPackPages(true)).match(/and \\d+ more, among them [^.]*\\./)||[''])[0]; if(!m) bad.push('big: no "among them"');
+      return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||m.slice(0,90)})`);
+    await check('p4-e2e2-family 3b: a fall: "with goal money counted" (People) and "goal money together" (phone) only when goal money adds to the shares (six families)', `${TX}
+      const bad=[], out=[]; for(const f of Object.keys(ALL)){ALL[f](); const M=mixNow(), P=mixPlan(), eq=P&&P.eqAmt||0; if(!M||!(eq>0)) continue; const same=fmtS(M.eq)===fmtS(eq);
+        const pe=tx(wlCard()), ph=tx(hoPhone({ticks:TK})); if(same&&(/with goal money counted/.test(pe)||/goal money together/.test(ph))) bad.push(f+': says goal money'); if(!same&&!/with goal money counted/.test(pe)) bad.push(f+': lost the difference'); out.push(f+(same?' same':' differs'))}
+      return JSON.stringify({ok:!bad.length,why:(bad.join(' | ')||'')+' '+out.join(', ')})`);
+    await check('p4-e2e2-family 3b: the first steps call only who the family has: no "Call …" for an empty one-person family; the full copy says "No investments." (empty)', `${TX}
+      ALL.empty(); const st=hoPack().steps, fl=tx(hoFull({ticks:TK})), ph=tx(hoPhone({ticks:TK}));
+      const ok=!st.some(x=>/^Call /.test(x))&&!/insurer of any life cover/.test(ph+fl)&&/Investments ?No investments\\./.test(fl)&&!/0 holdings/.test(fl);
+      return JSON.stringify({ok,why:st.length+' steps'})`);
+    await check('p4-e2e2-family 3b: Learn › Your money box: a search shows only the books the filter shows (and Roots’ own notes when all are shown), and links to the rest', `
+      state=sample(); tab='learn'; lnS.mode='box'; lnS.bk=''; lnQ.q='term plan'; render(); const F=new Set(lnFull().concat(lnBooks().filter(b=>b.own)).map(b=>b.id)), T=kbTopics(), m=document.getElementById('main');
+      const ids=[...m.querySelectorAll('#lnList details.ln-tp')].map(d=>d.dataset.id), bk=ids.map(id=>(T.find(t=>t.id===id)||{book:{}}).book.id);
+      const ok=ids.length>0&&bk.every(b=>F.has(b))&&/more notes? in the library’s other books/.test(m.textContent)&&!/Search all \\d+ books/.test((m.querySelector('[data-learn-q]')||{}).placeholder||'');
+      lnQ.q=''; tab='dash'; render(); return JSON.stringify({ok,why:ids.length+' notes from '+[...new Set(bk)].length+' books'})`);
   }
   /* ---- p4-e2e2-family end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
