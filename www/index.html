@@ -7971,7 +7971,7 @@ function healthChecks(){
   const earn=p.life.filter(x=>x.earning);
   for(const x of earn){const nm=esc(x.m.name), u=ckYou(x.m.name), sh=Math.max(0,x.need-x.have), yl=x.m.retire-age(x.m), sp=Math.round((x.share||1)*100);
     const aimW=insLifeAimW(x), how=insLifeHow(x); /* v7: insurance: the books' yardstick, one text for every screen */
-    add('life','Life cover: '+nm,`A term plan is life insurance. It pays your family if ${u?'you pass':nm+' passes'} away. It replaces the salary and clears the loans.`,'Cover now: '+fmt(x.have),fmt(x.need)+` (${aimW})`,x.have>=x.need||owClose(x.need,x.have),x.need?x.have/x.need:1,`${x.have>0?`Add ${fmt(sh)} more life cover`:`Add ${fmt(sh)} of term life cover`} for ${u?'yourself':nm} with a term plan of your own.`,
+    add('life','Life cover: '+nm,`A term plan is life insurance. It pays your family if ${u?'you pass':nm+' passes'} away. It replaces the salary and clears the loans.`,'Cover now: '+fmt(x.have),fmt(x.need)+` (${aimW})`,x.have>=x.need||owClose(x.need,x.have),x.need?x.have/x.need:1,`${x.have>0?`Add ${fmt(sh)} more life cover`:`Add ${fmt(sh)} of term life cover`} for ${u?'yourself':nm} with a term plan of ${u?'your':'their'} own.` /* p4-e2e2-owe */,
       {pri:others>0?1:8,amt:sh,none:x.have<=0,word:x.have+x.work>=x.need&&x.have<x.need?owWorkWord(x.have):'Too low',gap:short(x.need,x.have),now:fmt(x.have)+insTill(x.m)+(x.work?` + ${fmt(x.work)} from work`:''),aim:fmt(x.need),because:(earn.length===1?`${u?'You are':nm+' is'} the only earner${others>0?`, and ${others} ${others===1?'person depends':'people depend'} on that income`:''}. If that salary stops, nothing else replaces it.`:x.have<=0?`${u?'You have':nm+' has'} no life cover of ${u?'your':'their'} own. If that salary stops, the family gets nothing in its place.`:`This is the biggest gap in your family's life cover.`),
        note:[how,x.work?`Not counted: ${fmt(x.work)} of cover from work, because it stops when the job stops.`:'',yl<=10?`${u?'You plan':nm+' plans'} to retire in ${yl} year${s1(yl)}. Close to retirement, a family with savings and no loans often needs less.`:''].filter(Boolean).join(' ')})}
   if(!earn.length) add('life','Life cover','A term plan is life insurance. It pays your family if an earner passes away. It replaces the salary and clears the loans.',owNoEarner()?'Not needed':'Not known yet',owNoEarner()?'Not needed: no one in your family earns now, so there is no pay to replace':'Add the take-home pay of each earner in Income & spending › Money in to see this',null); /* p4-e2e-flow: pay is typed in Money in now; p4-e2e-owe: a retired family needs none */
@@ -10168,7 +10168,7 @@ function loanHealthCard(){
   const tips=[];
   if(H.costly.some(l=>l.type==='card')) tips.push(`<b>Pay the credit card bill first.</b> Card interest is about 24–36% a year, more than any investment earns. Use your emergency fund for it if you must.`);
   if(H.costly.some(l=>l.type!=='card')) tips.push(`<b>Then the costliest loans:</b> ${H.costly.filter(l=>l.type!=='card').map(l=>esc(l.name||LOAN_TYPES[l.type])+(l.rate?' ('+l.rate+'%)':'')).join(', ')}. Paying extra here saves more than investing that money.`);
-  if(H.info.some(x=>x.l.type==='home')) tips.push('A home loan is usually the cheapest loan and has a tax benefit, so pay it off early only after the others.');
+  if(H.info.some(x=>x.l.type==='home')) tips.push(owe2HomeTip()); /* p4-e2e2-owe: no tax claim without the regime, date and CA note */
   if(b!==null&&b>=2) tips.push('Do not take a new loan until your EMIs are under 40% of take-home pay.');
   return `<div class="card lh"><h2>Is your borrowing under control?</h2>
     <div class="lh-top">${bw?`<span class="lh-badge tl-${bw[1]}">${ic(bw[1]==='green'?'okc':bw[1]==='red'?'alertc':'alert')}${bw[0]}</span>`:''}<p>${H.ti===null?'Add the take-home pay of each earner in Income & spending › Money in to see how much of it goes to EMIs.':`Your EMIs take <b>${pct(H.ti)}</b> of your family's take-home pay (${fmt(H.d.pay)} of ${fmt(H.d.income/12)} a month).`}</p></div>
@@ -11438,7 +11438,7 @@ function insHealthRows(list){
   return `<div class="ins-rows">${fls.length>1?`<p class="ins-cap">${fmt(flT)} in ${fls.length} shared policies, for ${flW.size}</p>`:fl?`<p class="ins-cap">One ${fmt(fl.p.cover||0)}, shared by ${fl.who.length}</p>`:''}${rows.map(row).join('')}<p class="ins-leg">${leg}</p></div>`;
 }
 const insSeniorCost=a=>a<60?[20000,35000]:a<=65?[35000,55000]:a<=70?[50000,80000]:[70000,120000];
-const insRange=([a,b])=>`${fmt(a)}–${fmt(b).replace('₹','')}`;
+const insRange=([a,b])=>a<99999.5&&b>=99999.5?`₹${trim(a/LAKH)}–${fmt(b).replace('₹','')}`:`${fmt(a)}–${fmt(b).replace('₹','')}`; /* p4-e2e2-owe: one unit, ₹0.7–1.2 L */
 /* parents with no cover: the book's answer; and a super top-up when the family's own cover is short */
 function insHealthMore(list){
   const P=protection(), md=P.med, med=healthChecks().find(x=>x.key==='med'), out=[], fm=[]; /* v7: insurance: fm = each card's folded row */
@@ -11451,10 +11451,10 @@ function insHealthMore(list){
       <details class="why"><summary>Why not add ${two?'them':nm} to your floater? How to choose a senior policy</summary><p class="hint">Their age would raise the premium for everyone on the floater, and their bills would use the cover the rest of the family may need. Many senior plans have a co-pay of 10–20%: you pay that share of each bill, so check it before you sign up. Prefer no room-rent limit and a short wait for old illnesses. The wait starts only when the policy starts, so sooner is better. Prices are rough; get quotes.</p></details>
       <p class="ins-btns"><button class="btn sm" data-pol="pick">${ic('upload')}I have it now: add the PDF</button><button class="btn sm" data-add="policies">Type it in</button></p></div>`)}
   if(med&&med.ok===false&&P.healthFam>0){
-    const gap=Math.max(0,md.fam-P.healthFam), T=Math.max(5*LAKH,Math.ceil(gap/(5*LAKH))*5*LAKH), D=P.healthFam, bill=D+Math.max(1,Math.round(T*.6/LAKH))*LAKH, cost=md.old<45?[3000,6000]:md.old<60?[6000,12000]:[12000,25000];
+    const gap=Math.max(0,md.fam-P.healthFam), TU=owe2Top(P,gap), T=TU.T, D=P.healthFam, /* p4-e2e2-owe: the top-up Check-up and Retirement › Medical size (drMed) */ bill=D+Math.max(1,Math.round(T*.6/LAKH))*LAKH, cost=md.old<45?[3000,6000]:md.old<60?[6000,12000]:[12000,25000];
     fm.push(['topup','A super top-up for the big bill',`${fmt(T)} more cover for about ${insRange(cost)} a year`,{t:'Suggested',k:'mid'},'plus']);
     out.push(`<div class="card ins-adv"><div class="ins-advh"><span class="ins-plus">${ic('plus')}</span><div><b>A super top-up for the big bill</b><span class="ins-tag">Suggested</span></div></div>
-      <p>${fmt(T)} more cover that pays once the year's bills cross ${fmt(D)}. It ${T>=gap?'closes':'narrows'} your ${fmt(gap)} gap for about <b>${insRange(cost)} a year</b>, far less than raising the base policy.</p>
+      <p>${fmt(T)} more cover that pays once the year's bills cross ${fmt(D)}. It ${T>=gap?'closes':'narrows'} your ${fmt(gap)} gap${TU.later?` and makes ${fmt(D+T)} in all, enough after 45 too,`:''} for about <b>${insRange(cost)} a year</b>, far less than raising the base policy.</p>
       <p class="ins-eg">Say someone needs a ${fmt(bill)} surgery. Your base policy pays the first ${fmt(D)}; the super top-up pays the other ${fmt(bill-D)}. Without it, that ${fmt(bill-D)} would use up the bonus${P.healthFamWork?', the cover from work':''} or your savings, and less would be left for the rest of the family that year.</p>
       <p class="hint">Pick one with no room-rent limit and a ${fmt(D)} deductible (the amount your base policy pays first). Rough prices; get quotes.</p>
       <p class="ins-btns"><button class="btn sm" data-pol="pick">${ic('upload')}I have it now: add the PDF</button></p></div>`)}
@@ -11533,7 +11533,7 @@ function insLifeCard(x){
   const nxt=T.gapMax&&!T.pols.length?`<p class="ins-next"><b>Next step:</b> a term plan of ${fmt(T.gapMax)} till ${T.gapEnd}, when the need ends. Choose a pure term plan, nothing with savings in it.</p>`:T.gapMax&&gy<=2?`<p class="ins-next"><b>Next step:</b> the gap of ${fmt(T.gapMax)} lasts only ${gys}, till ${T.gapEnd}. A new plan for so short a time is rarely worth it: keep about ${fmt(T.gapMax)} in safe savings for those years, and check again next year.</p>`:T.gapMax?`<p class="ins-next"><b>Next step:</b> a second, shorter term plan of ${fmt(T.gapMax)} till ${T.gapEnd}. The gap lasts ${gys}, so cover for ${gys} costs less than another plan till ${(x.m.retire||60)}. Choose a pure term plan, nothing with savings in it.</p>`:x.need>0&&x.have>=x.need?'<p class="ins-next ok">Your cover is more than the need in every year shown.</p>':'';
   return `<div class="card ins-life"><h2>How long ${you?'your':nm+'’s'} cover lasts</h2><p class="sub">${sub}</p>${insTimeline(T,x.need>0)}
     <p class="ins-v ${V.lvl}">${ic(insFineIc[V.lvl])}<span><b>${V.t}${/[?.!]$/.test(V.t)?'':'.'}</b> ${V.d}</span></p>
-    ${x.need>0?`<h3 class="ins-h3">What your family would need, year by year</h3><p class="sub">The need falls as the loan is paid and the working years left get fewer. ${T.pols.length?`Your ${fmt(T.cover[0].v)} stays the same till the plan ends.`:''}</p>${insChart(T)}${nxt}`:''}
+    ${x.need>0?`<h3 class="ins-h3">What your family would need, year by year</h3><p class="sub">The need falls as the loan is paid and the working years left get fewer. ${T.pols.length?(T.lastEnd?`Your ${fmt(T.cover[0].v)} stays the same till the plan ends in ${T.lastEnd}.`:`Your ${fmt(T.cover[0].v)} stays the same; add the year it ends to see when it stops.`)/* p4-e2e2-owe */:''}</p>${insChart(T)}${nxt}`:''}
     ${enough?'':`<p class="ins-btns"><button class="btn sm" data-pol="pick">${ic('upload')}I have it now: add the PDF</button><button class="btn sm" data-act="ckFix" data-k="life" data-n="${esc(x.m.name)}">Type in a term plan</button></p>`}
     <details class="why"><summary>How this is worked out</summary><p class="hint">Today: ${agNames(insLifeHow(x))} Each later year the part for living costs shrinks with the working years left till ${you?'you stop':nm+' stops'} working, and the loan part follows what is still unpaid that year. These are rules of thumb, not promises; check again every year or two.</p>${ownNote('life-insurance-term')||mbLearn('term insurance',"Read the note: life insurance, Let’s Talk Money ch 5")}</details></div>`;
 }
@@ -13184,7 +13184,7 @@ function ownLoans(){
   const costly=open.filter(COSTLY), tips=[];
   if(costly.some(l=>l.type==='card')) tips.push('<b>Credit card dues first.</b> At about 24–36% a year, nothing you invest earns more than paying them off.');
   if(costly.some(l=>l.type!=='card')) tips.push(`<b>Then the costliest loans:</b> ${costly.filter(l=>l.type!=='card').map(l=>esc(l.name||LOAN_TYPES[l.type])+(l.rate?' ('+l.rate+'%)':'')).join(', ')}. Paying extra here saves more than investing that money.`);
-  if(open.some(l=>l.type==='home')) tips.push('A home loan is usually the cheapest loan and has a tax benefit, so pay it off early only after the others.');
+  if(open.some(l=>l.type==='home')) tips.push(owe2HomeTip()); /* p4-e2e2-owe: no tax claim without the regime, date and CA note */
   if(b!==null&&b>=2) tips.push('Do not take a new loan until your EMIs are under 40% of take-home pay.');
   if(!costly.length) tips.push('No costly loans. Keep it that way: borrow for a home or an education, not for spending.');
   const order=fold('order','What to pay off first',costly.length?`${esc(costly[0].name||LOAN_TYPES[costly[0].type])} first`:'no costly loans',costly.some(l=>l.type==='card')?{t:'Card dues',k:'bad'}:costly.length?{t:'Costly loan',k:'mid'}:null,
@@ -19258,7 +19258,7 @@ function drMedHTML(X){
   const q=(state.draw&&state.draw.q)||{}, qf=`<details class="dr-qf"${drUI.quote?' open':''}><summary>Add the premium quotes</summary><div class="dr-qrow">${M.gap>0?`<label>Top-up of ${fmt(M.gap)}, a year<input inputmode="numeric" data-drq="top" value="${q.top>0?esc(String(q.top)):''}" placeholder="${fmt(M.top)}"></label>`:''}${bare.length?`<label>A parent’s policy, a year<input inputmode="numeric" data-drq="par" value="${q.par>0?esc(String(q.par)):''}" placeholder="${fmt(bare[0].prem)}"></label>`:''}</div><p class="hint">From a quote or a renewal notice. Leave blank to use Roots’ rough figure.</p></details>`;
   return `<p class="sub">Premiums for your own cover${M.pars.some(x=>x.prem>0)?' and your parents’':''}, and the costs no policy pays, from now to ${M.retY+M.span}. Medical prices grow about ${trim(M.med)}% a year here: a planner convention (planners use 10–12%), not data.</p>
     <div class="dr-facts">${facts}</div>${chart}${sum}
-    <p class="hint">At ${trim(M.med+2)}% a year, medical costs would add ${fmt(m12.pv)} instead of ${fmt(M.pv)}, so the money needed would be ${fmt(aim12)}: ${aim12<=X.likely?`still under the ${fmt(X.likely)} you are likely to have`:`more than the ${fmt(X.likely)} you are likely to have`}. Costs no policy pays (medicines, check-ups, the part a claim leaves) are taken as ${fmt(DR.oop)} a year for each adult in today’s prices, from ${M.yrs?'the year after work stops':'next year'}: a rule to agree. ${M.topQuote||!M.gap?'':'The top-up premium is a rough figure until you add a quote. '}For seniors, the insurance regulator does not let a health policy’s premium rise more than 10% a year without its approval (circular of 30 Jan 2025).</p>
+    <p class="hint">At ${trim(M.med+2)}% a year, medical costs would add ${fmt(m12.pv)} instead of ${fmt(M.pv)}, so the money needed would be ${fmt(aim12)}: ${aim12<=X.likely?`still under the ${fmt(X.likely)} you are likely to have`:`more than the ${fmt(X.likely)} you are likely to have`}. Costs no policy pays (medicines, check-ups, the part a claim leaves) are taken as ${fmt(DR.oop)} a year for each adult in today’s prices, from ${M.yrs?'the year after work stops':'next year'}: Roots’ own estimate, not a rule.${''/* p4-e2e2-owe */} ${M.topQuote||!M.gap?'':'The top-up premium is a rough figure until you add a quote. '}For seniors, the insurance regulator does not let a health policy’s premium rise more than 10% a year without its approval (circular of 30 Jan 2025).</p>
     ${step}${(M.gap>0||bare.length)?qf:''}${mx7Chips('health-insurance','health-older-preexisting')}`;
 }
 const drUI={quote:false};
@@ -19606,7 +19606,7 @@ function lfCannotCard(){
       <div><dt>Emergency money (${fmt(x.ef)}) lasts</dt><dd>${efH}</dd></div>
       <div><dt>Paid out today</dt><dd><ul class="lf-paid">${paidH}${noneH}</ul></dd></div>
       <div><dt>${closeT}</dt><dd>${close}</dd></div>
-      <div><dt>Serious illness <span class="lf-tag">rule to agree</span></dt><dd>${fmt(x.ci.have)} · about ${fmt(x.ci.about)}, optional</dd></div></dl>
+      <div><dt>Serious illness</dt><dd>${fmt(x.ci.have)} · about ${fmt(x.ci.about)}, optional</dd></div></dl>
       <p class="lf-step ${x.short>0?'':'ok'}">${ic(x.short>0?'shield':'okc')}<span>${step} ${ownNote('critical-illness-accident')}</span></p></div>`};
   return `<div class="card lf-cw"><div class="lf-hd"><div><h2>${ic('umbrella')}If an earner cannot work</h2><p class="sub">An accident or an illness stops the salary, for months or for good. Life cover pays nothing: the earner is alive. Each month, from next month.</p></div>${chip}</div>
     <div class="lf-cwg n${Math.min(C.length,3)}">${C.map(col).join('')}</div>
@@ -19652,20 +19652,21 @@ function lfPolPanel(x){
   if(!C.ready) return `<div class="lf-pol">${form}<p class="lf-wait">${ic('clock')}${!(C.prem>0)?'Add the yearly premium in Edit details first.':C.end&&C.end<=YEAR?'This policy has already ended.':'Fill in the figures above to see its yearly return from today and the three choices.'}</p></div>`;
   const who=C.owner?ckPoss(agFirst(C.owner.name)):'this', Y=C.owner&&ckYou(C.owner.name); /* p4-e2e-owe: a long name once, as its first name */
   const box=[];
-  if(C.cover&&C.earning&&C.lifeNeedNew<=0) box.push(['Covered',`This policy is ${fmt(C.cover)} of ${who} life cover. ${Y?'Your':who.replace(/^./,c=>c.toUpperCase())} other cover already meets the aim without it, so stopping it leaves the family covered.`,'ok']); /* p4-e2e-owe: no "do first" when the aim is met without this policy */
+  if(C.cover&&!C.earning) box.push(owe2NoEarnBox(C,who,Y)); /* p4-e2e2-owe: no pay to replace, so no term plan first */
+  else if(C.cover&&C.earning&&C.lifeNeedNew<=0) box.push(['Covered',`This policy is ${fmt(C.cover)} of ${who} life cover. ${Y?'Your':who.replace(/^./,c=>c.toUpperCase())} other cover already meets the aim without it, so stopping it leaves the family covered.`,'ok']); /* p4-e2e-owe: no "do first" when the aim is met without this policy */
   else if(C.cover) box.push(['Do first',`This policy is ${fmt(C.cover)} of ${who} life cover. Before you stop paying, have a term plan in place${C.lifeGap>0?`: ${Y?'you':esc(agFirst(C.owner.name))} already need${Y?'':'s'} ${fmt(C.lifeGap)} more, so make it ${fmt(C.lifeNeedNew)}`:C.earning&&C.lifeNeedNew>0?` of about ${fmt(C.lifeNeedNew)}`:''}. ${ownNote('life-insurance-term')}`,'warn']);
   if(C.efShort>0) box.push(['Too low',`Emergency money is ${fmt(C.efShort)} short. Closing the policy would put ${fmt(C.surr)} there.`,'warn']);
-  const rate=r=>r==null?'—':lfPc(r*100), bars=[['This policy, from today',C.keepIrr],['Paid-up, from today',C.puIrr],['Bank FD, after your tax',C.fdPost/100],['Bank FD, before tax',C.fd/100],['Prices rise',state.levers.inflation/100]].filter(z=>z[1]!=null);
+  const rate=r=>r==null?'—':lfPc(r*100), bars=[['This policy, from today',C.keepIrr],['Paid-up, from today',C.puIrr],...owe2FdBars(C)/* p4-e2e2-owe */,['Prices rise',state.levers.inflation/100]].filter(z=>z[1]!=null);
   const mx=Math.max(...bars.map(z=>Math.max(0,z[1])),.01);
   const barH=`<div class="lf-rb">${bars.map(([l,v])=>`<div class="lf-rr${/from today/.test(l)?' pol':''}"><span>${l}</span><span class="lf-rt"><i style="width:${Math.max(1,Math.max(0,v)/mx*100).toFixed(1)}%"></i></span><b>${rate(v)}</b></div>`).join('')}</div>`;
-  const keepWord=C.keepIrr==null?'':`From today, keeping this policy earns about <b>${rate(C.keepIrr)} a year</b>: ${fmt(C.stillPay)} more in premiums, and ${fmt(C.surr)} given up now, for ${fmt(C.mat)} in ${C.end}. An FD earns ${lfPc(C.fd)} (about ${lfPc(C.fdPost)} after your tax).${C.sinceIrr!=null?` Since ${C.from} the policy has earned about <b>${rate(C.sinceIrr)} a year</b>: ${fmt(C.sincePut)} paid in for ${fmt(C.mat)} back.`:''}`;
+  const keepWord=C.keepIrr==null?'':`From today, keeping this policy earns about <b>${rate(C.keepIrr)} a year</b>: ${fmt(C.stillPay)} more in premiums, and ${fmt(C.surr)} given up now, for ${fmt(C.mat)} in ${C.end}. An FD earns ${lfPc(C.fd)} (${owe2FdWord(C)}).${C.sinceIrr!=null?` Since ${C.from} the policy has earned about <b>${rate(C.sinceIrr)} a year</b>: ${fmt(C.sincePut)} paid in for ${fmt(C.mat)} back.`:''}`;
   const th=`<tr><th scope="col"></th><th scope="col">Keep paying to ${C.end}</th>${C.pu?`<th scope="col">Make it paid-up<small>stop paying; it stays, smaller</small></th>`:''}<th scope="col">Close it now<small>“surrender”: the insurer pays today</small></th></tr>`;
   const tr=(l,a,b,c)=>`<tr><th scope="row">${l}</th><td>${a}</td>${C.pu?`<td>${b}</td>`:''}<td>${c}</td></tr>`;
   const tbl=`<div class="lf-scroll"><table class="data lf-pt">${th}
     ${tr('Still to pay',`${fmt(C.stillPay)}<small>over ${C.left} year${C.left===1?'':'s'}</small>`,'₹0','₹0')}
     ${tr('You get',`${fmt(C.mat)} in ${C.end}`,`${fmt(C.pu||0)} in ${C.end}`,`${fmt(C.surr)} now`)}
-    ${tr('Life cover until '+C.end,fmt(C.cover),C.puCover?`about ${fmt(C.puCover)}<small>cover × ${C.paidN} of ${C.term} years paid</small>`:'—','None: term plan first')}
-    ${tr(`By ${C.end}, with the ${fmt(C.prem)} a year in an FD after tax<small>certain</small>`,fmt(C.mat),fmt(C.puFd),fmt(C.closeFd))}
+    ${tr('Life cover until '+C.end,fmt(C.cover),C.puCover?`about ${fmt(C.puCover)}<small>cover × ${C.paidN} of ${C.term} years paid</small>`:'—',box.some(b=>b[0]==='Do first')?'None: term plan first':'None')}
+    ${tr(`By ${C.end}, with the ${fmt(C.prem)} a year in an FD${owe2FdRow(C)}`/* p4-e2e2-owe */,fmt(C.mat),fmt(C.puFd),fmt(C.closeFd))}
     ${tr(`By ${C.end}, with it in index funds after tax<small>likely, at ${lfPc(C.eq)}</small>`,fmt(C.mat),fmt(C.puEq),fmt(C.closeEq))}</table></div>`;
   const verdict=C.best>0?`Even in an FD, closing it leaves about ${fmt(C.best)} more by ${C.end} than keeping it. Some families keep such a policy to the end because it makes them save; a monthly FD or SIP of ${fmt(C.monthly)} does the same job.`
     :`Keeping it leaves about ${fmt(-C.best)} more by ${C.end} than closing it and using an FD. Closing early would cost you that.`;
@@ -19674,7 +19675,7 @@ function lfPolPanel(x){
     <h3>Keep paying, make it paid-up, or close it?</h3>${form}
     <div class="lf-pk"><div><span>Paid so far</span><b>${C.paidN} of ${C.term} years · ${fmt(C.paidAmt)}</b></div><div><span>If you close it today</span><b>${fmt(C.surr)}</b></div><div><span>At maturity, ${C.end}</span><b>${fmt(C.mat)}</b></div>${C.pu?`<div><span>If paid-up, in ${C.end}</span><b>${fmt(C.pu)}</b></div>`:''}</div>
     <p class="lf-ans">${keepWord}</p>${barH}${tbl}<p class="lf-ans">${verdict}</p>
-    <p class="hint">Tax: ${LF_FY}. Money from an old policy is often tax-free when the yearly premium is at most 10% of the cover${C.cover&&C.prem?`; this one is ${lfPc(C.prem/C.cover*100,0)}`:''}. Roots' rules table does not have this rule yet. FD after tax uses ${C.owner?lfPoss(C.owner):'the'} top slab (${C.slab}%) plus cess; index funds after the long-term gains tax, as if all taken out in ${C.end}. ${ownNote('bundled-insurance-traps')}</p></div>`;
+    <p class="hint">Tax: ${LF_FY}. Money from an old policy is often tax-free when the yearly premium is at most 10% of the cover${C.cover&&C.prem?`; this one is ${lfPc(C.prem/C.cover*100,0)}`:''}. Roots does not check this 10% rule for you, so ask a CA before you count on it. ${owe2FdNote(C)/* p4-e2e2-owe */}; index funds after the long-term gains tax, as if all taken out in ${C.end}. ${ownNote('bundled-insurance-traps')}</p></div>`;
 }
 
 /* ================= B1-B: homeCheck(x) — rent or own a bigger home =================
@@ -22143,7 +22144,7 @@ function plView(){
   const p=Pp, l=p.l, nm=esc(l.name||LOAN_TYPES[l.type]||'Loan'), bx=plBox(), L=plLoans();
   /* 1. the money box */
   const hot=state.loans.filter(x=>x&&x.balance>0&&x.id!==l.id&&typeof COSTLY==='function'&&COSTLY(x)).sort((a,b)=>(b.rate||0)-(a.rate||0));
-  bx.open=bx.open.concat(hot.map(x=>({st:'low',word:x.type==='card'?'Pay first':'Costly',t:esc(x.name||LOAN_TYPES[x.type]||'Loan'),line:`${fmt(x.balance)}${x.rate?' at '+plPct(x.rate):''}`,gap:'Pay it off before either choice: it costs more than any investment is likely to earn'})));
+  bx.open=owe2BoxOrder(bx.open.concat(hot.map(x=>({st:'low',word:x.type==='card'?'Pay first':'Costly',t:esc(x.name||LOAN_TYPES[x.type]||'Loan'),line:`${fmt(x.balance)}${x.rate?' at '+plPct(x.rate):''}`,gap:'Pay it off before either choice: it costs more than any investment is likely to earn'})))); /* p4-e2e2-owe: card dues first */
   const boxRows=bx.open.map(c=>`<div class="pl-bx"><span class="ck-tag ck-${c.st==='none'?'bad':'mid'}">${ic(c.st==='none'?'alertc':'alert')}${esc(c.word||'')}</span><span><b>${c.t}</b> ${c.line?`· ${c.line}`:''}${c.gap?`. ${c.gap}`:''}</span></div>`).join('');
   const box=`<div class="card pl-box"><h2>First, the money box</h2>${bx.open.length?`<p class="sub">Spare money goes to these before either choice below.</p>${boxRows}
     <p class="hint pl-free">${bx.inc?(agNoFree()||`After Your plan, <b>${fmt(bx.rem)} a month</b> is still free today.`):'Add your pay and spending to see what is free each month.'}${bx.ef?` Once the emergency money is full, ${fmt(bx.ef)} a month frees up, and then this choice is real.`:''} <a href="#" data-tab="needs" data-sub="plan">Open Your plan ›</a></p>`
@@ -22181,7 +22182,7 @@ function plView(){
     ${p.relief&&p.relief.lost?kv('Plus the tax relief kept (Old regime)',fmt(p.relief.lost),`so ${fmt(p.inv.total)} in all`):''}
     ${kv(`Poor markets (${p.poor}% a year)`,fmt(p.inv.poor),p.relief&&p.relief.lost?'after tax, with the relief kept':'after tax')}
     ${kv(`Good markets (${p.good}% a year)`,fmt(p.inv.good),p.relief&&p.relief.lost?'after tax, with the relief kept':'after tax')}
-    <p class="hint">${fmt(p.inv.put)} put in over ${p.base.n} months.</p></div>`;
+    <p class="hint">${owe2PutIn(p)}</p></div>`; /* p4-e2e2-owe */
   const beL=p.be===null?`Paying early stays ahead even if index funds grow 40% a year.`:p.be===0?`Investing comes out ahead even with no growth at all, because of the tax relief kept.`:`Investing comes out ahead only if index funds grow more than <b>${p.be}% a year</b>, before the tax on their gains; the totals above are after tax.${p.be>sureR?` That is above the sure return of about ${plPct(sureR)}: fund gains are taxed and the interest saved is not${sureOld?', and the sure return is an average over the loan':''}.`:''} Roots’ setting for them is ${p.g}%.`;
   const costly=p.costly?`<p class="pl-note">${ic('alert')}<span>This is a costly loan (${plPct(l.rate)}). The book’s rule: pay costly loans off before investing more.</span></p>`:'';
   const cess=(plOldRate(plPayers(l)[0]&&plPayers(l)[0].id)||{}).cess;
@@ -22190,7 +22191,7 @@ function plView(){
     :`No tax relief on the interest of this kind of loan, so the ${plPct(l.rate)} is the real saving.`;
   const how=`<details class="pl-how"><summary>How this is worked out</summary><ul>
     <li>The loan: ${fmt(l.balance)} at ${plPct(l.rate)} with an EMI of ${fmt(p.emi)} ends in ${p.base.n} months (${p.base.end}); with ${fmt(p.emi+p.X)} a month, in ${p.pre.n} months (${p.pre.end}). Interest is counted month by month, with the last EMI only what is left to pay.</li>
-    <li>Both choices spend the same ${fmt(p.emi+p.X)} a month until ${p.base.end}. Investing: the ${fmt(p.X)} goes into index funds every month, growing ${p.g}% a year (Growth’s setting for equity funds); poor and good markets are a steady ${p.poor}% and ${p.good}% a year on both sides.</li>
+    <li>Both choices spend the same ${fmt(p.emi+p.X)} a month until ${p.base.end}. Investing: the ${fmt(p.X)} goes into index funds every month${p.inv.put-p.X*p.base.n>=1?`, and in the loan’s last month the part of the EMI it does not need goes in too`:''}, growing ${p.g}% a year (Growth’s setting for equity funds); poor and good markets are a steady ${p.poor}% and ${p.good}% a year on both sides.</li>
     <li>Paying early: whatever the loan does not take (part of its last month, then the whole ${fmt(p.pre.freedPay)}) goes into the same funds until ${p.base.end}.</li>
     <li>Tax on funds, as if everything were taken out in ${p.base.end.slice(-4)}: money held more than 12 months pays ${p.tax.rate}% on gains above ${fmt(p.tax.limit)}; money held 12 months or less pays ${p.tax.st}% on its gains. From the rules table.</li>
     <li>Paying early and investing are judged “close to a tie” when they end within ${fmt(k1(p.tieBand))} of each other (₹10,000 or 2% of the larger figure)${p.costly?'; a costly loan is never called a tie when paying it early comes out ahead':''}.</li></ul></details>`;
@@ -22248,8 +22249,8 @@ function crFold(){
   const N=creditNewLoan(), ti=N&&N.now, newL=N?`<div class="cr-new"><h4>And for any new loan</h4><p class="sub">${N.g?`Your plan saves for “${esc(N.g.name||'the goal')}” in ${N.g.year}${N.sip?` (${fmt(N.sip)} a month)`:''}, so no new loan is planned. If you borrow ${fmt(N.amt)} of it over 5 years, each 1 point of rate costs about <b>${fmt(N.per)}</b> more in interest, so a good score is worth rupees then.${ti!=null&&N.then!=null?` Your EMIs would go from ${pct(ti)} to about ${pct(N.then)} of today’s take-home${N.then<=.3?': still under 30%':N.then<=.4?': over 30%, the book’s line':': over 40%, which is stretched'}.`:''}`:`No car, bike or other goal in Your plan needs a loan. A good score matters only if you ever borrow: then each point of rate lenders add for a lower score means more interest every year of the loan.`}</p></div>`:'';
   /* the habits */
   const d=debtStats(), tiN=d.toIncome, rep=typed.filter(p=>p.loansReport!=null), mism=rep.filter(p=>!p.match);
-  const hab=[[null,'Pay every EMI and card bill in full, on time.','This counts most. Roots cannot see your payments; an auto-debit on salary day keeps each EMI on time.'],
-    [tiN===null?null:tiN<=.3,`Keep EMIs under 30% of ${state.members.some(working)?'take-home pay':'what comes in each month'}.`,tiN===null?'Add each earner’s take-home pay to see yours.':d.pay>0?`Yours are ${pct(tiN)}.`:'You have no EMIs now.'], /* p4-e2e-owe: no "0%" for a family with no loans or no pay */
+  const hab=[[null,'Pay every EMI and card bill in full, on time.',`This counts most. Roots cannot see your payments; an auto-debit on ${owe2PayDay()} keeps each EMI on time.`/* p4-e2e2-owe */],
+    [tiN===null?null:tiN<=.3,`Keep EMIs ${tiN!=null&&tiN<=.3&&pct(tiN)==='30%'?'at or under':'under'} 30% of ${state.members.some(working)?'take-home pay':'what comes in each month'}.`,tiN===null?'Add each earner’s take-home pay to see yours.':d.pay>0?`Yours are ${owe2EmiPct(tiN)}.`/* p4-e2e2-owe */:'You have no EMIs now.'], /* p4-e2e-owe: no "0%" for a family with no loans or no pay */
     [null,'Use under 30% of each card’s limit.','Roots does not know your card limits. Pay the card in full each month, even before the due date in a big month.'],
     [null,'Apply for loans and cards rarely.','Each application is a check by a lender, and several close together lower the score. Checking your own score never does.'],
     [rep.length?!mism.length:null,rep.length?(mism.length?'Loans on the report do not match Roots.':'Loans on the report match Roots.'):'Loans on the report match yours.',rep.length?(mism.length?mism.map(p=>`${esc(p.m.name)}’s report lists ${p.loansReport}; Roots has ${p.loansRoots}`).join('; ')+'. A loan you closed that still shows open can pull the score down: ask that lender to correct it.':`(${listAnd([...new Set(rep.map(p=>String(p.loansRoots)))])}${rep.length>1&&new Set(rep.map(p=>p.loansRoots)).size===1?' each':''}). Roots checked only the number of loans.`):'Type how many loans each report lists, and Roots compares it with Loans.'],
@@ -26109,6 +26110,61 @@ function p4fBar(ob){const cur=ob.step, ix=OB_K.indexOf(cur), G=[]; for(const x o
 {const o=suAct; suAct=async function(a){const before=setupV&&setupV.err; const r=await o.apply(this,arguments);
   try{if(setupV&&setupV.err&&(setupV.err!==before||a==='suNext')) requestAnimationFrame(()=>{const m=document.getElementById('suMsg'); if(m&&m.textContent.trim()) m.scrollIntoView({block:'nearest'})})}catch(e){} return r}}
 /* p4-e2e-forms js end */
+/* p4-e2e2-owe js start */
+/* End-to-end round 3, Loans and Insurance. Small owners read by edits in place marked p4-e2e2-owe:
+   owe2Top(P,gap): the super top-up Insurance › Health suggests is drMed()'s gap (the size Check-up and Retirement › Medical ask for,
+     up to the after-45 aim), so the three screens give one figure; without drMed it is today's gap rounded up to ₹5 L, as before.
+   owe2NoEarnBox(C,who,Y): keep, pause or close when the policy's owner has no pay to replace: a retired family needs no term plan first,
+     cover for someone with no salary is a choice, and a family with no pay typed is asked for it.
+   owe2HomeTip(): the home-loan line of "What to pay off first", with no tax claim that ignores the regime.
+   owe2EmiPct(t), owe2BoxOrder(list), owe2PutIn(p): the credit habit's EMI share, card dues first in the money box, and what goes into
+     index funds on Pay early or invest (the loan's last month leaves part of its EMI over). */
+function owe2Top(P,gap){let M=null; try{M=drMed()}catch(e){}
+  if(M&&M.have>0&&M.gap>0&&Math.abs(M.have-(P.healthFam||0))<1) return {T:M.gap,later:M.aimLater>M.aim,M};
+  return {T:Math.max(5*LAKH,Math.ceil(gap/(5*LAKH))*5*LAKH),later:false,M:null}}
+function owe2NoEarnBox(C,who,Y){const nm=C.owner?esc(agFirst(C.owner.name)):'', loan=state.loans.some(l=>l&&l.balance>0), head=`This policy is ${fmt(C.cover)} of ${who} life cover.`;
+  if(owNoEarner()) return ['No gap',`${head} No one in your family earns now, so there is no pay to replace: stopping it leaves no gap in your life cover.${loan?' A loan is still being repaid: check that your savings could clear it.':''}`,'ok'];
+  if(state.members.some(working)) return ['A choice',`${head} ${Y?'You have':nm+' has'} no salary to replace, so this cover is a choice, not a gap (Check-up leaves it out of the score). Stopping it leaves the earners’ life cover as it is.`,'ok'];
+  return ['Add pay',`${head} Add each earner’s take-home pay in Income & spending › Money in, and Roots checks whether the family still needs it as cover before you stop paying.`,'warn']}
+function owe2HomeTip(){return `A home loan is usually the cheapest loan, so pay it off early only after the others. Whether its interest also lowers your tax depends on your tax regime: Pay early or invest works it out (${LF_FY}).`}
+function owe2EmiPct(t){const s=pct(t); return t<=.3&&s==='30%'?(t<.3?'just under 30%':'30%'):s}
+function owe2BoxOrder(list){const a=(list||[]).filter(c=>c&&c.word==='Pay first'); return a.concat((list||[]).filter(c=>!(c&&c.word==='Pay first')))}
+function owe2PutIn(p){const left=Math.round(p.inv.put-p.X*p.base.n);
+  return left>=1?`${fmt(p.inv.put)} put in over ${p.base.n} months: ${fmt(p.X)} a month, plus ${fmt(left)} in the loan’s last month, the part of that EMI the loan no longer needs.`:`${fmt(p.inv.put)} put in over ${p.base.n} months.`}
+/* Insurance › Life, no term plan yet: the warning's year is the suggested plan's year (gapEnd), so one card gives one end year */
+{const o=insLifeVerdict; insLifeVerdict=function(T){const V=o.apply(this,arguments);
+  try{if(T&&!T.pols.length&&T.gapMax&&T.gapEnd){const must=Math.max(T.loanY,T.kidY,T.careY||0,YEAR+10);
+    if(T.gapEnd>must){const why=[T.loanY?(T.loanN.toLowerCase().replace(/ ends$/,'')+' till '+T.loanY):'',T.young?`${ckYou(T.young.name)?'you':esc(T.young.name)} growing up (24 in ${T.kidY})`:'',T.careY?`the care fund, built by ${T.careY}`:''].filter(Boolean);
+      V.d=`A term plan that lasts till ${T.gapEnd} would cover ${listAnd([...why,`the years your family depends on this pay, till ${T.gapEnd}`])}.`}}}catch(e){console.error(e)} return V}}
+/* the books' cards: Life cover names every earner's gap (as Loans does), the home-loan card says which shortfall sits inside the aim's
+   rounding, and Medical cover for your city gives Check-up's top-up step */
+{const o=bkRules; bkRules=function(){const L=o.apply(this,arguments); if(!L||L.owe2) return L; L.owe2=true;
+  const wrap=(id,f)=>{const R=L.find(r=>r&&r.id===id); if(!R) return; const f0=R.fn; R.fn=C=>{const r=f0(C); try{return r?f(C,r)||r:r}catch(e){console.error(e); return r}}};
+  const gaps=C=>{const E=C.P.life.filter(x=>x.earning), G=E.map(x=>({x,g:Math.max(0,x.need-x.have)})).filter(z=>z.g>0&&!owClose(z.x.need,z.x.have)), nm=z=>ckYou(z.x.m.name)?'you':esc(owFirst(z.x.m.name));
+    return {E,G,gap:G.reduce((s,z)=>s+z.g,0),who:G.map(z=>`${nm(z)} ${fmt(z.g)}`).join(', '),have:E.reduce((s,x)=>s+x.have,0)}};
+  wrap('lifecover',(C,r)=>{const g=gaps(C); if(g.G.length<2) return r;
+    r.step=`${g.have>0?`Raise term cover by about ${fmt(g.gap)}`:`Add term cover of about ${fmt(g.gap)}`} (${g.who}), each a pure term plan in that person’s own name.`; return r});
+  wrap('homeloanterm',(C,r)=>{const E=C.P.life.filter(x=>x.earning), cl=E.filter(x=>x.need>x.have&&owClose(x.need,x.have)); if(!cl.length) return r;
+    r.fig+=`. ${listAnd(cl.map(x=>`${ckYou(x.m.name)?'Your':esc(owFirst(x.m.name))+'’s'} ${fmt(x.need-x.have)}`))} ${cl.length>1?'shortfalls are':'shortfall is'} inside the aim’s rounding, so ${cl.length>1?'they are':'it is'} not counted in the gap`; return r});
+  wrap('medcity',(C,r)=>{const x=C.by('med'); if(!x||x.ok!==false) return r; let M=null; try{M=drMed()}catch(e){}
+    if(M&&M.have>0&&M.gap>0) r.step=`Add a super top-up (cover that starts paying once a claim passes your policy’s amount) of ${fmt(M.gap)} over your ${fmt(M.have)} policy now${M.y45&&M.y45>YEAR?', while you are under 45':''}. That is ${fmt(M.aimLater)} in all${M.aimLater>M.aim?', enough after 45 too':''}.`; return r});
+  return L}}
+/* round 3, second fixes: keep, pause or close says "after tax" only when the FD is taxed; with no income typed for the owner the FD
+   is shown before tax and the family is asked for the income (not told "no tax at your income"); the credit habit's pay day reads
+   "salary day" for earners, "pension" only for a retired family, and plain "pay or income" for a family with no pay typed.
+   owe2FdKind(C): 'tax' (a slab applies), 'none' (income typed, under the taxable limit) or 'unk' (no income typed for the owner). */
+function owe2FdKind(C){if(C&&C.slab>0) return 'tax'; const o=C&&C.owner; if(!o) return 'none';
+  let oth=0; try{oth=e2fOwnInc(o.id).all}catch(e){} return (+o.income>0||oth>0)?'none':'unk'}
+function owe2FdBars(C){const k=owe2FdKind(C);
+  return k==='tax'?[['Bank FD, after your tax',C.fdPost/100],['Bank FD, before tax',C.fd/100]]:k==='none'?[['Bank FD (no tax at this income)',C.fd/100]]:[['Bank FD, before tax',C.fd/100]]}
+function owe2FdWord(C){const k=owe2FdKind(C), who=C.owner?lfPoss(C.owner):'this';
+  return k==='tax'?`about ${lfPc(C.fdPost)} after your tax`:k==='none'?`no tax on it at ${who} income`:'before any tax'}
+function owe2FdRow(C){const k=owe2FdKind(C); return k==='tax'?' after tax<small>certain</small>':k==='none'?'<small>certain; no tax at this income</small>':'<small>certain; before any tax</small>'}
+function owe2FdNote(C){const k=owe2FdKind(C), who=C.owner?lfPoss(C.owner):'the owner’s';
+  return k==='tax'?`FD after tax uses ${who} top slab (${C.slab}%) plus cess`:k==='none'?`FD interest is not taxed here: ${who} income is under the taxable limit`
+    :`The FD is shown before tax: no income is typed for ${C.owner&&ckYou(C.owner.name)?'you':esc(agFirst(C.owner.name))}, so Roots cannot tell the tax on it (add it in Income & spending › Money in)`}
+function owe2PayDay(){return state.members.some(working)?'salary day':owNoEarner()?'the day your pension or income comes in':'the day your pay or income comes in'}
+/* p4-e2e2-owe js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
