@@ -8166,7 +8166,7 @@ const NEED={realestate:[[['docs','inst'],'where the sale deed and papers are kep
 const KEPT={cash:'the bank',fd:'the bank or post office',ppf:'the bank or post office',ssy:'the bank or post office',epf:'the employer or the PF office',nps:'the bank or pension fund',stocks:'the broker',eqmf:'the fund company or app',hybmf:'the fund company or app',debtmf:'the fund company or app',ins:'the insurance company'};
 const itemNeeds=(list,x)=>list==='loans'?[[['inst'],'the lender']]:list==='policies'?[[['inst'],'the insurance company'],[['ref','docs'],'the policy number (or where the policy paper is kept)']]:NEED[x.cls]||[[['inst'],`where it is kept (${KEPT[x.cls]||'the bank, broker or fund company'})`]];
 /* A nominee is asked for accounts, deposits, funds, shares, PF, PPF, NPS and life or accident cover. Property, jewellery and money lent have none. */
-const needsNom=(list,x)=>list==='holdings'?!NEED[x.cls]:list==='policies'&&x.type!=='health';
+const needsNom=(list,x)=>list==='holdings'?(!NEED[x.cls]||x.cls==='gold'&&['sgb','etf','fund'].includes(x.gtype)/* owner, 20 Dec 2026: gold bonds, ETFs and funds have a nominee like a deposit or demat account; jewellery, coins and bars do not */):list==='policies'&&x.type!=='health';
 const nomOK=x=>x.nomStatus==='named'||x.nomStatus==='optout'||(!x.nomStatus&&hasTxt(x,'nominee'));
 const missing=(list,x)=>[...itemNeeds(list,x).filter(n=>!n[0].some(f=>hasTxt(x,f))).map(n=>n[1]),...(needsNom(list,x)&&!nomOK(x)?[x.nomStatus==='none'?'a nominee (none is added yet)':'whether a nominee is added']:[])];
 const complete=(list,x)=>!missing(list,x).length;
@@ -27430,6 +27430,9 @@ function e3iWhyTail(P){try{const r=P&&P.ret; if(!r) return null;
    · Our money rules' rule 2 with no new money coming in mirrors Our mix's own words (e3iRule2);
    · Family stage's emergency bullet says what This month puts in, as the step does. */
 function e3iRule2(t){try{if(typeof t!=='string'||!(typeof e2iNoNew==='function'&&e2iNoNew())) return t;
+  if(typeof osRetired==='function'&&osRetired()) /* owner, 20 Dec 2026: a retired family rebalances through what it takes out */
+    return t.split('Outside, new money goes to the short side first.').join('Outside, the money taken out each year comes from the side that is over first; moving money comes last.')
+      .split('outside, new money goes to the short side first.').join('outside, the money taken out each year comes from the side that is over first; moving money comes last.');
   return t.split('Outside, new money goes to the short side first.').join('Outside, with no new money coming in, each row of Our mix says what to do, and moving money comes last.')
     .split('outside, new money goes to the short side first.').join('outside, with no new money coming in, each row of Our mix says what to do, and moving money comes last.')}catch(e){return t}}
 function e3iNoAim(){const x=e3iEf(); return !!x&&!(x.p.need>0)}

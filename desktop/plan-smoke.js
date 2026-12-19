@@ -2632,7 +2632,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       L('sample'); state.lfHome={}; if(/data-lfh="rate"[^>]*placeholder="no loan"/.test(lfHomeCard(true))) bad.push('sample rate');
       const sm=T('data','mix'); if(/before you take more risk/.test(sm)||(/Build it up to/.test(sm)&&!sm.includes(fmt0(35000)+' a month of new savings goes there first'))) bad.push('stage');
       if(!/Outside, new money goes to the short side first/.test(T('needs','plan')+mrView())) bad.push('sample rule 2');
-      L('retired'); const r=mrView(); if(/new money goes to the short side first/.test(r)||!/with no new money coming in, each row of Our mix says what to do/.test(r)) bad.push('retired rule 2');
+      L('retired'); const r=mrView(); if(/new money goes to the short side first/.test(r)||!/the money taken out each year comes from the side that is over first/.test(r)) bad.push('retired rule 2'); /* owner, 20 Dec 2026: a retired family rebalances through what it takes out (was 'each row of Our mix says what to do') */
       return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
   }
   /* ---- p4-e2e3-invest end ---- */
