@@ -99,11 +99,57 @@ app.whenReady().then(async () => {
     }
   } else console.log('SKIP change card with a model: no local model is running');
   console.log(`change cards: ${chFail ? 'FAIL' : 'PASS'} (${chFail} miss${chFail === 1 ? '' : 'es'})`);
+  /* p4-ask: Ask Roots knows the Wave 3 and Wave 4 pages. No model needed: every new GO: target parses from fake model text and opens
+     its page (and the fold, card or view inside it); each page's context carries its key figures from the owner functions, through
+     fmt(), with no NaN or stray words and no name the family did not type, on the sample family (two earners and a parent to care for)
+     and four made-up families (an empty one, a single earner, a retired couple on a pension, a big family with crores and long names).
+     The hard rules stay: an unknown GO key or any other DO: gives no button, and model text is escaped. */
+  let p4Fail = 0;
+  const p4 = (ok, name, why) => { if (!ok) p4Fail++; console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${why ? ' · ' + why : ''}`) };
+  const FX = require('./fixtures/mix-madeup.js');
+  const P4 = [
+    ['tax', 'flow/tax', '', /regime/], ['gains', 'data/gains', '', /tax-free/], ['stress', 'needs/stress', '', /300-run market test/],
+    ['plans', 'needs/plans', '', /Today \(as the figures stand\)/], ['prepay', 'data/prepay', '', /extra a month/], ['credit', 'data/loans', 'details.fold[open] .cr-ps', /772 of 900/],
+    ['draw', 'needs/draw', '', /each account's rules/], ['mix', 'data/mix', '', /band of \d+ points/], ['moneyrules', 'needs/plan', '.mr-sheet', /Our money rules/],
+    ['funds', 'data/funds', '', /Fund health score|No score yet/], ['yearbyyear', 'flow/years', '', /in each year's own rupees/], ['cannotwork', 'data/cover', '.lf-cw', /cannot work/],
+    ['rentorown', 'data/prop', '.lf-home', /A home of ₹1.2 Cr/], ['safespend', 'flow/sum', '.sp-safe', /Safe to spend/], ['statements', 'data/stmts', '', /Where the figures come from/],
+    ['professional', 'needs/plan', '#hoHelp', /Get help from a professional/], ['notthere', 'guide/pack', '', /printable pack/], ['readonly', '', '.ho-ro', /read-only copy/]];
+  const p4Go = async (key, word) => JSON.parse(await js(`askAct('askClear'); stg.open=false; tab='dash'; render();
+    const t=${JSON.stringify(word || key)}, sp=askSplit('Here it is.\\nGO: '+t+' | Open it\\nNEXT: a | b'), a=sp.acts[0]||{}; if(a.kind==='go') askGoTo(a.key); await new Promise(r=>setTimeout(r,250));
+    const k=p4AskKey(), pg=askPage(), i=pg.indexOf('Key figures on this screen'), add=i<0?'':pg.slice(i), chips=[...document.querySelectorAll('#askPanel .ask-chips button')].map(b=>b.textContent);
+    return JSON.stringify({kind:a.kind||'', go:a.key||'', label:a.label||'', at:tab+'/'+(sub[tab]||''), k, stg:stg.open?stg.tab:'', add, chips, sugg:P4_SUGG[k]||null, more:/More GO keys[^\\n]*\\b${key}\\b = /.test(pg)||/key is one of: [^\\n]*\\b${key}\\b/.test(ASK_SYS)})`));
+  /* made-up figures for the two checks that need something typed: a bigger home's price and rent, and one credit score */
+  await js(`window.confirm=()=>true; state=sample(); state.sample=false; state.lfHome={price:12000000,year:YEAR+3,rent:45000};
+    state.credit=[{id:uid(),who:state.members[0].id,score:772,d:isoOf(Date.now()-20*864e5),src:'free',loans:1,at:isoOf(Date.now())}]; tab='dash'; render(); ask.open=true; askRender(); return 1`);
+  for (const [key, at, sel, rx] of P4) {
+    const r = await p4Go(key), hit = sel ? await js(`return !!document.querySelector(${JSON.stringify(sel)})`) : true;
+    const ok = r.kind === 'go' && r.go === key && (at ? r.at === at : r.stg === 'backup') && r.k === key && hit && rx.test(r.add) && /₹/.test(r.add) === (key !== 'readonly' && key !== 'professional' && key !== 'credit') && !/NaN|undefined|\[object|Infinity|<\/?[a-z]/.test(r.add) && r.more
+      && (!r.sugg || r.chips.join('|') === r.sugg.join('|'));
+    p4(ok, `GO: ${key} opens ${at || 'Settings · Backup & sharing'}${sel ? ' at ' + sel : ''}, and the page context has its figures`, ok ? r.add.split('\n')[1].slice(0, 110) : JSON.stringify(r).slice(0, 600));
+  }
+  for (const [word, key] of [['Stress tests', 'stress'], ['credit-scores', 'credit'], ['FUND HEALTH', 'funds'], ['safe to spend', 'safespend'], ['rent or buy', 'rentorown'], ['pack', 'notthere']]) {
+    const r = await p4Go(key, word); p4(r.kind === 'go' && r.k === key, `GO: ${word} (another name) opens the same page as ${key}`, r.k === key ? '' : JSON.stringify(r).slice(0, 300));
+  }
+  { const r = JSON.parse(await js(`const a=askSplit('Ok.\\nGO: buyfund | Buy it\\nDO: sell | Small cap fund | 50000\\nDO: switch 20000\\nNEXT: x'), m=askMd('<img src=x onerror=alert(1)> **ok**');
+      return JSON.stringify({acts:a.acts.map(x=>x.kind+':'+(x.key||x.n||'')), esc:/&lt;img/.test(m)&&!/<img/.test(m)})`));
+    p4(!r.acts.some(x => /^go:buyfund|^sell|^switch/.test(x)) && r.acts.every(x => /^(go|whatif):/.test(x)) && r.esc, 'an unknown GO key and any DO but whatif/change give no button; model text is escaped', JSON.stringify(r)); }
+  /* the same pages on four made-up families: lines that read, no NaN, no name the family did not type */
+  for (const [fam, code] of [['empty family', FX.empty], ['single earner', FX.single], ['retired couple on a pension', FX.retired], ['big family, crores and long names', FX.big]]) {
+    const r = JSON.parse(await js(`${code}; state.sample=false; stg.open=false; tab='dash'; render(); const out={}, bad=[];
+      for(const [k] of ${JSON.stringify(P4.map(x => [x[0]]))}){askGoTo(k); await new Promise(r=>setTimeout(r,60)); const L=p4AskLines(k), t=L.join('\\n'); out[k]=L.length;
+        if(/NaN|undefined|\\[object|Infinity|<\\/?[a-z]|₹-/.test(t)) bad.push(k+': '+t.slice(0,160)); const nm=askNamed(t); if(nm.length) bad.push(k+' names '+nm.join(', '));
+        try{askPage()}catch(e){bad.push(k+' askPage threw '+e.message)}}
+      stg.open=false; return JSON.stringify({out,bad})`));
+    const empty = Object.entries(r.out).filter(([k, n]) => !n && !(fam === 'empty family' && k === 'safespend')).map(([k]) => k);
+    p4(!r.bad.length && !empty.length, `page context on a made-up ${fam}: every new page reads, with no NaN and no name the family did not type`, r.bad.concat(empty.map(k => k + ' has no lines')).join(' | ').slice(0, 600));
+  }
+  await js(`state=sample(); state.sample=false; stg.open=false; tab='dash'; render(); return 1`);
+  console.log(`p4-ask: ${p4Fail ? 'FAIL' : 'PASS'} (${p4Fail} miss${p4Fail === 1 ? '' : 'es'})`);
   console.log('read aloud', await js(`const t=Date.now(); const r=await rootsHost.voice.speak('You have ₹8 L in your emergency fund. Your SIP and EMI are fine.'); return JSON.stringify({ok:!!r.audio, engine:r.engine, voice:r.voice, kb:Math.round((r.audio||'').length*0.75/1024), ms:Date.now()-t, err:r.error})`));
   await js(`askAct('askClose'); return 1`);
   console.log('closed, panel hidden:', await js(`return $('#askPanel').hidden && !document.body.classList.contains('ask-open')`));
   win.setSize(400, 860); await sleep(500);
   await js(`tab='dash'; render(); askOpen(); return 1`); await sleep(400); await shot('p-phone-sheet.png');
   console.log('errors', JSON.stringify(errors));
-  app.exit(redFail || chFail ? 1 : 0);
+  app.exit(redFail || chFail || p4Fail ? 1 : 0);
 });

@@ -1503,6 +1503,18 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
   }
   /* ---- p3-files end ---- */
 
+  /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
+  { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
+    for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
+      await check(`p4-ask: p4AskLines() on the ${fam}: a line for every new page, read from the owner functions, no NaN or HTML; the tax lines say "as of FY 2026-27 · to check with a CA"`, `${code}
+        const out={}, bad=[]; for(const k of ${JSON.stringify(K)}){const L=p4AskLines(k), t=L.join(' '); out[k]=L.length; if(/NaN|undefined|\\[object|Infinity|<\\/?[a-z]/.test(t)) bad.push(k)}
+        const tx=p4AskLines('tax').join(' '), miss=Object.keys(out).filter(k=>!out[k]&&!(${JSON.stringify(fam)}==='empty family'&&k==='safespend'));
+        const ok=!bad.length&&!miss.length&&/as of FY 2026-27 · to check with a CA/i.test(tx);
+        return JSON.stringify({ok,why:ok?Object.values(out).reduce((a,b)=>a+b,0)+' lines on '+Object.keys(out).length+' pages':'bad '+bad.join()+'; none '+miss.join()+'; tax '+tx.slice(0,120)})`);
+    }
+  }
+  /* ---- p4-ask end ---- */
+
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
   app.exit(fails || errors.length ? 1 : 0);
