@@ -2154,6 +2154,52 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       lnQ.q=''; tab='dash'; render(); return JSON.stringify({ok,why:ids.length+' notes from '+[...new Set(bk)].length+' books'})`);
   }
   /* ---- p4-e2e2-family end ---- */
+  /* ---- p4-e2e2-flow: end-to-end round 3 on Income & spending (made-up families: desktop/fixtures/agree-madeup.js) ---- */
+  { const FX = require('./fixtures/agree-madeup.js');
+    await check('p4-e2e2-flow: typed FD interest counted once (retired); Money in and From what you own measure their shares on one spending base (living costs, EMIs and premiums ₹99,833); the top-up note names only what the family pays', `${FX.retired};
+      const I=hdIncome(), fd=I.lines.find(l=>l.k==='fd'), base=leftOver().spend; tab='flow'; sub.flow='in'; render(); const t=document.querySelector('#main').innerText;
+      bkRuleList=null; const C=bkCtx(), tp=bkRules().find(r=>r.id==='topup').fn(C); sub.flow='sum'; render(); document.querySelectorAll('#main details').forEach(d=>d.open=true); const sm=document.querySelector('#main').innerText;
+      const ok=!I.lines.some(l=>l.k==='int')&&!!fd&&fd.typedIn===240000&&Math.round(base)===99833&&I.spend===base&&Math.abs(I.pctSpend-403750/12/base)<1e-9&&t.includes('It pays for '+pct(85000/base)+' of the '+fmt(base))
+        &&!/EMIs/.test(tp.fig)&&/living costs and premiums/.test(tp.fig)&&/Your living costs and premiums are/.test(sm);
+      tab='dash'; render(); return JSON.stringify({ok,why:'typed in FD '+(fd&&fd.typedIn)+', base '+Math.round(base)+', share '+pct(85000/base)+', top-up “'+tp.fig+'”'})`);
+    await check('p4-e2e2-flow: carer (no spending typed): Year by year asks only for spending; the income bar keeps the rest of the income as not known yet', `${FX.carer};
+      tab='flow'; sub.flow='years'; render(); const y=document.querySelector('#main .lf-empty'), yt=y?y.innerText:'';
+      sub.flow='sum'; render(); document.querySelectorAll('#main details').forEach(d=>d.open=true); const st=document.querySelector('#main .stack'), b=budget(), rest=st&&st.querySelector('.e22f-rest');
+      const fl=[...st.children].map(x=>parseFloat(x.style.flexGrow||x.style.flex)||0), tot=fl.reduce((a,c)=>a+c,0), emi=fl[0]/tot, lg=document.querySelector('#main .nd-lg').innerText;
+      const ok=/One thing is still missing: your monthly spending/.test(yt)&&!/Open People/.test(yt)&&!!rest&&Math.abs(emi-b.pay/b.income)<0.005&&/Not known yet/.test(lg);
+      tab='dash'; render(); return JSON.stringify({ok,why:'years “'+yt.slice(0,60)+'”, EMI bar '+pct(emi)+' of '+pct(b.pay/b.income)})`);
+    await check('p4-e2e2-flow: single (pay that varies): Money in says “Pay that varies” and “Work stops at”; What is safe to spend says the month is short before Your plan’s lines', `${FX.single};
+      tab='flow'; sub.flow='in'; render(); const t=document.querySelector('#main').innerText; sub.flow='sum'; render(); const c=document.querySelector('#main .e22f-pre'), ct=c?c.innerText:'';
+      const ok=/Pay that varies/.test(t)&&/Work stops at 58/.test(t)&&!/Salary stops at 58/.test(t)&&ct.includes(fmt(91000)+' a month more goes out than comes in')&&/Fix the month first/.test(ct);
+      tab='dash'; render(); return JSON.stringify({ok,why:'money in '+/Pay that varies/.test(t)+', callout “'+ct.slice(0,70)+'”'})`);
+    await check('p4-e2e2-flow: sample: Money in and Summary give one “before PF and NPS” figure; Tax labels PF and NPS the same for each person and the cess row has no note about the rules table; Year by year leads with today’s prices; Save with an empty limit row says what to type', `${FX.sample};
+      const b=budget(); tab='flow'; sub.flow='in'; render(); const t=document.querySelector('#main').innerText; sub.flow='sum'; render(); document.querySelectorAll('#main details').forEach(d=>d.open=true); const sm=document.querySelector('#main').innerText;
+      sub.flow='tax'; render(); const tx=document.querySelector('#main').innerText; sub.flow='years'; render(); const yy=document.querySelector('#main').innerText;
+      sub.flow='sum'; spUi.lim=null; render(); document.querySelectorAll('#toasts .toast').forEach(x=>x.remove()); const ch=[...document.querySelectorAll('#main button')].find(x=>/Change a limit|Split it into/.test(x.textContent));
+      if(ch) ch.click(); await new Promise(r=>setTimeout(r,50)); const add=document.querySelector('[data-act="spLimAdd"]'); if(add) add.click(); await new Promise(r=>setTimeout(r,50));
+      const sv=document.querySelector('[data-act="spLimSave"]'); if(sv) sv.click(); await new Promise(r=>setTimeout(r,80)); const toastT=[...document.querySelectorAll('#toasts .toast')].map(x=>x.innerText).join(' ');
+      const g=fmt(b.gross), ok=t.includes(g+' before the PF and NPS cuts')&&sm.includes('('+g+')')&&(tx.match(/PF cut from pay, a month/g)||[]).length===2&&!/Own PF share|Your PF share/.test(tx)&&!/not in the India rules table/.test(tx)
+        &&/left in today's prices \\(/.test(yy)&&!!sv&&/Type a name and an amount a month first/.test(toastT)&&!(state.spLimits||[]).length;
+      spUi.lim=null; tab='dash'; render(); return JSON.stringify({ok,why:'gross '+g+', PF labels '+(tx.match(/PF cut from pay, a month/g)||[]).length+', save toast “'+toastT+'”'})`);
+    /* round 3, second fixes */
+    await check('p4-e2e2-flow (2): a toast from before the lock goes as the lock screen comes up, a later one stays; Tax names the extra NPS row the same for each person and says “each of you” only with two or more; Money in says “under 1%” for a share under half a percent', `${FX.sample};
+      document.querySelectorAll('#toasts .toast').forEach(x=>x.remove()); render(); toast('Type a name and an amount a month first, like Eating out and 10,000.'); const was=locked; locked=true; render(); const gone=!document.querySelector('#toasts .toast');
+      toast('A message on the lock screen'); render(); const kept=!!document.querySelector('#toasts .toast'); locked=was; render(); document.querySelectorAll('#toasts .toast').forEach(x=>x.remove());
+      tab='flow'; sub.flow='tax'; render(); const tx=document.querySelector('#main').innerText, two=/each of you chooses separately/.test(tx), nps=(tx.match(/Own NPS, extra/g)||[]).length, your=/Your own NPS, extra/.test(tx);
+      ${FX.single}; tab='flow'; sub.flow='tax'; render(); const one=!/each of you/.test(document.querySelector('#main').innerText);
+      const u=e22fPct(.003)==='under 1%'&&e22fPct(0.25)==='25%';
+      tab='dash'; render(); const ok=gone&&kept&&two&&one&&nps>=1&&!your&&u; return JSON.stringify({ok,why:'gone '+gone+', kept '+kept+', each-of-you two '+two+' one '+one+', NPS rows '+nps+', “Your own” '+your+', under1 '+u})`);
+    await check('p4-e2e2-flow (2): retired: Year by year shows the typed FD interest as money in after work stops (₹2.4 L of 2027’s ₹4.56 L from savings), the path unchanged (money runs out in 2051); the note says no one draws a salary now, not 70%', `${FX.retired};
+      const Y=lifeYears(), r=Y.rows[0]; tab='flow'; sub.flow='years'; render(); const h=document.querySelector('#main .lf-how').textContent;
+      const ok=Math.round(r.intIn)===240000&&Math.round(r.fromSav)===216000&&/pension and interest/.test(r.penL)&&Y.out&&Y.out.y===2051&&/no one draws a salary now/.test(h)&&!/70% of today/.test(h)&&/shown as money in, as Summary does/.test(h);
+      tab='dash'; render(); return JSON.stringify({ok,why:'interest '+Math.round(r.intIn)+', from savings '+Math.round(r.fromSav)+', runs out '+(Y.out&&Y.out.y)})`);
+    await check('p4-e2e2-flow (2): carer (no spending typed): Money out does not show expenses ₹0, and the books’ limits row says Add spending in Money out; single: the safe-to-spend callout says optional spending alone cannot close the gap', `${FX.carer};
+      tab='flow'; sub.flow='out'; render(); const o=(document.querySelector('#main .fl-outtop')||{}).innerText||''; bkRuleList=null; const lm=bkRules().find(r=>r.id==='limits').fn(bkCtx());
+      ${FX.single}; tab='flow'; sub.flow='sum'; render(); const c=(document.querySelector('#main .e22f-pre')||{}).innerText||'';
+      const ok=/spending not typed yet/.test(o)&&!/expenses ₹0/.test(o)&&/Money out/.test(lm.step)&&lm.st.t==='Add spending'&&c.includes('cannot close it alone')&&c.includes(fmt(61000)+' a month is still short')&&/Lower the SIPs already running/.test(c);
+      tab='dash'; render(); return JSON.stringify({ok,why:'money out “'+o.slice(0,60)+'”, limits '+lm.st.t+', callout “'+c.slice(60,200)+'”'})`);
+  }
+  /* ---- p4-e2e2-flow end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
@@ -2289,13 +2335,20 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       state=sample(); const Z=lifeYears(), tg=s=>Z.rows.find(r=>(r.tags||[]).some(t=>t.includes(s))), nps=tg('NPS pension starts'), buy=tg('Part of NPS buys'), first=Z.rows.find(r=>r.penIn>0&&r.retired);
       tab='dash'; render(); const ok=tight&&same&&dry&&dip&&!!nps&&nps.y===2054&&!!buy&&buy.y===2053&&!!first&&first.y===nps.y&&!Z.out;
       return JSON.stringify({ok,why:'single tight '+tight+', runs out '+(Y.out&&Y.out.y)+' = Retirement '+same+', dry after '+dry+', dip '+dip+'; sample NPS bought '+(buy&&buy.y)+', pension tag '+(nps&&nps.y)+', first pension year '+(first&&first.y)})`);
-    await check('p4-e2e-flow: tax counts a pension and other typed income, and shared income split equally (retired: Ramesh ₹7.05 L after the standard deduction; with his interest and half the shared FD about ₹12.3 L, over the rebate, about ₹29,900 with the relief just above it; the Tax page says the same); the sample spouse is at 20%; an empty family has none', `${FX.retired};
+    /* p4-e2e2-flow (round 3): the retired couple's typed “FD interest” (₹20,000 a month, in no one's name) is the same money as the
+       interest on Ramesh's ₹60 L FD, so From what you own counts it once (e22fIntOnce): Ramesh's ti ₹12,28,750 → ₹11,08,750, tax
+       ₹29,900 → ₹0 (under the rebate), shared ₹2.4 L → none, part ₹1,20,000 → none. The split-equally path is now checked with a typed
+       ₹60,000 a month, ₹3.3 L a year more than the FD pays: half each (₹1.65 L), Ramesh ₹12,73,750 taxable, about ₹73,905 tax. */
+    await check('p4-e2e-flow: tax counts a pension and other typed income, and shared income split equally (retired: Ramesh ₹7.05 L after the standard deduction; the typed FD interest is the FD’s own, counted once: ₹11.1 L, under the rebate, no tax; typed interest above what the FD pays is split equally, about ₹73,905 with half of it; the Tax page says the same); the sample spouse is at 20%; an empty family has none', `${FX.retired};
       const R=state.members[0], o=e2fOwnInc(R.id), s=hdSlab(R.id), I=hdIncome(), P=I.by[R.id], SH=I.by['']; tab='flow'; sub.flow='own'; render(); const t=document.querySelector('#main').innerText;
       sub.flow='tax'; render(); const tx=document.querySelector('#main').innerText;
+      state.incomes.find(x=>x.type==='interest').amount=60000; const I2=hdIncome(), P2=I2.by[R.id], SH2=I2.by['']; sub.flow='own'; render(); const t2=document.querySelector('#main').innerText; sub.flow='tax'; render(); const tx2=document.querySelector('#main').innerText;
       state=sample(); const sp=hdSlab(state.members[1].id); ${FX.empty}; const e=state.members.map(m=>e2fOwnInc(m.id).all).reduce((a,b)=>a+b,0);
-      const ok=o.sal===780000&&o.all===780000&&s.ti===705000&&s.rebate===true&&!!P&&P.part===120000&&!P.slab.rebate&&P.tax===29900&&!!SH&&SH.split&&SH.split.length===2&&t.includes('about '+fmt(29900)+' tax')&&/split equally between/.test(t)
-        &&/Tax on a pension: a first estimate/.test(tx)&&tx.includes('About '+fmt(29900)+' tax under the new regime')&&!/not worked out yet/.test(tx)&&sp.rate===20&&e===0&&!/NaN|undefined/.test(t+tx);
-      return JSON.stringify({ok,why:'pension '+o.sal+', ti '+s.ti+', with payouts '+(P&&P.slab.ti)+' tax '+(P&&P.tax)+', shared split '+!!(SH&&SH.split)+', tax page '+/first estimate/.test(tx)+', spouse '+sp.rate+'%, empty '+e})`);
+      const one=o.sal===780000&&o.all===780000&&s.ti===705000&&s.rebate===true&&!!P&&P.amt===403750&&!P.part&&P.slab.rebate&&P.slab.ti===1108750&&P.tax===0&&!SH&&I.total===403750&&/counted once/.test(t)&&!/split equally between/.test(t)
+        &&/Tax on a pension: a first estimate/.test(tx)&&/No tax: under the ₹12\\sL new-regime rebate/.test(tx)&&!/not worked out yet/.test(tx);
+      const two=!!P2&&P2.part===165000&&!P2.slab.rebate&&P2.tax===73905&&!!SH2&&SH2.amt===330000&&SH2.split&&SH2.split.length===2&&/split equally between/.test(t2)&&tx2.includes('About '+fmt(73905)+' tax under the new regime');
+      const ok=one&&two&&sp.rate===20&&e===0&&!/NaN|undefined/.test(t+tx+t2+tx2);
+      return JSON.stringify({ok,why:'pension '+o.sal+', ti '+s.ti+', with payouts '+(P&&P.slab.ti)+' tax '+(P&&P.tax)+', shared '+!!SH+'; typed ₹60,000: part '+(P2&&P2.part)+' tax '+(P2&&P2.tax)+' split '+!!(SH2&&SH2.split)+', spouse '+sp.rate+'%, empty '+e})`);
     await check('p4-e2e-flow: a retired family’s Summary says the gap comes from savings, shows no salary rules (10% to Invest-it, the three limits) and no share over 100%; Invest-it is “not known yet” with no spending typed (carer)', `${FX.retired};
       tab='flow'; sub.flow='sum'; render(); const t=document.querySelector('#main').innerText, pc=(t.match(/\\b(\\d{3,})%/g)||[]);
       const rOk=t.includes(fmt(14833)+' a month comes from savings')&&!/10% to Invest-it/.test(t)&&/Not for now/.test(t)&&!pc.length&&!/take-home/i.test((t.match(/Where the monthly income goes[^\\n]*/)||[''])[0]);
