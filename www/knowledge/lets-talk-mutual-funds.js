@@ -423,7 +423,7 @@ window.ROOTS_KB.books.push({
   ],
   ok: [] },
 
-{ id: 'how-to-buy-funds', ch: 13, title: 'How to buy: KYC, platforms, distributors and advisers', go: 'investments',
+{ id: 'how-to-buy-funds', ch: 13, title: 'Getting started: KYC, platforms and who can help', go: 'investments',
   tags: ['how to buy mutual funds','kyc','pan','aadhaar','platform','app','mf utility','mfu','distributor','mfd','advisor','adviser','ria','diy','do it yourself','bank mutual fund','where to buy mutual funds','start investing'],
   summary: 'You need a bank account, PAN, Aadhaar and a completed KYC (know your customer) check, done once for all fund houses. Then choose a route: do it yourself in direct plans, use a distributor (regular plans), or pay a SEBI-registered adviser a fee and hold direct plans.',
   rules: [
