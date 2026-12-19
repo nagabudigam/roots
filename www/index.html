@@ -6930,6 +6930,16 @@ body[data-sec=flow] .list.pn-wrap>.gh{padding-right:40px}
 @media (min-width:601px){.fbk-more.fbk-lib{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:start} .fbk-lib>span:first-child{padding-top:3px;white-space:nowrap}}
 @media (max-width:600px){.fbk-lcs{display:contents}}
 /* p3-ui-fix-flowfamily css end */
+/* p4-e2e-family css */
+/* Wills table: a long name stays in its column, cut with "…" (the full name is in its tooltip) */
+@media (min-width:900px){body[data-sec=fam] .ffw-r:not(.ffw-g)>.ffw-who{overflow:hidden} body[data-sec=fam] .ffw-r:not(.ffw-g)>.ffw-who b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+/* narrow windows: a fold row's title and figure stack (.ft is a column there), so the figure keeps its own height instead of the 140px row basis */
+@media (max-width:560px){#main details.fold>summary .ft>span{flex:0 1 auto}}
+/* narrow windows: #main already keeps room for the bottom bar, so Family and Learn drop their own extra 140px from round 1 */
+@media (max-width:899px){:is(body[data-sec=fam],body[data-view=learn]) main.wrap{padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
+/* Refresh now: the rows keep clear of the close button, which stays at the top right while the list scrolls */
+.ho-dlg .ho-gl{margin-right:34px}
+/* p4-e2e-family css end */
 </style>
 </head>
 <body>
@@ -6989,7 +6999,7 @@ const CLASSES={
 const CR=1e7, LAKH=1e5, NOW=new Date(), YEAR=NOW.getFullYear();
 const TABS_OLD=[['dash','Dashboard'],['data','Family & assets'],['needs','Expenses & goals'],['proj','Projections'],['sugg','Health check'],['guide','Family guide'],['safe','Data & safety']];
 const NOM={'':'Not checked yet',named:'Yes, a nominee is added',optout:'No: chose to have no nominee',none:'No nominee added yet'}, MODE={'':'Not filled in yet',sole:'Single: one name only',joint:'Joint: either one can use it',jointall:'Joint: all must sign'};
-const MISSED=[['physical','Old share certificates on paper'],['oldpf','PF accounts from old jobs'],['post','Post office savings: NSC, KVP, monthly income scheme, RD'],['oldlic','Old LIC or other insurance policies'],['locker','Bank lockers and what is in them'],['dormant','Bank accounts from old cities or old jobs'],['oldmf','Mutual funds bought long ago on paper or through an agent'],['employer','Money from the employer: gratuity, group insurance, company shares'],['lent','Money you have lent, and deposits paid to builders or housing societies'],['digital','Phone wallets, crypto, and accounts in other countries']];
+const MISSED=[['physical','Old share certificates on paper'],['oldpf','PF accounts from old jobs'],['post','Post office savings: NSC, KVP, monthly income scheme, RD'],['oldlic','Old life insurance policies, such as endowment or money-back plans'],['locker','Bank lockers and what is in them'],['dormant','Bank accounts from old cities or old jobs'],['oldmf','Mutual funds bought long ago on paper or through an agent'],['employer','Money from the employer: gratuity, group insurance, company shares'],['lent','Money you have lent, and deposits paid to builders or housing societies'],['digital','Phone wallets, crypto, and accounts in other countries']];
 const PORTALS=[['Bank deposits','udgam.rbi.org.in','Run by the Reserve Bank of India. Search many banks at once for deposits that nobody has claimed.'],['Mutual funds','www.mfcentral.com','Run by the mutual fund registrars. Choose MITRA to find old folios that are inactive or unclaimed.'],['Insurance','bimabharosa.irdai.gov.in','Run by the insurance regulator (IRDAI), mainly for complaints. To look for unclaimed money, use the “unclaimed amount” search on each insurance company\'s own website.'],['Shares and dividends','www.iepf.gov.in','The Investor Education and Protection Fund (IEPF). Shares and dividends that nobody claimed for years are moved to this government fund. Search here and follow the claim steps on the site.'],['Provident fund (PF)','www.epfo.gov.in','The PF office (EPFO). For old PF accounts that are no longer in use.']];
 const DETAILS={
   holdings:[['inst','Where is it kept? (bank, broker, fund company)','Kept with',null,'e.g. your bank, the post office'],['ref','Account number (it is on the statement)','Account no.',null,'e.g. Folio 1234567/89'],['mode','Single or joint account?','Single or joint',MODE],['nomStatus','Is a nominee added?','Nominee added?',NOM],['nominee','Nominee’s name and relation','Nominee',null,'e.g. Sunita (wife)'],['nomChecked','When did you last check the nominee?','Checked','date'],['docs','Where are the papers kept?','Papers',null,'e.g. Blue file, bedroom cupboard'],['contact','Who can help with this? (name and phone)','Contact',null,'e.g. Ramesh, agent, 98765 43210'],['notes','Anything else your family should know','Notes']],
@@ -11752,9 +11762,9 @@ function ffWills(){
   const A=ffAdults(), K=ffMinors(), g=state.guide, gd=g.guard||{}, done=A.filter(m=>ffWill(m).st==='yes').length, anyWill=done>0, rows=ffNomRows(), chk=rows.filter(r=>r.lvl!=='ok').length;
   const av=m=>`<span class="ffw-av">${esc((m.name||'?').trim().charAt(0).toUpperCase())}</span>`;
   const wr=m=>{const w=ffWill(m), old=w.yr&&+w.yr<=YEAR-5, inp=(k,ph,t='text')=>`<input type="${t}" data-ffw="${m.id}:${k}" value="${esc(w[k])}" placeholder="${ph}" aria-label="${k} for ${esc(m.name)}">`;
-    return `<div class="ffw-r"><span class="ffw-who">${av(m)}<b>${esc(m.name)}</b></span><select data-ffw="${m.id}:st" aria-label="Will for ${esc(m.name)}" class="${w.st==='yes'?'':'ffw-no'}">${Object.entries(FFW_ST).map(([k,l])=>`<option value="${k}"${w.st===k?' selected':''}>${l}</option>`).join('')}</select>
+    return `<div class="ffw-r"><span class="ffw-who">${av(m)}<b title="${esc(m.name)}">${esc(m.name)}</b></span><select data-ffw="${m.id}:st" aria-label="Will for ${esc(m.name)}" class="${w.st==='yes'?'':'ffw-no'}">${Object.entries(FFW_ST).map(([k,l])=>`<option value="${k}"${w.st===k?' selected':''}>${l}</option>`).join('')}</select>
       ${w.st==='yes'?`${inp('exec','Executor, e.g. her brother')}${inp('kept','Where it is kept')}<span class="ffw-yr">${inp('yr','Year','number')}${old?`<small class="tl-amber">${YEAR-w.yr} years ago · worth a look</small>`:''}</span>`:`<span class="ffw-span"><span class="hint">${w.st==='no'?'Without a will, the law decides who gets the money, and a court picks a guardian for a child.':'Choose “Yes, written” to note the executor and where it is kept.'}</span> <button class="lnk" data-lnwhy="will-and-nomination">How to make one ›</button></span>`}</div>`};
-  const gr=m=>`<div class="ffw-r ffw-g"><span class="ffw-who">${av(m)}<b>Guardian for ${esc(m.name)}</b></span><input data-ffg="${m.id}" value="${esc(gd[m.id]||'')}" placeholder="Who would look after ${esc(m.name)}? e.g. Spouse's sister" aria-label="Guardian for ${esc(m.name)}"><span class="ffw-span hint">${String(gd[m.id]||'').trim()?(anyWill?'Put the same name in both parents’ wills.':'Typed here, not in any will yet. Only a will can name a guardian. Both parents should name the same person, or a court decides.'):'Not decided yet. Both parents should name the same person in their wills.'}</span></div>`;
+  const gr=m=>`<div class="ffw-r ffw-g"><span class="ffw-who">${av(m)}<b title="Guardian for ${esc(m.name)}">Guardian for ${esc(m.name)}</b></span><input data-ffg="${m.id}" value="${esc(gd[m.id]||'')}" placeholder="Who would look after ${esc(m.name)}? e.g. Spouse's sister" aria-label="Guardian for ${esc(m.name)}"><span class="ffw-span hint">${String(gd[m.id]||'').trim()?(anyWill?'Put the same name in both parents’ wills.':'Typed here, not in any will yet. Only a will can name a guardian. Both parents should name the same person, or a court decides.'):'Not decided yet. Both parents should name the same person in their wills.'}</span></div>`;
   const nr=r=>{const p=r.p, pg=r.paper?ffNomPage(p):0, w=r.owner&&r.p.type!=='health'?ffWill(r.owner).st:'';
     return `<div class="ffw-n ffw-${r.lvl}"><span><b>${esc(p.name||POLICY_TYPES[p.type]||'Policy')}</b><small>${[p.inst&&esc(p.inst),fmt(p.cover||0)+(p.owner&&member(p.owner)?' on '+esc(member(p.owner).name):''),p.employer&&'stops if the job stops'].filter(Boolean).join(' · ')}</small></span>
       <span data-label="On the paper">${r.paper?`<b>${esc(r.paper)}</b><small>from the paper${pg?', page '+pg:''}</small>`:`<span class="hint">${r.files?'Not read from the paper':'Not known: no policy paper kept yet'}</span>`}</span>
@@ -11936,7 +11946,7 @@ function lnBookPage(b){
   const ts=(b.topics||[]).map(t=>({...t,book:b})).sort((a,c)=>a.ch-c.ch); let last=null, out='';
   for(const t of ts){const lab=b.url?'':t.chl||(t.ch?'Chapter '+t.ch+(ch(t.ch)?' · '+ch(t.ch):''):'The whole book'); if(lab!==last){if(lab) out+=`<div class="ln-ch">${esc(lab)}</div>`; last=lab} out+=lnTopic(t)}
   const g=lnGuide(b);
-  const src=b.url?`<p class="hint" style="margin:6px 0 0">Roots’ own short notes on the book’s ideas, drawing on Edelweiss Mutual Fund’s published book summary and the book itself. Read the book for the full story.</p>`:`<p class="hint" style="margin:6px 0 0">Roots read this book in full. Its notes also sit in your money box.</p>`;
+  const src=b.url?`<p class="hint" style="margin:6px 0 0">Roots’ own short notes on the book’s ideas, drawing on a published summary of the book and the book itself. Read the book for the full story.</p>`:`<p class="hint" style="margin:6px 0 0">Roots read this book in full. Its notes also sit in your money box.</p>`;
   return `<div class="card ln-bkh"><button type="button" class="btn sm" data-lnlib="">${ic('chev')}All books</button><h2>${esc(b.title)}</h2><div class="ln-au">${esc(b.author)}${b.year?' · '+b.year:''}</div>${b.blurb?`<p>${esc(b.blurb)}</p>`:''}${src}${g?`<a class="btn sm" style="margin-top:8px" href="${g}" target="_blank">${ic('guide')}Illustrated guide</a>`:''}</div>${out}`}
 {const l1=lnList; lnList=function(){if(lnQ.q) return l1.apply(this,arguments); if(lnS.mode!=='lib') return l1.apply(this,arguments); const b=lnS.lb&&lnBooks().find(x=>x.id===lnS.lb); return b?lnBookPage(b):lnShelves()}}
 {const v0=vLearn; vLearn=function(){
@@ -11949,7 +11959,7 @@ function lnBookPage(b){
   return `<div class="card ln-intro lnc-intro"><div class="lnc-top">${modes}${pick}<span class="hint">${hint}</span>${g?`<a class="btn sm" href="${g}" target="_blank">${ic('guide')}Illustrated guide</a>`:''}</div>
     <input class="ln-q" type="search" placeholder="Search all ${books.length} books, e.g. term plan, SIP, index fund, debt" aria-label="Search the notes" value="${esc(lnQ.q)}" data-learn-q></div>
     <div id="lnList">${lnList()}</div>
-    <p class="ln-src">Roots’ own short notes on the ideas in the books, not the books themselves. Library notes are made from Edelweiss Mutual Fund’s published book summaries; many of those books were written for American readers, so look for the “In India” lines. General education, not personal advice. Figures are from each book’s edition; tax rules in particular change. For specific products, tax or legal questions, talk to a SEBI-registered investment adviser or a CA.</p>`}}
+    <p class="ln-src">Roots’ own short notes on the ideas in the books, not the books themselves. Library notes are made from published summaries of the books; many of those books were written for American readers, so look for the “In India” lines. General education, not personal advice. Figures are from each book’s edition; tax rules in particular change. For specific products, tax or legal questions, talk to a SEBI-registered investment adviser or a CA.</p>`}}
 function lnOpenTopic(id){const t=kbTopics().find(x=>x.id===id); if(!t) return; if(typeof stg!=='undefined'&&stg.open) stClose(); if(typeof ask!=='undefined'&&ask.open) askAct('askClose');
   tab='learn'; lnQ.q=''; if(t.book.url){lnS.mode='lib'; lnS.lb=t.book.id} else {lnS.mode='box'; lnS.cell=lnCellOf(t); if(lnS.bk&&lnS.bk!==t.book.id) lnS.bk=''} editing=null; render();
   const d=[...document.querySelectorAll('#lnList details.ln-tp')].find(x=>x.dataset.id===id); if(d){d.open=true; d.scrollIntoView({block:'start'}); window.scrollBy(0,-70)} else window.scrollTo(0,0)}
@@ -12186,7 +12196,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest&&e.target.closest('[data-mb],[data-obp]'); if(!t||!state||locked) return; e.preventDefault(); const d=t.dataset;
   if(d.mb==='rung'){const nx=mbSum().next, cur=mbOpen==='-'?'':mbOpen||(nx?nx.k:''); mbOpen=cur===d.k?'-':d.k; render(); return}
   if(d.mb==='open'){mbOpen=d.k; tab='sugg'; sub.sugg='check'; editing=null; render(); setTimeout(()=>{const r=document.querySelector('.mb-r.open'); if(r) r.scrollIntoView({block:'center'}); else window.scrollTo(0,0)},40); return}
-  if(d.mb==='learn'){if(typeof lnQ==='object'&&lnQ) lnQ.q=d.q||''; tab='learn'; editing=null; render(); window.scrollTo(0,0); return}
+  if(d.mb==='learn'){const id=mbLearnTopic(d.q); if(id){lnOpenTopic(id); return} if(typeof lnQ==='object'&&lnQ) lnQ.q=d.q||''; tab='learn'; editing=null; render(); window.scrollTo(0,0); return}
   if(d.mb==='pdf'){if(state.sample) return toast('This is the sample family. Start your own family first, then add your policy papers.');
     POL.tab=d.k==='med'?'health':'life'; tab='data'; sub.data='cover'; editing=null; render(); window.scrollTo(0,0); const i=$('#polFile'); if(i){POL.target=''; i.click()} return}
   if(d.obp==='imp'){const i=$('#impFile'); if(i) i.click(); return}
@@ -12820,8 +12830,9 @@ function ownNote(id){
 }
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ownnote],[data-ownmore]'); if(!b||!state||locked) return; e.preventDefault(); e.stopPropagation();
   if(b.dataset.ownmore!==undefined){const t=b.parentElement&&b.parentElement.querySelector('table.own-t'); if(t){const all=t.classList.toggle('all'); b.textContent=all?'Show the first 5 only':b.dataset.lab}; return}
-  const id=b.dataset.ownnote; tab='learn'; if(typeof lnQ==='object'){lnQ.book=b.dataset.book||lnQ.book; lnQ.q=''} editing=null; render();
-  const d=document.querySelector(`#main details.ln-tp[data-id="${CSS.escape(id)}"]`); if(d){d.open=true; d.scrollIntoView({block:'start'}); window.scrollBy(0,-70)} else window.scrollTo(0,0)},true);
+  const id=b.dataset.ownnote; if(typeof lnQ==='object'){lnQ.book=b.dataset.book||lnQ.book; lnQ.q=''}
+  if(kbTopics().some(t=>t.id===id)){lnOpenTopic(id); return} /* p4-e2e-family: open the note itself, in the view that holds it */
+  tab='learn'; editing=null; render(); window.scrollTo(0,0)},true);
 function ownFrom(s){return typeof ckNote!=='undefined'&&ckNote&&ckNote.tab==='data'&&ckNote.sub===s?`<p class="callout ck-from">${ic('shieldcheck')}<span><b>From Check-up.</b> ${ckNote.t} <a href="#" data-tab="sugg" data-sub="check">Back to Check-up</a></span></p>`:''}
 const OWN_FILE='<input type="file" id="impFile" multiple accept=".xlsx,.csv,.tsv,.txt,.xls,.pdf,text/csv,text/plain,text/tab-separated-values,application/vnd.ms-excel,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>';
 const ownIn=h=>{const i=h.indexOf('<div class="in">'), j=h.lastIndexOf('</div></details>'); return i<0||j<i?h:h.slice(i+16,j)};
@@ -13010,7 +13021,7 @@ function fuFoldEl(el,key,title,fig,st,o){
 function fuListEls(ds){if(!ds.length) return null; const l=document.createElement('div'); l.className='fold-l'; ds[0].before(l); for(const d of ds) l.appendChild(d); return l}
 const fuF=(key,title,fig,st,inner,icon,o)=>fold(key,title,fig,st,inner,Object.assign({icon,cls:'fu-f'},o||{}));
 const fuCap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
-const fuNm=m=>ckYou(m.name)?'you':esc(m.name);
+const fuNm=m=>ckYou(m.name)?'you':esc(p4fShort(m));
 
 /* ---- Goals & retirement › Goals: the goals stay open; "People who depend on you" folds to one row ---- */
 {const n0=vNeeds; vNeeds=function(){const h=n0.apply(this,arguments);
@@ -13119,7 +13130,7 @@ function fuWills(){
   const wFig=fuCap(have.length?`${listAnd(have.map(x=>fuNm(x.m)+(x.w.yr?` (${esc(String(x.w.yr))})`:'')))} ${have.length===1&&!ckYou(have[0].m.name)?'has':'have'} one`:'no will written yet')+(not.length&&have.length?` · not yet for ${listAnd(not.map(x=>fuNm(x.m)))}`:'');
   const wSt=not.length?{t:`${not.length} not written`,k:'bad'}:old.length?{t:'Worth a look',k:'mid'}:{t:'All written',k:'ok'};
   const gSt=!K.length?'':named.length<K.length?{t:'Not named',k:'bad'}:!have.length?{t:'Not in a will',k:'mid'}:{t:'Named',k:'ok'};
-  const gFig=named.length?named.map(k=>`${esc(String(gd[k.id]).trim())}${K.length===1?'':` for ${esc(k.name)}`}`).join(' · ')+(have.length?'':' · typed here, not in any will yet'):K.length===1?'not named yet':`not named for ${listAnd(K.map(k=>esc(k.name)))}`;
+  const gFig=named.length?named.map(k=>`${esc(String(gd[k.id]).trim())}${K.length===1?'':` for ${esc(p4fShort(k))}`}`).join(' · ')+(have.length?'':' · typed here, not in any will yet'):K.length===1?'not named yet':`not named for ${listAnd(K.map(k=>esc(p4fShort(k))))}`;
   const pSt=bad?{t:`${bad+warn} to fix`,k:'bad'}:warn?{t:`${warn} to check`,k:'mid'}:rows.length?{t:'Fine',k:'ok'}:'';
   const known=rows.filter(r=>r.who).length, pFig=rows.length?`${rows.length} polic${rows.length===1?'y':'ies'} · nominee known on ${known}`:'no policies added yet';
   const nSt=!H.length?'':nomMiss.length?{t:`${nomMiss.length} missing`,k:'mid'}:{t:'All named',k:'ok'};
@@ -13127,8 +13138,8 @@ function fuWills(){
   const nIn=H.length?`<p class="hint" style="margin:0 0 8px">A nominee collects the money if the owner passes away; the will decides who finally keeps it. Add or change a nominee with the bank, the fund app or your broker, then note it here. Click a line to note it.</p>
     <div class="list">${H.slice().sort((a,b)=>nomOK(a)-nomOK(b)||b.value-a.value).map(h=>li(`holdings:${h.id}`,esc(itemLabel('holdings',h)),`${esc(ownerName(h.owner))} · ${nTxt(h)}`,fmt(h.value),'',false,nomOK(h)?'okc':'alert')).join('')}</div>`
     :'<p class="hint" style="margin:0">Bank accounts, deposits, funds and shares you add under Investments show here, each with its nominee.</p>';
-  const parts=[not.length&&`wills for ${listAnd(not.map(x=>fuNm(x.m)))}`,K.length&&named.length<K.length&&`a guardian for ${listAnd(K.filter(k=>!named.includes(k)).map(k=>esc(k.name)))}`,
-    (bad||warn)&&`${bad+warn} polic${bad+warn===1?'y':'ies'} to fix`,nomMiss.length&&`nominees on ${nomMiss.length} account${nomMiss.length===1?'':'s'} or fund${nomMiss.length===1?'':'s'}`].filter(Boolean);
+  const parts=[not.length&&`${not.length===1?'a will':'wills'} for ${listAnd(not.map(x=>fuNm(x.m)))}`,K.length&&named.length<K.length&&`a guardian for ${listAnd(K.filter(k=>!named.includes(k)).map(k=>esc(p4fShort(k))))}`,
+    (bad||warn)&&`${bad+warn} polic${bad+warn===1?'y':'ies'} to ${bad?'fix':'check'}`,nomMiss.length&&`nominees on ${nomMiss.length} account${nomMiss.length===1?'':'s'} or fund${nomMiss.length===1?'':'s'}`].filter(Boolean);
   const n=[not.length,K.length&&named.length<K.length,bad||warn,nomMiss.length].filter(Boolean).length, all=2+(K.length?1:0)+(H.length?1:0);
   const top=`<div class="card fu-top" id="ffWills"><span class="fu-tic ${n?'mid':'ok'}">${ic(n?'alert':'okc')}</span><div><b>If one of us is not there, is everything in order?</b><p class="sub">${n?`Not yet. Still to do: ${parts.join('; ')}.`:'Yes, as far as Roots knows. Look again after a marriage, a child, a new home or a new policy.'}</p></div></div>`;
   return top+foldList([
@@ -13136,7 +13147,7 @@ function fuWills(){
     K.length?fuF('guard',`Guardian for ${K.length===1?esc(K[0].name):'the children'}`,gFig,gSt,`<div class="ffw"><p class="hint" style="margin:0 0 8px">Only a will can name a guardian. Both parents should name the same person in their wills.</p>${P.guard||''}</div>`,'users'):'',
     fuF('pol','Who gets the policy money',pFig,pSt,`<div class="ffw">${P.pol||''}</div>`,'shield'),
     fuF('noms','Nominees on accounts and funds',H.length?`${H.length-nomMiss.length} of ${H.length} have one`:'nothing that needs one yet',nSt,nIn,'users')])
-    +`<p class="callout fu-link">${ic('guide')}<span>The <b>Family file</b> is the printable sheet: what you have, where the papers are, and the first steps if one of you passes away. It reads the wills and nominees from this tab. <a href="#" data-tab="guide" data-sub="file">Open Family file ›</a></span></p>`;
+    +`<p class="callout fu-link">${ic('guide')}<span>The <b>Family file</b> is the printable sheet: what you have, where the papers are, and the first steps if ${ffAdults().length>1?'one of you passes':'you pass'} away. It reads the wills and nominees from this tab. <a href="#" data-tab="guide" data-sub="file">Open Family file ›</a></span></p>`;
 }
 {const f0=vFamily; vFamily=function(){if(state&&sub.guide==='wills'){try{return shPills('fam')+fuWills()}catch(e){console.error(e)}} return f0.apply(this,arguments)}}
 
@@ -18551,8 +18562,8 @@ document.addEventListener('scroll',e=>{const t=e.target; if(t&&t.matches&&t.matc
 /* Family file: the Wills line in plain words ("0 of 3 grown-ups have a Will · 4 more to check") instead of "0 of 3 adults · 4 checks". Same counts as ffWillTag(). */
 function p3fWillWords(){
   try{const A=ffAdults(); if(!A.length) return 'add your family first';
-    const n=A.filter(m=>ffWill(m).st==='yes').length, g=state.guide.guard||{}, k=ffNomRows().filter(r=>r.lvl!=='ok').length+ffMinors().filter(m=>!String(g[m.id]||'').trim()).length;
-    return `${n} of ${A.length} grown-up${A.length===1?' has':'s have'} a Will`+(k?` · ${k} more thing${k===1?'':'s'} to check`:'');
+    const n=A.filter(m=>ffWill(m).st==='yes').length, S=fuWillState(), k=(S.K.length-S.named.length)+S.bad+S.warn+S.nomMiss.length; /* p4-e2e-family: the same things the Wills tab lists, account nominees too */
+    return `${n} of ${A.length} grown-up${A.length===1?' has':'s have'} a will`+(k?` · ${k} more thing${k===1?'':'s'} to check`:'');
   }catch(e){return ffWillTag()[0]}
 }
 /* Family file: the export button sits in the action row, after the main action; it is the filled button only when nothing is missing. */
@@ -19527,7 +19538,7 @@ function lfApplyView(){
   /* 1 one income */
   const earnTxt=O.n===2?`${listAnd(O.W.map(lfWho))} both earn`:`${O.n} of you earn`;
   let oneH;
-  if(!O.n) oneH=`<p>${O.on?'On, but':'Off.'} No one has take-home pay in People now, so this line does not change anything${O.on?'':' for you'}. Roots already keeps money for living from your savings: see Retirement.</p>`;
+  if(!O.n) oneH=`<p>${O.on?'On, but':'Off.'} No one in the family works for pay now, so this line does not change anything${O.on?'':' for you'}. Roots already keeps money for living from your savings: see Retirement.</p>`;
   else if(O.n===1) oneH=O.on?`<p>On: only ${lfWho(O.hi)} ${ckYou(O.hi.name)?'have':'has'} take-home pay (Roots saw this in People). Roots keeps ${O.mNow} months of emergency money${O.why?', 3 of them because one person earns':''}, and sizes ${lfPoss(O.hi)} life cover on the whole family's spending.</p>`
     :`<p>Off: you switched it off${O.off?' (for example, the others have a pension or income of their own)':''}. Roots no longer adds the 3 months of emergency money for one earner: it keeps ${O.mNow} months.</p>`;
   else if(O.on) oneH=`<p>On: you said the family should plan as if only ${lfWho(O.hi)} earned. Roots now keeps <b>${O.mTo} months</b> of emergency money (${fmt(O.efTo)}, was ${O.mFrom} months) and sizes ${lfPoss(O.hi)} life cover on the whole family's spending: aim <b>${fmt(O.lifeTo)}</b> (was ${fmt(O.lifeFrom)}). The others' pay still counts everywhere else.</p>`;
@@ -19536,7 +19547,7 @@ function lfApplyView(){
   /* 2 a break from work */
   const B=A.brk; out.push(line('brk','A break from work',B.on,sw('brk',B.on,B.on?'On':'Off'),B.who?`<p>${B.on?'On.':'Off.'} A planned break for one of you (a child, study, caring): Roots shows what it costs and what it does to retirement. ${B.cost!=null?`${lfPoss(B.who).replace(/^./,c=>c.toUpperCase())} ${B.months/12===Math.round(B.months/12)?B.months/12+(B.months===12?' year':' years'):B.months+' months'}: <b>${fmt(B.cost)}</b> from savings; retirement likely ${fmt(B.proj0)} → <b>${fmt(B.proj)}</b> (aim ${fmt(B.aim)}).`:''}</p>
     ${B.on?`<div class="lf-pf lf-apf"><label><span>Who</span><select data-lfa="brk.who">${state.members.filter(working).map(m=>`<option value="${m.id}"${B.who.id===m.id?' selected':''}>${esc(m.name)}</option>`).join('')}</select></label><label><span>How many months</span><input data-lfa="brk.months" inputmode="numeric" value="${B.months}"></label></div>`:''}
-    <p class="lf-act"><button class="btn sm" data-act="lfTryBrk">${ic('sparkles')}Try it as a plan</button></p>`:'<p>Off. Roots needs someone with take-home pay to show a break.</p>'));
+    <p class="lf-act"><button class="btn sm" data-act="lfTryBrk">${ic('sparkles')}Try it as a plan</button></p>`:'<p>No one in the family works for pay now, so there is no break from work to show.</p>'));
   /* 3 a child who will need care for life */
   for(const s of A.sn){const nm=lfWho(s.m), f=s.f;
     out.push(line('sn-'+s.m.id,`${esc(s.m.name)} will need care for life`,s.on,sw('sn:'+s.m.id,s.on,s.on?'On':'Off'),s.on?`<p>On. Money for ${nm} must last ${nm}'s whole life, beyond yours, and be held so it is used only for ${nm}.</p>
@@ -20356,9 +20367,10 @@ function hoRows(){
   for(const p of state.policies){const g=[], rider=p.via==='rider', nn=p.type!=='health'&&!rider; if(!hasTxt(p,'inst')&&!rider) gap(g,'who it is with'); if(nn&&!hoNoms(p).list.length&&p.nomStatus!=='optout') gap(g,'nominee'); if(nn&&!hasTxt(p,'docs')) gap(g,'where the paper is');
     R.push({list:'policies',x:p,id:p.id,what:esc(itemLabel('policies',p)),amt:p.cover,amtW:'cover',kept:hasTxt(p,'inst')?esc(p.inst):rider?'with the plan it rides on':'',num:hasTxt(p,'ref')?esc(hoMask(p.ref)):'',whose:p.owner&&member(p.owner)?`on ${hoWho(p.owner)}`:'Whole family',noms:nn?hoNomTxt(p):'—',papers:hasTxt(p,'docs')?esc(p.docs):'',gaps:g,life:p.type!=='health',rank:p.type==='term'||p.type==='endow'?0:p.type==='health'?3:1})}
   for(const h of state.holdings.filter(h=>h.value>0)){const g=[], sp=h.split&&Object.keys(h.split).filter(k=>member(k)), nn=needsNom('holdings',h)&&h.cls!=='realestate';
-    if(!hasTxt(h,'inst')&&h.cls!=='realestate'&&h.cls!=='gold') gap(g,'who it is with'); if(nn&&!hoNoms(h).list.length&&h.nomStatus!=='optout') gap(g,'nominee'); if(HO_ACCT.has(h.cls)&&!h.mode) gap(g,'single or joint');
+    const gp=h.cls==='realestate'||h.cls==='gold', gpMiss=gp&&!hasTxt(h,'inst')&&!hasTxt(h,'docs'); /* p4-e2e-family: as the Family file's NEED */
+    if(!hasTxt(h,'inst')&&!gp) gap(g,'who it is with'); if(gpMiss) gap(g,h.cls==='gold'?'where it is kept':'where the papers are'); if(nn&&!hoNoms(h).list.length&&h.nomStatus!=='optout') gap(g,'nominee'); if(HO_ACCT.has(h.cls)&&!h.mode) gap(g,'single or joint');
     const whose=sp&&sp.length>1?sp.map(k=>`${hoWho(k)} ${h.split[k]}%`).join(', '):h.mode==='joint'?`Joint, either can use${member(h.owner)?` (${hoWho(h.owner)} first)`:''}`:h.mode==='jointall'?'Joint, all must sign':h.mode==='sole'?`${hoWho(h.owner)} alone`:hoWho(h.owner);
-    R.push({list:'holdings',x:h,id:h.id,what:esc(itemLabel('holdings',h)),amt:h.value,kept:hasTxt(h,'inst')?esc(h.inst):['realestate','gold'].includes(h.cls)?'—':'',num:hasTxt(h,'ref')?esc(hoMask(h.ref)):'',whose,noms:nn?hoNomTxt(h):'—',papers:hasTxt(h,'docs')?esc(h.docs):'',gaps:g,rank:h.cls==='realestate'?2.5:2})}
+    R.push({list:'holdings',x:h,id:h.id,what:esc(itemLabel('holdings',h)),amt:h.value,kept:hasTxt(h,'inst')?esc(h.inst):gp&&!gpMiss?esc(h.docs):'',num:hasTxt(h,'ref')?esc(hoMask(h.ref)):'',whose,noms:nn?hoNomTxt(h):'—',papers:hasTxt(h,'docs')?esc(h.docs):'',gaps:g,rank:h.cls==='realestate'?2.5:2})}
   for(const l of state.loans.filter(l=>l.balance>0)){const g=[]; if(!hasTxt(l,'inst')) gap(g,'the lender');
     R.push({list:'loans',x:l,id:l.id,what:esc(itemLabel('loans',l)),amt:-l.balance,kept:hasTxt(l,'inst')?esc(l.inst):'',num:hasTxt(l,'ref')?esc(hoMask(l.ref)):'',whose:l.split&&Object.keys(l.split).filter(k=>member(k)).length>1?'Owed '+Object.entries(l.split).filter(([k])=>member(k)).map(([k,v])=>`${hoWho(k)} ${v}%`).join(', '):hoWho(l.owner),noms:'—',papers:'',gaps:g,rank:4})}
   return R.sort((a,b)=>(a.rank-b.rank)||(Math.abs(b.amt)-Math.abs(a.amt)));
@@ -20394,11 +20406,11 @@ function hoPack(){
     ...state.holdings.filter(h=>h.cls==='epf'&&h.value>0).map(h=>`${esc(itemLabel('holdings',h))}: HR at ${hoPoss(member(h.owner))} office${hasTxt(h,'ref')?', '+esc(hoMask(h.ref)):''}.`)];
   const emi=state.loans.filter(l=>l.balance>0&&l.emi>0), life=state.policies.filter(p=>p.type==='term'||p.type==='endow');
   const steps=['Get 10 to 15 copies of the death certificate from the municipality or panchayat office.','Do not use the other’s ATM card or UPI. Keep their phone and SIM working: bank messages still come to it.',
-    `Call ${life.length?'the insurer of the '+listAnd(life.slice(0,2).map(p=>esc(itemLabel('policies',p)).toLowerCase())):'the insurer of any life cover'} and the office (last salary, PF, group cover).`,
+    `Call ${life.length?p4fLifeWho(life):'the insurer of any life cover'} and the office (last salary, PF, group cover).`,
     `Take the certificate to each bank.${emi.length?` Keep paying the ${listAnd(emi.map(l=>fmt(l.emi)))} EMI${emi.length>1?'s':''}; ask if the loan had its own cover.`:''}`,
     'After 30 days, claim each item, one at a time.'];
   const months=hoAdults().map(m=>hoFirstMonths(m.id)).filter(Boolean);
-  const gaps=rows.reduce((s,r)=>s+r.gaps.length,0)+(cs.length?0:1)+hoAdults().filter(m=>ffWill(m).st!=='yes').length;
+  const gaps=rows.reduce((s,r)=>s+r.gaps.length,0)+(cs.length?0:1)+ffAdults().filter(m=>ffWill(m).st!=='yes').length;
   return {at,next,rows,gaps,cs,calls,steps,months};
 }
 function hoMonthsHTML(F){
@@ -20429,19 +20441,19 @@ function hoPackPages(app){
   const tr=(r,full,two)=>`<tr><td><b>${r.what}</b> <span class="s">${r.amt<0?'owed '+fmt(-r.amt):fmt(r.amt)+(r.amtW?' '+r.amtW:'')}</span></td>${td('Kept with',cell(r.kept))}${td('Number',r.num||'—')}${td(r.list==='policies'?'Cover':'In whose name',r.whose)}${td('Nominees',(r.noms==='—'?'—':cell(r.noms,'not written · up to 4'))+nb(r,two))}${full?td('Papers',r.papers||'—'):''}</tr>`;
   const th=full=>`<thead><tr><th>What</th><th>Kept with</th><th>Number</th><th>In whose name</th><th>Nominees and shares</th>${full?'<th>Papers</th>':''}</tr></thead>`;
   const top=K.rows.slice(0,5), rest=K.rows.slice(5);
-  const p1=`<section class="ho-page">${head(1)}<h2>If one of us is not there</h2><p class="ho-lead">For ${pairs}, from each other.${kept?` Papers: ${kept}.`:''} Never write passwords, PINs or OTPs here.</p>
+  const p1=`<section class="ho-page">${head(1)}<h2>If one of us is not there</h2><p class="ho-lead">${A.length>1?`For ${pairs}, from each other.`:`For ${A.length?(ckYou(A[0].name)?'the people who would look after things for you':'the people who would look after things for '+esc(A[0].name)):'your family'}.`}${kept?` Papers: ${kept}.`:''} Never write passwords, PINs or OTPs here.</p>
     <h3><i>1</i>Where everything is</h3>${K.rows.length?`<table class="ho-t">${th(true)}<tbody>${top.map(r=>tr(r,true)).join('')}</tbody></table>${rest.length?`<p class="s">and ${rest.length} more: ${listAnd(rest.slice(0,6).map(r=>r.what))}${rest.length>6?' and others':''}. The full list is under 5, Every item, with its nominees.</p>`:''}`:'<p class="ho-gap">Nothing added to Roots yet.</p>'}
     <h3><i>2</i>Who to call</h3>${K.cs.length?`<ul>${K.cs.slice(0,6).map(c=>`<li>${esc(c.role||'')}${hasTxt(c,'role')&&hasTxt(c,'name')?': ':''}${esc(c.name||'')}${hasTxt(c,'phone')?' · '+esc(c.phone):''}</li>`).join('')}</ul>`:'<p class="ho-gap">No one written yet. At the next refresh, add your CA and one relative you trust.</p>'}${K.calls.length?`<p>${K.calls.join(' ')}</p>`:''}
     <h3><i>3</i>The first 30 days</h3><ol>${K.steps.map((s,i)=>`<li>${s}${i===K.steps.length-1?' How: see 7, How to claim each kind of money.':''}</li>`).join('')}</ol>
     <h3><i>4</i>Money for the first months</h3>${K.months.length?`<div class="ho-mos">${K.months.map(hoMonthsHTML).join('')}</div>`:'<p class="s">Add your family in People first.</p>'}
     <p class="note">Made with Roots on this Mac, ${made}. Figures as you entered them. Rules differ between banks, offices and states: confirm each step with them. This paper is not locked; keep it with your important papers.</p></section>`;
-  const p2=`<section class="ho-page">${head(2)}<h3><i>5</i>Every item, with its nominees</h3><p class="ho-lead">A nominee collects the money; the Will decides who keeps it. Banks allow up to four nominees for an account or deposit, all at once in shares or one after another (rule as of 1 Nov 2025, to check with the bank).</p>
+  const p2=`<section class="ho-page">${head(2)}<h3><i>5</i>Every item, with its nominees</h3><p class="ho-lead">A nominee collects the money; the will decides who keeps it. Banks allow up to four nominees for an account or deposit, all at once in shares or one after another (rule as of 1 Nov 2025, to check with the bank).</p>
     ${K.rows.length?`<table class="ho-t">${th(true)}<tbody>${K.rows.map(r=>tr(r,true,true)).join('')}</tbody></table>`:'<p class="ho-gap">Nothing added yet.</p>'}
-    <h3><i>6</i>Wills and a guardian</h3><ul>${A.map(m=>{const w=ffWill(m); return `<li>${esc(m.name)}: ${w.st==='yes'?`Will written${w.yr?' in '+esc(String(w.yr)):''}${w.kept?', kept '+esc(w.kept):''}`:'<span class="ho-gap">no Will noted</span>'}</li>`}).join('')}${hoKids().map(k=>{const g=String((state.guide.guard||{})[k.id]||'').trim(); return `<li>Guardian for ${esc(k.name)}: ${g?esc(g):'<span class="ho-gap">not named</span>'}</li>`}).join('')}</ul></section>`;
+    <h3><i>6</i>Wills and a guardian</h3><ul>${ffAdults().map(m=>{const w=ffWill(m); return `<li>${esc(m.name)}: ${w.st==='yes'?`will written${w.yr?' in '+esc(String(w.yr)):''}${w.kept?', kept '+esc(w.kept):''}`:'<span class="ho-gap">no will noted</span>'}</li>`}).join('')}${hoKids().map(k=>{const g=String((state.guide.guard||{})[k.id]||'').trim(); return `<li>Guardian for ${esc(k.name)}: ${g?esc(g):'<span class="ho-gap">not named</span>'}</li>`}).join('')}</ul></section>`;
   const used=Object.keys(CLASSES).filter(k=>state.holdings.some(h=>h.cls===k&&h.value>0)&&CLAIM[k]);
   /* CLAIM is shared text; in the pack it reads after "Go to" (the/each in lower case) and names no company (the registrar's names are left out) */
   const go=t=>String(t).replace(/\s*\((?:CAMS or KFintech|[A-Z][A-Za-z]+ or [A-Z][A-Za-z]+)\)/g,'').replace(/^(The|Each|A|An)\b/,w=>w.toLowerCase());
-  const claim=(t,c)=>`<div class="ho-cl"><b>${t}</b>${c[0]?`<p><span>${/^For /.test(c[0])?'Where':'Go to'}</span> ${/^For /.test(c[0])?c[0]:go(c[0])}</p><p><span>Carry</span> ${c[1]}</p><p><span>Ask for</span> ${c[2]}</p>`:''}${c[3]?`<p class="s">${c[3]}</p>`:''}</div>`;
+  const claim=(t,c0)=>{const c=c0.map(x=>String(x||'').replace(/\b(a|an|the|no|their|your|any|one|own|his|her|my)(\s+)Will(s?)\b/gi,'$1$2will$3')); return `<div class="ho-cl"><b>${t}</b>${c[0]?`<p><span>${/^For /.test(c[0])?'Where':'Go to'}</span> ${/^For /.test(c[0])?c[0]:go(c[0])}</p><p><span>Carry</span> ${c[1]}</p><p><span>${/^For /.test(c[2])?'What to ask':'Ask for'}</span> ${c[2]}</p>`:''}${c[3]?`<p class="s">${c[3]}</p>`:''}</div>`};
   const p3=`<section class="ho-page">${head(3)}<h3><i>7</i>How to claim each kind of money</h3><p class="ho-lead">Only for what your family has. “You” means the nominee or the legal heir who is claiming. Forms and rules change, so confirm with each bank, office or company before you go.</p>
     <div class="ho-cls">${used.map(k=>claim(esc(CLASSES[k].label),CLAIM[k])).join('')}${state.policies.some(p=>p.type!=='health')?claim('Life cover and accident cover',['The insurance company, or its agent. Tell them as early as you can.','The original policy paper, the death certificate, and the nominee’s ID and bank details.','The death claim form.','']):''}${state.loans.some(l=>l.balance>0)?claim('Loans',['Each lender. Tell them early.','The death certificate and the loan account number.','Whether the loan had insurance that repays it, and how much is still to be repaid.','']):''}</div></section>`;
   return {K,when,html:p1+p2+p3};
@@ -20467,7 +20479,7 @@ function hoNomBody(){
     <div class="ho-opt" role="radiogroup"><button type="button" role="radio" aria-checked="${sh}" class="${sh?'on':''}" data-ho="nomhow" data-k="shares">All at once, in shares</button><button type="button" role="radio" aria-checked="${!sh}" class="${sh?'':'on'}" data-ho="nomhow" data-k="order">One after another</button></div>
     <div class="ho-noms">${u.rows.map((r,i)=>`<div class="ho-nr"><span class="ho-nn">${i+1}</span><input data-hon="${i}:n" value="${esc(r.n)}" placeholder="Name and relation, e.g. Spouse (wife)" maxlength="60" aria-label="Nominee ${i+1}">${sh?`<input data-hon="${i}:share" value="${r.share||''}" inputmode="numeric" maxlength="3" aria-label="Share of nominee ${i+1}, in %"><span>%</span>`:''}${kid(r.n)?`<input data-hon="${i}:hold" value="${esc(r.hold)}" placeholder="Who holds it until 18" maxlength="40" aria-label="Who holds it until 18">`:''}<button type="button" class="lnk" data-ho="nomdel" data-k="${i}" aria-label="Remove nominee ${i+1}">${ic('x')}</button></div>`).join('')}</div>
     <p class="row ho-nadd">${u.rows.length<4?`<button type="button" class="btn sm" data-ho="nomadd">${ic('plus')}Add a nominee</button>`:''}${sh?`<span id="hoNomTot"></span>`:''}</p>
-    <p class="hint">A nominee collects the money; the Will decides who keeps it. Rule as of 1 Nov 2025, to check with the bank.</p>
+    <p class="hint">A nominee collects the money; the will decides who keeps it. Rule as of 1 Nov 2025, to check with the bank.</p>
     <div class="row bk-btns"><button class="btn" value="">Cancel</button><button type="button" class="btn primary" data-ho="nomsave">Save nominees</button></div>
     <button class="x ov-x" value="" aria-label="Close" title="Close (Esc)">${ic('x')}</button></form>`;
 }
@@ -20482,11 +20494,11 @@ function hoNomSave(){
 }
 /* Refresh now: the gaps, one by one, then today's date */
 function hoRefreshBody(){
-  const K=hoPack(), G=K.rows.filter(r=>r.gaps.length), cs=K.cs.length, W=hoAdults().filter(m=>ffWill(m).st!=='yes');
+  const K=hoPack(), G=K.rows.filter(r=>r.gaps.length), cs=K.cs.length, W=ffAdults().filter(m=>ffWill(m).st!=='yes');
   return `<form method="dialog" class="ho-f"><h2>${ic('repeat')}Refresh the pack</h2><p class="hint">Fill what you can now. A gap you leave prints in orange, so the paper says what to fill next time.</p>
-    <div class="ho-gl">${G.map(r=>`<div class="ho-gi"><span><b>${r.what}</b><span class="hint">${listAnd(r.gaps)} not written</span></span><button type="button" class="btn sm" data-ho="fill" data-l="${r.list}" data-k="${r.id}">Fill in</button>${r.list!=='loans'&&r.gaps.includes('nominee')?`<button type="button" class="btn sm" data-ho="noms" data-l="${r.list}" data-k="${r.id}">Nominees</button>`:''}</div>`).join('')}
-    ${cs?'':`<div class="ho-gi"><span><b>Who to call</b><span class="hint">no one written yet: your CA and one relative you trust</span></span><button type="button" class="btn sm" data-ho="go" data-k="file">Fill in</button></div>`}
-    ${W.length?`<div class="ho-gi"><span><b>Wills</b><span class="hint">no Will noted for ${listAnd(W.map(m=>esc(m.name)))}</span></span><button type="button" class="btn sm" data-ho="go" data-k="wills">Fill in</button></div>`:''}
+    <div class="ho-gl">${G.map(r=>`<div class="ho-gi"><span><b>${r.what}</b><span class="hint">Not written yet: ${listAnd(r.gaps)}</span></span><button type="button" class="btn sm" data-ho="fill" data-l="${r.list}" data-k="${r.id}">Fill in</button>${r.list!=='loans'&&r.gaps.includes('nominee')?`<button type="button" class="btn sm" data-ho="noms" data-l="${r.list}" data-k="${r.id}">Nominees</button>`:''}</div>`).join('')}
+    ${cs?'':`<div class="ho-gi"><span><b>Who to call</b><span class="hint">No one written yet: your CA and one relative you trust</span></span><button type="button" class="btn sm" data-ho="go" data-k="file">Fill in</button></div>`}
+    ${W.length?`<div class="ho-gi"><span><b>Wills</b><span class="hint">No will noted yet for ${listAnd(W.map(m=>ckYou(m.name)?'you':esc(m.name)))}</span></span><button type="button" class="btn sm" data-ho="go" data-k="wills">Fill in</button></div>`:''}
     ${!G.length&&cs&&!W.length?'<p>No gaps. Mark it refreshed, then print a new copy for the folder.</p>':''}</div>
     <div class="row bk-btns"><button class="btn" value="">Not now</button><button type="button" class="btn primary" data-ho="stamp">Mark refreshed today</button></div>
     <button class="x ov-x" value="" aria-label="Close" title="Close (Esc)">${ic('x')}</button></form>`;
@@ -20546,17 +20558,19 @@ function hoFull(o){
   const num=x=>on('nums')&&hasTxt(x,'ref')?`<span class="s">${esc(hoMask(x.ref))}</span>`:'', sec=(h,body)=>{parts.push(h); return `<section><h2>${h}</h2>${body}</section>`};
   const RW=hoRows(), whose=id=>(RW.find(r=>r.id===id)||{}).whose||'';
   let out=`<div class="kpis"><div><span>Net worth</span><b>${fmt(t.net)}</b></div><div><span>What you own</span><b>${fmt(t.assets)}</b></div><div><span>What you owe</span><b>${fmt(t.debt)}</b></div><div><span>Invested each month</span><b>${fmt(t.monthly)}</b></div></div>`;
-  if(on('about')) out+=sec('About us',tbl(['Person','Relation','#Age','Work','#Take-home a year'],state.members.map(m=>[esc(m.name),esc(RELS[m.rel]||''),age(m),m.job&&JOB_SHORT[m.job]?JOB_SHORT[m.job]:'—',m.income>0?fmt(m.income):'—'])));
-  if(on('flow')){const b=budget(); out+=sec('Income and spending',tbl(['Each month','#Amount'],[['Take-home pay and other income',fmt(b.income)],['Must-pay spending',fmt(b.ess)],['Spending we choose',fmt(b.life)],['Loan EMIs',fmt(b.pay)],['Insurance premiums',fmt(b.prem)],['Invested from take-home pay',fmt(b.invTake)],['<b>Free after all of these</b>',`<b>${fmt(Math.max(0,b.left))}</b>`]]))}
+  const pay=state.members.some(m=>m.income>0); /* p4-e2e-family: no take-home pay words for a family where no one earns */
+  if(on('about')) out+=sec('About us',tbl(['Person','Relation','#Age','Work'].concat(pay?['#Take-home a year']:[]),state.members.map(m=>[esc(m.name),esc(RELS[m.rel]||''),age(m),m.job&&JOB_SHORT[m.job]?JOB_SHORT[m.job]:m.job==='retired'||(!isDep(m)&&m.birth&&age(m)>=(m.retire||60))?'Retired':'—'].concat(pay?[m.income>0?fmt(m.income):'—']:[]))));
+  if(on('flow')){const b=budget(), ret=!pay&&b.income>0, lf=Math.round(b.left); out+=sec('Income and spending',tbl(['Each month','#Amount'],[[pay?'Take-home pay and other income':'Pension and other income',fmt(b.income)],['Must-pay spending',fmt(b.ess)],['Spending we choose',fmt(b.life)],['Loan EMIs',fmt(b.pay)],['Insurance premiums',fmt(b.prem)],[pay?'Invested from take-home pay':'Invested each month',fmt(b.invTake)],lf<0?[`<b>${ret?'Comes from savings':'Short'} each month</b>`,`<b>${fmt(-lf)}</b>`]:['<b>Free after all of these</b>',`<b>${fmt(lf)}</b>`]]))}
   if(on('inv')) out+=sec('Investments',tbl(['Holding','Whose','#Put in','#Value','#Each month'].concat(on('file')?['Nominees']:[]),H.map(h=>[`${esc(itemLabel('holdings',h))}<span class="s">${esc(CLASSES[h.cls]?CLASSES[h.cls].label:'')}${on('nums')&&hasTxt(h,'inst')?' · '+esc(h.inst):''}</span>${num(h)}`,whose(h.id),h.invested>0?fmt(h.invested):'—',fmt(h.value),h.monthly?fmt(h.monthly):'—'].concat(on('file')?[hoNomTxt(h)||'<span class="muted">not written</span>']:[])),`<tr class="tot"><td colspan="3">${fmCnt(H.length,'holding','holdings')}</td><td class="n">${fmt(H.reduce((s,h)=>s+h.value,0))}</td><td class="n">${fmt(t.monthly)}</td>${on('file')?'<td></td>':''}</tr>`));
   if(on('loans')) out+=sec('Loans',L.length?tbl(['Loan','Whose','#Interest','#EMI','#Still to repay'],L.map(l=>[`${esc(itemLabel('loans',l))}${on('nums')&&hasTxt(l,'inst')?`<span class="s">${esc(l.inst)}</span>`:''}${num(l)}`,whose(l.id),l.rate?l.rate+'%':'—',l.emi?fmt(l.emi):'—',fmt(l.balance)])):'<p>No loans.</p>');
   if(on('ins')) out+=sec('Insurance',state.policies.length?tbl(['Policy','For','#Cover','#Premium a year'],state.policies.map(p=>[`${esc(itemLabel('policies',p))}<span class="s">${esc(POLICY_TYPES[p.type]||'')}${on('nums')&&hasTxt(p,'inst')?' · '+esc(p.inst):''}</span>${num(p)}`,p.owner&&member(p.owner)?hoWho(p.owner):'Whole family',fmt(p.cover),p.premium?fmt(p.premium):'—']),`<tr class="tot"><td colspan="3">Premiums each year</td><td class="n">${fmt(state.policies.reduce((s,p)=>s+(+p.premium||0),0))}</td></tr>`):'<p>No insurance written.</p>');
   if(on('plan')){let P=null,n=null,PP=[]; try{P=ypLines()}catch(e){} try{n=needs()}catch(e){} try{PP=potPlan()}catch(e){}
     out+=sec('Goals, retirement and Your plan',(P&&P.L.length?`<h3>Where the free money goes each month</h3>`+tbl(['For','#Needs','#From free money'],P.L.map(x=>[`${x.t}<span class="s">${hoTxt(x.d)}</span>`,fmt(x.need),fmt(x.give)]),`<tr class="tot"><td>Free each month ${fmt(P.free)}</td><td class="n">${fmt(P.need)}</td><td class="n">${fmt(P.given)}</td></tr>`):'')
       +(PP.length?`<h3>Goals</h3>`+tbl(['Goal','#Year','#Set aside','#Still needed a month'],PP.map(p=>[esc(p.g.name||'Goal'),p.g.year,fmt(p.set||0),p.mo>0?fmt(p.mo):'covered'])):'')
-      +(n&&n.corpus?`<h3>Retirement</h3><p>Likely ${fmt(n.proj)} against an aim of ${fmt(n.corpus)}: ${n.gap<=0?'on track':'short by '+fmt(n.gap)}.</p>`:''))}
-  if(on('file')){const g=state.guide||{}, A=hoAdults(), cs=(state.contacts||[]).filter(c=>hasTxt(c,'name')||hasTxt(c,'phone'));
-    out+=sec('Family file',`<h3>Wills and a guardian</h3><ul>${A.map(m=>{const w=ffWill(m); return `<li>${esc(m.name)}: ${w.st==='yes'?`Will written${w.yr?' in '+esc(String(w.yr)):''}${w.kept?', kept '+esc(w.kept):''}${w.exec?', carried out by '+esc(w.exec):''}`:'no Will noted'}</li>`}).join('')}${hoKids().map(k=>`<li>Guardian for ${esc(k.name)}: ${esc(String((g.guard||{})[k.id]||'')||'not named')}</li>`).join('')}</ul>
+      +(n&&n.corpus?`<h3>Retirement</h3><p>Likely ${fmt(n.proj)} against an aim of ${fmt(n.corpus)}: ${n.gap<=0?'on track':'short by '+fmt(n.gap)}.</p>`:'')
+      +(!(P&&P.L.length)&&!PP.length&&!(n&&n.corpus)?'<p class="muted">No goals or retirement figures added yet.</p>':''))}
+  if(on('file')){const g=state.guide||{}, A=ffAdults(), cs=(state.contacts||[]).filter(c=>hasTxt(c,'name')||hasTxt(c,'phone'));
+    out+=sec('Family file',`<h3>Wills and a guardian</h3><ul>${A.map(m=>{const w=ffWill(m); return `<li>${esc(m.name)}: ${w.st==='yes'?`will written${w.yr?' in '+esc(String(w.yr)):''}${w.kept?', kept '+esc(w.kept):''}${w.exec?', carried out by '+esc(w.exec):''}`:'no will noted'}</li>`}).join('')}${hoKids().map(k=>`<li>Guardian for ${esc(k.name)}: ${esc(String((g.guard||{})[k.id]||'')||'not named')}</li>`).join('')}</ul>
       <h3>Where the important papers are</h3>${[['PAN, Aadhaar, property papers',g.docs],['Income tax',g.tax]].filter(x=>String(x[1]||'').trim()).map(x=>`<p><b>${x[0]}:</b> ${esc(x[1])}</p>`).join('')||'<p class="muted">Not written.</p>'}
       <h3>People to call</h3>${cs.length?tbl(['Who','Name','Phone or email'],cs.map(c=>[esc(c.role||''),esc(c.name||''),esc(c.phone||'')])):'<p class="muted">No one written.</p>'}
       <h3>If one of us passes away: first steps</h3><ol>${hoPack().steps.map(s=>`<li>${s}</li>`).join('')}</ol>`)}
@@ -20576,16 +20590,16 @@ function hoPhone(o){
   if(on('next')){const nx=S.next; out+=card('Next step',nx?`<p><b>${esc(nx.t)}${nx.gap?': '+our(hoTxt(nx.gap)).replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()):''}.</b> ${our(hoTxt(nx.act||nx.line))}</p>`:'<p>Every essential is in place.</p>','nx');
     if(P&&P.S.inc){const b=budget(), r=(l,v,c)=>`<tr${c?` class="${c}"`:''}><td>${l}</td><td class="n">${v}</td></tr>`, med=S.C.find(c=>c.k==='med');
       out+=card('This month’s money',`<table>${r('Free after spending, EMIs, premiums and SIPs',`<b>${fmt(P.free)}</b>`)}${P.L.map(x=>r(`${x.t}${x.k==='goal'?', '+esc(String(hoPlain(x.d)).split(' · ')[0]):''}${x.rough?' (about)':''}`,fmt(x.give))).join('')}${r('Still free',`<b>${fmt(Math.max(0,P.rem))}</b>`,'tot')}</table>
-        ${med&&med.st!=='ok'&&med.st!=='na'&&P.rem>0?`<p class="m">Keep some for the health cover you still need${med.gap?` (${our(hoTxt(med.gap)).replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase())})`:''}.</p>`:''}<p class="m">Already going out: ${[b.pay?`loan EMIs ${fmt(b.pay)}`:'',b.prem?`insurance premiums ${fmt(b.prem)}`:'',b.invTake?`SIPs ${fmt(b.invTake)}`:''].filter(Boolean).join(', ')||'nothing'}.</p>`)}}
+        ${med&&med.st!=='ok'&&med.st!=='na'&&P.rem>0?`<p class="m">Keep some for the health cover we still need${med.gap?` (${our(hoTxt(med.gap)).replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase())})`:''}.</p>`:''}<p class="m">Already going out: ${[b.pay?`loan EMIs ${fmt(b.pay)}`:'',b.prem?`insurance premiums ${fmt(b.prem)}`:'',b.invTake?`SIPs ${fmt(b.invTake)}`:''].filter(Boolean).join(', ')||'nothing'}.</p>`)}}
   if(on('missing')){const M=S.C.filter(c=>c.st==='none'||c.st==='low'), ok=S.C.filter(c=>c.st==='ok').length;
     out+=card('Still missing · in order',M.length?`<ol class="miss">${M.map(c=>`<li><span><b>${esc(c.t)}</b><span class="m">${hoTxt(c.gap||c.line).replace(/\byour\b/g,'our').replace(/\bYour\b/g,'Our')}</span></span><em class="w ${c.st}">${esc(c.word||'')}</em></li>`).join('')}</ol><p class="m">${ok} of ${S.C.length} checks in place. The rest are on the Mac, in Check-up.</p>`:`<p>Nothing missing: ${ok} of ${S.C.length} checks in place.</p>`)}
   if(on('goals')){const R=[]; if(n&&n.corpus){const okR=n.proj>=n.corpus; R.push(`<li><span><b>Retirement</b><span class="m">likely about ${fmt(n.proj)}, aim ${fmt(n.corpus)}</span></span><em class="w ${okR?'ok':'low'}">${okR?'✓ On track':'! Short'}</em></li>`)}
-    for(const p of PP.filter(p=>p.g.today>0)) R.push(`<li><span><b>${esc(p.g.name||'Goal')}, ${p.g.year}</b><span class="m">${p.set>0?fmt(p.set)+' set aside':'nothing set aside'}${p.mo>0?`; ${fmt(p.mo)} a month`:''}</span></span><em class="w ${p.covered?'ok':p.set>0?'mid':'low'}">${p.covered?'✓ Covered':p.set>0?'Started':'! Not started'}</em></li>`);
+    for(const p of PP.filter(p=>p.g.today>0).sort((a,b)=>(gPri(a.g)==='must'?0:1)-(gPri(b.g)==='must'?0:1)||a.g.year-b.g.year)) R.push(`<li><span><b>${esc(p.g.name||'Goal')}, ${p.g.year}</b><span class="m">${p.set>0?fmt(p.set)+' set aside':'nothing set aside'}${p.mo>0?`; ${fmt(p.mo)} a month`:''}</span></span><em class="w ${p.covered?'ok':p.set>0?'mid':'low'}">${p.covered?'✓ Covered':p.set>0?'Started':'! Not started'}</em></li>`);
     const mo=PP.reduce((s,p)=>s+(p.mo||0),0); out+=card('Goals and retirement',R.length?`<ol class="miss g">${R.join('')}</ol>${mo>0?`<p class="m">The goals need ${fmt(mo)} a month.</p>`:''}`:'<p>No goals yet.</p>')}
   if(on('fall')){let X=null; try{X=b3Figs()}catch(e){} const pol=b3Policy(), signed=pol.rules.length&&pol.signed.length, pc=Math.round(assume('fall')); let mx=null; try{mx=mixNow()}catch(e){}
-    out+=card(`If shares fall ${pc}%`,`${X?`<p>Our long-term money would show about <b>${fmt(X.loss)} less</b> for a while.${mx&&mx.base>0?` It is ${fmt(mx.base)}, ${pct(mx.now)} in shares.`:''} Nothing is lost unless it is taken out.</p>`:''}
+    out+=card(`If shares fall ${pc}%`,`${X&&X.loss>0?`<p>Our long-term money would show about <b>${fmt(X.loss)} less</b> for a while.${mx&&mx.base>0?` It is ${fmt(mx.base)}, ${pct(mx.now)} in shares.`:''} Nothing is lost unless it is taken out.</p>`:X?'<p>We have nothing in shares yet, so a fall changes nothing for now.</p>':''}
       ${signed?`<p class="m">Our rule, signed ${esc(hoDay(dayMs(pol.signed.at(-1).at)))}:</p><ul>${pol.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:`<p class="m">The books’ steps (we have not signed our own rules yet):</p><ul><li>Keep every SIP going.</li><li>Look at our goals first, not the news.</li><li>Do not take money out to “wait it out”.</li></ul>`}
-      <p class="m">${signed?'Part 4: ':''}before we take money out, we wait ${pol.wait} days and both agree.</p>`)}
+      <p class="m">${signed?'Part 4 of our rules: before':'Before'} we take money out, we wait ${pol.wait} days${hoAdults().length>1?' and both agree':' and think it over'}.</p>`)}
   if(on('first')) out+=card('If one of us passes away: first steps',`<ol>${hoPack().steps.map(s=>`<li>${s}</li>`).join('')}</ol>`);
   if(on('items')) out+=card('Each holding, with its nominee',`<ul class="it">${hoRows().filter(r=>r.list==='holdings').map(r=>`<li><span><b>${r.what}</b><span class="m">${r.whose}${r.noms&&r.noms!=='—'?' · nominee '+r.noms:''}</span></span><span class="n">${fmt(r.amt)}</span></li>`).join('')}</ul>`);
   if(on('lines')) out+=card('Loans and insurance',`<ul class="it">${state.loans.filter(l=>l.balance>0).map(l=>`<li><span><b>${esc(itemLabel('loans',l))}</b><span class="m">${l.emi?fmt(l.emi)+' a month':''}</span></span><span class="n">${fmt(l.balance)} owed</span></li>`).join('')}${state.policies.map(p=>`<li><span><b>${esc(itemLabel('policies',p))}</b><span class="m">${p.owner&&member(p.owner)?'on '+hoWho(p.owner):'whole family'}${p.premium?' · '+fmt(p.premium)+' a year':''}</span></span><span class="n">${fmt(p.cover)} cover</span></li>`).join('')}</ul>`);
@@ -25341,9 +25355,58 @@ function p3nvFix(){
   p3nvArrows();
 }
 {const o=p3sNavEdge; p3sNavEdge=function(){const r=o.apply(this,arguments); try{p3nvFix()}catch(e){console.error(e)} return r}}
-{let ro=null; const hook=()=>{const n=document.getElementById('nav'); if(n&&!ro&&typeof ResizeObserver!=='undefined'){ro=new ResizeObserver(()=>{try{p3nvFix()}catch(e){}}); ro.observe(n)}}; try{hook()}catch(e){}
+{let ro=null; const hook=()=>{const n=document.getElementById('nav'); if(n&&!ro&&typeof ResizeObserver!=='undefined'){ro=new ResizeObserver(()=>requestAnimationFrame(()=>{try{p3nvFix()}catch(e){}})); ro.observe(n)}}; try{hook()}catch(e){} /* p4-e2e-family: after the frame, so the layout it changes does not loop the observer */
   const r0=render; render=function(){const v=r0.apply(this,arguments); try{hook()}catch(e){} return v}}
 /* p3-ui-fix-flowfamily js end */
+/* p4-e2e-family js start */
+/* End-to-end fixes for Family, the pack, the read-only copies and Learn (Dec 2026 tester's report). Function declarations and wrappers
+   only: nothing here reads a later const at load.
+   Owner functions: p4fShort(m) (a long name's first name, honorifics skipped, full name if two would clash), p4fLifeWho(policies)
+   ("the insurer of each term plan"), mbLearnTopic(q) (the Learn note a "Why this matters" link opens), p4fSearch(q) (Learn search,
+   whole words, closest first), p4fCellSt(n) (a money-box cell's status in Learn: the same word and colour as Check-up's mbCells).
+   Wrapped, not edited: lnList, lnStatus, lnCellsHTML, vLearn. Edited outside (one line each, marked p4-e2e-family): the ownNote click
+   (opens the note itself), the data-mb="learn" click, hoRows / hoPack / hoPackPages / hoRefreshBody / hoFull / hoPhone (the
+   wills list is every grown-up, as the Wills tab; gold and property "where it is kept"; retired wording; the shortfall shown),
+   fuWills (short names, "to check"), p3fWillWords (the Wills tab's count), fmField (a child's year), the nav ResizeObserver. */
+const P4F_HON=/^(sri|shri|shree|smt|srimathi|dr|mr|mrs|ms|late|prof)\.?$/i;
+function p4fFirst(nm){const w=String(nm||'').trim().split(/\s+/).filter(x=>x&&!P4F_HON.test(x)); return w[0]||String(nm||'').trim()}
+function p4fShort(m){const nm=String(m&&m.name||'').trim(); if(nm.length<=14) return nm; const f=p4fFirst(nm);
+  try{if(state.members.some(o=>o!==m&&String(o.name||'').trim()!==nm&&p4fFirst(o.name)===f)) return nm}catch(e){} return f}
+function p4fLifeWho(life){const u=[...new Set(life.map(p=>esc(itemLabel('policies',p)).toLowerCase()))];
+  return life.length>1&&u.length===1?`the insurer of each ${u[0]}`:`the insurer of the ${listAnd(u.slice(0,3))}`}
+/* "Why this matters" and "How to choose …" (data-mb="learn" data-q): the note itself, not a search */
+const P4F_MBQ={'three accounts':'cash-flow-accounts','emergency fund':'emergency-fund','health insurance':'health-insurance','term insurance':'life-insurance-term','goal':'goal-buckets','retirement':'retirement-how-much','gold':'gold','home loan':'real-estate','will':'will-and-nomination','money box':'money-box','direct plan':'direct-vs-regular'};
+function mbLearnTopic(q){q=String(q||'').trim().toLowerCase(); if(!q) return ''; let T=[]; try{T=kbTopics()}catch(e){return ''}
+  const id=P4F_MBQ[q]; if(id&&T.some(t=>t.id===id)) return id;
+  const h=p4fSearch(q); return h.length&&h[0].sc>=30?h[0].t.id:''}
+/* Learn search: a word matches whole (plurals too; words of 5+ letters also as the start of a word), so "will" no longer finds
+   "willing". Title matches first, then tags, then the text; a note with every word in its title, or the words as typed, comes top. */
+function p4fRe(w){const e=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); return new RegExp('(^|[^a-z0-9])'+e+(w.length>=5?'':'(s|es)?(?![a-z0-9])'),'i')}
+function p4fSearch(q){
+  const ws=String(q||'').toLowerCase().split(/\s+/).filter(Boolean); if(!ws.length) return []; const R=ws.map(p4fRe), ph=ws.length>1?ws.join(' '):'';
+  const out=[]; for(const t of kbTopics()){const T=String(t.title||''), tg=(t.tags||[]).join(' '), B=[t.summary,...(t.rules||[]),...(t.ok||[]),...(t.india||[])].join(' ');
+    let sc=0, ok=true; R.forEach(r=>{if(r.test(T)) sc+=10; else if(r.test(tg)) sc+=5; else if(r.test(B)) sc+=1; else ok=false}); if(!ok) continue;
+    if(R.every(r=>r.test(T))) sc+=20; if(ph&&T.toLowerCase().includes(ph)) sc+=15; else if(ph&&(tg+' '+B).toLowerCase().includes(ph)) sc+=8; if(!t.book.url) sc+=2; out.push({t,sc})}
+  return out.sort((a,b)=>b.sc-a.sc||String(a.t.title).localeCompare(String(b.t.title)))}
+{const f0=lnList; lnList=function(){
+  if(!lnQ.q) return f0.apply(this,arguments);
+  try{const H=p4fSearch(lnQ.q); if(!H.length) return `<div class="ln-none">Nothing matches “${esc(lnQ.q)}”. Try another word, such as insurance, SIP or retire.</div>`;
+    const top=H.slice(0,30), more=H.length-top.length;
+    return `<div class="ln-ch">${H.length} note${H.length===1?'':'s'} for “${esc(lnQ.q)}”, closest first</div>`+top.map(x=>lnTopic(x.t).replace('<span class="ln-s">',`<span class="ln-bk">${esc(x.t.book.title)}</span><span class="ln-s">`)).join('')
+      +(more>0?`<p class="hint" style="margin:10px 0 0">And ${more} more that mention it. Add a word to narrow the search.</p>`:'')}catch(e){console.error(e); return f0.apply(this,arguments)}}}
+/* Learn's money-box cells show the same status word and colour as Check-up (mbCells), worked out once per drawing */
+let p4fMbC=null, p4fMbOn=false;
+const P4F_CELL={1:['cf'],2:['ef'],3:['med'],4:['life'],5:['near','mid','far'],6:['ret'],8:['gold','home'],9:['will']};
+function p4fCellSt(n){
+  const ks=P4F_CELL[n]; if(!ks) return null; let C=p4fMbOn?p4fMbC:null; if(!C){try{C=mbCells()}catch(e){C=[]} if(p4fMbOn) p4fMbC=C}
+  const cs=C.filter(c=>ks.includes(c.k)); if(!cs.length) return null;
+  const w=cs.slice().sort((a,b)=>mbRank(a.st)-mbRank(b.st))[0];
+  return {st:({ok:'ok',low:'low',none:'none',na:'na',later:'na'})[w.st]||'na',w:hoPlain(w.word||MB_WORD[w.st]||''),line:n===8?cs.map(c=>c.line).filter(Boolean).join(' · '):w.line||''}}
+{const s0=lnStatus; lnStatus=function(n){const r=s0.apply(this,arguments); try{const x=p4fCellSt(n); if(x) return {st:x.st,w:x.w,line:n===5&&r.line?r.line:x.line||r.line}}catch(e){} return r}}
+{const c0=lnCellsHTML; lnCellsHTML=function(){p4fMbC=null; p4fMbOn=true; try{return c0.apply(this,arguments).replace('The status is the same one Check-up shows.','Each status is the one Check-up shows for that step; Investing &amp; funds comes from the saving check.')}finally{p4fMbC=null; p4fMbOn=false}}}
+/* the search box: a placeholder that fits the box at every width */
+{const v0=vLearn; vLearn=function(){return v0.apply(this,arguments).replace(/(<input class="ln-q" type="search" placeholder=")[^"]*"/,'$1Search the notes, e.g. term plan or SIP"')}}
+/* p4-e2e-family js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
@@ -25644,11 +25707,11 @@ const KIND_HINT={realestate:'Type only your family’s share. If you own half a 
 function fmField(list,x,f){
   const k=f[0], g=f.slice();
   if(list==='members'){
-    const minor=x.rel==='child'&&x.birth!=null&&age(x)<18, earns=x.income>0;
+    const minor=x.rel==='child'&&(x.birth==null||age(x)<18), earns=x.income>0; /* p4-e2e-family: a new child (no year yet) is taken as under 18 */
     if(minor&&(k==='risk'||(k==='income'&&!earns))) return [];
     if(!earns&&(k==='retire'||k==='hike'||k==='job')) return [];
     if(k==='risk'&&!earns&&!state.holdings.some(h=>portion(h,x.id)>0)) return [];
-    if(k==='birth') g[3]='e.g. 1988';
+    if(k==='birth') g[3]='e.g. '+(x.rel==='child'?YEAR-8:x.rel==='parent'?YEAR-65:1988);
     if(k==='retire'&&x.birth!=null&&age(x)>=x.retire) g[5]=`${esc((x.name||'').trim()||'This person')} is ${age(x)} now, so the plan takes it that work has already stopped.`;
   }
   if(list==='holdings'){
@@ -25750,6 +25813,7 @@ function sheetHTML(){
     :list==='holdings'&&x.invested>0?`<p class="hint" style="margin:10px 0 0">${x.qty?trim(x.qty)+' units · ':''}You put in ${fmt(x.invested)}. It is worth ${fmt(Math.abs(x.value-x.invested))} ${x.value>=x.invested?'more':'less'} today, a ${x.value>=x.invested?'gain':'loss'} of ${(Math.abs(x.value-x.invested)/x.invested*100).toFixed(1)}%.</p>`
     :list==='goals'&&!(x.today>0)?`<p class="hint" style="margin:10px 0 0">Type what it costs today. Roots then works out what it will cost in the year you need it.</p>`
     :list==='goals'?`<p class="hint" style="margin:10px 0 0">Prices rise every year, so in ${x.year} this will cost about <b>${fmt(goalCost(x))}</b>.${goalSip(x)?` Investing about <b>${fmt(goalSip(x))} a month</b> from now ${sipHow((x.year-YEAR)*12)}, would pay for it if you saved for it on its own.`:''}</p>`
+    :list==='members'&&x.rel==='child'&&(x.birth==null||age(x)<18)?''
     :'<p class="hint" style="margin:10px 0 0">Tip: for a big amount, type the number and click lakh or crore. 25 lakh, 1.5cr and 40k also work.</p>';
   const ad=adults(), tot=x.split?Object.values(x.split).reduce((a,v)=>a+(v||0),0):0;
   const split=(list==='holdings'||list==='loans')&&!member(x.owner)&&ad.length>1?`<h3 class="sh">${list==='loans'?'Who owes how much?':'Who owns how much?'}</h3><div class="fgrid">${ad.map(m=>`<label>${esc(m.name)}: share (%)<input type="number" inputmode="decimal" min="0" max="100" data-opt data-bind="${list}:${x.id}:split.${m.id}" value="${x.split&&x.split[m.id]!=null?x.split[m.id]:''}" placeholder="e.g. 50"></label>`).join('')}</div><p class="hint" style="margin:8px 0 0">${tot>100?'<span style="color:var(--crit)">⚠ These shares add up to more than 100%. Lower one of them.</span>':'Leave these blank if you do not want to split it. Any part not given to a person stays under Shared.'}</p>`:'';
@@ -26559,7 +26623,7 @@ function guideExtras(){
   const g=state.guide, liquid=state.holdings.filter(h=>['cash','fd','post'].includes(h.cls)), sum=a=>a.reduce((t,h)=>t+h.value,0), checks=g.checks||{};
   const oid=h=>member(h.owner)?h.owner:'', nm=a=>a.length?a.map(h=>esc(itemLabel('holdings',h))).join(', ')+'. ':'';
   const fw=id=>{const m=member(id), mine=liquid.filter(h=>oid(h)===id), works=mine.filter(h=>h.mode==='joint'), frozen=mine.filter(h=>h.mode==='sole'||h.mode==='jointall'), unk=mine.filter(h=>!h.mode), rest=liquid.filter(h=>oid(h)&&oid(h)!==id);
-    return `<div class="ffx-fw"><h3 class="ff-h3">${m?`In the name of ${esc(m.name)}`:'Marked as Shared'}</h3><table class="data"><tr><th>${m?'If this person passes away':'Savings accounts and deposits (FDs)'}</th><th class="num">Amount</th></tr>
+    return `<div class="ffx-fw"><h3 class="ff-h3">${m?(ckYou(m.name)?'In your name':`In ${esc(m.name)}’s name`):'Marked as Shared'}</h3><table class="data"><tr><th>${m?'If this person passes away':'Savings accounts and deposits (FDs)'}</th><th class="num">Amount</th></tr>
       <tr><td><span style="color:var(--good)">✓</span> Keeps working<br><span class="hint">${nm(works)}Joint account that either person can use</span></td><td class="num"><b>${fmt(sum(works))}</b></td></tr>
       <tr><td>Stopped until you claim it<br><span class="hint">${nm(frozen)}In one name alone, or joint where all must sign</span></td><td class="num"><b>${fmt(sum(frozen))}</b></td></tr>
       ${unk.length?`<tr><td><span style="color:var(--crit)">⚠</span> Not filled in yet: single or joint<br><span class="hint">${nm(unk)}Open ${unk.length===1?'it':'each one'} under Investments and say if it is single or joint</span></td><td class="num">${fmt(sum(unk))}</td></tr>`:''}

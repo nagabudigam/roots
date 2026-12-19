@@ -136,7 +136,7 @@ window.ROOTS_KB.books.push({
   ],
   ok: [] },
 
-{ id: 'life-insurance-term', ch: 5, title: 'Life insurance: buy only a term plan', go: 'insurance',
+{ id: 'life-insurance-term', ch: 5, title: 'Life insurance: a term plan, and nothing else', go: 'insurance',
   tags: ['life insurance','term insurance','term plan','term cover','life cover','how much life cover','sum assured','if i die','die','death','dependants','dependents','protect family','insurance cover amount','online term','claim settlement ratio','do i need life insurance'],
   summary: 'The only reason to buy life insurance is to protect people who depend on your income if you die early. A pure term plan does exactly that, cheaply: if you die during the term your family gets the cover; if you live, nothing comes back, and that is fine. It is the price of protection, not a waste.',
   rules: [
@@ -349,7 +349,7 @@ window.ROOTS_KB.books.push({
     'You continue your SIPs even when markets tank.'
   ] },
 
-{ id: 'judge-a-product', ch: 10, title: 'Six questions before buying any investment', go: '',
+{ id: 'judge-a-product', ch: 10, title: 'Six questions before you put money in anything', go: '',
   tags: ['should i buy','should i invest','is this good','is it a good investment','new scheme','scheme','offer','product','compare','evaluate','pitch','sales pitch','agent says','bank says','recommended to me','guaranteed','lock-in','lock in'],
   summary: 'Financial products are invisible and described by the seller, so judge every investment on six things before buying. Each product has to earn its place in the money box.',
   rules: [
