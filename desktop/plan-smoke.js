@@ -1851,6 +1851,27 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:a>.9&&a<1.1&&b>.9&&b<1.1,why:a.toFixed(3)+' · '+b.toFixed(3)})`);
     { const src = fs.readFileSync(path.join(__dirname, '..', 'www/index.html'), 'utf8'), hit = ['ollama.com', 'Google Sheets', 'Excel, Numbers'].filter(w => src.includes(w));
       n++; const ok = !hit.length; if (!ok) fails++; console.log(`${ok ? 'PASS' : 'FAIL'} p4-e2e2-home: no web address or list of spreadsheet brands in the copy${hit.length ? ' · ' + hit.join(', ') : ''}`); }
+    /* second fixes */
+    await check('p4-e2e2-home: a change card waiting for "Yes, it is right" shows no green ticks and says why Approve is off; the kind is named as a label (retired)', `${L}
+      L('retired'); const q='My PF passbook shows 12 lakh 84 thousand', A=chPropose('Ok.\\nDO: change value | Index fund SIPs | 1284000',q), m={chg:A};
+      const c1=chCard(m,0); A.items[0].sure=true; const c2=chCard(m,0);
+      const ok=!/class="ch-ok"/.test(c1)&&/e2h-wait/.test(c1)&&/listed under Equity funds/.test(c1)&&!/SIPs is /.test(c1)&&/class="ch-ok"/.test(c2)&&!/e2h-wait/.test(c2)&&!/data-chact="ok"[^>]*disabled/.test(c2);
+      return JSON.stringify({ok,why:(A.items[0].odd||'')})`);
+    await check('p4-e2e2-home: "Left each month" on a change card starts from the month as it is: a retired family that spends more than comes in is short before the goal', `${L}
+      L('retired'); const F=agFree(), A=chFig(), C=chPropose('Ok.\\nDO: change goal | New bike | 200000 | 2028','add a goal for a new bike 2 lakh in 2028'), E=chEffect(C.items);
+      const card=chCard({chg:C},0), row=(card.match(/Left each month[\\s\\S]*?<\\/div>/)||[''])[0].replace(/<[^>]+>/g,' ');
+      const ok=F.idle<0&&A.free<=F.idle&&E&&E.B.free<A.free&&!/₹0 spare/.test(row)&&/short[\\s\\S]*short/.test(row);
+      return JSON.stringify({ok,why:'idle '+F.idle+' · before '+A.free+' · after '+(E&&E.B.free)+' · '+row.replace(/\\s+/g,' ').trim()})`);
+    await check('p4-e2e2-home: Home: the net worth card and the side column end together (the chart takes the extra height), the side never stretched by the chart (big, sample)', `${L}
+      const H=e=>e.getBoundingClientRect().height, run=f=>{L(f); scope=''; tab='dash'; render(); try{p3sBalance()}catch(e){} const t=document.querySelector('#main>.hm-top-h'), hero=t&&t.querySelector(':scope>.hm-hero'), side=t&&t.querySelector(':scope>.hm-side');
+        const two=!!t&&getComputedStyle(t).gridTemplateColumns.trim().split(/\\s+/).length>1; return {two,d:hero&&side?Math.round(H(side)-H(hero)):0,x:e2hChX}};
+      const B=run('big'), S0=run('sample');
+      const ok=(B.two?B.d<=8&&(B.x>0||B.d>=-8):B.x===0)&&(S0.two?S0.d<=8:S0.x===0)&&B.x<=280;
+      return JSON.stringify({ok,why:'big '+JSON.stringify(B)+' · sample '+JSON.stringify(S0)})`);
+    await check('p4-e2e2-home: "Why the line dips" chips are one run of text (no gap before the comma after a shortened goal name)', `${L}
+      L('big'); tab='dash'; scope=shellScopes()[0][0]; render(); nwDraw(); const ch=[...document.querySelectorAll('#main .nw-dips .nw-dp')];
+      const ok=ch.length>0&&ch.every(c=>c.children.length===2&&c.children[1].tagName==='SPAN'&&[...c.childNodes].every(n=>n.nodeType!==3||!n.textContent.trim())); scope='';
+      return JSON.stringify({ok,why:ch.map(c=>c.textContent).join(' | ')})`);
   }
   /* ---- p4-e2e2-home end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
