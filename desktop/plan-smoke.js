@@ -2285,28 +2285,39 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
         if(f!=='single'&&!t.includes('the youngest earner, ')) bad.push(f+' youngest'); if(/about 70/.test(short())) bad.push(f+' short')}
       L('sample'); state.lfHome={price:1.2e7,year:2030,rent:35000}; const H=homeCheck(); if(Math.round(H.emi)!==83311||H.yrs!==20) bad.push('pinned emi '+Math.round(H.emi));
       return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
-    await check('p4-rule-loan70: the years shrink as the earner ages: carer in YEAR+20 (Farhana 58) 12 years; single in YEAR+15 (56) 14, YEAR+24 (65) 5, YEAR+30 (71) still 5 with the short-loan warning; typed years are kept with no rule note', `${TXT}
+    await check('p4-rule-loan70: the years shrink as the earner ages: carer in YEAR+20 (Farhana 58; Joseph has stopped work, so she is the only earner) 12 years, the comparison ends with the loan; single in YEAR+15 (56) 14, YEAR+16 (57) 13; an earner working past 65 (retire 75) in YEAR+30 (71) still 5 with the short-loan warning; typed years are kept with no rule note', `${TXT}
       const bad=[], y=(f,k)=>{L(f); state.lfHome={price:1.5*CR,year:YEAR+k,rent:40000}; return homeCheck()};
-      let H=y('carer',20); if(H.yrs!==12||H.endY!==YEAR+32) bad.push('carer '+H.yrs); if(!full().includes('Farhana, would be 58, so Roots uses 12 years')) bad.push('carer text');
+      let H=y('carer',20); if(H.yrs!==12||H.endY!==YEAR+32) bad.push('carer '+H.yrs); let t=full(); if(!t.includes('In '+(YEAR+20)+' Farhana would be 58, so Roots uses 12 years, and compares renting and owning over those years, to '+(YEAR+32))) bad.push('carer text '+(t.match(/Farhana[^.]*would be[^.]*/)||['?'])[0]);
       if(!document.querySelector('[data-lfh="yrs"]')||document.querySelector('[data-lfh="yrs"]').placeholder!=='12') bad.push('placeholder');
       H=y('single',15); if(H.yrs!==14) bad.push('single15 '+H.yrs); if(p4e2LoanAge(H)) bad.push('warn15');
-      H=y('single',24); if(H.yrs!==5) bad.push('single24 '+H.yrs); if(p4e2LoanAge(H)) bad.push('warn24');
-      H=y('single',30); if(H.yrs!==5) bad.push('single30 '+H.yrs); const w=p4e2LoanAge(H); if(!/In \\d{4} Venkata would be 71, so even the shortest loan Roots assumes, 5 years, would end at age 76, past about 70/.test(w)) bad.push('warn30 '+w);
-      let t=full(); if(cnt(t,/repaid by about 70/g)!==1||!/Loan length/.test(t)) bad.push('once30');
+      H=y('single',16); if(H.yrs!==13) bad.push('single16 '+H.yrs);
+      L('single'); state.members[0].retire=75; state.lfHome={price:1.5*CR,year:YEAR+30,rent:40000}; H=homeCheck(); if(H.yrs!==5||H.rl.none) bad.push('single30 '+H.yrs); const w=p4e2LoanAge(H); if(!/In \\d{4} Venkata would be 71, so even the shortest loan Roots assumes, 5 years, would end at age 76, past about 70/.test(w)) bad.push('warn30 '+w);
+      t=full(); if(cnt(t,/repaid by about 70/g)!==1||!/Loan length/.test(t)) bad.push('once30');
       L('sample'); state.lfHome={price:1.5*CR,year:YEAR+1,rent:40000,yrs:25}; H=homeCheck(); if(H.yrs!==25||H.rl.yAuto) bad.push('typed '+H.yrs); t=full(); if(/repaid by about 70/.test(t)) bad.push('typed note');
       return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
-    await check('p4-rule-loan70: retired and empty (no one earns): no loan by default, cash ₹1.6 Cr for a ₹1.5 Cr home, EMI none, the card says why once; a typed 20% down payment brings the loan back', `${TXT}
+    await check('p4-rule-loan70: earners who will have stopped work by the move-in year give no loan: single in YEAR+24 and YEAR+30 (Venkata retires at 58), big in YEAR+30; the card names who and why, once, and no short-loan warning; a working child does not count as an earner', `${TXT}
+      const bad=[];
+      for(const [f,k] of [['single',24],['single',30],['big',30]]){L(f); state.lfHome={price:1.5*CR,year:YEAR+k,rent:40000}; const H=homeCheck();
+        if(H.loan!==0||H.dp!==100||!H.rl.dAuto||H.rl.why!=='stops'||H.yrs!==20) bad.push(f+k+' loan '+H.loan+' '+(H.rl&&H.rl.why)); if(p4e2LoanAge(H)) bad.push(f+k+' warn');
+        const t=full(), want=f==='single'?'By '+(YEAR+k)+' Venkata will have stopped work (the retirement age in Family is 58)':'By '+(YEAR+k)+' everyone who earns today will have stopped work';
+        if(!t.includes(want)||cnt(t,/Roots assumes no loan/g)!==1||/youngest earner|Loan length|A new ₹0 loan|would be 7\\d|would be 6\\d/.test(t)) bad.push(f+k+' text')}
+      L('sample'); const kid=state.members.find(m=>m.rel==='child'); Object.assign(kid,{birth:YEAR-23,income:4*LAKH}); state.lfHome={price:1.5*CR,year:YEAR+1,rent:40000}; const H=homeCheck(); if(H.rl.m===kid||/Child/.test(full().match(/youngest earner, [^,]*/)||'')) bad.push('kid');
+      return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
+    await check('p4-rule-loan70: retired and empty: no loan by default, cash ₹1.6 Cr for a ₹1.5 Cr home, EMI none, no interest row, the cash goes in once; retired says no one earns, empty says no pay is typed yet; a typed 20% down payment brings the loan back', `${TXT}
       const bad=[]; for(const f of ['retired','empty']){L(f); state.lfHome={price:1.5*CR,year:YEAR+1,rent:40000}; const H=homeCheck();
-        if(H.loan!==0||H.emi!==0||H.dp!==100||Math.round(H.cash)!==16050000||!H.rl.dAuto) bad.push(f+' loan '+H.loan+' dp '+H.dp);
+        if(H.loan!==0||H.emi!==0||H.dp!==100||Math.round(H.cash)!==16050000||!H.rl.dAuto||H.rl.why!==(f==='retired'?'retired':'nopay')) bad.push(f+' loan '+H.loan+' dp '+H.dp+' '+(H.rl&&H.rl.why));
         if(p4e2LoanAge(H)) bad.push(f+' warn');
-        let t=full(); if(cnt(t,/Roots assumes no loan/g)!==1||!/none: no loan/.test(t)||/Rent passes the EMI|the rent is more than the EMI|Loan length|set the down payment to 100%|NaN|undefined|—% |— of/.test(t)) bad.push(f+' full');
+        let t=full(); if(cnt(t,/Roots assumes no loan/g)!==1||!/none: no loan/.test(t)||/Rent passes the EMI|the rent is more than the EMI|Loan length|set the down payment to 100%|Interest over|put in over|NaN|undefined|—% |— of/.test(t)||!t.includes('₹1.6 Cr goes in once, in '+(YEAR+1))) bad.push(f+' full');
+        if(f==='retired'&&!t.includes('No one in the family earns a salary')) bad.push('retired why'); if(f==='empty'&&(!t.includes('No pay is typed for anyone in the family yet')||/No one in the family earns/.test(t))) bad.push('empty why');
         if(document.querySelector('[data-lfh="dp"]').placeholder!=='100') bad.push(f+' dp placeholder');
         t=short(); if(cnt(t,/Roots assumes no loan/g)!==1||/set the down payment to 100%/.test(t)) bad.push(f+' short');
         state.lfHome.dp=20; const H2=homeCheck(); if(H2.loan!==1.2*CR||H2.yrs!==20||H2.rl.dAuto) bad.push(f+' typed dp'); if(/Roots assumes no loan/.test(full())) bad.push(f+' typed note')}
       return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);
-    await check('p4-rule-loan70: Ask Roots: rent or own says the default years (sample) or no loan (retired); nothing for typed years', `${TXT}
-      const bad=[]; L('sample'); state.lfHome={price:1.5*CR,year:YEAR+1,rent:40000}; let a=p4AskLines('rentorown').join(' '); if(!/youngest earner turns about 70[^:]*: 20 years/.test(a)) bad.push('sample');
-      L('retired'); state.lfHome={price:1.5*CR,year:YEAR+1,rent:40000}; a=p4AskLines('rentorown').join(' '); if(!/assumes no loan/.test(a)||!/loan ₹0/.test(a.replace(/[\\u00a0\\u202f]/g,' '))) bad.push('retired '+a.slice(0,160));
+    await check('p4-rule-loan70: Ask Roots: rent or own says the default years (sample) or no loan with no ₹0 EMI line (retired, empty); the shorter comparison (carer YEAR+20); nothing for typed years', `${TXT}
+      const bad=[]; L('sample'); state.lfHome={price:1.5*CR,year:YEAR+1,rent:40000}; let a=p4AskLines('rentorown').join(' '); if(!/youngest earner turns about 70[^:]*: 20 years/.test(a)||/comparison also ends/.test(a)) bad.push('sample');
+      L('carer'); state.lfHome={price:1.5*CR,year:YEAR+20,rent:40000}; a=p4AskLines('rentorown').join(' '); if(!a.includes(': 12 years, at most 20 and at least 5; the rent-or-own comparison also ends with the loan, in '+(YEAR+32))) bad.push('carer '+a.slice(-200));
+      for(const f of ['retired','empty']){L(f); state.lfHome={price:1.5*CR,year:YEAR+1,rent:40000}; a=p4AskLines('rentorown').join(' ').replace(/[\\u00a0\\u202f]/g,' ');
+        if(!/assumes no loan/.test(a)||!/no loan, so no EMI/.test(a)||/loan ₹0|for 20 years, EMI|<[a-z]/.test(a)||(f==='empty'&&!/No pay is typed/.test(a))) bad.push(f+' '+a.slice(0,240))}
       L('sample'); state.lfHome={price:1.5*CR,year:YEAR+1,rent:40000,yrs:15}; a=p4AskLines('rentorown').join(' '); if(/about 70/.test(a)) bad.push('typed');
       state=sample(); tab='dash'; render();
       return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'ok'})`);

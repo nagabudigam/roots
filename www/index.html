@@ -26886,16 +26886,27 @@ function p4e2fEmiNote(cls){const L=p4e2fEmiGap(); if(!L.length) return ''; const
 /* p4-rule-loan70 js start */
 /* Owner rule (19 Dec 2026): a home loan is assumed to be repaid by about 70, as lenders often want. In Rent or own (the
    bigger-home check, Property), when Loan years is not typed the loan ends when the youngest earner turns 70: at most the
-   usual 20 years, at least 5. A family where no one earns gets no loan (down payment 100%) unless a down payment is typed,
-   and the card says why. Owner: rlLoan(year) (the default, with who and how old). Wraps homeCheck (H.rl), p4e2LoanAge (no
-   loan, no warning; the 5-year floor said without repeating the rule), lfHomeCard (the rule once, in plain words; the
-   placeholders; no-loan wording), p4AskLines('rentorown'). Function declarations and wraps only: nothing is read at load. */
+   usual 20 years, at least 5. Earners are grown-ups (not children, parents or others) with pay who are still working in the
+   move-in year (before their retirement age in Family). With no such earner there is no loan by default (down payment 100%)
+   unless a down payment is typed, and the card says why: no one earns (retired), everyone has stopped work by then, or no
+   pay is typed yet. A shorter loan also ends the rent-or-own comparison sooner (endY = year + years), and the note says so.
+   Owner: rlLoan(year). Wraps homeCheck (H.rl), p4e2LoanAge (no loan, no warning; the 5-year floor said without repeating
+   the rule), lfHomeCard (the rule once, in plain words; the placeholders; no-loan wording), p4AskLines('rentorown').
+   Function declarations and wraps only: nothing is read at load. */
 const RL70_AGE=70, RL70_MAX=20, RL70_MIN=5;
-function rlLoan(year){const W=state.members.filter(m=>working(m)&&isFinite(age(m))); if(!W.length) return {none:true,yrs:RL70_MAX,dp:100};
-  const y=+year||YEAR+1, m=W.reduce((a,b)=>age(b)<age(a)?b:a), at=age(m)+Math.max(0,y-YEAR);
+function rlLoan(year){const y=+year||YEAR+1, k=Math.max(0,y-YEAR), G=state.members.filter(m=>!isDep(m)&&isFinite(age(m))), ret=m=>m.retire||60;
+  const W=G.filter(m=>m.income>0&&age(m)+k<ret(m));
+  if(!W.length){const now=G.filter(m=>working(m)), why=now.length?'stops':G.some(m=>m.income>0||m.job==='retired'||age(m)>=ret(m))||(state.incomes||[]).some(i=>i.type==='pension'&&i.amount>0)?'retired':'nopay';
+    return {none:true,why,yrs:RL70_MAX,dp:100,stop:now,y}}
+  const m=W.reduce((a,b)=>age(b)<age(a)?b:a), at=age(m)+k;
   return {none:false,m,at,many:W.length>1,yrs:Math.max(RL70_MIN,Math.min(RL70_MAX,RL70_AGE-at))}}
-function rlWho(R){const n=R.m&&R.m.name, you=typeof ckYou==='function'?ckYou(n):String(n||'').trim().toLowerCase()==='you', f=you?'you':esc(agFirst(n)||'the earner');
-  return R.many?`the youngest earner, ${f},`:f}
+function rlNm(m){const n=m&&m.name, you=typeof ckYou==='function'?ckYou(n):String(n||'').trim().toLowerCase()==='you'; return you?'you':esc(agFirst(n)||'the earner')}
+function rlWho(R){const f=rlNm(R.m); return R.many?`the youngest earner, ${f},`:f}
+function rlWhy(R){const tail=`and lenders rarely give a home loan without pay coming in, so Roots assumes no loan: the whole price is paid in cash (a down payment of 100%).`;
+  if(R.why==='nopay') return `No pay is typed for anyone in the family yet, so for now Roots assumes no loan: the whole price is paid in cash (a down payment of 100%). Type pay in Family, or a smaller down payment here, to check a loan.`;
+  if(R.why==='stops'){const S=R.stop, one=S.length===1, nm=one?rlNm(S[0]):'';
+    return `By ${R.y} ${one?`${nm} will have stopped work (${nm==='you'?'your':'the'} retirement age in Family is ${S[0].retire||60})`:`everyone who earns today will have stopped work (by the retirement ages in Family)`}, ${tail} To check a loan anyway, type a smaller down payment.`}
+  return `No one in the family earns a salary, ${tail} To check a loan anyway, type a smaller down payment.`}
 {const h0=homeCheck; homeCheck=function(x){x=x||(state&&state.lfHome)||{}; let R=null, x2=x;
   try{const yT=+x.yrs>0, dT=x.dp!=null&&x.dp!==''; R=rlLoan(+x.year||YEAR+1); x2=Object.assign({},x);
     if(!yT) x2.yrs=R.yrs; if(R.none&&!dT) x2.dp=R.dp; R=Object.assign(R,{yAuto:!yT,dAuto:R.none&&!dT})}catch(e){console.error(e); x2=x; R=null}
@@ -26903,8 +26914,8 @@ function rlWho(R){const n=R.m&&R.m.name, you=typeof ckYou==='function'?ckYou(n):
 {const a0=p4e2LoanAge; p4e2LoanAge=function(H){if(H&&!(H.loan>0)) return ''; try{const R=H&&H.rl; if(R&&R.yAuto&&!R.none){const end=R.at+H.yrs; if(end<=RL70_AGE) return '';
   return `In ${H.year} ${rlWho(R)} would be ${R.at}, so even the shortest loan Roots assumes, ${H.yrs} years, would end at age ${end}, past about 70, and it may not be offered. Ask the lender for the longest term they allow and type it in Loan years, or raise the down payment.`}}catch(e){console.error(e)} return a0.apply(this,arguments)}}
 function rlNote(H){const R=H&&H.rl; if(!R) return '';
-  if(R.dAuto) return `<p class="hint rl70-n">No one in the family earns a salary, and lenders rarely give a home loan without pay coming in, so Roots assumes no loan: the whole price is paid in cash (a down payment of 100%). To check a loan anyway, type a smaller down payment.</p>`;
-  if(R.yAuto&&!R.none) return `<p class="hint rl70-n">Loan years: lenders often want a home loan repaid by about 70, so Roots ends the loan when the youngest earner turns 70, for at most the usual ${RL70_MAX} years and at least ${RL70_MIN}. In ${H.year} ${rlWho(R)} would be ${R.at}, so Roots uses ${H.yrs} years. Type your own in Loan years to change it.</p>`;
+  if(R.dAuto) return `<p class="hint rl70-n">${rlWhy(R)}</p>`;
+  if(R.yAuto&&!R.none) return `<p class="hint rl70-n">Loan years: lenders often want a home loan repaid by about 70, so Roots ends the loan when the youngest earner turns 70, for at most the usual ${RL70_MAX} years and at least ${RL70_MIN}. In ${H.year} ${rlWho(R)} would be ${R.at}, so Roots uses ${H.yrs} years${H.yrs<RL70_MAX?`, and compares renting and owning over those years, to ${H.endY}`:''}. Type your own in Loan years to change it.</p>`;
   return ''}
 {const c0=lfHomeCard; lfHomeCard=function(full){let h=c0.apply(this,arguments); try{if(!h||!state) return h; const x=state.lfHome||{}, H=homeCheck();
   const R=H?H.rl:(()=>{try{return rlLoan(+x.year||YEAR+1)}catch(e){return null}})();
@@ -26913,15 +26924,18 @@ function rlNote(H){const R=H&&H.rl; if(!R) return '';
     if(R.none&&!dT) h=h.replace(/(data-lfh="dp" inputmode="decimal" value="" placeholder=")20(")/,`$1100$2`)}
   if(!H) return h; const n=rlNote(H);
   if(H.rl&&H.rl.dAuto){h=h.replace(/<p class="hint e2i-ret">[\s\S]*?<\/p>/,''); /* the note below says it, once */
-    h=h.replace(`New EMI, ${H.yrs} years`,'New EMI').replace(/(<dt>New EMI<\/dt><dd>)[^<]*(<\/dd>)/,'$1none: no loan$2').replace(/(<dt>Interest over \d+ years<\/dt><dd>)[^<]*(<\/dd>)/,'$1none$2')
-      .replace('nothing: the rent is more than the EMI','nothing: with no loan there is no EMI, and the rent is paid from the invested cash').replace(/<div><dt>Rent passes the EMI<\/dt><dd>[^<]*<\/dd><\/div>/,'');
+    h=h.replace(` A new ${fmt(H.loan)} loan raises the aims by ${fmt(H.lifeAdd)} in all.`,''); /* no loan: nothing to add to the life cover aim */
+    h=h.replace(`New EMI, ${H.yrs} years`,'New EMI').replace(/(<dt>New EMI<\/dt><dd>)[^<]*(<\/dd>)/,'$1none: no loan$2').replace(/<div><dt>Interest over \d+ years<\/dt><dd>[^<]*<\/dd><\/div>/,'')
+      .replace('nothing: the rent is more than the EMI','nothing: with no loan there is no EMI, and the rent is paid from the invested cash').replace(/<div><dt>Rent passes the EMI<\/dt><dd>[^<]*<\/dd><\/div>/,'')
+      .replace(/<p class="hint">[^<]* put in over \d+ years, at Growth's ([^<]*) a year\.<\/p>/,(_,g)=>`<p class="hint">The ${fmt(H.cash)} goes in once, in ${H.year}, and the rent is paid from it while it grows at Growth's ${g} a year.</p>`);
     if(!(H.allEmi>0)){h=h.replace(/(<dt>All EMIs, with today\u2019s loans<\/dt><dd>)[^<]*(<\/dd>)/,'$1none: no loans$2').replace(/<div><span>All EMIs<\/span><b>[^<]*<\/b><small>[^<]*<\/small><\/div>/,'<div><span>All EMIs</span><b>none</b><small>no loan</small></div>')
       .replace(/<p class="hint">(If pay rises|No one in the family earns a salary, and a pension)[\s\S]*?<\/p>/,'')}}
   if(n&&(H.rl.dAuto||/<h3>First, the money box<\/h3>/.test(h))){const k=h.search(/<div class="lf-pk">|<h3>First, the money box<\/h3>/); if(k>=0) h=h.slice(0,k)+n+h.slice(k)}
 }catch(e){console.error(e)} return h}}
 {const k0=p4AskLines; p4AskLines=function(key){const L=k0.apply(this,arguments); try{if(key==='rentorown'&&Array.isArray(L)){const H=homeCheck(); if(H&&H.rl){
-  if(H.rl.dAuto) L.push('- No one in the family earns a salary, so the check assumes no loan: the whole price in cash. The family can type a smaller down payment to check a loan.');
-  else if(H.rl.yAuto&&!H.rl.none) L.push(`- Loan years were not typed, so the loan ends when the youngest earner turns about 70 (lenders often want a home loan repaid by then): ${H.yrs} years, at most 20 and at least 5.`)}}}catch(e){console.error(e)} return L}}
+  if(H.rl.dAuto){for(let i=0;i<L.length;i++) if(/^- A home of /.test(L[i])) L[i]=L[i].replace(/, loan .*? a month/,', no loan, so no EMI').replace(/ Rent passes the EMI in \d+\./,'');
+    L.push('- '+rlWhy(H.rl).replace(/<[^>]*>/g,'').replace(/Roots assumes/,'the check assumes').replace(/ here, to check/,' to check').replace(/To check a loan anyway, type a smaller down payment\./,'The family can type a smaller down payment to check a loan.'))}
+  else if(H.rl.yAuto&&!H.rl.none) L.push(`- Loan years were not typed, so the loan ends when the youngest earner turns about 70 (lenders often want a home loan repaid by then): ${H.yrs} years, at most 20 and at least 5${H.yrs<RL70_MAX?`; the rent-or-own comparison also ends with the loan, in ${H.endY}`:''}.`)}}}catch(e){console.error(e)} return L}}
 /* p4-rule-loan70 js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
