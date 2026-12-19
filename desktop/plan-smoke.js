@@ -165,9 +165,11 @@ app.whenReady().then(async () => {
     ev.todo=[{k:'own:quotes',t:'Get term plan quotes for Spouse',s:'',own:true,from:'new'},{k:'med',t:'Health cover: short by ₹10 L',s:'',own:false,from:'new'},{k:'ef',t:'Emergency fund: short by ₹3.44 L',s:'',own:false,from:'new'}];
     state.reviews=[ev]; state.review.last=ev.at; state.review.snap={at:ev.at,net:ev.snap.net,eq:62,eqOn:'long'}; tab='sugg'; sub.sugg='review'; render();`;
   /* p4-engine: the likely figure is now the one with each account's rules (₹26.6 Cr one pool → ₹25.1 Cr) */
+  /* p4-e2e2-check: Review's to-do list now has every money-box step that To do lists, the goals that come after the safety net too:
+     list ef,med,life,will → ef,med,life,mid,far,will (Car upgrade 2030; Higher education and Marriage), so the two lists agree */
   await check('review, first time: today’s snapshot (₹90 L, 4 of 11, 65% vs 66%, ₹24.8 Cr by 2053; p4-e2e-forms: was ₹25.1 Cr) and a to-do list in money-box order', `${S} state.review={on:false}; tab='sugg'; sub.sugg='review'; render();
     const t=document.querySelector('.j6').innerText.replace(/\\s/g,' '), L=j6NewList(null,j6View(j6Live())).map(x=>x.k).join(',');
-    const ok=/Your first review/.test(t)&&/nothing to compare/.test(t)&&t.includes('4 of 11')&&t.includes('65%')&&t.includes('about 66% suits')&&t.includes('₹24.8 Cr')&&t.includes('likely by 2053')&&L.replace(/,tx-gains$/,'')==='ef,med,life,will'&&!!document.querySelector('[data-cu="rvdone"]')&&!/NaN|undefined/.test(t);
+    const ok=/Your first review/.test(t)&&/nothing to compare/.test(t)&&t.includes('4 of 11')&&t.includes('65%')&&t.includes('about 66% suits')&&t.includes('₹24.8 Cr')&&t.includes('likely by 2053')&&L.replace(/,tx-gains$/,'')==='ef,med,life,mid,far,will'&&!!document.querySelector('[data-cu="rvdone"]')&&!/NaN|undefined/.test(t);
     return JSON.stringify({ok,why:'list '+L})`);
   await check('review, then → now: arrows, 1 turned green, cash flow lit, last list judged from the figures, net worth split adds up', `${S}${DIW}
     const t=document.querySelector('.j6').innerText.replace(/\\s/g,' '), A=j6View(j6Last()), B=j6View(j6Live()), J=j6Judged(A,B,true), by=k=>J.find(x=>x.k===k).ans;
@@ -1816,6 +1818,42 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'all read right'})`);
   }
   /* ---- p4-e2e-check end ---- */
+  /* ---- p4-e2e2-check: end-to-end round 3 on Check-up, the Family Report and the Excel export (made-up families: desktop/fixtures/agree-madeup.js) ---- */
+  { const FX = require('./fixtures/agree-madeup.js'), FAM = Object.keys(FX), LD = `const L=f=>({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();`;
+    const TXT = `const T=(t,s)=>{kpOpen=false;editing=null;osOpen=null;mbOpen=null;tab=t;if(s)sub[t]=s;render();return document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ')}, H=h=>{const d=document.createElement('div'); d.innerHTML=h; return (d.textContent||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ')};`;
+    await check('p4-e2e2-check: the money box is "N of 11 filled" on To do, Money box and Review for every family (never a weighted %)', `${TXT} ${LD}
+      const bad=[], out=[]; for(const f of ${JSON.stringify(FAM)}){L(f); const n=mbSum().filled, td=T('sugg','todo'), bx=T('sugg','check'), rv=T('sugg','review');
+        if(/money box is \\d+% filled/i.test(td)||(state.members.length&&!td.includes('Your money box: '+n+' of 11 filled'))) bad.push(f+' todo'); if(!bx.includes(n+' of 11 filled')) bad.push(f+' box'); if(state.members.length&&!rv.includes(n+' of 11')) bad.push(f+' review'); out.push(f+' '+n)}
+      return JSON.stringify({ok:!bad.length,why:(bad.join(', ')||'agree')+' · '+out.join(', ')})`);
+    await check('p4-e2e2-check: Life changes: the bonus card names the savings-account surplus; one year and a first name on the grown-up card; a retired family gets no term-cover steps; the last pay year on the retirement card', `${TXT} ${LD}
+      const bad=[]; L('retired'); let C=mmCards(), c=k=>C.find(x=>x.k===k); const b=H(c('bonus').you);
+      if(/Savings and cash hold/.test(b)||!/₹3 L of the money in savings accounts is more than it needs/.test(b)) bad.push('bonus '+b.slice(0,90));
+      if(c('child').steps.some(s=>/term cover|take-home|guardians for the children/.test(s))) bad.push('retired child steps');
+      L('big'); C=mmCards(); const w=c('grown').when; if(!/Roots reminds you in 2029, the year Bhuvaneshwari turns 18/.test(w)||/Sowmya/.test(w)) bad.push('grown '+w);
+      L('sample'); C=mmCards(); if(!/The last pay in the family stops in <b>2053<\\/b>/.test(c('retire').you)) bad.push('retire card');
+      return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||b})`);
+    await check('p4-e2e2-check: Review: the tile says whose retirement year it is; the to-do list has every money-box step To do lists, one person each for life cover', `${TXT} ${LD}
+      const bad=[], NL=()=>j6NewList(null,j6View(j6Live()));
+      L('retired'); if(!/Retirement money, work stopped/.test(T('sugg','review'))) bad.push('retired tile');
+      L('sample'); if(!/Retirement, likely by 2053, when the last pay stops/.test(T('sugg','review'))) bad.push('sample tile');
+      L('empty'); const e=NL().map(x=>x.k).join(','); if(!/^cf,med,/.test(e)) bad.push('empty '+e);
+      L('carer'); const lf=(NL().find(x=>x.k==='life')||{}).t||''; if(!/Farhana/.test(lf)||!/Joseph/.test(lf)) bad.push('carer life '+lf);
+      return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'empty '+e+' · '+lf})`);
+    await check('p4-e2e2-check: Money box and To do words: cash flow names only what goes out, an empty family’s health line, one date format, goal money left out of the emergency fund, the family’s own months, "in Insurance › Other", "3 of 4 goals"', `${TXT} ${LD}
+      const bad=[]; L('retired'); const cf=String(mbCells().find(c=>c.k==='cf').act).replace(/[\u00a0\u202f]/g,' '); if(!/^Spending and premiums come to ₹14,833 a month more than your pension/.test(cf)) bad.push('cf '+cf.slice(0,60)); if(/investing past/.test(H(agLoCard(mbSum(),1)))) bad.push('retired left-over');
+      L('empty'); const md=String(mbCells().find(c=>c.k==='med').line).replace(/[\u00a0\u202f]/g,' '); if(!/^No health policy added yet · aim ₹7.5 L/.test(md)) bad.push('empty med '+md);
+      L('sample'); const td=T('sugg','todo'); if(/\\bby [A-Z][a-z]{2} \\d{4}\\b/.test(td)||!/by 31 Oct 2027/.test(td)) bad.push('ef date'); if(/A step of your own, e.g./.test(document.getElementById('main').innerHTML)) bad.push('placeholder');
+      if(!/For your family Roots suggests 8 months \\(₹11.4 L\\)/.test(H(liqCard()))) bad.push('liq'); const bx=T('sugg','check'); if(/in Other\\b/.test(bx.replace(/in Insurance › Other/g,''))||!/in Insurance › Other/.test(bx)) bad.push('look closer');
+      L('single'); const bk=String((osSure().items.find(x=>x.k==='bank')||{}).chT||'').replace(/[\u00a0\u202f]/g,' '); if(!/₹5 L of it is kept for a goal, so the emergency fund counts ₹3 L/.test(bk)) bad.push('single bank '+bk.slice(0,80));
+      L('big'); const lo=H(agLoCard(mbSum(),1)); if(!/3 of 4 goals/.test(lo)||!/Car upgrade needs nothing from this month’s left-over/.test(lo)) bad.push('big goals');
+      return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'all read right'})`);
+    await check('p4-e2e2-check: Family Report and Excel: the retirement box once work has stopped and with two stop years; the premium line for each person; "1 loan"', `${TXT} ${LD}
+      const bad=[]; L('retired'); let r=H(reportHTML()); if(!/Money needed now₹1.06 Cr/.test(r)||/today's prices\\)Likely/.test(r)) bad.push('retired report');
+      L('big'); r=H(reportHTML()); if(!/Years until the last salary stops27 years/.test(r)) bad.push('big years'); if(!/A rough cost for each person’s gap/.test(r)) bad.push('big premium line');
+      const S=xlSheets().find(x=>x.name==='Summary'), ow=S.rows.find(x=>x[0]==='What you owe'); if(!ow||ow[2]!=='1 loan') bad.push('excel '+(ow&&ow[2]));
+      return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'report and export read right'})`);
+  }
+  /* ---- p4-e2e2-check end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
