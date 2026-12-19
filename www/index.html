@@ -7166,6 +7166,35 @@ body[data-sec=plan] .yp-note+.yp-cta{margin-top:10px}
 /* From the library, wide: a long book title stays on one line with "…" (the whole title is in the chip's tooltip) */
 @media (min-width:601px){body[data-sec=flow] .fbk-lcs>.fbk-chip{display:flex;align-items:center;gap:0 4px;white-space:nowrap;max-width:100%;box-sizing:border-box;overflow:hidden} body[data-sec=flow] .fbk-lcs>.fbk-chip>i{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}}
 /* p4-e2e2-flow css end */
+/* p4-e2e2-forms css */
+/* setup tables: each amount box says what it is under it once the table heading is hidden (narrow window) */
+.p4e2f-fl{display:flex;flex-direction:column;gap:2px;min-width:0}.p4e2f-fl>input{width:100%;margin:0}
+.p4e2f-fl>small{display:none;font-size:11px;color:var(--text3);padding-left:2px;line-height:1.2}
+@media (max-width:899px){.p4e2f-fl>small{display:block}}
+.ob-amt[aria-invalid="true"]{border-color:var(--crit,#c0392b);box-shadow:0 0 0 3px color-mix(in srgb,var(--crit,#c0392b) 18%,transparent)} /* round 2: --crit is bright in dark mode, --bad was never set */
+.ob-wz .ob-amt[aria-invalid="true"],.ob-wz .ob-amt[aria-invalid="true"]:focus{border:2px solid var(--crit,#c0392b)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--crit,#c0392b) 30%,transparent)!important} /* also while it has the focus, and in dark mode */
+.p4e2f-emi{margin:12px 0 0}
+.p4e2f-pd{font-size:11.5px;color:var(--text3);margin-top:5px} body:has(.j2-prog) .ob-rail .p4e2f-pd{display:none}
+/* the top bar: a skipped step is dashed, not filled */
+.p4f-prog .p4f-pg i.skip{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 45%,transparent) 0 4px,transparent 4px 7px)}
+/* the rail: "Skipped" sits under the step name, an empty time tag takes no room, the open step stays on one line */
+.ob-steps .ob-st.skip .ob-m{display:none}
+.ob-steps .ob-st.skip .ob-sn::after{content:'Skipped';display:block;font-size:11px;font-weight:600;color:var(--text3);line-height:1.2}
+.ob-steps .ob-m:empty{display:none}
+.ob-steps .ob-st{gap:9px}
+/* when you stop working: a long name may wrap, the age boxes stay in one line */
+.j2-row .j2-f:has([data-j2ret]){max-width:220px}.j2-row .j2-f:has([data-j2ret])>input{margin-top:auto}
+/* the 70 / 30 chip and the person form's button never break mid-pill */
+.hd-seg2 .hd-sb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* round 2: the "Owned by" person chips stay one line too; the stop-working label keeps "(34 now)" together */
+.hd-own .hd-seg .hd-sb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.p4e2f-nw{white-space:nowrap}
+/* round 2: a loan with no EMI, said on Home */
+.p4e2f-hemi{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;margin-bottom:14px;border-left:3px solid var(--warn,#b25000)}
+.p4e2f-hemi>.ic{flex:none;color:var(--warn,#b25000);margin-top:2px}.p4e2f-hemi>span{flex:1;min-width:0;line-height:1.45}
+.p4e2f-hemi>.btn{flex:none}
+@media (max-width:640px){.p4e2f-hemi{flex-wrap:wrap}.p4e2f-hemi>.btn{margin-left:30px}}
+/* p4-e2e2-forms css end */
 </style>
 </head>
 <body>
@@ -7440,8 +7469,8 @@ async function twoPlaces(){
     `<p>Something was changed in another tab or window after this one was opened. This window still had the older figures when you changed something here just now.</p><p><b>Only one copy can be kept.</b> Nothing has been replaced yet.</p>
     <dl class="bk-cmp"><div><dt>The other window's copy</dt><dd>${theirs}${rec?`<br><span class="hint">Last changed ${whenOf(rec.savedAt)}</span>`:''}</dd></div>
     <div><dt>This window's copy</dt><dd>${sumOf(state)}.<br><span class="hint">Last changed ${whenOf(state.savedAt)}</span></dd></div></dl>
-    <p class="hint">If you keep the other window's copy, the change you just made here is dropped. If you keep this window's copy, what was changed in the other window is dropped.</p>`,
-    [['theirs','Keep the other window\'s copy','primary'],['mine','Keep this window\'s copy','']]);
+    <p class="hint">${rec?`If you keep the other window's copy, the change you just made here is dropped. If you keep this window's copy, what was changed in the other window is dropped.`:`Keep this window's copy to save your family's data again. Erase it here too only if you meant to start again with nothing.`}</p>`,
+    rec?[['theirs','Keep the other window\'s copy','primary'],['mine','Keep this window\'s copy','']]:[['theirs','Erase it here too',''],['mine','Keep this window\'s copy','primary']]); /* p4-e2e2-forms: an erased copy is never the main button */
   clash=false;
   if(a==='mine'){saveErr=''; persist(true); renderStatus(); if((tab==='safe'||stg.open)&&!locked) render()}
   else if(a==='theirs'){await pull(); toast('The other window\'s copy is now shown here.')}
@@ -16897,11 +16926,11 @@ let hdSplitTyped=new Set(); /* forms where "Type the split" was chosen */
 function hdOwnMode(x){if(hdHufOf(x)||(!member(x.owner)&&x.huf==='?')) return 'huf'; if(member(x.owner)) return 'one'; return 'two'}
 function hdOwnCtl(list,x,label){
   const mode=hdOwnMode(x), key=`${list}:${x.id}`, ms=list==='loans'?state.members.filter(m=>!isDep(m)||m.income>0||(m.rel!=='parent'&&age(m)>=18)||x.owner===m.id||(x.split&&+x.split[m.id]>0)):state.members, ad=adults(), /* p4-e2e-owe: a child or a dependent parent is not offered as a borrower */ B=(v,t,on,cls)=>`<button type="button" class="hd-sb${on?' on':''}${cls?' '+cls:''}" data-hdown="${key}:${v}" aria-pressed="${!!on}">${t}</button>`;
-  let h=`<div class="w hd-own"><span class="hd-own-l">${esc(label)}</span><div class="hd-seg" role="group" aria-label="${esc(label)}">${ms.map(m=>B('m:'+m.id,esc(m.name),mode==='one'&&x.owner===m.id)).join('')}${ms.length>1?B('two','Two or more people',mode==='two'):!ms.length||mode==='two'?B('two','Shared',mode==='two'):''}${list==='holdings'||hdHufs().length?B('huf','An HUF',mode==='huf'):''}</div>`;
+  let h=`<div class="w hd-own"><span class="hd-own-l">${esc(label)}</span><div class="hd-seg" role="group" aria-label="${esc(label)}">${ms.map(m=>B('m:'+m.id,esc(agFirst(m.name)) /* p4-e2e2-forms */,mode==='one'&&x.owner===m.id)).join('')}${ms.length>1?B('two','Two or more people',mode==='two'):!ms.length||mode==='two'?B('two','Shared',mode==='two'):''}${list==='holdings'||hdHufs().length?B('huf','An HUF',mode==='huf'):''}</div>`;
   if(mode==='two'&&ms.length>1){
     const sp=x.split||{}, a=ad[0], b=ad[1], half=a&&b&&sp[a.id]===50&&sp[b.id]===50&&Object.keys(sp).filter(k=>member(k)&&sp[k]>0).length===2, s73=a&&b&&sp[a.id]===70&&sp[b.id]===30&&Object.keys(sp).filter(k=>member(k)&&sp[k]>0).length===2;
     const typed=hdSplitTyped.has(key)||(!half&&!s73&&Object.values(sp).some(v=>v>0));
-    h+=`<div class="hd-seg hd-seg2" role="group" aria-label="How it is split">${a&&b?B('half','Half each',half&&!hdSplitTyped.has(key))+B('7030',`${esc(a.name)} 70 / ${esc(b.name)} 30`,s73&&!hdSplitTyped.has(key)):''}${B('type','Type the split',typed)}</div>`;
+    h+=`<div class="hd-seg hd-seg2" role="group" aria-label="How it is split">${a&&b?B('half','Half each',half&&!hdSplitTyped.has(key))+B('7030',`${esc(agFirst(a.name))} 70 / ${esc(agFirst(b.name))} 30` /* p4-e2e2-forms: first names */,s73&&!hdSplitTyped.has(key)):''}${B('type','Type the split',typed)}</div>`;
     const tot=Object.entries(sp).reduce((s,[k,v])=>s+(member(k)?+v||0:0),0), amt=list==='loans'?x.balance:x.value;
     if(typed) h+=`<div class="hd-split">${ms.filter(m=>!isDep(m)||sp[m.id]>0).map(m=>`<label>${esc(m.name)} (%)<input type="number" inputmode="decimal" min="0" max="100" data-opt data-bind="${list}:${x.id}:split.${m.id}" value="${sp[m.id]!=null?sp[m.id]:''}" placeholder="e.g. 50"></label>`).join('')}</div>`;
     const O=ownersOf(x), P=O.filter(o=>o.id), rest=O.find(o=>!o.id);
@@ -18943,14 +18972,14 @@ function ufDom(){
   if(editing.list==='holdings'){const i=sh.querySelector('[data-bind$=":ref"]'); if(i&&UF_REF[x.cls]) i.placeholder=UF_REF[x.cls]}
   /* the person form: "Add for Asha: Investment · Loan · Policy" and "See your money" on one row */
   const ad=sh.querySelector('.fm-adds'); if(ad&&!ad.dataset.uf){ad.dataset.uf='1';
-    const nm=(x.name||'').trim(), self=!nm||nm.toLowerCase()==='you'||x.rel==='self', first=nm.split(/\s+/)[0]||nm, who=self?'you':first;
+    const nm=(x.name||'').trim(), self=!nm||nm.toLowerCase()==='you'||x.rel==='self', first=e2fW0(nm)||nm, who=self?'you':first; /* p4-e2e2-forms: no honorific, and "See your money" for you */
     for(const b of ad.querySelectorAll('[data-addfor]')){const l=b.dataset.addfor.split(':')[0], t={holdings:'Investment',loans:'Loan',policies:'Policy'}[l]; if(!t) continue;
       b.setAttribute('aria-label',(b.textContent||'').trim()); const ic=b.querySelector('svg'); b.textContent=''; if(ic) b.append(ic); b.append(t)}
     const lab=document.createElement('span'); lab.className='uf-for'; lab.textContent='Add:'; lab.setAttribute('aria-label','Add for '+who); ad.prepend(lab); /* p4-e2e-forms: one label at every width */
     const p=ad.nextElementSibling; let s=p&&p.tagName==='P'?p.querySelector('.btn[data-scope]'):null;
     if(s&&p.children.length===1) p.remove(); else s=ad.querySelector(':scope>.btn[data-scope]'); /* p3-ui-fix-shellforms: the button now comes first inside the row */
     if(s){const sp=document.createElement('span'); sp.className='uf-sp'; ad.append(sp,s);
-      if(!self&&first!==nm){s.setAttribute('aria-label',(s.textContent||'').trim()); const ic=s.querySelector('svg'); s.textContent=''; if(ic) s.append(ic); s.append(`See ${first}’s money`)}}}
+      if(self||first!==nm){s.setAttribute('aria-label',(s.textContent||'').trim()); const ic=s.querySelector('svg'); s.textContent=''; if(ic) s.append(ic); s.append(self?'See your money':`See ${first}’s money`)}}}
 }
 {const r0=render; render=function(){const v=r0.apply(this,arguments); try{ufDom()}catch(e){console.error(e)} return v}}
 /* guided setup: the part holding goals, stopping work and market falls says so */
@@ -26169,8 +26198,8 @@ const P4F_CK={cf:['pay'],ef:['safety','own'],med:['safety'],life:['safety'],near
 function p4fLeft(){const o=state&&state.onboard; if(!o) return [];
   return OB_K.filter(k=>k!=='box'&&!o.done.includes(k)&&!(k==='lock'&&sec.key)&&!(k==='backup'&&(store.dir||state.lastExport)))}
 function p4fBar(ob){const cur=ob.step, ix=OB_K.indexOf(cur), G=[]; for(const x of OB_STEPS){if(x.g) G.push({t:x.g,ks:[],all:[]}); else if(G.length){G[G.length-1].all.push(x.k); if(x.k!=='box') G[G.length-1].ks.push(x.k)}}
-  const on=k=>OB_K.indexOf(k)<ix||ob.done.includes(k)||ob.skip.includes(k), g=G.find(z=>z.all.includes(cur)), N=OB_K.filter(k=>k!=='box'), n=N.indexOf(cur)+1;
-  return {g,n,N,html:`<div class="j2-prog p4f-prog" aria-hidden="true">${G.filter(z=>z.ks.length).map(z=>`<span class="p4f-pg" style="flex:${z.ks.length}">${z.ks.map(k=>`<i class="${k===cur?'half':on(k)?'on':''}"></i>`).join('')}</span>`).join('')}</div>
+  const L=new Set(p4fLeft()), on=k=>!L.has(k), g=G.find(z=>z.all.includes(cur)), N=OB_K.filter(k=>k!=='box'), n=N.indexOf(cur)+1; /* p4-e2e2-forms: a mark is filled only for a step done, as the finish screen counts; a skipped one is dashed */
+  return {g,n,N,html:`<div class="j2-prog p4f-prog" aria-hidden="true">${G.filter(z=>z.ks.length).map(z=>`<span class="p4f-pg" style="flex:${z.ks.length}">${z.ks.map(k=>`<i class="${k===cur?'half':on(k)?'on':ob.skip.includes(k)?'skip':''}"></i>`).join('')}</span>`).join('')}</div>
     <div class="j2-progl"><span>${G.map(z=>`<span class="uf-pn">${z===g?`<b>${esc(z.t)}</b>`:esc(z.t)}</span>`).join(' · ')}</span></div>`}}
 {const o=vOb; vOb=function(){let s=o.apply(this,arguments); try{const ob=state.onboard, fin=ob&&ob.step==='done';
   s=s.replace(/(<div class="ob-mt"><span>Your money box<\/span><b>)(\d+) of (\d+)(<\/b>)/,'$1$2 of $3 checks$4');
@@ -26746,6 +26775,111 @@ var e22fLk=false;
 document.addEventListener('scroll',e=>{const el=e.target; if(el&&el.classList&&el.classList.contains('lf-scroll')) try{e22fCue()}catch(err){}},true);
 addEventListener('resize',()=>{try{if(state&&tab==='flow') e22fCue()}catch(e){}});
 /* p4-e2e2-flow js end */
+/* p4-e2e2-forms js start */
+/* Round-3 end-to-end fixes for the add and edit forms, the guided setup and the sign-in setup (19 Dec 2026). Wrappers and function
+   declarations only: nothing here reads a later const or let at load (fErr and the first-name helpers are read only when called).
+   Owners here: p4e2fEmiMiss() (setup loans with a balance and no EMI: asked once on Continue), p4e2fBlankG(g) (a setup goal with no
+   name and no cost), p4e2fPruneG(o) (drops those once the goals step is left by any way), P4E2F_LOAN (words for a card bill and a
+   family loan), P4E2F_NOTE (the Notes example per kind of investment).
+   Wrapped: obContinue, obGo, obClose, obAct (the Something else chip), obBody (own: a label under every amount at narrow widths, the
+   EMI question, life cover and loans; safety: loans raise life cover; box: the same note; jgoal/goals: the Something else chip),
+   j2Knows (blank goals are not counted), vOb (the rail's bar counts the steps done and says so), fmField (card and family loans,
+   endowment help), detField (details per loan kind, Notes examples), growTxt (no projection while an amount is refused).
+   Changed in place (marked p4-e2e2-forms): twoPlaces (an erased copy is never the main button), hdOwnCtl (70 / 30 chip in first
+   names), ufDom ("See your money"; no honorific), p4fBar (a mark is filled only for a step done, skipped is dashed).
+   Round 2 (same day): p4e2fEmiGap() (loans with a balance and no EMI, outside the setup too), p4e2fEmiNote(cls) (the note on Home
+   only; the box says it through Cash flow), p4e2fGoalsDone(o) (goals typed count the goals step as done); wrapped mbCells (Cash flow says "EMI missing"),
+   vDash (the note), obBody (jret: first names); hdOwnCtl's person chips use agFirst (in place, marked). */
+var p4e2fAsked='', p4e2fPast='';
+const p4e2fNoEmi=t=>t==='card'||t==='informal';
+function p4e2fEmiMiss(){const o=state&&state.onboard; if(!o) return []; const mine=new Set(Object.values(o.loan||{}));
+  return state.loans.filter(l=>mine.has(l.id)&&l.balance>0&&!(l.emi>0)&&!p4e2fNoEmi(l.type))}
+function p4e2fBlankG(g){return !!g&&!(g.today>0)&&!String(g.name||'').trim()}
+/* round 2: goals typed in the goals step count it as done, however the step is left (Next, the rail, Finish later) */
+function p4e2fGoalsDone(o){if(!o||!state||o.done.includes(o.step)||(o.step!=='jgoal'&&o.step!=='goals')) return; const ids=obIds(o.goal);
+  if(state.goals.some(g=>ids.has(g.id)&&!p4e2fBlankG(g))) obMark(o.step,'done')}
+function p4e2fPruneG(o){if(!o||!o.goal||!state) return 0; const ids=obIds(o.goal), gone=state.goals.filter(g=>ids.has(g.id)&&p4e2fBlankG(g)); if(!gone.length) return 0;
+  for(const g of gone) obDrop(o.goal,g.id); state.goals=state.goals.filter(g=>!gone.includes(g)); if(+o.jgi>0) o.jgi=Math.max(0,Math.min(+o.jgi,j2Goals().length-1)); return gone.length}
+/* a loan with something still to repay and no EMI: Continue asks once, with the box marked; a second Continue goes on */
+{const o=obContinue; obContinue=function(){try{const ob=state.onboard; if(ob&&ob.step==='own'){const M=p4e2fEmiMiss(), key=M.map(l=>l.id).join(',');
+  if(M.length&&p4e2fAsked!==key){p4e2fAsked=key; obFoc=`[data-obf="loans:${M[0].id}:emi"]`; render(); requestAnimationFrame(()=>{const n=document.querySelector('.p4e2f-emi'); if(n) n.scrollIntoView({block:'center'})}); return}
+  if(M.length) p4e2fPast=key}}catch(e){console.error(e)}
+  return o.apply(this,arguments)}} /* round 2: the same loans are never asked about twice, even after Back */
+/* an empty Something else goal does not outlive the goals step, whichever way it is left */
+{const o=obGo; obGo=function(k){try{const ob=state&&state.onboard; if(ob&&(ob.step==='jgoal'||ob.step==='goals')&&k!==ob.step){p4e2fPruneG(ob); p4e2fGoalsDone(ob)}}catch(e){console.error(e)} return o.apply(this,arguments)}}
+{const o=obClose; obClose=function(){try{p4e2fPruneG(state&&state.onboard); p4e2fGoalsDone(state&&state.onboard)}catch(e){console.error(e)} return o.apply(this,arguments)}}
+{const a0=obAct; obAct=async function(a,t){try{const o=state&&state.onboard, d=t&&t.dataset||{};
+  if(o&&a==='goal'&&d.k==='other'&&(o.step==='jgoal'||o.step==='goals')){const b=obRows(o.goal,'other','goals').find(p4e2fBlankG);
+    if(b){state.goals=state.goals.filter(g=>g!==b); obDrop(o.goal,b.id); if(+o.jgi>0) o.jgi=Math.max(0,Math.min(+o.jgi,j2Goals().length-1)); save(); render(); return}}}catch(e){console.error(e)}
+  return a0.apply(this,arguments)}}
+{const o=j2Knows; j2Knows=function(k){try{if(state&&state.goals.some(p4e2fBlankG)) return withScenario(c=>{c.goals=c.goals.filter(g=>!p4e2fBlankG(g))},()=>o.call(this,k))}catch(e){console.error(e)} return o.apply(this,arguments)}}
+/* the setup's step bodies */
+const P4E2F_LBL={value:'Worth today',monthly:'Added each month',balance:'Still to repay',emi:'EMI a month'};
+{const o=obBody; obBody=function(k){const b=o.apply(this,arguments); try{if(!b||typeof b.b!=='string') return b; const ob=state.onboard;
+  if(k==='jgoal'||k==='goals'){const on=ob&&obRows(ob.goal,'other','goals').length>0; if(on) b.b=b.b.replace('class="ob-chip" data-ob="goal" data-k="other" aria-pressed="false"','class="ob-chip on" data-ob="goal" data-k="other" aria-pressed="true"')}
+  if(k==='own'||k==='loans'){
+    /* at a narrow width the table heading is gone: each amount box says what it is under it */
+    b.b=b.b.replace(/(?<!<span class="p4e2f-fl">)<input class="ob-amt" data-obf="(holdings|loans):([^":]+):(value|monthly|balance|emi)"[^>]*>/g,(m,l,id,f)=>`<span class="p4e2f-fl">${m}<small>${P4E2F_LBL[f]}</small></span>`);
+    const M=p4e2fEmiMiss(), asked=M.length&&p4e2fAsked===M.map(l=>l.id).join(',');
+    if(asked&&!b.b.includes('p4e2f-emi')){for(const l of M) b.b=b.b.replace(`data-obf="loans:${l.id}:emi"`,`data-obf="loans:${l.id}:emi" aria-invalid="true"`);
+      const nm=listAnd(M.map(l=>esc(LOAN_TYPES[l.type]||'loan').toLowerCase()));
+      b.b=b.b.replace(/(<div class="ob-rows ob-r4")/,`<div class="ob-note warn p4e2f-emi" role="alert">${ic('alert')}<span><b>What is the EMI on the ${nm}?</b> The EMI is what leaves your bank for it each month. Without it, Roots counts the loan as never being paid down: your money left over looks bigger than it is, and the loan stays the same until you retire. Type it in the box marked below, or ${p4e2fPast===M.map(l=>l.id).join(',')?'add it later in Loans':'press Continue again to add it later in Loans'}.</span></div>$1`)}
+    const debt=state.loans.reduce((s,l)=>s+(l.balance>0?l.balance:0),0), earn=state.members.some(m=>m.income>0);
+    if(debt>0&&earn) b.b=b.b.replace(/(<p class="ob-est">Still to repay in all: <b data-obsum="debt">[^<]*<\/b>)(<\/p>)/,'$1. Roots adds what is still to repay to the life cover each earner needs, so your family is not left with the loans.$2')}
+  if(k==='safety'&&!state.loans.some(l=>l.balance>0)&&/life cover of /.test(b.b))
+    b.b=b.b.replace(/(<div class="ob-sec"><b>Medical and life cover<\/b><span>[\s\S]*?)(<\/span><\/div>)/,'$1 Loans you add in step 4 are added to the life cover, so the family is not left with them.$2');
+  if(k==='box'||k==='done'){const debt=state.loans.reduce((s,l)=>s+(l.balance>0?l.balance:0),0), P=protection(), lf=P&&P.life.some(x=>x.earning&&x.need>0);
+    if(debt>0&&lf) b.b=b.b.replace('<div class="ob-lbl">Then invest by when you need it</div>',`<p class="ob-est p4e2f-lifen">The life cover aims include the ${fmt(debt)} still to repay on loans, so your family is not left with them.</p><div class="ob-lbl">Then invest by when you need it</div>`)}
+ }catch(e){console.error(e)} return b}}
+/* the rail's bar: the share of steps done, with the count under it (the label above says which step is open) */
+{const o=vOb; vOb=function(){let s=o.apply(this,arguments); try{const ob=state.onboard; if(ob&&typeof p4fLeft==='function'){ /* round 2: the finish screen too, where the label above already gives the count */
+  const N=OB_K.filter(k=>k!=='box').length, dn=N-p4fLeft().length, fin=ob.step==='done';
+  s=s.replace(/<div class="ob-pb" role="progressbar"([^>]*)aria-valuenow="\d+" aria-label="[^"]*"><i style="width:[^"]*"><\/i><\/div>/,(m,a)=>`<div class="ob-pb" role="progressbar"${a}aria-valuenow="${dn}" aria-label="${dn} of ${N} steps done"><i style="width:${dn/N*100}%"></i></div>${fin?'':`<div class="p4e2f-pd">${dn} of ${N} steps done</div>`}`)}}catch(e){console.error(e)} return s}}
+/* the loan form for an unpaid card bill and for money borrowed from family or friends */
+const P4E2F_LOAN={card:{emi:['Paid towards it each month (₹)','e.g. 10,000','What you pay off the bill each month. Leave it empty if you clear the whole bill with the next one.'],
+    inst:['Which bank gave the card?','e.g. The bank’s name'],ref:['Card number (the last 4 digits only)','e.g. Card ending 1234'],nominee:['Add-on card, if any (whose)','e.g. Your spouse’s add-on card'],
+    contact:['Who can help with this? (name and phone)','e.g. The helpline number on the back of the card'],notes:['Notes','e.g. Bill due on the 5th of each month']},
+  informal:{emi:['Paid back each month (₹)','e.g. 10,000','Leave it empty if no fixed amount was agreed.'],endsOn:['To be paid back by','Leave blank if no date was agreed.'],
+    inst:['Who lent it? (name and relation)','e.g. Ramesh, your uncle'],ref:['Is there a written note?','e.g. Signed note, dated March 2025'],nominee:['Who else knows about it?','e.g. Your spouse'],
+    contact:['Their phone number','e.g. 98765 43210'],notes:['Notes (what was agreed)','e.g. To be paid back when the FD matures']}};
+{const o=fmField; fmField=function(list,x,f){let r=o.apply(this,arguments); try{
+  if(list==='loans'&&x&&P4E2F_LOAN[x.type]&&Array.isArray(r)&&r.some(g=>Array.isArray(g)&&g[0]==='emi')){const K=P4E2F_LOAN[x.type];
+    r=r.flatMap(g=>{if(!Array.isArray(g)) return [g]; g=g.slice();
+      if(g[0]==='emi'){g[1]=K.emi[0]; g[3]=K.emi[1]; g[5]=K.emi[2]}
+      else if(g[0]==='endsOn'){if(!K.endsOn) return []; g[1]=K.endsOn[0]; g[5]=K.endsOn[1]}
+      return [g]})}
+  if(list==='policies'&&x&&x.type==='endow'&&Array.isArray(r)) r=r.map(g=>Array.isArray(g)&&typeof g[5]==='string'?Object.assign(g.slice(),{5:g[5].replace('under Money, Investments,','in What you own › Investments,')}):g);
+  }catch(e){console.error(e)} return r}}
+/* the Notes example fits the kind: a maturity date only where there is one */
+const P4E2F_NOTE={fd:'e.g. Matures in 2030',post:'e.g. Matures in 2030',bonds:'e.g. Matures in 2030',ppf:'e.g. Matures in 2038; can be extended',ssy:'e.g. Matures when she turns 21',ins:'e.g. Matures in 2035',chit:'e.g. Ends in 2027; our turn is already taken',
+  realestate:'e.g. Rented out since 2022; the rent agreement is in the blue file',gold:'e.g. The bangles are for our daughter',silver:'e.g. Coins kept for festivals',lent:'e.g. To be paid back by March 2027',
+  crypto:'e.g. Two-step login is on your phone',rsu:'e.g. More shares vest each April',epf:'e.g. The old employer’s PF is moved here',nps:'e.g. Tier 1 only'};
+{const o=detField; detField=function(list,x,d){try{if(Array.isArray(d)&&x){
+  if(list==='loans'&&P4E2F_LOAN[x.type]&&P4E2F_LOAN[x.type][d[0]]){const w=P4E2F_LOAN[x.type][d[0]], c=d.slice(); while(c.length<5) c.push(null); c[1]=w[0]; c[4]=w[1]; return o.call(this,list,x,c)}
+  if(list==='holdings'&&d[0]==='notes'){const c=d.slice(); while(c.length<5) c.push(null); c[4]=P4E2F_NOTE[x.cls]||'e.g. Anything to do before it can be claimed'; return o.call(this,list,x,c)}
+  if(list==='policies'&&d[0]==='notes'&&!d[4]){const c=d.slice(); while(c.length<5) c.push(null); c[4]=x.type==='health'?'e.g. The health card is in the wallet; claims go through the helpline':'e.g. Tell the agent first; the claim form is in the blue file'; return o.call(this,list,x,c)}
+  if(list==='policies'&&d[0]==='contact'&&!d[4]){const c=d.slice(); while(c.length<5) c.push(null); c[4]='e.g. Ramesh, agent, 98765 43210'; return o.call(this,list,x,c)}
+  }}catch(e){console.error(e)} return o.apply(this,arguments)}}
+if(typeof DET_KIND!=='undefined'&&DET_KIND.crypto&&DET_KIND.crypto.docs&&!DET_KIND.crypto.docs[1]) DET_KIND.crypto.docs=[DET_KIND.crypto.docs[0],'e.g. On paper, in the bank locker'];
+if(typeof UF_MONTH!=='undefined') UF_MONTH.ins='The premium, as a monthly amount: a ₹60,000 yearly premium is ₹5,000 here.';
+/* the investment form: no "may be worth" while an amount is refused */
+{const o=growTxt; growTxt=function(list,x){try{if(list==='holdings'&&x&&typeof fErr==='object'&&fErr&&Object.keys(fErr).some(k=>k.startsWith('holdings:'+x.id+':')&&/:(value|monthly|invested)$/.test(k))) return ''}catch(e){} return o.apply(this,arguments)}}
+/* round 2: once the setup has gone past a loan with no EMI, the money box and Home say the figures leave it out. An education loan
+   is left out of this (its EMI often starts only after the studies), as are a card bill and money from family (no fixed EMI). */
+function p4e2fEmiGap(){try{return (state&&state.loans||[]).filter(l=>l.balance>0&&!(l.emi>0)&&!p4e2fNoEmi(l.type)&&l.type!=='education')}catch(e){return []}}
+function p4e2fEmiWords(L){const k=[...new Set(L.map(l=>String(LOAN_TYPES[l.type]||'loan').toLowerCase()))]; return {one:L.length===1, what:(L.length===1?'the EMI on the ':'the EMIs on the ')+listAnd(k.map(esc))+(L.length>1&&k.length===1?'s':'')}}
+{const o=mbCells; mbCells=function(){const C=o.apply(this,arguments); try{const L=p4e2fEmiGap(), c=L.length&&C.find(x=>x.k==='cf'); if(c&&c.line&&!/^Add /.test(c.line)){const W=p4e2fEmiWords(L);
+  c.line+=` · leaves out ${W.what}`; c.act=`Type ${W.what} in Loans. Until then Roots counts ${W.one?'the loan':'these loans'} as never being paid down, and what is left over each month looks bigger than it is.`+(c.act&&c.st!=='ok'?' '+c.act:'');
+  if(c.st==='ok'){c.st='na'; c.word='EMI missing'; c.fill=0} c.btn=`<button class="btn primary" data-edit="loans:${esc(L[0].id)}">${W.one?'Add the EMI':'Add the EMIs'}</button>`}}catch(e){console.error(e)} return C}}
+function p4e2fEmiNote(cls){const L=p4e2fEmiGap(); if(!L.length) return ''; const W=p4e2fEmiWords(L), w=W.what.charAt(0).toUpperCase()+W.what.slice(1);
+  return `<div class="${cls}" role="note">${ic('alert')}<span><b>${w} ${W.one?'is':'are'} not typed in yet.</b> Until ${W.one?'it is':'they are'}, Roots counts ${W.one?'the loan':'these loans'} as never being paid down: the money left over each month, the loans in the years ahead and your future net worth all leave ${W.one?'the EMI':'the EMIs'} out.</span><button class="btn" data-edit="loans:${esc(L[0].id)}">${W.one?'Add the EMI':'Add the EMIs'}</button></div>`}
+{const d0=vDash; vDash=function(){const v=d0.apply(this,arguments); try{if(typeof v==='string'&&tab==='dash'&&!scope&&!(state&&state.sample)&&hasData()){const n=p4e2fEmiNote('card p4e2f-hemi'), i=v.indexOf('<div class="hm-top">'); if(n&&i>=0) return v.slice(0,i)+n+v.slice(i)}}catch(e){console.error(e)} return v}}
+/* the stop-working step: the first name (the full one in the tooltip), and "(34 now)" kept on one line */
+{const o=obBody; obBody=function(k){const b=o.apply(this,arguments); try{if(b&&typeof b.b==='string'){ /* the box's Start here line already names the missing EMI (mbCells above) */
+  if(k==='jret') for(const m of obEarners()){const full=esc(obNm(m)), a=j2Age(m), t=a!=null?` (${a} now)`:'', from=`<label class="j2-f">${full}${t}<input`;
+    if(b.b.includes(from)) b.b=b.b.replace(from,`<label class="j2-f" title="${full}"><span>${esc(agFirst(obNm(m)))}${t?`<span class="p4e2f-nw">${t}</span>`:''}</span><input`)}
+ }}catch(e){console.error(e)} return b}}
+/* p4-e2e2-forms js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */

@@ -2200,6 +2200,76 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       tab='dash'; render(); return JSON.stringify({ok,why:'money out “'+o.slice(0,60)+'”, limits '+lm.st.t+', callout “'+c.slice(60,200)+'”'})`);
   }
   /* ---- p4-e2e2-flow end ---- */
+  /* ---- p4-e2e2-forms: guided setup asks for a missing EMI, drops an empty goal; the loan form per kind; the two-windows dialog; long names ---- */
+  { const FX = require('./fixtures/agree-madeup.js');
+    await check('p4-e2e2-forms: setup asks once for a loan EMI left empty, then goes on; an empty Something else goal is not counted and is dropped when the step is left', `
+      state=defaults(); state.sample=false; state.members=[{...fmNew('members'),name:'You',rel:'self',birth:YEAR-35,income:18*LAKH}]; obNew(); obGo('own');
+      await obAct('loan',{dataset:{k:'home'}}); const l=state.loans[0]; l.balance=45*LAKH; render();
+      obContinue(); const held=state.onboard.step==='own', note=!!document.querySelector('.p4e2f-emi'), mark=!!document.querySelector('[data-obf="loans:'+l.id+':emi"][aria-invalid]');
+      obContinue(); const went=state.onboard.step!=='own';
+      obGo('own'); l.emi=38000; render(); obContinue(); const noAsk=state.onboard.step!=='own';
+      obGo('jgoal'); await obAct('goal',{dataset:{k:'home'}}); state.goals[state.goals.length-1].today=20*LAKH; await obAct('goal',{dataset:{k:'other'}});
+      const n0=state.goals.length, knows=j2Knows('jgoal'), counted=/2 goals/.test(knows), one=/1 goal\\b/.test(knows);
+      const chipOn=!!document.querySelector('[data-ob="goal"][data-k="other"].on');
+      obGo('jret'); const pruned=state.goals.length===n0-1&&!state.goals.some(p4e2fBlankG);
+      state.onboard.open=false; state=sample(); tab='dash'; render();
+      const ok=held&&note&&mark&&went&&noAsk&&!counted&&one&&chipOn&&pruned;
+      return JSON.stringify({ok,why:JSON.stringify({held,note,mark,went,noAsk,counted,one,chipOn,pruned})})`);
+    await check('p4-e2e2-forms: setup amount boxes carry their own labels; the rail bar counts the steps done; a skipped step is not a filled mark', `
+      state=defaults(); state.sample=false; state.members=[{...fmNew('members'),name:'You',rel:'self',birth:YEAR-35,income:18*LAKH}]; obNew(); obGo('own');
+      await obAct('kind',{dataset:{k:'eqmf'}}); await obAct('loan',{dataset:{k:'home'}}); render();
+      const lb=[...document.querySelectorAll('.p4e2f-fl>small')].map(x=>x.textContent), lab=['Worth today','Added each month','Still to repay','EMI a month'].every(t=>lb.includes(t)), once=!document.querySelector('.p4e2f-fl .p4e2f-fl');
+      state.onboard.done=['family','pay']; state.onboard.skip=['safety']; obGo('lock'); const pd=(document.querySelector('.p4e2f-pd')||{}).textContent||'', N=OB_K.filter(k=>k!=='box').length;
+      obGo('jgoal'); const sk=document.querySelectorAll('.p4f-prog i.skip').length, on=document.querySelectorAll('.p4f-prog i.on').length;
+      state.onboard.open=false; state=sample(); tab='dash'; render();
+      const ok=lab&&once&&pd===\`2 of \${N} steps done\`&&sk===1&&on===2;
+      return JSON.stringify({ok,why:JSON.stringify({lb,once,pd,sk,on})})`);
+    await check('p4-e2e2-forms: the loan form fits a card bill and a family loan; endowment help names Investments; Notes examples fit; no projection while an amount is refused', `
+      state=sample(); const L=t=>{const x=fmNew('loans',state.members[0].id); x.type=t; return x};
+      const F=t=>formFields('loans',L(t)).filter(g=>Array.isArray(g)&&(g[0]==='emi'||g[0]==='endsOn')), card=F('card'), inf=F('informal'), home=F('home');
+      const c1=card.length===1&&/Paid towards it each month/.test(card[0][1]), i1=inf.length===2&&inf[1][1]==='To be paid back by'&&/Paid back each month/.test(inf[0][1]), h1=home.length===2&&/EMI every month/.test(home[0][1]);
+      const dref=detField('loans',L('card'),DETAILS.loans.find(d=>d[0]==='ref')), cr=/Card number/.test(dref)&&!/Loan account/.test(dref);
+      const en={...fmNew('policies',state.members[0].id),type:'endow'}, eh=formFields('policies',en).map(g=>Array.isArray(g)?g[5]||'':'').join(' '), e1=/What you own › Investments/.test(eh)&&!/Money, Investments/.test(eh);
+      const nt=c=>{const x={...fmNew('holdings',state.members[0].id),cls:c}; return (detField('holdings',x,DETAILS.holdings.find(d=>d[0]==='notes')).match(/placeholder="([^"]*)"/)||[])[1]||''};
+      const n1=/Matures/.test(nt('fd'))&&!/Matures/.test(nt('realestate'))&&!/Matures/.test(nt('gold'))&&!/Matures/.test(nt('lent'))&&!!nt('crypto');
+      const hx={...fmNew('holdings',state.members[0].id),cls:'eqmf',value:5*LAKH,monthly:1e4}; const g0=!!growTxt('holdings',hx); fErr['holdings:'+hx.id+':value']={raw:'-5000',msg:'x'}; const g1=growTxt('holdings',hx)===''; delete fErr['holdings:'+hx.id+':value'];
+      const ok=c1&&i1&&h1&&cr&&e1&&n1&&g0&&g1;
+      return JSON.stringify({ok,why:JSON.stringify({c1,i1,h1,cr,e1,n1,g0,g1})})`);
+    await check('p4-e2e2-forms: the two-windows dialog never makes an erased copy the main button; long names: first names on the 70 / 30 chip, "See your money" for you', `
+      state=sample(); let got=null; const b0=bkAsk, raw=localStorage.getItem(KEY), d0=diskAt; bkAsk=async(t,b,btns)=>{got=btns; return ''};
+      try{localStorage.removeItem(KEY); diskAt=12345; await twoPlaces()}finally{bkAsk=b0; if(raw!=null) localStorage.setItem(KEY,raw); diskAt=d0; saveErr=''; clash=false}
+      const prim=(got||[]).find(b=>b[2]==='primary'), safe=!!prim&&prim[0]==='mine';
+      ${FX.big}
+      const two=state.members.filter(m=>!isDep(m)).slice(0,2), h=state.holdings.find(x=>x.cls!=='realestate')||state.holdings[0]; h.owner=''; h.split={[two[0].id]:70,[two[1].id]:30};
+      tab='data'; sub.data='assets'; editing={list:'holdings',id:h.id}; render(); const chip=[...document.querySelectorAll('.hd-sb')].map(b=>b.textContent).find(t=>/ 70 \\/ /.test(t))||'';
+      const first=chip===agFirst(two[0].name)+' 70 / '+agFirst(two[1].name)+' 30';
+      const me=state.members.find(m=>m.rel==='self'); editing={list:'members',id:me.id}; render(); const btn=[...document.querySelectorAll('#sheet .btn[data-scope]')].map(b=>b.textContent.trim()).join('|');
+      editing=null; state=sample(); tab='dash'; render();
+      const ok=safe&&first&&/See your money/.test(btn);
+      return JSON.stringify({ok,why:JSON.stringify({got:(got||[]).map(b=>b[0]+':'+b[2]),chip,btn})})`);
+    /* round 2 */
+    await check('p4-e2e2-forms round 2: a skipped EMI is named on the box and Home; asked once even after Back; goals typed count the step done; the finish bar; first names', `
+      state=defaults(); state.sample=false; state.members=[{...fmNew('members'),name:'Meera Raghunathan Venkatesh',rel:'self',birth:YEAR-34,income:18*LAKH}];
+      state.incomes=[]; state.expenses=[{...fmNew('expenses'),name:'Home',amount:60000}]; obNew(); obGo('own');
+      await obAct('loan',{dataset:{k:'home'}}); const l=state.loans[0]; l.balance=45*LAKH; render();
+      obContinue(); obContinue(); const went=state.onboard.step!=='own';
+      obGo('own'); const again=(document.querySelector('.p4e2f-emi')||{}).textContent||''; obContinue(); const once=state.onboard.step!=='own'&&!/Continue again/.test(again)&&/add it later in Loans/.test(again);
+      const cf=mbCells().find(c=>c.k==='cf'), box=cf.st==='na'&&cf.word==='EMI missing'&&/leaves out the EMI on the home loan/.test(cf.line);
+      obGo('box'); const boxNote=/Type the EMI on the home loan in Loans/.test((document.querySelector('.ob-pane')||{}).textContent||'');
+      obGo('jgoal'); await obAct('goal',{dataset:{k:'home'}}); state.goals[state.goals.length-1].today=20*LAKH; obGo('jret'); const gdone=state.onboard.done.includes('jgoal');
+      const lab=document.querySelector('label.j2-f[title]'), jr=!!lab&&lab.title==='Meera Raghunathan Venkatesh'&&/^Meera/.test(lab.textContent)&&!/Raghunathan/.test(lab.textContent)&&!!lab.querySelector('.p4e2f-nw');
+      obGo('done'); const N=OB_K.filter(k=>k!=='box').length, dn=N-p4fLeft().length, w=(document.querySelector('.ob-pb>i')||{style:{}}).style.width, bar=dn<N&&Math.abs(parseFloat(w)-dn/N*100)<0.01;
+      state.onboard.open=false; tab='dash'; render(); const home=/EMI on the home loan is not typed in yet/.test((document.querySelector('.p4e2f-hemi')||{}).textContent||'');
+      l.emi=38000; render(); const gone=!document.querySelector('.p4e2f-hemi')&&mbCells().find(c=>c.k==='cf').word!=='EMI missing';
+      state=sample(); tab='dash'; render(); const sampleQuiet=!p4e2fEmiGap().length&&!document.querySelector('.p4e2f-hemi');
+      ${FX.big}
+      const h=state.holdings.find(x=>x.cls!=='realestate')||state.holdings[0]; tab='data'; sub.data='assets'; editing={list:'holdings',id:h.id}; render();
+      const chips=[...document.querySelectorAll('.hd-own>.hd-seg:not(.hd-seg2) .hd-sb[data-hdown*=":m:"]')].map(b=>b.textContent), fn=chips.length>0&&chips.every(t=>state.members.some(m=>agFirst(m.name)===t));
+      editing=null; state=sample(); tab='dash'; render();
+      const ok=went&&once&&box&&boxNote&&gdone&&jr&&bar&&home&&gone&&sampleQuiet&&fn;
+      return JSON.stringify({ok,why:JSON.stringify({went,once,box,cf:[cf.st,cf.word,cf.line],boxNote,gdone,jr,bar,w,dn,home,gone,sampleQuiet,fn,chips})})`);
+  }
+  /* ---- p4-e2e2-forms end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
