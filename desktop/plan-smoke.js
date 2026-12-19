@@ -1713,6 +1713,51 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:(r.match(/ages then: [^\\n·]*/)||[''])[0]+' · '+lw.slice(0,120)})`);
   }
   /* ---- p4-agree end ---- */
+  /* ---- p4-home: Home's "Worth a look" (3 lines at most, watch-outs first), Check-up's fold, the Look closer card, the palette ---- */
+  { const FX = require('./fixtures/mix-madeup.js');
+    const RANK = `const rk={bad:0,mid:1,info:2,ok:3}, sorted=a=>a.every((x,i)=>!i||rk[a[i-1].w]<=rk[x.w]), junk=t=>/NaN|undefined|Infinity|\\[object/.test(t), words=t=>/\\b(buy|sell|selling|sold|best|recommended)\\b/i.test(t);`;
+    await check('p4-home: sample: 3 lines on Home, watch-outs first, the stress test named, "See all" counts the rest', `${S}${RANK}
+      hmStressWord(true); const X=hmLooks(); render(); const el=document.querySelector('.hm-look'), rows=el?el.querySelectorAll('.hm-lk').length:0, all=(document.querySelector('.hm-look [data-hmgo=look]')||{}).textContent||'';
+      const txt=X.all.map(x=>x.h.replace(/<[^>]+>/g,'')).join(' | ');
+      const ok=X.top.length===3&&rows===3&&X.top[0].k==='stress'&&X.top[0].w==='bad'&&sorted(X.all)&&X.top.every(x=>x.w!=='ok')&&all.includes('See all '+X.all.length)&&!junk(txt)&&!words(txt);
+      return JSON.stringify({ok,why:X.top.map(x=>x.k+':'+x.w).join(', ')+' · '+all.trim()})`);
+    await check('p4-home: an empty family has no lines and no errors; a cash-flow next step is not said twice', `${S}${RANK}
+      state=defaults(); state.members=[{id:'m1',name:'You',rel:'self',dob:'1990-01-01',work:'salaried'}]; render(); const E=hmLooks(), e0=!!document.querySelector('.hm-look:not([hidden])');
+      ${FX.single}; tab='dash'; hmStressWord(true); const X=hmLooks(), cf=mbSum().next&&mbSum().next.k==='cf';
+      const ok=E.all.length===0&&!e0&&(!cf||!X.all.some(x=>x.k==='spend'&&x.w==='bad'));
+      return JSON.stringify({ok,why:'empty '+E.all.length+' · single: next '+(mbSum().next||{}).k+', lines '+X.all.map(x=>x.k).join(',')})`);
+    for (const [name, fx] of [['single earner', FX.single], ['retired couple', FX.retired], ['big family', FX.big]]) {
+      await check(`p4-home: ${name}: lines ranked, at most 3 on Home, figures clean`, `${S}${RANK}
+        ${fx}; tab='dash'; hmStressWord(true); const X=hmLooks(); render(); const rows=document.querySelectorAll('.hm-look .hm-lk').length, txt=X.all.map(x=>x.h.replace(/<[^>]+>/g,'')).join(' | ');
+        const D=drRet(), okH=D&&D.n.proj>=D.n.corpus, ret=X.all.find(x=>x.k==='retire'), retOk=!ret||(D&&okH!==D.ok&&!/₹/.test(ret.h));
+        const ok=X.all.length>0&&X.top.length<=3&&rows===X.top.length&&sorted(X.all)&&!junk(txt)&&!words(txt)&&X.all.every(x=>hmGoSpec(x.go))&&retOk;
+        return JSON.stringify({ok,why:X.all.map(x=>x.k+':'+x.w).join(', ')+(retOk?'':' · the retirement line repeats or contradicts the headline')})`);
+    }
+    await check('p4-home: each of the 18 pages opens a page with something on it (sample and a one-person empty family)', `${W8}
+      const P=hmPageList(), bad=[]; const run=async lab=>{for(const p of P){tab='dash'; render(); const G=hmGoSpec(p.k); hmGoTo(p.k); await W(60);
+        const dlg=document.querySelector('#hoDlg'), main=(document.querySelector('main')||document.body).textContent||'';
+        if(p.k==='ro'){ if(!dlg) bad.push(lab+':ro'); if(dlg&&dlg.close) dlg.close(); if(dlg) dlg.remove(); continue }
+        if((G.t&&tab!==G.t)||main.trim().length<80) bad.push(lab+':'+p.k+'→'+tab+'/'+(sub[tab]||''))}};
+      state=sample(); await run('sample');
+      state=defaults(); state.members=[{id:'m1',name:'You',rel:'self',dob:'1990-01-01',work:'salaried'}]; render(); await run('empty');
+      return JSON.stringify({ok:P.length===18&&new Set(P.map(p=>p.k)).size===18&&!bad.length,why:P.length+' pages'+(bad.length?' · '+bad.join(' '):'')})`);
+    await check('p4-home: Check-up has the Worth a look fold and the card; Your plan has the card (no Briefs); no loan pages without a loan', `${S}
+      tab='sugg'; sub.sugg='check'; render(); const f=!!document.querySelector('.cu-more .hm-lk')&&(document.body.textContent||'').includes('Worth a look'), c1=document.querySelectorAll('#hmPages [data-hmgo]').length;
+      tab='needs'; sub.needs='plan'; render(); const c2=document.querySelectorAll('#hmPages [data-hmgo]').length, br=!!document.querySelector('#hmPages [data-hmgo=briefs]');
+      ${FX.retired}; tab='sugg'; sub.sugg='check'; render(); const noLoan=!state.loans.some(l=>l.balance>0), c3=document.querySelectorAll('#hmPages [data-hmgo=prepay],#hmPages [data-hmgo=credit]').length;
+      return JSON.stringify({ok:f&&c1===18&&c2===17&&!br&&(!noLoan||c3===0),why:'fold '+f+', Check-up '+c1+', Your plan '+c2+(br?' with Briefs':'')+', retired loan pages '+c3})`);
+    await check('p4-home: an empty family\'s Check-up fold goes once the stress tests are worked out; the header never says "all in place" before', `${S}
+      state=defaults(); state.members=[{id:'m1',name:'You',rel:'self',dob:'1990-01-01',work:'salaried'}]; hmStM={k:'',v:null}; tab='sugg'; sub.sugg='check'; render();
+      const d0=document.querySelector('details.fold[data-acc$=":hm-look"]'), h0=d0?d0.querySelector('summary').textContent:'';
+      hmStressWord(true); hmLookPatch(); const d1=document.querySelector('details.fold[data-acc$=":hm-look"]');
+      return JSON.stringify({ok:!/all in place|Nothing urgent/.test(h0)&&!d1,why:'before: '+(h0||'none')+' · after: '+(d1?'still there':'gone')})`);
+    await check('p4-home: the ⌘K palette finds every new page by its plain name', `${S}
+      const miss=hmPageList().filter(p=>!palAll(p.l).some(r=>r.g==='Pages'&&(r.l||'').toLowerCase().includes(p.l.toLowerCase()))).map(p=>p.l);
+      const E=palAll('').filter(r=>r.g==='Pages'), tgt=new Map(); let dup=[];
+      for(const p of hmPageList()){const G=hmGoSpec(p.k); if(!G||!G.t||G.el) continue; const rs=E.filter(r=>r.l.endsWith(' · '+p.l)); if(rs.length>1) dup.push(p.l)}
+      return JSON.stringify({ok:!miss.length&&!dup.length,why:(miss.length?'missing '+miss.join(', '):'all 18 found')+(dup.length?' · twice: '+dup.join(', '):'')})`);
+  }
+  /* ---- p4-home end ---- */
 
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
