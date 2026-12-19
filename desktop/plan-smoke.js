@@ -2559,6 +2559,34 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:'free '+fmt(F.total)+' · '+e.map(x=>fmt(x.base)+' → '+fmt(x.need)).join(', ')+' · cell '+C.st+' '+C.line})`);
   }
   /* ---- p4-rule-cover end ---- */
+  /* ---- p4-e2e3-home: one-person views add up to the family when a month is short, the change card's "Left each month", the health step's two aims, small fixes ---- */
+  { const FX = require('./fixtures/agree-madeup.js'), FAM = Object.keys(FX), L = `const L=f=>({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();`;
+    const SHORT = `const short=()=>{L('sample'); state.expenses.push({id:uid(),owner:'',name:'Made-up big cost',amount:2*LAKH,kind:'essential',owner:''}); state=hydrate(JSON.parse(JSON.stringify(state)))};`;
+    await check('p4-e2e3-home: the people and the shared part add up to the family path (every made-up family, and the sample with a month that costs more than comes in); a person view names the family shortfall', `${L}${SHORT}
+      const sums=f=>{f(); const F=simulate({}), ss=[...state.members.map(m=>m.id),'joint'].map(s=>simulate({scope:s})); const at=m=>Math.abs(ss.reduce((a,x)=>a+x.nom[m],0)-F.nom[m]); return Math.max(at(120),at(F.N))};
+      const R={}; for(const f of ${JSON.stringify(FAM)}) R[f]=Math.round(sums(()=>L(f))); R.short=Math.round(sums(short));
+      short(); const F=agFree(); scope=state.members[0].id; const s1=e2hShort(), tx=e2hShortTxt(totals()), sm=simulate({scope}); scope='';
+      const ok=Object.values(R).every(d=>d<5)&&F.idle<0&&s1&&/For the whole family/.test(tx)&&tx.includes(fmt(-F.idle))&&sm.tookL>0;
+      return JSON.stringify({ok,why:JSON.stringify(R)+' · idle '+F.idle+' · person short '+s1})`);
+    await check('p4-e2e3-home: the change card’s "Left each month" names the shortfall Home shows and Your plan’s steps, and they add up to the figure', `${L}${SHORT}
+      short(); const F=agFree(), Y=ypLines(), A=chFig(), C=chPropose('Ok.\\nDO: change goal | New bike | 200000 | 2028','add a goal for a new bike 2 lakh in 2028');
+      const card=chCard({chg:C},0), row=(card.match(/Left each month[\\s\\S]*?<\\/div>/)||[''])[0].replace(/<[^>]+>/g,' ');
+      const ok=F.idle<0&&Math.abs(A.free-(F.idle+Y.free-Y.need))<1&&row.includes(fmt(-F.idle))&&row.includes(fmt(Y.need))&&/as on Home/.test(row);
+      return JSON.stringify({ok,why:row.replace(/\\s+/g,' ').trim()})`);
+    await check('p4-e2e3-home: the health step ties the badge (today’s aim) to the super top-up (the aim after 45)', `${L}
+      L('sample'); const P0=protection(); for(const p of state.policies) if(p.type==='health'&&!p.employer&&!P0.parents.some(m=>m.id===p.owner)) p.cover=5*LAKH;
+      const M=drMed(), c=mbCells().find(x=>x.k==='med')||{}, a=String(c.act||'');
+      const want=M&&M.aimLater>M.aim&&M.have<M.aim;
+      const ok=want&&a.includes('closes today’s gap')&&a.includes(fmt(M.aim-M.have))&&a.includes(fmt(M.aimLater-M.aim))&&!a.includes('enough after 45 too');
+      return JSON.stringify({ok,why:(M?[M.have,M.aim,M.aimLater].map(fmt).join('/'):'no drMed')+' · '+a.slice(0,240)})`);
+    await check('p4-e2e3-home: small fixes: a 6% kind keeps its label, a long goal name is whole in the dips chips, the person tile says goals and living costs are paid, Backup for a family with only names', `${L}
+      const bar=stackBar({equity:94,debt:6,realestate:0,gold:0,cash:0,other:0}), n='Postgraduate studies abroad for Bhuvaneshwari at a university in another country', clip=e2hClip(n);
+      L('retired'); tab='dash'; scope=state.members[0].id; render(); const tile=[...document.querySelectorAll('#main .kpi')].map(k=>k.textContent).find(t=>/In \\d+ years/.test(t))||''; scope=''; render();
+      L('empty'); const top=(safeCards()||{}).top||'';
+      const ok=/<span class="e3h-sm">6%<\\/span>/.test(bar)&&clip===esc(n)&&/after goals and living costs are paid/.test(tile)&&/only your family’s names/.test(top);
+      return JSON.stringify({ok,why:tile.replace(/\\s+/g,' ').trim()+' · backup '+/only your family/.test(top)})`);
+  }
+  /* ---- p4-e2e3-home end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
