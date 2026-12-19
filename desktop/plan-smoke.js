@@ -1519,8 +1519,9 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
     for (const [name, fx] of [['single earner', FX.single], ['retired couple', FX.retired], ['big family', FX.big]]) {
       await check(`p4-home: ${name}: lines ranked, at most 3 on Home, figures clean`, `${S}${RANK}
         ${fx}; tab='dash'; hmStressWord(true); const X=hmLooks(); render(); const rows=document.querySelectorAll('.hm-look .hm-lk').length, txt=X.all.map(x=>x.h.replace(/<[^>]+>/g,'')).join(' | ');
-        const ok=X.all.length>0&&X.top.length<=3&&rows===X.top.length&&sorted(X.all)&&!junk(txt)&&!words(txt)&&X.all.every(x=>hmGoSpec(x.go));
-        return JSON.stringify({ok,why:X.all.map(x=>x.k+':'+x.w).join(', ')})`);
+        const D=drRet(), okH=D&&D.n.proj>=D.n.corpus, ret=X.all.find(x=>x.k==='retire'), retOk=!ret||(D&&okH!==D.ok&&!/₹/.test(ret.h));
+        const ok=X.all.length>0&&X.top.length<=3&&rows===X.top.length&&sorted(X.all)&&!junk(txt)&&!words(txt)&&X.all.every(x=>hmGoSpec(x.go))&&retOk;
+        return JSON.stringify({ok,why:X.all.map(x=>x.k+':'+x.w).join(', ')+(retOk?'':' · the retirement line repeats or contradicts the headline')})`);
     }
     await check('p4-home: each of the 18 pages opens a page with something on it (sample and a one-person empty family)', `${W8}
       const P=hmPageList(), bad=[]; const run=async lab=>{for(const p of P){tab='dash'; render(); const G=hmGoSpec(p.k); hmGoTo(p.k); await W(60);
@@ -1530,13 +1531,21 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       state=sample(); await run('sample');
       state=defaults(); state.members=[{id:'m1',name:'You',rel:'self',dob:'1990-01-01',work:'salaried'}]; render(); await run('empty');
       return JSON.stringify({ok:P.length===18&&new Set(P.map(p=>p.k)).size===18&&!bad.length,why:P.length+' pages'+(bad.length?' · '+bad.join(' '):'')})`);
-    await check('p4-home: Check-up has the Worth a look fold and the card; Your plan has the card; 18 links each', `${S}
+    await check('p4-home: Check-up has the Worth a look fold and the card; Your plan has the card (no Briefs); no loan pages without a loan', `${S}
       tab='sugg'; sub.sugg='check'; render(); const f=!!document.querySelector('.cu-more .hm-lk')&&(document.body.textContent||'').includes('Worth a look'), c1=document.querySelectorAll('#hmPages [data-hmgo]').length;
-      tab='needs'; sub.needs='plan'; render(); const c2=document.querySelectorAll('#hmPages [data-hmgo]').length;
-      return JSON.stringify({ok:f&&c1===18&&c2===18,why:'fold '+f+', Check-up '+c1+', Your plan '+c2})`);
+      tab='needs'; sub.needs='plan'; render(); const c2=document.querySelectorAll('#hmPages [data-hmgo]').length, br=!!document.querySelector('#hmPages [data-hmgo=briefs]');
+      ${FX.retired}; tab='sugg'; sub.sugg='check'; render(); const noLoan=!state.loans.some(l=>l.balance>0), c3=document.querySelectorAll('#hmPages [data-hmgo=prepay],#hmPages [data-hmgo=credit]').length;
+      return JSON.stringify({ok:f&&c1===18&&c2===17&&!br&&(!noLoan||c3===0),why:'fold '+f+', Check-up '+c1+', Your plan '+c2+(br?' with Briefs':'')+', retired loan pages '+c3})`);
+    await check('p4-home: an empty family\'s Check-up fold goes once the stress tests are worked out; the header never says "all in place" before', `${S}
+      state=defaults(); state.members=[{id:'m1',name:'You',rel:'self',dob:'1990-01-01',work:'salaried'}]; hmStM={k:'',v:null}; tab='sugg'; sub.sugg='check'; render();
+      const d0=document.querySelector('details.fold[data-acc$=":hm-look"]'), h0=d0?d0.querySelector('summary').textContent:'';
+      hmStressWord(true); hmLookPatch(); const d1=document.querySelector('details.fold[data-acc$=":hm-look"]');
+      return JSON.stringify({ok:!/all in place|Nothing urgent/.test(h0)&&!d1,why:'before: '+(h0||'none')+' · after: '+(d1?'still there':'gone')})`);
     await check('p4-home: the ⌘K palette finds every new page by its plain name', `${S}
       const miss=hmPageList().filter(p=>!palAll(p.l).some(r=>r.g==='Pages'&&(r.l||'').toLowerCase().includes(p.l.toLowerCase()))).map(p=>p.l);
-      return JSON.stringify({ok:!miss.length,why:miss.length?'missing '+miss.join(', '):'all 18 found'})`);
+      const E=palAll('').filter(r=>r.g==='Pages'), tgt=new Map(); let dup=[];
+      for(const p of hmPageList()){const G=hmGoSpec(p.k); if(!G||!G.t||G.el) continue; const rs=E.filter(r=>r.l.endsWith(' · '+p.l)); if(rs.length>1) dup.push(p.l)}
+      return JSON.stringify({ok:!miss.length&&!dup.length,why:(miss.length?'missing '+miss.join(', '):'all 18 found')+(dup.length?' · twice: '+dup.join(', '):'')})`);
   }
   /* ---- p4-home end ---- */
 

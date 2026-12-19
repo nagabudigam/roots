@@ -6633,6 +6633,10 @@ body[data-sec=plan] #needsOut .sc-rl a{text-decoration:none;font-weight:600;colo
 .hm-lk:hover>span{color:var(--accent)}
 .hm-lk:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 .hm-lkp{margin:6px 0 0}
+.hm-lk.wait{cursor:default;color:var(--text2)}
+.hm-lk.wait:hover>span{color:var(--text2)}
+.hm-lk.wait>.ic:first-child{opacity:.6}
+.hm-pgin{font-style:normal;font-weight:400;font-size:12.5px;color:var(--text2)}
 .card.hm-pg{margin-top:14px}
 .hm-pg>.sub{margin-bottom:12px}
 .hm-pgg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px}
@@ -23973,7 +23977,7 @@ function hmStressWord(now){
     if(w) v={w:w.v,t:String(w.t||''),more:T.filter(x=>x!==w&&SC_RANK[x.v]<=SC_RANK.short&&SC_RANK[w.v]<=SC_RANK.short).length}}}catch(e){console.error(e)}
   hmStM={k,v}; return v;
 }
-function hmStLater(){clearTimeout(hmStT); hmStT=setTimeout(()=>{try{if(!state||locked||editing) return; hmStressWord(true); hmLookPatch()}catch(e){console.error(e)}},450)}
+function hmStLater(){clearTimeout(hmStT); const go=f=>typeof requestIdleCallback==='function'?requestIdleCallback(f,{timeout:2000}):f(); hmStT=setTimeout(()=>go(()=>{try{if(!state||locked||editing) return; const k=hmStKey(); if(!(k&&hmStM.k===k)) hmStressWord(true); hmLookPatch()}catch(e){console.error(e)}}),300)}
 /* every new page from Wave 3, by the sidebar section it sits in: k, group, plain name, a short question, where it sits, icon */
 function hmPageList(){
   return [
@@ -23981,21 +23985,21 @@ function hmPageList(){
     ['years','Money in & out','Year by year','Money in and out, every year','Income & spending › Year by year','calendar'],
     ['tax','Money in & out','Tax','Old or new regime, and the tax each of you pays','Income & spending › Tax','scale'],
     ['gains','What you own','Gains','This year’s gains and the tax-free room','Investments › Gains','trend'],
-    ['bands','What you own','Our mix bands','Is each pot of money inside its band?','Investments › Our mix','pie'],
+    ['bands','What you own','Our mix','Is each pot of money inside its band?','Investments › Our mix','pie'],
     ['funds','What you own','Fund health','A score out of 100 for your funds','Investments › Fund health','bars'],
-    ['ledger','What you own','Statement files','Every file you dropped, and what it changed','Investments › Statements','file'],
+    ['ledger','What you own','Statements','Every file you dropped, and what it changed','Investments › Statements','file'],
     ['home','What you own','Rent or own','Rent or own a bigger home: what each leaves you','Property','house'],
     ['prepay','What you owe','Pay early or invest','Pay the home loan early, or invest the money?','Loans › Pay early or invest','scale'],
     ['credit','What you owe','Credit scores','What your scores mean for your loans','Loans › Your loans','gauge'],
     ['cw','Protection','If an earner cannot work','What comes in if an accident or illness stops a salary','Insurance › Other','umbrella'],
-    ['plans','Your future','Plans side by side','Try a what-if next to today','Goals & retirement › Plans','clipboard'],
+    ['plans','Your future','Plans','Try a what-if next to today','Goals & retirement › Plans','clipboard'],
     ['stress','Your future','Stress tests','Five things that could go wrong','Goals & retirement › Stress tests','gauge'],
     ['draw','Your future','Taking money out','An income from your savings once work stops','Goals & retirement › Taking money out','repeat'],
     ['rules','Your future','Our money rules','What we agreed to do when markets fall','Goals & retirement › Your plan','list'],
     ['briefs','Your future','Briefs for a professional','For a CA, a lawyer or a SEBI-registered investment adviser','Goals & retirement › Your plan','handshake'],
     ['pack','Family','If one of us is not there','What to do in the first 30 days','Family › If one of us is not there','clipboard'],
-    ['ro','Family','Read-only copy','A locked page someone can read but not change','Settings › Backup & sharing','lock']
-  ].map(([k,g,l,q,w,i])=>({k,g,l,q,w,ic:ICONS[i]?i:'file',kw:({safe:'budget limits optional',ledger:'ledger files dropped import history undo',credit:'cibil report',cw:'disability accident illness income',rules:'exit worksheet signed policy market fall',ro:'share phone locked page',briefs:'ca lawyer adviser handoff',plans:'what if compare scenarios',stress:'what if goes wrong',draw:'swp buckets pension income',home:'buy house rent',prepay:'prepay part payment',pack:'death first 30 days'})[k]||''}));
+    ['ro','Settings','Read-only copy','A locked page someone can read but not change','Settings › Backup & sharing','lock']
+  ].map(([k,g,l,q,w,i])=>({k,g,l,q,w,inn:w.split(' › ').pop()!==l?w.split(' › ').pop():'',ic:ICONS[i]?i:'file',kw:({safe:'budget limits optional',bands:'bands pots band',ledger:'statement files ledger dropped import history undo',credit:'cibil report',cw:'disability accident illness income',rules:'exit worksheet signed policy market fall',ro:'share phone locked page',briefs:'ca lawyer adviser handoff',plans:'side by side what if compare scenarios',stress:'what if goes wrong',draw:'swp buckets pension income',home:'buy house rent',prepay:'prepay part payment',pack:'death first 30 days'})[k]||''}));
 }
 /* where each page or line opens: a tab and sub-tab (and the card to scroll to), or the page's own opener */
 function hmGoSpec(k){
@@ -24032,15 +24036,17 @@ function hmLooks(){
     else if(S&&S.safe<=0&&S.take>0) add('spend','bad','wallet',`<b>Optional spending:</b> no room this month`,'safe',2);
     else{const C=typeof spChecks==='function'?spChecks():[]; const c=C[0], x=c&&spCheckHtml(c,false); if(x&&x.h) add('spchk','info','receipt',`<b>Money out:</b> ${T(x.h)}`,'spout',2)}}catch(e){console.error(e)}
   /* 3 · retirement with each account's rules and medical costs (draw) */
-  try{const X=typeof drRet==='function'?drRet():null; if(X&&isFinite(X.likely)&&isFinite(X.aim)&&X.aim>0)
-    add('retire',X.ok?'ok':'bad','umbrella',X.ok?`<b>Retirement:</b> still on track with each account’s rules and medical costs · ${fmt(X.likely)} likely against ${fmt(X.aim)} needed`:`<b>Retirement:</b> short once each account’s rules and medical costs are counted · ${fmt(X.likely)} likely against ${fmt(X.aim)} needed`,'retire',3)}catch(e){console.error(e)}
+  /* the Retirement tile and Check-up step 8 judge by needs(); say something only when drRet() judges the other way, and give no
+     second set of figures (the Retirement page shows both; making needs() and drRet() one figure is the lead's decision) */
+  try{const X=typeof drRet==='function'?drRet():null; if(X&&X.n&&isFinite(X.likely)&&isFinite(X.aim)&&X.aim>0){const okH=X.n.proj>=X.n.corpus;
+    if(okH!==X.ok) add('retire',X.ok?'info':'mid','umbrella',X.ok?'<b>Retirement:</b> may be in place once each account’s rules and the pension are counted · the headline figures do not count these yet':'<b>Retirement:</b> may be short once each account’s rules and medical costs are counted · the headline figures do not count these yet','retire',3)}}catch(e){console.error(e)}
   /* 4 · our mix bands (mix) */
   try{const B=typeof mixBands==='function'?mixBands():null; if(B&&B.pots.some(p=>p.has)){const n=B.out.length;
-    add('bands',n?'mid':'ok','pie',n?`<b>Our mix:</b> ${n===1?'one pot is':n+' pots are'} outside ${n===1?'its':'their'} band · new money goes to the short side first`:'<b>Our mix:</b> every pot is inside its band','bands',4)}}catch(e){console.error(e)}
+    add('bands',n?'mid':'ok','pie',n?`<b>Our mix:</b> ${n===1?'one pot is':n+' pots are'} outside ${n===1?'its':'their'} band · new money goes first to the pot that is short`:'<b>Our mix:</b> every pot is inside its band','bands',4)}}catch(e){console.error(e)}
   /* 5 · able and willing (mix): the questions about ups and downs */
   try{if(typeof willFam==='function'&&state.holdings.some(h=>h.value>0&&h.cls!=='realestate')&&adults().some(m=>working(m)||m.rel==='self')){const W=willFam(); if(!W.any) add('willing','info','sliders','<b>Ups and downs:</b> answer three questions, so Roots can set how much goes into shares','wl',5)}}catch(e){console.error(e)}
   /* 6 · this year's tax-free gains (tax) */
-  try{const X=typeof txReviewStep==='function'?txReviewStep():null; if(X&&X.t) {const m=/:\s*(.+)$/.exec(String(X.t)); add('tx-gains','info','trend',m?`<b>Tax-free gains to book this year:</b> ${esc(m[1])}`:esc(X.t),'txstep',6)}}catch(e){console.error(e)}
+  try{const X=typeof txReviewStep==='function'?txReviewStep():null; if(X&&X.t) {const m=/:\s*(.+)$/.exec(String(X.t)); add('tx-gains','info','trend',m?`<b>Tax-free gains you can still take this year:</b> ${esc(m[1])}`:esc(X.t),'txstep',6)}}catch(e){console.error(e)}
   /* 7 · statements due (files): counts only, no amounts */
   try{const F=typeof flNext==='function'?flNext():[], due=F.filter(r=>!(r.t>Date.now())), n=due.reduce((s,r)=>s+(r.n||1),0);
     if(n) add('files','info','file',`<b>Statements:</b> ${n===1?'one is':n+' are'} due · drop ${n===1?'it':'them'} in Investments › Statements`,'ledger',7)}catch(e){console.error(e)}
@@ -24054,22 +24060,23 @@ function hmLooks(){
   try{const F=typeof fhScore==='function'?fhScore():null; if(F&&F.ok&&isFinite(F.score)){const n=(F.lost||[]).length;
     add('funds',n?'info':'ok','bars',`<b>Fund health:</b> your funds score ${Math.round(F.score)} out of 100${n?` · ${n} ${n===1?'thing':'things'} to look at`:''}`,'funds',10)}}catch(e){console.error(e)}
   const R={bad:0,mid:1,info:2,ok:3}; L.sort((a,b)=>R[a.w]-R[b.w]||a.o-b.o);
-  return {all:L,top:L.filter(x=>x.w!=='ok').slice(0,3),watch:L.filter(x=>x.w==='bad'||x.w==='mid').length,pending};
+  const top=L.filter(x=>x.w!=='ok'); if(pending&&top.length) top.unshift({k:'stress-wait',w:'wait',ic:'gauge',h:'<b>Stress tests:</b> working out…',go:'stress',o:1});
+  return {all:L,top:top.slice(0,3),watch:L.filter(x=>x.w==='bad'||x.w==='mid').length,pending};
 }
 function hmLkIc(x){return ic(x.w==='bad'?'alertc':x.w==='mid'?'alert':x.w==='ok'?'okc':x.ic)}
 function hmLkWord(w){return {bad:'Watch out',mid:'Watch out',info:'Worth a look',ok:'In place'}[w]||''}
-function hmLkRow(x){return `<button type="button" class="hm-lk ${x.w}" data-hmgo="${esc(x.go)}" data-hmk="${esc(x.k)}" aria-label="${esc(hmLkWord(x.w))}: ${esc(x.h.replace(/<[^>]+>/g,''))}">${hmLkIc(x)}<span>${x.h}</span>${ic('chev')}</button>`}
+function hmLkRow(x){if(x.w==='wait') return `<div class="hm-lk wait" aria-busy="true">${ic(x.ic)}<span>${x.h}</span></div>`; return `<button type="button" class="hm-lk ${x.w}" data-hmgo="${esc(x.go)}" data-hmk="${esc(x.k)}" aria-label="${esc(hmLkWord(x.w))}: ${esc(x.h.replace(/<[^>]+>/g,''))}">${hmLkIc(x)}<span>${x.h}</span>${ic('chev')}</button>`}
 /* Home: under "Your next step", at most 3 lines; "See all" opens the full list in Check-up */
 function hmLookHTML(X){
   X=X||hmLooks(); if(!X.top.length) return X.pending?'<div class="hm-look hm-lkw" data-hml="home" hidden></div>':'';
-  const more=X.all.length-X.top.length;
+  const more=X.all.length-X.top.filter(x=>x.w!=='wait').length;
   return `<div class="hm-look" data-hml="home"><div class="hm-lkh"><b>Worth a look</b>${more>0?`<button type="button" class="lnk" data-hmgo="look">See all ${X.all.length} ›</button>`:''}</div>${X.top.map(hmLkRow).join('')}</div>`;
 }
 /* Check-up: every line, in one fold */
 function hmLookFold(){
   const X=hmLooks(); if(!X.all.length&&!X.pending) return '';
-  const st=X.watch?{t:`${X.watch} watch-out${X.watch>1?'s':''}`,k:X.all.some(x=>x.w==='bad')?'bad':'mid'}:{t:'Nothing urgent',k:'na'};
-  const fig=X.all.filter(x=>x.w!=='ok').length?`${X.all.filter(x=>x.w!=='ok').length} to look at${X.all.some(x=>x.w==='ok')?` · ${X.all.filter(x=>x.w==='ok').length} in place`:''}`:'all in place';
+  const st=X.watch?{t:`${X.watch} watch-out${X.watch>1?'s':''}`,k:X.all.some(x=>x.w==='bad')?'bad':'mid'}:X.pending?null:{t:'Nothing urgent',k:'na'};
+  const fig=X.pending&&!X.all.length?'Working out…':X.all.filter(x=>x.w!=='ok').length?`${X.all.filter(x=>x.w!=='ok').length} to look at${X.all.some(x=>x.w==='ok')?` · ${X.all.filter(x=>x.w==='ok').length} in place`:''}`:X.pending?'Working out…':'all in place';
   const inner=`<div class="hm-look hm-lkall" data-hml="all"><p class="hint">From the pages that go deeper than the money box. Watch-outs first; each line opens its page.</p>${X.all.map(hmLkRow).join('')}${X.pending?'<p class="hint hm-lkp">Working out the stress tests…</p>':''}</div>`;
   return fold('hm-look','Worth a look',fig,st,inner,{icon:'eye'});
 }
@@ -24077,14 +24084,14 @@ function hmLookFold(){
 function hmLookPatch(){
   for(const el of document.querySelectorAll('#main [data-hml]')){const X=hmLooks();
     if(el.dataset.hml==='home'){const h=hmLookHTML(X); if(h) el.outerHTML=h; else el.remove()}
-    else{const d=el.closest('details.fold'); if(d){const t=document.createElement('template'); t.innerHTML=hmLookFold(); const n=t.content.firstElementChild; if(n){n.open=d.open; d.replaceWith(n)}}}}
+    else{const d=el.closest('details.fold'); if(d){const t=document.createElement('template'); t.innerHTML=hmLookFold(); const n=t.content.firstElementChild; if(n){n.open=d.open; d.replaceWith(n)} else d.remove()}}}
   try{if(typeof p3sBalance==='function') p3sBalance()}catch(e){}
 }
 /* the "Look closer" card: every new page, by sidebar section */
 function hmPagesCard(where){
-  const P=hmPageList(), G=[...new Set(P.map(p=>p.g))];
+  const loan=state.loans.some(l=>l.balance>0), P=hmPageList().filter(p=>!(where==='plan'&&p.k==='briefs')&&(loan||(p.k!=='prepay'&&p.k!=='credit'))), G=[...new Set(P.map(p=>p.g))];
   return `<div class="card hm-pg noprint" id="hmPages"><h2>Look closer</h2><p class="sub">${where==='plan'?'The pages behind this plan':'The pages behind these checks'}, by where they sit. Each opens the page itself.</p>
-    <div class="hm-pgg">${G.map(g=>`<div class="hm-pgc"><div class="hm-pgh">${esc(g)}</div>${P.filter(p=>p.g===g).map(p=>`<button type="button" class="hm-pgl" data-hmgo="${p.k}" title="${esc(p.w)}">${ic(p.ic)}<span><b>${esc(p.l)}</b><small>${esc(p.q)}</small></span></button>`).join('')}</div>`).join('')}</div></div>`;
+    <div class="hm-pgg">${G.map(g=>`<div class="hm-pgc"><div class="hm-pgh">${esc(g)}</div>${P.filter(p=>p.g===g).map(p=>`<button type="button" class="hm-pgl" data-hmgo="${p.k}" title="${esc(p.w)}">${ic(p.ic)}<span><b>${esc(p.l)}${p.inn?` <i class="hm-pgin">in ${esc(p.inn)}</i>`:''}</b><small>${esc(p.q)}</small></span></button>`).join('')}</div>`).join('')}</div></div>`;
 }
 /* Home: the list joins the next-step card (after Our steps' late line, if any) */
 {const h0=hmNext; hmNext=function(S){const v=h0.apply(this,arguments);
@@ -24104,10 +24111,10 @@ function hmPagesCard(where){
 {const p0=palAll; palAll=function(q){const out=p0.apply(this,arguments);
   try{if(!state) return out; const words=String(q||'').toLowerCase().split(/\s+/).filter(Boolean), have=new Set(out.map(r=>r.l));
     const sec={'Income & spending':1,'Investments':1,'Loans':1,'Insurance':1,'Goals & retirement':1,'Family':1,'Property':1,'Settings':1};
-    const rows=hmPageList().map(p=>{const s=p.w.split(' › ')[0], l=(sec[s]?s+' · ':'')+p.l, G=hmGoSpec(p.k), same=G&&G.t&&!G.el&&shPages().find(x=>x[0]===G.t&&x[1]===G.s&&String(x[2]).endsWith(' · '+p.l));
+    const rows=hmPageList().map(p=>{const s=p.w.split(' › ')[0], l=(sec[s]?s+' · ':'')+(p.inn&&p.inn!==s?p.inn+' · ':'')+p.l, G=hmGoSpec(p.k), same=G&&G.t&&!G.el&&shPages().find(x=>x[0]===G.t&&x[1]===G.s);
       return {g:'Pages',ic:p.ic,l:same?same[2]:l,k:'',old:p.l+' '+p.q+' '+p.w+' '+p.kw,run:()=>hmGoTo(p.k),same:!!same}});
     const hit=r=>words.every(w=>(r.l+' '+r.old+' '+r.g).toLowerCase().includes(w));
-    const add=words.length?rows.filter(r=>hit(r)&&!(r.same&&have.has(r.l))).slice(0,4):rows.filter(r=>!r.same&&!have.has(r.l));
+    const add=words.length?rows.filter(r=>hit(r)&&!have.has(r.l)).slice(0,4):rows.filter(r=>!r.same&&!have.has(r.l));
     if(!add.length) return out;
     if(words.length){let i=out.findIndex(r=>r.g!=='Pages'); if(i<0) i=out.length; out.splice(i,0,...add.map(r=>{r.same=undefined; return r})); return out}
     for(const r of add){const s=r.l.split(' · ')[0]; let i=-1; out.forEach((x,j)=>{if(x.g==='Pages'&&x.l.split(' · ')[0]===s) i=j}); if(i<0) i=out.map(x=>x.g).lastIndexOf('Pages'); out.splice(i+1,0,r)}
