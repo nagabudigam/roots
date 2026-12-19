@@ -36,19 +36,19 @@ Totals of the 14 apps shown in the tables, from the same research: INDmoney 12.9
 ## What each area says
 
 - **A Getting data in** (others do more today). Indian apps pull holdings in automatically; Roots never links to a bank or broker, by design. In 1.2.3 you type values or drop in a broker file. Built on main: consolidated statement, EPF, NPS and bank statement files, read on your Mac.
-- **B Net worth** (roots ties today). Roots is the only app found that splits a joint holding between people. Built on main: a yearly return on each holding, fair yardsticks, and a source and date under every figure.
+- **B Net worth** (Roots ties today). Roots is the only app found that splits a joint holding between people. Built on main: a yearly return on each holding, fair yardsticks, and a source and date under every figure.
 - **C Cash flow and budgets** (others do more today). Roots plans income and spending; it is not a ledger. Built on main: regular payments found in bank statements, up to four limits on optional spending, and every year of your money laid out. Full category budgets are not planned.
 - **D Goals** (others do more today). Each goal already has its own price rise; only NaviPlan, Boldin and ProjectionLab were found doing the same. Built on main: goal priority, money set aside for each goal, and a one-page plan.
 - **E Retirement** (others do more today). No Indian app found tests the chance your money lasts; Roots 1.2.3 does. Boldin and ProjectionLab go deeper on taking money out. Built on main: a plan for taking money out, each account’s rules and medical costs after work.
 - **F Investment mix** (others do more today). ET Money diagnoses funds more deeply today. Built on main: a band for each pot, a fund health score, costs in rupees and checks for too much in one place. Roots never names a fund, by design.
 - **G Tax** (others do more today). Roots’ weakest area today: one card for tax-saving investments. Built on main: old or new regime for each earner, a gains page and a yearly step to book tax-free gains, all to be checked by a CA. Filing is not planned.
-- **H Insurance** (roots leads today). Roots is the only app found that works out cover gaps from the family’s own figures and also reads the policy. It earns nothing from insurance. Built on main: keep or close an old policy, and what happens if an earner cannot work.
+- **H Insurance** (Roots leads today). Roots is the only app found that works out cover gaps from the family’s own figures and also reads the policy. It earns nothing from insurance. Built on main: keep or close an old policy, and what happens if an earner cannot work.
 - **I Loans** (others do more today). Credit-score apps own this area; Roots never fetches a score. 1.2.3 tracks EMIs. Built on main: pay a loan early or invest, rent or own a bigger home, and scores you type in from your own report.
-- **J Will, nominees and family file** (roots leads today). No app found keeps a nominee register across every holding, policy and loan. Built on main: an “if one of us is not there” pack and a password-locked read-only copy. Roots does not draft Wills.
+- **J Will, nominees and family file** (Roots leads today). No app found keeps a nominee register across every holding, policy and loan. Built on main: an “if one of us is not there” pack and a password-locked read-only copy. Roots does not draft Wills.
 - **K What-ifs and stress tests** (others do more today). Global planners are strongest here today, and no Indian investing app found offers stress tests. Built on main: plans side by side, five stress tests and your plan replayed through past Indian markets.
 - **L Advice and help** (others do more today). Roots’ assistant runs on your Mac and knows your figures. It gives no personal advice, by design. Built on main: it may propose a change from a short list, which waits for your approval.
-- **M Reviews and reminders** (roots leads today). Roots has the fullest review cycle found. Other apps send more alerts; Roots sends no market alerts, by design. Built on main: what each statement changed, and when a fresh one is due.
-- **N Privacy** (roots ties today). Ties the strongest local-first apps, and is the only one found with Indian depth. Encryption is optional and off by default.
+- **M Reviews and reminders** (Roots leads today). Roots has the fullest review cycle found. Other apps send more alerts; Roots sends no market alerts, by design. Built on main: what each statement changed, and when a fresh one is due.
+- **N Privacy** (Roots ties today). Ties the strongest local-first apps, and is the only one found with Indian depth. Encryption is optional and off by default.
 - **O Platform and price** (others do more today). Free and open source, with no fees or commissions. Mac only, by design, and not yet notarised by Apple.
 
 ## Roots’ cells, from the code
@@ -184,7 +184,7 @@ Sources for the other apps in this area: [IndMoney blog](https://www.indmoney.co
 | Help with forgotten or unclaimed money | Y (1.2.3) | A checklist and the official sites for unclaimed money |
 | Hand-off to heirs, or a read-only copy | P → Y (on main) | 1.2.3 has the Family Report PDF; main adds an “if one of us is not there” pack and a password-locked read-only copy |
 
-Sources for the other apps in this area: [Yellow](https://getyellow.in/), [1 Finance](https://1finance.co.in/), [Origin](https://useorigin.com/), [Acorns](https://www.acorns.com/learn/acorns/is-acorns-worth-it/), [Kubera help](https://help.kubera.com/article/10-ensure-safe-transfer-portfolio-to-beneficiary), [Boldin](https://www.boldin.com/release-notes), [MF Central](https://apps.apple.com/in/app/mfcentral-mutual-fund-app/id1600859014), [SetIndiaBiz](https://www.setindiabiz.com/blog/online-will-making-india).
+Sources for the other apps in this area: [Yellow](https://getyellow.in/), [1 Finance](https://1finance.co.in/), [Origin](https://useorigin.com/), [Kubera help](https://help.kubera.com/article/10-ensure-safe-transfer-portfolio-to-beneficiary), [Boldin](https://www.boldin.com/release-notes), [MF Central](https://apps.apple.com/in/app/mfcentral-mutual-fund-app/id1600859014), [SetIndiaBiz](https://www.setindiabiz.com/blog/online-will-making-india).
 
 ### K What-ifs and stress tests
 

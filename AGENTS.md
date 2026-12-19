@@ -6,7 +6,7 @@ Guidance for AI coding agents and human contributors working on Roots. Read this
 
 Roots is a private family net-worth tracker for Indian families: investments, loans, insurance, goals, a plan, a
 check-up and a Family file (what to do if someone dies). It is a **Mac-only Electron app**. The whole UI is one file,
-`www/index.html` (HTML + CSS + vanilla JS, ~626 KB, no framework). The Mac side is `desktop/*.js`. Ask Roots is an
+`www/index.html` (HTML + CSS + vanilla JS, about 3.2 MB and 25,800 lines in Dec 2026, no framework). The Mac side is `desktop/*.js`. Ask Roots is an
 assistant that runs on a local model (Ollama or LM Studio on `127.0.0.1`).
 
 Design docs: `docs/HLD.md`, `docs/LLD.md`, `docs/SECURITY.md`, `docs/DEVELOPMENT.md`.
@@ -39,6 +39,7 @@ desktop/voice.js      read-aloud: local speech model or macOS say
 desktop/remind.js     reminders as notifications, Dock badge
 desktop/report.js     Family Report PDF (printToPDF in a hidden, script-free window)
 desktop/docs.js       policy PDFs: encrypted files in Roots data/docs, locked viewer window (rootsdoc://), Save a copy
+desktop/handoff.js    hand-offs (p3-handoffs): save the locked read-only copy (0600), Share it, Show in Finder
 www/vendor/pdfjs/     pdf.js 6.5.438 (Apache-2.0, owner-approved), reads policy PDF text; see THIRD_PARTY_NOTICES.md
 desktop/build.mjs     copy www, icon, package, ad-hoc sign, dmg
 desktop/*smoke.js     end-to-end tests
@@ -60,12 +61,14 @@ Block markers inside `www/index.html` (search for them):
 | `p3-ui-shell`, `p3-ui-flow`, `p3-ui-checkup`, `p3-ui-invest`, `p3-ui-owe`, `p3-ui-plan`, `p3-ui-family`, `p3-ui-forms` | Layout only, one per page group |
 | `p3-draw`, `p3-life`, `p3-steps`, `p3-handoffs` | Taking money out; year by year, cannot work, keep or close, rent or own, what applies; Our steps; briefs, pack, locked copy, phone page (Wave 4) |
 | `p3-tax`, `p3-scen`, `p3-loan`, `p3-mix`, `p3-funds`, `p3-spend`, `p3-files` | Tax and gains; plans and stress tests; pay early or invest, credit scores; bands, fit, money rules; fund score and costs; regular payments and limits; file ledger and Ask change cards |
-| `p4-<name>` | Wave 4 blocks, added here and in `docs/LLD.md` §19.4 as each merges. `p4-docs` is the last check in `desktop/plan-smoke.js` (no block in `index.html`) |
+| `p4-engine`, `p4-agree` | Wave 4: `needs()` is the one retirement answer (each account's rules, medical costs); one owner for the investments total and gain (`agInv`) and the money left over (`agFree`) |
+| `p4-home`, `p4-ask`, `p4-learn` | Wave 4: Home's "Worth a look" and the "Look closer" card; Ask Roots knows every new page; Roots' own Learn notes and four new Family Report parts |
+| `p4-docs` | The last check in `desktop/plan-smoke.js` (no block in `index.html`). A new `p4-<name>` adds a row here and in `docs/LLD.md` §19.4 in the same commit, or plan-smoke fails |
 
-## Editing the 600 KB single file
+## Editing the single file
 
 - **Targeted edits only.** Find the function by name, change the minimum, do not reformat, re-indent or reorder.
-- **CSS:** insert new rules **before the FIRST `</style>`** (around line 6617). There is a second `</style>` inside a
+- **CSS:** insert new rules **before the FIRST `</style>`** (line 6617 on 19 Dec 2026; it moves as blocks are added, so search for it). There is a second `</style>` inside a
   JavaScript template string (the Family file print copy, `guideDoc()`) and another in `reportHTML()`; inserting
   there breaks the app.
 - **JS:** insert new blocks **just before `function pageHead(){`**, with a marker (`/* p4-<name> js start */` … `js end` for Wave 4).

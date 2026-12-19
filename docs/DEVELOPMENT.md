@@ -100,7 +100,7 @@ functions, or a test entry that calls them through `executeJavaScript` with fixe
 
 ### The single file
 
-`www/index.html` is ~626 KB. Treat it with care:
+`www/index.html` is about 3.2 MB and 25,800 lines (Dec 2026). Treat it with care:
 
 - **Make targeted edits.** Find the function by name; change only what you need. Do not reformat or re-indent.
 - **Blocks are marked with comments.** CSS: `/* ================= Roots theme: Clean ================= */`,

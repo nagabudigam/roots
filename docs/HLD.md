@@ -133,8 +133,9 @@ Roots never downloads models itself. An optional whisper.cpp server on port 8178
 ### 4.6 Feature blocks (build plan 3)
 
 Work after 1.2.3 is added as marked blocks inside `www/index.html` (`/* p3-<name> … */`, and `/* p4-<name> … */`
-for Wave 4). Each block has a CSS part and a JS part, adds to the app by wrapping existing functions, and keeps its
-new fields optional so any older record still opens. The blocks, their owner functions and their state fields are
+for Wave 4). Most blocks have a CSS part and a JS part; a few have only one (`p3-w0` and `p3-lead`
+have no CSS, `p3-lead-ui` has no JS). Each adds to the app by wrapping existing functions, and keeps its new fields
+optional so any older record still opens. The blocks, their owner functions and their state fields are
 listed in [LLD.md](LLD.md) §19; `AGENTS.md` lists the markers.
 
 ```mermaid
@@ -326,7 +327,7 @@ These paths are kept because removing them is risky in a single file, but new wo
 
 | Decision | Reason | Cost |
 |---|---|---|
-| One HTML file, no framework | No build step, no dependencies to audit, the app opens in any browser for checks. | A 600 KB file; edits must be careful (see [DEVELOPMENT.md](DEVELOPMENT.md)). |
+| One HTML file, no framework | No build step, no dependencies to audit, the app opens in any browser for checks. | A 3 MB file; edits must be careful (see [DEVELOPMENT.md](DEVELOPMENT.md)). |
 | Re-render from strings | Simple mental model; state is the only source of truth. | Focus and scroll must be restored by hand (`focusKey`, `focusBack`). |
 | Envelope encryption with slots | Several people and a recovery key can open the same data without re-encrypting it. | Slot names are visible in the file header (needed for the "Who's opening?" screen). |
 | LLM in the main process | The page stays fully offline; only `host.js` can reach `127.0.0.1`. | Streaming has to be relayed over IPC. |

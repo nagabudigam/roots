@@ -857,11 +857,13 @@ There are no unit tests for the calculation engine yet; `plan-smoke.js` checks t
 
 ## 19. Plan blocks (build plan 3, Waves 0 to 4)
 
-The work after 1.2.3 lives in marked blocks in `www/index.html`. Each block has a CSS part (before the first
+The work after 1.2.3 lives in marked blocks in `www/index.html`. Most blocks have a CSS part (before the first
 `</style>`) and a JS part (before `function pageHead(){`), marked `/* p3-<name> css */ … /* p3-<name> css end */` and
-`/* p3-<name> js start */ … /* p3-<name> js end */`. Short `/* p3-<name>: … */` comments mark one-line changes inside
-older functions. Wave 4 blocks use `p4-<name>`; none is on `main` yet (19 Dec 2026), and each Wave 4 area adds its
-row here and in `AGENTS.md` when it merges. `plan-smoke.js` checks that every marker is named in both files.
+`/* p3-<name> js start */ … /* p3-<name> js end */`; a few have only one (`p3-w0` and `p3-lead` have no CSS part,
+`p3-lead-ui` has no JS part). Short `/* p3-<name>: … */` comments mark one-line changes inside older functions (most
+of `p3-w0` and part of `p3-fix1` are such comments). Wave 4 blocks use `p4-<name>`; §19.4 lists the five Wave 4 areas
+that change `www/index.html` (written from their branches on 19 Dec 2026, before they merge). A new `p4-<name>` adds its
+row there and in `AGENTS.md`; `plan-smoke.js` checks that every marker is named in both files.
 
 ### 19.1 Rules every block keeps
 
@@ -931,10 +933,17 @@ State added in `defaults()`: `assume`, `prices`, `rules`, `reviews [{at,snap}]`,
 | `p3-spend` | Regular payments, safe to spend, limits | `spRegular`, `spChecks`, `spHealthAside`, `spSafe`, `spLimitsNow`, `spGiveWay` | `state.bankReg` (one-way payee keys, 6 months), `bankSeen` by month, `spLimits` (≤4), `spSpent`, `bankChk`, `bankRemind` |
 | `p3-files` | File ledger in Statements; Ask Roots change cards | `flRows`, `flRowInfo`, `flSum`, `flNext`, `flUndoPlan`, `flUndo`, `flRowOf`, `chAmounts`, `chDates`, `chYears`, `chPropose`, `chEffect`, `chApprove`, `chUndo` (wraps `hydrate` with `flNoNames`) | `state.files` (≤400 rows, 2 years, no file names), `state.askLog`, `state.askRem` |
 
-### 19.4 Wave 4
+### 19.4 Wave 4 (join-up)
 
-| Marker | Where | What |
-|---|---|---|
-| `p4-docs` | `desktop/plan-smoke.js`, `docs/`, `site/` | This section, `docs/COMPARISON.md` and `site/compare.html`; the last plan-smoke check. No change to `www/index.html` |
+No Wave 4 block adds a state field: each reads the owners above and saves nothing new, so older records open unchanged.
 
-Other Wave 4 areas add a row here (marker, pages, owner functions, state) when their block reaches `main`.
+| Marker | Pages | Owner functions (wrapped or changed in place) | State it adds |
+|---|---|---|---|
+| `p4-engine` | Retirement, Taking money out, Home, Check-up, Our steps and every other reader of `needs()` | `needs()` is now the one retirement answer: the one-pool figure (`needsRaw`) carried through each account's rules and medical costs (`drRet`); it returns `proj`, `corpus`, `gap`, `extra`, `out`, `adj` (pass to `simulate`/`monteCarlo` for the same path), `raw`, `eng`. Also `engRaw()`, `engAdj(X,n)`, `careTermY()`, `penIncome()` (a pension in Money in is netted like rent) | none |
+| `p4-agree` | Home, Investments, Check-up › Money box, Your plan, Goals, Loans, Ask Roots | One figure, one owner: `agInv(sc)` (investments total and gain), `agFree()` (money left over each month), `agLoCard()`, `agMonths()`, `agGoalT()`, `agFirst()`. Changed in place: `taxAsOf`, `fundCard`, `loanInfo`, `retireInfo`, `ydHTML`, `mbCells`, `mbSum`, `mbLadder`, `cuLadder`, `ypLines`, `gainCard`, `vDash`, `ownTiles`, `ownTileHTML`, `ownTileFold`, `ownHoldings`, `rtCard`, `planAskLines` | none |
+| `p4-home` | Home ("Worth a look"), Check-up › Money box (its fold and the "Look closer" card), Your plan, ⌘K | `hmLooks()` (the lines, ranked), `hmPageList()` (every Wave 3 page by sidebar section), `hmGoTo(k)`, `hmStressWord()` (the stress tests' worst word, worked out once after Home draws) | none (an in-memory cache keyed on a hash of the record) |
+| `p4-ask` | Ask Roots on every page | `P4_GO` and `P4_GO_AT` (a GO target for each new page, with what to set before it draws and where to scroll), `p4AskKey()`, `P4_PAGE[key]()` (a few plain-text lines from the page's owner functions), `p4AskLines()`, `askSugg()` (the page's starter questions, which `askChips` and `askNextChips` use); wraps `askGoTo` and `askPage` | none; the model still sees text only, and only the approval-gated `DO:` change can save |
+| `p4-learn` | Learn ("Roots' notes"), a "Learn ›" link on each newer page, the Family Report PDF | `rnBook()`, `rnTopics()`, `rnFill(s)` (tax figures from `rule()`, never typed), `rnHelp()`, `rpt4Sections()` (Your plan, Tax, Our money rules, Taking money out); notes in `www/knowledge/roots-notes.js`; wraps `lnTopic`, `lnList`, `vLearn`, `lnOpenTopic`, `lnFull`, `lnTopics`, `lnShelfOf`, `bkNote`, `kbText`, `reportHTML`, `render` | none |
+| `p4-docs` | `desktop/plan-smoke.js`, `docs/`, `site/` | This section, `docs/COMPARISON.md` and `site/compare.html`; the last plan-smoke check. No change to `www/index.html` | none |
+
+A later `p4-<name>` adds its row here and in `AGENTS.md` in the same commit as its block; `plan-smoke.js` fails until it does.

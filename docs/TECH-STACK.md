@@ -54,7 +54,7 @@ Electron features used:
 
 ## 3. UI: no framework
 
-`www/index.html` is about 626 KB and 5,350 lines: ~1,500 lines of CSS and one `<script>` block. No React, Vue,
+`www/index.html` is about 3.2 MB and 25,800 lines (Dec 2026): about 6,600 lines of CSS and one main `<script>` block. No React, Vue,
 Svelte, jQuery, Tailwind, bundler, transpiler or type checker.
 
 Why: no build step, no dependency tree to audit for an app that holds a family's finances, nothing to download at

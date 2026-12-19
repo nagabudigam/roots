@@ -1514,11 +1514,14 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       (noLld.length ? ' · missing from LLD: ' + noLld.join(' ') : '') + (noAgents.length ? ' · missing from AGENTS: ' + noAgents.join(' ') : ''));
     const page = rd('site/compare.html'), css = rd('site/site.css');
     const remote = [...(page + css).matchAll(/(?:src\s*=\s*["']?\s*(?:https?:)?\/\/|<link[^>]+href\s*=\s*["']?\s*(?:https?:)?\/\/|url\(\s*["']?\s*(?:https?:)?\/\/|@import)[^\s"')>]*/gi)].map(m => m[0]);
-    const banks = [...page.matchAll(/\b(?:SoFi|HDFC|ICICI|SBI|Kotak|Vanguard|Fidelity|Schwab)\b|\bLIC\b|hdfc|icici|sbi-|sofi\./gi)].map(m => m[0]);
+    /* banks, neobanks and broker-banks from the research table's rows (and the bank-run funds and insurer), in text and links,
+       on the page and in both other files it is made with */
+    const bankRe = /\b(?:SoFi|HDFC|ICICI|SBI|YONO|Kotak|Axis Bank|Vanguard|Fidelity|Schwab|Revolut|Monzo|Trade Republic|Scalable Capital|Fi Money|Jupiter|Acorns)\b|\bLIC\b|hdfc|icici|sbi-|sofi\.|revolut\.|monzo\.|acorns\.|traderepublic|scalable\.capital|fi\.money|jupiter\.money/gi;
+    const banks = ['site/compare.html', 'docs/COMPARISON.md', 'site/compare-table.csv'].flatMap(f => [...rd(f).matchAll(bankRe)].map(m => f.split('/').pop() + ':' + m[0]));
     const nav = ['index', 'guide', 'install', 'privacy'].filter(p => !rd(`site/${p}.html`).includes('href="compare.html"'));
     n++; ok = !remote.length && !banks.length && !nav.length && /As of <b>\d{1,2} \w+ 20\d\d<\/b>/.test(page) && (page.match(/class="cmp-card /g) || []).length === 15 && (page.match(/class="cmp-det"/g) || []).length === 15;
     if (!ok) fails++;
-    console.log(`${ok ? 'PASS' : 'FAIL'} p4-docs: compare.html is dated, has 15 area cards and 15 folded tables, loads nothing remote, names no bank, and every page links to it` +
+    console.log(`${ok ? 'PASS' : 'FAIL'} p4-docs: compare.html is dated, has 15 area cards and 15 folded tables, loads nothing remote, names no bank (page, COMPARISON.md, CSV), and every page links to it` +
       (remote.length ? ' · remote: ' + remote.join(' ') : '') + (banks.length ? ' · names: ' + banks.join(' ') : '') + (nav.length ? ' · no link on: ' + nav.join(' ') : ''));
   }
   /* ---- p4-docs end ---- */

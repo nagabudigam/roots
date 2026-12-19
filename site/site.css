@@ -352,25 +352,10 @@ section { padding: 110px 0; }
 .pill-row li { font-size: 14px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); color: var(--text-2); background: var(--surface); }
 @media (max-width: 860px) { .ask-grid { grid-template-columns: 1fr; gap: 40px; } }
 
-/* ---------- Comparison table ---------- */
-.table-scroll { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); -webkit-overflow-scrolling: touch; }
-.table-scroll:focus-visible { outline-offset: 2px; }
-table.compare { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 920px; font-size: 14.5px; }
-.compare th, .compare td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-.compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
-.compare thead th { font-size: 14px; color: var(--text-2); font-weight: 600; background: var(--bg-alt); white-space: nowrap; }
-.compare tbody th { font-weight: 600; color: var(--text); width: 220px; }
-.compare tbody th small { display: block; font-weight: 400; color: var(--text-3); font-size: 13px; margin-top: 2px; }
-.compare th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); }
-.compare thead th:first-child { background: var(--bg-alt); }
-.compare .roots { background: var(--accent-soft); color: var(--text); font-weight: 600; }
-.compare thead .roots { color: var(--accent-text); font-size: 15px; }
-.compare td { color: var(--text-2); }
-.compare .yes::before { content: "\2713\00a0"; color: var(--green); font-weight: 700; }
+/* ---------- Home: where Roots is weaker ---------- */
 .weaker { margin-top: 28px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; background: var(--warm-bg); color: var(--warm-text); border-radius: var(--radius); padding: 26px 28px; border: 1px solid rgba(180,83,9,.15); }
 .weaker p { margin: 0; color: var(--warm-text-2); }
 .weaker strong { color: var(--warm-text); }
-.table-note { font-size: 14px; color: var(--text-3); margin-top: 16px; }
 
 /* ---------- Install steps ---------- */
 .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 0; margin: 0; list-style: none; }
@@ -560,6 +545,9 @@ table.compare { border-collapse: separate; border-spacing: 0; width: 100%; min-w
 .cmp-feat thead .cmp-rc { text-align: center; }
 .cmp-feat thead .cmp-rc span { color: var(--accent-text); font-weight: 700; }
 .cmp-feat .cmp-gap { border-right: 1px solid var(--line); }
+/* the Feature column stays in place while the apps scroll sideways (phones, narrow windows) */
+.cmp-feat tr > :first-child { position: sticky; left: 0; z-index: 2; background-color: var(--surface); box-shadow: inset -1px 0 0 var(--line); }
+.cmp-feat thead tr > :first-child { background-color: var(--bg-alt); }
 .cmp-grp th { height: auto !important; font-size: 11px !important; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3) !important; padding: 6px 2px 0 !important; border-bottom: 0 !important; }
 .cmp-grp th[colspan] { border-bottom: 2px solid var(--line) !important; }
 .cmp-disc th, .cmp-disc td { background-image: repeating-linear-gradient(135deg, transparent 0 6px, var(--bg-alt) 6px 8px); }
@@ -648,9 +636,6 @@ table.compare { border-collapse: separate; border-spacing: 0; width: 100%; min-w
   .faq summary { font-size: 18px; }
   .prose th, .prose td { padding: 10px 8px; }
   .prose td:first-child { white-space: normal; min-width: 7.5em; }
-  .compare th, .compare td { padding: 12px 12px; }
-  .compare tbody th { width: 132px; min-width: 132px; font-size: 13.5px; }
-  table.compare { min-width: 860px; }
 }
 
 @media print {
