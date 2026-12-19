@@ -823,10 +823,10 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
       for(const [t,s,extra] of [['needs','years'],['data','cover','other'],['data','cover','life'],['data','prop'],['guide','apply']]){ tab=t; sub[t]=s; if(extra) POL.tab=extra; render(); const tx=document.querySelector('#main').innerText; if(/NaN|undefined|Infinity|\\[object/.test(tx)) bad.push(s+(extra||'')) }
       const ok=e===null&&homeCheck()===null&&!bad.length;
       return JSON.stringify({ok,why:bad.join(',')})`);
-    await check('p3-life: careFund() and appliesTo(): one income ₹11.4 L → ₹15.7 L, life ₹1.6 Cr → ₹2.45 Cr; break ₹1.95 L; care for life ₹4.91 Cr by 2053 (₹15,293 a month); Mother ₹66.1 L in 2037', `${S}
+    await check('p3-life: careFund() and appliesTo(): one income ₹11.4 L → ₹15.7 L, life ₹1.6 Cr → ₹2.65 Cr (p4-e2e-owe: on one income the whole ₹40 L loan is the top earner’s); break ₹1.95 L; care for life ₹4.91 Cr by 2053 (₹15,293 a month); Mother ₹66.1 L in 2037', `${S}
       const c=state.members.find(m=>m.rel==='child').id, p=state.members.find(m=>m.rel==='parent').id;
       state.applies={sn:{[c]:{on:true,mo:25000,until:85}},care:{[p]:{mo:20000,at:75,yrs:15}}}; const A=appliesTo(), sn=A.sn[0], cr=A.care[0], f=careFund({mo:25000,start:2053,years:53});
-      const ok=!A.one.on&&A.one.efFrom===1144000&&A.one.efTo===1573000&&A.one.lifeFrom===16e6&&A.one.lifeTo===245e5&&A.one.month===10750&&Math.round(A.brk.cost)===194940&&A.brk.proj<A.brk.proj0
+      const ok=!A.one.on&&A.one.efFrom===1144000&&A.one.efTo===1573000&&A.one.lifeFrom===16e6&&A.one.lifeTo===265e5&&A.one.month===10750&&Math.round(A.brk.cost)===194940&&A.brk.proj<A.brk.proj0
         &&sn.start===2053&&${near('sn.f.corpus', 49113509, 5)}&&Math.round(sn.f.monthly)===15293&&${near('f.corpus', 49113509, 5)}&&cr.start===2037&&${near('cr.f.corpus', 6613793, 5)}&&sn.aimTo>sn.aim;
       return JSON.stringify({ok,why:'care fund '+fmt(sn.f.corpus)+', Mother '+fmt(cr.f.corpus)})`);
     await check('p3-life: appliesTo(): empty family gives nothing; one earner switches One income on by itself; Add it to Goals adds one goal', `state=defaults(); state.sample=false; const e=appliesTo();
@@ -1382,9 +1382,9 @@ state.goals=[{id:uid(),owner:'',name:'Grandchild gift',today:3*LAKH,year:YEAR+2,
       state=defaults(); const E=spRegular(), es=spSafe(), eg=spGiveWay(), el=spLimitsNow(NOW); tab='flow'; for(const s of ['sum','in','out']){sub.flow=s; render()} const t=document.querySelector('#main').innerText;
       const ok=R1.acc.length===0&&!!c&&!after&&ask&&!!tr&&/account ending 0954/.test(tr.name)&&E.acc.length===0&&es===null&&eg===null&&el===null&&!/NaN|undefined|\\[object/.test(t);
       return JSON.stringify({ok,why:'one month '+R1.acc.length+' accounts; flags '+[!!c,!after,ask,!!tr&&tr.name].join('/')+'; empty '+[E.acc.length,es,eg,el].join('/')})`);
-    await check('p3-spend: spHealthAside and spSafe on the sample family: ₹4,125 a month set aside for health cover, ₹31,985 safe against a ₹30,000 plan', `${SAMPLE}
+    await check('p3-spend: spHealthAside and spSafe on the sample family: ₹4,125 a month set aside for health cover, ₹31,285 safe against a ₹30,000 plan (p4-e2e-owe: the life premium covers both earners’ gaps)', `${SAMPLE}
       const H=spHealthAside(), S=spSafe(NOW);
-      const ok=H.mo===4125&&H.yr===49500&&H.parts.map(p=>p.k).join()==='par,top'&&S.safe===31985&&S.planned===30000&&S.free===1985&&S.take===327250&&S.plan===88140&&S.mon==='December';
+      const ok=H.mo===4125&&H.yr===49500&&H.parts.map(p=>p.k).join()==='par,top'&&S.safe===31285&&S.planned===30000&&S.free===1285&&S.take===327250&&S.plan===88840&&S.mon==='December';
       return JSON.stringify({ok,why:'health '+fmt(H.mo)+' ('+H.parts.map(p=>p.k)+'), safe '+fmt(S.safe)+', plan lines '+fmt(S.plan)})`);
     await check('p3-spend: spLimitsNow and spGiveWay on 18 Dec: pace per limit, a lump limit counted in full, what is held back', `${DROP} ${SAMPLE}
       state.spLimits=[{id:'l1',name:'Eating out',amt:10000},{id:'l2',name:'Trips and outings',amt:12000},{id:'l3',name:'Shopping and clothes',amt:8000}];
@@ -1659,7 +1659,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const C=mbCells(), names=['near','mid','far'].map(k=>C.find(c=>c.k===k).t), ck=T('sugg','check'), ask=askContext();
       const ok=names.join('|')==='Goals under 3 years away|Goals 3 to 7 years away|Goals 7 or more years away'&&ck.includes('6 · Goals 3 to 7 years away')&&!/Goals in 3 to 7 years|Goals 7\\+ years away|Goals within 3 years/.test(ck)&&/Car upgrade 2030 \\(Goals 3 to 7 years away;/.test(ask)&&!/In some time, 3 to 7 years/.test(ask);
       return JSON.stringify({ok,why:names.join(' · ')})`);
-    await check('p4-agree: Check-up’s left-over card gives out the money as Your plan does: the same Still free (sample ₹6,110, ₹1,985 after health cover) on Check-up, Your plan and Income & spending', `${TXT}
+    await check('p4-agree: Check-up’s left-over card gives out the money as Your plan does: the same Still free (sample ₹5,410, ₹1,285 after health cover; p4-e2e-owe: the life premium covers every earner’s gap) on Check-up, Your plan and Income & spending', `${TXT}
       const out=[], bad=[];
       for(const f of ['sample','single','big','retired']){ ({sample:()=>{${FX.sample}},single:()=>{${FX.single}},big:()=>{${FX.big}},retired:()=>{${FX.retired}}})[f]();
         const Y=ypLines(), ck=T('sugg','check'), lo=document.querySelector('.mb-lo-card'), lt=lo?lo.innerText.replace(/[\\u00a0\\u202f]/g,' '):'', yp=T('needs','plan'), short=Math.round(Y.need-Y.free);
@@ -1667,7 +1667,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
         const X=spSafe(); if(X&&X.health.mo>0&&X.P.rem>0&&short<=0&&!lt.includes(X.free>=0?fmt(X.free)+' is free':'it is '+fmt(-X.free)+' short')) bad.push(f+' health');
         if(!want) bad.push(f); out.push(f+' '+(idle<0?'past income '+fmt(-idle):short>0?'short '+fmt(short):'free '+fmt(Y.rem)))}
       ${FX.sample} const X=spSafe(), sm=T('flow','sum');
-      return JSON.stringify({ok:!bad.length&&Math.round(ypLines().rem)===6110&&X.free===1985&&sm.includes('Still free, after health cover\\n'+fmt(X.free)),why:(bad.length?'differs: '+bad.join(', ')+' · ':'')+out.join(', ')})`);
+      return JSON.stringify({ok:!bad.length&&Math.round(ypLines().rem)===5410&&X.free===1285&&sm.includes('Still free, after health cover\\n'+fmt(X.free)),why:(bad.length?'differs: '+bad.join(', ')+' · ':'')+out.join(', ')})`);
     await check('p4-agree: one tax line: taxAsOf() is "As of FY 2026-27 · to check with a CA."; no screen says "July 2024 budget" or "until you sell"', `${TXT} ${FX.sample}
       state.goals[0].year=YEAR+2; const fd=state.holdings.find(h=>h.cls==='eqmf'); fd.goal=state.goals[0].id; state.holdings.push({id:uid(),owner:state.members[0].id,cls:'eqmf',name:'Made-up flexi fund - Regular Plan - IDCW',value:2e5,monthly:0,invested:1.5e5,fundPlan:'regular',fundOpt:'idcw',asOf:Date.now()});
       const pages=[['needs','goals'],['data','funds'],['data','mix'],['sugg','todo'],['needs','plan'],['dash','']], t=pages.map(p=>T(p[0],p[1])).join('\\n')+askContext();
@@ -1675,7 +1675,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:taxAsOf()})`);
     await check('p4-agree: long names: Retirement’s lead and its how-long-it-lasts lines use first names (“Lakshmi stops last”, “till Lakshmi is …”)', `${TXT} ${FX.big}
       const RI=retireInfo(), r=T('needs','retire'), y=ydHTML().replace(/<[^>]+>/g,' ');
-      const ok=/Lakshmi stops last; Sri stops in/.test(RI.lastTxt)&&!/Chakravarthula stops/.test(r)&&/Lakshmi is \\d+/.test(y)&&!/Lakshmi Naga|Sri Venkata Satya/.test(y);
+      const ok=/Lakshmi stops last; Venkata stops in/.test(RI.lastTxt)&&!/Chakravarthula stops/.test(r)&&/Lakshmi is \\d+/.test(y)&&!/Lakshmi Naga|Sri Venkata Satya/.test(y);
       return JSON.stringify({ok,why:RI.lastTxt})`);
     await check('p4-agree: six families and every screen: no NaN, undefined or [object in the text, and the Home and Check-up next step are the same cell', `${TXT}
       const R=[['dash',''],['data','assets'],['data','loans'],['data','prepay'],['flow','sum'],['needs','plan'],['needs','retire'],['needs','fire'],['sugg','check'],['sugg','todo']], bad=[];
@@ -1709,7 +1709,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
     await check('p4-agree (review): one name per goal group: agGoalT() is P3S_GOALT and the Goals page headings; long names are first names in Retirement’s ages and the Life and Will cells (big family)', `${TXT} ${FX.sample}
       const g=T('needs','goals'), same=['near','mid','far'].every(k=>agGoalT(k)===P3S_GOALT[k]);
       ${FX.big}; const r=T('needs','retire'), C=mbCells(), lw=['life','will','med'].map(k=>{const c=C.find(x=>x.k===k); return c.line+' '+c.act+' '+c.gap}).join(' ');
-      const ok=same&&/Goals 3 to 7 years away/.test(g)&&/ages then: Sri \\d+, Lakshmi \\d+/.test(r)&&!/Sri Venkata \\d|Sri Venkata Satya/.test(r)&&!/Satya|Prasanna|Vikramaditya/.test(lw);
+      const ok=same&&/Goals 3 to 7 years away/.test(g)&&/ages then: Venkata \\d+, Lakshmi \\d+/.test(r)&&!/Sri Venkata \\d|Sri Venkata Satya/.test(r)&&!/Satya|Prasanna|Vikramaditya/.test(lw);
       return JSON.stringify({ok,why:(r.match(/ages then: [^\\n·]*/)||[''])[0]+' · '+lw.slice(0,120)})`);
   }
   /* ---- p4-agree end ---- */
@@ -1832,6 +1832,51 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:out.every(o=>o.ok)&&tax,why:out.map((o,i)=>['sample','single','retired','big','empty'][i]+(o.ok?' ok ':' BAD ')+o.n).join(', ')})`);
   }
   /* ---- p4-learn end ---- */
+  /* ---- p4-e2e-owe: Loans and Insurance end-to-end fixes ---- */
+  { const FX = require('./fixtures/agree-madeup.js');
+    const BAD = `const junk=t=>/NaN|undefined|Infinity|\\[object/.test(t), words=t=>/\\b(buy|buying|sell|best|recommended)\\b/i.test(t);`;
+    await check('p4-e2e-owe: the money box counts every life and health gap (sample ₹1.7 Cr in all, big health both), the home-loan rule says the same gap, and no "Sri"', `${BAD}
+      state=sample(); const P=protection(), E=P.life.filter(x=>x.earning), tot=E.reduce((t,x)=>t+Math.max(0,x.need-x.have),0), S=mbSum(), L=S.C.find(c=>c.k==='life'), M=S.C.find(c=>c.k==='med');
+      const b=plBox(), bl=b.open.find(c=>c.k==='life'), fb=(typeof FBK_RULES!=='undefined'?FBK_RULES:null);
+      tab='data'; sub.data='loans'; render(); const pg=document.getElementById('main').textContent;
+      const lifeOk=L.gap==='Short by '+fmt(tot)+' in all'&&!!bl&&bl.gap===L.gap&&pg.includes('Raise term cover by about '+fmt(tot))&&!/Add a term plan of about/.test(pg)&&/Short by /.test(pg);
+      ${FX.big}; const S2=mbSum(), M2=S2.C.find(c=>c.k==='med'), L2=S2.C.find(c=>c.k==='life'), P2=protection();
+      const medOk=M2.gap.includes(fmt(P2.medFam-P2.healthFam)+' for the family')&&M2.gap.includes(fmt(P2.medPar-P2.healthPar)+' for ')&&!/\\bSri\\b/.test(L2.line)&&/Venkata/.test(L2.line);
+      ${FX.empty}; const ok=lifeOk&&medOk&&!junk(pg)&&!words(pg);
+      return JSON.stringify({ok,why:'sample life '+L.gap+' (sum '+fmt(tot)+'), box '+(bl&&bl.gap)+'; big health “'+M2.gap+'”, life “'+L2.line+'”'})`);
+    await check('p4-e2e-owe: a non-earner’s share of a loan counts in the earner’s life aim (single: all ₹40 L); a ₹5 L shortfall inside the aim’s rounding is not a gap (carer Joseph)', `
+      ${FX.single}; const s=protection().life.find(x=>x.earning), L=state.loans.filter(l=>l.balance>0).reduce((t,l)=>t+l.balance,0);
+      ${FX.carer}; const j=protection().life.find(x=>/Joseph/.test(x.m.name)), hc=healthChecks().find(c=>c.key==='life'&&/Joseph/.test(c.name)), T=insLife(j);
+      const big=owClose(1.55*CR,1.5*CR)&&!owClose(20*LAKH,15*LAKH)&&!owClose(1.9*CR,1*CR);
+      const ok=Math.round(s.loans)===Math.round(L)&&hc&&hc.ok===true&&T.gapMax===0&&big;
+      return JSON.stringify({ok,why:'single loans in aim '+fmt(s.loans)+' of '+fmt(L)+'; Joseph '+fmt(j.have)+' of '+fmt(j.need)+' '+(hc&&hc.word)+', gap '+T.gapMax})`);
+    await check('p4-e2e-owe: Pay early or invest shows both sides at poor markets (the answer’s “behind” is the cards’ gap), the Old regime lowers the sure return, the tie band is rounded', `${BAD}
+      state=sample(); tab='data'; sub.data='prepay'; render(); const p=prepayPlan(), t=document.getElementById('main').textContent, k1=v=>Math.round(v/1000)*1000;
+      const poor=t.includes(fmt(p.pre.poor))&&t.includes(fmt(p.inv.poor))&&(p.diffPoor>=0||t.includes(fmt(k1(-p.diffPoor))+' behind if markets are poor'))&&t.includes('within '+fmt(k1(p.tieBand))+' of each other');
+      state.prepay=Object.assign({},state.prepay||{},{regime:'old'}); render(); const q=prepayPlan(), t2=document.getElementById('main').textContent;
+      const sure=!(q.relief&&q.relief.lost>0)||(new RegExp('Sure “return”\\\\s*about ').test(t2)&&!new RegExp('Sure “return”\\\\s*'+String(q.l.rate).replace('.','\\\\.')+'% a year').test(t2));
+      state=sample(); const ok=poor&&sure&&!junk(t)&&!words(t+t2);
+      return JSON.stringify({ok,why:'poor '+fmt(p.pre.poor)+' / '+fmt(p.inv.poor)+', old regime relief '+(q.relief&&fmt(q.relief.lost))+', sure ok '+sure})`);
+    await check('p4-e2e-owe: a retired couple is not asked for term plans or take-home pay (Insurance › Life and Other, setup Safety net, credit habits); the empty family’s medical step fits one person', `${BAD}
+      ${FX.retired}; tab='data'; sub.data='cover'; POL.tab='life'; render(); const life=document.getElementById('main').textContent; POL.tab='other'; render(); const oth=document.getElementById('main').textContent;
+      POL.tab='health'; render(); const hl=!document.querySelector('#main [data-p4ln="rn-cannotwork"]');
+      state.sample=false; state.onboard=null; obOpen('safety'); render(); const ob=document.getElementById('main').textContent; state.onboard=null; obWelcome=false;
+      tab='data'; sub.data='loans'; render(); const cr=document.getElementById('main').textContent;
+      const ret=/No life cover needed/.test(life)&&!/an earner dies/.test(life)&&!/take-home pay of each earner/.test(oth)&&!/Life cover \\(term plan\\) for/.test(ob)&&!/job loss/.test(ob)&&!/Yours are 0%/.test(cr);
+      ${FX.empty}; const md=medNeed(), fx=(healthChecks().find(c=>c.key==='med')||{}).fix||'';
+      const emp=/^Get a health policy of /.test(fx)&&!/family policy|₹50 L/.test(fx);
+      const ok=ret&&emp&&hl&&!junk(life+oth+ob)&&!words(life+oth+ob+fx);
+      return JSON.stringify({ok,why:'retired '+ret+', health tab without the cannot-work link '+hl+'; empty: “'+fx+'”'})`);
+    await check('p4-e2e-owe: the keep-or-close check has no “Do first” when the aim is met without the policy; a plain “Premium: Rs. 22,000” line is read; loans are not offered to a child or a dependent parent', `
+      ${FX.carer}; const a=state.members[0]; state.policies.push({id:'owE',owner:a.id,type:'endow',name:'Old savings policy',cover:1.5*CR,premium:48000,lfFrom:2018,lfTerm:20,lfSurr:260000,lfMat:900000,lfPu:360000});
+      state.policies.push({id:'owT',owner:a.id,type:'term',name:'Second term plan',cover:1*CR,premium:12000}); const x=protection().life.find(z=>z.m.id===a.id), pan=lfPolPanel(state.policies.find(p=>p.id==='owE')), noDo=x.have-1.5*CR>=x.need&&!/Do first/.test(pan)&&/Covered/.test(pan);
+      const C=polCheck(state.policies.find(p=>p.id==='owE')), nn=C.lifeNeedNew===Math.max(0,x.need-(x.have-1.5*CR));
+      const d=polParse('POLICY SCHEDULE\\nFamily health policy\\nPolicy No: 12345678\\nSum Insured: Rs. 10,00,000\\nPremium: Rs. 22,000\\nPeriod of insurance: 01/04/2026 to 31/03/2027\\n','made-up.pdf');
+      state=sample(); const L=state.loans[0]; editing={list:'loans',id:L.id}; render(); const ch=[...document.querySelectorAll('#sheet [data-hdown]')].map(b=>b.textContent).join('|'); editing=null; render();
+      const ok=noDo&&nn&&d.premAmt===22000&&!/Child|Mother/.test(ch)&&/You/.test(ch);
+      return JSON.stringify({ok,why:'aim '+fmt(x.need)+', have '+fmt(x.have)+', do-first gone '+noDo+', new term '+fmt(C.lifeNeedNew)+'; premium '+d.premAmt+'; owners '+ch})`);
+  }
+  /* ---- p4-e2e-owe end ---- */
   /* ---- p4-docs: every block marker is documented; the comparison page stays local and names no bank ---- */
   { const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
     const src = rd('www/index.html'), lld = rd('docs/LLD.md'), agents = rd('AGENTS.md');
