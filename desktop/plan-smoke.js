@@ -2585,6 +2585,18 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       L('empty'); const top=(safeCards()||{}).top||'';
       const ok=/<span class="e3h-sm">6%<\\/span>/.test(bar)&&clip===esc(n)&&/after goals and living costs are paid/.test(tile)&&/only your family’s names/.test(top);
       return JSON.stringify({ok,why:tile.replace(/\\s+/g,' ').trim()+' · backup '+/only your family/.test(top)})`);
+    /* round 4b (re-test of 20 Dec 2026) */
+    await check('p4-e2e3-home 4b: a retired family that spends past what comes in is named in Ramesh’s and the shared view and on the chart line; Lakshmi (nothing in her name) gets one card, not ₹0 tiles', `${L}
+      L('retired'); const F=agFree(), [ra,la]=state.members; tab='dash'; const T=()=>document.querySelector('#main').textContent.replace(/\\s+/g,' ');
+      scope=ra.id; render(); const r=T(); scope='joint'; render(); const j=T(); scope=la.id; render(); const l=T(); scope=''; render();
+      const ok=F.retired&&F.idle<0&&[r,j].every(x=>x.includes('For the whole family')&&x.includes(fmt(-F.idle))&&/more goes out than comes in; the plan takes that from savings/.test(x))
+        &&l.includes('Nothing in Lakshmi’s name yet')&&!/In \\d+ years|Future growth|Open Growth/.test(l);
+      return JSON.stringify({ok,why:'idle '+F.idle+' · R '+r.includes('For the whole family')+' · J '+j.includes('For the whole family')+' · L '+l.slice(0,200)})`);
+    await check('p4-e2e3-home 4b: a 4% and a 3% part of "Where the money is" show their whole % (the older 46 px rule no longer hides them; never cut to "3…")', `
+      const d=document.createElement('div'); d.style.cssText='position:fixed;left:0;top:0;width:1000px'; d.innerHTML=stackBar({equity:600,debt:300,realestate:0,gold:30,cash:40,other:30}); document.body.appendChild(d);
+      const sp=[...d.querySelectorAll('.e3h-sm')].map(e=>[e.textContent,getComputedStyle(e).display,e.parentElement.offsetWidth,e.scrollWidth<=e.clientWidth+.5]); d.remove();
+      const ok=sp.length===3&&sp.every(x=>x[1]!=='none'&&x[3]);
+      return JSON.stringify({ok,why:JSON.stringify(sp)})`);
   }
   /* ---- p4-e2e3-home end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */

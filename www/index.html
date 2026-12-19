@@ -7227,7 +7227,12 @@ body[data-sec=home] .hm-top.hm-top-h.e2h-tall>.hm-hero{align-self:start}
 @container hm-main (max-width:860px){#main .ntc>.ntc-st>.ntc-i{align-self:center}}
 /* a small kind in "Where the money is" keeps its % while its part of the bar has room */
 .ck-pbar>div{container-type:inline-size}
-@container (max-width:30px){.ck-pbar .e3h-sm{display:none}}
+/* round 4b: the older rule (max-width:46px) hid every label; a small kind's % (one digit, under 8%) is tighter and shows whole
+   (never "3…") down to about 19px, then hides */
+.ck-pbar .e3h-sm{display:inline;padding:0 1px;margin:0 auto;font-size:10.5px;letter-spacing:-.2px;text-overflow:clip}
+@container (max-width:18px){.ck-pbar .e3h-sm{display:none}}
+/* a person with nothing in their name: one short card instead of ₹0 tiles */
+.e3h-none .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 /* the net worth card's "what is owned minus what is owed" goes on its own line on a narrow window, not one word alone */
 @media (max-width:599px){.nw .nw-l .nw-def{display:block;margin-left:0}}
 /* the change card's "Left each month" note wraps inside the card */
@@ -27277,6 +27282,24 @@ function e3hFamShort(){if(!state) return null; const sc=scope; try{scope=''; con
   try{if(typeof h==='string'&&scope){const sm=simulate({scope}), n=Math.round(sm.N/12);
     if(sm.tookG+sm.tookL>0) h=h.replace(/(In \d+ years<\/div><div class="kv"><div class="v">[^<]*<\/div><\/div><div class="n">)net worth, (?:if you keep investing like now|at the plan’s returns)(<\/div>)/,
       (m,a,z)=>`${a}net worth in ${YEAR+n}, after goals and living costs are paid, at the plan’s returns${z}`)}}catch(e){console.error(e)} return h}}
+/* round 4b (re-test of 20 Dec 2026). e3hFamShortR() the family's shortfall when no one works any more (the retired case,
+   which e3hFamShort leaves to Home's own retired wording): a one-person or shared view and the chart line name it too;
+   a grown-up with nothing in their name sees one short card, not "In N years ₹0" and a Future growth tile */
+function e3hFamShortR(){if(!state) return null; const sc=scope; try{scope=''; const F=agFree(); return F&&F.spent&&F.idle<0&&F.retired?F:null}catch(e){return null}finally{scope=sc}}
+{const o=e2hPace; e2hPace=function(t,ms,me,d){
+  try{if(state&&scope){const F=e3hFamShortR(); if(F){const reach=ms&&t.net>0?`this reaches <b>₹${ms.c} Cr in ${dur(ms.month)}</b>`:'';
+    return ` For the whole family, <b>${fmt(-F.idle)} a month more goes out than comes in</b>; the plan takes that from savings, and ${scope==='joint'?'the shared part':esc(agFirst(scopeName()))+'’s part'} pays its share.${reach?` Even so, at the plan’s returns ${reach}.`:''}`}}}catch(e){console.error(e)}
+  return o.apply(this,arguments)}}
+{const o=nwDraw; nwDraw=function(){const v=o.apply(this,arguments);
+  try{const hd=document.querySelector('.nw .nw-head'); if(hd&&nwSel==='net'&&!hd.querySelector('.e2h-sh')&&e3hFamShortR()) hd.insertAdjacentHTML('beforeend',` <span class="e2h-sh">${scope?'For the whole family, today':'Today'} more goes out than comes in; the plan takes that from savings.</span>`)}catch(e){console.error(e)}
+  return v}}
+{const o=vDash; vDash=function(){let h=o.apply(this,arguments);
+  try{const m=scope&&scope!=='joint'?member(scope):null;
+    if(typeof h==='string'&&m&&!isDep(m)&&!SH().length&&!SL().length){const nm=esc(agFirst(scopeName())), J=totals(scoped(state.holdings,'joint'),scoped(state.loans,'joint')), sh=scoped(state.holdings,'joint').length>0;
+      h=h.replace(/<button class="kpi"[^>]*>(?:(?!<\/button>)[\s\S])*?<\/button>/g,b=>/>(?:Things owned|In \d+ years|Future growth)</.test(b.replace(/<svg[\s\S]*?<\/svg>/g,''))?'':b).replace(/<div class="kpis"><\/div>/,'');
+      const card=`<div class="card e3h-none"><h2>Nothing in ${nm}’s name yet</h2><p class="sub">No investment, property, account or loan is in ${nm}’s name, so there is nothing here to grow.${sh?` What the family owns together, ${fmt(J.net)} after shared loans, is under Shared.`:''} Anything added in ${nm}’s name shows here, with how it may grow.</p>${sh?`<div class="row"><button class="btn" data-scope="joint" data-tab="dash">${ic('users')}See the shared part</button></div>`:''}</div>`;
+      const i=h.indexOf('<div class="kpis">'); h=i>=0?h.slice(0,i)+card+h.slice(i):h+card}}catch(e){console.error(e)}
+  return h}}
 /* p4-e2e3-home js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
