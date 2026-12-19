@@ -951,16 +951,16 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
       const R=shellReminders().filter(x=>/^steps:/.test(x.id)), dates=new Set(osSteps().all.filter(x=>x.isOpen&&isFinite(x.due)&&x.due>=Date.now()-864e5).map(x=>osIso(x.due))), rem=R.length>0&&R.length<=dates.size&&new Set(R.map(x=>x.due)).size===R.length;
       state.holdings.push({id:'treg',owner:state.members[0].id,cls:'eqmf',name:'Test fund - Regular Plan',value:40*LAKH,monthly:25000,fundPlan:'regular',since:'2019-04-01',invested:22*LAKH});
       const once=!cuFacts(mbSum()).some(x=>/Regular plan/.test(x.h));
-      state.guide.willStatus=''; state.guide.wills={}; const w=mbCells().find(c=>c.k==='will'), gram=/Spouse have a Will/.test(w.line);
+      state.guide.willStatus=''; state.guide.wills={}; const w=mbCells().find(c=>c.k==='will'), gram=/Spouse and Mother have a will/.test(w.line); /* p4-e2e-family: every grown-up, lowercase will */
       const fy=osTaxTag()===('As of '+osFy(Date.parse(RULES.find(x=>x.key==='ltcg.limit').checked))+' · to check with a CA.');
       return JSON.stringify({ok:esc1&&rv&&one&&rem&&once&&gram&&fy,why:[esc1,rv,one,rem,once,gram,fy].join('/')+' · new '+N.join(',')})`);
-    await check('p3-steps: a retired couple: the steps speak of the pension, not take-home pay; Wills read “your Wills” for more than two adults', `${S}
+    await check('p3-steps: a retired couple: the steps speak of the pension, not take-home pay; wills read “your wills” for more than two grown-ups', `${S}
       state.sample=false; const [a,b]=state.members; Object.assign(a,{birth:YEAR-67,retire:60,income:0,job:'retired'}); Object.assign(b,{birth:YEAR-63,retire:58,income:0,job:'retired'}); state.members=[a,b];
       state.incomes=[{id:'pn',owner:a.id,type:'pension',name:'Pension',amount:65000,freq:'m'},{id:'it',owner:'',type:'interest',name:'FD interest',amount:20000,freq:'m'}]; state.expenses=state.expenses.filter(e=>!e.owner); state.goals=[]; state.loans=[];
       state.holdings=state.holdings.filter(h=>!['epf','nps'].includes(h.cls)); for(const h of state.holdings) if(h.owner&&h.owner!==a.id&&h.owner!==b.id) h.owner=a.id;
       const O=osSteps(), F=osFound(), cf=O.all.find(x=>x.k==='cf'), txt=O.all.map(x=>x.t).join(' | ')+' | '+F.none.join(' | ');
       state=sample(); state.members.push({id:'sib',name:'Brother',rel:'sibling',birth:YEAR-38,retire:60,income:20*LAKH}); const w=osSteps().all.find(x=>x.k==='will');
-      const ok=osRetired()===false&&!!cf&&/pension/.test(cf.t)&&!/take-home/.test(txt)&&/Write your Wills/.test(w.t);
+      const ok=osRetired()===false&&!!cf&&/pension/.test(cf.t)&&!/take-home/.test(txt)&&/Write your wills/.test(w.t);
       return JSON.stringify({ok,why:(cf&&cf.t)+' · '+w.t})`);
   }
   /* p3-steps end */
@@ -1876,7 +1876,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
     await check('p4-e2e-family: phone page: an empty family’s fall card says nothing changes, not “₹0 less”; one person is not asked to “both agree”', `${TX}
       ALL.sample(); const t=tx(hoPhone({ticks:TK})), PP=potPlan().filter(p=>p.g), yrs=[...t.matchAll(/, (20\\d\\d)/g)].map(x=>+x[1]);
       ALL.empty(); const e=tx(hoPhone({ticks:TK}));
-      const one=hoAdults().length===1, ok=!/₹0 less/.test(e)&&/nothing in shares yet/.test(e)&&(!one||!/both agree/.test(e))&&/Before we take money out|Part 4 of our rules: before/.test(t);
+      const one=hoAdults().length===1, ok=!/₹0 less/.test(e)&&/(Nothing is|nothing) in shares yet/.test(e)&&(!one||!/both agree/.test(e))&&/Before we take money out|Part 4 of our rules: before/.test(t);
       return JSON.stringify({ok,why:'sample years '+yrs.slice(0,4).join(', ')+' · empty: '+(e.match(/IF SHARES FALL[^.]*\\.|We have nothing[^.]*\\./i)||['?'])[0]})`);
     await check('p4-e2e-family: six families: the pack, the full copy, the phone page and the refresh dialog have no NaN, undefined, “In the name of You”, “Old LIC” or a named insurer in the missed list', `${TX}
       const bad=[]; for(const f of Object.keys(ALL)){ ALL[f](); let t='';
@@ -1884,6 +1884,25 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
         if(/NaN|undefined|\\[object/.test(t)) bad.push(f+': junk'); if(/In the name of You|Old LIC|Ask for For/.test(t)) bad.push(f+': words')}
       const miss=JSON.stringify(typeof MISSED!=='undefined'?MISSED:''); if(/LIC/.test(miss)) bad.push('MISSED names an insurer');
       return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'clean'})`);
+    await check('p4-e2e-family round 2: the books card, Check-up step 11 and the Wills tab name the same grown-ups and the same nominee counts (six families)', `${TX}
+      const bad=[]; for(const f of Object.keys(ALL)){ ALL[f](); const A=ffAdults(), S=fuWillState(); if(!A.length) continue;
+        let B=[]; try{bkMemo=null}catch(e){} try{B=bkAll()}catch(e){bad.push(f+' bkAll threw')} const w=B.find(x=>x.id==='will'), n=B.find(x=>x.id==='nominees');
+        const nm=A.map(fuNm), cl=mbCells().find(c=>c.k==='will');
+        if(w&&S.not.length===A.length&&!nm.every(x=>tx(w.fig||'').includes(x))) bad.push(f+': books will '+tx(w.fig||''));
+        if(n&&S.H.length&&!tx(n.fig||'').startsWith((S.H.length-S.nomMiss.length)+' of '+S.H.length+' accounts')) bad.push(f+': books nominees '+tx(n.fig||''));
+        if(cl&&S.not.length===A.length&&A.length>1&&!nm.every(x=>tx(cl.line).includes(x))) bad.push(f+': step 11 '+cl.line);
+        if(cl&&/\\bWill\\b/.test(cl.line.replace(/^Will noted/,''))) bad.push(f+': "Will" capitalised in step 11')}
+      return JSON.stringify({ok:!bad.length,why:bad.slice(0,4).join(' | ')||'all agree'})`);
+    await check('p4-e2e-family round 2: Learn search puts notes with the words together first; "will" means the paper; a link opens only its own note', `
+      const tp=p4fSearch('term plan').slice(0,3).map(x=>x.t.title), ef=p4fSearch('emergency fund')[0], W=p4fSearch('will').slice(0,3).map(x=>x.t.title);
+      lnOpenTopic('gold'); lnOpenTopic('emergency-fund'); const open=[...document.querySelectorAll('#lnList details.ln-tp[open]')].map(d=>d.dataset.id);
+      const ok=!tp.some(t=>/goals will change|long term/i.test(t))&&ef&&ef.t.id==='emergency-fund'&&W.every(t=>/\\bwills?\\b/i.test(t)&&!/will (change|retire)/i.test(t))&&open.length===1&&open[0]==='emergency-fund';
+      tab='dash'; render(); return JSON.stringify({ok,why:'term plan → '+tp.join(' / ')+' · will → '+W.join(' / ')+' · open '+open.join(',')})`);
+    await check('p4-e2e-family round 2: phone page: empty cards say so, a one-person family gets no "we", a retired couple sees what comes from savings; who-to-call tells two same-named policies apart', `${TX}
+      ALL.empty(); const e=tx(hoPhone({ticks:{...TK,items:1,lines:1,first:1}})); ALL.retired(); const r=tx(hoPhone({ticks:TK})); ALL.carer(); const c=hoPack().calls.map(tx);
+      const lb=c.map(x=>x.split(':')[0]), dup=lb.filter((x,i)=>lb.indexOf(x)!==i);
+      const ok=/No investments or accounts added yet/.test(e)&&/No loans or insurance added yet/.test(e)&&!/\\b(we|our|Our)\\b/.test(e)&&/If you pass away/i.test(e)&&/Comes from savings each month/.test(r)&&!dup.length;
+      return JSON.stringify({ok,why:(dup.length?'same label: '+dup.join(', ')+' · ':'')+(e.match(/\\b(we|our|Our)\\b.{0,30}/)||['no we'])[0]})`);
   }
   /* ---- p4-e2e-family end ---- */
   /* ---- p4-docs: every block marker is documented; the comparison page stays local and names no bank ---- */

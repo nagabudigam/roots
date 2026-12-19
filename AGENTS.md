@@ -65,7 +65,7 @@ Block markers inside `www/index.html` (search for them):
 | `p4-engine`, `p4-agree` | Wave 4: `needs()` is the one retirement answer (each account's rules, medical costs); one owner for the investments total and gain (`agInv`) and the money left over (`agFree`) |
 | `p4-home`, `p4-ask`, `p4-learn` | Wave 4: Home's "Worth a look" and the "Look closer" card; Ask Roots knows every new page; Roots' own Learn notes and four new Family Report parts |
 | `p4-docs` | The last check in `desktop/plan-smoke.js` (no block in `index.html`). A new `p4-<name>` adds a row here and in `docs/LLD.md` §19.4 in the same commit, or plan-smoke fails |
-| `p4-e2e-family` | End-to-end fixes: Family's wills list agrees everywhere, the pack's gaps, the copies' retired wording and shortfall, Learn opens the note itself and searches whole words |
+| `p4-e2e-family` | End-to-end fixes: Family's wills list agrees everywhere, the pack's gaps, the copies' retired wording and shortfall, Learn opens the note itself and searches whole words; round 2: the books card and Check-up step 11 count every grown-up, Learn cells name their Check-up step, phrase-first search, one-person and retired phone page |
 
 ## Editing the single file
 
