@@ -1816,6 +1816,45 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'all read right'})`);
   }
   /* ---- p4-e2e-check end ---- */
+  /* ---- p4-e2e2-owe: Loans and Insurance, end-to-end round 3 ---- */
+  { const FX = require('./fixtures/agree-madeup.js');
+    const BAD = `const junk=t=>/NaN|undefined|Infinity|\\[object|p4-e2e2|\\/\\*/.test(t), words=t=>/\\b(buy|buying|sell|best|recommended)\\b/i.test(t);`;
+    const EN = `const addE=()=>state.policies.push({id:'oe2E',owner:state.members[0].id,type:'endow',name:'Old savings policy',cover:10*LAKH,premium:48000,lfFrom:2018,lfTerm:20,lfSurr:260000,lfMat:900000,lfPu:360000}), pan=()=>{const d=document.createElement('div'); d.innerHTML=lfPolPanel(state.policies.find(p=>p.id==='oe2E')); return d.textContent};`;
+    const LD = `const LD=f=>({sample:()=>{${FX.sample}},big:()=>{${FX.big}},carer:()=>{${FX.carer}},retired:()=>{${FX.retired}},single:()=>{${FX.single}}})[f]();`;
+    await check('p4-e2e2-owe: keep or close: a retired couple and a family with no pay typed are not told to get a term plan first; the table says "term plan first" only with the "Do first" line; no "0%" slab', `${BAD} ${EN}
+      ${FX.retired}; addE(); const r=pan(); ${FX.empty}; addE(); const e=pan();
+      ${FX.carer}; addE(); state.policies.push({id:'oe2T',owner:state.members[0].id,type:'term',name:'Second term plan',cover:2*CR,premium:12000}); const c=pan();
+      state=sample(); addE(); const s=pan();
+      const ok=!/Do first|term plan first|have a term plan/.test(r)&&/No gap/.test(r)&&!/\\(0%\\)|after your tax\\)/.test(r)&&/no tax on it/.test(r)
+        &&!/Do first|term plan first/.test(e)&&/Add pay/.test(e)&&/Covered/.test(c)&&!/term plan first/.test(c)&&(!/Do first/.test(s)||/term plan first/.test(s))&&!junk(r+e+c+s)&&!words(r+e+c+s);
+      return JSON.stringify({ok,why:'retired “'+r.slice(r.indexOf('No gap'),r.indexOf('No gap')+90)+'”; empty add pay '+/Add pay/.test(e)+'; carer covered '+/Covered/.test(c)+'; sample do-first '+/Do first/.test(s)})`);
+    await check('p4-e2e2-owe: one super top-up: Insurance › Health sizes it from drMed() as Check-up does (sample: the gap up to the after-45 aim); the books’ city card says the same; one unit in a premium range', `${BAD}
+      state=sample(); const M=drMed(), P=protection(), d=document.createElement('div'); d.innerHTML=insHealthMore(state.policies.filter(p=>p.type==='health')); const t=d.textContent.replace(/[\\u00a0\\u202f]/g,' ');
+      const ck=String((mbCells().find(c=>c.k==='med')||{}).act||'').replace(/[\\u00a0\\u202f]/g,' '), bk=String((bkAll().find(x=>x.id==='medcity')||{}).step||'').replace(/[\\u00a0\\u202f]/g,' '), f=v=>fmt(v).replace(/[\\u00a0\\u202f]/g,' ');
+      const ok=M.gap>0&&t.includes(f(M.gap)+' more cover')&&t.includes(f(P.healthFam+M.gap)+' in all')&&ck.includes('of '+f(M.gap)+' over')&&bk.includes('of '+f(M.gap)+' over')&&insRange([70000,120000])==='₹0.7–1.2\\u00a0L'&&insRange([3000,6000])==='₹3,000–6,000'&&!junk(t)&&!words(t);
+      return JSON.stringify({ok,why:'drMed gap '+fmt(M.gap)+', aim later '+fmt(M.aimLater)+'; books “'+bk.slice(0,70)+'”; range '+insRange([70000,120000])})`);
+    await check('p4-e2e2-owe: the books’ Life cover step names every earner’s gap with the sum Loans gives (sample, big); Life’s card gives one end year; no "rule to agree" chip; the carer home-loan card says which shortfall is inside the rounding', `${BAD} ${LD}
+      const out=[]; let ok=true;
+      for(const f of ['sample','big']){LD(f); const E=protection().life.filter(x=>x.earning), G=E.filter(x=>x.need-x.have>0&&!owClose(x.need,x.have)), tot=G.reduce((s,x)=>s+x.need-x.have,0), st=String((bkAll().find(x=>x.id==='lifecover')||{}).step||''), hl=String((bkAll().find(x=>x.id==='homeloanterm')||{}).step||'');
+        const one=G.length<2||(st.includes(fmt(tot))&&G.every(x=>st.includes(fmt(x.need-x.have)))&&(!hl||hl.includes(fmt(tot))));
+        const cards=E.filter(x=>!insLife(x).pols.length&&insLife(x).gapMax).map(x=>{const T=insLife(x), V=insLifeVerdict(T); return V.d.includes('till '+T.gapEnd)&&!/at least/.test(V.d)});
+        const cw=document.createElement('div'); cw.innerHTML=lfCannotCard(); const chip=!/rule to agree/.test(cw.textContent);
+        if(!one||cards.includes(false)||!chip) ok=false; out.push(f+' '+(one?'ok':'step “'+st+'”')+', cards '+cards.join('/')+', chip '+chip)}
+      LD('carer'); const H=bkAll().find(x=>x.id==='homeloanterm')||{}, fig=String(H.fig||''); if(!/Joseph’s .* inside the aim’s rounding/.test(fig)) ok=false; out.push('carer “'+fig.slice(-70)+'”');
+      LD('sample'); const hc=healthChecks().filter(c=>c.key==='life'&&c.fix&&!/yourself/.test(c.fix)); if(hc.some(c=>/term plan of your own/.test(c.fix))) ok=false;
+      return JSON.stringify({ok:ok&&!junk(out.join(' ')),why:out.join(' · ')})`);
+    await check('p4-e2e2-owe: Loans: the home-loan tip carries no bare tax claim; credit habits: no salary day for a retired couple, the EMI line agrees with its tick at 30% (single); Pay early: card dues first in the money box and the money put in explained', `${BAD} ${LD}
+      LD('sample'); tab='data'; sub.data='loans'; render(); const ln=document.getElementById('main').textContent;
+      const tip=!/has a tax benefit/.test(ln)&&/Whether its interest also lowers your tax depends on your tax regime/.test(ln)&&/as of FY 2026-27 · to check with a CA/.test(ln);
+      LD('retired'); tab='data'; sub.data='loans'; render(); const rt=document.getElementById('main').textContent, sal=!/on salary day/.test(rt);
+      LD('single'); tab='data'; sub.data='loans'; render(); const sg=document.getElementById('main').textContent; const em=(!/Yours are (just under )?30%/.test(sg)||/Keep EMIs at or under 30%/.test(sg))&&owe2EmiPct(.2996)==='just under 30%'&&owe2EmiPct(.25)==='25%'&&owe2EmiPct(.3)==='30%';
+      const bo=owe2BoxOrder([{word:'Too low'},{word:'Missing'},{word:'Pay first'},{word:'Costly'}]).map(c=>c.word).join(',')==='Pay first,Too low,Missing,Costly';
+      LD('sample'); tab='data'; sub.data='prepay'; render(); const p=prepayPlan(), pt=document.getElementById('main').textContent, left=Math.round(p.inv.put-p.X*p.base.n);
+      const put=left>=1?pt.includes(fmt(p.inv.put)+' put in over '+p.base.n+' months: '+fmt(p.X)+' a month, plus '+fmt(left)):pt.includes(fmt(p.inv.put)+' put in over');
+      const ok=tip&&sal&&em&&bo&&put&&!junk(ln+rt+pt)&&!words(ln+rt+pt);
+      return JSON.stringify({ok,why:'tip '+tip+', retired salary day gone '+sal+', emi '+em+', box '+bo+', put in '+fmt(p.inv.put)+' (last month '+fmt(left)+') '+put})`);
+  }
+  /* ---- p4-e2e2-owe end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
