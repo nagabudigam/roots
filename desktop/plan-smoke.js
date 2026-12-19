@@ -2270,6 +2270,52 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:JSON.stringify({went,once,box,cf:[cf.st,cf.word,cf.line],boxNote,gdone,jr,bar,w,dn,home,gone,sampleQuiet,fn,chips})})`);
   }
   /* ---- p4-e2e2-forms end ---- */
+  /* ---- p4-rule-mixcap: owner rule (19 Dec 2026): a retired family stops at level 2 of the books' 5 (index fund, money market and banking & PSU funds); no aggressive hybrid, large & mid cap or higher kind is offered; held funds are kept and explained, not sold (made-up families: desktop/fixtures/agree-madeup.js) ---- */
+  { const FX = require('./fixtures/agree-madeup.js'), FAM = Object.keys(FX);
+    const TXT = `const tx=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ');`;
+    const UP = `const UP=/\\+ (Aggressive hybrid|Large & mid cap|Mid cap|Small cap|Abroad|Large cap|Multi cap|Flexi cap)/;`;
+    /* the retired couple, also holding an aggressive hybrid, a large & mid cap fund (with a SIP when sip) and a balanced advantage fund */
+    const HELD = sip => `{const s=state, a=s.members[0].id, mf=s.holdings.find(h=>h.name==='Mutual fund SIPs'); Object.assign(mf,{cls:'hybmf',name:'Aggressive hybrid fund - Direct Plan - Growth',fundKind:'Aggressive hybrid'});
+      const mk=o=>s.holdings.push(Object.assign({id:uid(),owner:a,monthly:0,stepup:null,ret:null,fundPlan:'direct',asOf:Date.now()},o));
+      mk({cls:'eqmf',name:'Large and mid cap fund - Direct Plan - Growth',value:6*LAKH,invested:5*LAKH,monthly:${sip ? 5000 : 0},fundKind:'Large & mid cap'});
+      mk({cls:'hybmf',name:'Balanced advantage fund - Direct Plan - Growth',value:3*LAKH,invested:3*LAKH,fundKind:'Balanced advantage'})}`;
+    await check('p4-rule-mixcap: Our mix on every made-up family: the retired couple works to level 2 at most and is offered no kind above it; the working families keep their level (sample 3, single 3, carer 3, big 5)', `${TXT} ${UP}
+      const out=[], bad=[], want={sample:3,single:3,carer:3,big:5};
+      for(const f of ${JSON.stringify(FAM)}){ ({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();
+        const P=mixPlan(); if(!P||!P.T){out.push(f+' no mix'); continue}
+        const R=mx7Funds(P), t=tx(R.html), ret=rmcOn();
+        if(ret&&(R.lvl>2||UP.test(t)||!/level 2 of 5/.test(R.fig)||!/With work stopped, Roots (stops at|goes no higher than) level 2/.test(t))) bad.push(f+' level '+R.lvl);
+        if(!ret&&want[f]&&R.lvl!==want[f]) bad.push(f+' '+R.lvl+'≠'+want[f]);
+        if(!ret&&/With work stopped, Roots/.test(t)) bad.push(f+' has the retired note');
+        out.push(f+(ret?' (retired)':'')+' L'+R.lvl+': '+R.fig)}
+      return JSON.stringify({ok:!bad.length&&out.length===${FAM.length},why:(bad.length?bad.join('; ')+' · ':'')+out.join(' | ')})`);
+    for (const sip of [false, true])
+      await check(`p4-rule-mixcap: retired couple holding an aggressive hybrid, a large & mid cap and a balanced advantage fund${sip ? ', with a SIP' : ', no SIP'}: each is kept and explained, none sold or switched; any kind added is level 2's (index, money market, banking & PSU)`, `${TXT} ${UP} ${FX.retired}; ${HELD(sip)}
+        const R=mx7Funds(mixPlan()), t=tx(R.html), adds=(e2iMx7Adds.last||[]).slice(), kept=(t.match(/Keep, no new money/g)||[]).length;
+        const ok=rmcOn()&&R.lvl===2&&kept===2&&/An aggressive hybrid fund keeps about 75% in shares/.test(t)&&!/switch it to/.test(t)&&/nothing needs to be sold or switched/.test(t)&&!UP.test(t)
+          &&adds.every(k=>['index','mm','bpsu'].includes(k))&&(${sip}?adds.length>0&&/get new money/.test(t):!adds.length&&/(\\d+) to keep/.test(t)&&+t.match(/(\\d+) to keep/)[1]===3);
+        return JSON.stringify({ok,why:R.fig+' · '+(t.match(/\\d+ (get new money|to keep)/)||[''])[0]+' · kept '+kept+' · adds '+adds.join(',')})`);
+    await check('p4-rule-mixcap: Fund health’s “You are here” for the retired couple: past level 2 it says the held funds are kept and adds no kind; the level line says Our mix works to level 2 at most; no lower-case “psu”', `${TXT} ${FX.retired}; ${HELD(true)}
+      const t=tx(fundCard()), y=(t.match(/You are here:.*?(?=From the kinds)/)||[''])[0];
+      const ok=/You hold funds above level 2/.test(y)&&/kept and nothing is sold/.test(y)&&!/next step, when you are ready|Before adding/.test(y)&&/With work stopped, Our mix works to level 2 at most/.test(y)&&!/banking & psu/.test(t);
+      return JSON.stringify({ok,why:y.slice(0,260)})`);
+    await check('p4-rule-mixcap: Family stage and the retirement texts for the retired couple (₹1 Cr+ stage too): no funds abroad, no mid-sized fund, no aggressive hybrid for the share part; Roots’ level 2 is named', `${TXT} ${FX.retired}; for(const h of state.holdings) if(h.cls!=='realestate'){h.value*=3; if(h.invested) h.invested*=3}
+      sub.sugg='mix'; const v=tx(vSugg()), st=(v.match(/Family stage:.*?(?=Whole family|$)/)||[''])[0], pg=tx(mx7Page());
+      const ok=/Growing/.test(st)&&!/companies abroad/.test(st)&&!/mid-sized/.test(st)&&/Roots keeps your funds at level 2/.test(st)&&!/\\(an? aggressive hybrid( fund)?\\)|gentle equity fund/.test(pg)&&/about 30% in shares, kept in the index fund/.test(pg);
+      return JSON.stringify({ok,why:(st.match(/Family stage: [^(]*/)||[''])[0]+'· '+(pg.match(/about 30% in shares, kept[^;]*/)||[''])[0]})`);
+    await check('p4-rule-mixcap: the fund score: a safe fund kept for a far goal points the retired couple to the index fund, not any equity fund; a working family still reads “an equity fund”', `${TXT}
+      const r={}; for(const f of ['retired','sample']){ ({retired:()=>{${FX.retired}},sample:()=>{${FX.sample}}})[f]();
+        const g={id:uid(),owner:'',kind:'other',name:'Far goal',today:5*LAKH,year:YEAR+12,infl:6}; state.goals.push(g);
+        state.holdings.push({id:uid(),owner:state.members[0].id,cls:'debtmf',name:'Banking and PSU debt fund - Direct Plan - Growth',value:4*LAKH,invested:4*LAKH,monthly:0,fundKind:'Banking and PSU',fundPlan:'direct',goal:g.id,stepup:null,ret:null,asOf:Date.now()});
+        const S=fhScore(), x=(S&&S.lost||[]).find(l=>l.q==='fit'&&/Far goal/.test(l.text)); r[f]=x?tx(x.text):''}
+      const ok=/Roots keeps that part in the index fund/.test(r.retired)&&!/in an equity fund/.test(r.retired)&&/in an equity fund/.test(r.sample);
+      return JSON.stringify({ok,why:'retired: '+r.retired.slice(0,150)})`);
+    await check('p4-rule-mixcap: Life changes › Retirement is 5 years away (sample) and Our mix’s life stages keep the share part after work in the index fund, not an aggressive hybrid', `${TXT} ${FX.sample}
+      const c=(mmCards()||[]).find(x=>x.k==='retire'), s0=c?tx(c.steps[0]):'', pg=tx(mx7Page());
+      const ok=/kept in the index fund/.test(s0)&&!/aggressive hybrid/.test(s0)&&!/\\(aggressive hybrid\\)/.test(pg)&&/about 30% in shares, kept in the index fund/.test(pg);
+      return JSON.stringify({ok,why:s0})`);
+  }
+  /* ---- p4-rule-mixcap end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {

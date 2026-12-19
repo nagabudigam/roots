@@ -7195,6 +7195,10 @@ body[data-sec=plan] .yp-note+.yp-cta{margin-top:10px}
 .p4e2f-hemi>.btn{flex:none}
 @media (max-width:640px){.p4e2f-hemi{flex-wrap:wrap}.p4e2f-hemi>.btn{margin-left:30px}}
 /* p4-e2e2-forms css end */
+/* p4-rule-mixcap css */
+/* Owner rule: a retired family's funds stop at level 2; Family stage's line that says so reads as the others */
+.obs li.rmc-li{line-height:1.5}
+/* p4-rule-mixcap css end */
 </style>
 </head>
 <body>
@@ -13881,16 +13885,17 @@ function mx7Funds(P){
   for(const h of F){const k=mx7FK(h), nm=mfName(h)||h.name||FK7_L[k], key=String(nm).toLowerCase().replace(/\s+/g,' ').trim()+'|'+k, s=sch.get(key)||{name:nm,k,v:0,hs:[]}; s.v+=h.value; s.hs.push(h); sch.set(key,s)}
   const L=[...sch.values()].sort((a,b)=>b.v-a.v), FT=L.reduce((s,x)=>s+x.v,0);
   if(!FT) return {L,FT,html:`<p class="sub" style="margin:0">No mutual funds yet. The books start with one index fund that follows the top 50 or top 30 companies, with PF, PPF and FDs for the safe part (level 1 of 5).</p>${mx7Chips('model-portfolios')}`,fig:'No funds yet',st:{t:'Level 1',k:'na'}};
-  const lv0=FT<5*LAKH?1:FT<15*LAKH?2:FT<40*LAKH?3:FT<CR?4:5, capd=lv0>3&&P.A>=55, lvl=capd?3:lv0, M=MX7_LV[lvl], has=new Set(L.map(x=>x.k)), first={};
+  const lv0=FT<5*LAKH?1:FT<15*LAKH?2:FT<40*LAKH?3:FT<CR?4:5, capd=lv0>3&&P.A>=55, lvl=rmcLvl(capd?3:lv0)/* p4-rule-mixcap: a retired family stops at level 2 */, M=MX7_LV[lvl], has=new Set(L.map(x=>x.k)), first={};
   for(const x of L) if(!/\?$/.test(x.k)&&!first[x.k]) first[x.k]=x;
   const share=Object.fromEntries(M.eq), near=new Set(P.goals.filter(p=>mx7St(p).t==='Too much in shares').map(p=>p.g.id));
   let dupN=0, skipN=0;
   const rows=L.map(x=>{let c, t, ch='';
     if(x.hs.some(h=>near.has(h.goal)&&(mixOf(h).equity||0)>0)){c={t:'Move part of it',k:'mid'}; t='It holds money for a goal that is near. See the steps below.'; ch='reduce-choice-by-box'}
-    else if(FK7_SKIP[x.k]){skipN++; c={t:'On the skip list',k:x.k==='credit'?'bad':'mid'}; t=`${x.k==='credit'?'It lends to weaker companies, so it is not safe money. ':''}No new money. When the tax on selling is small, switch it to ${FK7_TO[x.k]}.`; ch=FK7_SKIP[x.k]}
+    else if(FK7_SKIP[x.k]){skipN++; c={t:'On the skip list',k:x.k==='credit'?'bad':'mid'}; t=`${x.k==='credit'?'It lends to weaker companies, so it is not safe money. ':''}No new money. When the tax on selling is small, switch it to ${FK7_TO[x.k]}.`; t=rmcSkipT(x.k)||t; ch=FK7_SKIP[x.k]} /* p4-rule-mixcap: kept, not sold, for a retired family */
     else if(first[x.k]&&first[x.k]!==x){dupN++; c={t:'No new money',k:'mid'}; t=`Holds much the same as ${esc(first[x.k].name)}. Keep it; send new money to one fund of this kind.`; ch='equity-fund-categories'}
     else if(x.k==='large'){c={t:'No new money',k:'na'}; t='An index fund does the same job for less; most active large cap funds no longer beat it.'; ch='equity-fund-categories'}
     else if(/\?$/.test(x.k)){c={t:'Kind not known',k:'na'}; t='Set its kind in Holdings, or import a statement, to check it.'}
+    else if(rmcRow(x)){const q=rmcRow(x); c=q.c; t=q.t; ch=q.ch} /* p4-rule-mixcap: a kind above level 2, held by a retired family: kept and explained */
     else if(x.k==='elss'){c={t:'Keep',k:'ok'}; t='Each SIP is locked for 3 years. It saves tax only under the old tax regime.'; ch='equity-fund-categories'}
     else {c={t:'Keep',k:'ok'}; t=share[x.k]?`${x.k==='index'?'The core: ':''}${share[x.k]}% of the share part at level ${lvl}.`:x.k==='liquid'||x.k==='mm'?'For money needed within months, and for emergency money.':x.k==='bpsu'||x.k==='short'?'For money needed in about 2 to 5 years.':x.k==='flexi'?'Fine to keep. The books prefer a multi cap fund to a flexi cap.':'Fine to keep.'; ch=M.debt.includes(x.k)||x.hs[0].cls==='debtmf'?'debt-fund-categories':x.hs[0].cls==='hybmf'?'hybrid-fund-categories':'equity-fund-categories'}
     return {x,c,t,ch}});
@@ -13912,7 +13917,7 @@ function mx7Funds(P){
   const noNew=typeof osRetired==='function'&&osRetired()&&!state.holdings.some(h=>h.monthly>0); /* p4-e2e-invest: a retired family with no SIP adds no new money */
   const html=`<div class="mx7-cnt"><div><b class="v">${L.length} scheme${L.length===1?'':'s'}</b>today${why.length?': '+mx7And(why):''}</div><div class="ar" aria-hidden="true">→</div><div>${noNew?`<b class="v">${Math.max(1,newN)} to keep</b>`:`<b class="v">${Math.max(1,newN)} get new money</b>`}level ${lvl} of the books’ 5 model portfolios, for ${fmt(FT)} in funds, needs ${n0===n1?n0:`${n0}–${n1}`}${newN<L.length+adds.length?(noNew?'; when you take money out, take it from the others first':'; the others get no new money and shrink over time'):''}</div></div>
     ${bars}<div class="mx7-fl" role="table"><div class="h">Scheme</div><div class="h r">Worth</div><div class="h act">What to do</div>${list}</div>
-    <p class="hint" style="margin:10px 0 0">Level ${lvl}: ${M.w}.${capd?` Your fund money would allow level ${lv0}, but close to retiring Roots stops at level 3: no new mid or small cap funds.`:''} PF and PPF stay the long-term safe core, outside the funds. The books’ levels follow how long you have invested; Roots picks one by the money in funds, and level 5 is for about ₹1 Cr or more. A starting point, not a must. Costs and regular plans are checked in <a href="#" data-tab="data" data-sub="funds">Fund health ›</a></p>${mx7Chips('model-portfolios','equity-fund-categories','debt-fund-categories')}`;
+    <p class="hint" style="margin:10px 0 0">Level ${lvl}: ${M.w}.${rmcHint(lv0,lvl)/* p4-rule-mixcap */||(capd?` Your fund money would allow level ${lv0}, but close to retiring Roots stops at level 3: no new mid or small cap funds.`:'')} PF and PPF stay the long-term safe core, outside the funds. The books’ levels follow how long you have invested; Roots picks one by the money in funds, and level 5 is for about ₹1 Cr or more. A starting point, not a must. Costs and regular plans are checked in <a href="#" data-tab="data" data-sub="funds">Fund health ›</a></p>${mx7Chips('model-portfolios','equity-fund-categories','debt-fund-categories')}`;
   const st=skipN||dupN?{t:mx7And([dupN?`${dupN} overlap${dupN===1?'s':''}`:'',skipN?`${skipN} to skip`:''].filter(Boolean)),k:'mid'}:L.length>n1?{t:'More schemes than needed',k:'mid'}:{t:'Fine',k:'ok'};
   return {L,FT,lvl,html,fig:`${fmt(FT)} in ${L.length} scheme${L.length===1?'':'s'}; level ${lvl} of 5 needs ${n0===n1?n0:`${n0}–${n1}`}`,st};
 }
@@ -26880,6 +26885,48 @@ function p4e2fEmiNote(cls){const L=p4e2fEmiGap(); if(!L.length) return ''; const
     if(b.b.includes(from)) b.b=b.b.replace(from,`<label class="j2-f" title="${full}"><span>${esc(agFirst(obNm(m)))}${t?`<span class="p4e2f-nw">${t}</span>`:''}</span><input`)}
  }}catch(e){console.error(e)} return b}}
 /* p4-e2e2-forms js end */
+/* p4-rule-mixcap js start */
+/* Owner rule (19 Dec 2026, "go with all your recommendations"): a retired family, osRetired() (every grown-up has stopped work; the
+   owner Our mix already uses), is capped at level 2 of the books' 5 model portfolios: an index fund, with money market and banking &
+   PSU debt funds. Our mix, Fund health, the fund score, Family stage and the add-a-kind rows never offer an aggressive hybrid, large &
+   mid cap or higher-level kind to them; funds they already hold are kept and explained, not sold. Owners here: rmcOn (the rule
+   applies), rmcLvl (the level after the cap), rmcRow / rmcSkipT (a held fund above level 2), rmcHint (Our mix's level line).
+   Small marked edits in mx7Funds (p4-rule-mixcap); the rest wraps. No state, no TDZ: functions and literals only. */
+function rmcOn(){try{return !!state&&typeof osRetired==='function'&&!!osRetired()}catch(e){return false}}
+function rmcLvl(l){return rmcOn()?Math.min(l,2):l}
+/* share and hybrid kinds above level 2 that a retired family may already hold (the skip list's own kinds go through rmcSkipT) */
+function rmcUp(k){return ['aggr','largemid','mid','small','intl','multi','flexi','elss'].includes(k)}
+function rmcWhy(){return 'With work stopped, Roots keeps your funds at level 2 of the books’ 5: an index fund for shares, with money market and banking & PSU funds for the safe part.'}
+function rmcRow(x){if(!x||!rmcUp(x.k)||!rmcOn()) return null;
+  const k=x.k, what=k==='aggr'?'An aggressive hybrid fund keeps about 75% in shares. ':k==='elss'?'Each SIP in it is locked for 3 years. ':k==='intl'?'It holds shares of companies abroad. ':'';
+  return {c:{t:'Keep, no new money',k:'ok'},t:`${what}${rmcWhy()} This kind is above that, so no new money goes into it. You already hold it, so keep it: nothing needs to be sold.`,ch:k==='aggr'?'hybrid-fund-categories':'model-portfolios'}}
+/* the skip list's share and hybrid kinds (focused, value, sector, balanced advantage, multi-asset): kept, not switched; its debt kinds keep their own step */
+function rmcSkipT(k){if(['credit','overnight','dyn'].includes(k)||!rmcOn()) return '';
+  return `No new money. ${rmcWhy()} You already hold it, so nothing needs to be sold or switched; when you take money out, take it from this one first.`}
+function rmcHint(lv0,lvl){if(!rmcOn()) return '';
+  return lv0>lvl?` With work stopped, Roots stops at level 2 for your family: your fund money would allow level ${lv0}, but no aggressive hybrid, large & mid cap or higher-level kind is added. Funds you already hold are kept; nothing is sold.`
+    :' With work stopped, Roots goes no higher than level 2 for your family: no aggressive hybrid, large & mid cap or higher-level kind is added.'}
+/* Our mix › In funds: a held fund above level 2 is kept; with no new money going in, it counts among the funds "to keep" */
+{const o=e2iMx7Keep; e2iMx7Keep=function(rows){const n=o.apply(this,arguments); try{if(rmcOn()&&e2iNoNew()) return n+(rows||[]).filter(r=>r&&r.c&&r.c.t==='Keep, no new money').length}catch(e){console.error(e)} return n}}
+/* Our mix: the retirement pot's rule and the life stages keep the share part in the index fund once work stops (not an aggressive hybrid) */
+function rmcRetTxt(r){if(typeof r!=='string') return r;
+  r=r.replace('in a gentle equity fund (aggressive hybrid); 70% safe, for income','about 30% in shares, kept in the index fund; 70% safe, for income');
+  if(!rmcOn()) return r;
+  return r.replace('After retiring the books keep about 30% in a gentle equity fund (an aggressive hybrid fund) and 70% safe, for income.','After retiring the books keep about 30% in shares and 70% safe, for income. With work stopped, Roots keeps the share part in the index fund (level 2 of 5).')
+    .replace('about 30% in a gentle equity fund; you have','about 30% in shares, kept in the index fund; you have').replace('After retiring, the books keep about 30% in a gentle equity fund and 70% safe, for income.','After retiring, the books keep about 30% in shares, which Roots keeps in the index fund, and 70% safe, for income.')}
+{const o=mx7Page; mx7Page=function(){let r=o.apply(this,arguments); try{r=rmcRetTxt(r)}catch(e){console.error(e)} return r}}
+/* Check-up › Life changes › Retirement is 5 years away: the share part after work stops is the index fund, as Our mix keeps it */
+{const o=mmCards; mmCards=function(){const C=o.apply(this,arguments); try{for(const c of C||[]) if(c&&c.k==='retire'&&Array.isArray(c.steps)) c.steps=c.steps.map(s=>String(s).replace('towards about 70% safe and 30% in a gentle equity fund (an aggressive hybrid fund).','towards about 70% safe and 30% in shares, kept in the index fund: once work stops, Roots stays at level 2 of the books’ 5 for funds.'))}catch(e){console.error(e)} return C}}
+/* Fund health › You are here: the next step stops at level 2, and a held kind above it is kept */
+{const o=e2iFhNext; e2iFhNext=function(lv,mxLv,warnN,LN){try{if(rmcOn()&&lv>=2){
+  return lv>2?` You hold funds above level 2. ${rmcWhy()} The ones you hold are kept and nothing is sold, but no new kind is added past level 2.${warnN?' Tidy up the rows above first.':''}`
+    :` ${rmcWhy().replace(/^With work stopped, Roots keeps your funds at level 2 of the books’ 5/,'With work stopped, this is as far as Roots goes for your family')} No hybrid, large & mid cap or higher kind is added.${warnN?' Tidy up the rows above first.':''}`}}catch(e){console.error(e)} return o.apply(this,arguments)}}
+{const o=fundCard; fundCard=function(){let r=o.apply(this,arguments); try{if(typeof r==='string'&&rmcOn()) r=r.replace(/By the money in funds, (<a [^>]*>Our mix<\/a>) works to level (\d)/,'With work stopped, $1 works to level $2 at most').replace(/banking &(amp;)? psu fund/g,'banking & PSU fund')}catch(e){console.error(e)} return r}}
+/* the fund score: a safe fund that is slow for a far goal points a retired family to the index fund, not any equity fund */
+{const o=fhScore; fhScore=function(){const S=o.apply(this,arguments); try{if(S&&S.lost&&rmcOn()) for(const x of S.lost) if(x.q==='fit'&&typeof x.text==='string') x.text=x.text.replace('can grow faster in an equity fund.','can grow faster in shares: with work stopped, Roots keeps that part in the index fund (level 2 of the books’ 5).')}catch(e){console.error(e)} return S}}
+/* Our mix › Family stage: no funds abroad (level 5) for a family past work; say where Roots stops instead */
+{const o=vSugg; vSugg=function(){let r=o.apply(this,arguments); try{if(typeof r==='string'&&rmcOn()) r=r.replace('<li>If you are comfortable with shares, you can keep a small part of them, 10–15%, in funds that hold shares of companies abroad.</li>',`<li class="rmc-li">${rmcWhy()} Funds abroad, hybrid and mid or small cap funds are not added; any you already hold are kept, and nothing needs to be sold.</li>`)}catch(e){console.error(e)} return r}}
+/* p4-rule-mixcap js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
