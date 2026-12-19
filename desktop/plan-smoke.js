@@ -38,7 +38,8 @@ app.whenReady().then(async () => {
        (+ employer PF, − PF interest tax, − the NPS money that buys a pension), corpus 117362303.15 → 146713139.89 (− the NPS
        pension, + medical costs after work stops). mc stays the one-pool market test (no adj passed). */
     /* p4-e2e-flow: the NPS pension bought when work stops pays from the first year after, with no empty year: corpus 146713139.89 → 146549136.63 */
-    const want={proj:259420268.23271886,corpus:146549136.6258659,rawProj:260792401.6866284,rawCorpus:117362303.15497154,mo:51840.29566380791,nom:350490726.7737703,mc:0.9633333333333334};
+    /* p4-e2e-forms: a goal due before work stops is paid from savings other than PF and NPS (they stay for retirement, as drAccts says): proj 259420268.23 → 256390824.41, raw 260792401.69 → 257762957.87, nom 350490726.77 → 346674500.04, mc 0.963 → 0.99 */
+    const want={proj:256390824.4116642,corpus:146549136.6258659,rawProj:257762957.86557373,rawCorpus:117362303.15497154,mo:51840.29566380791,nom:346674500.03906184,mc:0.99};
     const got={proj:n.proj,corpus:n.corpus,rawProj:n.raw.proj,rawCorpus:n.raw.corpus,mo,nom,mc}, off=Object.keys(want).filter(k=>Math.abs(got[k]-want[k])>1e-6*Math.max(1,want[k]));
     return JSON.stringify({ok:!off.length,why:off.length?'differs: '+off.map(k=>k+' '+got[k]+' vs '+want[k]).join(', '):'likely '+fmt(n.proj)+', aim '+fmt(n.corpus)})`);
   await check('old saved data: holdings get a source and date, accident policies keep their kind', `
@@ -164,9 +165,9 @@ app.whenReady().then(async () => {
     ev.todo=[{k:'own:quotes',t:'Get term plan quotes for Spouse',s:'',own:true,from:'new'},{k:'med',t:'Health cover: short by ₹10 L',s:'',own:false,from:'new'},{k:'ef',t:'Emergency fund: short by ₹3.44 L',s:'',own:false,from:'new'}];
     state.reviews=[ev]; state.review.last=ev.at; state.review.snap={at:ev.at,net:ev.snap.net,eq:62,eqOn:'long'}; tab='sugg'; sub.sugg='review'; render();`;
   /* p4-engine: the likely figure is now the one with each account's rules (₹26.6 Cr one pool → ₹25.1 Cr) */
-  await check('review, first time: today’s snapshot (₹90 L, 4 of 11, 65% vs 66%, ₹25.1 Cr by 2053) and a to-do list in money-box order', `${S} state.review={on:false}; tab='sugg'; sub.sugg='review'; render();
+  await check('review, first time: today’s snapshot (₹90 L, 4 of 11, 65% vs 66%, ₹24.8 Cr by 2053; p4-e2e-forms: was ₹25.1 Cr) and a to-do list in money-box order', `${S} state.review={on:false}; tab='sugg'; sub.sugg='review'; render();
     const t=document.querySelector('.j6').innerText.replace(/\\s/g,' '), L=j6NewList(null,j6View(j6Live())).map(x=>x.k).join(',');
-    const ok=/Your first review/.test(t)&&/nothing to compare/.test(t)&&t.includes('4 of 11')&&t.includes('65%')&&t.includes('about 66% suits')&&t.includes('₹25.1 Cr')&&t.includes('likely by 2053')&&L.replace(/,tx-gains$/,'')==='ef,med,life,will'&&!!document.querySelector('[data-cu="rvdone"]')&&!/NaN|undefined/.test(t);
+    const ok=/Your first review/.test(t)&&/nothing to compare/.test(t)&&t.includes('4 of 11')&&t.includes('65%')&&t.includes('about 66% suits')&&t.includes('₹24.8 Cr')&&t.includes('likely by 2053')&&L.replace(/,tx-gains$/,'')==='ef,med,life,will'&&!!document.querySelector('[data-cu="rvdone"]')&&!/NaN|undefined/.test(t);
     return JSON.stringify({ok,why:'list '+L})`);
   await check('review, then → now: arrows, 1 turned green, cash flow lit, last list judged from the figures, net worth split adds up', `${S}${DIW}
     const t=document.querySelector('.j6').innerText.replace(/\\s/g,' '), A=j6View(j6Last()), B=j6View(j6Live()), J=j6Judged(A,B,true), by=k=>J.find(x=>x.k===k).ans;
@@ -784,7 +785,7 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
     /* p4-engine: Year by year runs Retirement's one path: savings when the last salary stops are needs()' likely, ₹26.6 Cr → ₹25.1 Cr */
     await check('p3-life: lifeYears(): sample, 57 years to 2083, 2027 row and 2053 savings, money lasts, state untouched', `${S}${sane}
       const before=JSON.stringify(state), Y=lifeYears(), r=Y.rows[0], r53=Y.rows.find(x=>x.y===2053);
-      const ok=Y.K===57&&Y.Ry===2053&&r.y===2027&&r.pay+r.cut===4236000&&r.other===27000&&r.living===1536000&&r.emi===540000&&r.inv===1056000&&r.left===1131000&&Y.out==null&&Y.end.y===2083&&${near('r53.savings/1e7', 25.1, 0.1)}&&Y.rows.every(x=>x.moneyIn>=0)&&JSON.stringify(state)===before&&!walk({rows:Y.rows.map(x=>[x.moneyIn,x.living,x.emi,x.inv,x.left,x.savings]),end:Y.end});
+      const ok=Y.K===57&&Y.Ry===2053&&r.y===2027&&r.pay+r.cut===4236000&&r.other===27000&&r.living===1536000&&r.emi===540000&&r.inv===1056000&&r.left===1131000&&Y.out==null&&Y.end.y===2083&&${near('r53.savings/1e7', 24.8, 0.1)}/* p4-e2e-forms: 25.1 → 24.8, goals before work stops not paid from PF and NPS */&&Y.rows.every(x=>x.moneyIn>=0)&&JSON.stringify(state)===before&&!walk({rows:Y.rows.map(x=>[x.moneyIn,x.living,x.emi,x.inv,x.left,x.savings]),end:Y.end});
       return JSON.stringify({ok,why:'2027 in '+fmt(r.moneyIn)+', left '+fmt(r.left)+'; 2053 savings '+fmt(r53.savings)+'; 2083 '+fmt(Y.end.sav)})`);
     await check('p3-life: lifeYears(): a ₹6 L repair is paid from that year’s left over, a ₹50 L one also from savings, an invested ₹3 L bonus raises them, "count it as saved" raises them; today\'s prices are smaller', `${S}
       const base=lifeYears().rows.find(x=>x.y===2040).savings;
@@ -1061,7 +1062,8 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
          ₹5.2 Cr and aim ₹2.43 Cr → ₹2.88 Cr in today's prices (employer PF, PF tax, the NPS money that buys a pension; less the NPS
          pension, plus medical costs), 284 → 254 of 300; both at 55: 222 → 171, likely ₹3.92 Cr → ₹3.7 Cr; a 2-year break 279 → 247 */
       /* p4-e2e-flow: the NPS pension pays from the first year after work stops: aim ₹2.88 Cr → ₹2.87 Cr, 254 → 256, a 2-year break 247 → 248 */
-      const ok=T.lasted===256&&Math.round(T.likelyT/1e5)===520&&Math.round(T.aimT/1e5)===287&&T.lastYr===2053&&!T.outYr&&F.lastYr===2048&&F.lasted===171&&Math.round(F.likelyT/1e5)===370&&Math.round(G.gap.short)===Math.round(G.gap.took/24)&&G.gap.took>1.9e5&&G.gap.took<2.1e5&&/* p4-e2e-plan: the short a month is the engine's own draw over the break (₹1.95 L ÷ 24), not the mock's ₹10,750 */Math.round(G.gap.catchUp)===92621&&G.lasted===248&&JSON.stringify(state)===before;
+      /* p4-e2e-forms: goals before work stops are not paid from PF and NPS: likely ₹5.2 Cr → ₹5.15 Cr, 256 → 262; both at 55 ₹3.7 Cr → ₹3.68 Cr; a 2-year break 248 → 257 */
+      const ok=T.lasted===262&&Math.round(T.likelyT/1e5)===515&&Math.round(T.aimT/1e5)===287&&T.lastYr===2053&&!T.outYr&&F.lastYr===2048&&F.lasted===171&&Math.round(F.likelyT/1e5)===368&&Math.round(G.gap.short)===Math.round(G.gap.took/24)&&G.gap.took>1.9e5&&G.gap.took<2.1e5&&/* p4-e2e-plan: the short a month is the engine's own draw over the break (₹1.95 L ÷ 24), not the mock's ₹10,750 */Math.round(G.gap.catchUp)===92621&&G.lasted===257&&JSON.stringify(state)===before;
       return JSON.stringify({ok,why:'today '+fmt(T.likelyT)+' vs '+fmt(T.aimT)+', '+T.lasted+'; both 55: '+F.lastYr+', '+F.lasted+'; break short '+fmt(G.gap.short)+', catch-up '+fmt(G.gap.catchUp)})`);
     await check('p3-scen: scStress gives the five tests their words on the sample family', `${S} ${sane}
       const before=JSON.stringify(state), X=scStress(), v=k=>X.tests.find(t=>t.k===k).v, ks=X.tests.map(t=>t.k).join(',');
@@ -1078,7 +1080,7 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
     await check('p3-scen: scPast on the made-up file: 17 of 17 starts hold, 2008 is the hardest, at 30% shares', `${S}
       const g=scPastParse(${CSV},'past-years-madeup.csv'); state.pastYears={name:g.name,at:'2026-12-19',rows:g.rows}; const before=JSON.stringify(state);
       const X=scPast({}), Y=scPast({members:{[state.members[0].id]:{retire:55},[state.members[1].id]:{retire:55}}},{lite:true});
-      const ok=X.starts.length===17&&X.held===17&&X.verdict==='holds'&&X.hardest.y===2008&&Math.round(X.e*100)===30&&Math.round(X.hardest.run.low/X.B.d(X.hardest.run.lowK)/1e5)===437&&/* p4-e2e-flow: 436 → 437 (the NPS pension from the first year after work stops) */ /* p4-engine: 464 → 436 (₹ L, today's prices): the replay starts from needs()' likely and takes medical costs less the NPS pension each year */X.alt&&Math.round(X.alt.e*100)===77&&Y.held===17&&Y.hardest.y===2008&&JSON.stringify(state)===before;
+      const ok=X.starts.length===17&&X.held===17&&X.verdict==='holds'&&X.hardest.y===2008&&Math.round(X.e*100)===30&&Math.round(X.hardest.run.low/X.B.d(X.hardest.run.lowK)/1e5)===433&&/* p4-e2e-forms: 437 → 433, as held 77% → 73% *//* p4-e2e-flow: 436 → 437 (the NPS pension from the first year after work stops) */ /* p4-engine: 464 → 436 (₹ L, today's prices): the replay starts from needs()' likely and takes medical costs less the NPS pension each year */X.alt&&Math.round(X.alt.e*100)===73&&Y.held===17&&Y.hardest.y===2008&&JSON.stringify(state)===before;
       return JSON.stringify({ok,why:X.held+' of '+X.starts.length+', hardest '+X.hardest.y+', shares '+Math.round(X.e*100)+'% (as held: '+Math.round(X.alt.e*100)+'%), low '+Math.round(X.hardest.run.low/X.B.d(X.hardest.run.lowK)/1e5)+', Y '+Y.held+' '+Y.hardest.y})`);
     await check('p3-scen: an empty family gets no figures, a clear empty page, and no file is read', `
       state=defaults(); state.sample=false; tab='needs'; sub.needs='plans'; render(); const p=document.querySelector('#main').innerText; sub.needs='stress'; render(); const q=document.querySelector('#main').innerText;
@@ -2210,6 +2212,20 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:(dup.length?'same label: '+dup.join(', ')+' · ':'')+(e.match(/\\b(we|our|Our)\\b.{0,30}/)||['no we'])[0]})`);
   }
   /* ---- p4-e2e-family end ---- */
+  /* ---- p4-e2e-forms: the forms' owners on the sample, an empty and a retired family ---- */
+  await check('p4-e2e-forms: forms (You are, no pay asked of a retired person, a card loan starts at its own rate, 24 different recovery words, Child 1 and Child 2, Undo after an edit)', `
+    state=sample(); tab='data'; sub.data='assets'; render(); const me=state.members.find(m=>m.rel==='self'), r=numCheck('members',me,'retire','20'), you=/^You are \\d+ now/.test(r.msg||'');
+    const ret=hydrate(JSON.parse(JSON.stringify(sample()))); ret.members=ret.members.slice(0,2); for(const m of ret.members){m.income=0; m.birth=YEAR-67; m.retire=60} state=ret;
+    const noPay=!formFields('members',state.members[0]).some(f=>f[0]==='income');
+    state=sample(); draft={list:'loans',x:fmNew('loans',state.members[0].id),t:new Set()}; draft.x.type='card'; editing={list:'loans',id:draft.x.id}; formFields('loans',draft.x); const card=draft.x.rate===36; draft=null; editing=null;
+    let words=true; for(let i=0;i<100;i++){const w=recWords(); if(w.length!==24||new Set(w).size!==24) words=false}
+    state=defaults(); state.sample=false; state.members=[{...fmNew('members'),name:'',rel:'self',birth:YEAR-35},{...fmNew('members'),name:'',rel:'child',birth:YEAR-8},{...fmNew('members'),name:'',rel:'child',birth:YEAR-4}];
+    const kids=state.members.filter(m=>m.rel==='child').map(obNm).join(','), nth=kids==='Child 1,Child 2';
+    state=sample(); tab='data'; sub.data='assets'; render(); const h=state.holdings.find(x=>x.cls==='eqmf'), v0=h.value; editing={list:'holdings',id:h.id}; render(); h.value=v0+1e5; sheetDirty=true; fmDone();
+    const t=document.querySelector('#toasts .toast[data-kind="undo"]'); if(t) t.querySelector('.lnk').click(); const undone=!!t&&state.holdings.find(x=>x.id===h.id).value===v0;
+    const ok=you&&noPay&&card&&words&&nth&&undone;
+    return JSON.stringify({ok,why:ok?'':JSON.stringify({you:r.msg,noPay,card,words,kids,undone})});`);
+  /* ---- p4-e2e-forms end ---- */
   /* ---- p4-docs: every block marker is documented; the comparison page stays local and names no bank ---- */
   { const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
     const src = rd('www/index.html'), lld = rd('docs/LLD.md'), agents = rd('AGENTS.md');

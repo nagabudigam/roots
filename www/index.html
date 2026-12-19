@@ -7089,6 +7089,11 @@ body:has(.fresh-ov,.rv-ov,.sheetbg,.mm-pick,#setp,.pal-bg:not([hidden])) header 
 /* a book page's "All books" goes back, so its chevron points left */
 .ln-bkh>button[data-lnlib=""]>svg{transform:scaleX(-1)}
 /* p4-e2e-family css end */
+/* p4-e2e-forms css */
+.ob-why.p4f-left{margin-top:-4px}
+.ob-su #suMsg{scroll-margin-bottom:110px}
+.p4f-prog .p4f-pg{display:flex;gap:3px;min-width:0}.p4f-prog .p4f-pg i{min-width:0}
+/* p4-e2e-forms css end */
 </style>
 </head>
 <body>
@@ -7860,7 +7865,7 @@ function simulate(o={}){
   const earn=W.earn.map(m=>({id:m.id,pay:m.income/12,s:(m.hike??L.hike)/100,stop:W.stopOf(m)})), gapYears=!o.keep&&isFinite(R)&&earn.some(e=>e.stop<R);
   const SHORT=!o.keep&&!o.scope&&isFinite(R)&&earn.length>0; /* p4-e2e-flow: a month that costs more than comes in is paid from savings */
   const tk=[], nom=[],real=[],fin=[],contrib=[],owe=[],pin=[0],earned=[0],taken=[0],debt=[],pool=[], kinds=o.kinds?Object.fromEntries(Object.keys(BUCKETS).map(k=>[k,[]])):null; let cum=0,short=0,out=null,tookG=0,tookL=0; const ev=[]; /* v12: what makes the line dip: goals paid for, the last salary stopping */
-  const take=x=>{let p=0; for(const h of hs) if(!h.re&&!h.pot) p+=h.v; const f=p>x?1-x/p:0; for(const h of hs) if(!h.re&&!h.pot) h.v*=f; return Math.min(p,x)};
+    const take=(x,nopf)=>{let p=0; for(const h of hs) if(!h.re&&!h.pot&&!(nopf&&h.pf)) p+=h.v; const f=p>x?1-x/p:0; for(const h of hs) if(!h.re&&!h.pot&&!(nopf&&h.pf)) h.v*=f; return Math.min(p,x)}; /* p4-e2e-forms: nopf leaves PF and NPS alone */
   const spend=(x,m)=>{if(x<=0) return; let got=take(x); if(got<x-1&&out===null) out=m;
     /* p4-e2e-flow: once the pool is empty after work stops, money kept apart (emergency money, a pot) pays the living costs too; it does not grow on */
     if(got<x-1&&m>R) for(const h of hs) if(!h.re&&h.pot&&h.v>0&&got<x-1){const a=Math.min(h.v,x-got); h.v-=a; got+=a}
@@ -7890,7 +7895,7 @@ function simulate(o={}){
     for(const l of ls) if(l.b>0&&!l.flat) l.b=Math.max(0,l.b*(1+l.r)-l.e);
     for(const g of gs) if(g.m===m&&g.pot){let need=g.c, got=0; for(const h of hs) if(h.pot===g.pot){const a=Math.min(h.v,need); h.v-=a; need-=a; got+=a; h.pot=null} tookG+=got; if(got>1) ev.push({m,t:'goal',n:g.n,v:got})}
     for(const e of EV) if(e.m===m&&e.v<0){const got=take(-e.v); tookG+=got; if(got< -e.v-1) short+=-e.v-got}
-    for(const g of gs) if(g.m===m&&!g.pot){const got=take(g.c); tookG+=got; if(got>1) ev.push({m,t:'goal',n:g.n,v:got}); if(got<g.c-1) short+=g.c-got}
+    for(const g of gs) if(g.m===m&&!g.pot){const got=take(g.c,m<=R); /* p4-e2e-forms: a goal before work stops is never paid from PF or NPS, which stay for retirement (as drAccts says) */ tookG+=got; if(got>1) ev.push({m,t:'goal',n:g.n,v:got}); if(got<g.c-1) short+=g.c-got}
     pin.push(pi); earned.push(ge); taken.push(Math.max(0,f0+ge+pi-fsum()));
     if(AJ&&m===R) ajLump();
     snap(m);
@@ -8442,7 +8447,7 @@ function keyDrop(){if(sec.raw) sec.raw.fill(0); sec.raw=null; sec.key=null; sec.
 async function recOpen(rec,raw){const k=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']); return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(rec.iv)},k,unb64(rec.data))))}
 const sameKey=rec=>!!rec&&(rec.enc===2?!!sec.kid&&sec.kid===rec.kid:!!sec.salt&&b64(sec.salt)===rec.salt);
 const lkPeople=rec=>(rec&&rec.slots||[]).filter(s=>s.k==='pass'||s.k==='mem');
-const recWords=()=>[...crypto.getRandomValues(new Uint8Array(24))].map(x=>RWORDS[x]);
+const recWords=()=>{const out=[], seen=new Set(); while(out.length<24) for(const x of crypto.getRandomValues(new Uint8Array(32))) if(out.length<24&&!seen.has(x)){seen.add(x); out.push(RWORDS[x])} return out}; /* p4-e2e-forms: no word twice */
 const HAS_BIO=()=>!!(window.rootsHost&&rootsHost.bio);
 async function bioRefresh(){if(!HAS_BIO()) return null; try{bioSt=await rootsHost.bio.status()}catch(e){bioSt=null} return bioSt}
 /* Rough passphrase strength: four words, or 12+ characters of more than one kind, is good. */
@@ -8587,6 +8592,7 @@ async function suAct(a){
   if(a!=='suNext') return;
   if(s.step===1){
     const p1=$('#suP1').value, p2=$('#suP2').value, nm=$('#suName');
+    if(!p1.trim()) return say('Type a passphrase first: four or more words you will remember.'); /* p4-e2e-forms */
     if(passScore(p1)<3) return say('Make it longer: four or more words, or 12 or more characters with letters and numbers.');
     if(p1!==p2) return say('The two do not match. Type them again.');
     if(s.reset){
@@ -8641,7 +8647,7 @@ async function sgAct(a,t){
   if(a==='sgCancel'){sgEdit=''; sgRec=null; render(); return}
   if(a==='sgBioOff'){await rootsHost.bio.remove(sec.who); await bioRefresh(); render(); toast('Touch ID is off.'); return}
   if(a==='sgBio'){const r=await rootsHost.bio.enroll(sec.who,b64(sec.raw)); await bioRefresh(); render(); toast(r.ok?'Touch ID is on.':'Touch ID was not turned on.'); return}
-  if(a==='sgPass'){const p1=$('#sgP1').value,p2=$('#sgP2').value; if(passScore(p1)<3) return msg('Make it longer: four or more words, or 12 or more characters with letters and numbers.'); if(p1!==p2) return msg('The two do not match.');
+  if(a==='sgPass'){const p1=$('#sgP1').value,p2=$('#sgP2').value; if(!p1.trim()) return msg('Type a passphrase first: four or more words you will remember.'); if(passScore(p1)<3) return msg('Make it longer: four or more words, or 12 or more characters with letters and numbers.'); if(p1!==p2) return msg('The two do not match.');
     const old=sec.slots.find(x=>x.k==='pass'), sl=await slotMake('pass',p1,sec.raw,{n:old?old.n:'You',...(old?{id:old.id}:{})}); sec.slots=[sl,...sec.slots.filter(x=>x.k!=='pass')]; state.pw={at:Date.now(),how:'changed'}; sgEdit=''; save(); if(HAS_BIO()) rootsHost.bio.passOk(sl.id).catch(()=>{}); render(); toast('Passphrase changed.'); return}
   if(a==='sgRecSave'){const rs=await slotMake('rec',sgRec.join(' '),sec.raw); sec.slots=[...sec.slots.filter(x=>x.k!=='rec'),rs]; sgRec=null; sgEdit=''; state.recAt=Date.now(); save(); render(); toast('New recovery key saved.'); return}
   if(a==='sgMem'){const w=$('#sgWho'), n=(w&&w.value)||($('#sgOther')||{}).value||'', c1=$('#sgC1').value, c2=$('#sgC2').value;
@@ -9599,7 +9605,7 @@ function obAddH(o,c,name1){
 function obAddP(o,key){
   const [ty,mid]=key.split(':'), ps=obRows(o.pol,key,'policies'), s=obSelf(), e=obEarners()[0], par=state.members.find(m=>m.rel==='parent');
   const own=ty==='term'?mid:ty==='health'?'':ty==='healthp'?(par?par.id:''):((e||s||{}).id||'');
-  const n={...fmNew('policies',own),type:ty==='healthp'?'health':ty,name:OB_POLN[ty]||'Policy'};
+  const n={...fmNew('policies',own),type:ty==='healthp'?'health':ty,name:OB_POLN[ty]||'Policy'}; if(ty==='term'&&member(mid)&&obEarners().length>1) n.name=obYou(member(mid))?'Your term plan':`Term plan for ${agFirst(obNm(member(mid)))}`; /* p4-e2e-forms */
   if(ps.length&&(ty==='health'||ty==='term')){n.name=ty==='health'?'Health policy from work':'Life cover from work'; n.employer=true}
   else if(ps.length) n.name+=' '+(ps.length+1);
   if(ty==='accident'){n.via='own'; n.dis=true}
@@ -9617,7 +9623,7 @@ function obGoalChips(){
     ['other','Something else',{name:'',today:0,year:YEAR+5,infl:null}]].map(([k,l,g])=>({k,l,i:OB_GIC[k.split(':')[0]],g}));
 }
 const obOn=()=>!locked&&!!state&&!state.sample&&!!(state.onboard&&state.onboard.open);
-const obNm=m=>(m&&String(m.name||'').trim())||(m?OB_REL1[m.rel]||'Person':'Shared');
+const obNm=m=>(m&&String(m.name||'').trim())||(m?(OB_REL1[m.rel]||'Person')+p4fNth(m):'Shared'); /* p4-e2e-forms: two unnamed children are Child 1 and Child 2 */
 const obYou=m=>m&&m.rel==='self'&&(!String(m.name||'').trim()||/^you$/i.test(String(m.name).trim()));
 const obPoss=m=>obYou(m)?'Your':esc(obNm(m))+"'s";
 const obSelf=()=>state.members.find(m=>m.rel==='self')||state.members[0];
@@ -9641,7 +9647,7 @@ function obGo(k){
 function obNext(){const ix=OB_K.indexOf(state.onboard.step); obGo(OB_K[ix+1]||'done')}
 function obContinue(){
   const o=state.onboard, k=o.step;
-  if(k==='family') for(const m of state.members) if(!String(m.name||'').trim()) m.name=m.rel==='self'?(state.user||'You'):OB_REL1[m.rel]||'Person';
+  if(k==='family'){const nm=state.members.map(m=>String(m.name||'').trim()?'':m.rel==='self'?(state.user||'You'):obNm(m)); state.members.forEach((m,i)=>{if(nm[i]) m.name=nm[i]})} /* p4-e2e-forms: numbered before any is named */
   if(k==='pay'){const e=state.expenses.find(x=>x.id===o.hh); if(e&&!e.amount){state.expenses=state.expenses.filter(x=>x!==e); o.hh=''}}
   if(k==='own') obPrune(state,o);
   if(k==='goals'){obNorm(o); const ids=obIds(o.goal), gone=state.goals.filter(g=>ids.has(g.id)&&!g.today&&!String(g.name||'').trim()); for(const g of gone) obDrop(o.goal,g.id); state.goals=state.goals.filter(g=>!gone.includes(g))}
@@ -9775,7 +9781,7 @@ function obBody(k){
       ${m.rel==='self'?'':`<button class="x ob-del" data-ob="delm" data-id="${m.id}" aria-label="Remove ${esc(obNm(m))}" title="Remove">${ic('x')}</button>`}</div>`;
     return {e:'Step 1 · See your money box',h:'Who is in your family?',w:'Add the people whose money you track and the people who depend on you. Ages are used for the retirement and insurance checks.',
       b:`<div class="ob-people">${state.members.map(card).join('')}</div>
-      <div class="ob-lbl">Quick add</div><div class="ob-chips">${OB_ADD.map(([id,l])=>`<button type="button" class="ob-chip" data-ob="addm" data-k="${id}"${id==='spouse'&&sp?' disabled':''}>＋ ${l}</button>`).join('')}</div>
+      <div class="ob-lbl">Quick add</div><div class="ob-chips">${OB_ADD.filter(([id,,ps])=>!ps.every((p,i)=>p[0]&&p4fQa(id,i))).map(([id,l])=>`<button type="button" class="ob-chip" data-ob="addm" data-k="${id}"${id==='spouse'&&sp?' disabled':''}>＋ ${l}</button>`).join('')}</div>
       <div class="ob-lbl">Where does your family live?</div><div class="ob-city">${obSeg('data-ob="city"',state.city||'',[['metro','Big city (metro)'],['city','Smaller city'],['town','Town or village']])}</div>
       <p class="ob-est">Hospital bills are higher in big cities, so this sets how much medical cover Roots suggests.</p>
       ${sp?`<div class="ob-note">${ic('users')}<span>Should ${esc(obNm(sp))} be able to open Roots too? You can give ${esc(obNm(sp))} their <b>own passphrase</b> in the last step.</span></div>`:''}`};
@@ -9813,7 +9819,7 @@ function obBody(k){
     const wk=new Set(Object.keys(o.hold)), ok=new Set(other.map(h=>h.cls));
     const useSel=h=>`<span class="ob-use"><select data-obf="holdings:${h.id}:use" aria-label="How it is used" title="${esc(RE_USE[h.use||'home'])}">${Object.keys(RE_SHORT).map(u=>`<option value="${u}" title="${RE_USE[u]}"${(h.use||'home')===u?' selected':''}>${RE_SHORT[u]}</option>`).join('')}</select><small>How it is used</small></span>`;
     const rows=OB_KINDS.filter(x=>wk.has(x[0])||ok.has(x[0])).map(([c,i,l])=>{const hs=obRows(o.hold,c,'holdings'), oth=other.filter(y=>y.cls===c);
-      return hs.map(h=>`<div class="ob-row"><span class="ob-k"><span class="ob-ki">${i}</span><input data-obf="holdings:${h.id}:name" value="${esc(h.name)}" placeholder="${esc(l)}" maxlength="60" aria-label="Name"></span>${obWho('holdings',h)}${obAmt(`holdings:${h.id}:value`,h.value,'e.g. 5L',(h.name||l)+' worth today')}${c==='realestate'?useSel(h):OB_NOMONTH.has(c)?'<span class="ob-dash">—</span>':obAmt(`holdings:${h.id}:monthly`,h.monthly,'e.g. 10k',(h.name||l)+' added each month')}<button class="x ob-del" data-ob="delh" data-id="${h.id}" aria-label="Remove ${esc(h.name||l)}" title="Remove">${ic('x')}</button></div>`).join('')
+      return hs.map(h=>`<div class="ob-row"><span class="ob-k"><span class="ob-ki">${i}</span><input data-obf="holdings:${h.id}:name" value="${esc(h.name)}" placeholder="${esc(l)}" maxlength="60" aria-label="Name"></span>${obWho('holdings',h)}${obAmt(`holdings:${h.id}:value`,h.value,'e.g. 5L',(h.name||l)+' worth today')}${c==='realestate'?useSel(h):c==='gold'?p4fGoldSel(h):OB_NOMONTH.has(c)?'<span class="ob-dash">—</span>':obAmt(`holdings:${h.id}:monthly`,h.monthly,'e.g. 10k',(h.name||l)+' added each month')}<button class="x ob-del" data-ob="delh" data-id="${h.id}" aria-label="Remove ${esc(h.name||l)}" title="Remove">${ic('x')}</button></div>`).join('')
         +(oth.length?`<div class="ob-row ob-ro"><span class="ob-k"><span class="ob-ki">${i}</span>${l}</span><span class="ob-mut">${fmCnt(oth.length,'item','items')} already in Roots</span><span>${fmt(oth.reduce((s,y)=>s+y.value,0))}</span><span>${c==='realestate'||OB_NOMONTH.has(c)?'—':fmt(oth.reduce((s,y)=>s+(y.monthly||0),0))||'—'}</span><span></span></div>`:'')
         +`<div class="ob-row ob-more"><button type="button" class="lnk" data-ob="more" data-k="${c}">＋ Add ${hs.length||oth.length?'another':'a'} ${OB_ONE[c]||'one'}</button></div>`}).join('');
     const rest=other.filter(h=>!OB_KINDS.some(x=>x[0]===h.cls)), em=emergency(), mo=em.months||6, need=em.need||em.monthly*mo;
@@ -9942,7 +9948,7 @@ function vOb(){
   const b=obBody(cur); if(NUM.includes(cur)&&b.e) b.e=b.e.replace(/^Step \d+/,'Step '+(NUM.indexOf(cur)+1));
   const skipped=fin?NUM.filter(k=>o.skip.includes(k)&&!o.done.includes(k)).length:0;
   const foot=b.foot===false?'':`<div class="ob-foot">${ix>0?'<button class="btn" data-ob="back">Back</button>':''}<span class="ob-sp"></span><span class="ob-hint">Everything can be changed later</span><button class="btn ob-skip" data-ob="skip">Skip for now</button>${b.cont===false?'':`<button class="btn primary" data-ob="next">${b.cont||'Continue'}</button>`}</div>`;
-  const mini=`<div class="ob-mini"><div class="ob-mt"><span>Your money box</span><b>${S.filled} of 11</b></div><div class="ob-mcs" aria-hidden="true">${S.C.map(c=>`<i class="${c.st}"></i>`).join('')}</div><div class="ob-ms">${obPaperLine()}</div></div>`;
+  const mini=`<div class="ob-mini"><div class="ob-mt"><span>Your money box</span><b>${S.filled} of 11</b></div><div class="ob-mcs" aria-hidden="true">${S.C.map(c=>`<i class="${c.st}" data-k="${c.k}"></i>`).join('')}</div><div class="ob-ms">${obPaperLine()}</div></div>`;
   return `<div class="ob-drag"></div><div class="ob-wz"><aside class="ob-rail" aria-label="Setup steps"><div class="ob-brand"><span class="ob-logo">${ic('home')}</span>Roots</div>
     <div class="ob-prog"><div class="ob-pt"><span>${fin?(skipped?`Setup finished · ${skipped} skipped`:'All steps done'):cur==='box'?'Your money box':`Step ${NUM.indexOf(cur)+1} of ${NUM.length}`}</span><span>${fin?'':left?`about ${left} min ${pre?'to your box':'left'}`:'last step'}</span></div><div class="ob-pb" role="progressbar" aria-valuemin="0" aria-valuemax="${NUM.length}" aria-valuenow="${dn}" aria-label="${dn} of ${NUM.length} steps done"><i style="width:${fin?100:dn/NUM.length*100}%"></i></div>${assets>0?`<div class="ob-sofar">So far: <b data-obsum="assets">${fmt(assets)}</b> you own</div>`:''}</div>
     ${mini}<ol class="ob-steps">${rail}</ol>
@@ -9968,7 +9974,8 @@ async function obAct(a,t){
   if(a==='home') return obClose(true);
   if(a==='ck'){if(setupV&&setupV.ob) setupV=null; o.open=false; o.fin=o.fin||Date.now(); tab='sugg'; sub.sugg='check'; save(); render(); window.scrollTo(0,0); return}
   if(a==='addm'){const q=OB_ADD.find(x=>x[0]===d.k); if(!q) return; let first='';
-    for(const [n,rel] of q[2]){const m={...fmNew('members'),name:n,rel}; state.members.push(m); first=first||m.id}
+    q[2].forEach(([n,rel],i)=>{if(n&&p4fQa(q[0],i)) return; const m={...fmNew('members'),name:n,rel}; if(n) m.qa=q[0]+':'+i; state.members.push(m); first=first||m.id}); /* p4-e2e-forms: only the people not added yet */
+    if(!first) return;
     save(); obFoc=`[data-obf="members:${first}:name"]`; render(); return}
   if(a==='delm'){const m=member(d.id); if(!m) return; const has=[...state.holdings,...state.loans,...state.policies,...state.incomes].some(x=>x.owner===m.id);
     if(has) return toast(`${esc(obNm(m))} owns things in Roots. Change who owns them first, then remove ${esc(obNm(m))}.`);
@@ -10011,11 +10018,12 @@ async function obAct(a,t){
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-ob]'); if(!t||locked||!state||t.disabled) return; e.preventDefault(); obAct(t.dataset.ob,t)});
 document.addEventListener('change',e=>{
   const el=e.target; if(!state||locked||!el.dataset) return;
-  if('obhh' in el.dataset){const o=state.onboard; if(!o) return; const v=parseAmt(el.value); if(v===null) return toast(`Could not read “${esc(el.value)}”. Type it like 85,000, 85k or 1.2L.`);
+  if('obhh' in el.dataset){const o=state.onboard; if(!o) return; const v=parseAmt(el.value); if(v===null||v<0){const typed=el.value, hx=state.expenses.find(y=>y.id===o.hh); el.value=hx&&hx.amount?grp(hx.amount):''; return toast(/^\s*[-−–]/.test(typed)?'An amount cannot be below zero. Type it without the minus sign.':`Could not read “${esc(typed)}”. Type it like 85,000, 85k or 1.2L.`)} /* p4-e2e-forms */
     let x=state.expenses.find(y=>y.id===o.hh); if(!x&&v){x={...fmNew('expenses'),name:'Household spending',kind:'essential'}; state.expenses.push(x); o.hh=x.id}
     if(x) x.amount=v; el.value=v?grp(v):''; save(); return}
   if('obef' in el.dataset){const o=state.onboard; if(!o) return; const v=parseAmt(el.value);
-    if(v===null||v<0) return toast(`Could not read “${esc(el.value)}”. Type it like 3,00,000, 3L or 50k.`); if(v>AMT_MAX) return toast('That looks too big. The most you can type here is ₹10,000 Cr.');
+    if(v===null||v<0||v>AMT_MAX){const typed=el.value, hx=state.holdings.find(y=>y.id===o.efId); el.value=hx&&hx.value?grp(hx.value):''; /* p4-e2e-forms: a refused amount puts back what is saved */
+      return toast(v>AMT_MAX?'That looks too big. The most you can type here is ₹10,000 Cr.':/^\s*[-−–]/.test(typed)?'An amount cannot be below zero. Type it without the minus sign.':`Could not read “${esc(typed)}”. Type it like 3,00,000, 3L or 50k.`)}
     let h=state.holdings.find(y=>y.id===o.efId);
     if(!v){if(h) state.holdings=state.holdings.filter(y=>y!==h); delete o.efId}
     else{if(!h){const s=obSelf(); h={...fmNew('holdings',s?s.id:''),cls:'cash',name:'Emergency fund',ef:true}; state.holdings.push(h); o.efId=h.id} h.value=v; h.asOf=Date.now(); h.src={how:'typed',at:isoOf(Date.now())}}
@@ -10024,9 +10032,10 @@ document.addEventListener('change',e=>{
   const f=el.dataset.obf; if(!f) return;
   const [list,id,field]=f.split(':'), x=(state[list]||[]).find(y=>y.id===id); if(!x) return;
   let v=el.value;
-  if('amt' in el.dataset){v=parseAmt(v); if(v===null||v<0) return toast(`Could not read “${esc(el.value)}”. Type it like 25,00,000, 12L or 1.2cr.`); if(v>AMT_MAX) return toast('That looks too big. The most you can type here is ₹10,000 Cr.'); el.value=v?grp(v):''}
+  if('amt' in el.dataset){const typed=el.value, back=()=>{const w=field==='incomeM'?Math.round((x.income||0)/12):+x[field]||0; el.value=w?grp(w):''}; /* p4-e2e-forms: a refused amount puts back what is saved */
+    v=parseAmt(v); if(v===null&&/^\s*[-−–]/.test(typed)){back(); return toast('An amount cannot be below zero. Type it without the minus sign.')} if(v===null||v<0){back(); return toast(`Could not read “${esc(typed)}”. Type it like 25,00,000, 12L or 1.2cr.`)} if(v>AMT_MAX){back(); return toast('That looks too big. The most you can type here is ₹10,000 Cr.')} el.value=v?grp(v):''}
   if(field==='incomeM') x.income=Math.round(v*12);
-  else if(field==='birth'){const s=String(v).trim(); if(!s) x.birth=null; else{const n=+s; if(!(n>=1900&&n<=YEAR)) return toast(`Type the year of birth, like ${YEAR-35}.`); x.birth=n}}
+  else if(field==='birth'){const s=String(v).trim(); if(!s) x.birth=null; else{const r=numCheck('members',x,'birth',s); if(r.msg||r.v==null){el.value=x.birth??''; return toast(r.msg||`Type a year from 1900 to ${YEAR}.`)} x.birth=r.v; el.value=r.v}} /* p4-e2e-forms: the form's rule and words; the field shows what is saved */
   else if(field==='year'){const r=numCheck(list,x,'year',v); if(r.msg||r.v==null){el.value=x.year||''; return toast(r.msg||`Type a year from ${YEAR} to ${YEAR+60}.`)} x.year=r.v; el.value=r.v}
   else if(field==='name'){x.name=String(v).trim().slice(0,list==='members'?40:60); const av=el.closest('.ob-pc')&&el.closest('.ob-pc').querySelector('.ob-av'); if(av) av.textContent=(obNm(x)[0]||'?').toUpperCase()}
   else if(list==='holdings'&&field==='use'){if(!RE_USE[v]) return; const was=RE_SHORT[x.use||'home'], m=String(x.name||'').match(/^(.*?)( \d+)?$/);
@@ -10034,6 +10043,7 @@ document.addEventListener('change',e=>{
     x.use=v; el.title=RE_USE[v]}
   else if(list==='policies'&&field==='via'){if(!ACC_VIA[v]) return; x.via=v; x.dis=accDisDef(v)}
   else if(list==='members'&&field==='job'){if(v==='retired'){x.job='retired'; x.income=0; save(); render(); return} const was=x.job==='retired'||(!(x.income>0)&&!!x.birth&&age(x)>=(x.retire||60)); if(JOBS[v]){x.job=v; if(was){if(x.birth&&age(x)>=(x.retire||60)) x.retire=Math.min(75,age(x)+5); save(); render(); return}}}
+  else if(list==='holdings'&&field==='gtype'){if(!GOLD_T[v]) return; x.gtype=v; el.title=GOLD_T[v]} /* p4-e2e-forms */
   else x[field]=v;
   if(list==='holdings'&&field==='value'){x.asOf=Date.now(); x.src={how:'typed',at:isoOf(Date.now())}} /* p3-fresh */
   save(); obLive();
@@ -11671,7 +11681,7 @@ function fundBlock(x){
   const notes=[];
   if(p==='regular') notes.push(`<p class="fd-note warn">The direct plan of this fund costs about ${trim(mfGap(x))} percentage point less: about <b>${fmt(mfExtra(x))} a year</b> on ${fmt(x.value)}. Fine if the bank or agent gives you real advice. To change: start new SIPs in the direct plan; moving old units means selling them, which can mean tax.</p>`);
   if(o==='idcw') notes.push('<p class="fd-note warn">IDCW (once called “dividend”) pays part of your own money back to you, and it is taxed at your income-tax slab. Growth keeps it invested. For new SIPs, choose Growth.</p>');
-  const rom=x.cls==='eqmf'?'':`<div class="fd-r fd-w"><span class="fd-l">Risk-o-Meter${x.riskMeter?'':' <span class="fd-src">not set</span>'}</span><div class="fd-rom" role="radiogroup" aria-label="Risk-o-Meter">${Object.keys(ROM).map(r=>`<button type="button" role="radio" aria-checked="${x.riskMeter===r}" class="${x.riskMeter===r?'on':''}" style="--c:${ROM_C[r]}" data-fdset="riskMeter" data-v="${r}">${ROM[r]}</button>`).join('')}</div><span class="mn-h">The statement does not say this. Every fund shows the dial on its factsheet and app page. Click the one it shows; click it again to clear.</span></div>`;
+  const rom=x.cls==='eqmf'?'<div class="fd-r fd-w"><span class="fd-l">Risk-o-Meter</span><span class="mn-h">Not asked for an equity fund: nearly all of them show Very high. It matters for fixed-income funds, where it decides whether the fund counts as emergency money.</span></div>':`<div class="fd-r fd-w"><span class="fd-l">Risk-o-Meter${x.riskMeter?'':' <span class="fd-src">not set</span>'}</span><div class="fd-rom" role="radiogroup" aria-label="Risk-o-Meter">${Object.keys(ROM).map(r=>`<button type="button" role="radio" aria-checked="${x.riskMeter===r}" class="${x.riskMeter===r?'on':''}" style="--c:${ROM_C[r]}" data-fdset="riskMeter" data-v="${r}">${ROM[r]}</button>`).join('')}</div><span class="mn-h">The statement does not say this. Every fund shows the dial on its factsheet and app page. Click the one it shows; click it again to clear.</span></div>`;
   if(mfCredit(x)) notes.push(`<p class="fd-note warn"><b>Not counted as emergency money.</b> ${/credit risk/i.test(k.sub+' '+x.name)?'Credit risk funds lend to weaker companies and have stopped withdrawals before.':'Its Risk-o-Meter is high for money you may need in a hurry.'} Your emergency fund is counted without this ${fmt(x.value)}.</p>`);
   return `<h3 class="sh">${i.at?`From your statement · worth on ${dateTxt(x.asOf)}`:'About this fund'}</h3><div class="fd-box">${kind}
     ${row('Plan',seg('fundPlan',x.fundPlan||(p||'unsure'),[['direct','Direct'],['regular','Regular'],['unsure','Not sure']])+src(ps))}
@@ -12616,8 +12626,9 @@ function bondHint(x){return {frsb:'From RBI through a bank. The rate resets ever
   if(list!=='holdings'||!x||f[0]!=='cls'||!r.length) return r;
   if(r[0]&&!r[0][5]&&KIND_HINT2[x.cls]) r[0][5]=KIND_HINT2[x.cls];
   if(x.cls==='silver'){if(!SILVER_T[x.stype]) x.stype=silverType(x); r.push(['stype','What type of silver?','sel',SILVER_T,1,silverHint(x)])}
-  if(x.cls==='post'||x.cls==='ppf'||x.cls==='ssy'){if(x.cls!=='post') x.ptype=x.cls; else if(x.ptype==='ppf'||x.ptype==='ssy') delete x.ptype;
-    r.push(['ptype','Which scheme?','sel',x.cls==='post'?{'':'Pick the scheme',...POST_T}:POST_T,1,postHint(x)])}
+  if(x.cls==='ppf'||x.cls==='ssy'){x.ptype=x.cls; if(r[0]) r[0][5]=postHint(x)} /* p4-e2e-forms: PPF and Sukanya are their own kinds, so no second scheme question */
+  if(x.cls==='post'){if(x.ptype==='ppf'||x.ptype==='ssy') delete x.ptype;
+    r.push(['ptype','Which scheme?','sel',{'':'Pick the scheme',...POST_T},1,postHint(x)])}
   if(x.cls==='bonds') r.push(['btype','What kind of bond?','sel',{'':'Pick the kind',...BOND_T},1,bondHint(x)]);
   return r}}
 /* "What kind is it?": the kinds under their headings. */
@@ -16813,7 +16824,7 @@ let hdSplitTyped=new Set(); /* forms where "Type the split" was chosen */
 function hdOwnMode(x){if(hdHufOf(x)||(!member(x.owner)&&x.huf==='?')) return 'huf'; if(member(x.owner)) return 'one'; return 'two'}
 function hdOwnCtl(list,x,label){
   const mode=hdOwnMode(x), key=`${list}:${x.id}`, ms=list==='loans'?state.members.filter(m=>!isDep(m)||m.income>0||(m.rel!=='parent'&&age(m)>=18)||x.owner===m.id||(x.split&&+x.split[m.id]>0)):state.members, ad=adults(), /* p4-e2e-owe: a child or a dependent parent is not offered as a borrower */ B=(v,t,on,cls)=>`<button type="button" class="hd-sb${on?' on':''}${cls?' '+cls:''}" data-hdown="${key}:${v}" aria-pressed="${!!on}">${t}</button>`;
-  let h=`<div class="w hd-own"><span class="hd-own-l">${esc(label)}</span><div class="hd-seg" role="group" aria-label="${esc(label)}">${ms.map(m=>B('m:'+m.id,esc(m.name),mode==='one'&&x.owner===m.id)).join('')}${ms.length>1?B('two','Two or more people',mode==='two'):B('two','Shared',mode==='two')}${list==='holdings'||hdHufs().length?B('huf','An HUF',mode==='huf'):''}</div>`;
+  let h=`<div class="w hd-own"><span class="hd-own-l">${esc(label)}</span><div class="hd-seg" role="group" aria-label="${esc(label)}">${ms.map(m=>B('m:'+m.id,esc(m.name),mode==='one'&&x.owner===m.id)).join('')}${ms.length>1?B('two','Two or more people',mode==='two'):!ms.length||mode==='two'?B('two','Shared',mode==='two'):''}${list==='holdings'||hdHufs().length?B('huf','An HUF',mode==='huf'):''}</div>`;
   if(mode==='two'&&ms.length>1){
     const sp=x.split||{}, a=ad[0], b=ad[1], half=a&&b&&sp[a.id]===50&&sp[b.id]===50&&Object.keys(sp).filter(k=>member(k)&&sp[k]>0).length===2, s73=a&&b&&sp[a.id]===70&&sp[b.id]===30&&Object.keys(sp).filter(k=>member(k)&&sp[k]>0).length===2;
     const typed=hdSplitTyped.has(key)||(!half&&!s73&&Object.values(sp).some(v=>v>0));
@@ -16821,12 +16832,12 @@ function hdOwnCtl(list,x,label){
     const tot=Object.entries(sp).reduce((s,[k,v])=>s+(member(k)?+v||0:0),0), amt=list==='loans'?x.balance:x.value;
     if(typed) h+=`<div class="hd-split">${ms.filter(m=>!isDep(m)||sp[m.id]>0).map(m=>`<label>${esc(m.name)} (%)<input type="number" inputmode="decimal" min="0" max="100" data-opt data-bind="${list}:${x.id}:split.${m.id}" value="${sp[m.id]!=null?sp[m.id]:''}" placeholder="e.g. 50"></label>`).join('')}</div>`;
     const O=ownersOf(x), P=O.filter(o=>o.id), rest=O.find(o=>!o.id);
-    h+=`<p class="hd-own-n">${P.length?P.map(o=>`${esc(ownerName(o.id))} <b>${fmt((amt||0)*o.share)}</b>`).join(' · ')+(amt>0?` of ${fmt(amt)}`:''):'Not split yet: it counts under Shared until you split it.'}${tot>100?' <span class="tl-red">These add up to more than 100%. Lower one of them.</span>':rest&&P.length&&rest.share>.001?` · the other ${Math.round(rest.share*100)}% stays under Shared.`:''}</p>`;
+    h+=`<p class="hd-own-n">${P.length?P.map(o=>`${esc(ownerName(o.id))} <b>${fmt((amt||0)*o.share)}</b>`).join(' · ')+(amt>0?` of ${fmt(amt)}`:''):(ms.length>1?'Not split yet: until you split it, it counts as shared by the family, not under any one person.':'Not split yet: it counts under Shared until you split it.') /* p4-e2e-forms: the chip says Two or more people */}${tot>100?' <span class="tl-red">These add up to more than 100%. Lower one of them.</span>':rest&&P.length&&rest.share>.001?` · the other ${Math.round(rest.share*100)}% ${ms.length>1?'counts as shared by the family':'stays under Shared'}.`:''}</p>`;
     if(list==='holdings'&&P.length>1) h+=`<label class="hd-first">First name on the account<select data-bind="${list}:${x.id}:first"><option value="">Not chosen</option>${P.map(o=>`<option value="${o.id}"${x.first===o.id?' selected':''}>${esc(ownerName(o.id))}</option>`).join('')}</select></label>`;
-    h+=`<p class="mn-h hd-own-h">${list==='loans'?'The split says how much of the loan each person owes, for net worth by person.':'How the account is run (“Joint: either one can use it”) stays a separate question under Details for your family. The split says whose money it is, for net worth by person. For tax, the bank’s slip is in the first-named holder’s name, and whose income it is depends on whose money went in: to check with a CA.'}</p>`;
+    h+=`<p class="mn-h hd-own-h">${list==='loans'?'The split says how much of the loan each person owes, for net worth by person.':'How the account is run (“Joint: either one can use it”) stays a separate question under Details for your family. The split says whose money it is, for net worth by person. For tax, the bank’s slip is in the first-named holder’s name, and whose income it is depends on whose money went in. As of FY 2026-27 · to check with a CA.'}</p>`;
   }
   if(mode==='huf'){const U=hdHufs();
-    h+=U.length?`<div class="hd-seg hd-seg2" role="group" aria-label="Which HUF">${U.map(u=>B('huf:'+u.id,esc(hdHufName(u)),x.huf===u.id)).join('')}</div><p class="mn-h hd-own-h">The HUF’s holdings count in the family’s net worth in their own row, never split between people. Its tax (its own PAN, its own slabs) is not worked out in Roots: to check with a CA.</p>`
+    h+=U.length?`<div class="hd-seg hd-seg2" role="group" aria-label="Which HUF">${U.map(u=>B('huf:'+u.id,esc(hdHufName(u)),x.huf===u.id)).join('')}</div><p class="mn-h hd-own-h">The HUF’s holdings count in the family’s net worth in their own row, never split between people. Its tax (its own PAN, its own slabs) is not worked out in Roots. As of FY 2026-27 · to check with a CA.</p>`
       :`<p class="hd-own-n">No HUF added yet. An HUF (Hindu Undivided Family) is added once, under Family › People. <button type="button" class="lnk" data-act="hdHufGo">Add an HUF</button></p>`}
   return h+'</div>';
 }
@@ -16910,7 +16921,7 @@ function hdPeopleCard(){
     <div class="yp-tw"><table class="own-t hd-pt"><thead><tr><th>Owner</th><th class="r">Owns</th><th class="r">Owes</th><th class="r">Net worth</th></tr></thead><tbody>${R.map(row).join('')}${hufRows}</tbody>
     <tfoot><tr><td>Family</td><td class="r">${fmt(F.assets)}</td><td class="r">${fmt(F.debt)}</td><td class="r">${fmt(F.net)}</td></tr></tfoot></table></div>
     ${noOwner.length?`<p class="callout hd-nown">${ic('alert')}<span>${noOwner.length===1?`${esc((noOwner[0].name||CLASSES[noOwner[0].cls].label))} has no owner yet.`:`${noOwner.length} things have no owner yet: ${esc(listAnd(noOwner.slice(0,3).map(h=>h.name||CLASSES[h.cls].label)))}${noOwner.length>3?' and more':''}.`} Say whose ${noOwner.length===1?'it is':'they are'}, so that each person’s figure is whole (it matters for a Will). ${noOwner.slice(0,3).map(h=>`<button class="lnk" data-edit="holdings:${h.id}">Say whose: ${esc(h.name||CLASSES[h.cls].label)}</button>`).join(' ')}</span></p>`:''}
-    ${U.length?`<div class="hd-hufs">${U.map(u=>`<div class="hd-huf"><span><b>${esc(hdHufName(u))}</b><small>An HUF${member(u.karta)?`, run by ${esc(member(u.karta).name)}`:''}. Its tax (its own PAN, its own slabs) is not worked out in Roots: to check with a CA.</small></span><button class="btn sm" data-act="hdHufEdit" data-id="${esc(u.id)}">Change</button></div>`).join('')}</div>`:''}
+    ${U.length?`<div class="hd-hufs">${U.map(u=>`<div class="hd-huf"><span><b>${esc(hdHufName(u))}</b><small>An HUF${member(u.karta)?`, run by ${esc(member(u.karta).name)}`:''}. Its tax (its own PAN, its own slabs) is not worked out in Roots. As of FY 2026-27 · to check with a CA.</small></span><button class="btn sm" data-act="hdHufEdit" data-id="${esc(u.id)}">Change</button></div>`).join('')}</div>`:''}
     ${huf}${U.length&&!hdHufEd?`<p class="hint hd-huf-n">To give the HUF something it owns, open the item and pick <b>An HUF</b> under “Owned by”.</p>`:''}</div>`;
 }
 {const o=vFamily; vFamily=function(){let r=o.apply(this,arguments); try{
@@ -18862,7 +18873,7 @@ function ufDom(){
     const nm=(x.name||'').trim(), self=!nm||nm.toLowerCase()==='you'||x.rel==='self', first=nm.split(/\s+/)[0]||nm, who=self?'you':first;
     for(const b of ad.querySelectorAll('[data-addfor]')){const l=b.dataset.addfor.split(':')[0], t={holdings:'Investment',loans:'Loan',policies:'Policy'}[l]; if(!t) continue;
       b.setAttribute('aria-label',(b.textContent||'').trim()); const ic=b.querySelector('svg'); b.textContent=''; if(ic) b.append(ic); b.append(t)}
-    const lab=document.createElement('span'); lab.className='uf-for'; lab.textContent='Add for '+who+':'; ad.prepend(lab);
+    const lab=document.createElement('span'); lab.className='uf-for'; lab.textContent='Add:'; lab.setAttribute('aria-label','Add for '+who); ad.prepend(lab); /* p4-e2e-forms: one label at every width */
     const p=ad.nextElementSibling; let s=p&&p.tagName==='P'?p.querySelector('.btn[data-scope]'):null;
     if(s&&p.children.length===1) p.remove(); else s=ad.querySelector(':scope>.btn[data-scope]'); /* p3-ui-fix-shellforms: the button now comes first inside the row */
     if(s){const sp=document.createElement('span'); sp.className='uf-sp'; ad.append(sp,s);
@@ -26019,6 +26030,85 @@ function p4fPolTell(p){try{const lb=itemLabel('policies',p), same=state.policies
 /* Roots' own notes speak of pension and other income, not take-home pay, to a family where no one works */
 {const t0=lnTopic; lnTopic=function(x){const h=t0.apply(this,arguments); try{if(x&&String(x.id||'').startsWith('rn-')&&agFree().retired) return h.replace(/\btake-home pay\b/g,'your pension and other income')}catch(e){} return h}}
 /* p4-e2e-family js end */
+/* p4-e2e-forms js start */
+/* End-to-end fixes for the add and edit forms and the guided setup (19 Dec 2026). Owners here: p4fIs ("You are" / "Asha is"),
+   p4fNth (two unnamed children are Child 1 and Child 2), p4fSaved (an edit is saved with Undo, from Done or the close button),
+   p4fGoldSel (the kind of gold in setup), P4F_LOAN (a loan form per kind: usual rate, examples, hint), P4F_COV (who a policy covers).
+   Shared functions changed in place (minimal, marked p4-e2e-forms): fmField (a retired person is not asked for pay; jewellery of
+   either metal has no monthly field), numCheck (You are), fmDone and fmClose (Undo), the data-bind change handler (a minus amount),
+   obNm, obContinue, obAddP, obBody own (gold kind), the setup change handler (year of birth, minus amount, gold kind), suAct and
+   sgAct (empty passphrase), recWords (24 different words), hdOwnCtl (no Shared chip for one person; tax line dated), ufDom (one
+   "Add:" label), the postHint wrapper (no second scheme question for PPF), the family step's Quick add, the subnav ResizeObserver.
+   Second round: simulate (a goal before work stops is never paid from PF or NPS), vOb's mini box (data-k on each cell), the setup
+   change handler (a refused amount puts back what is saved), the addm handler (only people not added yet, m.qa), hdOwnCtl (the
+   unsplit hint says "shared by the family"), fundBlock's Risk-o-Meter row (a note for equity funds). */
+function p4fIs(x){const n=String(x&&x.name||'').trim(); return x&&x.rel==='self'&&(!n||/^you$/i.test(n))?'You are':`${esc(n||'This person')} is`}
+function p4fNth(m){if(!m||m.rel==='self'||!state||!state.members) return ''; const same=state.members.filter(y=>y.rel===m.rel&&!String(y.name||'').trim()); return same.length>1&&same.includes(m)?' '+(same.indexOf(m)+1):''}
+/* Quick add in the family step: a person it added keeps a mark (m.qa), so renaming Mother keeps "+ Mother" away; an older record
+   counts a person with the default name and relation */
+function p4fQa(id,i){const q=OB_ADD.find(x=>x[0]===id), p=q&&q[2][i]; if(!p) return false; const tag=id+':'+i;
+  return state.members.some(m=>m.qa===tag||(!m.qa&&m.rel===p[1]&&String(m.name||'').trim()===p[0]))}
+function p4fGoldSel(h){const t=GOLD_T[h.gtype]?h.gtype:'physical';
+  return `<span class="ob-use"><select data-obf="holdings:${h.id}:gtype" aria-label="What kind of gold" title="${esc(GOLD_T[t])}">${Object.keys(GOLD_SHORT).map(k=>`<option value="${k}" title="${esc(GOLD_T[k])}"${t===k?' selected':''}>${GOLD_SHORT[k]}</option>`).join('')}</select><small>What kind</small></span>`}
+/* an edit: what the list was when the form opened, so Saved can be undone */
+let p4fObj=null, p4fSnap=null;
+{const o=sheetHTML; sheetHTML=function(){try{if(editing&&p4fObj!==editing){p4fObj=editing; p4fSnap=null; const {list,id}=editing;
+  if(!isDraft(id)&&Array.isArray(state[list])) p4fSnap={st:state,list,id,j:JSON.stringify(state[list]),g:list==='holdings'?JSON.stringify(state.goals||[]):null}}}catch(e){console.error(e)}
+  let h=o.apply(this,arguments); try{if(h&&h.indexOf('data-amt')<0) h=h.replace('<p class="hint" style="margin:10px 0 0">Tip: for a big amount, type the number and click lakh or crore. 25 lakh, 1.5cr and 40k also work.</p>','')}catch(e){} return h}} /* no amount field, no tip about amounts */
+function p4fSaved(list,id){
+  const S=p4fSnap; p4fSnap=null; p4fObj=null; let same=true;
+  try{same=!S||S.st!==state||S.list!==list||S.id!==id||(JSON.stringify(state[list])===S.j&&(S.g==null||JSON.stringify(state.goals||[])===S.g))}catch(e){}
+  if(same){toast('Saved.',null,2600); return}
+  save(); toast('Saved your changes.',()=>{if(state!==S.st) return; state[list]=JSON.parse(S.j); if(S.g!=null) state.goals=JSON.parse(S.g); editing=null; draft=null; save(); render(); toast('Your changes are undone.',null,2600)},10000);
+}
+/* a loan form per kind: the usual rate, examples that fit, and what the rate field means */
+const P4F_LOAN={home:[8.5,'e.g. Home loan on the flat','e.g. 40L','The rate on your latest loan statement.'],car:[9.5,'e.g. Car loan','e.g. 6L','The rate on the loan letter or statement.'],
+  education:[10,'e.g. Education loan','e.g. 8L','The rate on the loan letter. The interest is often not charged while studying.'],personal:[12,'e.g. Personal loan','e.g. 3L','The rate on the loan letter or statement.'],
+  card:[36,'e.g. Credit card bill','e.g. 45,000','A bill not paid in full is charged about 3% a month, over 36% a year. Paying the whole bill each month costs nothing.'],
+  secured:[9.5,'e.g. Gold loan','e.g. 2L','The rate on the loan receipt.'],informal:[0,'e.g. Borrowed from a relative','e.g. 2L','Type 0 if no interest was agreed.'],other:[10,'e.g. Loan from my employer','e.g. 1L','The rate in the loan papers.']};
+const P4F_COV={term:'The person whose life is insured.',endow:'The person whose life is insured.',health:'The person it covers, or Whole family for a family policy.',accident:'The person it covers.',ci:'The person it covers.',other:'The person it is for, or Whole family if it covers everyone.'};
+{const o=fmField; fmField=function(list,x,f){const r=o.apply(this,arguments); try{
+  if(list==='loans'&&x&&Array.isArray(r)){const K=P4F_LOAN[x.type]||P4F_LOAN.other;
+    if(f&&f[0]==='rate'&&isDraft(x.id)&&!draft.t.has('rate')) x.rate=K[0];
+    return r.map(g=>{if(!Array.isArray(g)) return g; g=g.slice(); if(g[0]==='name') g[3]=K[1]; else if(g[0]==='balance') g[3]=K[2]; else if(g[0]==='rate'){g[3]='e.g. '+K[0]; g[5]=K[3]} return g})}
+  if(list==='policies'&&x&&Array.isArray(r)) return r.map(g=>Array.isArray(g)&&g[0]==='owner'?Object.assign(g.slice(),{5:P4F_COV[x.type]||P4F_COV.other}):g);
+  }catch(e){console.error(e)} return r}}
+/* details: every box has an example; an insurance savings plan is never a joint account; the post office's monthly hint is RD only */
+{const ph={policies:{inst:'e.g. The insurer’s name',ref:'e.g. Policy number on the paper',contact:'e.g. Agent’s name and phone'},
+  loans:{inst:'e.g. The bank, or the person',ref:'e.g. Loan account ending 1234',nominee:'e.g. Your spouse, as co-borrower',contact:'e.g. Branch phone number',notes:'e.g. Loan insurance taken with it'},
+  holdings:{contact:'e.g. Relationship manager and phone',notes:'e.g. Matures in 2030'}};
+  for(const l of Object.keys(ph)) for(const d of DETAILS[l]||[]) if(ph[l][d[0]]&&!d[4]){if(d.length<4) d[3]=null; d[4]=ph[l][d[0]]}
+  if(typeof DET_KIND!=='undefined'){DET_KIND.crypto=Object.assign({},DET_KIND.crypto,{inst:['Which exchange or wallet app?','e.g. The app’s name']});
+    if(DET_KIND.other) DET_KIND.other=Object.assign({},DET_KIND.other,{inst:['Who holds it? (a person or a company)','e.g. A relative, or the company’s name'],ref:['Reference number, if any','e.g. Receipt number']})}
+  try{UF_ONE.add('ins')}catch(e){}
+  if(typeof UF_MONTH!=='undefined') UF_MONTH.post='What you put in each month, for a post office RD.'}
+/* guided setup: a note from one step does not stay over the next */
+{const o=obGo; obGo=function(){for(const t of document.querySelectorAll('#toasts .toast[data-kind="msg"]')) t.remove(); return o.apply(this,arguments)}}
+/* guided setup: the box in the rail counts checks, and fills as steps are answered: a Missing check is grey only while a step it
+   needs (P4F_CK; the current step counts) is not reached yet. The bar above each step has one mark per numbered step, grouped as
+   the rail is, so it says the same "Step 6 of 11". The finish screen names the steps not done yet. */
+const P4F_CK={cf:['pay'],ef:['safety','own'],med:['safety'],life:['safety'],near:['own','jgoal'],mid:['own','jgoal'],far:['own','jgoal'],ret:['pay','own','jret'],gold:['own'],home:['own'],will:['box']};
+function p4fLeft(){const o=state&&state.onboard; if(!o) return [];
+  return OB_K.filter(k=>k!=='box'&&!o.done.includes(k)&&!(k==='lock'&&sec.key)&&!(k==='backup'&&(store.dir||state.lastExport)))}
+function p4fBar(ob){const cur=ob.step, ix=OB_K.indexOf(cur), G=[]; for(const x of OB_STEPS){if(x.g) G.push({t:x.g,ks:[],all:[]}); else if(G.length){G[G.length-1].all.push(x.k); if(x.k!=='box') G[G.length-1].ks.push(x.k)}}
+  const on=k=>OB_K.indexOf(k)<ix||ob.done.includes(k)||ob.skip.includes(k), g=G.find(z=>z.all.includes(cur)), N=OB_K.filter(k=>k!=='box'), n=N.indexOf(cur)+1;
+  return {g,n,N,html:`<div class="j2-prog p4f-prog" aria-hidden="true">${G.filter(z=>z.ks.length).map(z=>`<span class="p4f-pg" style="flex:${z.ks.length}">${z.ks.map(k=>`<i class="${k===cur?'half':on(k)?'on':''}"></i>`).join('')}</span>`).join('')}</div>
+    <div class="j2-progl"><span>${G.map(z=>`<span class="uf-pn">${z===g?`<b>${esc(z.t)}</b>`:esc(z.t)}</span>`).join(' · ')}</span></div>`}}
+{const o=vOb; vOb=function(){let s=o.apply(this,arguments); try{const ob=state.onboard, fin=ob&&ob.step==='done';
+  s=s.replace(/(<div class="ob-mt"><span>Your money box<\/span><b>)(\d+) of (\d+)(<\/b>)/,'$1$2 of $3 checks$4');
+  if(!fin){const cur=ob.step, ix=OB_K.indexOf(cur), seen=k=>{const i=OB_K.indexOf(k); return i<0||i<=ix||ob.done.includes(k)||ob.skip.includes(k)};
+    s=s.replace(/(<div class="ob-mcs" aria-hidden="true">)([\s\S]*?)(<\/div>)/,(m,a,b,c)=>a+b.replace(/<i class="none" data-k="(\w+)"><\/i>/g,(z,k)=>(P4F_CK[k]||['box']).every(seen)?z:`<i data-k="${k}"></i>`)+c);
+    const B=p4fBar(ob);
+    if(/<div class="j2-prog" aria-hidden="true">/.test(s)) s=s.replace(/<div class="j2-prog" aria-hidden="true">[\s\S]*?<\/div>\s*<div class="j2-progl">[\s\S]*?<\/span><\/div>/,()=>B.html);
+    if(B.g) s=s.replace(/<div class="ob-pt"><span>[^<]*<\/span><span>[^<]*<\/span><\/div>/,()=>`<div class="ob-pt"><span>${B.n?`Step ${B.n} of ${B.N.length} · ${esc(B.g.t)}`:`${esc(B.g.t)} · Your money box`}</span><span></span></div>`)}
+  else{const L=p4fLeft(), n=L.length, N=OB_K.filter(k=>k!=='box').length;
+    s=s.replace(/<div class="ob-pt"><span>(?:Setup finished · \d+ skipped|All steps done)<\/span>/,`<div class="ob-pt"><span>${n?`Setup finished · ${N-n} of ${N} steps done`:'All steps done'}</span>`);
+    if(n) s=s.replace(/(<p class="ob-why">[\s\S]*?<\/p>)/,`$1<p class="ob-why p4f-left">Steps not done yet: ${L.map(k=>`<a href="#" class="uf-pn" data-ob="go" data-k="${k}">${esc(obStep(k).t||k)}</a>`).join(' · ')}. Open any of them now, or later from Check-up.</p>`)}
+  }catch(e){console.error(e)} return s}}
+/* the sign-in setup's message (empty, too short, not matching) is scrolled into view above the sticky setup footer */
+{const o=suAct; suAct=async function(a){const before=setupV&&setupV.err; const r=await o.apply(this,arguments);
+  try{if(setupV&&setupV.err&&(setupV.err!==before||a==='suNext')) requestAnimationFrame(()=>{const m=document.getElementById('suMsg'); if(m&&m.textContent.trim()) m.scrollIntoView({block:'nearest'})})}catch(e){} return r}}
+/* p4-e2e-forms js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
@@ -26308,7 +26398,7 @@ function numCheck(list,x,k,raw,opt,badInput){
   let [lo,hi,whole]=R; if(whole) n=Math.round(n);
   if(yr&&/^\d\d$/.test(s)) n=k==='birth'&&2000+n>YEAR?1900+n:2000+n;
   if(k==='retire'&&x&&x.birth!=null) lo=Math.min(Math.max(1,age(x)+1),99);
-  if(n<lo||n>hi) return {msg:k==='retire'&&lo>1?`${esc((x.name||'').trim()||'This person')} is ${age(x)} now. Type an age from ${lo} to 99.`:yr?`Type a year from ${lo} to ${hi}.`:`Type a number from ${lo} to ${hi}.`};
+  if(n<lo||n>hi) return {msg:k==='retire'&&lo>1?`${p4fIs(x)} ${age(x)} now. Type an age from ${lo} to 99.`:yr?`Type a year from ${lo} to ${hi}.`:`Type a number from ${lo} to ${hi}.`};
   return {v:n};
 }
 const fmAge=raw=>{const r=numCheck('members',null,'birth',raw); return r.msg||r.v==null?'':' · age '+(YEAR-r.v)};
@@ -26319,15 +26409,17 @@ const KIND_HINT={realestate:'Type only your family’s share. If you own half a 
 function fmField(list,x,f){
   const k=f[0], g=f.slice();
   if(list==='members'){
-    const minor=x.rel==='child'&&(x.birth==null||age(x)<18), earns=x.income>0; /* p4-e2e-family: a new child (no year yet) is taken as under 18 */
+    const minor=x.rel==='child'&&(x.birth==null||age(x)<18), earns=x.income>0, gone=!earns&&!minor&&(x.job==='retired'||(x.birth!=null&&age(x)>=(x.retire||60))); /* p4-e2e-family: a new child (no year yet) is taken as under 18; p4-e2e-forms: a retired person is not asked for pay */
     if(minor&&(k==='risk'||(k==='income'&&!earns))) return [];
-    if(!earns&&(k==='retire'||k==='hike'||k==='job')) return [];
+    if(gone&&k==='income') return [];
+    if(gone&&k==='birth'){g[3]='e.g. 1958'; g[5]=`${p4fIs(x)} retired, so Roots does not ask for pay. A pension goes under Income &amp; spending › Money in.`; return [g]}
+    if(!earns&&(k==='hike'||k==='job'||(k==='retire'&&!gone))) return [];
     if(k==='risk'&&!earns&&!state.holdings.some(h=>portion(h,x.id)>0)) return [];
     if(k==='birth') g[3]='e.g. '+(x.rel==='child'?YEAR-8:x.rel==='parent'?YEAR-65:1988);
-    if(k==='retire'&&x.birth!=null&&age(x)>=x.retire) g[5]=`${esc((x.name||'').trim()||'This person')} is ${age(x)} now, so the plan takes it that work has already stopped.`;
+    if(k==='retire'&&x.birth!=null&&age(x)>=x.retire) g[5]=`${p4fIs(x)} ${age(x)} now, so the plan takes it that work has already stopped.${gone?' Still earning? Type a later age, then the pay.':''}`;
   }
   if(list==='holdings'){
-    if(k==='monthly'&&!x.monthly&&['realestate','gold','cash'].includes(x.cls)) return [];
+    if(k==='monthly'&&!x.monthly&&(['realestate','cash'].includes(x.cls)||((x.cls==='gold'||x.cls==='silver')&&ownJewel(x)))) return []; /* p4-e2e-forms: jewellery of either metal */
     if(k==='stepup'&&!x.monthly) return [];
     if(k==='cls'){g[5]=KIND_HINT[x.cls]||''; if(x.cls==='realestate') return [g,['use','How is it used?','sel',RE_USE,1,'A home you live in is not counted as money for retirement or Work optional. Rent goes in Income & spending › Money in.']]}
     if(k==='invested') return [g,['since','Started on','date','',0,'When you first put money in. Used for “Your investing journey”.']];
@@ -26355,7 +26447,8 @@ function fmField(list,x,f){
 const fmRow=(list,x)=>list==='holdings'?(!['fd','post','bonds'].includes(x.cls)?'':(x.intRate!=null&&x.intRate!==''?` · ${x.intRate}% interest`:'')+(x.endsOn?(new Date(x.endsOn)<NOW?` · <span class="tl-amber">ended ${dateTxt(x.endsOn)}</span>`:` · ends ${dateTxt(x.endsOn)}`):'')):(x.employer?' · from employer':'')+(x.endYear?` · cover ends in ${x.endYear}`:'');
 function fmClose(ask){
   if(ask&&editing&&isDraft(editing.id)&&draft.dirty&&!confirm('Close without adding this? What you typed will be lost.')) return;
-  draft=null; editing=null; fErr={}; sheetShut=Date.now(); render();
+  const was=editing&&!isDraft(editing.id)&&sheetDirty?editing:null; /* p4-e2e-forms: closing an old item keeps its changes, with Undo */
+  draft=null; editing=null; fErr={}; sheetShut=Date.now(); render(); if(was) p4fSaved(was.list,was.id);
 }
 /* "Add" on a new item, "Done" on an old one. */
 function fmDone(){
@@ -26371,7 +26464,7 @@ function fmDone(){
     if(list==='holdings'&&!x.asOf) x.asOf=Date.now();
     if((list==='holdings'||list==='loans'&&x.balance>0)&&!(x.src&&x.src.at)) x.src={how:'typed',at:isoOf(x.asOf||Date.now())}; /* p3-fresh */
     state[list].push(x); draft=null; editing=null; sheetShut=Date.now(); save(); render(); fmLand(list,id,`Added “${esc(fmName(list,x))}”.`);
-  }else{const ch=sheetDirty; editing=null; sheetShut=Date.now(); render(); if(ch) fmLand(list,id,'Saved.')}
+  }else{const ch=sheetDirty; editing=null; sheetShut=Date.now(); render(); if(ch){fmLand(list,id); p4fSaved(list,id)}}
 }
 /* After adding or saving: bring the row into view and light it up for a moment. */
 function fmLand(list,id,msg){
@@ -27781,7 +27874,7 @@ document.addEventListener('change',e=>{
   const [list,id,field]=b.split(':'), item=itemOf(list,id); if(!item) return;
   let v=el.value; const inSheet=!!el.closest('.sheet'), fail=msg=>{ if(inSheet) fErr[b]={raw:el.value,msg}; else toast(msg); fmSoon(el) };
   delete fErr[b];
-  if('amt' in el.dataset){const raw=v; v=parseAmt(v); if(v===null) return fail(/^\s*[-−]/.test(raw)?'An amount cannot be below zero. Type it without the minus sign.':`Could not read “${esc(raw)}”. Type it like 25,00,000 or 25 lakh.`); if(v>AMT_MAX) return fail('That looks too big. The most you can type here is ₹10,000 Cr.')}
+  if('amt' in el.dataset){const raw=v; v=parseAmt(v); if(v===null&&/^\s*[-−–]/.test(raw)&&parseAmt(raw.replace(/^\s*[-−–]\s*/,''))!==null) return fail('An amount cannot be below zero. Type it without the minus sign.'); if(v===null) return fail(`Could not read “${esc(raw)}”. Type it like 25,00,000 or 25 lakh.`); if(v>AMT_MAX) return fail('That looks too big. The most you can type here is ₹10,000 Cr.')}
   else if(el.type==='date'&&list==='holdings'&&field==='since'&&v){const t=Date.parse(v); if(!isFinite(t)||t>Date.now()) return fail('That date is in the future. Type the day you started, today or earlier.'); if(new Date(t).getFullYear()<1950) return fail('Type a date from 1950 on.')} /* p4-e2e-invest */
   else if(el.type==='checkbox') v=el.checked;
   else if(el.type==='number'&&!field.startsWith('split.')){const r=numCheck(list,item,field,v,'opt' in el.dataset,el.validity&&el.validity.badInput); if(r.msg) return fail(r.msg); v=r.v}
