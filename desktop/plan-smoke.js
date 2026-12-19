@@ -2600,6 +2600,22 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const sel=[...document.querySelectorAll('.ob-inner select[data-obf$=":owner"]')], ops=sel.flatMap(s=>[...s.options]).filter(o=>o.value===sp.id);
       const ok=sel.length>0&&ops.length>0&&ops.every(o=>o.textContent==='Meera'&&o.title==='Meera Raghunathan Venkatesh');
       clean(); return JSON.stringify({ok,why:sel.length+' owner boxes · '+(ops[0]?ops[0].textContent+' / '+ops[0].title:'no option')})`);
+    /* second fixes */
+    await check('p4-e2e3-forms (2): the money box key names grey ("not counted yet"); the box page and the finish page say "N of 11 filled" as the rail does; the lock step’s rail shows no step label at any width', `${TXT} state=sample(); state.sample=false; state.onboard=null; obNew(); state.onboard.done=['family','pay','safety','own']; const n=mbSum().filled, bad=[];
+      obOpen('box'); render(); const t=tx(document.querySelector('.ob-mini').textContent), hd=tx((document.querySelector('.ob-inner h1,.ob-inner h2')||{}).textContent);
+      if(!/not counted yet/.test(t)) bad.push('key: '+t); if(hd!==n+' of 11 filled') bad.push('box heading: '+hd); if(/checks are in place/.test(document.querySelector('.ob-wz')?.textContent||'')) bad.push('checks words');
+      obOpen('done'); render(); const hd2=tx((document.querySelector('.ob-inner h1,.ob-inner h2')||{}).textContent); if(!/ filled$/.test(hd2)) bad.push('done heading: '+hd2);
+      state.onboard.step=null; obOpen('lock'); render(); await W(30); const pt=document.querySelector('.ob-rail .ob-pt'); if(pt&&getComputedStyle(pt).display!=='none') bad.push('lock rail label shown');
+      clean(); return JSON.stringify({ok:!bad.length,why:bad.join(' | ')||'key, '+hd+', '+hd2+', lock rail quiet'})`);
+    await check('p4-e2e3-forms (2): a new goal with a year in the past does not work out the cost for the old year', `${TXT} state=sample(); tab='needs'; sub.needs='goals'; const x=fmNew('goals',state.members[0].id); x.name='Test goal'; x.today=5e5; draft={list:'goals',x,t:new Set()}; editing={list:'goals',id:x.id}; render();
+      const el=document.querySelector('.sheet [data-bind$=":year"]'); el.value='2020'; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); await W(50); render();
+      const t=tx(document.querySelector('.sheet').textContent), ok=/Type a year from/.test(t)&&!/this will cost about/.test(t)&&/Once the year above/.test(t);
+      fErr={}; clean(); return JSON.stringify({ok,why:(t.match(/Type a year[^.]*\.|Once the year[^.]*\.|so in \d+ this will cost about[^.]*/g)||[]).join(' / ')})`);
+    await check('p4-e2e3-forms (2): Home’s chart: a dip number on the end point is drawn over the end dot (made up: a ₹10 L fund, a ₹15 L goal in the last of 5 years)', `${TXT} const d=defaults(); d.sample=false; const me=uid(); d.members=[{id:me,name:'You',rel:'self',birth:YEAR-35,retire:60,income:0}];
+      d.holdings=[{id:uid(),owner:me,cls:'eqmf',name:'Made-up fund',value:10e5,invested:10e5,monthly:0,asOf:Date.now()}]; d.goals=[{id:uid(),owner:'',kind:'other',name:'Made-up goal',today:15e5,year:YEAR+5,infl:0}]; state=hydrate(JSON.parse(JSON.stringify(d))); scope='';
+      nwSel='net'; nwHor=5; tab='dash'; render(); nwDraw(); const svg=document.querySelector('#nwChart svg'), kids=[...svg.children], end=kids.filter(e=>e.tagName==='circle'&&e.getAttribute('r')==='5').pop(), dips=[...svg.querySelectorAll(':scope>g.nw-dip')];
+      const near=dips.filter(g=>{const c=g.querySelector('circle'); return Math.hypot(+c.getAttribute('cx')-+end.getAttribute('cx'),+c.getAttribute('cy')-+end.getAttribute('cy'))<14}), ok=near.every(g=>kids.indexOf(g)>kids.indexOf(end));
+      nwHor=10; clean(); return JSON.stringify({ok,why:dips.length+' dips, '+near.length+' on the end point, drawn '+(ok?'over':'under')+' the end dot'})`);
   }
   /* ---- p4-e2e3-forms end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */

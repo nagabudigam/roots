@@ -7225,10 +7225,10 @@ body[data-sec=home] .hm-top.hm-top-h.e2h-tall>.hm-hero{align-self:start}
 /* p4-e2e3-forms css */
 /* guided setup's money box: a key under the pills says which colour counts as filled */
 .p4e3-lg{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}.p4e3-lg span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.p4e3-lg i{display:inline-block;width:12px;height:6px;border-radius:3px;background:var(--good)}.p4e3-lg i.low{background:var(--warn)}.p4e3-lg i.none{background:var(--crit)}
+.p4e3-lg i{display:inline-block;width:12px;height:6px;border-radius:3px;background:var(--good)}.p4e3-lg i.low{background:var(--warn)}.p4e3-lg i.none{background:var(--crit)}.p4e3-lg i.na{background:color-mix(in srgb,var(--text) 12%,transparent)}
 .p4e3-lg+.p4e3-pp{display:block;margin-top:3px}
-/* the sign-in step at narrow widths: the step label is said once, by the step itself */
-@media (max-width:899px){.ob-wz:has(.ob-inner:is([data-step=lock],[data-step=backup])) .ob-rail .ob-pt{display:none}}
+/* the sign-in step: the step label is said once, by the step itself, at every width (the other steps' rails show none either) */
+.ob-wz:has(.ob-inner:is([data-step=lock],[data-step=backup])) .ob-rail .ob-pt{display:none}
 /* the edit form's "Kept for which goal?" box sits where the new-holding form asks it, after Growth */
 .fgrid>.pt-kept{grid-column:1/-1;margin:2px 0 0}
 /* the Home chart: a note when net worth goes below ₹0 */
@@ -27263,8 +27263,9 @@ function p4e3Yr(m){return YEAR+Math.floor((m-1)/12)+(m%12===0?1:0)}
   const lo=Math.min(...neg.map(m=>s[m])), y1=p4e3Yr(neg[0]), y2=p4e3Yr(neg[neg.length-1]);
   box.insertAdjacentHTML('afterend',`<p class="p4e3-neg">The line goes below ₹0 ${y1===y2?'in '+y1:`from ${y1} to ${y2}`}: after the money taken out for goals, what is owed would be up to <b>${fmt(-lo)}</b> more than what is owned${D.sim.debt.some(v=>v>0.5)?'. Paying loans down, or moving a goal, lifts it':'. Moving a goal, or putting more aside, lifts it'}.</p>`)}catch(e){console.error(e)} return r}}
 {const o=vOb; vOb=function(){let s=o.apply(this,arguments); try{if(typeof s!=='string') return s;
-  s=s.replace(/(<div class="ob-mt"><span>Your money box<\/span><b)>(\d+) of (\d+)(?: checks)?(<\/b>)/,'$1 title="Steps in green are filled. Amber is too low, red is missing, grey needs more details or comes later.">$2 of $3 filled$4')
-   .replace(/<div class="ob-ms">([\s\S]*?)<\/div>/,(m,t)=>`<div class="ob-ms"><span class="p4e3-lg"><span><i></i>filled</span><span><i class="low"></i>too low</span><span><i class="none"></i>missing</span></span>${/^From papers/.test(t)?`<span class="p4e3-pp">${t}</span>`:''}</div>`)}catch(e){console.error(e)} return s}}
+  s=s.replace(/(<div class="ob-mt"><span>Your money box<\/span><b)>(\d+) of (\d+)(?: checks)?(<\/b>)/,'$1 title="Green is filled. Amber is too low, red is missing. Grey is not counted yet: it needs a detail (such as a loan’s EMI) or its step comes later.">$2 of $3 filled$4')
+   .replace(/(\d+) of (\d+) checks are in place/g,'$1 of $2 filled').replace(/All (\d+) checks are in place/g,'All $1 filled').replace('Fix the first check that isn’t in place before moving on.','Fix the first one that isn’t filled before moving on.') /* second fixes: the page says "filled" as the rail and Home do */
+   .replace(/<div class="ob-ms">([\s\S]*?)<\/div>/,(m,t)=>`<div class="ob-ms"><span class="p4e3-lg"><span><i></i>filled</span><span><i class="low"></i>too low</span><span><i class="none"></i>missing</span><span><i class="na"></i>not counted yet</span></span>${/^From papers/.test(t)?`<span class="p4e3-pp">${t}</span>`:''}</div>`)}catch(e){console.error(e)} return s}}
 {const o=vSetup; vSetup=function(){let h=o.apply(this,arguments); try{const s=setupV; if(!s||s.step!==1||!s.err||typeof h!=='string') return h;
   const re=/<p id="suMsg" class="bk-msg tl-red" role="alert">[\s\S]*?<\/p>/, m=h.match(re); if(!m) return h; let msg=m[0], mis=/do not match/.test(s.err);
   if(mis) msg=msg.replace('The two do not match. Type them again.','The two do not match. Type the passphrase again in the second box.');
@@ -27292,6 +27293,21 @@ function p4e3Yr(m){return YEAR+Math.floor((m-1)/12)+(m%12===0?1:0)}
   for(const sel of document.querySelectorAll('.ob-inner select[data-obf$=":owner"]')){for(const op of sel.options){const m=state&&state.members.find(z=>z.id===op.value); if(m){const full=obNm(m), fn=agFirst(full); if(fn&&fn!==full){op.textContent=fn; op.title=full}}}
     const m=state.members.find(z=>z.id===sel.value); sel.title=m?obNm(m):''}
 }catch(e){console.error(e)} return v}}
+/* second fixes (20 Dec 2026):
+   6 Home's chart: a dip number that falls on the end point (a goal paid in the last year shown) is drawn over the end dot, not under it.
+   7 the goal form: while the year box shows a year Roots cannot use, the cost line does not work things out for the old year.
+   8 sign-in setup's recovery words: wrong words bring the message (under the Word boxes) into view at narrow widths too. */
+{const o=nwDraw; nwDraw=function(){const r=o.apply(this,arguments); try{const svg=document.querySelector('#nwChart svg'); if(!svg) return r;
+  const ends=[...svg.querySelectorAll(':scope>circle[r="5"]')]; if(!ends.length) return r; const end=ends.reduce((a,b)=>+b.getAttribute('cx')>+a.getAttribute('cx')?b:a), ex=+end.getAttribute('cx'), ey=+end.getAttribute('cy');
+  let at=end.nextElementSibling&&end.nextElementSibling.tagName.toLowerCase()==='text'?end.nextElementSibling:end;
+  for(const d of svg.querySelectorAll(':scope>g.nw-dip')){const c=d.querySelector('circle'); if(!c) continue; if(Math.hypot(+c.getAttribute('cx')-ex,+c.getAttribute('cy')-ey)<14){at.after(d); at=d}}
+}catch(e){console.error(e)} return r}}
+{const o=sheetHTML; sheetHTML=function(){let h=o.apply(this,arguments); try{if(typeof h!=='string'||!editing||editing.list!=='goals') return h;
+  const b=`goals:${editing.id}:`, bad=['year','today'].filter(k=>fErr[b+k]); if(!bad.length) return h;
+  h=h.replace(/<p class="hint" style="margin:10px 0 0">Prices rise every year, so in \d+ this will cost about [\s\S]*?<\/p>/,`<p class="hint" style="margin:10px 0 0">Once the ${bad.includes('year')?'year':'amount'} above is one Roots can use, it works out what this will cost then and what to put aside each month.</p>`)
+}catch(e){console.error(e)} return h}}
+{const o=suAct; suAct=async function(a){const st=setupV&&setupV.step; const r=await o.apply(this,arguments);
+  try{if(st===2&&a==='suNext'&&setupV&&setupV.step===2&&setupV.err) requestAnimationFrame(()=>{const m=document.getElementById('suMsg'), w=document.getElementById('suW1'); if(w) w.focus({preventScroll:true}); if(m&&m.textContent.trim()) m.scrollIntoView({block:'center'})})}catch(e){console.error(e)} return r}}
 /* p4-e2e3-forms js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
