@@ -74,6 +74,7 @@ Block markers inside `www/index.html` (search for them):
 | `p4-e2e-owe` | End-to-end fixes on Loans and Insurance: one life-cover gap everywhere, a shortfall inside the aim's rounding is not a gap, a retired family is not asked for term plans or take-home pay, long names wrap or shorten (`owClose`, `owNoEarner`, `owMedWay`) |
 | `p4-e2e-family` | End-to-end fixes: Family's wills list agrees everywhere, the pack's gaps, the copies' retired wording and shortfall, Learn opens the note itself and searches whole words; round 2: the books card and Check-up step 11 count every grown-up, Learn cells name their Check-up step, phrase-first search, one-person and retired phone page |
 | `p4-e2e2-tour` | Round-3 fixes from the standing tour (every page, dark/light, 420 px): Our mix's tax lines dated, India rules says the cess is used as 4% until added, one money-box "filled" count (`e2tBox`), What you hold today multiplies the number held (`e2tNowW`, `e2tLotW`), Our steps honours `owClose`, the person form asks pay a month (`e2tMo`), Home chips list every grown-up, steady notice strip at 420 px |
+| `p4-e2e2-tour2` | Round-3 second fixes from the standing tour: Buying lots, What you hold today and What Roots works out say which worth they show and tie the gap to the open split/bonus question (`e2t2Gap`), What you hold today fits 420 px, From the library chips wrap on every page, Our mix's move-in tax line dated, Home's chart says living costs are not in it when no spending is typed, Family › People shows take-home a month |
 
 ## Editing the single file
 

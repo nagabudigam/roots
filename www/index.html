@@ -7102,6 +7102,16 @@ body:has(.fresh-ov,.rv-ov,.sheetbg,.mm-pick,#setp,.pal-bg:not([hidden])) header 
 /* a "See Fund health ›" link inside a sentence keeps its arrow on its own line */
 #main a.lnk[data-sub=funds]{white-space:nowrap}
 /* p4-e2e2-tour css end */
+/* p4-e2e2-tour2 css */
+/* What you hold today, narrow: the inputs shrink and the heads wrap, so the Worth column shows whole (it was cut to "₹1,95") */
+@media (max-width:599px){#main .in-now input{width:100%;min-width:52px;max-width:92px;box-sizing:border-box;padding-left:6px;padding-right:6px}
+  #main .in-now th{white-space:normal;vertical-align:bottom} #main .in-now :is(th,td){padding-left:4px;padding-right:4px}
+  #main .in-now td.r:last-child,#main .in-now th.r:last-child{white-space:nowrap}}
+/* From the books › From the library, every page (Check-up too): a chip wraps inside the card instead of running off its edge */
+#main .fbk-lib .fbk-chip{flex:0 1 auto;min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;text-align:left;height:auto}
+@media (max-width:600px){#main .fbk-lib .fbk-chip{display:block;border-radius:12px!important;padding:3px 10px} #main .fbk-lib .fbk-chip .ic{display:inline-block;vertical-align:-1px;margin-right:5px}}
+.e2t2-gap{margin:10px 0 0}
+/* p4-e2e2-tour2 css end */
 </style>
 </head>
 <body>
@@ -26167,6 +26177,38 @@ function e2tMo(x){
 /* 7 Home's person chips: every grown-up, as on Insurance and Loans (someone with nothing in their own name shows ₹0) */
 {const o=scopeBar; scopeBar=function(){if(!state||tab==='data') return o.apply(this,arguments); const t=tab; tab='data'; try{return o.apply(this,arguments)}finally{tab=t}}}
 /* p4-e2e2-tour js end */
+/* p4-e2e2-tour2 js start */
+/* Round 3, second pass on the standing tour.
+   1 Buying lots: while a share's lots and the number held differ (a split or bonus not yet answered), the lots' worth and
+     What you hold today's worth differ too. Each place says which figure it is and ties the gap to the open question. */
+function e2t2Gap(h,D){
+  if(!h||!D||D.single||!D.known||!D.held||!D.held.length) return null; const nowW=e2tLotW(D);
+  if(nowW==null||Math.abs(nowW-D.worth)<1) return null;
+  const M=D.held.filter(g=>g.qtyNow!=null&&Math.abs(g.qtyNow-g.held)>1e-6); if(!M.length) return null;
+  const open=M.some(g=>!(h.lotSkip||[]).includes(g.k)), who=M.map(g=>esc(g.name)).join(' and ');
+  return {lotW:D.worth,nowW,M,open,who,
+    why:M.map(g=>`${esc(g.name)}: the lots show ${impQty(g.held)}, you hold ${impQty(g.qtyNow)}`).join('; ')}}
+function e2t2GapTxt(G){return G.open?`Answer “What does not add up” above (a split, bonus shares, or bought elsewhere) and the two figures agree.`:`Add the lot that is missing and the two figures agree.`}
+{const o=inLotsPage; inLotsPage=function(){const r=o.apply(this,arguments);
+  try{if(typeof r!=='string') return r; const h=state.holdings.find(x=>inLot&&x.id===inLot.h), G=e2t2Gap(h,h&&inLotData(h)); if(!G) return r;
+    const i=r.indexOf('<h2>Buying lots</h2>'), j=i<0?-1:r.indexOf('</table></div>',i); if(j<0) return r; const k=j+'</table></div>'.length;
+    return r.slice(0,k)+`<p class="in-mut in-small e2t2-gap">“Worth now” counts the shares your lots show: ${rs(G.lotW)}. What you hold today, below, counts the number you hold: ${rs(G.nowW)}. The gap is ${G.why}. ${e2t2GapTxt(G)}</p>`+r.slice(k)}catch(e){console.error(e); return r}}}
+{const o=inLotNow; inLotNow=function(h,D){const r=o.apply(this,arguments);
+  try{const G=typeof r==='string'&&r?e2t2Gap(h,D):null; if(!G||!r.endsWith('</div></div>')) return r;
+    return r.slice(0,-6)+`<p class="in-mut in-small e2t2-gap">Your lots show ${rs(G.lotW)}, for the shares they add up to. The gap is ${G.who}. ${e2t2GapTxt(G)}</p></div>`}catch(e){console.error(e); return r}}}
+{const o=inLotWorks; inLotWorks=function(h,D){const r=o.apply(this,arguments);
+  try{const G=typeof r==='string'?e2t2Gap(h,D):null; if(!G) return r; const a=`against <b>${rs(G.lotW)}</b>`;
+    return r.replace(a,`${a} (the shares your lots show; What you hold today says ${rs(G.nowW)} until ${G.open?`the question about ${G.who} is answered above`:`${G.who} has its missing lot`})`)}catch(e){console.error(e); return r}}}
+/* 2 Our mix: the "move into shares" step's tax sentence carries the dated tag too */
+{const o=mxMoveTxt; mxMoveTxt=function(){const t=o.apply(this,arguments);
+  return typeof t==='string'&&/taxed at your slab\./.test(t)&&!/to check with a CA/.test(t)?`${t} ${taxAsOf()}`:t}}
+/* 3 Home's chart: "living costs are taken out" only when they are; with no monthly spending typed it says they are not in it */
+{const o=nwDraw; nwDraw=function(){const v=o.apply(this,arguments);
+  try{const S=nwData&&nwData.sim, hd=document.querySelector('.nw .nw-head'); if(S&&hd&&!(S.tookL>0.5)){
+    const none=!(state.expenses||[]).some(e=>e&&+e.amount>0), add=none?' Living costs are not in it: add your monthly spending in Income & spending.':'';
+    hd.innerHTML=hd.innerHTML.replace(' Goals and living costs are taken out along the way.',' Goals are taken out along the way.'+add).replace(' Money for goals and living costs comes out along the way.',' Money for goals comes out along the way.'+add)}}catch(e){console.error(e)}
+  return v}}
+/* p4-e2e2-tour2 js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
@@ -27504,7 +27546,7 @@ function vData(){
   const bar=sub.data==='people'?'':scopeBar(), HS=SH(), LS=SL(), PS=state.policies.filter(p=>!scope||inScope(p,scope)), s=sub.data, who=id=>esc(ownerName(id)), nav=shPills('inv')+(ckNote&&ckNote.tab==='data'&&ckNote.sub===s?`<p class="callout ck-from">${ic('shieldcheck')}<span><b>From Check-up.</b> ${ckNote.t} <a href="#" data-tab="sugg" data-sub="check">Back to Check-up</a></span></p>`:'');
   const shH=scoped(state.holdings,'joint'), shL=scoped(state.loans,'joint'), shN=shH.length+shL.length, shT=totals(shH,shL).net;
   if(s==='people') return `<div class="toolbar"><button class="btn primary" data-add="members">${ic('plus')}Add a family member</button><label class="city-sel">Your family lives in <select data-city aria-label="Where your family lives">${Object.keys(CITY).map(c=>`<option value="${c}"${(state.city||'city')===c?' selected':''}>${CITY[c]}</option>`).join('')}</select></label></div>`
-    +(state.members.length?`<div class="list"><div class="gh"><span>Family net worth</span><span>${fmt(totals().net)}</span></div>${state.members.map(m=>li(`members:${m.id}`,esc(m.name),`${RELS[m.rel]||'Self'} · age ${age(m)}${m.income?` · earns ${fmt(m.income)} a year`:''}`,fmt(totals(scoped(state.holdings,m.id),scoped(state.loans,m.id)).net),'net worth',false,'@'+(m.name||'?').trim().charAt(0).toUpperCase())).join('')}${shN?`<button class="li" data-scope="joint" data-tab="dash" title="Shows only the shared money, on Home"><span class="ib">${ic('users')}</span><span class="a"><b>Shared</b><span>Not in any one person's name · ${shN} item${shN===1?'':'s'}</span></span><span class="b"><b>${fmt(shT)}</b><span>net worth</span></span>${ic('chev','go')}</button>`:''}</div>`:emptyCard('No one added yet','Add yourself first. Then add your husband or wife, your children, and parents who depend on you.'))
+    +(state.members.length?`<div class="list"><div class="gh"><span>Family net worth</span><span>${fmt(totals().net)}</span></div>${state.members.map(m=>li(`members:${m.id}`,esc(m.name),`${RELS[m.rel]||'Self'} · age ${age(m)}${m.income?` · takes home ${fmt(m.income/12)} a month`/* p4-e2e2-tour2: as the form asks it */:''}`,fmt(totals(scoped(state.holdings,m.id),scoped(state.loans,m.id)).net),'net worth',false,'@'+(m.name||'?').trim().charAt(0).toUpperCase())).join('')}${shN?`<button class="li" data-scope="joint" data-tab="dash" title="Shows only the shared money, on Home"><span class="ib">${ic('users')}</span><span class="a"><b>Shared</b><span>Not in any one person's name · ${shN} item${shN===1?'':'s'}</span></span><span class="b"><b>${fmt(shT)}</b><span>net worth</span></span>${ic('chev','go')}</button>`:''}</div>`:emptyCard('No one added yet','Add yourself first. Then add your husband or wife, your children, and parents who depend on you.'))
     +`<p class="hint">The amount on the right is each person’s net worth: what is in their name, minus what they owe.${shN?` Things you own or owe together are on the “Shared” line (${fmt(shT)}). The lines add up to the family net worth.`:''} Add children and parents too, even if they do not earn. Leave out grown-up children who earn and live on their own. Then you can plan for their costs and goals, like school fees or medicines.</p>`;
   if(s==='loans') return nav+bar+`<div class="toolbar"><button class="btn primary" data-add="loans">${ic('plus')}${member(scope)?'Add a loan for '+esc(scopeName()):'Add a loan'}</button></div>`+loanHealthCard()
     +(LS.length?`<div class="list"><div class="gh"><span>Everything you owe</span><span>${fmt(totals(HS,LS).debt)}</span></div>${LS.map(l=>li(`loans:${l.id}`,esc(l.name||LOAN_TYPES[l.type]||'Loan'),`<span class="mn-m">${l.name&&l.name!==LOAN_TYPES[l.type]?(LOAN_TYPES[l.type]||'Other loan')+' · ':''}${who(l.owner)}${l.inst?` · from ${esc(l.inst)}`:''}${l.rate?` · ${l.rate}% interest`:''}${l.emi?` · EMI ${fmt(l.emi)}/month`:''}</span>`,fmt(l.balance),'still to repay',!complete('loans',l),LOAN_IC[l.type]||'receipt','var(--s2)')).join('')}</div>`:emptyCard('No loans added','Add your home loan, car loan, unpaid credit card bills and money borrowed from family or friends. What you owe is taken away from what you own to get your net worth.'))
