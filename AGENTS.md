@@ -63,6 +63,8 @@ Block markers inside `www/index.html` (search for them):
 | `p3-tax`, `p3-scen`, `p3-loan`, `p3-mix`, `p3-funds`, `p3-spend`, `p3-files` | Tax and gains; plans and stress tests; pay early or invest, credit scores; bands, fit, money rules; fund score and costs; regular payments and limits; file ledger and Ask change cards |
 | `p4-engine`, `p4-agree` | Wave 4: `needs()` is the one retirement answer (each account's rules, medical costs); one owner for the investments total and gain (`agInv`) and the money left over (`agFree`) |
 | `p4-home`, `p4-ask`, `p4-learn` | Wave 4: Home's "Worth a look" and the "Look closer" card; Ask Roots knows every new page; Roots' own Learn notes and four new Family Report parts |
+| `p3-ui-fix-shellforms`, `p3-ui-fix-checkplan`, `p3-ui-fix-investowe`, `p3-ui-fix-flowfamily` | Layout fixes found after the UI branches were merged (CSS only): the shell and forms; Check-up and Your plan; Investments, Property, Loans, Insurance; Income & spending and Family |
+| `p4-e2e-home` | End-to-end fixes for Home, the shell, Ask Roots and Settings: milestones passed and next, the spending-shortfall note, this month in the history, ⌘K money box steps and kinds to add, first names without an honorific |
 | `p4-docs` | The last check in `desktop/plan-smoke.js` (no block in `index.html`). A new `p4-<name>` adds a row here and in `docs/LLD.md` §19.4 in the same commit, or plan-smoke fails |
 
 ## Editing the single file

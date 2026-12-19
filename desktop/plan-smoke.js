@@ -1675,13 +1675,13 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:taxAsOf()})`);
     await check('p4-agree: long names: Retirement’s lead and its how-long-it-lasts lines use first names (“Lakshmi stops last”, “till Lakshmi is …”)', `${TXT} ${FX.big}
       const RI=retireInfo(), r=T('needs','retire'), y=ydHTML().replace(/<[^>]+>/g,' ');
-      const ok=/Lakshmi stops last; Sri stops in/.test(RI.lastTxt)&&!/Chakravarthula stops/.test(r)&&/Lakshmi is \\d+/.test(y)&&!/Lakshmi Naga|Sri Venkata Satya/.test(y);
+      const ok=/Lakshmi stops last; Venkata stops in/.test(RI.lastTxt)/* p4-e2e-home: first names skip a leading Sri */&&!/Chakravarthula stops/.test(r)&&/Lakshmi is \\d+/.test(y)&&!/Lakshmi Naga|Sri Venkata Satya/.test(y);
       return JSON.stringify({ok,why:RI.lastTxt})`);
     await check('p4-agree: six families and every screen: no NaN, undefined or [object in the text, and the Home and Check-up next step are the same cell', `${TXT}
       const R=[['dash',''],['data','assets'],['data','loans'],['data','prepay'],['flow','sum'],['needs','plan'],['needs','retire'],['needs','fire'],['sugg','check'],['sugg','todo']], bad=[];
       for(const f of ${JSON.stringify(FAM)}){ ({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();
         for(const [t,s] of R){const x=T(t,s); if(/NaN|undefined|\\[object|Infinity/.test(x)) bad.push(f+' '+t+'/'+s)}
-        const S=mbSum(), h=T('dash',''); if(S.next&&!h.includes('Your next step · '+S.next.n+' of 11')) bad.push(f+' next step')}
+        const S=mbSum(), h=T('dash',''); if(S.next&&!h.includes('Your next step · money box cell '+S.next.n)) bad.push(f+' next step')} /* p4-e2e-home: Home names the cell */
       return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'clean'})`);
     await check('p4-agree (review): Ask Roots’ Each month line follows agFree(): carer (no spending) gives no left-over figure; retired says the ₹14,833 comes from savings; single says ₹83,000 more than comes in; sample quotes the money box’s free', `${TXT}
       const out=[], bad=[];
@@ -1709,7 +1709,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
     await check('p4-agree (review): one name per goal group: agGoalT() is P3S_GOALT and the Goals page headings; long names are first names in Retirement’s ages and the Life and Will cells (big family)', `${TXT} ${FX.sample}
       const g=T('needs','goals'), same=['near','mid','far'].every(k=>agGoalT(k)===P3S_GOALT[k]);
       ${FX.big}; const r=T('needs','retire'), C=mbCells(), lw=['life','will','med'].map(k=>{const c=C.find(x=>x.k===k); return c.line+' '+c.act+' '+c.gap}).join(' ');
-      const ok=same&&/Goals 3 to 7 years away/.test(g)&&/ages then: Sri \\d+, Lakshmi \\d+/.test(r)&&!/Sri Venkata \\d|Sri Venkata Satya/.test(r)&&!/Satya|Prasanna|Vikramaditya/.test(lw);
+      const ok=same&&/Goals 3 to 7 years away/.test(g)&&/ages then: Venkata \\d+, Lakshmi \\d+/.test(r)/* p4-e2e-home: no Sri */&&!/Sri Venkata \\d|Sri Venkata Satya/.test(r)&&!/Satya|Prasanna|Vikramaditya/.test(lw);
       return JSON.stringify({ok,why:(r.match(/ages then: [^\\n·]*/)||[''])[0]+' · '+lw.slice(0,120)})`);
   }
   /* ---- p4-agree end ---- */
@@ -1832,6 +1832,45 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:out.every(o=>o.ok)&&tax,why:out.map((o,i)=>['sample','single','retired','big','empty'][i]+(o.ok?' ok ':' BAD ')+o.n).join(', ')})`);
   }
   /* ---- p4-learn end ---- */
+  /* ---- p4-e2e-home: Home, the shell and Settings after the end-to-end test (made-up families, desktop/fixtures/agree-madeup.js) ---- */
+  { const FX = require('./fixtures/agree-madeup.js');
+    const TXT = `const FMT0=window.fmt; const T=(t,s)=>{kpOpen=false;editing=null;scope='';tab=t;if(s)sub[t]=s;render();return document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ')}, fmt=x=>FMT0(x).replace(/[\\u00a0\\u202f]/g,' ');`;
+    await check('p4-e2e-home: first names skip an honorific (Sri, Smt, Dr …): agFirst and flFirst; the big family’s person pills say Venkata, not “Sri Venkata Satya …”', `${TXT} ${FX.big}
+      const a=agFirst('Sri Venkata Satya Subrahmanyam'), b=flFirst('Smt. Lakshmi Naga'), c=agFirst('Dr Asha Ramakrishnan'), d=agFirst('Sridhar Krishnamurthy');
+      const t=T('dash'), pills=[...document.querySelectorAll('#main .scope-bar button, #main .scope button, #main [data-scope]')].map(x=>x.innerText).join(' | ');
+      const ok=a==='Venkata'&&b==='Lakshmi'&&c==='Asha'&&d==='Sridhar'&&/Venkata/.test(t)&&!/Sri Venkata Satya/.test(t);
+      return JSON.stringify({ok,why:[a,b,c,d,pills.slice(0,120)].join(' · ')})`);
+    await check('p4-e2e-home: the hero names the crore just passed and the next one (big family: +₹37.5 Cr since Nov 2026, past ₹25 Cr; reach ₹50 Cr in 2 yr 10 mo)', `${TXT} ${FX.big}
+      const h=state.history, prev=h.length?h.at(-1).net:0, now=totals().net, x=e2hCrossed(prev,now), t=T('dash');
+      const ok=x===25*CR&&/past ₹25 Cr/.test(t)&&/reach ₹50 Cr in 2 yr 10 mo/.test(t)&&!/You crossed ₹38 Cr/.test(t);
+      return JSON.stringify({ok,why:'crossed '+fmt(x)+' · '+((t.match(/since [^.]*\\./)||[''])[0])})`);
+    await check('p4-e2e-home: a family that has typed nothing: no red crosses in the money box, a Next crore tile that asks for what you own, and buttons to add', `${TXT} ${FX.empty}
+      const C=mbCells(), t=T('dash');
+      const ok=C.every(c=>c.st!=='none'&&c.st!=='low')&&/add what you own to see this/.test(t)&&/Add what you own/.test(t)&&!/₹0 since/.test(t)&&e2hAny()===false;
+      return JSON.stringify({ok,why:C.map(c=>c.st).join(',')})`);
+    await check('p4-e2e-home: a retired couple: the Work optional tile says when work stopped; the chart has no dip for retiring in month 1; Why it moved has no “You put in +₹0”', `${TXT} ${FX.retired}
+      const t=T('dash'), y=e2hStopYear();
+      const ok=/Work stopped/.test(t)&&y>0&&y<=YEAR&&t.includes(String(y))&&!/You put in\\s*\\+?₹0/.test(t)&&!/Why the line dips[\\s\\S]{0,80}retire/i.test(t);
+      return JSON.stringify({ok,why:'stopped '+y})`);
+    await check('p4-e2e-home: a single earner who spends more than comes in: Home says the pace assumes investing that the month does not cover', `${TXT} ${FX.single}
+      const t=T('dash'), F=agFree();
+      const ok=e2hShort()&&F.idle<0&&t.includes(fmt(-F.idle)+' a month more than comes in');
+      return JSON.stringify({ok,why:'idle '+F.idle})`);
+    await check('p4-e2e-home: net worth history shows this month as it stands now (sample: saved months + 1), and the fold counts the same months', `${TXT}
+      state=sample(); const n=e2hHistN(), h=state.history.length, t=T('dash');
+      const ok=n===h+1&&t.includes(n+' months');
+      return JSON.stringify({ok,why:n+' of '+h+' saved'})`);
+    await check('p4-e2e-home: ⌘K finds money box steps and kinds to add (“emergency” → Check-up · Emergency fund; “pf” → Add PF and Add PPF); a new setup opens on the step asked for', `${TXT}
+      state=sample(); const a=palAll('emergency').map(r=>r.l), b=palAll('pf').map(r=>r.l);
+      const ob=obNew();
+      const ok=a.some(l=>/^Check-up · Emergency/.test(l))&&b.filter(l=>/^Add P/.test(l)).length>=2&&ob.v6===1;
+      return JSON.stringify({ok,why:a.slice(0,3).join(' / ')+' · '+b.slice(0,4).join(' / ')})`);
+    await check('p4-e2e-home: rules sources name no publisher; the yardsticks run Top 30, Top 50, Top 100; lock and setup say passphrase', `${TXT}
+      state=sample(); const src=RULES.map(R=>e2hSrc(R)).join(' | '), yard=Object.keys(RL_YARD).slice(0,3).join(','), lock=String(vLock).match(/word='(\\w+)'/);
+      const ok=!/Taxmann|ClearTax|Economic Times|Livemint|Moneycontrol|Business Standard/i.test(src)&&yard==='yard.top30,yard.top50,yard.top100'&&lock&&lock[1]==='passphrase'&&!/passcode/i.test(document.documentElement.innerHTML);
+      return JSON.stringify({ok,why:yard+' · '+(lock&&lock[1])})`);
+  }
+  /* ---- p4-e2e-home end ---- */
   /* ---- p4-docs: every block marker is documented; the comparison page stays local and names no bank ---- */
   { const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
     const src = rd('www/index.html'), lld = rd('docs/LLD.md'), agents = rd('AGENTS.md');
