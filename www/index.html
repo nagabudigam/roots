@@ -7206,6 +7206,9 @@ body[data-sec=home] .hm-top.hm-top-h.e2h-tall>.hm-hero{align-self:start}
 /* Ask Roots change card: "Left each month" stays on one line; its figures move under it when the panel is narrow */
 .ch-e.e2h-lf{flex-wrap:wrap;row-gap:2px}.ch-e.e2h-lf>span:first-child{flex:1 0 auto;white-space:nowrap}.ch-e.e2h-lf>.r{margin-left:auto}
 /* p4-e2e2-home css end */
+/* p4-rule-ybyr css: the line under Year by year's title that says which prices the amounts are in */
+.lf-yy .p4ry-p{margin:6px 0 0;max-width:68ch}
+/* p4-rule-ybyr css end */
 </style>
 </head>
 <body>
@@ -26989,6 +26992,29 @@ const E2H_PALW={'flow/in':'salary pay take-home pension annuity rent interest di
 {const o=chFig; chFig=function(){const r=o.apply(this,arguments);
   try{if(r&&r.free!=null){const F=agFree(); if(F.spent&&F.idle<0) r.free+=F.idle}}catch(e){console.error(e)} return r}}
 /* p4-e2e2-home js end */
+/* p4-rule-ybyr js start: owner rule (19 Dec 2026). Income & spending › Year by year opens on "Today's prices" (what the money is
+   worth now), not "That year's rupees"; the switch still offers both and the family's choice holds until Roots locks (Roots saves no
+   choice, so each opening after a lock starts on today's prices). Every place that shows or quotes the page's figures says which
+   prices it uses: the page itself (a line under its title, the "paid from savings" tile, the left-over note's figures), and the
+   Ask Roots lines for the page (they name both, and give the big goal years in today's prices as the page first shows them), and
+   the links that open it (Your plan's and Home's "Look closer" list, ⌘K, the sidebar's line). Your plan, Home and the Family Report
+   quote no Year by year figure; Growth's own year-by-year table already labels both of its columns. */
+lfReal=true;
+function p4ryLine(real){const L=state&&state.levers, i=L?L.inflation:6;
+  return real?`Amounts in <b>today's prices</b>: each year's money shown at what it is worth now, so years far apart can be compared (prices taken to rise ${esc(String(i))}% a year). Choose That year's rupees to see them as they will be paid.`
+    :`Amounts in <b>that year's rupees</b>: as they will be paid, with prices rising ${esc(String(i))}% a year. Choose Today's prices to see what they are worth now.`}
+{const o=lfYearsView; lfYearsView=function(){let h=o.apply(this,arguments); try{if(typeof h==='string'&&h.includes('lf-yy')&&state){
+  h=h.replace('quiet years fold into one line.</p>',`quiet years fold into one line.</p><p class="hint p4ry-p" data-p4ry="${lfReal?'real':'nom'}">${p4ryLine(lfReal)}</p>`);
+  if(lfReal) h=h.replace(/, rising with prices<\/span>/,', in today’s prices</span>');
+  h=h.replace('savings when work stops would be ','savings when work stops (in that year’s rupees) would be ').replace('With them, savings when work stops are ','With them, savings when work stops (in that year’s rupees) are ')}}catch(e){console.error(e)} return h}}
+{const r0=render; render=function(){if(!state||locked) lfReal=true; return r0.apply(this,arguments)}}
+/* the places that open the page (Your plan's and Home's "Look closer" list, ⌘K, the sidebar) say it is in today's prices */
+{const o=hmPageList; hmPageList=function(){const P=o.apply(this,arguments); try{for(const p of P) if(p.k==='years'&&!/today’s prices/.test(p.q)) p.q+=', in today’s prices'}catch(e){console.error(e)} return P}}
+try{for(const x of SH_SUBS.flow||[]) if(x[1]==='years'&&!/today’s prices/.test(x[4])) x[4]+=', in today’s prices'}catch(e){console.error(e)}
+{const a0=P4_PAGE.yearbyyear; P4_PAGE.yearbyyear=function(){const L=a0.apply(this,arguments); try{const Y=lifeYears(); if(!Y||!L.length) return L;
+  L[0]=L[0].replace(", in each year's own rupees.",`. The page opens in today's prices (each year's money at what it is worth now); its switch also shows each year's own rupees. The figures below are in each year's own rupees unless they say today's prices.`);
+  const i=L.findIndex(x=>/^- Biggest goal years:/.test(x)); if(i>=0&&Y.big.length) L[i]=`- Biggest goal years: ${Y.big.map(r=>`${r.y} (${fmt(r.gsum)}, ${fmt(r.gsum/(r.up||1))} in today's prices: ${listAnd(r.goals.map(g=>p4Cut(g.n,30)))})`).join('; ')}.`}catch(e){console.error(e)} return L}}
+/* p4-rule-ybyr js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */

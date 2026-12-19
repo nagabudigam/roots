@@ -2328,6 +2328,41 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:ch.map(c=>c.textContent).join(' | ')})`);
   }
   /* ---- p4-e2e2-home end ---- */
+  /* ---- p4-rule-ybyr: owner rule (19 Dec 2026), Year by year opens on Today's prices; every place says which prices ---- */
+  { const FX = require('./fixtures/agree-madeup.js'), FAM = Object.keys(FX), LD = `const L=f=>({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();`;
+    const YY = `const YY=()=>{kpOpen=false;editing=null;tab='flow';sub.flow='years';render();return document.getElementById('main')}, TX=e=>(e&&e.innerText||'').replace(/[\\u00a0\\u202f]/g,' '), NF=v=>fmt(v).replace(/[\\u00a0\\u202f]/g,' ');`;
+    await check('p4-rule-ybyr: on all six made-up families Year by year opens on Today\u2019s prices: the switch, the line under the title, the savings in the last open row with money left (÷ the price rise) and Ask Roots\u2019 lines agree; the empty family gets the way in, no prices line', `${YY} ${LD}
+      const bad=[], out=[]; for(const f of ${JSON.stringify(FAM)}){L(f); lfReal=true; locked=true; render(); locked=false; const m=YY(), t=TX(m), Y=lifeYears(), A=p4AskLines('yearbyyear').join(' ');
+        if(/NaN|undefined|Infinity/.test(t)) bad.push(f+' NaN');
+        if(!Y){if(document.querySelector('#main .p4ry-p')||!document.querySelector('#main .lf-empty')) bad.push(f+' empty card'); out.push(f+' empty'); continue}
+        const on=document.querySelector('#main .lf-hd [data-act="lfReal"][aria-checked="true"]'), ln=TX(document.querySelector('#main .p4ry-p'));
+        const trs=[...document.querySelectorAll('#main .lf-t tbody tr:not(.lf-fold)')].map(e=>[e,Y.rows.find(x=>String(x.y)===TX(e.querySelector('th b')))]).filter(([e,x])=>x&&x.savings>1e5&&x.up>1.01), [tr,r]=trs.length?trs[trs.length-1]:[null,Y.rows[0]], sv=TX(tr&&tr.querySelector('td:nth-of-type(7) b'));
+        if(!on||on.dataset.v!=='1'||!/Today's prices/.test(on.textContent)) bad.push(f+' switch');
+        if(!/^Amounts in today's prices/.test(ln)||!/Choose That year's rupees/.test(ln)) bad.push(f+' line “'+ln.slice(0,40)+'”');
+        if(!tr||!(r.up>1.01)||sv!==NF(r.savings/r.up)) bad.push(f+' row '+sv+' vs '+NF(r.savings/r.up));
+        if(!/The page opens in today's prices/.test(A)||!/each year's own rupees/.test(A)) bad.push(f+' ask');
+        if(Y.big.length&&!A.includes(NF(Y.big[0].gsum/Y.big[0].up)+" in today's prices")) bad.push(f+' ask goal years');
+        if(!Y.working&&!/Paid from savings since retiring\\s+[^\\n]*, in today’s prices/.test(t)) bad.push(f+' tile');
+        out.push(f+' '+r.y+' '+sv+' (that year '+NF(r.savings)+')')}
+      state=sample(); tab='dash'; render(); return JSON.stringify({ok:!bad.length,why:(bad.join(', ')||'all on today\u2019s prices')+' · '+out.join(', ')})`);
+    await check('p4-rule-ybyr: sample and retired: That year\u2019s rupees is still offered and the choice holds across pages; the line, the row and the tile follow it; a lock goes back to Today\u2019s prices; the left-over note\u2019s savings say that year\u2019s rupees', `${YY} ${LD}
+      const bad=[]; for(const f of ['sample','retired']){L(f); lfReal=true; YY(); const b=document.querySelector('#main [data-act="lfReal"][data-v="0"]'); if(!b){bad.push(f+' no button'); continue} b.click(); await new Promise(r=>setTimeout(r,30));
+        tab='dash'; render(); const m=YY(), t=TX(m), Y=lifeYears(), ln=TX(document.querySelector('#main .p4ry-p')), trs=[...document.querySelectorAll('#main .lf-t tbody tr:not(.lf-fold)')].map(e=>[e,Y.rows.find(x=>String(x.y)===TX(e.querySelector('th b')))]).filter(([e,x])=>x&&x.savings>1e5&&x.up>1.01), [tr,r]=trs.length?trs[trs.length-1]:[null,Y.rows[0]], sv=TX(tr&&tr.querySelector('td:nth-of-type(7) b'));
+        if(lfReal!==false||!document.querySelector('#main [data-act="lfReal"][data-v="0"][aria-checked="true"]')) bad.push(f+' choice lost');
+        if(!/^Amounts in that year's rupees/.test(ln)) bad.push(f+' line');
+        if(sv!==NF(r.savings)||NF(r.savings)===NF(r.savings/r.up)) bad.push(f+' row '+sv+' vs '+NF(r.savings));
+        if(!Y.working&&(!/rising with prices/.test(t)||/costs[^\\n]*, in today’s prices/.test(t))) bad.push(f+' tile');
+        if(Y.working){lfSaved=true; const s2=TX(YY()); lfSaved=false; if(!/savings when work stops \\(in that year’s rupees\\) would be/.test(s2)) bad.push(f+' saved note “'+((s2.match(/Count it as saved[^\\n]*/)||[''])[0]).slice(0,120)+'”')}
+        locked=true; render(); locked=false; YY(); if(lfReal!==true||!document.querySelector('#main [data-act="lfReal"][data-v="1"][aria-checked="true"]')) bad.push(f+' lock')}
+      lfReal=true; state=sample(); tab='dash'; render(); return JSON.stringify({ok:!bad.length,why:bad.join(', ')||'offered, holds, follows, resets on lock'})`);
+    await check('p4-rule-ybyr: big family: Ask Roots\u2019 big goal years give each year\u2019s own rupees and today\u2019s prices; Your plan\u2019s link to the page says today\u2019s prices; Home and the Family Report quote no Year by year figure', `${YY} ${LD}
+      L('big'); lfReal=true; render(); const Y=lifeYears(), A=p4AskLines('yearbyyear'), g=A.find(x=>/^- Biggest goal years:/.test(x))||'';
+      const both=!Y||!Y.big.length||Y.big.every(r=>g.includes(r.y+' ('+NF(r.gsum)+', '+NF(r.gsum/r.up)+" in today's prices"));
+      tab='needs'; sub.needs='plan'; render(); const yp=TX(document.getElementById('main')); tab='dash'; render(); const hm=TX(document.getElementById('main')); const rp=reportHTML();
+      const quiet=/Year by year\\s*Money in and out, every year, in today’s prices/.test(yp)&&!/Your money, year by year/.test(hm)&&!/Your money, year by year/.test(rp);
+      state=sample(); tab='dash'; render(); return JSON.stringify({ok:both&&quiet&&A.length>2,why:'goal years “'+g.slice(0,140)+'”, plan link/home/report '+[/Year by year\\s*Money in and out, every year, in today’s prices/.test(yp),/Your money, year by year/.test(hm),/Your money, year by year/.test(rp)]+' “'+((yp.match(/[^]{0,300}Year by year[^]{0,300}/)||[''])[0])+'”'})`);
+  }
+  /* ---- p4-rule-ybyr end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
