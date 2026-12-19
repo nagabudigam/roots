@@ -7224,7 +7224,8 @@ body[data-sec=home] .hm-top.hm-top-h.e2h-tall>.hm-hero{align-self:start}
 /* p4-rule-cover css end */
 /* p4-e2e3-plan css: the Look closer card in one column on a narrow window (no link wraps onto three lines); the rising Coast amount */
 @media (max-width:480px){.hm-pgg{grid-template-columns:minmax(0,1fr)}}
-.fu-lr small.e3p-cst{display:block}
+.fu-lr small.e3p-cst{display:block;contain:inline-size} /* round 4b: the note wraps inside the amount's column; it no longer widens it (420 px squeezed the level name) */
+@media (max-width:640px){.fu-lr small.e3p-cst{min-width:11em}}
 /* p4-e2e3-plan css end */
 </style>
 </head>
@@ -27282,6 +27283,39 @@ function e3pFT(a,b,mo){a=+a||0; b=+b||0;
 {const c0=lfHomeCard; lfHomeCard=function(){let h=c0.apply(this,arguments); try{if(!h||!state||/rl70-n/.test(h)) return h; const x=state.lfHome||{}; if(x.dp!=null&&x.dp!=='') return h;
   let H=null; try{H=homeCheck()}catch(e){} if(H) return h; const R=rlLoan(+x.year||YEAR+1); if(!R||!R.none) return h;
   const n=`<p class="hint rl70-n e3p-rl">${rlWhy(R)}</p>`, k=h.lastIndexOf('</div>'); if(k>0) h=h.slice(0,k)+n+h.slice(k)}catch(e){console.error(e)} return h}}
+/* round 4b (second fixes) */
+/* Work optional: the hero says the same as the body when the level comes only after work stops, or not on this path */
+function e3pLead(T,stopped){if(!T||!T.target||stopped||T.month!==null) return '';
+  return T.late!==null?'That is when your investments could pay for the family’s life as it is today, without anyone’s salary, but only if you keep working past the year you plan to stop. Investing more or spending less brings it closer.'
+    :'On your present plan your investments do not reach the family’s life as it is today, even if you keep working longer. Investing more or spending less brings it closer.'}
+/* the Coast note in "How this is worked out": only when the rising amount is shown, and "can come later" only when it does */
+function e3pCoastHow(f,C){if(!f||!C||!C.target||C.e3pAfterR||!(C.e3pAt>0)||C.e3pThen==null||Math.abs(C.e3pThen-C.target)<C.target*.02) return '';
+  const later=C.month!=null&&f.rows.some(r=>r!==C&&r.target>C.target&&r.month!=null&&yearIn(r.month)<yearIn(C.month)); /* by the year shown, not the month */
+  return ` Its amount rises each year you wait, because fewer years are left for the money to grow${later?'; that is why it can come later than a bigger level':''}.`}
+{const r1=renderFire; renderFire=function(){const v=r1.apply(this,arguments); try{const el=document.getElementById('fireOut'), more=document.getElementById('fuWoMore'), f=fire(); if(!f||!el) return v;
+  const stopped=f.known&&f.R===0, T=f.rows.find(x=>/Traditional/.test(x.name))||f.rows[0], C=f.rows.find(r=>r.name==='Coast FIRE');
+  const L=e3pLead(T,stopped), p=el.querySelector('.fu-wo-hero p'); if(L&&p&&/You could keep working; you just would not have to\./.test(p.textContent)) p.textContent=L;
+  if(more){const k=' Its amount rises each year you wait, because fewer years are left for the money to grow; that is why it can come later than a bigger level.'; if(more.innerHTML.includes(k)) more.innerHTML=more.innerHTML.replace(k,e3pCoastHow(f,C))}
+}catch(e){console.error(e)} return v}}
+/* Things that apply to us › One income: one parenthesis, not two */
+{const a1=lfApplyView; lfApplyView=function(){let h=a1.apply(this,arguments); try{if(h) h=h.replace(' (savings not set aside already meet it) (Insurance adds up the gap for everyone)',' (savings not set aside already meet it; Insurance adds up the gap for everyone)')}catch(e){console.error(e)} return h}}
+/* Taking money out › Must-pay card: when the income floor pays all of the must-pay, say so (not "₹X of it", the same ₹X) */
+{const b1=drBandHTML; drBandHTML=function(N){let h=b1.apply(this,arguments); try{if(!h||!N||!(N.floor>0)||!(N.must>0)||N.floor<N.must) return h;
+  h=h.replace(`; ${fmt(N.must)} of it from the income floor`,`; the income floor (${fmt(N.floor)} a month) pays all of it`)}catch(e){console.error(e)} return h}}
+/* Retirement › Where your retirement money sits: words for a family past 60 with no goals and nothing spare */
+{const f1=drRetFolds; drRetFolds=function(){let h=f1.apply(this,arguments); try{if(!h||!state) return h;
+  const ad=adults(); if(ad.length&&ad.every(m=>isFinite(age(m))&&age(m)>=60)) h=h.replace('<th>Before 60?</th>','<th>Can take out</th>');
+  if(!state.goals.some(g=>g&&+g.year>=YEAR&&+g.today>0)) h=h.replace('<p class="hint">Goals are paid from their pots when you have set them up in Goals.</p>','').replace('Pays for the goals first. When taken out:','When taken out:').replace(' Also pays for goals.','');
+  const k=' Your next spare rupee goes to cover first. <a href="#" data-tab="needs" data-sub="plan">Open Your plan ›</a>';
+  if(h.includes(k)&&!(agFree().idle>0)){const P=protection(), life=P.life.some(x=>x.earning&&x.have<x.need);
+    h=h.replace(k,life?' Cover comes first, before new money goes to retirement. <a href="#" data-tab="needs" data-sub="plan">Open Your plan ›</a>':' Health cover comes first: “Medical costs after work stops”, below, shows what is missing.')}
+}catch(e){console.error(e)} return h}}
+/* Property › Thinking of a bigger home?: a retired family reads "no loan, 100% down" once */
+{const c1=lfHomeCard; lfHomeCard=function(){let h=c1.apply(this,arguments); try{if(!h||!/class="hint rl70-n/.test(h)||!/e2i-ret/.test(h)) return h;
+  h=h.replace(/<p class="hint e2i-ret">[\s\S]*?<\/p>/,'').replace('To check a loan anyway, type a smaller down payment.','To check a loan anyway, type a smaller down payment. Work has stopped, so a new loan’s EMI would come out of your savings and pension every month.')}catch(e){console.error(e)} return h}}
+/* Your plan: a safety-net line that asks for spending opens Income & spending, not Check-up */
+{const y1=ypView; ypView=function(){let r=y1.apply(this,arguments); try{const ck='<a href="#" data-tab="sugg" data-sub="check">Open Check-up</a>';
+  if(r&&r.includes(ck)) r=r.replace(/<div class="yp-r">([\s\S]*?)<a href="#" data-tab="sugg" data-sub="check">Open Check-up<\/a><\/div>/g,(m,body)=>/Income (&amp;|&) spending/.test(body)&&!/<div class="yp-r">/.test(body)?`<div class="yp-r">${body}<a href="#" data-tab="flow" data-sub="out">Open Income &amp; spending</a></div>`:m)}catch(e){console.error(e)} return r}}
 /* p4-e2e3-plan js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
