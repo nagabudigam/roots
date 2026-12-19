@@ -944,9 +944,9 @@ state.taxLoss=[{id:uid(),who:a,fy:2024,st:20000,lt:45000}]; return a})();`;
       const r=document.querySelector('[data-osk="own:x"]'), esc1=!!r&&!r.querySelector('i,img')&&r.innerText.includes('5 < 10 & <i>later</i>');
       ${DIW0}
       const T=Date.now(); state.steps.items.med={st:'nfu',seen:'not',note:'Covered by the company group plan',at:T,hist:[{at:T,st:'nfu'}]}; state.steps.items.ef={st:'done',seen:'not',at:T,hist:[{at:T,st:'done'}]};
-      const A=j6View(j6Last()), B=j6View(j6Live()), J=j6Judged(A,B,true), N=j6NewList(A,B).map(x=>x.k);
+      const A=j6View(j6Last()), B=j6View(j6Live()), J=j6Judged(A,B,true), NL=j6NewList(A,B), N=NL.map(x=>x.k);
       sub.sugg='review'; render(); const t=document.querySelector('.j6').innerText;
-      const rv=!J.some(x=>x.k==='med')&&J.find(x=>x.k==='ef').ans==='done'&&!N.includes('med')&&!N.includes('ef')&&N.includes('own:x')&&/Covered by the company group plan/.test(t)&&!document.querySelector('[data-j6in]');
+      /* p4-e2e-check: the family's cover is Not for us, but Mother's own policy (medp) is still open, so the health item stays, named for her */ const mp=osSteps().all.some(x=>x.k==='medp'&&x.isOpen), jm=J.find(x=>x.k==='med'); const rv=(!jm||(mp&&jm.ans!=='done'))&&J.find(x=>x.k==='ef').ans==='done'&&(!N.includes('med')||!/for the family/.test(NL.find(x=>x.k==='med').t))&&!N.includes('ef')&&N.includes('own:x')&&/Covered by the company group plan/.test(t)&&!document.querySelector('[data-j6in]');
       document.querySelector('[data-j6="set"][data-k="own:quotes"][data-v="half"]').click(); const one=state.steps.items['own:quotes'].st==='half'&&!(j6Draft().ans||{})['own:quotes'];
       const R=shellReminders().filter(x=>/^steps:/.test(x.id)), dates=new Set(osSteps().all.filter(x=>x.isOpen&&isFinite(x.due)&&x.due>=Date.now()-864e5).map(x=>osIso(x.due))), rem=R.length>0&&R.length<=dates.size&&new Set(R.map(x=>x.due)).size===R.length;
       state.holdings.push({id:'treg',owner:state.members[0].id,cls:'eqmf',name:'Test fund - Regular Plan',value:40*LAKH,monthly:25000,fundPlan:'regular',since:'2019-04-01',invested:22*LAKH});
@@ -1382,9 +1382,9 @@ state.goals=[{id:uid(),owner:'',name:'Grandchild gift',today:3*LAKH,year:YEAR+2,
       state=defaults(); const E=spRegular(), es=spSafe(), eg=spGiveWay(), el=spLimitsNow(NOW); tab='flow'; for(const s of ['sum','in','out']){sub.flow=s; render()} const t=document.querySelector('#main').innerText;
       const ok=R1.acc.length===0&&!!c&&!after&&ask&&!!tr&&/account ending 0954/.test(tr.name)&&E.acc.length===0&&es===null&&eg===null&&el===null&&!/NaN|undefined|\\[object/.test(t);
       return JSON.stringify({ok,why:'one month '+R1.acc.length+' accounts; flags '+[!!c,!after,ask,!!tr&&tr.name].join('/')+'; empty '+[E.acc.length,es,eg,el].join('/')})`);
-    await check('p3-spend: spHealthAside and spSafe on the sample family: ₹4,125 a month set aside for health cover, ₹31,985 safe against a ₹30,000 plan', `${SAMPLE}
+    await check('p3-spend: spHealthAside and spSafe on the sample family: ₹4,125 a month set aside for health cover, ₹31,285 safe against a ₹30,000 plan', `${SAMPLE}
       const H=spHealthAside(), S=spSafe(NOW);
-      const ok=H.mo===4125&&H.yr===49500&&H.parts.map(p=>p.k).join()==='par,top'&&S.safe===31985&&S.planned===30000&&S.free===1985&&S.take===327250&&S.plan===88140&&S.mon==='December';
+      const ok=H.mo===4125&&H.yr===49500&&H.parts.map(p=>p.k).join()==='par,top'&&S.safe===31285&&S.planned===30000&&S.free===1285&&S.take===327250&&S.plan===88840&&S.mon==='December';
       return JSON.stringify({ok,why:'health '+fmt(H.mo)+' ('+H.parts.map(p=>p.k)+'), safe '+fmt(S.safe)+', plan lines '+fmt(S.plan)})`);
     await check('p3-spend: spLimitsNow and spGiveWay on 18 Dec: pace per limit, a lump limit counted in full, what is held back', `${DROP} ${SAMPLE}
       state.spLimits=[{id:'l1',name:'Eating out',amt:10000},{id:'l2',name:'Trips and outings',amt:12000},{id:'l3',name:'Shopping and clothes',amt:8000}];
@@ -1659,7 +1659,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const C=mbCells(), names=['near','mid','far'].map(k=>C.find(c=>c.k===k).t), ck=T('sugg','check'), ask=askContext();
       const ok=names.join('|')==='Goals under 3 years away|Goals 3 to 7 years away|Goals 7 or more years away'&&ck.includes('6 · Goals 3 to 7 years away')&&!/Goals in 3 to 7 years|Goals 7\\+ years away|Goals within 3 years/.test(ck)&&/Car upgrade 2030 \\(Goals 3 to 7 years away;/.test(ask)&&!/In some time, 3 to 7 years/.test(ask);
       return JSON.stringify({ok,why:names.join(' · ')})`);
-    await check('p4-agree: Check-up’s left-over card gives out the money as Your plan does: the same Still free (sample ₹6,110, ₹1,985 after health cover) on Check-up, Your plan and Income & spending', `${TXT}
+    await check('p4-agree: Check-up’s left-over card gives out the money as Your plan does: the same Still free (sample ₹5,410, ₹1,285 after health cover) on Check-up, Your plan and Income & spending', `${TXT}
       const out=[], bad=[];
       for(const f of ['sample','single','big','retired']){ ({sample:()=>{${FX.sample}},single:()=>{${FX.single}},big:()=>{${FX.big}},retired:()=>{${FX.retired}}})[f]();
         const Y=ypLines(), ck=T('sugg','check'), lo=document.querySelector('.mb-lo-card'), lt=lo?lo.innerText.replace(/[\\u00a0\\u202f]/g,' '):'', yp=T('needs','plan'), short=Math.round(Y.need-Y.free);
@@ -1667,7 +1667,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
         const X=spSafe(); if(X&&X.health.mo>0&&X.P.rem>0&&short<=0&&!lt.includes(X.free>=0?fmt(X.free)+' is free':'it is '+fmt(-X.free)+' short')) bad.push(f+' health');
         if(!want) bad.push(f); out.push(f+' '+(idle<0?'past income '+fmt(-idle):short>0?'short '+fmt(short):'free '+fmt(Y.rem)))}
       ${FX.sample} const X=spSafe(), sm=T('flow','sum');
-      return JSON.stringify({ok:!bad.length&&Math.round(ypLines().rem)===6110&&X.free===1985&&sm.includes('Still free, after health cover\\n'+fmt(X.free)),why:(bad.length?'differs: '+bad.join(', ')+' · ':'')+out.join(', ')})`);
+      return JSON.stringify({ok:!bad.length&&Math.round(ypLines().rem)===5410&&X.free===1285&&sm.includes('Still free, after health cover\\n'+fmt(X.free)),why:(bad.length?'differs: '+bad.join(', ')+' · ':'')+out.join(', ')})`);
     await check('p4-agree: one tax line: taxAsOf() is "As of FY 2026-27 · to check with a CA."; no screen says "July 2024 budget" or "until you sell"', `${TXT} ${FX.sample}
       state.goals[0].year=YEAR+2; const fd=state.holdings.find(h=>h.cls==='eqmf'); fd.goal=state.goals[0].id; state.holdings.push({id:uid(),owner:state.members[0].id,cls:'eqmf',name:'Made-up flexi fund - Regular Plan - IDCW',value:2e5,monthly:0,invested:1.5e5,fundPlan:'regular',fundOpt:'idcw',asOf:Date.now()});
       const pages=[['needs','goals'],['data','funds'],['data','mix'],['sugg','todo'],['needs','plan'],['dash','']], t=pages.map(p=>T(p[0],p[1])).join('\\n')+askContext();
@@ -1675,7 +1675,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:taxAsOf()})`);
     await check('p4-agree: long names: Retirement’s lead and its how-long-it-lasts lines use first names (“Lakshmi stops last”, “till Lakshmi is …”)', `${TXT} ${FX.big}
       const RI=retireInfo(), r=T('needs','retire'), y=ydHTML().replace(/<[^>]+>/g,' ');
-      const ok=/Lakshmi stops last; Sri stops in/.test(RI.lastTxt)&&!/Chakravarthula stops/.test(r)&&/Lakshmi is \\d+/.test(y)&&!/Lakshmi Naga|Sri Venkata Satya/.test(y);
+      const ok=/Lakshmi stops last; Venkata stops in/.test(RI.lastTxt)&&!/Chakravarthula stops/.test(r)&&/Lakshmi is \\d+/.test(y)&&!/Lakshmi Naga|Sri Venkata Satya/.test(y);
       return JSON.stringify({ok,why:RI.lastTxt})`);
     await check('p4-agree: six families and every screen: no NaN, undefined or [object in the text, and the Home and Check-up next step are the same cell', `${TXT}
       const R=[['dash',''],['data','assets'],['data','loans'],['data','prepay'],['flow','sum'],['needs','plan'],['needs','retire'],['needs','fire'],['sugg','check'],['sugg','todo']], bad=[];
@@ -1709,7 +1709,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
     await check('p4-agree (review): one name per goal group: agGoalT() is P3S_GOALT and the Goals page headings; long names are first names in Retirement’s ages and the Life and Will cells (big family)', `${TXT} ${FX.sample}
       const g=T('needs','goals'), same=['near','mid','far'].every(k=>agGoalT(k)===P3S_GOALT[k]);
       ${FX.big}; const r=T('needs','retire'), C=mbCells(), lw=['life','will','med'].map(k=>{const c=C.find(x=>x.k===k); return c.line+' '+c.act+' '+c.gap}).join(' ');
-      const ok=same&&/Goals 3 to 7 years away/.test(g)&&/ages then: Sri \\d+, Lakshmi \\d+/.test(r)&&!/Sri Venkata \\d|Sri Venkata Satya/.test(r)&&!/Satya|Prasanna|Vikramaditya/.test(lw);
+      const ok=same&&/Goals 3 to 7 years away/.test(g)&&/ages then: Venkata \\d+, Lakshmi \\d+/.test(r)&&!/Sri Venkata \\d|Sri Venkata Satya/.test(r)&&!/Satya|Prasanna|Vikramaditya/.test(lw);
       return JSON.stringify({ok,why:(r.match(/ages then: [^\\n·]*/)||[''])[0]+' · '+lw.slice(0,120)})`);
   }
   /* ---- p4-agree end ---- */
@@ -1758,6 +1758,42 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:!miss.length&&!dup.length,why:(miss.length?'missing '+miss.join(', '):'all 18 found')+(dup.length?' · twice: '+dup.join(', '):'')})`);
   }
   /* ---- p4-home end ---- */
+  /* ---- p4-e2e-check: Check-up, the Family Report and the Excel export after the end-to-end check (six made-up families) ---- */
+  { const FX = require('./fixtures/agree-madeup.js'), FAM = Object.keys(FX);
+    const TXT = `const FMT0=window.fmt; const T=(t,s)=>{kpOpen=false;editing=null;tab=t;if(s)sub[t]=s;render();return document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ')}, fmt=x=>FMT0(x).replace(/[\\u00a0\\u202f]/g,' ');`;
+    await check('p4-e2e-check: a retired couple: no "invest 10% of pay" or "living costs within 50% of take-home" check; save and accident cover are Not needed; step 8 opens Taking money out', `${TXT} ${FX.retired}
+      bkRuleList=null; const ids=bkAll().map(x=>x.id), H=healthChecks(), sv=H.find(x=>x.key==='save'), ac=H.find(x=>x.key==='acc'), rc=mbCells().find(c=>c.k==='ret'), ck=T('sugg','check');
+      const ok=!ids.includes('invest10')&&!ids.includes('limits')&&!!sv&&sv.word==='Not needed'&&!!ac&&ac.word==='Not needed'&&!!rc&&/Taking money out/.test(rc.act)&&!/how much more to invest every month/.test(ck);
+      return JSON.stringify({ok,why:'rules '+ids.length+', save '+(sv&&sv.word)+', acc '+(ac&&ac.word)+', step 8 '+(rc&&rc.act||'').slice(0,60)})`);
+    await check('p4-e2e-check: Life changes: a 30% fall lowers the share of shares and a 20% rise raises it (sample, single, big)', `${TXT}
+      const bad=[], out=[];
+      for(const f of ['sample','single','big']){ ({sample:()=>{${FX.sample}},single:()=>{${FX.single}},big:()=>{${FX.big}}})[f]();
+        const C=mmCards(), txt=k=>{const c=C.find(x=>x.k===k); return c?(c.you||'').replace(/<[^>]+>/g,'').replace(/[\u00a0\u202f]/g,' '):''};
+        const fa=txt('fall').match(/from (\\d+)% to (\\d+)% in shares/), ri=txt('rise').match(/from (\\d+)% to about (\\d+)% in shares/);
+        if(!fa||!ri||+fa[2]>=+fa[1]||+ri[2]<=+ri[1]||fa[1]!==ri[1]) bad.push(f); out.push(f+' '+(fa?fa[1]+'→'+fa[2]:'?')+' / '+(ri?ri[1]+'→'+ri[2]:'?'))}
+      return JSON.stringify({ok:!bad.length,why:out.join(', ')})`);
+    await check('p4-e2e-check: no spending typed (carer): the emergency card does not say Covered; To do says Roots cannot tell the money not yet invested', `${TXT} ${FX.carer}
+      const dv=document.createElement('div'); dv.innerHTML=efCard(); const ef=(dv.textContent||'').replace(/[\u00a0\u202f]/g,' '), td=T('sugg','todo');
+      const ok=!/Covered\\./.test(ef)&&/Add your monthly spending in Income & spending/.test(ef)&&/Roots cannot tell until your monthly spending is added/.test(td)&&!/Money not yet invested: none/.test(td);
+      return JSON.stringify({ok,why:ef.replace(/\\s+/g,' ').slice(0,140)})`);
+    await check('p4-e2e-check: Our steps books the same tax-free gain as Investments › Gains (sample, single, big); shares in the report and the Excel export add up to 100%', `${TXT}
+      const bad=[], out=[];
+      for(const f of ['sample','single','big']){ ({sample:()=>{${FX.sample}},single:()=>{${FX.single}},big:()=>{${FX.big}}})[f]();
+        for(const x of osSteps().all.filter(x=>/^gain:/.test(x.k))){ const id=x.k.slice(5), tb=e2TxBook(id); const t=(x.t||'').replace(/<[^>]+>/g,'').replace(/[\u00a0\u202f]/g,' ');
+          if(tb!=null&&!t.includes(fmt(tb))&&!t.includes(fmt(Math.min(tb,125000)))) bad.push(f+' '+t); out.push(f+' '+t.replace(/^.*up to /,''))}
+        const xs=JSON.stringify(xlSheets()), xp=[...xs.matchAll(/"(\\d+)% of what you own"/g)].map(m=>+m[1]), xsum=xp.reduce((a,b)=>a+b,0);
+        if(xp.length&&xsum!==100) bad.push(f+' excel '+xsum);
+        const d=document.createElement('div'); d.innerHTML=reportHTML(); const rt=(d.textContent||'');
+        if((rt.match(/11 · Family file/g)||[]).length>1) bad.push(f+' report numbering')}
+      const P=e2Pcts([1,1,1]), Z=e2Pcts([0,0]);
+      return JSON.stringify({ok:!bad.length&&P.reduce((a,b)=>a+b,0)===100&&Z.join()==='0,0',why:(bad.length?bad.join(' | ')+' · ':'')+out.join(', ')+' · thirds '+P.join('/')})`);
+    await check('p4-e2e-check: guided setup from an empty family is a new-style record (Lock Roots stays on its step); every family and Check-up page is clean', `${TXT}
+      state=defaults(); state.sample=false; state.onboard=null; const o=obNew(); const v6=o.v6===1;
+      const bad=[]; for(const f of ${JSON.stringify(FAM)}){ ({${FAM.map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[f]();
+        for(const s of ['check','todo','review','life']){const x=T('sugg',s); if(/NaN|undefined|\\[object|Infinity|cells/.test(x)) bad.push(f+' '+s)}}
+      return JSON.stringify({ok:v6&&!bad.length,why:'v6 '+v6+(bad.length?' · '+bad.join(', '):' · clean')})`);
+  }
+  /* ---- p4-e2e-check end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
