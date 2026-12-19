@@ -2292,7 +2292,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
     for (const sip of [false, true])
       await check(`p4-rule-mixcap: retired couple holding an aggressive hybrid, a large & mid cap and a balanced advantage fund${sip ? ', with a SIP' : ', no SIP'}: each is kept and explained, none sold or switched; any kind added is level 2's (index, money market, banking & PSU)`, `${TXT} ${UP} ${FX.retired}; ${HELD(sip)}
         const R=mx7Funds(mixPlan()), t=tx(R.html), adds=(e2iMx7Adds.last||[]).slice(), kept=(t.match(/Keep, no new money/g)||[]).length;
-        const ok=rmcOn()&&R.lvl===2&&kept===2&&/An aggressive hybrid fund keeps about 75% in shares/.test(t)&&!/switch it to/.test(t)&&/nothing needs to be sold or switched/.test(t)&&!UP.test(t)
+        const ok=rmcOn()&&R.lvl===2&&kept===2&&/An aggressive hybrid fund keeps about 75% in shares/.test(t)&&!/switch it to/.test(t)&&/nothing needs to be moved or switched/.test(t)&&!UP.test(t)
           &&adds.every(k=>['index','mm','bpsu'].includes(k))&&(${sip}?adds.length>0&&/get new money/.test(t):!adds.length&&/(\\d+) to keep/.test(t)&&+t.match(/(\\d+) to keep/)[1]===3);
         return JSON.stringify({ok,why:R.fig+' · '+(t.match(/\\d+ (get new money|to keep)/)||[''])[0]+' · kept '+kept+' · adds '+adds.join(',')})`);
     await check('p4-rule-mixcap: Fund health’s “You are here” for the retired couple: past level 2 it says the held funds are kept and adds no kind; the level line says Our mix works to level 2 at most; no lower-case “psu”', `${TXT} ${FX.retired}; ${HELD(true)}
@@ -2314,6 +2314,17 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       const c=(mmCards()||[]).find(x=>x.k==='retire'), s0=c?tx(c.steps[0]):'', pg=tx(mx7Page());
       const ok=/kept in the index fund/.test(s0)&&!/aggressive hybrid/.test(s0)&&!/\\(aggressive hybrid\\)/.test(pg)&&/about 30% in shares, kept in the index fund/.test(pg);
       return JSON.stringify({ok,why:s0})`);
+    await check('p4-rule-mixcap: a retired couple holding two aggressive hybrid funds and two mid cap funds: the second of each is kept with no new money to either, never “send new money to one fund of this kind”', `${TXT} ${FX.retired}; ${HELD(false)}
+      {const s=state, a=s.members[0].id, mk=o=>s.holdings.push(Object.assign({id:uid(),owner:a,monthly:0,stepup:null,ret:null,fundPlan:'direct',asOf:Date.now(),invested:2*LAKH},o));
+        mk({cls:'hybmf',name:'Second aggressive hybrid fund - Direct Plan - Growth',value:2*LAKH,fundKind:'Aggressive hybrid'});
+        mk({cls:'eqmf',name:'Mid cap fund - Direct Plan - Growth',value:3*LAKH,fundKind:'Mid cap'}); mk({cls:'eqmf',name:'Second mid cap fund - Direct Plan - Growth',value:2*LAKH,fundKind:'Mid cap'})}
+      const R=mx7Funds(mixPlan()), t=tx(R.html), kept=(t.match(/Keep, no new money/g)||[]).length;
+      const ok=rmcOn()&&!/send new money to one fund/.test(t)&&kept===5&&/Holds much the same as Aggressive hybrid fund[^.]*\\. An aggressive hybrid fund keeps about 75% in shares/.test(t)&&!/nothing needs to move or switched/.test(t);
+      return JSON.stringify({ok,why:R.fig+' · kept '+kept+' · '+(t.match(/Holds much the same[^.]*\\.[^.]*\\./g)||[]).join(' | ')})`);
+    await check('p4-rule-mixcap: Check-up’s “After you retire” card says the share part is kept in the index fund (as Our mix and Life changes say), for the sample and the retired couple; the retired couple’s names level 2', `${TXT}
+      const r={}; for(const f of ['sample','retired']){ ({retired:()=>{${FX.retired}},sample:()=>{${FX.sample}}})[f](); bkRuleList=null; const x=bkRules().find(q=>q.id==='afterret').fn(bkCtx()); r[f]=x?tx(x.fig+' · '+x.yard):''}
+      const ok=Object.values(r).every(v=>!v||(/in shares, kept in the index fund/.test(v)&&!/gentle equity|aggressive hybrid/.test(v)))&&!!r.sample&&(!r.retired||/level 2 of the books/.test(r.retired))&&!/level 2 of the books/.test(r.sample);
+      return JSON.stringify({ok,why:'sample: '+r.sample.slice(0,140)+' · retired: '+(r.retired||'(no card)').slice(0,140)})`);
   }
   /* ---- p4-rule-mixcap end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */

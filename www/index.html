@@ -13892,6 +13892,7 @@ function mx7Funds(P){
   const rows=L.map(x=>{let c, t, ch='';
     if(x.hs.some(h=>near.has(h.goal)&&(mixOf(h).equity||0)>0)){c={t:'Move part of it',k:'mid'}; t='It holds money for a goal that is near. See the steps below.'; ch='reduce-choice-by-box'}
     else if(FK7_SKIP[x.k]){skipN++; c={t:'On the skip list',k:x.k==='credit'?'bad':'mid'}; t=`${x.k==='credit'?'It lends to weaker companies, so it is not safe money. ':''}No new money. When the tax on selling is small, switch it to ${FK7_TO[x.k]}.`; t=rmcSkipT(x.k)||t; ch=FK7_SKIP[x.k]} /* p4-rule-mixcap: kept, not sold, for a retired family */
+    else if(first[x.k]&&first[x.k]!==x&&rmcRow(x)){const q=rmcRow(x); dupN++; c=q.c; t=`Holds much the same as ${esc(first[x.k].name)}. ${q.t}`; ch=q.ch} /* p4-rule-mixcap: a second fund of a kind above level 2, held by a retired family: no new money to either */
     else if(first[x.k]&&first[x.k]!==x){dupN++; c={t:'No new money',k:'mid'}; t=`Holds much the same as ${esc(first[x.k].name)}. Keep it; send new money to one fund of this kind.`; ch='equity-fund-categories'}
     else if(x.k==='large'){c={t:'No new money',k:'na'}; t='An index fund does the same job for less; most active large cap funds no longer beat it.'; ch='equity-fund-categories'}
     else if(/\?$/.test(x.k)){c={t:'Kind not known',k:'na'}; t='Set its kind in Holdings, or import a statement, to check it.'}
@@ -14155,7 +14156,7 @@ function bkRules(){if(bkRuleList) return bkRuleList;
     return {fig:`Likely ${trim(n.proj/n.annual)}× a year’s spending when the salary stops; the aim is ${trim(n.corpus/n.annual)}×`,yard:'At 60 you need 18–35 times a year’s spending then: about 18× to use it up, 26× to leave half, 35× to leave it all. Or about 3× yearly income saved by 40, 6× by 50, 8× by 60.',
       step:x.ok?'On track. Check it again at each review.':x.fix,st:bkHc(x,'On track')}}},
   {id:'afterret',t:'After you retire',topic:'retirement-assumptions',cell:'',chk:'',screens:['retire'],go:RET,fn:C=>{const n=C.n, RI=retireInfo(); if(!n||!RI.year||!(n.proj>0)) return null; const ry=Math.round(RI.year), MX=C.MX, q=MX?mx7RetEq(MX.retAge,MX.retAge,0)/100:.3;
-    return {fig:`From ${ry}: about ${fmt((1-q)*n.proj)} in safe products for income and ${fmt(q*n.proj)} in a gentle equity fund`,yard:'After retiring keep about 70% in safe products for income and about 30% in a lower-risk equity fund such as an aggressive hybrid fund; move it all to safe products around 80. Money meant for heirs can stay in equity.',
+    return {fig:`From ${ry}: about ${fmt((1-q)*n.proj)} in safe products for income and ${fmt(q*n.proj)} in shares, kept in the index fund`,yard:`After retiring keep about 70% in safe products for income and about 30% in shares. Roots keeps the share part in the index fund, as Our mix does${rmcOn()?': with work stopped, Roots stays at level 2 of the books’ 5 for funds':''}. Move it all to safe products around 80. Money meant for heirs can stay in shares.`, /* p4-rule-mixcap: the share part agrees with Our mix and Life changes */
       step:ry-5>YEAR?`From about ${ry-5}, start moving retirement money towards this split.`:'Start moving retirement money towards this split now.',st:bkS('For '+ry,'na')}}},
   {id:'rule72',t:'Rule of 72',topic:'rule-of-72',cell:'',chk:'',screens:['retire'],go:RET,fn:C=>{const b=C.b, i=+state.levers.inflation||0; if(!(b.exp>0)||i<=0) return null; const y=Math.round(72/i);
     return {fig:`At ${trim(i)}% inflation your ${fmt(b.exp)} a month of living costs becomes about ${fmt(2*b.exp)} by ${YEAR+y}`,yard:'Years to double ≈ 72 ÷ the yearly rate. Turn any “₹X becomes ₹Y in N years” pitch into a yearly % the same way, and compare it with an FD.',
@@ -26902,7 +26903,7 @@ function rmcRow(x){if(!x||!rmcUp(x.k)||!rmcOn()) return null;
   return {c:{t:'Keep, no new money',k:'ok'},t:`${what}${rmcWhy()} This kind is above that, so no new money goes into it. You already hold it, so keep it: nothing needs to be sold.`,ch:k==='aggr'?'hybrid-fund-categories':'model-portfolios'}}
 /* the skip list's share and hybrid kinds (focused, value, sector, balanced advantage, multi-asset): kept, not switched; its debt kinds keep their own step */
 function rmcSkipT(k){if(['credit','overnight','dyn'].includes(k)||!rmcOn()) return '';
-  return `No new money. ${rmcWhy()} You already hold it, so nothing needs to be sold or switched; when you take money out, take it from this one first.`}
+  return `No new money. ${rmcWhy()} You already hold it, so nothing needs to be moved or switched; when you take money out, take it from this one first.`}
 function rmcHint(lv0,lvl){if(!rmcOn()) return '';
   return lv0>lvl?` With work stopped, Roots stops at level 2 for your family: your fund money would allow level ${lv0}, but no aggressive hybrid, large & mid cap or higher-level kind is added. Funds you already hold are kept; nothing is sold.`
     :' With work stopped, Roots goes no higher than level 2 for your family: no aggressive hybrid, large & mid cap or higher-level kind is added.'}
@@ -26925,7 +26926,7 @@ function rmcRetTxt(r){if(typeof r!=='string') return r;
 /* the fund score: a safe fund that is slow for a far goal points a retired family to the index fund, not any equity fund */
 {const o=fhScore; fhScore=function(){const S=o.apply(this,arguments); try{if(S&&S.lost&&rmcOn()) for(const x of S.lost) if(x.q==='fit'&&typeof x.text==='string') x.text=x.text.replace('can grow faster in an equity fund.','can grow faster in shares: with work stopped, Roots keeps that part in the index fund (level 2 of the books’ 5).')}catch(e){console.error(e)} return S}}
 /* Our mix › Family stage: no funds abroad (level 5) for a family past work; say where Roots stops instead */
-{const o=vSugg; vSugg=function(){let r=o.apply(this,arguments); try{if(typeof r==='string'&&rmcOn()) r=r.replace('<li>If you are comfortable with shares, you can keep a small part of them, 10–15%, in funds that hold shares of companies abroad.</li>',`<li class="rmc-li">${rmcWhy()} Funds abroad, hybrid and mid or small cap funds are not added; any you already hold are kept, and nothing needs to be sold.</li>`)}catch(e){console.error(e)} return r}}
+{const o=vSugg; vSugg=function(){let r=o.apply(this,arguments); try{if(typeof r==='string'&&rmcOn()) r=r.replace('<li>If you are comfortable with shares, you can keep a small part of them, 10–15%, in funds that hold shares of companies abroad.</li>',`<li class="rmc-li">${rmcWhy()} Funds abroad, aggressive hybrid and mid or small cap funds are not added; any you already hold are kept, and nothing needs to be sold.</li>`)}catch(e){console.error(e)} return r}}
 /* p4-rule-mixcap js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
