@@ -1942,7 +1942,7 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:!bad.length,why:(bad.join(', ')||'agree')+' · '+out.join(', ')})`);
     await check('p4-e2e2-check: Life changes: the bonus card names the savings-account surplus; one year and a first name on the grown-up card; a retired family gets no term-cover steps; the last pay year on the retirement card', `${TXT} ${LD}
       const bad=[]; L('retired'); let C=mmCards(), c=k=>C.find(x=>x.k===k); const b=H(c('bonus').you);
-      if(/Savings and cash hold/.test(b)||!/₹3 L of the money in savings accounts is more than it needs/.test(b)) bad.push('bonus '+b.slice(0,90));
+      if(/Savings and cash hold/.test(b)||!/All ₹3 L in savings accounts is extra: your FDs and other safe money already cover it/.test(b)) bad.push('bonus '+b.slice(0,90)); /* p4-e2e3-tour: wording only, ₹3 L unchanged: "₹3 L of the money in savings accounts is more than it needs" → "All ₹3 L in savings accounts is extra: …", because the FDs (₹63 L) already cover the ₹8.38 L need, so all the cash is extra */
       if(c('child').steps.some(s=>/term cover|take-home|guardians for the children/.test(s))) bad.push('retired child steps');
       L('big'); C=mmCards(); const w=c('grown').when; if(!/Roots reminds you in 2029, the year Bhuvaneshwari turns 18/.test(w)||/Sowmya/.test(w)) bad.push('grown '+w);
       L('sample'); C=mmCards(); if(!/The last pay in the family stops in <b>2053<\\/b>/.test(c('retire').you)) bad.push('retire card');
@@ -2559,6 +2559,32 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok,why:'free '+fmt(F.total)+' · '+e.map(x=>fmt(x.base)+' → '+fmt(x.need)).join(', ')+' · cell '+C.st+' '+C.line})`);
   }
   /* ---- p4-rule-cover end ---- */
+  /* ---- p4-e2e3-tour ---- */
+  { const FX = require('./fixtures/agree-madeup.js');
+    const TXT = `const T=(t,s)=>{kpOpen=false;editing=null;scope='';tab=t;if(s)sub[t]=s;render();return document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ')}; const cl=x=>String(x).replace(/<[^>]*>/g,'').replace(/[\\u00a0\\u202f]/g,' '), f0=x=>fmt(x).replace(/[\\u00a0\\u202f]/g,' ');`;
+    await check('p4-e2e3-tour: idle cash: the big family (FDs cover the need) is told all its savings-account money is extra; a family with only cash is told the amount above the need; never "X in savings accounts is more than" a bigger need', `${TXT}
+      const big=()=>{state=sample();const m=state.members;m.forEach(x=>x.income*=12);state.holdings.forEach(h=>{h.value*=45;if(h.invested)h.invested*=45;h.monthly*=8});state.expenses.forEach(e=>e.amount*=10)};
+      const run=()=>{const I=e3tIdle(), n=(mmNotice().find(x=>x.k==='idle')||{}).h||'', b=(mmCards().find(c=>c.k==='bonus')||{}).you||''; return {I,n:cl(n),b:cl(b)}};
+      big(); const A=run();
+      state=sample(); for(const h of state.holdings) if(h.cls==='fd'||h.cls==='debtmf') h.value=0; const e0=emergency(), c=state.holdings.find(h=>h.cls==='cash'); c.value=e0.need+30*LAKH; const B=run();
+      const okA=!!A.I&&A.I.all&&A.n.includes('so all '+f0(A.I.x)+' in savings accounts is extra')&&A.n.includes('('+f0(A.I.need)+')')&&A.b.includes('All '+f0(A.I.x)+' in savings accounts is extra');
+      const okB=!!B.I&&!B.I.all&&Math.round(B.I.x)===30*LAKH&&B.n.includes('savings accounts hold '+f0(B.I.x)+' more than your emergency money needs ('+f0(B.I.need)+')')&&B.b.includes('Savings accounts hold '+f0(B.I.x)+' more than it needs');
+      const bad=[A.n,A.b,B.n,B.b].some(t=>/in savings accounts is more than|of the money in savings accounts/.test(t));
+      return JSON.stringify({ok:okA&&okB&&!bad,why:'big: '+A.n.slice(0,140)+' · cash-only: '+B.n.slice(0,120)})`);
+    await check('p4-e2e3-tour: Our mix never says the safety net is covered while Your plan has a safety-net line open; the retired couple’s savings that pay part of each month are named with agFree()’s figure', `${TXT}
+      const bad=[], seen=[]; for(const k of Object.keys(${JSON.stringify(Object.fromEntries(Object.keys(require('./fixtures/agree-madeup.js')).map(k=>[k,1])))})){
+        ({${Object.keys(FX).map(k => `${k}:()=>{${FX[k]}}`).join(',')}})[k](); const m=T('data','mix'), op=e3tSafeOpen(), AF=agFree();
+        if(/the safety net and the goals are covered/.test(m)) bad.push(k+' old line');
+        if(op.length&&/The safety net is in place/.test(m)) bad.push(k+' says in place with '+op.map(c=>c.k).join('+')+' open');
+        if(/No new money goes into the pots this month/.test(m)){seen.push(k+':'+op.map(c=>c.k).join('+')); if(AF.retired&&AF.idle<0&&!m.includes('savings pay '+f0(-AF.idle)+' of each month')) bad.push(k+' savings figure')}}
+      return JSON.stringify({ok:!bad.length&&seen.length>0,why:bad.length?bad.join('; '):'"no new money" on '+seen.join(', ')})`);
+    await check('p4-e2e3-tour: Buying lots: the Held line is copied under the table (shown at 420 px), the table is marked to slide, and a typed lot’s Where from cell keeps one line', `${TXT}
+      state=sample(); state.sample=false; const h=state.holdings.find(x=>x.cls==='stocks'); state.txns=[{h:h.id,d:'2021-11-20',kind:'buy',units:60,amt:120000,nav:2000,src:'typed',sh:'Share C',k:'SHAREC',at:'2026-12-20',note:'old account, closed'}];
+      inLot={h:h.id}; tab='data'; sub.data='assets'; const p=inLotsPage(); render(); const tw=document.querySelector('#main .e3t-lots'), held=document.querySelector('#main .e3t-held');
+      const ok=/<p class="e3t-held">Held: Share C 60<\\/p>/.test(p)&&/<span class="e3t-hx">Held: Share C 60<\\/span>/.test(p)&&/e3t-scr/.test(p)&&!!tw&&!!held&&getComputedStyle(held).display==='none'&&getComputedStyle(tw.querySelector('tfoot .e3t-hx')).display!=='none';
+      inLot=null; return JSON.stringify({ok,why:'held '+(held?held.textContent:'none')+' · wide shows the in-table line: '+(tw?getComputedStyle(tw.querySelector('tfoot .e3t-hx')).display:'none')})`);
+  }
+  /* ---- p4-e2e3-tour end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
   { const FX4 = require('./fixtures/mix-madeup.js'), K = ['tax','gains','stress','plans','prepay','credit','draw','mix','moneyrules','funds','yearbyyear','cannotwork','rentorown','safespend','statements','professional','notthere','readonly'];
     for (const [fam, code] of [['sample', S], ['empty family', FX4.empty + '; render();'], ['retired couple', FX4.retired + '; render();']]) {
