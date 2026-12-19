@@ -579,7 +579,7 @@ app.whenReady().then(async () => {
     await check('p3-holdings: what your money paid you (FY 2026-27, sample): FD, savings, gold bonds, dividends and the cousin; tax at each person’s slab', `${HS}
       const I=hdIncome(), you=I.by[a], sp=I.by[b];
       tab='flow'; sub.flow='own'; render(); const page=document.querySelector('#main').innerText;
-      const ok=I.total===73250&&you.amt===68500&&sp.amt===4750&&Math.round(you.tax)===21372&&Math.round(sp.tax)===741&&/What your money paid you this year/.test(page)&&/as of FY 2026-27|Rules as of FY 2026-27/.test(page)&&/to check with a CA/.test(page)&&!/Nifty|Sensex/.test(page);
+      const ok=I.total===73250&&you.amt===68500&&sp.amt===4750&&Math.round(you.tax)===21372&&Math.round(sp.tax)===988&&/* p4-e2e-flow: 741 → 988: the slab now comes from Spouse's salary before tax (about ₹17.3 L, so 20%), not the take-home *//What your money paid you this year/.test(page)&&/as of FY 2026-27/i.test(page)/* p4-e2e-flow: the line now starts “As of FY 2026-27” */&&/to check with a CA/.test(page)&&!/Nifty|Sensex/.test(page);
       return JSON.stringify({ok,why:'total '+fmt(I.total)+' ('+fmt(I.mo)+' a month, '+I.pctSpend+'% of spending); You tax '+Math.round(you.tax)+', Spouse '+Math.round(sp.tax)})`);
     await check('p3-holdings: hdFileIn: the first file is only remembered; the next one finds a new folio with no nominee, a kind change, a missed SIP, a cost rise; undo takes them away', `${HS}
       const i=N('Index fund SIPs'), m=N('Mutual fund SIPs'); i.imp={folios:['1'],noms:{'1':true}}; m.imp={sub:'Equity Scheme - Large Cap Fund',folios:['2']};
@@ -1419,7 +1419,7 @@ state.goals=[{id:uid(),owner:'',name:'Grandchild gift',today:3*LAKH,year:YEAR+2,
       ${SAMPLE} state.spLimits=[]; await drop('spendit-dec-madeup.csv',${BD}); const w=spWaitTxt(spLimitsNow(NOW).past,spSafe(NOW));
       state=defaults(); const a=uid(); state.members=[{id:a,name:'Raghu',rel:'self',birth:YEAR-67,retire:58,risk:'conservative',income:0}]; state.incomes=[{id:uid(),owner:a,type:'pension',name:'Pension',amount:52000,freq:'m'}];
       state.expenses=[{id:uid(),owner:'',name:'Groceries',amount:25000,kind:'essential'},{id:uid(),owner:'',name:'Travel',amount:8000,kind:'lifestyle'}]; const R=spGiveWay(); tab='flow'; sub.flow='sum'; render(); const rt=document.querySelector('#spSafe').innerText;
-      const ok=S.safe<0&&G.rows[0].k==='short'&&G.rows.some(r=>r.k==='held')&&/No room this month/.test(t)&&!document.querySelector('#spLims .callout.good')&&side.includes('Short before any optional spending')&&!/Short each month/.test(side)&&/in part/.test(w)&&!R.never.some(x=>/SIPs|life cover/.test(x))&&/Money coming in/.test(rt)&&!/Take-home/.test(rt);
+      const ok=S.safe<0&&G.rows[0].k==='short'&&G.rows.some(r=>r.k==='held')&&/No room this month/.test(t)&&!document.querySelector('#spLims .callout.good')&&side.includes('Short before any optional spending')&&!/Short each month/.test(side)&&/part of /.test(w)&&/* p4-e2e-flow: “Marriage in part” now reads “part of Marriage” */!R.never.some(x=>/SIPs|life cover/.test(x))&&/Money coming in/.test(rt)&&!/Take-home/.test(rt);
       return JSON.stringify({ok,why:'safe '+fmt(S.safe)+', ladder '+G.rows.map(r=>r.k).join()+', wait: '+w+', retired never-list '+R.never.length})`);
   }
   /* p3-spend end */
@@ -1690,10 +1690,10 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
         const ok=!F.spent?/NO left-over figure/.test(ln)&&!/NOT YET INVESTED|Spend-it/.test(ln):F.idle<0?ln.includes(fmt(-F.idle)+' a month MORE than comes in')&&(!F.retired||ln.includes('comes from savings'))&&!/NOT YET INVESTED/.test(ln):ln.includes('NOT YET INVESTED '+fmt(F.free))&&F.free===mbSum().free;
         if(!ok) bad.push(f+': '+ln); out.push(f+' '+(F.spent?F.idle<0?'past '+fmt(-F.idle):'free '+fmt(F.free):'no spending'))}
       return JSON.stringify({ok:!bad.length,why:(bad.join(' | ')||'')+' '+out.join(', ')})`);
-    await check('p4-agree (review): the cash-flow cell, Pay early or invest and Income & spending never show a left-over the money box does not (single: ₹83,000 more than comes in; carer: add spending, no “All within”, no “not yet invested”)', `${TXT}
+    await check('p4-agree (review): the cash-flow cell, Pay early or invest and Income & spending never show a left-over the money box does not (single: ₹91,000 more than comes in; carer: add spending, no “All within”, no “not yet invested”)', `${TXT}
       const bad=[]; ${FX.single}
-      const cf=mbCells().find(c=>c.k==='cf'); if(!/^₹83,000 a month more than comes in/.test(cf.line.replace(/[\u00a0\u202f]/g,' '))) bad.push('single cf: '+cf.line);
-      const pp1=T('data','prepay'); if(/₹0 a month is still free/.test(pp1)||!/₹83,000 a month more goes out than comes in/.test(pp1)) bad.push('single prepay');
+      const cf=mbCells().find(c=>c.k==='cf'); /* p4-e2e-flow: ₹83,000 → ₹91,000: the spouse does not work, so her own ₹8,000 NPS is paid from take-home, not cut from salary */ if(!/^₹91,000 a month more than comes in/.test(cf.line.replace(/[\u00a0\u202f]/g,' '))) bad.push('single cf: '+cf.line);
+      const pp1=T('data','prepay'); if(/₹0 a month is still free/.test(pp1)||!/₹91,000 a month more goes out than comes in/.test(pp1)) bad.push('single prepay');
       ${FX.carer}
       const pp=T('data','prepay'), sm=T('flow','sum');
       if(!/Add your monthly spending to see what is free each month/.test(pp)||/still free today/.test(pp)) bad.push('carer prepay');
@@ -1832,6 +1832,31 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       return JSON.stringify({ok:out.every(o=>o.ok)&&tax,why:out.map((o,i)=>['sample','single','retired','big','empty'][i]+(o.ok?' ok ':' BAD ')+o.n).join(', ')})`);
   }
   /* ---- p4-learn end ---- */
+  /* ---- p4-e2e-flow (Wave 4 end-to-end, Income & spending): figure fixes. Made-up families: desktop/fixtures/agree-madeup.js ---- */
+  { const FX = require('./fixtures/agree-madeup.js');
+    await check('p4-e2e-flow: budget() counts PF and NPS as cut from salary only for someone who works (single earner: the spouse’s own ₹8,000 NPS is not a salary cut); the Summary chip uses what is left after SIPs', `${FX.single};
+      const b=budget(), non=state.holdings.filter(h=>PAYROLL.has(h.cls)&&!e2fCutOk(h)).reduce((s,h)=>s+(+h.monthly||0),0);
+      tab='flow'; sub.flow='sum'; render(); const chip=(document.querySelector('#main .gl-chip')||{}).textContent||'';
+      const ok=b.cut===20000&&non===8000&&b.left===-91000&&chip.includes(fmt(91000)+' more going out than comes in');
+      return JSON.stringify({ok,why:'cut '+b.cut+', non-earner NPS '+non+', left '+b.left+', chip “'+chip+'”'})`);
+    await check('p4-e2e-flow: Year by year: the sample family’s NPS pension starts the year after the purchase (2055, tagged there); a short year says the savings still count the SIPs as paid (single earner), and the run-out year stays Retirement’s', `${FX.single};
+      const Y=lifeYears(), n=needs(); tab='flow'; sub.flow='years'; render(); const t=document.querySelector('#main').innerText;
+      const tight=/TIGHT YEARS|Tight years/i.test(t)&&/still count the SIPs as paid/.test(t), same=(Y.out?Y.out.y:null)===(n.out?YEAR+Math.ceil(n.out/12):null);
+      state=sample(); const Z=lifeYears(), nps=Z.rows.find(r=>(r.tags||[]).some(t=>/NPS pension starts/.test(t))), first=Z.rows.find(r=>r.penIn>0&&r.retired);
+      tab='dash'; render(); const ok=tight&&same&&!!nps&&nps.y===2055&&!!first&&first.y===nps.y&&!Z.out;
+      return JSON.stringify({ok,why:'single tight '+tight+', runs out '+(Y.out&&Y.out.y)+' = Retirement '+same+'; sample NPS pension tag '+(nps&&nps.y)+', first pension year '+(first&&first.y)})`);
+    await check('p4-e2e-flow: tax counts a pension and other typed income (retired: Ramesh ₹7.05 L after the standard deduction, ₹11.09 L with the FD interest, under the rebate); the sample spouse is at 20%; an empty family has none', `${FX.retired};
+      const R=state.members[0], o=e2fOwnInc(R.id), s=hdSlab(R.id), I=hdIncome(); tab='flow'; sub.flow='own'; render(); const t=document.querySelector('#main').innerText;
+      state=sample(); const sp=hdSlab(state.members[1].id); ${FX.empty}; const e=state.members.map(m=>e2fOwnInc(m.id).all).reduce((a,b)=>a+b,0);
+      const ok=o.sal===780000&&o.all===780000&&s.ti===705000&&s.rebate===true&&t.includes(fmt(1108750)+' taxable in all')&&sp.rate===20&&e===0&&!/NaN|undefined/.test(t);
+      return JSON.stringify({ok,why:'pension '+o.sal+', ti '+s.ti+', page '+t.includes(fmt(1108750)+' taxable in all')+', spouse '+sp.rate+'%, empty '+e})`);
+    await check('p4-e2e-flow: a retired family’s Summary says the gap comes from savings, shows no salary rules (10% to Invest-it, the three limits) and no share over 100%; Invest-it is “not known yet” with no spending typed (carer)', `${FX.retired};
+      tab='flow'; sub.flow='sum'; render(); const t=document.querySelector('#main').innerText, pc=(t.match(/\\b(\\d{3,})%/g)||[]);
+      const rOk=t.includes(fmt(14833)+' a month comes from savings')&&!/10% to Invest-it/.test(t)&&/Not for now/.test(t)&&!pc.length&&!/take-home/i.test((t.match(/Where the monthly income goes[^\\n]*/)||[''])[0]);
+      ${FX.carer}; render(); const c=document.querySelector('#main').innerText, cOk=/Invest-it\\s*not known yet/.test(c)&&/Add your monthly spending/.test(c);
+      state=sample(); tab='dash'; render(); return JSON.stringify({ok:rOk&&cOk,why:'retired '+rOk+(pc.length?' (shares '+pc.join(',')+')':'')+', carer '+cOk})`);
+  }
+  /* ---- p4-e2e-flow end ---- */
   /* ---- p4-docs: every block marker is documented; the comparison page stays local and names no bank ---- */
   { const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
     const src = rd('www/index.html'), lld = rd('docs/LLD.md'), agents = rd('AGENTS.md');
