@@ -1863,6 +1863,27 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       editing=null; state=sample(); tab='dash'; render();
       const ok=safe&&first&&/See your money/.test(btn);
       return JSON.stringify({ok,why:JSON.stringify({got:(got||[]).map(b=>b[0]+':'+b[2]),chip,btn})})`);
+    /* round 2 */
+    await check('p4-e2e2-forms round 2: a skipped EMI is named on the box and Home; asked once even after Back; goals typed count the step done; the finish bar; first names', `
+      state=defaults(); state.sample=false; state.members=[{...fmNew('members'),name:'Meera Raghunathan Venkatesh',rel:'self',birth:YEAR-34,income:18*LAKH}];
+      state.incomes=[]; state.expenses=[{...fmNew('expenses'),name:'Home',amount:60000}]; obNew(); obGo('own');
+      await obAct('loan',{dataset:{k:'home'}}); const l=state.loans[0]; l.balance=45*LAKH; render();
+      obContinue(); obContinue(); const went=state.onboard.step!=='own';
+      obGo('own'); const again=(document.querySelector('.p4e2f-emi')||{}).textContent||''; obContinue(); const once=state.onboard.step!=='own'&&!/Continue again/.test(again)&&/add it later in Loans/.test(again);
+      const cf=mbCells().find(c=>c.k==='cf'), box=cf.st==='na'&&cf.word==='EMI missing'&&/leaves out the EMI on the home loan/.test(cf.line);
+      obGo('box'); const boxNote=/Type the EMI on the home loan in Loans/.test((document.querySelector('.ob-pane')||{}).textContent||'');
+      obGo('jgoal'); await obAct('goal',{dataset:{k:'home'}}); state.goals[state.goals.length-1].today=20*LAKH; obGo('jret'); const gdone=state.onboard.done.includes('jgoal');
+      const lab=document.querySelector('label.j2-f[title]'), jr=!!lab&&lab.title==='Meera Raghunathan Venkatesh'&&/^Meera/.test(lab.textContent)&&!/Raghunathan/.test(lab.textContent)&&!!lab.querySelector('.p4e2f-nw');
+      obGo('done'); const N=OB_K.filter(k=>k!=='box').length, dn=N-p4fLeft().length, w=(document.querySelector('.ob-pb>i')||{style:{}}).style.width, bar=dn<N&&Math.abs(parseFloat(w)-dn/N*100)<0.01;
+      state.onboard.open=false; tab='dash'; render(); const home=/EMI on the home loan is not typed in yet/.test((document.querySelector('.p4e2f-hemi')||{}).textContent||'');
+      l.emi=38000; render(); const gone=!document.querySelector('.p4e2f-hemi')&&mbCells().find(c=>c.k==='cf').word!=='EMI missing';
+      state=sample(); tab='dash'; render(); const sampleQuiet=!p4e2fEmiGap().length&&!document.querySelector('.p4e2f-hemi');
+      ${FX.big}
+      const h=state.holdings.find(x=>x.cls!=='realestate')||state.holdings[0]; tab='data'; sub.data='assets'; editing={list:'holdings',id:h.id}; render();
+      const chips=[...document.querySelectorAll('.hd-own>.hd-seg:not(.hd-seg2) .hd-sb[data-hdown*=":m:"]')].map(b=>b.textContent), fn=chips.length>0&&chips.every(t=>state.members.some(m=>agFirst(m.name)===t));
+      editing=null; state=sample(); tab='dash'; render();
+      const ok=went&&once&&box&&boxNote&&gdone&&jr&&bar&&home&&gone&&sampleQuiet&&fn;
+      return JSON.stringify({ok,why:JSON.stringify({went,once,box,cf:[cf.st,cf.word,cf.line],boxNote,gdone,jr,bar,w,dn,home,gone,sampleQuiet,fn,chips})})`);
   }
   /* ---- p4-e2e2-forms end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
