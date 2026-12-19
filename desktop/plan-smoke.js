@@ -1853,6 +1853,31 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
       tab='data'; sub.data='prop'; scope=''; render(); document.querySelectorAll('#main details').forEach(d=>d.open=true); const t=document.getElementById('main').innerText, h=tx(lfHomeCard());
       const ok=!/close to retirement/.test(t)&&/With work stopped, avoid a new property loan/.test(t)&&/Work has stopped, so a new loan/.test(h);
       return JSON.stringify({ok,why:(h.match(/Work has stopped[^.]*/)||['no note'])[0].slice(0,90)})`);
+    /* second fixes (round 3 re-test) */
+    await check('p4-e2e2-invest: Fund health’s “You are here” agrees with Our mix: a retired couple with no SIP is not told to add a kind; single (level 4, Our mix level 3) is not nudged to abroad funds', `${TXT}
+      const out=[], bad=[];
+      for(const f of ['retired','single','sample']){ ({retired:()=>{${FX.retired}},single:()=>{${FX.single}},sample:()=>{${FX.sample}}})[f]();
+        const t=tx(fundCard()), y=(t.match(/You are here: Level \\d of 5 (.*?)(?=Level 1|$)/)||[])[1]||t;
+        if(f==='retired'&&(/Before adding|next step, when you are ready|adds kinds you do not hold yet/.test(t)||!/no new kind of fund is added/.test(t))) bad.push('retired');
+        if(f==='single'&&(/Before adding abroad|next step, when you are ready: abroad/i.test(t)||!/Abroad funds are not part of the level/.test(t))) bad.push('single');
+        out.push(f+': '+((t.match(/You are here: Level \\d of 5/)||[''])[0]))}
+      return JSON.stringify({ok:!bad.length,why:(bad.length?'wrong: '+bad.join(', ')+' · ':'')+out.join('; ')})`);
+    await check('p4-e2e2-invest: Family stage: a family that holds a mid or flexi cap fund is not told to add one that buys mid-sized companies (single); one that holds none still is (sample)', `${TXT}
+      const r={}; for(const f of ['single','sample']){ ({single:()=>{${FX.single}},sample:()=>{${FX.sample}}})[f](); sub.sugg='mix'; r[f]=tx(vSugg())}
+      const ok=!/you can add one fund that also buys mid-sized/.test(r.single)&&/already include one that also buys mid-sized/.test(r.single)&&(e2iMidHeld()||/you can add one fund that also buys mid-sized/.test(r.sample));
+      return JSON.stringify({ok,why:'single: '+((r.single.match(/Your share funds already[^.;]*/)||['—'])[0])})`);
+    await check('p4-e2e2-invest: Our money rules: the pot table says the emergency aim, section 3 the amount held now; the exit footnote has no builder’s words', `${TXT} ${FX.sample}
+      tab='needs'; sub.needs='plan'; ypMode='rules'; render(); const t=document.getElementById('main').innerText.replace(/[\\u00a0\\u202f]/g,' ');
+      const ok=/Emergency money \\(aim ₹/.test(t)&&/Emergency money \\(₹[\\d.,]+ (L|Cr)? ?held now\\)/.test(t)&&!/not in India rules yet/.test(t)&&!/Gains \\(about\\)/.test(t);
+      return JSON.stringify({ok,why:[(t.match(/Emergency money \\(aim[^)]*\\)/)||[''])[0],(t.match(/Emergency money \\(₹[^)]*\\)/)||[''])[0]].join(' · ')})`);
+    await check('p4-e2e2-invest: Gains’ step (single): each move on its own line, and units of the goal Our mix moves go to a safer fund, not back into the same one', `${TXT} ${FX.single}
+      tab='data'; sub.data='gains'; render(); const m=document.getElementById('main'), mv=[...m.querySelectorAll('.tx-sp1 .e2i-mv')].map(e=>e.innerText), mid=mv.find(x=>/Mid cap/.test(x))||'';
+      const ok=mv.length>=2&&/put it into a banking & PSU fund, not back into the same fund/.test(mid)&&/Car upgrade/.test(mid)&&!/Mid cap[^.]*put the same[^.]*back into the same fund/.test(m.innerText);
+      return JSON.stringify({ok,why:mv.length+' moves · '+mid.slice(0,140)})`);
+    await check('p4-e2e2-invest: Statements (big family): Next to drop and Need a look use first names, as Holdings and Gains do', `${TXT} ${FX.big}
+      tab='data'; sub.data='stmts'; render(); const t=document.getElementById('main').innerText;
+      const ok=!/Sri Venkata Satya/.test(t)&&/Venkata's demat statement/.test(t);
+      return JSON.stringify({ok,why:(t.match(/Venkata's [a-z]+ statement[^\\n]*/)||['—'])[0].slice(0,120)})`);
   }
   /* ---- p4-e2e2-invest end ---- */
   /* ---- p4-ask: p4AskLines(key), the page context Ask Roots reads, on the sample, an empty family and a retired couple ---- */
