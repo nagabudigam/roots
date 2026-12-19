@@ -7094,6 +7094,23 @@ body:has(.fresh-ov,.rv-ov,.sheetbg,.mm-pick,#setp,.pal-bg:not([hidden])) header 
 .ob-su #suMsg{scroll-margin-bottom:110px}
 .p4f-prog .p4f-pg{display:flex;gap:3px;min-width:0}.p4f-prog .p4f-pg i{min-width:0}
 /* p4-e2e-forms css end */
+/* p4-e2e2-flow css */
+/* Tax: the salary-before-tax box is wide enough for "about" and an 8-digit figure on a narrow window */
+@media (max-width:560px){body[data-sec=flow] .tx-f{grid-template-columns:minmax(0,1fr) minmax(128px,44%)} body[data-sec=flow] .tx-f input{padding-left:8px;padding-right:8px}}
+/* Money in, narrow: a long name wraps beside its letter, so the month's pay lines up under the name */
+@media (max-width:560px){body[data-sec=flow] .io-who>div{flex:1 1 0;min-width:0} body[data-sec=flow] .io-who>div>b{overflow-wrap:anywhere}}
+/* Where the monthly income goes: the rest of the income when spending is not typed */
+.e22f-rest{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--text2) 30%,transparent) 0 3px,transparent 3px 7px)!important}
+.nd-lg .dot.e22f-rest{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text2) 40%,transparent)}
+.sp-safe .e22f-pre{margin:10px 0 12px}
+/* Year by year: notes under a figure keep a phrase on a line ("pay and other", "after New car"); tighter cells between 641 and 1280 px */
+@media (min-width:641px){.lf-t td.num small{min-width:7.5em} .lf-t td.num small span{overflow-wrap:normal}}
+@media (min-width:641px) and (max-width:1280px){.lf-t{min-width:720px;font-size:13px} .lf-t th,.lf-t td{padding:7px 5px} .lf-t th[scope=row]{min-width:96px;max-width:170px} .lf-bc{width:72px;min-width:60px}}
+.lf-scroll.e22f-more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
+.e22f-sc{margin:0 0 6px;font-size:12.5px}
+/* From the library, wide: a long book title stays on one line with "…" (the whole title is in the chip's tooltip) */
+@media (min-width:601px){body[data-sec=flow] .fbk-lcs>.fbk-chip{display:flex;align-items:center;gap:0 4px;white-space:nowrap;max-width:100%;box-sizing:border-box;overflow:hidden} body[data-sec=flow] .fbk-lcs>.fbk-chip>i{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}}
+/* p4-e2e2-flow css end */
 </style>
 </head>
 <body>
@@ -12687,7 +12704,7 @@ function ioSummary(b,sumC){
     rows.push(fold('acc','Your three accounts',`${RT?'When the money comes in':'Salary day'}: ${dn} of 3 moves done for ${mon}`,dn>=3?{t:'Done',k:'ok'}:{t:`${3-dn} move${3-dn===1?'':'s'} left`,k:'na'},acc,{icon:'flow'}))}
   else if(b.income&&free<0) rows.push(fold('acc','Your three accounts','Shows once less goes out than comes in',{t:'Not yet',k:'na'},`<p class="hint fl-noacc">The ${RT?'monthly':'salary-day'} plan splits what comes in between a Spend-it and an Invest-it account. Today ${RT?`${fmt(-b.left)} a month more goes out than comes in and comes from your savings`:`${fmt(-b.left)} a month more goes out than comes in, counting the SIPs already running`}, so there is nothing to split yet: see Where the monthly income goes, below.</p>`,{icon:'flow'}));
   if(noSp) rows.push(fold('lim','The book’s three limits','Shows once your monthly spending is typed',{t:'Add spending',k:'na'},`<p class="hint fl-noacc">Living costs are one of the three limits. Add your monthly spending in <a href="#" data-tab="flow" data-sub="out">Money out</a> and the three gauges show here.</p>`,{icon:'gauge'}));
-  else if(b.income&&RT) rows.push(fold('lim','The book’s three limits','For a family living on a salary',{t:'Not for now',k:'na'},`<p class="hint fl-noacc">The three limits (living costs, EMIs and saving, as a share of take-home pay) are for a family that earns a salary. Your living costs, EMIs and premiums are ${fmt(out)} a month against ${fmt(b.income)} coming in${b.left<0?`; the other ${fmt(-b.left)} comes from your savings, as <a href="#" data-tab="flow" data-sub="years">Year by year</a> shows`:''}.</p>`,{icon:'gauge'})); /* p4-e2e-flow: no 115% gauges for a pension family */
+  else if(b.income&&RT) rows.push(fold('lim','The book’s three limits','For a family living on a salary',{t:'Not for now',k:'na'},`<p class="hint fl-noacc">The three limits (living costs, EMIs and saving, as a share of take-home pay) are for a family that earns a salary. Your ${e22fOn(b)} are ${fmt(out)} a month against ${fmt(b.income)} coming in${b.left<0?`; the other ${fmt(-b.left)} comes from your savings, as <a href="#" data-tab="flow" data-sub="years">Year by year</a> shows`:''}.</p>`,{icon:'gauge'})); /* p4-e2e-flow: no 115% gauges for a pension family */
   else if(b.income){const gs=faLimits(b), off=gs.filter(([,f,lim,up])=>up?f<lim:f>lim);
     rows.push(fold('lim','The book’s three limits',gs.map(([,f],i)=>`${['Living costs','EMIs','saving'][i]} ${pct(f)}`).join(' · '),off.length?{t:off.length===1?(off[0][3]?'Saving below 20%':`${off[0][0]} over ${pct(off[0][2])}`):`${off.length} limits missed`,k:'mid'}:{t:'All within',k:'ok'},flowAccounts({gs:'only'})||`<p class="hint fl-noacc">The three gauges show once less goes out each month than comes in. Today ${fmt(Math.max(0,-b.left))} a month more goes out than comes in, counting the SIPs already running: see Where the monthly income goes, below.</p>`,{icon:'gauge'}))}
   rows.push(fold('where','Where the monthly income goes',noSp?`${pct(b.pay/b.income)} EMIs · ${pct(b.invTake/b.income)} invested · spending not typed yet`:b.income?b.left<0?`${fmt(b.income-b.left)} goes out against ${fmt(b.income)} coming in: ${[[b.exp,'living costs'],[b.pay,'EMIs'],[b.prem,'premiums'],[b.invTake,'invested']].filter(x=>x[0]>0).map(([v,l])=>`${l} ${fmt(v)}`).join(' · ')} · ${gapT}`:`${pct(b.exp/b.income)} living costs · ${pct(b.pay/b.income)} EMIs · ${pct(b.invTake/b.income)} invested · ${pct(idle/b.income)} not yet invested`:`${fmt(out)} a month going out`,null,sumC,{icon:'pie'}));
@@ -12700,19 +12717,19 @@ function ioIn(b){
   const ppl=state.members.filter(m=>(!isDep(m)||m.income>0)&&!(!(m.income>0)&&(m.job==='retired'||(m.birth&&age(m)>=(m.retire||60))))); /* p4-e2e-flow: a retired person is not asked for take-home pay */
   const sal=state.members.reduce((s,m)=>s+(working(m)?m.income/12:0),0), RT=agFree().retired;
   const card=m=>{const cuts=state.holdings.filter(h=>h.owner===m.id&&h.monthly>0&&PAYROLL.has(h.cls)&&payStop(h,W)>0), cut=cuts.reduce((s,h)=>s+h.monthly,0), w=working(m), mo=m.income/12, nm=esc(m.name||'Person'), you=/^you$/i.test((m.name||'').trim());
-    const role=w?'Salary':m.income>0?`Stopped working at ${m.retire||60}`:'No salary';
+    const role=w?e22fRole(m):m.income>0?`Stopped working at ${m.retire||60}`:'No salary'; /* p4-e2e2-flow: the kind of work */
     return `<div class="card io-pc"><div class="io-who"><span class="io-av" aria-hidden="true">${esc(((m.name||'?').trim()[0]||'?').toUpperCase())}</span><div><b>${nm}</b><span>${m.birth?age(m)+' · ':''}${role}</span></div><span class="io-sp"></span>${w?`<span class="io-amt"><b>${fmt(mo)}</b> a month</span>`:''}</div>
       <div class="fgrid"><label>Take-home a month (₹)<input data-iosal="${m.id}" inputmode="decimal" autocomplete="off" value="${m.income?grp(mo):''}" placeholder="No salary · e.g. 85,000" aria-label="Take-home pay a month for ${nm}"></label>${m.income>0?`<label>Kind of work<select data-iojob="${m.id}"><option value="">Not chosen</option>${Object.entries(JOBS).map(([k,l])=>`<option value="${k}"${m.job===k?' selected':''}>${l}</option>`).join('')}</select></label>`:''}</div>
       ${cut&&w?`<p class="io-cuts">${cuts.map(h=>`<span class="gl-chip">${h.cls==='epf'?'PF':'NPS'} ${fmt(h.monthly)}</span>`).join('')}<span class="hint">cut before it reaches the bank · pay before cuts <b>${fmt(mo+cut)}</b></span></p>`:''}
       ${!m.income?`<p class="hint io-h0">If ${you?'you start':nm+' starts'} earning, type the take-home pay here. The three accounts and the plan update on their own.</p>`:!w?`<p class="hint io-h0">Retirement age ${m.retire||60} is reached, so this salary is not counted.</p>`:''}
-      ${m.income>0?`<div class="io-ft"><span>Salary stops at ${m.retire||60} · rises ${trim(m.hike??L.hike)}% a year</span><span class="io-sp"></span><button class="btn sm" data-edit="members:${m.id}">Change these</button></div>`:''}</div>`};
+      ${m.income>0?`<div class="io-ft"><span>${e22fPayW(m)} stops at ${m.retire||60} · rises ${trim(m.hike??L.hike)}% a year</span><span class="io-sp"></span><button class="btn sm" data-edit="members:${m.id}">Change these</button></div>`:''}</div>`};
   const oth=state.incomes.length?`<div class="list pn-wrap"><div class="gh"><span>Other money coming in</span><span>${fmt(otherIncome())} a month</span></div>${state.incomes.map(x=>li(`incomes:${x.id}`,esc(x.name||INCOME_TYPES[x.type]||'Income'),`${INCOME_TYPES[x.type]||'Other'} · ${who(x.owner)}`,fmt(incMonthly(x)),'a month',false,INC_IC[x.type]||'arrowin')).join('')}</div>`:'<p class="hint">Nothing added yet. Add rent, interest, a pension or dividends with “Add money coming in”.</p>';
-  return `${b.income?`<div class="io-intop"><span class="v">${fmt(b.income)}</span><span class="sub">a month reaches your bank${b.cut&&sal?` · pay before PF and NPS <b>${fmt(sal+b.cut)}</b>`:''}</span></div>`:''}
+  return `${b.income?`<div class="io-intop"><span class="v">${fmt(b.income)}</span><span class="sub">a month reaches your bank${b.cut&&sal?` · <b>${fmt(b.gross)}</b> before the PF and NPS cuts`:''}</span></div>`:''}
     ${ppl.length?`<div class="io-lab">Salaries · type them here</div><div class="io-pcs">${ppl.map(card).join('')}</div>`:RT||state.members.some(m=>!isDep(m))?`<div class="io-lab">Salaries</div><p class="hint">No one in the family draws a salary now, so there is no take-home pay to type. Your pension and other income go below. If someone starts working again, change their kind of work in <a href="#" data-tab="guide" data-sub="people">Family › People</a>.</p>`:`<p class="hint">Add the people in your family under Family, People. Then type each salary here.</p>`}
     <div class="io-lab">Rent, interest, pension and other income</div>${oth}
     <div class="toolbar"><button class="btn primary" data-add="incomes">${ic('plus')}Add money coming in</button></div>
     <p class="hint">If you let out a flat, add the rent here and pick “Rent you receive”: only rent is taken off the money you need after you stop working.</p>
-    ${pas&&b.exp?`<p class="hint">${fmt(pas)} a month comes in without working, like rent, interest, dividends and pension. It pays for <b>${pct(pas/b.exp)}</b> of your monthly expenses. This is only what is typed here; From what you own also works out what your FDs, savings and bonds pay over the year, so the two shares can differ. If an FD pays its interest into your bank account, set that FD’s growth to 0 in Investments. Then the interest is not counted twice.</p>`:''}`;
+    ${pas&&b.exp?`<p class="hint">${fmt(pas)} a month comes in without working, like rent, interest, dividends and pension. It pays for <b>${pct(pas/e22fSpend())}</b> of the ${fmt(e22fSpend())} a month that goes on ${e22fOn(b)}. This is only what is typed here; From what you own also works out what your FDs, savings and bonds pay over the year, so the two shares can differ. There, interest typed here that is the same money as an FD’s is counted once. For the plan, if an FD pays its interest into your bank account, set that FD’s growth to 0 in Investments, so the interest is not counted twice.</p>`:''}`;
 }
 function ioRoList(title,total,rows,note,link,go){
   return `<div class="list pn-wrap io-ro"><div class="gh"><span>${title}</span><span>${fmt(total)} a month</span></div>${rows.map(([t,m,v,icn])=>`<div class="li io-r"><span class="ib">${ic(icn)}</span><span class="a"><b>${t}</b><span>${m}</span></span><span class="b"><b>${fmt(v)}</b><span>a month</span></span></div>`).join('')}<div class="io-rf"><span>${note} Shown here, changed there.</span><a href="#" data-tab="data" data-sub="${go}">${link} ›</a></div></div>`;
@@ -13966,7 +13983,7 @@ function bkRules(){if(bkRuleList) return bkRuleList;
   {id:'topup',t:'Spend-it top-ups',topic:'cash-flow-accounts',cell:'cf',chk:'',screens:['flow'],go:FLOW,fn:C=>{const b=C.b, sp=b.exp+b.pay+b.prem; if(!(sp>0)) return null;
     if(!(b.exp>0)) return {fig:`EMIs and premiums ${fmt(sp)} a month; your spending is not typed yet`,yard:'For the first three months move 10–15% more than you think you spend to Spend-it. If it runs dry, top it up from the Income account, never from Invest-it.',
       step:'Add your monthly spending in Money out first; then Roots works out how much to move to Spend-it.',st:bkS('Spending not typed','na')}; /* p4-e2e-flow: unknown spending is not ₹0 */
-    return {fig:`About ${fmt(sp)} a month goes on living costs, EMIs and premiums`,yard:'For the first three months move 10–15% more than you think you spend to Spend-it. If it runs dry, top it up from the Income account, never from Invest-it.',
+    return {fig:`About ${fmt(sp)} a month goes on ${e22fOn(b)}`,yard:'For the first three months move 10–15% more than you think you spend to Spend-it. If it runs dry, top it up from the Income account, never from Invest-it.',
       step:b.income>0&&sp>=b.income?`${fmt(sp)} a month is more than the ${fmt(b.income)} that comes in, so there is no room for a 10–15% cushion: move all of what comes in to Spend-it and add the other ${fmt(Math.round(sp-b.income))} from savings each month.`:(()=>{const lo=b.income>0?Math.min(sp*1.1,b.income):sp*1.1, hi=b.income>0?Math.min(sp*1.15,b.income):sp*1.15; return `${state.members.some(working)?'On salary day':'When the money comes in,'} move ${fmt(r1k(lo))===fmt(r1k(hi))?fmt(r1k(hi)):`${fmt(r1k(lo))}–${fmt(r1k(hi))}`} to Spend-it for the first three months, then what you really spend.`})(),st:bkS('How to','na')}}}, /* p4-e2e-flow: never more than comes in */
   {id:'premiums',t:'Premium months',topic:'cash-flow-accounts',cell:'cf',chk:'',screens:['flow'],go:INS,fn:C=>{const ps=state.policies.filter(p=>!p.employer&&p.premium>0&&!['month','quarter','half'].includes(p.freq)); if(!ps.length) return null;
     const tot=ps.reduce((s,p)=>s+p.premium,0), mo=[...new Set(ps.map(p=>polAt(p.renewOn)).filter(Boolean).map(t=>new Date(t).getMonth()))].sort((a,b)=>a-b).map(m=>new Date(2000,m,1).toLocaleString('en-IN',{month:'long'}));
@@ -16988,7 +17005,7 @@ function hdIncome(fy){
     if(x.type==='dividend'){if(divH.size) continue; L.push({k:'div',t:x.name||'Dividends',...base,s:/share/i.test(x.name||'')?'held directly, not through a fund':'shares and funds held directly',how:'slab',tds:'div'})}
     else if(x.type==='lent'){const lh=state.holdings.find(h=>h.cls==='lent'&&h.value>0&&(!x.owner||h.owner===x.owner||!member(h.owner)));
       L.push({k:'lent',t:x.name||'Interest on money you lent',...base,s:`${fmt(incMonthly(x))} a month${lh?` on ${fmt(lh.value)} lent · ${pct(incMonthly(x)*12/lh.value*100)} a year`:''}`,how:'lent',tds:'lent'})}
-    else if(x.type==='interest') L.push({k:'int',t:x.name||'Interest paid out to you',...base,how:'slab',tds:'fd'});
+    else if(x.type==='interest'){const left=e22fIntOnce(L,x,amt); /* p4-e2e2-flow: counted once with the FD, post office or bond interest above */ if(left>0) L.push({k:'int',t:x.name||'Interest paid out to you',...base,amt:left,s:left<amt?`${fmt(x.amount)} ${(FREQ[x.freq]||FREQ.m)[0].toLowerCase()} typed; ${fmt(amt-left)} of it is counted in the interest above`:base.s,how:'slab',tds:'fd'})}
     else if(x.type==='rent') L.push({k:'rent',t:x.name||'Rent',...base,how:'rent',tds:'rent'})}
   const by={}; for(const l of L){const k=l.id||''; (by[k]=by[k]||{id:k,amt:0,tax:0,lines:[]}); by[k].amt+=l.amt; by[k].lines.push(l)}
   const txOf=P=>P?P.lines.filter(l=>l.how!=='free').reduce((s,l)=>s+(l.how==='rent'?l.amt*.7:l.amt),0):0;
@@ -17000,7 +17017,7 @@ function hdIncome(fy){
   for(const k of Object.keys(by)){const P=by[k], tx=txOf(P), sh=inAD(k)?part:0, sl=member(k)?hdSlab(k,tx+sh):null;
     P.slab=sl; P.rate=sl?sl.rate:null; P.tax=sl&&!sl.rebate?Math.max(0,Math.round(due(k,tx+sh)-due(k,sh))):0; if(sl&&sh>0) P.part=sh}
   if(SH&&part>0){let t=0; for(const m of AD) t+=Math.max(0,due(m.id,part)-due(m.id,0)); SH.tax=Math.round(t); SH.split=AD.map(m=>m.id); SH.part=part}
-  const total=L.reduce((s,l)=>s+l.amt,0); let spend=0; try{spend=budget().exp}catch(e){}
+  const total=L.reduce((s,l)=>s+l.amt,0); let spend=0; try{spend=e22fSpend()}catch(e){} /* p4-e2e2-flow: the same monthly spending as Money in's share */
   return {fy,from,to,now,lines:L,inside:In,by,total,mo:total/12,spend,pctSpend:spend>0?total/12/spend:null,tax:Object.values(by).reduce((s,p)=>s+p.tax,0),rec:!!txDiv.length};
 }
 const HD_CHK='<span class="hd-chk" title="Not in the research notes yet: to check before relying on it">check</span>';
@@ -17034,7 +17051,7 @@ function hdIncView(){
   return head+`<div class="card hd-inc" id="hdInc"><h2>What your money paid you ${I.now?'this year':'in '+hdFYName(fy)}</h2>
     <div class="hd-top"><div class="hd-tile hd-big"><b>${fmt(I.total)}</b><small>about ${fmt(Math.round(I.mo/100)*100)} a month${I.pctSpend?` · would pay for ${(I.pctSpend*100).toFixed(1)}% of your monthly spending`:''}</small></div>${ppl.map(tile).join('')}</div>${I.pctSpend?'<p class="hint hd-base">The share of spending is worked out from what your FDs, savings and bonds pay over the year, plus the rent, interest and dividends typed in Money in. The share on Money in counts only what is typed there, so the two can differ.</p>':''}
     <div class="yp-tw"><table class="own-t hd-it"><thead><tr><th>What paid you</th><th>Whose</th><th class="r">${I.now?'This year':hdFYName(fy)}</th><th>How it is taxed</th><th>Tax cut at source (TDS)</th></tr></thead><tbody>${I.lines.map(row).join('')}${sums}${inside}</tbody></table></div>
-    <p class="hint">${I.now?'Expected for the whole year from the amounts in Roots':'Worked out from today’s amounts: Roots keeps no record of last year’s balances'}. FD and savings interest are rate × worth${I.rec?'; dividends are what your statements show as paid':''}. Once bank statements come in, each line can show what was actually paid and on which date. The bank’s interest certificate and the dividend statements are the final word. Interest from Money in is added here; <a href="#" data-tab="flow" data-sub="in">Money in</a> keeps its own list.</p>${'<p class="hint hd-chkn">'+HD_CHK+' marks a rule that is not in Roots’ research notes yet: check it with your CA before relying on it.</p>'}</div>`+notCut+yard;
+    <p class="hint">${I.now?'Expected for the whole year from the amounts in Roots':'Worked out from today’s amounts: Roots keeps no record of last year’s balances'}. FD and savings interest are rate × worth${I.rec?'; dividends are what your statements show as paid':''}. Once bank statements come in, each line can show what was actually paid and on which date. The bank’s interest certificate and the dividend statements are the final word. Interest typed in Money in is added here once: where it is the same money as an FD, post office or bond interest above, that figure is used and the typed one is not added again. <a href="#" data-tab="flow" data-sub="in">Money in</a> keeps its own list.</p>${'<p class="hint hd-chkn">'+HD_CHK+' marks a rule that is not in Roots’ research notes yet: check it with your CA before relying on it.</p>'}</div>`+notCut+yard;
 }
 {const o=vFlow; vFlow=function(){if(state&&sub.flow==='own') return flowNav()+hdIncView(); let r=o.apply(this,arguments);
   try{if(sub.flow==='in'&&state&&state.holdings.length) r+=`<p class="hint hd-link">What your FDs, savings, shares and money lent pay you, by person and how it is taxed: <a href="#" data-tab="flow" data-sub="own">From what you own ›</a></p>`}catch(e){console.error(e)} return r}}
@@ -19502,7 +19519,7 @@ function lfYearsView(){
   const dipTxt=Y.lastShort.length&&!Y.dips.length&&Y.working?`savings still rise while ${Y.earners.length>1?'anyone works':ckYou(Y.earners[0].name)?'you work':lfShort(Y.earners[0])+' works'}, but only because the SIPs go in; the shortfall each tight year comes out of them`:Y.dips.length?`savings dip ${Y.dips.length===1?'only in '+Y.dips[0].y:'in '+listAnd(Y.dips.slice(0,3).map(ys))}`:!Y.retDips.length?'savings never dip':Y.working?`savings never dip while ${Y.earners.length>1?'anyone works':`${ckYou(Y.earners[0].name)?'you work':lfShort(Y.earners[0])+' works'}`}; they fall from ${Y.retDips[0].y}, as they pay for living`:`savings fall from ${Y.retDips[0].y}, as they pay for living`;
   if(Y.big.length) tiles.push(['The big years',Y.big.map(ys).join(' and '),`${listAnd(Y.big.map(r=>r.goals.map(g=>`${esc(g.n)} ${rv(r,g.v)}`).join(', ')))}, paid from savings; ${dipTxt}`,'']);
   else tiles.push(['The big years','No goals yet',`add goals in Goals to see the years they are paid${Y.retDips.length||Y.dips.length?'; '+dipTxt:''}`,'']);
-  tiles.push(Y.out?['Money runs out',`In ${Y.out.y}`,`before ${ckYou(Y.young.name)?'you':lfShort(Y.young)} ${ckYou(Y.young.name)?'are':'is'} ${L.life}${Y.gapYears.length?`: ${Y.gapYears.length} year${Y.gapYears.length===1?'':'s'} not covered`:''}. Look at Retirement`,'bad']:['Money lasts',`Till ${ckYou(Y.young.name)?'you are':lfShort(Y.young)+' is'} ${L.life}`,`${fmt(Y.end.sav)} left in ${Y.end.y}, about ${fmt(Y.end.real)} in today's prices`,'ok']);
+  tiles.push(Y.out?['Money runs out',`In ${Y.out.y}`,`before ${ckYou(Y.young.name)?'you':lfShort(Y.young)} ${ckYou(Y.young.name)?'are':'is'} ${L.life}${Y.gapYears.length?`: ${Y.gapYears.length} year${Y.gapYears.length===1?'':'s'} not covered`:''}. Look at Retirement`,'bad']:['Money lasts',`Till ${ckYou(Y.young.name)?'you are':lfShort(Y.young)+' is'} ${L.life}`,`about ${fmt(Y.end.real)} left in today's prices (${fmt(Y.end.sav)} in ${Y.end.y}'s rupees, after prices rise ${L.inflation}% a year)`,'ok']);
   const tileH=tiles.map(([a,b,c,k])=>`<div class="lf-tile"><span class="lf-tl">${a}</span><b>${k?`<span class="lf-st ${k}">${ic(k==='ok'?'okc':k==='bad'?'alertc':'alert')}</span>`:''}${b}</b><span class="lf-ts">${c}</span></div>`).join('');
   /* one-off events */
   const EV=state.lifeEvents||[], evTxt=e=>`${esc(e.name)} ${e.until&&+e.until>+e.year?`${e.year}–${e.until}`:e.year} · ${e.kind==='in'?'+':''}${fmt(+e.amt)}${e.until&&+e.until>+e.year?' a year':''}${e.kind==='in'?(e.invest?', invested':', spent'):' today'}`;
@@ -21276,9 +21293,9 @@ function txSalCard(X){
   const I=X.I, id=I.id, nm=txNm(id), you=ckYou(I.m.name), g=I.govt;
   const head=`<div class="tx-who"><b>${nm}</b><span class="hint">${g?'government job · ':''}take-home ${fmt(I.takeHome)} a year</span></div>`;
   const f=[txField(id,'gross','Salary before tax, a year','Form 16, “gross salary”',I.gross,X.est?'about '+grp(X.est):''),
-    txKnown(you?'Your PF share, a month':'Own PF share, a month','already in Roots',I.ownPf?fmt(I.ownPf/12):'None'),
+    txKnown('PF cut from pay, a month','already in Roots',I.ownPf?fmt(I.ownPf/12):'None'),
     txField(id,'erPf',g?'Government’s PF share, a month':'Employer’s PF share, a month','',I.erPf,'None'),
-    txKnown(you?'Your NPS share, a month':'Own NPS share, a month','already in Roots',I.ownNps?fmt(I.ownNps/12):'None'),
+    txKnown('NPS cut from pay, a month','already in Roots',I.ownNps?fmt(I.ownNps/12):'None'),
     txField(id,'erNps',g?'Government’s NPS share, a month':'Employer’s NPS share, a month',g?'usually 14% of basic pay':'',I.erNps,'None'),
     txField(id,'basic','Basic pay + DA, a month','needed for rent allowance and the NPS limit',I.basic,'optional'),
     txField(id,'hra','Rent allowance (HRA), a year','',I.hra,'None'),
@@ -21303,7 +21320,7 @@ function txRegCard(X){
   const tbl=`<div class="yp-tw"><table class="own-t tx-t tx-rt"><thead><tr><th></th><th class="r">Old regime</th><th class="r">New regime</th></tr></thead><tbody>${rows}
     <tr class="tx-sum"><td class="nm"><b>Taxed on</b></td><td class="r" data-l="Old regime">${rs(O.ti)}</td><td class="r" data-l="New regime">${rs(N.ti)}</td></tr>
     <tr><td class="nm"><b>Tax at the slabs</b><span>${O.rebate||N.rebate||O.relief||N.relief?'after the rebate':'no rebate above '+fmt(((txR().newRb)||{}).upto||0)}</span></td><td class="r" data-l="Old regime">${rs(O.slab-O.rebate-O.relief)}${reb(O,'old')}</td><td class="r" data-l="New regime">${rs(N.slab-N.rebate-N.relief)}${reb(N,'new')}</td></tr>${sur}
-    <tr><td class="nm"><b>Cess ${+X.cess}%</b>${X.cessOk?'':`<span>used in the totals; the rate is not in the India rules table yet ${txChk()}</span>`}</td><td class="r" data-l="Old regime">${rs(O.cess)}</td><td class="r" data-l="New regime">${rs(N.cess)}</td></tr></tbody>
+    <tr><td class="nm"><b>Cess ${+X.cess}%</b>${X.cessOk?'':`<span>health and education cess, added on top of the tax ${txChk()}</span>`}</td><td class="r" data-l="Old regime">${rs(O.cess)}</td><td class="r" data-l="New regime">${rs(N.cess)}</td></tr></tbody>
     <tfoot><tr><td class="nm"><b>Tax for the year</b></td><td class="r" data-l="Old regime">${rs(O.total)}</td><td class="r" data-l="New regime">${rs(N.total)}</td></tr></tfoot></table></div>`;
   const W=X.lower==='same'?(X.new.total===0?'Both come to ₹0':'Both regimes cost the same'):`${X.lower==='new'?'New':'Old'} regime: ${rs(X.diff)} less a year`;
   const verdict=`<p class="tx-v">${ic('scale')}<span><b>Lower:</b> ${W}${X.est?' <span class="hint">(salary worked back from take-home)</span>':''}</span></p>`;
@@ -26109,6 +26126,60 @@ function p4fBar(ob){const cur=ob.step, ix=OB_K.indexOf(cur), G=[]; for(const x o
 {const o=suAct; suAct=async function(a){const before=setupV&&setupV.err; const r=await o.apply(this,arguments);
   try{if(setupV&&setupV.err&&(setupV.err!==before||a==='suNext')) requestAnimationFrame(()=>{const m=document.getElementById('suMsg'); if(m&&m.textContent.trim()) m.scrollIntoView({block:'nearest'})})}catch(e){} return r}}
 /* p4-e2e-forms js end */
+/* p4-e2e2-flow js start */
+/* End-to-end round 3, Income & spending (Summary, Money in, Money out, Tax, Year by year, From what you own).
+   e22fIntOnce(L,x,amt): interest typed in Money in that is the same money as an FD, post office or bond's interest worked out in
+     hdIncome() is counted once (the holding's figure; only the part above it is added). hdIncome() calls it in place.
+   e22fSpend(): the monthly spending a share of income is measured against: living costs, EMIs and premiums (Summary's Spend-it),
+     used by Money in's "pays for x%" and From what you own's share, so the two use one base.
+   e22fOn(b): "living costs, EMIs and premiums" naming only the parts the family has.
+   e22fRole(m), e22fPayW(m): Money in's card follows the kind of work (a freelancer is not "Salary"), as the Tax tab does.
+   Wrappers: lfYearsView (spending is the only thing missing), ioSummary (the bar is scaled to income when spending is not typed),
+   spSafeCard (the month itself is short before Your plan's lines), the optional limits' Save with only empty rows, and a
+   "scroll sideways" cue on Year by year's table when it is wider than its card. Function declarations and wrappers only. */
+function e22fSpend(){if(!state) return 0; const b=budget(); return b.exp>0?b.exp+b.pay+b.prem:0}
+function e22fOn(b){b=b||budget(); const w=[b.exp>0&&'living costs',b.pay>0&&'EMIs',b.prem>0&&'premiums'].filter(Boolean); return w.length?listAnd(w):'living costs'}
+function e22fRole(m){return m&&m.job==='business'?'Own business':m&&m.job==='variable'?'Pay that varies':'Salary'}
+function e22fPayW(m){return e22fRole(m)==='Salary'?'Salary':'Work'}
+function e22fIntOnce(L,x,amt){if(!(amt>0)) return 0; const own=member(x.owner)?x.owner:'';
+  const pool=L.filter(l=>(l.k==='fd'||l.k==='post'||l.k==='bond')&&!l.huf&&(own?l.id===own||!l.id:true)); let left=amt;
+  for(const l of pool){if(left<=0) break; const room=l.amt-(l.typedIn||0); if(!(room>0)) continue; const u=Math.min(room,left); l.typedIn=(l.typedIn||0)+u; left-=u;
+    l.s+=` · includes ${fmt(u)} a year typed as “${esc(x.name||'Interest')}” in Money in, counted once`}
+  return Math.max(0,Math.round(left))}
+/* Year by year: when the people are there and only the spending is missing, say so (the card asked for People too) */
+{const o=lfYearsView; lfYearsView=function(){try{if(state&&state.members.length&&!(budget().exp>0)){const inc=budget().income>0;
+  return `<div class="card lf-empty"><h2>Your money, year by year</h2><p class="sub">Roots has ${inc?'the people in your family and what comes in':'the people in your family'}. One thing is still missing: your monthly spending. Add it in Money out and Roots lays out every year from now: what comes in, what goes out and what is left.</p><p style="margin:0"><button class="btn primary" data-tab="flow" data-sub="out">${ic('receipt')}Add spending</button></p></div>`}}catch(e){console.error(e)}
+  return o.apply(this,arguments)}}
+/* Summary › Where the monthly income goes: with spending not typed, the bar keeps the rest of the income as "not known yet",
+   so each part's length matches its share of income */
+function e22fBar(b,sumC){if(!b||!(b.income>0)||b.exp>0||typeof sumC!=='string') return sumC;
+  const known=[b.pay,b.prem,b.invTake].filter(v=>v>0).reduce((s,v)=>s+v,0); if(!(known>0)||known>=b.income) return sumC; const rest=b.income-known;
+  const seg=`<div class="e22f-rest" title="Not known yet: ${fmt(rest)} a month" style="flex:${rest/known}"></div>`;
+  let out=sumC.replace(/(<div class="stack"[^>]*>(?:<div [^>]*><\/div>)*)/,m=>m+seg);
+  out=out.replace(/(<div class="nd-lg pn-lg"><div class="nd-lgh">.*?<\/div>(?:<div><span class="dot".*?<\/div>)*)/,m=>m+`<div><span class="dot e22f-rest"></span><span>Not known yet: spending is not typed</span><b>${fmt(rest)}</b><span>${pct(rest/b.income)}</span></div>`);
+  return out}
+{const o=ioSummary; ioSummary=function(b,sumC){try{sumC=e22fBar(b,sumC)}catch(e){console.error(e)} return o.call(this,b,sumC)}}
+/* What is safe to spend: when more goes out than comes in before any line of Your plan, the lines cannot start yet */
+{const o=spSafeCard; spSafeCard=function(){let r=o.apply(this,arguments); try{const S=r?spSafe():null, b=budget();
+  if(S&&S.plan>0&&b.left<0){const RT=agFree().retired, ef=S.lines.ef>0?', emergency money first':'';
+    const t=RT?`Today ${fmt(-b.left)} a month more goes out than comes in and is taken from your savings, so Your plan’s lines below (${fmt(S.plan)} a month${ef}) cannot be paid from what comes in.`
+      :`Today ${fmt(-b.left)} a month more goes out than comes in, so none of Your plan’s lines below (${fmt(S.plan)} a month${ef}) can be paid for yet. Fix the month first: lower the ${b.invTake>0?'optional spending or the SIPs already running':'spending'} until something is left; then the lines start, in money-box order.`;
+    const c=`<p class="callout e22f-pre">${ic('alert')}<span>${t}</span></p>`, i=r.indexOf('<div class="sp-2">'); if(i>=0) r=r.slice(0,i)+c+r.slice(i)}}catch(e){console.error(e)} return r}}
+/* Optional limits: Save with only empty rows says what to type (the rows with nothing in them are dropped first) */
+window.addEventListener('click',e=>{const t=e.target&&e.target.closest&&e.target.closest('[data-act="spLimSave"]'); if(!t||!state||locked) return;
+  try{const D=spUi&&spUi.lim; if(!D||!Array.isArray(D.rows)) return; const empty=x=>!String(x&&x.name||'').trim()&&!((parseAmt(String(x&&x.amt!=null?x.amt:''))||0)>0);
+    if(!D.rows.some(empty)) return; D.rows=D.rows.filter(x=>!empty(x));
+    if(!D.rows.length&&!(state.spLimits||[]).length){e.preventDefault(); e.stopImmediatePropagation(); spUi.lim=null; render(); toast('Type a name and an amount a month first, like Eating out and 10,000.')}}catch(err){console.error(err)}},true);
+/* Year by year: a table wider than its card fades at the right edge and says it scrolls (macOS hides scroll bars) */
+function e22fCue(){for(const el of document.querySelectorAll('#main .lf-scroll')){const wide=el.scrollWidth>el.clientWidth+2, more=wide&&el.scrollLeft+el.clientWidth<el.scrollWidth-2;
+  el.classList.toggle('e22f-more',more); const p=el.previousElementSibling, has=p&&p.classList.contains('e22f-sc');
+  if(wide&&!has) el.insertAdjacentHTML('beforebegin','<p class="hint e22f-sc">Scroll sideways to see every column, up to Where it goes →</p>'); else if(!wide&&has) p.remove()}}
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{if(tab==='flow') requestAnimationFrame(e22fCue)}catch(e){} return v}}
+/* the lock screen: an Undo toast from before the lock goes (there is nothing to undo into while locked) */
+{const r0=render; render=function(){const v=r0.apply(this,arguments); try{if(locked||!state) for(const t of document.querySelectorAll('#toasts .toast[data-kind="undo"]')) t.remove()}catch(e){} return v}}
+document.addEventListener('scroll',e=>{const el=e.target; if(el&&el.classList&&el.classList.contains('lf-scroll')) try{e22fCue()}catch(err){}},true);
+addEventListener('resize',()=>{try{if(state&&tab==='flow') e22fCue()}catch(e){}});
+/* p4-e2e2-flow js end */
 function pageHead(){
   const m=$('#main'), hr=new Date().getHours(), nv=NAV.find(x=>x[0]===(tab==='needs'?'proj':tab));
   const t=tab==='dash'?(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'):tab==='safe'?'Backup and sharing':shTitle()||(nv?nv[1]:''); /* v7: shell */
