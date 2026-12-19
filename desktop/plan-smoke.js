@@ -1503,6 +1503,26 @@ cas.ans['q'+Y]='replace'; cas.ans['q'+S]='replace'; casApply();`;
   }
   /* ---- p3-files end ---- */
 
+  /* ---- p4-docs: every block marker is documented; the comparison page stays local and names no bank ---- */
+  { const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+    const src = rd('www/index.html'), lld = rd('docs/LLD.md'), agents = rd('AGENTS.md');
+    const marks = [...new Set([...src.matchAll(/\/\*[ =-]*(p[34]-[a-z0-9]+(?:-[a-z0-9]+)*)/g)].map(m => m[1]))];
+    const named = (doc, m) => new RegExp('`' + m + '[`,\\s<]').test(doc) || doc.includes('`' + m + '`');
+    const noLld = marks.filter(m => !named(lld, m)), noAgents = marks.filter(m => !named(agents, m));
+    n++; let ok = marks.length >= 30 && !noLld.length && !noAgents.length; if (!ok) fails++;
+    console.log(`${ok ? 'PASS' : 'FAIL'} p4-docs: all ${marks.length} block markers are in docs/LLD.md §19 and AGENTS.md` +
+      (noLld.length ? ' · missing from LLD: ' + noLld.join(' ') : '') + (noAgents.length ? ' · missing from AGENTS: ' + noAgents.join(' ') : ''));
+    const page = rd('site/compare.html'), css = rd('site/site.css');
+    const remote = [...(page + css).matchAll(/(?:src\s*=\s*["']?\s*(?:https?:)?\/\/|<link[^>]+href\s*=\s*["']?\s*(?:https?:)?\/\/|url\(\s*["']?\s*(?:https?:)?\/\/|@import)[^\s"')>]*/gi)].map(m => m[0]);
+    const banks = [...page.matchAll(/\b(?:SoFi|HDFC|ICICI|SBI|Kotak|Vanguard|Fidelity|Schwab)\b|\bLIC\b|hdfc|icici|sbi-|sofi\./gi)].map(m => m[0]);
+    const nav = ['index', 'guide', 'install', 'privacy'].filter(p => !rd(`site/${p}.html`).includes('href="compare.html"'));
+    n++; ok = !remote.length && !banks.length && !nav.length && /As of <b>\d{1,2} \w+ 20\d\d<\/b>/.test(page) && (page.match(/class="cmp-card /g) || []).length === 15 && (page.match(/class="cmp-det"/g) || []).length === 15;
+    if (!ok) fails++;
+    console.log(`${ok ? 'PASS' : 'FAIL'} p4-docs: compare.html is dated, has 15 area cards and 15 folded tables, loads nothing remote, names no bank, and every page links to it` +
+      (remote.length ? ' · remote: ' + remote.join(' ') : '') + (banks.length ? ' · names: ' + banks.join(' ') : '') + (nav.length ? ' · no link on: ' + nav.join(' ') : ''));
+  }
+  /* ---- p4-docs end ---- */
+
   console.log(`${n - fails} of ${n} passed`);
   console.log('errors', JSON.stringify(errors));
   app.exit(fails || errors.length ? 1 : 0);

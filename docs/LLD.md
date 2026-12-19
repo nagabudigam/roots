@@ -23,6 +23,7 @@ Contents
 16. [Number formatting](#16-number-formatting)
 17. [Error handling](#17-error-handling)
 18. [Tests](#18-tests)
+19. [Plan blocks (build plan 3, Waves 0 to 4)](#19-plan-blocks-build-plan-3-waves-0-to-4)
 
 ---
 
@@ -839,7 +840,7 @@ There is no crash reporter and no logging to disk.
 
 ## 18. Tests
 
-All three run the real `main.js` in Electron with `userData` set to a new temporary folder, drive the page with
+All of them run the real `main.js` in Electron with `userData` set to a new temporary folder, drive the page with
 `webContents.executeJavaScript`, and save screenshots with `capturePage()` (to `SMOKE_OUT` if set, else the temp
 folder).
 
@@ -847,6 +848,93 @@ folder).
 |---|---|---|
 | `smoke.js` | `npm run smoke` | Page loads on `app://`, secure context, WebCrypto, `localStorage`; keep the sample; legacy password lock; stored record is encrypted; a `fetch('https://example.com')` from the page is **blocked**; reload shows sign-in; sign in; console errors and failed requests listed |
 | `signin-smoke.js` | `npm run signin-smoke` | Setup refuses a weak passphrase; 24 words shown; wrong check words refused; data locked (v2) on disk with no amounts or holding names; every daily copy locked; file mode 600; family passcode; screen-lock event locks and clears key and state; Ask hidden while locked; "Who's opening" lists both; wrong passcode refused; idle lock after 1 minute; recovery key opens and forces a new passphrase; restart opens locked; old passphrase fails, new one works; a backup made now opens with the new passphrase. Prints `PASS`/`FAIL`; sets exit code 1 on failure |
+| `import-smoke.js` | `npm run import-smoke` | Statement import with made-up broker files and about 30 broken ones, two people, re-imports and Undo |
+| `insurance-smoke.js` | `npm run insurance-smoke` | Policy PDFs: made-up papers, fields read, encrypted store, locked viewer, Ask passages (`AI=1` adds the model step) |
+| `plan-smoke.js` | `npm run plan-smoke` | The plan blocks of §19 on the sample family and made-up families: pots, retirement, mix, returns, rules, statements, tax, plans, loans, funds, spending, the file ledger and Ask changes. Its last check (`p4-docs`) fails when a block marker in `www/index.html` is missing from this file or from `AGENTS.md`, or when `site/compare.html` loads anything remote or names a bank. Prints `n of n passed`; exit 1 on failure |
 | `ask-smoke.js` | `npm run ask-smoke` | Needs Ollama or LM Studio running. Model status; panel on every page; chips; focus a Check-up card and ask; GO button navigates; optional `SPEECH=/path/file.wav` transcription; read-aloud returns audio; panel closes; phone-width sheet screenshot |
 
-There are no unit tests for the calculation engine yet; see [DEVELOPMENT.md](DEVELOPMENT.md).
+There are no unit tests for the calculation engine yet; `plan-smoke.js` checks the shared figures end to end. See [DEVELOPMENT.md](DEVELOPMENT.md).
+
+## 19. Plan blocks (build plan 3, Waves 0 to 4)
+
+The work after 1.2.3 lives in marked blocks in `www/index.html`. Each block has a CSS part (before the first
+`</style>`) and a JS part (before `function pageHead(){`), marked `/* p3-<name> css */ … /* p3-<name> css end */` and
+`/* p3-<name> js start */ … /* p3-<name> js end */`. Short `/* p3-<name>: … */` comments mark one-line changes inside
+older functions. Wave 4 blocks use `p4-<name>`; none is on `main` yet (19 Dec 2026), and each Wave 4 area adds its
+row here and in `AGENTS.md` when it merges. `plan-smoke.js` checks that every marker is named in both files.
+
+### 19.1 Rules every block keeps
+
+- **One owner per figure.** Each new number has one function that works it out (`potPlan`, `retirePool`, `mixNow`,
+  `retOf`, `rule` …); pages, briefs, Ask Roots and the Family Report all call it, never a copy.
+- **Extend by wrapping.** `{const o=fn; fn=function(){ … o.apply(this,arguments) … }}` keeps the old behaviour; a
+  block never edits another block's function body.
+- **Optional state.** New fields are optional and read as `state.x||…`. `hydrate(p)` is `Object.assign(defaults(),p)`,
+  so an older record opens unchanged and a newer one keeps fields it does not know. One migration exists:
+  `p3V:1` gives every holding a `src` from any date already stored. `hydrate` is also wrapped by `kindsMigrate`,
+  the p3-holdings sync (`hdSync`) and p3-files (`flNoNames`, which clears file names from an older ledger).
+- **How it is saved.** Everything new lives in the one record (`state`) and goes to disk only through `save()` →
+  `persist()`: `roots.json` plus the daily copies, sealed with AES-256-GCM when sign-in is on (§5). No block uses
+  `localStorage` or a file of its own. Passwords for a locked statement PDF or a locked copy are used once in memory
+  and never kept. Lists are capped (noted below) so the record stays small.
+- **Copy.** Never names a fund, share, insurer, bank or company; never "buy / sell / best / recommended"; "adviser"
+  only as "SEBI-registered investment adviser"; tax lines say "as of FY 2026-27 · to check with a CA".
+
+### 19.2 Wave 0: the shared base (`p3-w0`)
+
+Owner functions that every later block reads:
+
+| Function | Gives | Reads |
+|---|---|---|
+| `assumptions()`, `assume(k)` | Return, price-rise and tax assumptions, the family's own over the defaults | `state.assume`, `state.levers` |
+| `potPlan()`, `suggestPots()`, `potFrom(g)`, `potMode()` | Money set aside for each goal, and what is left for the emergency box | `g.pot {from:[{h,amt}],pri,latest}` |
+| `retirePool()` | Money that counts towards retirement (with `retCounts`/`retNot`, p3-fix1) | holdings, `h.backBy` |
+| `simulate({gaps,events})` | The year-by-year projection with gaps and life events | §8.3 |
+| `mixNow()` | Today's mix by kind, the one source for Our mix, briefs and the Family Report | holdings |
+| `xirr()`, `holdFlows(h)`, `retOf(h)`, `retIn(list)` | Yearly return from dated money in and out | `state.txns` |
+| `fresh(h)`, `applyPrices()` | How old a figure is; values from a dropped price file | `h.src {how,at,file}`, `state.prices {asOf,nav}` |
+| `RULES`, `rule(key,date)` | India rules by date (limits, rates, yardsticks) | `state.rules` |
+| `snapNow()` | A dated copy of the key figures for reviews | — |
+| `withScenario(patch,fn)` | Runs any owner function on a copy with a plan's changes | — |
+| `ownersOf(h)`, `setOwners(h,list)`, `firstHolder(h)` | Two or more owners with shares | `h.owners` |
+| `askNamed()`, `askGuard()`, `askCalm()` | Ask Roots never-names check and calm wording in a fall | — |
+
+State added in `defaults()`: `assume`, `prices`, `rules`, `reviews [{at,snap}]`, `scenarios`, `txns
+{h,d,kind,units,amt,nav,src}`, `policy {mix,band,fall,signed}`, `p3V`. New policy kind `ci` (serious illness).
+
+### 19.3 Waves 1 to 3 and the Wave 4 hand-offs
+
+| Marker | Pages | Owner functions (wrapped) | State it adds (all in the record) |
+|---|---|---|---|
+| `p3-review` | Check-up › Review | `j6NewList`, `j6Judged`, `j6Save` (wraps `cuReview`, `revCard`) | pushes `{at,name,snap,x,todo,judged,of}` to `state.reviews` |
+| `p3-journey` | First screen, setup questions | `j2*` (wraps `obBody`, `vOb`) | writes `g.pri`, `m.retire`, `m.risk`, `m.fall`, `state.onboard` |
+| `p3-pots` | Goals, Your plan | `potGoals`, `gPri`, `gLatest`, `potApply`, `potFit` (wraps `ypLines`, `mbCells`, `goalsView`, `fmField`, `sheetHTML`, `render`, `renderNeedsOut`, `ypView`) | `g.pot` |
+| `p3-fresh` | Investments › Holdings | `frx*`, `prcApply`, `prcUndo` | `h.src` (`typed`/`statement`/`prices`/`checked`), `state.prices` |
+| `p3-trust` | "How" panels; What Roots assumes (`needs.assume`); markets-fell card | `h4*`, `b3Policy`, `b3NoteFall`, `b3Seen` | `state.assume`, `state.assumeAt`, `state.policy.fall {rules,wait}`, `policy.signed`, `state.moments.fall` |
+| `p3-returns` | Holdings, person and family returns | `rtYard`, `rtCard`, `rtCell` | none (reads `txns`; yardsticks from `rule('yard.*')`) |
+| `p3-cas` | Investments › Statements | `casLoad`, `casApply`, `casUndo` | `txns`, `impLog`, nominees read from the statement; the PDF password stays in memory |
+| `p3-holdings` | Holdings, From what you own (`flow.own`) | `hdByPerson`, `hdIncome(fy)`, `hdSlab`, `hdFileIn(kind,o)`, `hdUndo` (wraps `hydrate`) | `state.hufs [{id,name,karta}]`, `h.huf`, `h.rsu`, `h.fx`, `state.hdAlerts` (≤80), `hdFacts`, `hdFiles`; kinds `pms`, `aif` |
+| `p3-lead`, `p3-lead-ui` | Statements | wraps `casApply`, `casUndo`, `inSave`, `inUndo` to call `hdFileIn` | none |
+| `p3-rules` | Settings › India rules | `rlFileGo`, `rlExport`, `rlHome`, `ruleMine` | `state.rules[key]=[{value,from,till,source,checked,by,at,file}]`, `state.rulesMeta` |
+| `p3-fix1` | Retirement, mix | `mx7FallCap`, `retJewel`, `retCounts`, `retNot` | `h.backBy` |
+| `p3-imports` | Statements: EPF, NPS, bank, tradebook | `inParse`, `inApply`, `inSave`, `inUndo`, `inFifo`, `inTradeCalc` | `txns` (src `tradebook`, tagged `imp`), `state.bankSeen`; bank lines kept only if the family ticks "keep each line" |
+| `p3-ui-shell`, `p3-ui-flow`, `p3-ui-checkup`, `p3-ui-invest`, `p3-ui-owe`, `p3-ui-plan`, `p3-ui-family`, `p3-ui-forms` | Layout of each page | display only | none |
+| `p3-draw` | Taking money out (`needs.draw`) | `drAccts`, `drMed`, `drRet`, `drShare`, `drBuckets`, `drTax`, `drBand` | `holding.pfEmp`, `state.draw {q:{top,par}}` |
+| `p3-life` | Year by year (`flow.years`), cannot work, keep or close a policy, rent or own (`data.prop`), things that apply to us (`guide.apply`) | `lifeYears(o)`, `cannotWork()`, `polCheck(x)`, `homeCheck(x)`, `careFund(o)`, `appliesTo()` | `state.lifeEvents`, `state.lfHome`, `lfFrom`/`lfTerm`/`lfSurr`/`lfMat`/`lfPu` on a policy or holding, `state.applies` |
+| `p3-steps` | Our steps (`sugg.todo`), how sure | `osSteps`, `osFound`, `osRoom`, `osSure` | `state.steps {items:{k:{st,seen,who,due,note,at,hist,gone}}, own:[{k,t,at}]}` |
+| `p3-handoffs` (Wave 4) | Briefs at the foot of Your plan, the pack (`guide.pack`), a locked copy, the phone page | `hoBrief`, `hoPack`, `hoEvents`, `hoMake`, `hoLock`, `hoFirstMonths`, `hoNoms` | `x.noms` (≤4, with shares), `state.hoPack {at}`, `state.hoCopies [{at,kind,for}]` (≤20), `state.hoQ`. Files go out through `rootsHost.copy.save/share/reveal` (`desktop/handoff.js`); briefs and the pack print through `desktop/report.js` |
+| `p3-tax` | Tax (`flow.tax`), Gains (`data.gains`) | `txIn`, `txRegime`, `txFamily`, `txLots`, `txGains`, `txStep`, `txLosses`, `txCaRows`, `txReviewStep` | `state.taxIn {id:{gross,erPf,erNps,basic,hra,rent,health,parents,more123,regime}}`, `state.taxLoss [{id,who,fy,st,lt}]`, `state.taxStep {fy:{id:{k,at}}}` |
+| `p3-scen` | Plans (`needs.plans`), Stress tests (`needs.stress`) | `scFigures(patch)`, `scStress()`, `scBase`, `scRun`, `scPast` | `state.scenarios [{id,name,patch,what,at,show}]`, `state.pastYears {name,at,rows}` |
+| `p3-loan` | Pay early or invest (`data.prepay`), credit scores | `prepayPlan(o)`, `creditScores()`, `creditRate`, `creditNewLoan` | `state.prepay {loan,extra,regime}`, `state.credit [{id,who,score,d,src,loans,at}]`, `creditChk`, `creditQuote {loan,rate}` |
+| `p3-mix` | Our mix: bands, fit and spread, Our money rules, able and willing | `mxBandPts`, `mixBands`, `mixMonth`, `mixMoveTax`, `mixFit`, `mixSpread`, `willOf`, `willFam`, `ableNow`, `mixRetAt`, `mrRules`, `mrExit` | `m.lastFall`, `m.trade`, `m.willPick`, `m.willAt`; `state.policy` gains `made`, `changed`, `printed`, `exit`, `idx` |
+| `p3-funds` | Fund score, costs, Inside card on Our mix | `fhScore`, `fhCosts`, `fhOverlap`, `fhInside`, `fhFit` | `state.fundCost {asOf,at,file,per}`, `state.fundLists {hid:{asOf,at,file,eq,rows}}` |
+| `p3-spend` | Regular payments, safe to spend, limits | `spRegular`, `spChecks`, `spHealthAside`, `spSafe`, `spLimitsNow`, `spGiveWay` | `state.bankReg` (one-way payee keys, 6 months), `bankSeen` by month, `spLimits` (≤4), `spSpent`, `bankChk`, `bankRemind` |
+| `p3-files` | File ledger in Statements; Ask Roots change cards | `flRows`, `flRowInfo`, `flSum`, `flNext`, `flUndoPlan`, `flUndo`, `flRowOf`, `chAmounts`, `chDates`, `chYears`, `chPropose`, `chEffect`, `chApprove`, `chUndo` (wraps `hydrate` with `flNoNames`) | `state.files` (≤400 rows, 2 years, no file names), `state.askLog`, `state.askRem` |
+
+### 19.4 Wave 4
+
+| Marker | Where | What |
+|---|---|---|
+| `p4-docs` | `desktop/plan-smoke.js`, `docs/`, `site/` | This section, `docs/COMPARISON.md` and `site/compare.html`; the last plan-smoke check. No change to `www/index.html` |
+
+Other Wave 4 areas add a row here (marker, pages, owner functions, state) when their block reaches `main`.

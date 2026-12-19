@@ -1,0 +1,88 @@
+Code,Area,Feature,Scored,Roots 1.2.3 (released),"Roots on main (built, not released)",Roots stage,What Roots has,INDmoney,Groww,ET Money,Kuvera,1 Finance,NaviPlan,Fold,Monarch,Empower,Kubera,Boldin,ProjectionLab,Wealthfolio,Origin,Human planner
+A1,Getting data in,Manual entry of all asset kinds,yes,Y,Y,released in 1.2.3,"25 kinds of holding on main (PMS and AIF added to the 23 in 1.2.3), 8 kinds of loan, 6 kinds of policy (serious illness added)",Y,NF,NF,NF,NF,Y,NF,Y,Y,Y,Y,Y,Y,NF,Y
+A2,Getting data in,"Import a file of holdings or tax data (CSV, Excel, PDF)",yes,Y,Y,released in 1.2.3,"Broker and fund-house CSV or Excel files; on main also a broker tradebook, kept lot by lot with dates and prices",NF,NF,NF,NF,NF,Y,NF,Y,NF,P,P,Y,Y,NF,P
+A3,Getting data in,Indian funds and shares from your consolidated statement (CAS),yes,P,Y,"built on main, not yet released",1.2.3 reads the fund registrars’ Excel export; main reads the consolidated statement PDF (funds and demat) on the Mac. A locked PDF’s password is used once and never kept,NF,Y,Y,Y,Y,Y,Y,NF,NF,NF,NF,NF,NF,NF,NF
+A4,Getting data in,EPF and NPS balances from statements,yes,P,Y,"built on main, not yet released","1.2.3: typed balances; main: the EPF passbook and the NPS statement, read on the Mac",Y,NF,P,Y,P,Y,Y,NF,NF,NF,NF,NF,NF,NF,Y
+A5,Getting data in,Live links to banks and brokers,yes,N,N,left out by design,"No bank, broker or Account Aggregator link: Roots makes no network call",Y,P,NF,NF,Y,N,Y,Y,Y,Y,Y,N,P,Y,NF
+A6,Getting data in,Automatic price updates,yes,N,P,"built on main, not yet released",You save the daily fund price file yourself and drop it in; Roots never fetches prices,Y,NF,NF,NF,NF,Y,NF,NF,Y,Y,NF,NF,P,NF,NF
+A7,Getting data in,Property and gold,yes,Y,Y,released in 1.2.3,"Typed values; gold by its form (jewellery, gold bonds, ETFs, digital gold)",P,NF,NF,NF,P,NF,P,Y,NF,Y,Y,Y,Y,NF,Y
+A8,Getting data in,"Crypto, and money held abroad",yes,P,Y,"built on main, not yet released","Crypto typed in rupees; on main, money abroad in its own currency with a typed rate",P,NF,NF,NF,NF,P,P,P,NF,Y,NF,P,Y,NF,NF
+A9,Getting data in,Bank statement import (file),yes,N,Y,"built on main, not yet released","Bank statements as PDF, CSV or Excel; a monthly summary is kept, each line only if you ask",NF,NF,NF,NF,NF,NF,NF,Y,NF,NF,NF,NF,NF,NF,NF
+B1,Net worth,Net worth including what you owe,yes,Y,Y,released in 1.2.3,What you own less what you owe,Y,P,NF,NF,Y,P,Y,Y,Y,Y,Y,Y,Y,Y,Y
+B2,Net worth,Whole-family view,yes,Y,Y,released in 1.2.3,"One family record, seen whole or person by person",Y,Y,NF,Y,NF,NF,Y,Y,NF,Y,Y,Y,P,Y,Y
+B3,Net worth,Joint ownership split by person,yes,Y,Y,released in 1.2.3,Shared items split by percentage; on main also two or more owners and an HUF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,P
+B4,Net worth,Net worth history,yes,Y,Y,released in 1.2.3,"One point a month, and what you put in against what it earned",Y,NF,NF,NF,NF,NF,Y,Y,Y,Y,NF,Y,NF,NF,NF
+B5,Net worth,Yearly return on each holding (XIRR),yes,P,Y,"built on main, not yet released","A yearly return (XIRR) for each holding, each person and the family, counting when each rupee went in",Y,Y,Y,NF,NF,Y,NF,P,Y,Y,NF,NF,Y,NF,NF
+B6,Net worth,Returns against a yardstick,yes,N,Y,"built on main, not yet released","Each holding against a fair yardstick: an FD, prices, the PF and PPF rates; index yardsticks you type in",Y,NF,NF,NF,NF,NF,NF,Y,Y,NF,NF,NF,NF,NF,NF
+B7,Net worth,Source and date shown for each figure,yes,P,Y,"built on main, not yet released","A source and date under every figure, and a ledger of what each dropped file changed",NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF
+C1,Cash flow and budgets,Income and expense tracking,yes,Y,Y,released in 1.2.3,"Income, spending and investing, typed by the month",P,NF,NF,NF,P,NF,Y,Y,Y,NF,Y,Y,Y,Y,Y
+C2,Cash flow and budgets,Category budgets,yes,N,P,"built on main, not yet released","Up to four limits on optional spending, with how fast each is used; no full category budgets",NF,NF,NF,NF,NF,NF,N,Y,P,NF,NF,N,Y,Y,NF
+C3,Cash flow and budgets,Every payment listed and sorted into kinds,yes,N,P,"built on main, not yet released",Bank lines sorted into kinds and what repeats month by month; the lines themselves are not kept unless you ask,NF,NF,NF,NF,NF,NF,Y,Y,Y,NF,NF,NF,Y,NF,NF
+C4,Cash flow and budgets,Regular bills and their dates,yes,P,Y,"built on main, not yet released","1.2.3 lists bills to stop in the Family file; main finds regular payments and their dates in bank statements, with checks such as a bill that went up",P,NF,NF,NF,NF,NF,Y,Y,NF,NF,NF,NF,NF,NF,NF
+C5,Cash flow and budgets,"Income from what you own (dividends, interest, rent)",yes,P,Y,"built on main, not yet released","Interest, dividends and rent by person, with how each is taxed and whether tax was cut at source",P,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y,NF,NF
+C6,Cash flow and budgets,Year-by-year cash flow for life,yes,N,Y,"built on main, not yet released","Every year of the family’s money, from now until the youngest adult reaches the plan’s last age",NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y,NF,NF,NF
+D1,Goals,Multiple goals,yes,Y,Y,released in 1.2.3,Any number of goals,Y,P,P,Y,Y,Y,NF,Y,Y,NF,P,Y,Y,P,Y
+D2,Goals,Per-goal price rise,yes,Y,Y,released in 1.2.3,Each goal has its own price rise,NF,NF,NF,NF,NF,Y,NF,NF,NF,NF,Y,Y,NF,NF,Y
+D3,Goals,"Goal priority, and the shortfall on each goal",yes,P,Y,"built on main, not yet released","Must have or would like, the latest year a goal could wait, and which goal waits when money is short",NF,NF,NF,NF,NF,Y,NF,P,NF,NF,Y,Y,NF,NF,Y
+D4,Goals,Money set aside for each goal (pots),yes,N,Y,"built on main, not yet released","Money you already have, given a job for each goal (pots)",NF,NF,NF,NF,NF,Y,NF,Y,NF,NF,NF,NF,NF,NF,Y
+D5,Goals,One-page plan for each month’s spare money,yes,N,Y,"built on main, not yet released","“Your plan”: each month’s spare money given a job, in money-box order",NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y
+E1,Retirement,Retirement money needed,yes,Y,Y,released in 1.2.3,"The money needed, the gap and the monthly amount that closes it",P,P,P,P,Y,Y,NF,P,Y,NF,Y,Y,Y,NF,Y
+E2,Retirement,Chance the money lasts (Monte Carlo),yes,Y,Y,released in 1.2.3,300 runs with good and bad years; the share that lasts,NF,NF,NF,NF,NF,NF,NF,P,Y,NF,Y,Y,NF,Y,Y
+E3,Retirement,Numbers for retiring early,yes,Y,Y,released in 1.2.3,"Lean, Traditional, Fat and Coast numbers",NF,NF,NF,NF,NF,NF,NF,P,NF,NF,NF,Y,Y,NF,NF
+E4,Retirement,A plan for taking money out after work,yes,N,Y,"built on main, not yet released","Taking money out: an income floor, three buckets, which account first, a rough yearly tax and a spending band",NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y,Y,NF,NF,Y
+E5,Retirement,"Pensions, annuities and each account’s rules",yes,P,Y,"built on main, not yet released","Each account’s rules (EPF, NPS, PPF), the NPS pension part and pension income",NF,NF,NF,NF,P,NF,NF,NF,P,NF,Y,P,NF,NF,Y
+E6,Retirement,Medical costs after work,yes,N,Y,"built on main, not yet released","Medical costs after work stops: your own cover, a parent’s policy and what no policy pays",NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y,NF,NF,NF,Y
+F1,Investment mix,Target investment mix,yes,Y,Y,released in 1.2.3,A share in shares worked out from age and the years to each goal,NF,Y,Y,NF,P,Y,NF,P,Y,NF,P,P,NF,Y,Y
+F2,Investment mix,"Mix drifting off target, and putting it back",yes,P,Y,"built on main, not yet released","A band for each pot of money; new money goes to the short side first, moving money comes last",NF,NF,Y,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y
+F3,Investment mix,Names funds or shares to invest in,yes,N,N,left out by design,"Kinds of fund only, never a fund’s name",P,Y,Y,NF,P,NF,NF,NF,NF,NF,N,NF,NF,NF,Y
+F4,Investment mix,"Fund health: cost, Regular or Direct plan, overlap",yes,P,Y,"built on main, not yet released","A fund health score out of 100, what costs take in rupees, and shares two funds hold in common (from files you drop in)",P,P,Y,Y,Y,NF,NF,NF,Y,NF,P,NF,NF,NF,Y
+F5,Investment mix,Too much in one place,yes,N,Y,"built on main, not yet released","One company’s share of your share money, one fund house, the biggest holding",Y,NF,NF,NF,Y,NF,NF,NF,NF,NF,Y,NF,NF,NF,Y
+F6,Investment mix,Sample investment mixes,yes,Y,Y,released in 1.2.3,"Sample mixes by kind of fund, from the books; never named funds",NF,NF,Y,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF
+F7,Investment mix,Booking gains or losses to save tax,yes,N,Y,"built on main, not yet released","A yearly step to book long-term gains inside each person’s tax-free room, and what a held loss would save; to check with a CA",NF,NF,NF,Y,NF,Y,NF,NF,Y,NF,NF,P,NF,NF,Y
+G1,Tax,Gains report for tax,yes,N,Y,"built on main, not yet released","A gains page, one financial year at a time, and a long-term gains file for your CA; to check with a CA",Y,P,Y,Y,NF,Y,NF,P,NF,NF,Y,Y,NF,NF,Y
+G2,Tax,"Old or new tax regime, compared",yes,N,Y,"built on main, not yet released","Old or new regime for each earner, line by line; as of FY 2026-27, to check with a CA",Y,NF,NF,NF,Y,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y
+G3,Tax,"Tax worked out, with deductions",yes,P,Y,"built on main, not yet released",1.2.3 has a card for tax-saving investments; main works out each earner’s tax with deductions under both regimes,NF,NF,NF,NF,Y,NF,NF,NF,P,NF,Y,Y,NF,NF,Y
+G4,Tax,Dated tax rules table,yes,N,Y,"built on main, not yet released","India rules with a valid-from date, status, source and the date each was checked",NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF
+G5,Tax,Tax filing,yes,N,N,not planned,Roots files nothing; on main it makes a brief for your CA,Y,NF,NF,NF,Y,NF,NF,NF,NF,NF,NF,NF,NF,NF,P
+H1,Insurance,Life cover gap,yes,Y,Y,released in 1.2.3,"For each earner, from loans, goals and the people who depend on them",NF,NF,NF,NF,Y,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y
+H2,Insurance,Health cover gap,yes,Y,Y,released in 1.2.3,By city and age; cover from work counted apart,NF,NF,NF,NF,Y,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y
+H3,Insurance,Policy storage and reading,yes,Y,Y,released in 1.2.3,The policy PDF is read on the Mac and kept locked with your record when sign-in is on,P,NF,NF,NF,P,P,P,NF,NF,NF,P,NF,NF,NF,NF
+H4,Insurance,Claim help,yes,Y,Y,released in 1.2.3,Claim steps for 19 kinds of holding and policy; no claim is filed for you,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF
+H5,Insurance,Keep or stop an old policy,yes,P,Y,"built on main, not yet released","Keep paying, make it paid-up or close an old savings policy, against an FD after tax",NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y
+H6,Insurance,Disability and serious-illness cover,yes,P,Y,"built on main, not yet released","What happens if an earner cannot work, the cover that would close it, and serious-illness cover as its own kind",NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y
+H7,Insurance,Earns commission on insurance,no,N,N,left out by design,Never names an insurer; earns no commission,Y,NF,NF,NF,N,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF
+I1,Loans,Loan and EMI planning,yes,Y,Y,released in 1.2.3,"The EMI load, the last EMI, and a loan that runs past retirement",NF,NF,NF,NF,P,NF,NF,NF,Y,NF,NF,NF,NF,NF,Y
+I2,Loans,Pay a loan early or invest,yes,N,Y,"built on main, not yet released","Pay a loan early or invest the same money, both after tax",NF,NF,NF,NF,Y,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y
+I3,Loans,Rent or own a home,yes,N,Y,"built on main, not yet released","Rent or own a bigger home, after the money box is in place",NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y
+I4,Loans,Credit score,yes,N,P,"built on main, not yet released","Scores you type in from a report you get yourself, with their date; Roots never fetches one",Y,NF,NF,NF,NF,NF,Y,NF,NF,NF,NF,NF,NF,NF,NF
+J1,"Will, nominees and family file","Will: its status, or drafting one",yes,P,P,released in 1.2.3,"Each adult’s Will, the executor and guardians; Roots does not draft a Will",NF,NF,NF,NF,Y,NF,NF,P,NF,NF,NF,NF,NF,Y,P
+J2,"Will, nominees and family file",Nominee register across everything you own,yes,Y,Y,released in 1.2.3,"Nominees on every holding, policy and loan; on main up to four nominees with shares, and nominees read from statements",NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,P
+J3,"Will, nominees and family file",Family file or document safe,yes,Y,Y,released in 1.2.3,"The Family file: papers, people to call, bills to stop, claim steps",NF,NF,NF,NF,P,NF,NF,NF,NF,Y,Y,NF,NF,NF,P
+J4,"Will, nominees and family file",Help with forgotten or unclaimed money,yes,Y,Y,released in 1.2.3,A checklist and the official sites for unclaimed money,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF
+J5,"Will, nominees and family file","Hand-off to heirs, or a read-only copy",yes,P,Y,"built on main, not yet released",1.2.3 has the Family Report PDF; main adds an “if one of us is not there” pack and a password-locked read-only copy,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y,P,P,NF,NF,NF
+K1,What-ifs and stress tests,What-if changes,yes,Y,Y,released in 1.2.3,"A what-if slider, plan levers and life-change cards",P,NF,NF,NF,NF,NF,NF,Y,Y,Y,Y,Y,NF,Y,Y
+K2,What-ifs and stress tests,Plans side by side,yes,N,Y,"built on main, not yet released","Saved plans side by side, worked out on a copy that never changes your figures",NF,NF,NF,NF,NF,NF,NF,Y,NF,NF,Y,Y,NF,Y,P
+K3,What-ifs and stress tests,"Stress tests (a past crash, or a named shock)",yes,P,Y,"built on main, not yet released",Five plain stress tests and your plan replayed through past Indian markets (from a file you drop in),NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y,Y,NF,NF,P
+K4,What-ifs and stress tests,Guidance when markets fall,yes,P,Y,"built on main, not yet released","A calm card when shares fall 10% or more: goals first, the fall in rupees, your own rules",NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y
+L1,Advice and help,A person who gives you advice,yes,N,N,left out by design,Roots is not a SEBI-registered investment adviser; on main it makes a brief for one,NF,P,P,NF,Y,NF,NF,N,Y,NF,Y,P,NF,Y,Y
+L2,Advice and help,Assistant that knows your own figures,yes,Y,Y,released in 1.2.3,"Ask Roots runs on a local model on your Mac, with voice",Y,P,NF,NF,NF,NF,Y,Y,NF,P,Y,N,Y,Y,NF
+L3,Advice and help,Education and explanations,yes,Y,Y,released in 1.2.3,Learn notes from books; on main a library of 81 books and a “how” panel beside key figures,NF,NF,NF,NF,Y,NF,NF,NF,NF,NF,Y,NF,NF,NF,Y
+L4,Advice and help,Assistant changes records only after you approve,yes,N,Y,"built on main, not yet released","Ask Roots may propose a change from a short list; nothing changes until you approve, with Undo after",NF,NF,NF,NF,NF,NF,NF,Y,NF,NF,Y,NF,NF,Y,NF
+M1,Reviews and reminders,Reminders and alerts,yes,Y,Y,released in 1.2.3,Mac notifications that never show an amount,Y,Y,Y,NF,P,NF,Y,Y,P,NF,Y,NF,NF,Y,P
+M2,Reviews and reminders,Regular review,yes,Y,Y,released in 1.2.3,A review twice a year; on main it shows then against now,NF,NF,NF,NF,Y,NF,NF,NF,NF,NF,NF,P,NF,NF,Y
+M3,Reviews and reminders,Health score or check-up,yes,Y,Y,released in 1.2.3,An 11-step money-box check-up,NF,NF,Y,NF,NF,NF,NF,NF,P,NF,Y,NF,NF,NF,P
+M4,Reviews and reminders,Alerts when your figures change,yes,P,Y,"built on main, not yet released","What each dropped statement changed, and when a fresh one is worth getting",NF,NF,NF,NF,NF,NF,NF,Y,NF,NF,NF,NF,NF,NF,NF
+N1,Privacy,Data stays on your own computer,yes,Y,Y,released in 1.2.3,The app blocks every network request,N,N,N,N,N,Y,N,N,N,N,N,N,Y,N,N
+N2,Privacy,No account needed,yes,Y,Y,released in 1.2.3,No account of any kind,N,N,N,N,N,N,N,N,N,N,N,N,Y,N,N
+N3,Privacy,"Encryption (on the device, or end to end)",yes,P,P,released in 1.2.3,AES-256-GCM only when you turn on sign-in; it is off by default,NF,NF,NF,NF,NF,NF,NF,NF,NF,N,P,NF,P,NF,NF
+N4,Privacy,"No ads, no tracking, data not passed on",yes,Y,Y,released in 1.2.3,"No analytics, telemetry or crash reports",N,NF,N,NF,P,Y,Y,Y,NF,Y,NF,Y,Y,NF,NF
+N5,Privacy,Works offline,yes,Y,Y,released in 1.2.3,Works with no internet at all,N,N,N,N,N,NF,NF,N,N,NF,N,N,P,NF,N
+O1,Platform and price,Mac app,yes,Y,Y,released in 1.2.3,Apple silicon Macs; not yet signed with a Developer ID or notarised,N,NF,NF,NF,P,P,NF,NF,NF,NF,NF,NF,Y,Y,NF
+O2,Platform and price,Phone app,yes,N,N,left out by design,Mac only,Y,Y,Y,Y,Y,P,Y,Y,Y,Y,NF,NF,Y,Y,NF
+O3,Platform and price,Web or Windows,yes,N,N,left out by design,Mac only,Y,Y,NF,Y,Y,Y,P,Y,Y,Y,Y,Y,Y,Y,NF
+O4,Platform and price,Free core product,yes,Y,Y,released in 1.2.3,"Free, MIT licence",Y,Y,Y,Y,N,N,P,N,Y,N,P,P,Y,N,N
+O5,Platform and price,"Earns from products, commissions or a share of the money it manages",no,N,N,released in 1.2.3,Earns nothing,Y,Y,Y,Y,N,N,P,N,Y,N,P,N,N,P,P
+O6,Platform and price,Built for India,yes,Y,Y,released in 1.2.3,"Indian holdings, rules, formats and claims",Y,Y,Y,Y,Y,Y,Y,N,N,N,N,N,N,N,Y
+O7,Platform and price,Open source,yes,Y,Y,released in 1.2.3,MIT licence,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,NF,Y,NF,NF
+
+,"Values: Y yes, P partly, N no (a source says so), NF could not confirm. As of 19 December 2026. Sources: see compare.html."
