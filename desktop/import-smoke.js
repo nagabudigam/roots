@@ -4,7 +4,7 @@
    figures, flags sold rows, checks the file's own total, and can be undone. Run: npm run import-smoke (exit 1 on failure). */
 const { app, BrowserWindow } = require('electron');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), zlib = require('node:zlib');
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fnw-imp-')); app.setPath('userData', tmp);
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fnw-imp-')); app.setPath('userData', tmp); /* remove the throwaway profile on exit, so test runs do not fill the disk */ process.on('exit',()=>{try{fs.rmSync(tmp,{recursive:true,force:true})}catch(e){}});
 require('./main.js');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const OUT = process.env.SMOKE_OUT; // keep screenshots of the import screens (made-up data only)

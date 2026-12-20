@@ -1,7 +1,7 @@
 /* Opens the app with throwaway data, checks the basics, saves a screenshot, quits. Run: npm run smoke */
 const { app, BrowserWindow, session } = require('electron');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fnw-smoke-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fnw-smoke-')); /* remove the throwaway profile on exit, so test runs do not fill the disk */ process.on('exit',()=>{try{fs.rmSync(tmp,{recursive:true,force:true})}catch(e){}});
 app.setPath('userData', tmp);
 require('./main.js');
 const out = process.env.SMOKE_OUT || tmp, log = (...a) => console.log(...a);

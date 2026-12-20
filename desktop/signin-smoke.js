@@ -3,7 +3,7 @@
 process.env.ROOTS_AUTOLOCK = '1'; /* builds for this Mac do not lock by themselves; this test checks the locking */
 const { app, BrowserWindow } = require('electron');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'roots-signin-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'roots-signin-')); /* remove the throwaway profile on exit, so test runs do not fill the disk */ process.on('exit',()=>{try{fs.rmSync(tmp,{recursive:true,force:true})}catch(e){}});
 app.setPath('userData', tmp);
 require('./main.js');
 const out = process.env.SMOKE_OUT || tmp, sleep = ms => new Promise(r => setTimeout(r, ms));

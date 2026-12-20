@@ -2,7 +2,7 @@
    Prints PASS/FAIL per check and exits 1 on any failure. Run: npm run plan-smoke */
 const { app, BrowserWindow } = require('electron');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'roots-plan-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'roots-plan-')); /* remove the throwaway profile on exit, so test runs do not fill the disk */ process.on('exit',()=>{try{fs.rmSync(tmp,{recursive:true,force:true})}catch(e){}});
 app.setPath('userData', tmp);
 require('./main.js');
 const sleep = ms => new Promise(r => setTimeout(r, ms));

@@ -6,7 +6,7 @@
    AI=1 also runs the local model step (needs Ollama or LM Studio). SMOKE_OUT=/folder keeps screenshots. */
 const { app, BrowserWindow, dialog, nativeTheme } = require('electron');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fnw-ins-')); app.setPath('userData', tmp);
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fnw-ins-')); app.setPath('userData', tmp); /* remove the throwaway profile on exit, so test runs do not fill the disk */ process.on('exit',()=>{try{fs.rmSync(tmp,{recursive:true,force:true})}catch(e){}});
 require('./main.js');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const OUT = process.env.SMOKE_OUT, AI = process.env.AI === '1';
